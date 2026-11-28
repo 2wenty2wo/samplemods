@@ -29,7 +29,7 @@ export const SECTION_SINGULAR_LABELS = {
 export const SECTION_EXPLAINERS = {
 	mods: 'Mods add features to the stock MPC Sample firmware, keeping its familiar workflow.',
 	apps: 'Apps run their own workflow and interface on the MPC Sample.',
-	plugins: 'Instruments and effects that load inside a host app; they do not run on their own.',
+	plugins: 'Stock firmware 1.4 loads Knob FX, while other instruments and effects need a host app.',
 	games: 'Games and game runtimes playable directly on the MPC Sample.',
 	tools: 'Launchers, emulators and computer or browser companions for the MPC Sample.',
 	guides: 'Handbooks, hardware references and step-by-step modding instructions.',
@@ -74,6 +74,23 @@ export const AUDIENCE_LABELS = {
 };
 
 export const SECTIONS = Object.keys(SECTION_LABELS);
+
+/** @type {Record<string, string>} */
+export const PLUGIN_TYPE_LABELS = {
+	'knob-fx': 'Knob FX',
+	'needs-app': 'Needs an app'
+};
+
+/** @param {{ section: string, hosts?: string[] }} entry */
+export function pluginType(entry) {
+	if (entry.section !== 'plugins') return '';
+	return entry.hosts?.length ? 'needs-app' : 'knob-fx';
+}
+
+/** @param {{ hosts?: string[], host_names?: string[] }} entry */
+export function pluginSupportText(entry) {
+	return entry.hosts?.length ? entry.host_names?.join(' / ') : 'Stock 1.4, no app needed';
+}
 
 /** @type {Record<string, string>} */
 export const FIRMWARE_FILTER_LABELS = {
