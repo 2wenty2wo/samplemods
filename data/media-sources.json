@@ -1,4 +1,18 @@
 {
+  "1604-drive": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/baktagurk/1604-drive/releases/tag/v0.1.0",
+      "repo": "baktagurk/1604-drive",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/baktagurk/1604-drive/releases/tag/v0.1.0",
+      "repo": "baktagurk/1604-drive",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "agent-mod-guide": [],
   "am-mod": [
     {
@@ -148,6 +162,20 @@
       "file": "screenshots/04-tracks.webp",
       "source": "https://getdfos.com/plates/bento-tracks-choosing.0597cc1c.png",
       "note": "New-track chooser plate from getdfos.com; lossless WebP"
+    }
+  ],
+  "disco-pole": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/baktagurk/disco-pole/releases/tag/v0.2.0",
+      "repo": "baktagurk/disco-pole",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/baktagurk/disco-pole/releases/tag/v0.2.0",
+      "repo": "baktagurk/disco-pole",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
   "draw-handler": [
