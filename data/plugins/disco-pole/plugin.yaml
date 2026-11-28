@@ -1,0 +1,16 @@
+name: Disco Pole
+description: >-
+  A resonant four-pole low-pass Knob FX with input drive and envelope modulation, inspired by the
+  Waldorf MiniWorks 4-Pole. Runs as a stock Custom Plug-In insert from the SD card.
+repo: baktagurk/disco-pole
+author: baktagurk
+tags:
+  - vst
+  - effect
+  - filter
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Requires MPC Sample firmware 1.4.0 or later with Custom Plug-In Support enabled."
+runs_on: [device]
+audience: [musician]
+source: closed # Repo has README/docs and release zips only; no licence or published source.
