@@ -1,7 +1,7 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-11-24",
+    "updated": "2026-11-28",
     "entries": {
       "sampqol-os": {
         "versions": "0.1.4.7 – 0.4.2",
@@ -10,13 +10,13 @@
         "notes": "16 USB outputs: SampleBoot 1.0.1 or later"
       },
       "melodee-sample": {
-        "versions": "0.1.0 – 0.7.0",
+        "versions": "0.1.0 – 0.10.3",
         "status": "Works",
         "checked_by": "Tested",
         "notes": "Update it by replacing its folder"
       },
       "mpc-simple": {
-        "versions": "1.0 Beta 1 – Beta 8",
+        "versions": "1.0 Beta 1 – Beta 11",
         "status": "Works",
         "checked_by": "Tested",
         "notes": ""
@@ -28,23 +28,36 @@
         "notes": "Needs an empty sampleboot.inplace file in its folder (SampleBoot 1.0.2 or later)"
       },
       "mpc-600-s": {
-        "versions": "v1.7b",
+        "versions": "v1.7b – v2.0K",
         "status": "Works",
         "checked_by": "Tested",
         "notes": "Needs an empty sampleboot.inplace file in its folder (SampleBoot 1.0.2 or later)"
       },
       "am-mod": {
-        "versions": "r30d-beta3 or later",
+        "versions": "r30d-beta3 – r31a",
         "status": "Works",
-        "checked_by": "Author",
+        "checked_by": "Tested",
         "notes": "Needs SampleBoot 1.0.3 or later"
       },
-      "rhythmer-os": {
-        "versions": "0.2.0",
+      "dfos": {
+        "versions": "V.0.1.105",
         "status": "Works",
-        "checked_by": "User report",
+        "checked_by": "Tested",
+        "notes": ""
+      },
+      "rhythmer-os": {
+        "versions": "0.2.0 – 0.3.0",
+        "status": "Works",
+        "checked_by": "Tested",
         "notes": "Keep its Rhythmer and Samples folders at the card root"
       }
+    },
+    "stock": {
+      "versions": "✓",
+      "status": "Works",
+      "checked_by": "Tested",
+      "notes": "On 1.4, checked in the Virtual MPC Sample emulator",
+      "versions_1_4": "✓"
     }
   },
   "mpselector": {
