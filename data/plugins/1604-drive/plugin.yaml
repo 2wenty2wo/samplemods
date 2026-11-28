@@ -1,0 +1,15 @@
+name: 1604 Drive
+description: >-
+  CR-1604-inspired channel overdrive and three-band EQ. Runs as a stock Custom Plug-In / Knob FX
+  insert from the SD card.
+repo: baktagurk/1604-drive
+author: baktagurk
+tags:
+  - vst
+  - effect
+  - drive
+  - eq
+install: sd-card
+firmware: 1.4.0+ # README: "Requires MPC Sample firmware 1.4.0 or later with Custom Plug-In Support enabled."
+runs_on: [device]
+audience: [musician]
