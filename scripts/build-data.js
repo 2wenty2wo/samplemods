@@ -113,7 +113,7 @@ export function computeFirmwareStatus(input) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const entries = readEntries();
 const compatFile = readCompat(path.join(root, 'data')) ?? {};
-/** @type {Record<string, Record<string, { versions: string, checked_by: string, notes: string, status?: string }>>} */
+/** @type {Record<string, Record<string, { versions: string, checked_by: string, notes: string, status?: string, versions_1_4?: string }>>} */
 const launcherRows = {};
 for (const launcherId of COMPAT_LAUNCHER_IDS) {
 	const snapshot = compatFile[launcherId];
