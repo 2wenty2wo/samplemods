@@ -63,13 +63,46 @@ export function guessSection(description = '', topics = [], readme = '', homepag
 	return { section: 'mods', reason: 'No matching keywords; default to mods.' };
 }
 
+/** True when a description prefix is status/emoji fluff rather than a product name. */
+function isStatusPrefix(prefix) {
+	const stripped = prefix.replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D]+/gu, ' ').replace(/\s+/g, ' ').trim();
+	if (!stripped) return true;
+	return /^(?:ready|new|updated|download|downloads?|available|live|hot|wip|beta|alpha|release)(?:\s+(?:to|for|now|soon))?(?:\s+\w+){0,3}$/i.test(stripped);
+}
+
 export function guessName(metadata, readme = '') {
 	const prefix = metadata.description?.replace(/\s+/g, ' ').match(/^(.{1,80}?)(?:\s[—–-]\s|:\s)/)?.[1];
-	if (prefix && !/^(?:a|an|the|this)\b/i.test(prefix)) return { name: prefix.trim(), reason: 'product prefix in repository description' };
+	if (prefix && !/^(?:a|an|the|this)\b/i.test(prefix) && !isStatusPrefix(prefix)) {
+		return { name: prefix.trim(), reason: 'product prefix in repository description' };
+	}
 	const heading = readme.match(/^#\s+(.+?)(?:\s+#+)?\s*$/m)?.[1]
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>|[*`]/g, '').trim();
 	if (heading) return { name: heading, reason: 'first README H1' };
 	return { name: metadata.full_name.split('/').at(-1).replace(/[._-]+/g, ' ').replace(/\b[a-z]/g, (letter) => letter.toUpperCase()), reason: 'repository name fallback' };
+}
+
+/** owner/repo from a github.com URL, ignoring /releases/... and similar suffixes. */
+export function githubRepoFromUrl(url) {
+	if (!url || typeof url !== 'string') return null;
+	const match = url.match(/^https?:\/\/(?:www\.)?github\.com\/([\w.-]+)\/([\w.-]+)(?:[/?#]|$)/i);
+	if (!match) return null;
+	const owner = match[1];
+	const repo = match[2];
+	if (/^(?:settings|orgs|marketplace|topics|collections|explore|login|signup|apps|sponsors)$/i.test(owner)) return null;
+	return `${owner}/${repo}`;
+}
+
+/** Catalogued nameWithOwner keys from repo:, downloads[].url, and github.com website: URLs. */
+export function cataloguedRepoNames(mod) {
+	const names = new Set();
+	if (mod.repo) names.add(mod.repo.toLowerCase());
+	for (const download of mod.downloads ?? []) {
+		const linked = githubRepoFromUrl(download?.url);
+		if (linked) names.add(linked.toLowerCase());
+	}
+	const site = githubRepoFromUrl(mod.website);
+	if (site) names.add(site.toLowerCase());
+	return names;
 }
 
 export function guessFields(metadata, readme, section) {
@@ -199,14 +232,66 @@ export function createCatalogPullRequest(token, repository, { branch, title, bod
 	} finally { fs.unlinkSync(bodyFile); }
 }
 
-export function compareRepositories(starred, catalog, catalogRepo = '2wenty2wo/samplemods') {
-	const list = new Map(starred.filter((repo) => repo.nameWithOwner).map((repo) => [repo.nameWithOwner.toLowerCase(), repo]));
-	const entries = new Map(catalog.filter((mod) => mod.repo).map((mod) => [mod.repo.toLowerCase(), mod]));
+/**
+ * @param {Array<{ nameWithOwner?: string, databaseId?: number | null }>} starred
+ * @param {Array<{ repo?: string, downloads?: Array<{ url?: string }>, website?: string }>} catalog
+ * @param {string} [catalogRepo]
+ * @param {Record<string, { full_name?: string, database_id?: number | null }>} [github]
+ */
+export function compareRepositories(starred, catalog, catalogRepo = '2wenty2wo/samplemods', github = {}) {
+	const list = new Map(
+		starred.filter((repo) => repo.nameWithOwner).map((repo) => [repo.nameWithOwner.toLowerCase(), repo])
+	);
+	const listIds = new Set(
+		starred
+			.map((repo) => (repo.databaseId == null ? null : Number(repo.databaseId)))
+			.filter((id) => Number.isFinite(id))
+	);
+	const catalogNames = new Set();
+	const catalogIds = new Set();
+	const catalogMods = [];
+	for (const mod of catalog) {
+		const linked = cataloguedRepoNames(mod);
+		if (!linked.size && !mod.repo) continue;
+		if (mod.repo) catalogMods.push(mod);
+		for (const name of linked) catalogNames.add(name);
+		if (mod.repo) {
+			const snap = github[mod.repo];
+			if (snap?.full_name) catalogNames.add(String(snap.full_name).toLowerCase());
+			if (snap?.database_id != null && Number.isFinite(Number(snap.database_id))) {
+				catalogIds.add(Number(snap.database_id));
+			}
+		}
+	}
 	list.delete(catalogRepo.toLowerCase());
-	entries.delete(catalogRepo.toLowerCase());
+	catalogNames.delete(catalogRepo.toLowerCase());
+
+	function inCatalog(repo) {
+		const key = repo.nameWithOwner?.toLowerCase();
+		if (key && catalogNames.has(key)) return true;
+		const id = repo.databaseId == null ? null : Number(repo.databaseId);
+		return id != null && Number.isFinite(id) && catalogIds.has(id);
+	}
+
+	function inStarList(mod) {
+		for (const name of cataloguedRepoNames(mod)) {
+			if (list.has(name)) return true;
+		}
+		if (!mod.repo) return false;
+		const snap = github[mod.repo];
+		if (snap?.full_name && list.has(String(snap.full_name).toLowerCase())) return true;
+		const id = snap?.database_id == null ? null : Number(snap.database_id);
+		return id != null && Number.isFinite(id) && listIds.has(id);
+	}
+
 	return {
-		missing: [...list].filter(([key]) => !entries.has(key)).sort(([a], [b]) => a.localeCompare(b)).map(([, repo]) => repo),
-		extra: [...entries].filter(([key]) => !list.has(key)).sort(([a], [b]) => a.localeCompare(b)).map(([, mod]) => mod)
+		missing: [...list]
+			.filter(([, repo]) => !inCatalog(repo))
+			.sort(([a], [b]) => a.localeCompare(b))
+			.map(([, repo]) => repo),
+		extra: catalogMods
+			.filter((mod) => mod.repo.toLowerCase() !== catalogRepo.toLowerCase() && !inStarList(mod))
+			.sort((a, b) => a.repo.localeCompare(b.repo))
 	};
 }
 
@@ -271,7 +356,7 @@ export async function readStarList(token, user, slug) {
 	do {
 		const data = await query(`query($id: ID!, $after: String) {
 			node(id: $id) { ... on UserList { items(first: 100, after: $after) {
-				nodes { ... on Repository { nameWithOwner description stargazerCount } }
+				nodes { ... on Repository { databaseId nameWithOwner description stargazerCount } }
 				pageInfo { hasNextPage endCursor }
 			} } }
 		}`, { id: list.id, after });
@@ -340,7 +425,14 @@ async function main() {
 	const repository = process.env.GITHUB_REPOSITORY || '2wenty2wo/samplemods';
 	const entries = readEntries();
 	const ids = new Set(entries.map((entry) => entry.id));
-	const result = compareRepositories(await readStarList(token, user, slug), entries.map(({ record }) => record), repository);
+	const githubPath = path.join(root, 'data', 'github.json');
+	const github = fs.existsSync(githubPath) ? JSON.parse(fs.readFileSync(githubPath, 'utf8')) : {};
+	const result = compareRepositories(
+		await readStarList(token, user, slug),
+		entries.map(({ record }) => record),
+		repository,
+		github
+	);
 	console.log(`missing: ${result.missing.length}\nextra: ${result.extra.length}`);
 	for (const mod of result.extra) console.log(`Extra (info only): ${mod.repo}`);
 	const listUrl = `https://github.com/stars/${encodeURIComponent(user)}/lists/${encodeURIComponent(slug)}`;
