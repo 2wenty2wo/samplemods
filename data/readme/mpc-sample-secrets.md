@@ -1,5 +1,7 @@
 # MPC Sample Secrets
 
+[![Site check](https://github.com/c1t1zen1/MPC-Sample-Secrets/actions/workflows/site-check.yml/badge.svg)](https://github.com/c1t1zen1/MPC-Sample-Secrets/actions/workflows/site-check.yml) [![Live site](https://img.shields.io/website?url=https%3A%2F%2Fc1t1zen1.github.io%2FMPC-Sample-Secrets%2F&label=live%20site)](https://c1t1zen1.github.io/MPC-Sample-Secrets/) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+
 **The MPC Sample Secret Guidebook Bible** is an unofficial, community-sourced living record of the Akai MPC Sample (model AC50). It covers every control, every shortcut, the settings people forget, and the hacking scene that has grown around the box.
 
 **Live site: https://c1t1zen1.github.io/MPC-Sample-Secrets/**
@@ -49,3 +51,7 @@ Then visit http://localhost:8000.
 Unofficial and not affiliated with, endorsed by or sponsored by inMusic Brands, Inc. or Akai Professional. "MPC" and "Akai Professional" are trademarks of inMusic Brands, Inc. The Underground page describes community research on owners' own devices: it can void your warranty, and nothing here ships or links to Akai firmware binaries.
 
 Credits for the reverse-engineering work go to briwil78, vinylstyle and puckcv (MPC-Forums), gospodindilly-ops, jrold, garrettjwilke, micknoise and tarikcampos.
+
+## License
+
+The guide's original text, diagrams and code are licensed [CC BY 4.0](LICENSE). Share and adapt them freely, with credit. *Akai*, *MPC* and *MPC Sample* are trademarks of inMusic Brands. This is an unofficial fan project, not affiliated with or endorsed by Akai. Linked sources and third-party projects keep their own licenses.

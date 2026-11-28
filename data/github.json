@@ -615,11 +615,11 @@
   "c1t1zen1/MPC-Sample-Secrets": {
     "stars": 8,
     "forks": 0,
-    "pushed_at": "2026-10-31T10:33:22Z",
-    "last_commit_at": "2026-10-31T10:33:21Z",
+    "pushed_at": "2026-11-28T19:13:18Z",
+    "last_commit_at": "2026-11-28T19:13:15Z",
     "contributors": 1,
     "open_issues": 1,
-    "license": null,
+    "license": "CC-BY-4.0",
     "description": "The MPC Sample Secret Guidebook Bible: interactive cheat sheet, full shortcut codex, settings, FX encyclopedia, hacks and community sources for the Akai MPC Sample.",
     "default_branch": "main",
     "readme_path": "README.md",
@@ -875,10 +875,10 @@
   "fomoPhil/mpselector": {
     "stars": 11,
     "forks": 0,
-    "pushed_at": "2026-11-27T19:52:26Z",
+    "pushed_at": "2026-11-28T15:16:01Z",
     "last_commit_at": "2026-11-27T18:14:16Z",
     "contributors": 1,
-    "open_issues": 6,
+    "open_issues": 7,
     "license": "GPL-2.0",
     "description": "One card, many firmwares. A microSD launcher for the Akai MPC Sample: turn the dial to pick which app or mod runs.",
     "default_branch": "main",
@@ -1131,8 +1131,8 @@
   "hdslave/hdslave-Anvil-Synth": {
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-11-28T08:51:37Z",
-    "last_commit_at": "2026-11-28T08:49:19Z",
+    "pushed_at": "2026-11-28T19:56:48Z",
+    "last_commit_at": "2026-11-28T19:50:41Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1150,7 +1150,7 @@
         "prerelease": false,
         "published_at": "2026-11-28T08:51:43Z",
         "html_url": "https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.8.0",
-        "body": "**hdslave Anvil 0.8.0**, one version for both instruments, built from `668981b`:\n\n- the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample);\n- the SP-16, a 32-bit ARM CLAP plug-in for [freesp16](https://freesp16.github.io/) and [hdslaveOS-16](https://github.com/hdslave/hdslaveOS-16).\n\n### Changes\n\nFifteen new factory presets that show off the FM, after the ten there were (25 in all). VCO 1's triangle modulates VCO 2, so VCO 2's pitch against VCO 1's is the FM ratio. Nine of the new presets put the sequencer on **VCO 2 alone** (Seq Pitch Mod: VCO 2): the note holds on VCO 1 and every step is a new ratio, a new timbre. The growls also move inside each hit: a negative **VCO EG > FM 1-2 Amt** lets the FM grow as the hit decays, **VCF EG > VCO 2** bends the ratio, and each step's velocity sets how far.\n\n| Preset | |\n|---|---|\n| Growl Morph | Bass on F1; inside each hit the FM grows, VCO 2 rises and the filter opens |\n| Sync Snarl | VCO 2 hard-synced: each step moves the formant, swept down inside the hit, FM on top |\n| Gut Wobble | Slow eighths on E1, steps a fifth or octaves apart, the FM blooming under a slow swell |\n| Stutter Growl | Every eighth three times (Ratchet 3), the FM near its harshest |\n| Churn Bass | VCO 2 a hair off VCO 1, further off each beat: the sidebands churn at a new speed every step |\n| Rust Scream | A lead rising into each note through a resonant filter, steps in a random order |\n| Ratio Steps | FM laid bare: ratios 1, 1.5, 2, 3, 4 and back while the note holds |\n| FM Pluck Bass | A minor bassline, unison VCOs, hard FM on the attack settling to a sub |\n| Tidal Morph | A half-note drone whose FM grows over each long note |\n| Glass Bells | Inharmonic bells (1 : 1.41) in a minor pentatonic |\n| FM Kick | Four on the floor, an FM knock on the attack only |\n| FM Clang | A snare from metal: inharmonic FM and noise, backbeat and ghost notes |\n| FM Toms | Six toms down a minor scale and back up, swung |\n| Metal Hats | Hi-hats from FM alone through the high pass |\n| FM Pad Kit | Eight FM drums on pads 1–8, kick to metal |\n\nThe engine is unchanged: the first ten presets, the sound of every saved project and every earlier sound fingerprint are exactly as in 0.7.1, and so is the cost per block.\n\n### Install\n\n- **MPC Sample:** unzip `hdslave-Anvil-MPC-Sample-v0.8.0.zip` at the root of the SD card, so `hdslave Anvil.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in.\n- **SP-16:** unzip `hdslave-Anvil-freesp16-0.8.0.zip` at the root of the USB stick the app starts from. `Anvil.clap` lands in `freesp16-data/freesp16/Plugins/`. On a track: TRACK TYPE, PLUGIN, SELECT PLUGIN, **hdslave Anvil**, OPEN UI.\n\nParameter ids, preset keys and saved states carry over unchanged on both.\n\n### Verification\n\n- MPC: its build tests passed (800,718 checks), also under AddressSanitizer and UBSan; the 63 earlier sound fingerprints are unchanged and 15 were added for the new presets; the cost per block is 0.7.1's (92,882 / 86,367 / 586 instructions); it loaded and played in hdslaveOS's CLAP host, in software.\n- SP-16: built in freesp16's toolchain image (GCC 11, glibc 2.13 sysroot); it needs only `libm` and `libc`. The same 800,718 checks passed on the SP-16 object under qemu-arm as a Cortex-A9 (`make sp16-test`).\n- The new presets' levels were set by measurement (about −24 to −28 LUFS over 8-second renders, the hats −30). Neither build has been run on the instrument yet, and nobody has listened to the new presets.\n\n### Checksums (SHA-256)\n\n- `hdslave-Anvil-MPC-Sample-v0.8.0.zip`: `47a4b0c89c64ddf2113f2575c1a768a9df9c6cf8600cf6b299b759a91f7c887f`\n- `hdslave Anvil.clap` (MPC): `f51a64e95788c81473c3cba6589d2007cc4adb3072f8f46c8a8a928367c08f8c`\n- `hdslave-Anvil-freesp16-0.8.0.zip`: `cc5cdb831cff104ef12ccc93e7d260ff4fa45c6c1782b33572c2f58ff6138cda`\n- `Anvil.clap` (SP-16): `d6ac966d4b228da91285ee112cfad10f0f946cdf7d4f48057a6e86a46d81fb39`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.\n",
+        "body": "**hdslave Anvil 0.8.0**, one version for both instruments, built from `668981b`:\n\n- the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample);\n- the SP-16, a 32-bit ARM CLAP plug-in for [freesp16](https://freesp16.github.io/) and [hdslaveOS-16](https://github.com/hdslave/hdslaveOS-16).\n\n### Changes\n\nFifteen new factory presets that show off the FM, after the ten there were (25 in all). VCO 1's triangle modulates VCO 2, so VCO 2's pitch against VCO 1's is the FM ratio. Nine of the new presets put the sequencer on **VCO 2 alone** (Seq Pitch Mod: VCO 2): the note holds on VCO 1 and every step is a new ratio, a new timbre. The growls also move inside each hit: a negative **VCO EG > FM 1-2 Amt** lets the FM grow as the hit decays, **VCF EG > VCO 2** bends the ratio, and each step's velocity sets how far.\n\n| Preset | |\n|---|---|\n| Growl Morph | Bass on F1; inside each hit the FM grows, VCO 2 rises and the filter opens |\n| Sync Snarl | VCO 2 hard-synced: each step moves the formant, swept down inside the hit, FM on top |\n| Gut Wobble | Slow eighths on E1, steps a fifth or octaves apart, the FM blooming under a slow swell |\n| Stutter Growl | Every eighth three times (Ratchet 3), the FM near its harshest |\n| Churn Bass | VCO 2 a hair off VCO 1, further off each beat: the sidebands churn at a new speed every step |\n| Rust Scream | A lead rising into each note through a resonant filter, steps in a random order |\n| Ratio Steps | FM laid bare: ratios 1, 1.5, 2, 3, 4 and back while the note holds |\n| FM Pluck Bass | A minor bassline, unison VCOs, hard FM on the attack settling to a sub |\n| Tidal Morph | A half-note drone whose FM grows over each long note |\n| Glass Bells | Inharmonic bells (1 : 1.41) in a minor pentatonic |\n| FM Kick | Four on the floor, an FM knock on the attack only |\n| FM Clang | A snare from metal: inharmonic FM and noise, backbeat and ghost notes |\n| FM Toms | Six toms down a minor scale and back up, swung |\n| Metal Hats | Hi-hats from FM alone through the high pass |\n| FM Pad Kit | Eight FM drums on pads 1–8, kick to metal |\n\nThe engine is unchanged: the first ten presets, the sound of every saved project and every earlier sound fingerprint are exactly as in 0.7.1, and so is the cost per block.\n\n### Install\n\n- **MPC Sample:** unzip `hdslave-Anvil-MPC-Sample-v0.8.0.zip` at the root of the SD card, so `hdslave Anvil.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in.\n- **SP-16:** unzip `hdslave-Anvil-freesp16-0.8.0.zip` at the root of the USB stick the app starts from. `Anvil.clap` lands in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). On a track: TRACK TYPE, PLUGIN, SELECT PLUGIN, **hdslave Anvil**, OPEN UI.\n\nParameter ids, preset keys and saved states carry over unchanged on both.\n\n### Verification\n\n- MPC: its build tests passed (800,718 checks), also under AddressSanitizer and UBSan; the 63 earlier sound fingerprints are unchanged and 15 were added for the new presets; the cost per block is 0.7.1's (92,882 / 86,367 / 586 instructions); it loaded and played in hdslaveOS's CLAP host, in software.\n- SP-16: built in freesp16's toolchain image (GCC 11, glibc 2.13 sysroot); it needs only `libm` and `libc`. The same 800,718 checks passed on the SP-16 object under qemu-arm as a Cortex-A9 (`make sp16-test`).\n- The new presets' levels were set by measurement (about −24 to −28 LUFS over 8-second renders, the hats −30). Neither build has been run on the instrument yet, and nobody has listened to the new presets.\n\n### Checksums (SHA-256)\n\n- `hdslave-Anvil-MPC-Sample-v0.8.0.zip`: `47a4b0c89c64ddf2113f2575c1a768a9df9c6cf8600cf6b299b759a91f7c887f`\n- `hdslave Anvil.clap` (MPC): `f51a64e95788c81473c3cba6589d2007cc4adb3072f8f46c8a8a928367c08f8c`\n- `hdslave-Anvil-freesp16-0.8.0.zip`: `cc5cdb831cff104ef12ccc93e7d260ff4fa45c6c1782b33572c2f58ff6138cda`\n- `Anvil.clap` (SP-16): `d6ac966d4b228da91285ee112cfad10f0f946cdf7d4f48057a6e86a46d81fb39`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.\n\n",
         "truncated": false
       },
       {
@@ -1177,8 +1177,8 @@
   "hdslave/hdslave-Cortex-Filter": {
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-11-28T07:26:13Z",
-    "last_commit_at": "2026-11-28T07:23:14Z",
+    "pushed_at": "2026-11-28T19:56:51Z",
+    "last_commit_at": "2026-11-28T19:50:44Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1196,7 +1196,7 @@
         "prerelease": false,
         "published_at": "2026-11-28T07:02:28Z",
         "html_url": "https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.5",
-        "body": "**hdslave Cortex Filter 0.3.5**, one version for both instruments, built from `afe5c88`:\n\n- the Akai MPC Sample, a Linux `aarch64` CLAP effect for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample);\n- the SP-16, a 32-bit ARM CLAP effect for [freesp16](https://freesp16.github.io/) and [hdslaveOS-16](https://github.com/hdslave/hdslaveOS-16). This is Cortex Filter's first SP-16 release.\n\nThe previous release was 0.3.4 (MPC).\n\n### Changes\n\n- **SP-16:** the Cortex Filter editor on the SP-16's touchscreen. It opens on the Cube page: drag in the cube to move Morph and Frequency, or use the six parameter cards and the matching encoders. Tap the response plot to switch between time history and the morph landscape. Tabs lead to the filter bank, sequence, triggers, knobs, LFO, envelope and output pages.\n- **SP-16:** the engine is 0.3.4's: the sequence and the LFO catch up after a sleep, and the quiet count and clock fixes are in.\n- **MPC:** nothing changes on the page or in the sound. Every sound fingerprint is unchanged; the cost per block is within 68 instructions of 0.3.4's.\n\n### Install\n\n- **MPC Sample:** unzip `hdslave-Cortex-Filter-MPC-Sample-v0.3.5.zip` at the root of the SD card, so `hdslave Cortex Filter.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in.\n- **SP-16:** unzip `hdslave-Cortex-Filter-freesp16-0.3.5.zip` at the root of the USB stick the app starts from. `CortexFilter.clap` lands in `freesp16-data/freesp16/Plugins/`. Choose **Plugin** in an FX1, FX2, Send or Master slot and select **Cortex Filter**.\n\nParameter ids, presets and saved states carry over unchanged on both.\n\n### Verification\n\n- MPC: its build tests passed (966,170 host checks and 3,255 engine checks), also under AddressSanitizer and UBSan; all sound fingerprints unchanged; it loaded and played in hdslaveOS's CLAP host, in software.\n- SP-16: built in freesp16's toolchain image (GCC 11, glibc 2.13 sysroot); it needs only `libm` and `libc`. The same 966,170 host checks passed on the SP-16 object under qemu-arm as a Cortex-A9 (`make sp16-test`), including a new test of the SP-16 editor's pages, encoders and touch edits. A clean export of `afe5c88` rebuilt it byte for byte.\n- Neither build has been run on the instrument yet, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `hdslave-Cortex-Filter-MPC-Sample-v0.3.5.zip`: `015724beb8c9361ab5f04835a49af146926bd46377c92e46d3540e13e357473e`\n- `hdslave Cortex Filter.clap` (MPC): `e8cd31cd97dd66ec4fcd9bb2c54c50449df9df518a980b9c557991122b63fcb1`\n- `hdslave-Cortex-Filter-freesp16-0.3.5.zip`: `a3a545ab3975880dd9f29d9b110279a9e1faa98c2e4467f62cfe072cf76c9292`\n- `CortexFilter.clap` (SP-16): `8cc63de7be9cae3a4fc37405ca83f879c20e5718509f8a0c9e1630279011c238`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
+        "body": "**hdslave Cortex Filter 0.3.5**, one version for both instruments, built from `afe5c88`:\n\n- the Akai MPC Sample, a Linux `aarch64` CLAP effect for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample);\n- the SP-16, a 32-bit ARM CLAP effect for [freesp16](https://freesp16.github.io/) and [hdslaveOS-16](https://github.com/hdslave/hdslaveOS-16). This is Cortex Filter's first SP-16 release.\n\nThe previous release was 0.3.4 (MPC).\n\n### Changes\n\n- **SP-16:** the Cortex Filter editor on the SP-16's touchscreen. It opens on the Cube page: drag in the cube to move Morph and Frequency, or use the six parameter cards and the matching encoders. Tap the response plot to switch between time history and the morph landscape. Tabs lead to the filter bank, sequence, triggers, knobs, LFO, envelope and output pages.\n- **SP-16:** the engine is 0.3.4's: the sequence and the LFO catch up after a sleep, and the quiet count and clock fixes are in.\n- **MPC:** nothing changes on the page or in the sound. Every sound fingerprint is unchanged; the cost per block is within 68 instructions of 0.3.4's.\n\n### Install\n\n- **MPC Sample:** unzip `hdslave-Cortex-Filter-MPC-Sample-v0.3.5.zip` at the root of the SD card, so `hdslave Cortex Filter.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in.\n- **SP-16:** unzip `hdslave-Cortex-Filter-freesp16-0.3.5.zip` at the root of the USB stick the app starts from. `CortexFilter.clap` lands in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). Choose **Plugin** in an FX1, FX2, Send or Master slot and select **Cortex Filter**.\n\nParameter ids, presets and saved states carry over unchanged on both.\n\n### Verification\n\n- MPC: its build tests passed (966,170 host checks and 3,255 engine checks), also under AddressSanitizer and UBSan; all sound fingerprints unchanged; it loaded and played in hdslaveOS's CLAP host, in software.\n- SP-16: built in freesp16's toolchain image (GCC 11, glibc 2.13 sysroot); it needs only `libm` and `libc`. The same 966,170 host checks passed on the SP-16 object under qemu-arm as a Cortex-A9 (`make sp16-test`), including a new test of the SP-16 editor's pages, encoders and touch edits. A clean export of `afe5c88` rebuilt it byte for byte.\n- Neither build has been run on the instrument yet, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `hdslave-Cortex-Filter-MPC-Sample-v0.3.5.zip`: `015724beb8c9361ab5f04835a49af146926bd46377c92e46d3540e13e357473e`\n- `hdslave Cortex Filter.clap` (MPC): `e8cd31cd97dd66ec4fcd9bb2c54c50449df9df518a980b9c557991122b63fcb1`\n- `hdslave-Cortex-Filter-freesp16-0.3.5.zip`: `a3a545ab3975880dd9f29d9b110279a9e1faa98c2e4467f62cfe072cf76c9292`\n- `CortexFilter.clap` (SP-16): `8cc63de7be9cae3a4fc37405ca83f879c20e5718509f8a0c9e1630279011c238`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.\n",
         "truncated": false
       },
       {
@@ -1269,8 +1269,8 @@
   "hdslave/hdslave-MPCSample-Synths-and-Drum-Machines": {
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-11-28T09:28:53Z",
-    "last_commit_at": "2026-11-28T09:28:27Z",
+    "pushed_at": "2026-11-28T19:57:01Z",
+    "last_commit_at": "2026-11-28T19:50:48Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1591,7 +1591,7 @@
   "hdslave/hdslave-Reverie-Synth": {
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-11-28T07:28:48Z",
+    "pushed_at": "2026-11-28T19:56:54Z",
     "last_commit_at": "2026-11-28T07:24:06Z",
     "contributors": 1,
     "open_issues": 0,
@@ -1637,8 +1637,8 @@
   "hdslave/hdslave-Slink-Synth": {
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-11-28T07:28:55Z",
-    "last_commit_at": "2026-11-28T07:24:10Z",
+    "pushed_at": "2026-11-28T19:56:56Z",
+    "last_commit_at": "2026-11-28T19:50:47Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1727,7 +1727,7 @@
     "archived": false
   },
   "inmusic-software/az0x-open-source": {
-    "stars": 246,
+    "stars": 247,
     "forks": 28,
     "pushed_at": "2026-11-25T14:00:03Z",
     "last_commit_at": "2026-11-24T19:23:57Z",
@@ -1742,12 +1742,12 @@
     "archived": false
   },
   "inmusic-software/mpc-plugin-builder-sdk": {
-    "stars": 242,
+    "stars": 245,
     "forks": 54,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
-    "open_issues": 26,
+    "open_issues": 31,
     "license": null,
     "description": "Build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description, with an AI coding agent. You never have to read C++ if you do not want to.",
     "default_branch": "main",
@@ -2181,7 +2181,7 @@
     "archived": false
   },
   "jazzyrhythmer/mpc-sample-rhythmer-os": {
-    "stars": 19,
+    "stars": 20,
     "forks": 0,
     "pushed_at": "2026-11-28T06:38:52Z",
     "last_commit_at": "2026-11-28T05:43:10Z",
@@ -2330,8 +2330,8 @@
   "keremimo/melodee-modules": {
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-11-23T21:40:14Z",
-    "last_commit_at": "2026-11-23T19:02:46Z",
+    "pushed_at": "2026-11-28T15:51:45Z",
+    "last_commit_at": "2026-11-28T15:48:26Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -2339,10 +2339,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-11-23T19:53:52Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-11-28T15:51:48Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Melodee Modules 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-11-28T15:51:48Z",
+        "html_url": "https://github.com/keremimo/melodee-modules/releases/tag/v0.2.0",
+        "body": "Melodee Modules 0.2.0: a CLAP plug-in that plays Melodee synth modules (`.mmod` files with AArch64 code) on the MPC Sample running Melodee.\n\n**Install**: drop `Melodee.Modules.zip` on the Device page at http://melodee.local, or copy its `Melodee Modules` folder to `Melodee/Plugins` on the card, over 0.1.0's. Then put module files into `Melodee/Plugins/Melodee Modules/Modules` and SysEx files into `Melodee/Plugins/Melodee Modules/SysEx`.\n\n**Changed: read this first.** Melodee Modules is now one plug-in for every synth. A synth's preset loads that synth: in Melodee's PRESETS each synth is a folder, with its factory sounds and a folder for each of its SysEx files. A track that used one of 0.1.0's plug-ins (one for each module file) shows it as failed: pick **Melodee Modules** for it again.\n\n## New\n\n- **Its own page in Melodee.** On Stage's **PANEL**, each synth is a faceplate of its own colour. − / + walk the pages: the synths in a rack (push plays the lit one), the sounds in a program window (push loads the lit one, **SHIFT** + encoder jumps a bank), then the synth's own pages, four values each: **K1**–**K3** turn the first three, the encoder the fourth. Envelope, filter and LFO pages draw what their values shape; the others show the sound in a scope.\n- **VEL and AT FLT** on a TOUCH page for each synth: how far the level follows velocity (the FM-1's law at 100%, for modules with their own envelopes too), and each key's pressure to the filter (poly aftertouch, channel aftertouch or CLAP's pressure expression).\n- **The firmware's own synths**: SID, CZ-1, FM6 and the Prophet, built with `mod_build.py --native` in the firmware's tree, load and play. VEL starts at 0 for SID and FM6, whose own envelopes follow velocity.\n- **Module and SysEx files added while it plays.** The plug-in looks at its `Modules` and `SysEx` folders every 2 seconds. Once a file is added, removed or replaced, it asks its host to restart it: Melodee 0.10.3 opens it again with its sound and the new files. In another host, load it again.\n\nThe release holds no synth modules: build them with the [Melodee module SDK](https://github.com/keremimo/melodee-module-sdk). Load only module files you trust.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Melodee Modules 0.1.0",
@@ -2356,21 +2365,39 @@
     "archived": false
   },
   "keremimo/melodee-sample": {
-    "stars": 88,
-    "forks": 15,
-    "pushed_at": "2026-11-28T11:05:14Z",
-    "last_commit_at": "2026-11-28T10:48:57Z",
+    "stars": 89,
+    "forks": 16,
+    "pushed_at": "2026-11-28T19:55:07Z",
+    "last_commit_at": "2026-11-28T19:50:35Z",
     "contributors": 3,
-    "open_issues": 10,
+    "open_issues": 12,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.10.2",
-      "published_at": "2026-11-28T11:06:04Z"
+      "tag": "v0.10.4",
+      "published_at": "2026-11-28T19:55:59Z"
     },
     "releases": [
+      {
+        "tag": "v0.10.4",
+        "name": "Melodee 0.10.4",
+        "prerelease": false,
+        "published_at": "2026-11-28T19:55:59Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.4",
+        "body": "Melodee 0.10.4 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.3:** copy `Melodee-MPC-Sample-v0.10.4.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.4?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Changed: read this first\n\n- **Mute quantize is its own setting** (#40). Settings > **SEQ** > **Mute quantize** (on or off) decides whether a mute or solo waits for the next step of the pattern's **Q** while a pattern plays. **Rec Quantize** (**SHIFT** + **Pad 10**) only places recorded notes now. After the update, **Mute quantize** starts as **Rec Quantize** was set. See [Mute and solo](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/basics.md#mute-and-solo).\n\n## New\n\n- **Flatten a pad.** On a kit, **SHIFT** + **B1** (**FLATTEN**) on the pad's own chain page plays the last pad hit once at full velocity and saves the sound as a new sample in `Samples/Flattened`, with its layers, tune, warp, envelopes, filter, Cloud and its own effects. The new sample goes on the same pad and the chain is emptied, which frees its four slots and the CPU they took. Volume, pan, sends and output stay as they were. A looping pad keeps looping. **SHIFT** + **B1** again cancels; undo puts the pad back. See [Flatten a pad](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/mixer-and-effects.md#flatten-a-pad).\n\nEarlier changes are in the [0.10.3](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.3) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.10.3",
+        "name": "Melodee 0.10.3",
+        "prerelease": false,
+        "published_at": "2026-11-28T15:51:28Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.3",
+        "body": "Melodee 0.10.3 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.2:** copy `Melodee-MPC-Sample-v0.10.3.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.3?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## New\n\n- **Plug-ins reload by themselves.** Copy a new build of a plug-in over its file on the card (from the web page, over card access, or any other way) and a moment after the copy ends Melodee opens it again on every track that uses it, with the sound it had. The header shows **Reloaded** and the plug-in's name. Melodee looks only at the plug-in's own file: after changing the folders beside it, pick it again with **SAMPLE SELECT**. See [Plug-ins](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/plug-ins.md#what-runs).\n- **For plug-in makers: CLAP `request_restart`.** A CLAP plug-in that calls it is opened again with its state, from a fresh copy of its library, so it reads the files beside it again. [Melodee Modules](https://github.com/keremimo/melodee-modules) uses it to pick up module and SysEx files added to its folders.\n\n## Fixed\n\n- **A MIDI keyboard on 16 Levels plays an instrument pad with its TUNE** (#43). C4 (key 60) plays the pad as its pads play it. In **Zones** the keyboard plays the instrument at its real pitch, as the pads do. See [Sampled instruments](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#sampled-instruments).\n\nEarlier changes are in the [0.10.2](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.2) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.10.2",
         "name": "Melodee 0.10.2",
@@ -2378,24 +2405,6 @@
         "published_at": "2026-11-28T11:06:04Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.2",
         "body": "Melodee 0.10.2 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.1:** copy `Melodee-MPC-Sample-v0.10.2.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.2?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## New\n\n- **Sequence colour from the Menu.** On Sequences, hold the encoder to open the Menu and push **COLOUR** (on Patterns: **SEQUENCE COLOUR**). The pads light in the 16 colours. Press a pad or turn the encoder to pick one for the sequence in hand. **B3** (**DONE**) keeps it as one undo step, **B1** (**BACK**) keeps the colour it had, **B2** (**NONE**) takes the colour away. See [Sequences page](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#sequences-page).\n\n## Licence\n\n- **NOTICE**: Melodee's additional terms under section 7 of the AGPL: author attribution, origin, and the names and logos. It is in the repository and in the zip's `licenses` folder. Each source file of Melodee's own carries its copyright line.\n\nEarlier changes are in the [0.10.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.1) and [0.10.0](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.0) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.10.1",
-        "name": "Melodee 0.10.1",
-        "prerelease": false,
-        "published_at": "2026-11-28T09:28:35Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.1",
-        "body": "Melodee 0.10.1 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.0:** copy `Melodee-MPC-Sample-v0.10.1.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.1?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Fixed\n\n- **USB-C audio from a computer or phone at 44.1 kHz** (#74). With the MPC at 44.1 kHz, part of what a Mac or an iPhone played into the MPC could arrive as short bursts of silence: in a take, on a sampled pad and while monitoring, on some starts and not others. Melodee now starts its USB-C stream back to the computer as soon as the computer starts playing, so the computer keeps time with the MPC from the start.\n\n## New\n\n- **Record into the song on an audio track.** On Song, select an audio track's lane, move the cursor to the bar to start on, press **SEQ RECORD**, then **PLAY**. The track's input records into a new clip at the cursor, which grows a bar at a time. **SEQ RECORD** again or **STOP** ends it. **SHIFT** + **−** takes back the clip and the take together. See [Record into the song](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/song.md#audio-tracks).\n\nEverything new in 0.10.0 is in its [release notes](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.0) and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.10.0",
-        "name": "Melodee 0.10.0",
-        "prerelease": false,
-        "published_at": "2026-11-28T06:57:33Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.0",
-        "body": "Melodee 0.10.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.9.1:** copy `Melodee-MPC-Sample-v0.10.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were. In 0.9.1 and earlier, a track colour you picked shows as the colour of the track's place, and a pad whose layers follow a CC plays as **Random hold**.\n\n## Changed: read this first\n\n- **Mutes land on the grid** (#40). While a pattern plays with **Rec Quantize** on (**SHIFT** + **Pad 10**, on by default), a mute or solo waits for the next step of the pattern's **Q**. The pad blinks until then. Press it again before that to call it off. Turn **Rec Quantize** off for mutes at once.\n- **SFZ regions follow their controller** (#66). Regions chosen by a controller (`locc`, `hicc`), such as a hi-hat's on CC 4, now switch as the controller moves. Before, only the region at the controller's starting value played. Regions started by a controller move (`on_locc`) are left out.\n- **ERASE on Song with a loop range** takes the range's bars out (see Song below). Turn the loop off to delete one clip.\n- **Song's patterns are named A1 to H16**, as on the pads, and **K2** steps through the track's patterns that hold notes and the next empty one.\n- **A plug-in with its own screen opens on PANEL**, the first page under **B1**.\n- **Time Correct's B2 is GROOVE.** Hold **B2** and press a pad to take the groove from that pattern (**PAD BANK** for the next bank, **−** / **+** for another track's patterns). **ALL** moved to **SHIFT** + **B2**. The pads play the track's sounds. See [Time Correct](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#time-correct).\n\n## New\n\n### Sequencer\n\n- **SEQ + pad for sequences** (#50): in Settings > **SEQ**, set **Seq + pad** to **Sequences**. **SEQ** + pad then launches a sequence and **SEQ** + **SHIFT** + pad a pattern.\n- **Time Correct APPLY** (#55): **B1** (**APPLY**) moves the notes to where Time Correct plays them, with the velocities you hear, and sets Time Correct back to off. Roll and Step Edit then show the notes on the grid. One undo step.\n\n### Song (#60)\n\n- **All tracks**: **PAD BANK** shows the 16 tracks at once. Press it again for the selected track's lanes.\n- **Loop range**: press **LOOP** at the first bar, move the cursor and press **LOOP** at the last bar, over clips or empty time. Press it twice on a clip without moving to loop that clip. With a loop on, a press turns it off.\n- **Copy, paste and take out sections**: with a loop range, **SHIFT** + **ERASE** copies its bars, and Push pastes them at the cursor. What is there moves on to make room; push again for another copy after it. **ERASE** takes the range's bars out and closes the gap. With all tracks shown, this works on every track and moves markers and tempo points too.\n\n### Kits and instruments\n\n- **Layers chosen by a MIDI CC** (#66): on **LAYERS**, **SHIFT** + **K1** past **Random hold** is **CC 1** to **CC 127**. **K2** / **K3** set the controller values that play each layer, for a hi-hat pedal on CC 4: closed, quarter, half and open. With **SEQ RECORD** on, the controller is recorded as a **CC** lane on Motion.\n- **MPC 3 drum kits** (#62): `.xtd` kits from MPC 3 expansions show in the browser with a pads icon and load with **LOAD KIT**, their shared samples and slices included.\n- **Track colour** (#69): on the mixer, hold the encoder for the Menu and push **TRACK COLOUR**. The pads light in the 16 colours: press one, or turn the encoder. **B3** (**DONE**) keeps it, **B1** (**BACK**) goes back, **B2** (**DEFAULT**) gives the track the colour of its place. The track's patterns, Song clips, pads and fader light take it.\n- **Progression folders** (#65): 16 Levels **FILE** shows the progressions one folder at a time. **B3** (**OPEN**) or Push opens a folder, **B1** (**BACK**) goes up. Subfolders of `Melodee/Progressions` and `Progressions` are read four deep.\n- **Preview level** (#39): in the sample browser, the fader sets the preview level, also of the file playing. Melodee keeps it when you restart.\n\n### MIDI\n\n- **Start and stop from a foot pedal** (#7): in MIDI Config, learn a pedal as **Remote play CC**. A press plays, the next stops. **Remote record CC** does what **SEQ RECORD** does.\n- **Program changes to plug-ins**: **Receive program change** set to **Plug-in** loads that preset into the plug-in of the track the message reaches, with Bank Select for more than 128. **Send program change** sends a preset you pick on a plug-in track to the track's MIDI channel.\n- **Remote preset CC**: learn a controller knob to step the selected track's presets. Push on a Remote CC row learns it.\n\n### Screen\n\n- **Screensaver** (#49): in Settings > **SCREEN**, after 1, 2, 5, 10 or 30 minutes at rest, the Melodee logo bounces around the screen and the backlight dims. Off by default.\n\n## Fixed\n\n- **A project from another card** (#72): a project, bank or settings file copied to a new card finds its samples and plug-ins at the same place on the new card.\n- **MIDI clock tempo**: the tempo shown and played no longer flickers between two values while following MIDI clock. Changing the tempo while the clock leads shows **Tempo locked to MIDI sync**.\n- **MIDI Learn**: a knob learned after a wait that ran out is no longer taken early, and a control just learned does nothing until it rests.\n- **Time Correct** draws each note where it plays, with the groove and humanize too. **SWING** shows dim at 0 % strength, where it does nothing, and **ERASE** + a knob sets a value back to its default. **−** / **+** step the pattern. Before, the groove row read 1–16 in every bank and **PAD BANK** did nothing on the page.\n- **Song**: played from a bar after the loop range, the song plays on to its end and stops. A Song clip longer than 128 bars keeps its length when the project opens again.\n\nAll changes are in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
         "truncated": false
       }
     ],
@@ -2666,11 +2675,11 @@
   },
   "open-mpc/mpc-vst-plugins": {
     "stars": 225,
-    "forks": 106,
+    "forks": 107,
     "pushed_at": "2026-11-27T12:15:01Z",
     "last_commit_at": "2026-11-27T11:08:24Z",
     "contributors": 85,
-    "open_issues": 19,
+    "open_issues": 20,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -2790,8 +2799,8 @@
   "orrpunk-art/virtual-mpc-sample": {
     "stars": 32,
     "forks": 5,
-    "pushed_at": "2026-11-28T01:25:14Z",
-    "last_commit_at": "2026-11-28T01:25:14Z",
+    "pushed_at": "2026-11-28T16:59:05Z",
+    "last_commit_at": "2026-11-28T16:59:03Z",
     "contributors": 2,
     "open_issues": 2,
     "license": "MIT",
@@ -2805,8 +2814,8 @@
   "pxcm/SampleBoot": {
     "stars": 36,
     "forks": 2,
-    "pushed_at": "2026-11-24T21:33:13Z",
-    "last_commit_at": "2026-11-24T21:33:11Z",
+    "pushed_at": "2026-11-28T19:51:43Z",
+    "last_commit_at": "2026-11-28T19:51:41Z",
     "contributors": 1,
     "open_issues": 4,
     "license": null,
@@ -2814,10 +2823,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.0.3",
-      "published_at": "2026-11-24T00:38:02Z"
+      "tag": "v1.0.4",
+      "published_at": "2026-11-28T19:43:19Z"
     },
     "releases": [
+      {
+        "tag": "v1.0.4",
+        "name": "SampleBoot 1.0.4",
+        "prerelease": false,
+        "published_at": "2026-11-28T19:43:19Z",
+        "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.4",
+        "body": "**SampleBoot 1.0.4: one card, every OS, on firmware 1.3 and 1.4.**\r\n\r\n### Added\r\n- **Stock firmware 1.4.0.8.** The same card now works on 1.3.0.12 and on 1.4.0.8. From 1.4, the MPC no longer starts the card's `autorun` folder by itself: it starts only an `autorun.sh` at the top of the card, with **Developer Mode** on, and asks first. The release now includes that file; it starts SampleBoot. Firmware 1.3.0.12 ignores it.\r\n- 1.4.0.8 in the firmware list, so the menu and the log show its version.\r\n- Systems built on sample-base (Melodee 0.8 and later) start from SampleBoot on 1.4 too: SampleBoot tells them the start was asked for.\r\n\r\n### Changed\r\n- The compatibility list shows which versions work on each firmware. Newly tested on 1.3.0.12: Melodee 0.10.3, MPC Simple 1.0 Beta 11, MPC 600 S v2.0K, Am MOD r31a, Rhythmer OS 0.3.0 and DFOS V.0.1.105.\r\n\r\n### Firmware 1.4 in short\r\n1. On the MPC, hold **SHIFT** and press **Pad 8** (MIDI Config). Under **Dev Enhancements (Beta)**, turn **Developer Mode** on. Note that the MPC records permanently that Developer Mode was turned on.\r\n2. Copy SampleBoot's `autorun` folder **and** `autorun.sh` to the top of the card.\r\n3. Put the card in and choose **Yes** when the MPC asks to run the card's script. If it asks again later, choose **No**.\r\n\r\nSystems that change the stock app of 1.3.0.12, such as SampQOL OS and Am MOD, don't run on 1.4 yet. If you use them, stay on 1.3.0.12 for now.\r\n\r\n### Tested in an emulator\r\nFirmware 1.4 support was tested in the [Virtual MPC Sample](https://github.com/orrpunk-art/virtual-mpc-sample) emulator, not yet on a real MPC: many thanks to its author, @orrpunk-art! In the emulator, systems built on sample-base (Melodee, Rhythmer OS) stop when they look for the MPC's audio card, which the emulator doesn't have. If you try SampleBoot on a real MPC with firmware 1.4, please tell us how it goes.\r\n\r\n### Update\r\nCopy the new `autorun` folder and `autorun.sh` to the top of your card. Keep your `sampleboot.conf` and your `mods/` folder as they are.",
+        "truncated": false
+      },
       {
         "tag": "v1.0.3",
         "name": "SampleBoot 1.0.3",
@@ -2834,15 +2852,6 @@
         "published_at": "2026-11-17T21:51:26Z",
         "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.2",
         "body": "One card, every OS: a boot selector for the Akai MPC Sample. Website: https://sampleboot.com\r\n\r\n## Added\r\n\r\n- **`sampleboot.inplace`.** An empty file with this name in a system's folder makes SampleBoot run it from `autorun/` itself, as if it were alone on the card. For systems that take \"the folder above their own\" for the card. **MPCTRACKER 0.1.0 needs it**: without it, its file browser stays inside `autorun/mods/` and it looks for its songs and samples there.\r\n- **Boot history.** `autorun/sampleboot/boot-history.log` keeps the logs of the last 10 boots, each headed by its date, to compare tests. `BOOT_HISTORY` in `sampleboot.conf` sets how many (0 = none).\r\n- **[Notes for OS authors](https://github.com/pxcm/SampleBoot/blob/main/docs/OS-AUTHORS.md):** how to make a system that runs from SampleBoot exactly as it runs on its own.\r\n\r\n## Fixed\r\n\r\n- The last line of `last-boot.log` could be missing when the card was read from a computer through SD card access without a restart. It is now written to the card at once.\r\n\r\n## Works with\r\n\r\nFirmware 1.3.0 (1.3.0.12) with SampQOL OS 0.1.4.7 to 0.3.0, Melodee 0.1.0 to 0.3.0, MPC Simple 1.0 Beta 1 to Beta 3 and MPCTRACKER 0.1.0 (tested), ODDFORM 1.2.0 beta (reported by a user). See the [list](https://github.com/pxcm/SampleBoot#works-with).\r\n\r\n## Updating\r\n\r\nCopy the `autorun` folder from the zip over the one on your card (your systems in `autorun/mods/` stay), or run `tools/add_mod.py` with your card's path to keep your settings too. A `sampleboot.conf` from 1.0.x works as it is.\r\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.0.1",
-        "name": "SampleBoot 1.0.1",
-        "prerelease": false,
-        "published_at": "2026-11-16T20:09:03Z",
-        "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.1",
-        "body": "One card, every OS: a boot selector for the Akai MPC Sample.\r\n\r\n## Fixed\r\n\r\n- **SampQOL OS 0.3.0's 16 USB audio outputs now work when SampQOL is started from SampleBoot.** SampQOL keeps its settings in `mpcqol.conf` at the card root, but its start script reads them from the folder above its own, which under SampleBoot is `autorun/mods/`. SampleBoot now shows the card root's `mpcqol.conf` in `autorun/mods/` too (a bind mount of that one file, until power-off), so SampQOL reads its real settings. The first time, a copy of the file is left in `autorun/mods/`: that's expected.\r\n\r\n## Added\r\n\r\n- `ROOT_FILES` setting in `sampleboot.conf`: the settings files to show in `autorun/mods/` this way. Default `\"mpcqol.conf\"`.\r\n\r\n## Tested\r\n\r\nFirmware 1.3.0 (1.3.0.12) with Melodee 0.1.0 to 0.3.0, SampQOL OS 0.1.4.7 to 0.3.0 and MPC Simple 1.0 Beta 1 and Beta 2.\r\n\r\n## Updating from 1.0.0\r\n\r\nCopy the `autorun` folder from the zip over the one on your card (your systems in `autorun/mods/` stay), or run `tools/add_mod.py` with your card's path to keep your settings. A `sampleboot.conf` from 1.0.0 works as it is: the default applies.\r\n\r\nThanks to the user who reported the missing USB outputs!",
         "truncated": false
       }
     ],
@@ -3012,12 +3021,12 @@
     "archived": false
   },
   "snarebes/SampQOL-OS": {
-    "stars": 136,
+    "stars": 138,
     "forks": 10,
     "pushed_at": "2026-11-27T23:40:39Z",
     "last_commit_at": "2026-11-27T23:40:39Z",
     "contributors": 1,
-    "open_issues": 40,
+    "open_issues": 32,
     "license": null,
     "description": "SampQOL OS: a free SD-card mod for the Akai MPC Sample (firmware 1.3.0)",
     "default_branch": "main",
