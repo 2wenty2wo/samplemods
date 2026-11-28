@@ -9,7 +9,7 @@ import { base } from '$app/paths';
 	} from '$lib/categories.js';
 	import { assetUrl } from '$lib/media.js';
 
-	/** @typedef {{ checked_by: string, versions: string, notes: string }} CompatRow */
+	/** @typedef {{ checked_by: string, versions: string, notes: string, status?: string, versions_1_4?: string }} CompatRow */
 
 	/** @type {{
 	 *   mod: any,
@@ -114,10 +114,13 @@ import { base } from '$app/paths';
 								</div>
 								{#if row}
 									<span class="compat-version">
-										{#if row.checked_by === 'Tested'}
+										{#if row.checked_by === 'Tested' && !['Not yet', '–'].includes(row.status ?? '')}
 											<CheckIcon />{row.versions}
 										{:else}
 											{[row.checked_by, row.versions].filter(Boolean).join(' ')}
+										{/if}
+										{#if row.versions_1_4}
+											<span>· 1.4: {row.versions_1_4}</span>
 										{/if}
 									</span>
 								{/if}

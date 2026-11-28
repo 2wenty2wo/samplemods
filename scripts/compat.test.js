@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { updateCompat } from './compat.js';
+import { readCompat, updateCompat } from './compat.js';
 
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'samplemods-compat-'));
 const readmeDir = path.join(fixture, 'readme');
@@ -13,6 +13,7 @@ const entries = [
 	{ id: 'engine-ports', record: { name: 'Engine Ports', website: 'https://jazzyrhythmer.github.io/mpc-sample/' } },
 	{ id: 'rhythmer-os', record: { name: 'RHYTHMER OS', website: 'http://jazzyrhythmer.github.io/mpc-sample' } },
 	{ id: 'mpc-600-s', record: { repo: 'LA-2500/MPC-600-S' } },
+	{ id: 'dfos', record: { name: 'DFOS', website: 'https://getdfos.com/' } },
 	{ id: 'melodee-sample', record: { name: 'Melodee', repo: 'keremimo/melodee-sample' } },
 	{ id: 'mpc-simple', record: { name: 'MPC Simple', website: 'https://mpcsimple.com/' } }
 ];
@@ -31,6 +32,19 @@ const samplebootTable = [
 	'## Other systems',
 	header,
 	'| MPC 600 S | older | Works | Tested | | [GitHub](https://github.com/la-2500/mpc-600-s) |'
+].join('\n');
+
+const matrixHeader = '| System | Firmware 1.3.0.12 | Firmware 1.4.0.8 | Checked by | Notes | From |\n|---|---|---|---|---|---|';
+const samplebootMatrix = [
+	'## Works with',
+	'',
+	matrixHeader,
+	'| Stock firmware | ✓ | ✓ | Tested | On 1.4, checked in the emulator | Akai Professional |',
+	'| Melodee | 0.1.0 – 0.10.3 | – | Tested | Replace its folder | [GitHub](https://github.com/keremimo/melodee-sample) |',
+	'| DFOS | V.0.1.105 | – | Tested | | – |',
+	'| MPC 600 S | v1.7b – v2.0K | Not yet | Tested | | [GitHub](https://github.com/la-2500/mpc-600-s) |',
+	'| Rhythmer OS | Not yet | 0.3.0 | User report | | [Site](https://jazzyrhythmer.github.io/mpc-sample/) |',
+	'| MPC Simple | – | ✓ | Tested | | [Site](https://mpcsimple.com/) |'
 ].join('\n');
 
 function mpselectorTable(akaiVersion) {
@@ -110,7 +124,45 @@ try {
 	assert.deepEqual(data.sampleboot, expectedSampleboot, 'heading-version change must not rewrite SampleBoot');
 	assert.deepEqual(Object.keys(data.mpselector.entries), ['melodee-sample', 'mpc-simple', 'rhythmer-os']);
 
-	console.log('Compatibility checks passed: SampleBoot matching, MP Selector /releases + heading change, no-op writes and snapshot preservation.');
+	fs.writeFileSync(samplebootReadme, samplebootMatrix);
+	updateCompat(fixture, entries, new Date('2026-11-29T12:00:00Z'));
+	const updated = readCompat(fixture).sampleboot;
+	assert.equal(updated.updated, '2026-11-29');
+	assert.deepEqual(updated.entries, {
+		'melodee-sample': { versions: '0.1.0 – 0.10.3', status: 'Works', checked_by: 'Tested', notes: 'Replace its folder' },
+		'dfos': { versions: 'V.0.1.105', status: 'Works', checked_by: 'Tested', notes: '' },
+		'mpc-600-s': { versions: 'v1.7b – v2.0K', status: 'Works', checked_by: 'Tested', notes: '' },
+		'rhythmer-os': { versions: 'Not yet', status: 'Not yet', checked_by: 'User report', notes: '', versions_1_4: '0.3.0' },
+		'mpc-simple': { versions: '–', status: '–', checked_by: 'Tested', notes: '', versions_1_4: '✓' }
+	});
+	assert.deepEqual(updated.stock, { versions: '✓', status: 'Works', checked_by: 'Tested', notes: 'On 1.4, checked in the emulator', versions_1_4: '✓' });
+
+	const matrixSnapshot = fs.readFileSync(output, 'utf8');
+	fs.utimesSync(output, 1000000, 1000000);
+	updateCompat(fixture, entries, new Date('2026-11-30T12:00:00Z'));
+	assert.equal(fs.statSync(output).mtimeMs, 1000000000, 'unchanged matrix does not rewrite the file');
+	warnings.length = 0;
+	console.warn = (message) => warnings.push(message);
+	try {
+		fs.writeFileSync(samplebootReadme, samplebootMatrix.replace('Firmware 1.4.0.8', 'Other firmware'));
+		fs.writeFileSync(mpselectorReadme, mpselectorTable('1.5.0.0').replace('| Firmware | Version |', '| System | Build |'));
+		updateCompat(fixture, entries);
+	} finally {
+		console.warn = warn;
+	}
+	assert.deepEqual(warnings, [
+		'::warning::compat sampleboot: table headers changed (System | Firmware 1.3.0.12 | Other firmware | Checked by | Notes | From)',
+		'::warning::compat mpselector: table headers changed (System | Build)'
+	]);
+	assert.equal(fs.readFileSync(output, 'utf8'), matrixSnapshot);
+	assert.equal(fs.statSync(output).mtimeMs, 1000000000, 'unknown headers do not rewrite the file');
+
+	fs.writeFileSync(samplebootReadme, samplebootTable);
+	fs.writeFileSync(mpselectorReadme, mpselectorTable('1.5.0.0'));
+	updateCompat(fixture, entries, new Date('2026-12-01T12:00:00Z'));
+	assert.deepEqual(readCompat(fixture).sampleboot, { ...expectedSampleboot, updated: '2026-12-01' });
+
+	console.log('Compatibility checks passed: both SampleBoot layouts, MP Selector, no-op writes and snapshot preservation.');
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });
 }
