@@ -57,6 +57,34 @@ assert.deepEqual(
 	'without github snapshots a rename still looks missing'
 );
 
+// Firmware fork only linked from another entry's downloads[] — already covered, no draft.
+const downloadCovered = [
+	{ nameWithOwner: 'ZootedandRebooted/GRIDZILLA-1.4', description: '🟢 READY TO DOWNLOAD', stargazerCount: 3 }
+];
+const downloadCatalog = [{
+	repo: 'ZootedandRebooted/GRIDZILLA',
+	downloads: [
+		{ label: 'Download for firmware 1.3', url: 'https://github.com/ZootedandRebooted/GRIDZILLA/releases/latest' },
+		{ label: 'Download for firmware 1.4.0.8', url: 'https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest' }
+	]
+}];
+assert.deepEqual(
+	compareRepositories(downloadCovered, downloadCatalog),
+	{ missing: [], extra: [] },
+	'starred repo linked only via downloads[] is not missing'
+);
+
+assert.equal(
+	guessName({ full_name: 'ZootedandRebooted/GRIDZILLA-1.4', description: '🟢 READY TO DOWNLOAD: firmware 1.4 build' }, '# GRIDZILLA — FIRMWARE 1.4').name,
+	'GRIDZILLA — FIRMWARE 1.4',
+	'emoji/status description prefix falls back to README H1'
+);
+assert.equal(
+	guessName({ full_name: 'owner/ready-pack', description: 'READY TO DOWNLOAD — something' }).name,
+	'Ready Pack',
+	'status prefix without README falls back to repo name'
+);
+
 const body = formatIssueBody(result, 'https://github.com/stars/owner/lists/mods');
 assert.match(body, /- \[ \] \[Owner\/New\]\(https:\/\/github.com\/Owner\/New\): New \\\*\\\*tool\\\*\\\* · ★12/);
 assert.match(body, /In catalog but not in star list/);
