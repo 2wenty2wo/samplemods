@@ -38,13 +38,14 @@ globalThis.fetch = async (url, { headers }) => {
   if (url.endsWith('/readme')) return reply({ encoding: 'base64', path: 'docs/README.md', content: Buffer.from('# A\\r\\nREADME').toString('base64') }, absent || process.env.NO_README ? 404 : 200);
   if (url.includes('/contributors?')) return reply(absent ? [] : [{ login: 'one' }], absent ? 204 : 200, absent ? {} : { link: '<https://api.github.com/repos/owner/a/contributors?anon=true&per_page=1&page=7>; rel="last"' });
   if (url.includes('/commits?')) return reply(absent ? {} : [{ commit: { committer: { date: '2026-01-02T00:00:00Z' } } }], absent ? 409 : 200);
-  return reply({ stargazers_count: process.env.GONE_404 ? 99 : 7, forks_count: 2, pushed_at: '2026-01-01T00:00:00Z', open_issues_count: 3, default_branch: 'develop',
+  const name = process.env.RENAME_A && repo === 'a' ? 'owner/a-renamed' : 'owner/' + repo;
+  return reply({ id: repo === 'a' ? 101 : 202, full_name: name, stargazers_count: process.env.GONE_404 ? 99 : 7, forks_count: 2, pushed_at: '2026-01-01T00:00:00Z', open_issues_count: 3, default_branch: 'develop',
     license: url.endsWith('/z') ? null : { spdx_id: 'MIT' }, description: null, archived: false });
 };`;
 function run(extra = {}) {
 	return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(mock)}`,
 		path.join(fixture, 'scripts', 'enrich.js')], {
-		encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'test-token', FAIL_API: '', FAIL_RELEASES_502: '', RATE_LIMIT: '', NO_README: '', EXPECT_PREFIX: '', GONE_404: '', ...extra }
+		encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'test-token', FAIL_API: '', FAIL_RELEASES_502: '', RATE_LIMIT: '', NO_README: '', EXPECT_PREFIX: '', GONE_404: '', RENAME_A: '', ...extra }
 	});
 }
 
@@ -70,6 +71,8 @@ try {
 	assert.equal(fs.readFileSync(goneReadme, 'utf8'), '# A\nREADME');
 	const goneSnapshot = data['owner/gone'];
 	assert.ok(!fs.existsSync(path.join(fixture, 'data/readme/external.md')));
+	assert.equal(data['owner/a'].full_name, 'owner/a');
+	assert.equal(data['owner/a'].database_id, 101);
 	assert.equal(data['owner/a'].contributors, 7);
 	assert.equal(data['owner/a'].open_issues, 3);
 	assert.equal(data['owner/a'].last_commit_at, '2026-01-02T00:00:00Z');
@@ -147,6 +150,14 @@ try {
 	assert.equal(removed.status, 0, removed.stderr);
 	assert.ok(!fs.existsSync(readme), 'removed upstream README must not remain stale');
 
+	const renamed = run({ RENAME_A: '1' });
+	assert.equal(renamed.status, 0, renamed.stderr || renamed.stdout);
+	assert.match(
+		`${renamed.stdout}\n${renamed.stderr}`,
+		/::warning::a: repo renamed to owner\/a-renamed; update repo:/
+	);
+	assert.equal(JSON.parse(fs.readFileSync(output, 'utf8'))['owner/a'].full_name, 'owner/a-renamed');
+
 	fs.mkdirSync(path.join(fixture, 'data', 'tools', 'a-boot'), { recursive: true });
 	fs.writeFileSync(path.join(fixture, 'data', 'mods', 'a', 'mod.yaml'), 'repo: owner/a\nrelease_prefix: v\n');
 	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\n');
@@ -156,7 +167,7 @@ try {
 	assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(output, 'utf8'))), ['owner/a', 'owner/gone', 'owner/z'], 'shared repo fetched once');
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME');
 	assert.ok(!fs.existsSync(path.join(fixture, 'data/readme/a-boot.md')), 'about.md entries skip README mirroring');
-	console.log('Enrichment checks passed: README/release caches, stats, auth, no-op writes, rate limits, 5xx retention, failure preservation, shared-repo prefix fetch and about.md skip.');
+	console.log('Enrichment checks passed: README/release caches, stats, auth, no-op writes, rate limits, 5xx retention, failure preservation, rename warning, shared-repo prefix fetch and about.md skip.');
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });
 }

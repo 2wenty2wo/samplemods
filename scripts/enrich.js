@@ -87,7 +87,10 @@ for (const repo of repos) {
 			if (readme.data.encoding !== 'base64') throw new Error(`GitHub ${repo}/readme: expected base64 content`);
 			readmes.set(repo, Buffer.from(readme.data.content, 'base64').toString('utf8').replace(/\r\n/g, '\n'));
 		}
+		const fullName = metadata.full_name ?? repo;
 		github[repo] = {
+			full_name: fullName,
+			database_id: metadata.id ?? null,
 			stars: metadata.stargazers_count,
 			forks: metadata.forks_count,
 			pushed_at: metadata.pushed_at,
@@ -109,6 +112,13 @@ for (const repo of repos) {
 			}),
 			archived: metadata.archived
 		};
+		if (fullName.toLowerCase() !== repo.toLowerCase()) {
+			for (const { id, record } of entries) {
+				if (record.repo === repo) {
+					console.warn(`::warning::${id}: repo renamed to ${fullName}; update repo:`);
+				}
+			}
+		}
 		console.log(`Fetched ${repo}.`);
 	} catch (error) {
 		if (!(error instanceof Error)) throw error;

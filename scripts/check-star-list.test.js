@@ -24,6 +24,39 @@ assert.deepEqual(compareRepositories([], []), { missing: [], extra: [] });
 assert.deepEqual(compareRepositories([{ nameWithOwner: '2wenty2wo/SampleMods' }], []), { missing: [], extra: [] });
 assert.deepEqual(compareRepositories([{ nameWithOwner: 'Owner/Catalog' }], [], 'owner/catalog'), { missing: [], extra: [] });
 assert.deepEqual(compareRepositories([starred[0], starred[0]], [catalog[0]]), { missing: [], extra: [] });
+
+// Renamed upstream: catalog still has the old nameWithOwner, github.json has canonical full_name.
+const renamedStarred = [
+	{ nameWithOwner: 'hdslave/hdslave-Synths-and-Drum-Machines', description: 'pack', stargazerCount: 5, databaseId: 1466411311 }
+];
+const renamedCatalog = [{ repo: 'hdslave/hdslave-MPCSample-Synths-and-Drum-Machines' }];
+const renamedGithub = {
+	'hdslave/hdslave-MPCSample-Synths-and-Drum-Machines': {
+		full_name: 'hdslave/hdslave-Synths-and-Drum-Machines',
+		database_id: 1466411311
+	}
+};
+assert.deepEqual(
+	compareRepositories(renamedStarred, renamedCatalog, '2wenty2wo/samplemods', renamedGithub),
+	{ missing: [], extra: [] },
+	'star list new name matches catalog via snapshot full_name'
+);
+assert.deepEqual(
+	compareRepositories(
+		[{ nameWithOwner: 'other/name', description: 'x', stargazerCount: 1, databaseId: 1466411311 }],
+		renamedCatalog,
+		'2wenty2wo/samplemods',
+		renamedGithub
+	),
+	{ missing: [], extra: [] },
+	'star list databaseId matches catalog snapshot database_id'
+);
+assert.deepEqual(
+	compareRepositories(renamedStarred, renamedCatalog),
+	{ missing: renamedStarred, extra: renamedCatalog },
+	'without github snapshots a rename still looks missing'
+);
+
 const body = formatIssueBody(result, 'https://github.com/stars/owner/lists/mods');
 assert.match(body, /- \[ \] \[Owner\/New\]\(https:\/\/github.com\/Owner\/New\): New \\\*\\\*tool\\\*\\\* · ★12/);
 assert.match(body, /In catalog but not in star list/);

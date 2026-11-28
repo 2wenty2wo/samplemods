@@ -3,7 +3,7 @@ description: >-
   Eleven CLAP instruments and effects for Melodee and hdslaveOS: Anvil, TB-MPC-3-P-0, Psychic,
   Necronomicon, MoonBass, Foundry, Machine, Mystik, Nexus, Reverie and Cortex Filter. Not yet tested
   on physical MPC hardware.
-repo: hdslave/hdslave-MPCSample-Synths-and-Drum-Machines
+repo: hdslave/hdslave-Synths-and-Drum-Machines
 author: hdslave
 tags:
   - clap

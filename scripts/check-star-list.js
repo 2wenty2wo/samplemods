@@ -199,14 +199,61 @@ export function createCatalogPullRequest(token, repository, { branch, title, bod
 	} finally { fs.unlinkSync(bodyFile); }
 }
 
-export function compareRepositories(starred, catalog, catalogRepo = '2wenty2wo/samplemods') {
-	const list = new Map(starred.filter((repo) => repo.nameWithOwner).map((repo) => [repo.nameWithOwner.toLowerCase(), repo]));
-	const entries = new Map(catalog.filter((mod) => mod.repo).map((mod) => [mod.repo.toLowerCase(), mod]));
+/**
+ * @param {Array<{ nameWithOwner?: string, databaseId?: number | null }>} starred
+ * @param {Array<{ repo?: string }>} catalog
+ * @param {string} [catalogRepo]
+ * @param {Record<string, { full_name?: string, database_id?: number | null }>} [github]
+ */
+export function compareRepositories(starred, catalog, catalogRepo = '2wenty2wo/samplemods', github = {}) {
+	const list = new Map(
+		starred.filter((repo) => repo.nameWithOwner).map((repo) => [repo.nameWithOwner.toLowerCase(), repo])
+	);
+	const listIds = new Set(
+		starred
+			.map((repo) => (repo.databaseId == null ? null : Number(repo.databaseId)))
+			.filter((id) => Number.isFinite(id))
+	);
+	const catalogNames = new Set();
+	const catalogIds = new Set();
+	const catalogMods = [];
+	for (const mod of catalog) {
+		if (!mod.repo) continue;
+		catalogMods.push(mod);
+		catalogNames.add(mod.repo.toLowerCase());
+		const snap = github[mod.repo];
+		if (snap?.full_name) catalogNames.add(String(snap.full_name).toLowerCase());
+		if (snap?.database_id != null && Number.isFinite(Number(snap.database_id))) {
+			catalogIds.add(Number(snap.database_id));
+		}
+	}
 	list.delete(catalogRepo.toLowerCase());
-	entries.delete(catalogRepo.toLowerCase());
+	catalogNames.delete(catalogRepo.toLowerCase());
+
+	function inCatalog(repo) {
+		const key = repo.nameWithOwner?.toLowerCase();
+		if (key && catalogNames.has(key)) return true;
+		const id = repo.databaseId == null ? null : Number(repo.databaseId);
+		return id != null && Number.isFinite(id) && catalogIds.has(id);
+	}
+
+	function inStarList(mod) {
+		const key = mod.repo.toLowerCase();
+		if (list.has(key)) return true;
+		const snap = github[mod.repo];
+		if (snap?.full_name && list.has(String(snap.full_name).toLowerCase())) return true;
+		const id = snap?.database_id == null ? null : Number(snap.database_id);
+		return id != null && Number.isFinite(id) && listIds.has(id);
+	}
+
 	return {
-		missing: [...list].filter(([key]) => !entries.has(key)).sort(([a], [b]) => a.localeCompare(b)).map(([, repo]) => repo),
-		extra: [...entries].filter(([key]) => !list.has(key)).sort(([a], [b]) => a.localeCompare(b)).map(([, mod]) => mod)
+		missing: [...list]
+			.filter(([, repo]) => !inCatalog(repo))
+			.sort(([a], [b]) => a.localeCompare(b))
+			.map(([, repo]) => repo),
+		extra: catalogMods
+			.filter((mod) => mod.repo.toLowerCase() !== catalogRepo.toLowerCase() && !inStarList(mod))
+			.sort((a, b) => a.repo.localeCompare(b.repo))
 	};
 }
 
@@ -271,7 +318,7 @@ export async function readStarList(token, user, slug) {
 	do {
 		const data = await query(`query($id: ID!, $after: String) {
 			node(id: $id) { ... on UserList { items(first: 100, after: $after) {
-				nodes { ... on Repository { nameWithOwner description stargazerCount } }
+				nodes { ... on Repository { databaseId nameWithOwner description stargazerCount } }
 				pageInfo { hasNextPage endCursor }
 			} } }
 		}`, { id: list.id, after });
@@ -340,7 +387,14 @@ async function main() {
 	const repository = process.env.GITHUB_REPOSITORY || '2wenty2wo/samplemods';
 	const entries = readEntries();
 	const ids = new Set(entries.map((entry) => entry.id));
-	const result = compareRepositories(await readStarList(token, user, slug), entries.map(({ record }) => record), repository);
+	const githubPath = path.join(root, 'data', 'github.json');
+	const github = fs.existsSync(githubPath) ? JSON.parse(fs.readFileSync(githubPath, 'utf8')) : {};
+	const result = compareRepositories(
+		await readStarList(token, user, slug),
+		entries.map(({ record }) => record),
+		repository,
+		github
+	);
 	console.log(`missing: ${result.missing.length}\nextra: ${result.extra.length}`);
 	for (const mod of result.extra) console.log(`Extra (info only): ${mod.repo}`);
 	const listUrl = `https://github.com/stars/${encodeURIComponent(user)}/lists/${encodeURIComponent(slug)}`;
