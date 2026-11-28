@@ -1,0 +1,12 @@
+name: 🟢 READY TO DOWNLOAD
+description: >-
+  🟢 READY TO DOWNLOAD — GRIDZILLA for MPC Sample firmware 1.4. Automatic startup installer + all
+  nine Henry Skillz effects included. Download below.
+repo: ZootedandRebooted/GRIDZILLA-1.4
+author: ZootedandRebooted
+website: https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
