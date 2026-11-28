@@ -1,0 +1,19 @@
+name: STPZTUBE
+description: >-
+  Valve/tube saturation for a stock MPC Sample on firmware 1.4. Runs as a Knob FX or Input FX
+  (no custom OS): K1 Drive, K2 Char, K3 Mix, with SHIFT for Input and Output.
+author: STPZ LAB
+author_url: https://stpzlab.com
+website: https://store.stpzlab.com/l/stpztube-mpc
+status: experimental
+tags:
+  - effects
+  - vst
+  - tube
+  - saturation
+install: sd-card
+firmware: 1.4.0+ # Store page: "MPC Sample (firmware 1.4.0 or later) A Knob FX, and an Input FX for sampling through the valve. K1 Drive, K2 Char, K3 Mix. Hold SHIFT for Input and Output."
+runs_on: [device]
+audience: [musician]
+price: pay-what-you-want
+source: closed
