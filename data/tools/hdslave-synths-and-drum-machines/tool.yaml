@@ -1,0 +1,16 @@
+name: hdslave Synths & Drum Machines
+description: >-
+  Ten instruments and one stereo effect for MPC Sample, macOS and Windows, with SP-16 editions of
+  Slink, Reverie and Anvil. Interface galleries, downloads and source.
+repo: hdslave/hdslave-Synths-and-Drum-Machines
+author: hdslave
+runs_on:
+  - desktop
+install: desktop
+audience:
+  - musician
+tags:
+  - clap
+  - drum-machine
+  - groovebox
+  - macos
