@@ -10,7 +10,8 @@ import {
 	latestReleasesOnePerEntry,
 	selectNewestCatalogEntries
 } from '../src/lib/latest-releases-strip.js';
-import { computeFirmwareStatus, matchesFirmwareFilter, parseEntryAddedDates } from './build-data.js';
+import { computeFirmwareStatus, parseEntryAddedDates } from './build-data.js';
+import { matchesFirmwareFilter } from '../src/lib/categories.js';
 
 assert.equal(deriveVersionFromTitle('/MPC-Simple-1.0-Beta-3.zip'), '1.0 Beta 3');
 assert.equal(deriveVersionFromTitle('MPC-Simple-1.0-Beta-3.zip'), '1.0 Beta 3');

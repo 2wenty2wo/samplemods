@@ -122,14 +122,6 @@ export function computeFirmwareStatus(input) {
 	};
 }
 
-/** Homepage filter: membership in `firmware_lines`; `none` = no lines. */
-export function matchesFirmwareFilter(mod, firmware) {
-	const lines = Array.isArray(mod?.firmware_lines) ? mod.firmware_lines : [];
-	if (!firmware) return true;
-	if (firmware === 'none') return lines.length === 0;
-	return lines.includes(firmware);
-}
-
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const entries = readEntries();
 const compatFile = readCompat(path.join(root, 'data')) ?? {};

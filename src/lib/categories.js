@@ -113,6 +113,14 @@ export function firmwareFilterGlow(fw) {
 	return FIRMWARE_FILTER_GLOW[fw] ?? '#FF8A1E';
 }
 
+/** Homepage filter: membership in `firmware_lines`; `none` = no lines. */
+export function matchesFirmwareFilter(mod, firmware) {
+	const lines = Array.isArray(mod?.firmware_lines) ? mod.firmware_lines : [];
+	if (!firmware) return true;
+	if (firmware === 'none') return lines.length === 0;
+	return lines.includes(firmware);
+}
+
 /**
  * Resolve a ?fw= query parameter to the canonical firmware filter key.
  * @param {string | null | undefined} param
