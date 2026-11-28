@@ -506,6 +506,66 @@
     ],
     "archived": false
   },
+  "baktagurk/1604-drive": {
+    "full_name": "baktagurk/1604-drive",
+    "database_id": 1475994211,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-11-28T20:55:50Z",
+    "last_commit_at": "2026-11-28T20:55:14Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "1604 Drive: channel overdrive and three-band EQ for Akai MPC Sample.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-11-28T20:55:50Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "1604 Drive v0.1.0",
+        "prerelease": false,
+        "published_at": "2026-11-28T20:55:50Z",
+        "html_url": "https://github.com/baktagurk/1604-drive/releases/tag/v0.1.0",
+        "body": "# 1604 Drive v0.1.0\n\nFirst release for Akai MPC Sample. Stereo CR-1604-inspired line-channel overdrive with Drive / Output / Mix and SHIFT Low / Mid / High.\n\nDownload and unzip `1604-Drive-v0.1.0-MPC-Sample.zip`. Copy the entire extracted plugin folder into `VST2 Plugins` at the root of the microSD card. See the [English user guide](https://github.com/baktagurk/1604-drive/blob/main/docs/1604-Drive-User-Guide.md) for the required settings and a drum-loop starting point. The ZIP also contains the guide for offline use.\n\nVerified with the Akai SDK validator and desktop host tests. Playback was confirmed on a physical MPC Sample; detailed on-device recall and CPU usage have not been measured. `SHA256SUMS.txt` contains the checksum for the ZIP.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "baktagurk/disco-pole": {
+    "full_name": "baktagurk/disco-pole",
+    "database_id": 1476006672,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-11-28T21:13:26Z",
+    "last_commit_at": "2026-11-28T21:13:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Disco Pole: a resonant four-pole Knob FX for Akai MPC Sample.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-11-28T21:13:26Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Disco Pole v0.2.0",
+        "prerelease": false,
+        "published_at": "2026-11-28T21:13:26Z",
+        "html_url": "https://github.com/baktagurk/disco-pole/releases/tag/v0.2.0",
+        "body": "# Disco Pole v0.2.0\n\nResonant four-pole low-pass filter for Akai MPC Sample, with input drive and audio-driven cutoff. Main knobs: Cutoff / Reso / Env Amt. Hold SHIFT for Drive / Env Time / Mod (Off, Follow, or Gate).\n\nDownload and unzip `disco-pole-0.2.0-mpc.zip` from Assets. Copy the entire extracted plugin folder into `VST2 Plugins` at the root of the microSD card. See the [English user guide](https://github.com/baktagurk/disco-pole/blob/main/docs/Disco-Pole-User-Guide.md) for setup and a drum-loop starting point. The ZIP includes a Markdown copy for offline use.\n\nPlayback, knob operation, and reopening a saved project were confirmed on an MPC Sample running firmware 1.4.0. The documentation refresh did not change the plugin binaries. `SHA256SUMS.txt` contains the checksum for the ZIP.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "bmarcinb/SampleScope": {
     "full_name": "bmarcinb/SampleScope",
     "database_id": 1473510551,
@@ -2497,12 +2557,12 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 90,
+    "stars": 91,
     "forks": 16,
     "pushed_at": "2026-11-28T19:55:07Z",
     "last_commit_at": "2026-11-28T19:50:35Z",
     "contributors": 3,
-    "open_issues": 13,
+    "open_issues": 14,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -3195,7 +3255,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 138,
+    "stars": 139,
     "forks": 10,
     "pushed_at": "2026-11-27T23:40:39Z",
     "last_commit_at": "2026-11-27T23:40:39Z",
