@@ -76,12 +76,16 @@ export function parseEntryAddedDates(gitOutput, catalogEntries) {
 }
 
 /**
- * Compute single firmware compatibility tier and chip label from the maker's `firmware` field:
- * - "1.4": `firmware` lists a 1.4 build → "FW 1.4" (or "FW 1.3 / 1.4" when 1.3 is also listed)
- * - "1.3": `firmware` lists 1.3 but not 1.4 → "FW 1.3"
- * - null: anything else or blank → no chip
+ * Compute firmware filter lines, chip status, and chip label from the maker's `firmware` field:
+ * - `firmware_lines`: every major line listed (`'1.3'` and/or `'1.4'`); empty when neither
+ * - `firmware_status`: primary chip tier (`'1.4'` if any 1.4, else `'1.3'`, else null) — chips unchanged
+ * - `firmware_label`: "FW 1.4", "FW 1.3", or "FW 1.3 / 1.4"
  * @param {string | null | undefined | { firmware?: string | null }} input
- * @returns {{ firmware_status: '1.4' | '1.3' | null, firmware_label: string | null }}
+ * @returns {{
+ *   firmware_lines: Array<'1.3' | '1.4'>,
+ *   firmware_status: '1.4' | '1.3' | null,
+ *   firmware_label: string | null
+ * }}
  */
 export function computeFirmwareStatus(input) {
 	const raw = typeof input === 'object' && input !== null ? input.firmware : input;
@@ -90,8 +94,14 @@ export function computeFirmwareStatus(input) {
 	const has14 = builds.some((b) => b.startsWith('1.4.')) || /\b1\.4(?:\.[0-9x]+|\+)/i.test(fw);
 	const has13 = builds.some((b) => b.startsWith('1.3.')) || /\b1\.3(?:\.[0-9x]+|\b)/i.test(fw);
 
+	/** @type {Array<'1.3' | '1.4'>} */
+	const firmware_lines = [];
+	if (has13) firmware_lines.push('1.3');
+	if (has14) firmware_lines.push('1.4');
+
 	if (has14) {
 		return {
+			firmware_lines,
 			firmware_status: '1.4',
 			firmware_label: has13 ? 'FW 1.3 / 1.4' : 'FW 1.4'
 		};
@@ -99,15 +109,25 @@ export function computeFirmwareStatus(input) {
 
 	if (has13) {
 		return {
+			firmware_lines,
 			firmware_status: '1.3',
 			firmware_label: 'FW 1.3'
 		};
 	}
 
 	return {
+		firmware_lines,
 		firmware_status: null,
 		firmware_label: null
 	};
+}
+
+/** Homepage filter: membership in `firmware_lines`; `none` = no lines. */
+export function matchesFirmwareFilter(mod, firmware) {
+	const lines = Array.isArray(mod?.firmware_lines) ? mod.firmware_lines : [];
+	if (!firmware) return true;
+	if (firmware === 'none') return lines.length === 0;
+	return lines.includes(firmware);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

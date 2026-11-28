@@ -78,7 +78,7 @@ export const SECTIONS = Object.keys(SECTION_LABELS);
 /** @type {Record<string, string>} */
 export const FIRMWARE_FILTER_LABELS = {
 	'1.4': '1.4',
-	'1.3': '1.3 only',
+	'1.3': '1.3',
 	none: 'Not stated'
 };
 

@@ -62,7 +62,11 @@
 	const firmwareCounts = Object.fromEntries(
 		FIRMWARE_FILTERS.map((fw) => [
 			fw,
-			mods.filter((m) => (m.firmware_status ?? 'none') === fw).length
+			mods.filter((m) => {
+				const lines = Array.isArray(m.firmware_lines) ? m.firmware_lines : [];
+				if (fw === 'none') return lines.length === 0;
+				return lines.includes(fw);
+			}).length
 		])
 	);
 	const totalAuthors = new Set(mods.map((m) => m.author)).size;
@@ -133,7 +137,12 @@
 		const q = query.trim().toLowerCase();
 		let list = mods.filter((mod) => {
 			if (section && mod.section !== section) return false;
-			if (firmware && (mod.firmware_status ?? 'none') !== firmware) return false;
+			if (firmware) {
+				const lines = Array.isArray(mod.firmware_lines) ? mod.firmware_lines : [];
+				const matches =
+					firmware === 'none' ? lines.length === 0 : lines.includes(firmware);
+				if (!matches) return false;
+			}
 			if (!q) return true;
 			const hay = [
 				mod.name,
