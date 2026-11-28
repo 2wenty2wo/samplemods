@@ -14,7 +14,8 @@
 		sectionSingular,
 		FIRMWARE_FILTERS,
 		firmwareFromParam,
-		firmwareFilterParam
+		firmwareFilterParam,
+		matchesFirmwareFilter
 	} from '$lib/categories.js';
 	import HomeHero from '$lib/components/HomeHero.svelte';
 	import LatestReleasesStrip from '$lib/components/LatestReleasesStrip.svelte';
@@ -62,7 +63,7 @@
 	const firmwareCounts = Object.fromEntries(
 		FIRMWARE_FILTERS.map((fw) => [
 			fw,
-			mods.filter((m) => (m.firmware_status ?? 'none') === fw).length
+			mods.filter((m) => matchesFirmwareFilter(m, fw)).length
 		])
 	);
 	const totalAuthors = new Set(mods.map((m) => m.author)).size;
@@ -133,7 +134,7 @@
 		const q = query.trim().toLowerCase();
 		let list = mods.filter((mod) => {
 			if (section && mod.section !== section) return false;
-			if (firmware && (mod.firmware_status ?? 'none') !== firmware) return false;
+			if (firmware && !matchesFirmwareFilter(mod, firmware)) return false;
 			if (!q) return true;
 			const hay = [
 				mod.name,

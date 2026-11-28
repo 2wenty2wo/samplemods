@@ -78,7 +78,7 @@ export const SECTIONS = Object.keys(SECTION_LABELS);
 /** @type {Record<string, string>} */
 export const FIRMWARE_FILTER_LABELS = {
 	'1.4': '1.4',
-	'1.3': '1.3 only',
+	'1.3': '1.3',
 	none: 'Not stated'
 };
 
@@ -111,6 +111,14 @@ export function firmwareFilterParam(fw) {
 /** @param {string} fw */
 export function firmwareFilterGlow(fw) {
 	return FIRMWARE_FILTER_GLOW[fw] ?? '#FF8A1E';
+}
+
+/** Homepage filter: membership in `firmware_lines`; `none` = no lines. */
+export function matchesFirmwareFilter(mod, firmware) {
+	const lines = Array.isArray(mod?.firmware_lines) ? mod.firmware_lines : [];
+	if (!firmware) return true;
+	if (firmware === 'none') return lines.length === 0;
+	return lines.includes(firmware);
 }
 
 /**
