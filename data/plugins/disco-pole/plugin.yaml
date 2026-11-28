@@ -13,3 +13,4 @@ install: sd-card
 firmware: 1.4.0+ # README: "Requires MPC Sample firmware 1.4.0 or later with Custom Plug-In Support enabled."
 runs_on: [device]
 audience: [musician]
+source: closed # Repo has README/docs and release zips only; no licence or published source.
