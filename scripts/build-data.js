@@ -78,8 +78,8 @@ export function parseEntryAddedDates(gitOutput, catalogEntries) {
 /**
  * Compute firmware filter lines, chip status, and chip label from the maker's `firmware` field:
  * - `firmware_lines`: every major line listed (`'1.3'` and/or `'1.4'`); empty when neither
- * - `firmware_status`: primary chip tier (`'1.4'` if any 1.4, else `'1.3'`, else null) — chips unchanged
- * - `firmware_label`: "FW 1.4", "FW 1.3", or "FW 1.3 / 1.4"
+ * - `firmware_status`: primary chip tier (`'1.4'` if any 1.4, else `'1.3'`, else null)
+ * - `firmware_label`: version lines, with the exact 1.4 build when only one is declared
  * @param {string | null | undefined | { firmware?: string | null }} input
  * @returns {{
  *   firmware_lines: Array<'1.3' | '1.4'>,
@@ -100,10 +100,15 @@ export function computeFirmwareStatus(input) {
 	if (has14) firmware_lines.push('1.4');
 
 	if (has14) {
+		// Parentheses qualify the preceding firmware with maker release details.
+		const declarations = fw.replace(/\([^()]*\)/g, ' ');
+		const versions14 = new Set(declarations.match(/(?<![\w.])1\.4(?:\.(?:\d+|x))*(?![\w.])\+?/gi) ?? []);
+		const [version14] = versions14;
+		const label14 = versions14.size === 1 && /^1\.4\.\d+\.\d+$/.test(version14) ? version14 : '1.4';
 		return {
 			firmware_lines,
 			firmware_status: '1.4',
-			firmware_label: has13 ? 'FW 1.3 / 1.4' : 'FW 1.4'
+			firmware_label: has13 ? `FW 1.3 / ${label14}` : `FW ${label14}`
 		};
 	}
 

@@ -82,18 +82,30 @@ assert.equal(releaseDisplayLabel('GRIDZILLA', null), 'GRIDZILLA');
 // computeFirmwareStatus: lines for filters; status/label for chips; null when neither 1.3 nor 1.4
 {
 	assert.deepEqual(
-		computeFirmwareStatus('1.3.0.12, 1.4.0.8'),
-		{ firmware_lines: ['1.3', '1.4'], firmware_status: '1.4', firmware_label: 'FW 1.3 / 1.4' }
+		computeFirmwareStatus('1.3.0.12, 1.4.0.7 (v0.7.0-tapeworkshop-community.196+)'),
+		{ firmware_lines: ['1.3', '1.4'], firmware_status: '1.4', firmware_label: 'FW 1.3 / 1.4.0.7' }
 	);
 	assert.deepEqual(
 		computeFirmwareStatus('1.3.0.12, 1.4.x (v1.1.4+)'),
 		{ firmware_lines: ['1.3', '1.4'], firmware_status: '1.4', firmware_label: 'FW 1.3 / 1.4' }
 	);
 	assert.deepEqual(
-		computeFirmwareStatus('1.4.0.8'),
-		{ firmware_lines: ['1.4'], firmware_status: '1.4', firmware_label: 'FW 1.4' }
+		computeFirmwareStatus('1.4.0.7'),
+		{ firmware_lines: ['1.4'], firmware_status: '1.4', firmware_label: 'FW 1.4.0.7' }
 	);
-	assert.deepEqual(computeFirmwareStatus('1.4').firmware_lines, ['1.4']);
+	assert.deepEqual(
+		computeFirmwareStatus('1.4.0.8'),
+		{ firmware_lines: ['1.4'], firmware_status: '1.4', firmware_label: 'FW 1.4.0.8' }
+	);
+	assert.equal(computeFirmwareStatus('1.4.0.7, 1.4.0.8').firmware_label, 'FW 1.4');
+	assert.equal(computeFirmwareStatus('1.4.0.7, 1.4.x').firmware_label, 'FW 1.4');
+	assert.equal(computeFirmwareStatus('1.4.0.7 (plugin build 1.4.0.8)').firmware_label, 'FW 1.4.0.7');
+	for (const generic of ['1.4.0+', '1.4.x', '1.4+', '1.4.0', '1.4']) {
+		assert.deepEqual(
+			computeFirmwareStatus(generic),
+			{ firmware_lines: ['1.4'], firmware_status: '1.4', firmware_label: 'FW 1.4' }
+		);
+	}
 	assert.deepEqual(
 		computeFirmwareStatus('1.3.0.12'),
 		{ firmware_lines: ['1.3'], firmware_status: '1.3', firmware_label: 'FW 1.3' }
