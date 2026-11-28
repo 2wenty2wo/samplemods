@@ -91,7 +91,7 @@ export function computeFirmwareStatus(input) {
 	const raw = typeof input === 'object' && input !== null ? input.firmware : input;
 	const fw = typeof raw === 'string' ? raw.trim() : '';
 	const builds = parseListedBuilds(fw);
-	const has14 = builds.some((b) => b.startsWith('1.4.')) || /\b1\.4(?:\.[0-9x]+|\+)/i.test(fw);
+	const has14 = /(?<![\w.])1\.4(?:\.(?:\d+|x))*(?![\w.])/i.test(fw);
 	const has13 = builds.some((b) => b.startsWith('1.3.')) || /\b1\.3(?:\.[0-9x]+|\b)/i.test(fw);
 
 	/** @type {Array<'1.3' | '1.4'>} */
@@ -122,8 +122,20 @@ export function computeFirmwareStatus(input) {
 	};
 }
 
+/** @param {{ section: string, record: { hosts?: string[], firmware?: string }, file: string }} entry */
+export function pluginFirmwareError({ section, record, file }) {
+	if (section !== 'plugins' || (Array.isArray(record.hosts) && record.hosts.length)) return null;
+	if (computeFirmwareStatus(record.firmware).firmware_lines.includes('1.4')) return null;
+	return `${file}: plugins need hosts or MPC Sample 1.4 firmware`;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const entries = readEntries();
+for (const entry of entries) {
+	const error = pluginFirmwareError(entry);
+	if (error) throw new Error(error);
+}
+const entryNames = new Map(entries.map(({ id, record }) => [id, record.name]));
 const compatFile = readCompat(path.join(root, 'data')) ?? {};
 /** @type {Record<string, Record<string, { versions: string, checked_by: string, notes: string, status?: string, versions_1_4?: string }>>} */
 const launcherRows = {};
@@ -247,6 +259,9 @@ const mods = entries.map(({ id, section, dir, record: raw, media }) => {
 		section,
 		...raw,
 		...fwMeta,
+		...(raw.hosts?.length
+			? { host_names: raw.hosts.map((hostId) => entryNames.get(hostId) ?? hostId) }
+			: {}),
 		...(compatIds.length
 			? { compatible: [...new Set([...(raw.compatible ?? []), ...compatIds])] }
 			: {}),

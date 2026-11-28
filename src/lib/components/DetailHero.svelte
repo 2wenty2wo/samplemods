@@ -6,7 +6,10 @@ import { base } from '$app/paths';
 		entryPath,
 		sectionLabel,
 		sectionSingular,
-		sectionSingularLabel
+		sectionSingularLabel,
+		PLUGIN_TYPE_LABELS,
+		pluginType,
+		pluginSupportText
 	} from '$lib/categories.js';
 
 	/** @type {{
@@ -35,6 +38,7 @@ import { base } from '$app/paths';
 		onScreenImageLoad,
 		openLightbox
 	} = $props();
+	const type = $derived(pluginType(mod));
 	const fwClass = $derived(
 		mod.firmware_status === '1.4'
 			? 'fw-1-4'
@@ -107,7 +111,9 @@ import { base } from '$app/paths';
 			<!-- Entry Info & Hardware Action Buttons -->
 			<div class="hero-info-col">
 				<div class="hero-badges">
-					<span class="chip chip-category">{sectionSingularLabel(mod.section)}</span>
+					<span class="chip chip-category">
+						{PLUGIN_TYPE_LABELS[type] ?? sectionSingularLabel(mod.section)}
+					</span>
 					{#if install}
 						<span class="chip chip-install">{install}</span>
 					{/if}
@@ -159,6 +165,9 @@ import { base } from '$app/paths';
 					{/if}
 				</p>
 				<p class="detail-lead">{mod.description}</p>
+				{#if type}
+					<p class="detail-byline">{pluginSupportText(mod)}</p>
+				{/if}
 				{#if mod.status === 'removed'}
 					<p class="detail-removed-note">
 						The author deleted the source repository. Details are as last captured.

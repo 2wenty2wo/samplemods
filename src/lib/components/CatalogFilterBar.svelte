@@ -7,12 +7,14 @@
 		sectionExplainer,
 		FIRMWARE_FILTERS,
 		firmwareFilterLabel,
-		firmwareFilterGlow
+		firmwareFilterGlow,
+		PLUGIN_TYPE_LABELS
 	} from '$lib/categories.js';
 
 	/** @type {{
 	 *   section: string,
 	 *   firmware: string,
+	 *   pluginFilter: string,
 	 *   sort: string,
 	 *   totalMods: number,
 	 *   sectionCounts: Record<string, number>,
@@ -21,11 +23,13 @@
 	 *   query: string,
 	 *   selectSection: (next: string) => void,
 	 *   selectFirmware: (next: string) => void,
+	 *   selectPluginFilter: (next: string) => void,
 	 *   onQueryInput?: (next: string) => void
 	 * }} */
 	let {
 		section,
 		firmware = '',
+		pluginFilter,
 		sort = $bindable('name'),
 		totalMods,
 		sectionCounts,
@@ -34,6 +38,7 @@
 		query = $bindable(''),
 		selectSection,
 		selectFirmware,
+		selectPluginFilter,
 		onQueryInput
 	} = $props();
 
@@ -160,6 +165,19 @@
 			<p class="section-explainer" style="--explainer-accent: {sectionGlow(section)}">
 				{sectionExplainer(section)}
 			</p>
+		{/if}
+		{#if section === 'plugins'}
+			<div class="plugin-filters" role="group" aria-label="Plugin type">
+				{#each Object.entries(PLUGIN_TYPE_LABELS) as [type, label]}
+					<button
+						type="button"
+						class="hw-btn"
+						style="--btn-lit: {sectionGlow('plugins')}"
+						aria-pressed={pluginFilter === type}
+						onclick={() => selectPluginFilter(type)}
+					>{label}</button>
+				{/each}
+			</div>
 		{/if}
 	</div>
 
@@ -402,6 +420,18 @@
 		font-size: 0.86rem;
 		font-weight: 600;
 		color: var(--mpc-silkscreen);
+	}
+
+.plugin-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.15rem;
+	}
+
+.plugin-filters .hw-btn {
+		text-transform: none;
+		letter-spacing: normal;
 	}
 
 .deck-bottom-row {

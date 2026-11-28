@@ -93,6 +93,7 @@ assert.equal(releaseDisplayLabel('GRIDZILLA', null), 'GRIDZILLA');
 		computeFirmwareStatus('1.4.0.8'),
 		{ firmware_lines: ['1.4'], firmware_status: '1.4', firmware_label: 'FW 1.4' }
 	);
+	assert.deepEqual(computeFirmwareStatus('1.4').firmware_lines, ['1.4']);
 	assert.deepEqual(
 		computeFirmwareStatus('1.3.0.12'),
 		{ firmware_lines: ['1.3'], firmware_status: '1.3', firmware_label: 'FW 1.3' }
@@ -210,8 +211,14 @@ try {
 	write('apps/player/app.yaml', playerRecord + 'compatible: [missing-compat]\n');
 	assert.match(validate().stderr, /compatible unknown entry/);
 	write('apps/player/app.yaml', playerRecord);
-	write('plugins/fx/plugin.yaml', 'name: FX\ndescription: Hosted effect\nrepo: owner/fx\nauthor: owner\n');
-	assert.match(validate().stderr, /plugins need hosts \(host app ids\) or firmware \(runs in stock Akai plug-in support\)/);
+	const pluginRecord = 'name: FX\ndescription: Hosted effect\nrepo: owner/fx\nauthor: owner\n';
+	write('plugins/fx/plugin.yaml', pluginRecord);
+	assert.match(validate().stderr, /plugins need hosts or MPC Sample 1\.4 firmware/);
+	write('plugins/fx/plugin.yaml', pluginRecord + 'firmware: 1.3.0.12\n');
+	assert.match(validate().stderr, /plugins need hosts or MPC Sample 1\.4 firmware/);
+	const invalidPluginBuild = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
+	assert.notEqual(invalidPluginBuild.status, 0);
+	assert.match(invalidPluginBuild.stderr, /plugins need hosts or MPC Sample 1\.4 firmware/);
 	write('plugins/fx/plugin.yaml', 'name: FX\ndescription: Hosted effect\nrepo: owner/fx\nauthor: owner\nfirmware: 1.4.0.8\n');
 	assert.equal(validate().status, 0, 'plugin with firmware but no hosts must validate');
 	write('plugins/fx/plugin.yaml', 'name: FX\ndescription: Hosted effect\nrepo: owner/fx\nauthor: owner\nhosts: [missing-host]\n');
@@ -249,6 +256,7 @@ try {
 	assert.deepEqual(output.find((entry) => entry.id === 'host').derived, ['fork']);
 	assert.deepEqual(output.find((entry) => entry.id === 'host').plugins, ['fx']);
 	assert.deepEqual(output.find((entry) => entry.id === 'fx').hosts, ['host']);
+	assert.deepEqual(output.find((entry) => entry.id === 'fx').host_names, ['Host']);
 	assert.equal(output.find((entry) => entry.id === 'player').screenshots[0], 'media/player/screenshots/01-screen.png');
 	assert.equal(fs.readFileSync(path.join(fixture, 'static/media/player/screenshots/01-screen.png'), 'utf8'), 'first image');
 	const player = output.find((entry) => entry.id === 'player');

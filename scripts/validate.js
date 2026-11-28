@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { readEntries } from './catalog.js';
+import { pluginFirmwareError } from './build-data.js';
 import { readCompat } from './compat.js';
 import { watchVersionPattern } from './watch.js';
 
@@ -70,13 +71,10 @@ for (const { id, section, file, dir, record, media } of entries) {
 			}
 		}
 	}
-	if (section === 'plugins') {
-		const hasHosts = Array.isArray(record.hosts) && record.hosts.length > 0;
-		const hasFirmware = Boolean(record.firmware);
-		if (!hasHosts && !hasFirmware) {
-			console.error(`${file}: plugins need hosts (host app ids) or firmware (runs in stock Akai plug-in support)`);
-			failed = true;
-		}
+	const pluginError = pluginFirmwareError({ section, record, file });
+	if (pluginError) {
+		console.error(pluginError);
+		failed = true;
 	}
 	for (const hostId of record.hosts ?? []) {
 		if (!ids.has(hostId) || hostId === id) {

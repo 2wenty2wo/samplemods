@@ -10,6 +10,7 @@ tags:
   - utility
 install: sd-card
 firmware: 1.3.0.12, 1.4.x (v1.1.4+) # tuner-vst-v1.1.4 release notes — "MPC Sample 1.4 Knob FX knobs: the Sample's knobs now control Ref and Mute"
+# The v1.1.4 notes do not name a specific 1.4 firmware build.
 runs_on: [device]
 audience: [musician]
 price: free
