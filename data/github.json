@@ -619,8 +619,8 @@
     "database_id": 1453118236,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-11-28T03:17:03Z",
-    "last_commit_at": "2026-11-28T03:14:30Z",
+    "pushed_at": "2026-11-29T00:12:15Z",
+    "last_commit_at": "2026-11-29T00:10:38Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -634,18 +634,18 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-11-28 03:16 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-11-29 00:12 UTC)",
         "prerelease": true,
-        "published_at": "2026-11-28T03:17:03Z",
+        "published_at": "2026-11-29T00:12:15Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
       },
       {
         "tag": "bridge-latest",
-        "name": "MPC bridge (built 2026-11-28 03:15 UTC)",
+        "name": "MPC bridge (built 2026-11-29 00:11 UTC)",
         "prerelease": true,
-        "published_at": "2026-11-28T03:15:21Z",
+        "published_at": "2026-11-29T00:11:17Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/bridge-latest",
         "body": "libjack_mpc.so, bridge_demo, bootmenu and the launcher scripts, built for the MPC Sample (aarch64).",
         "truncated": false
@@ -1739,8 +1739,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-11-28T19:56:56Z",
-    "last_commit_at": "2026-11-28T19:50:47Z",
+    "pushed_at": "2026-11-29T00:01:06Z",
+    "last_commit_at": "2026-11-29T00:00:52Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1748,10 +1748,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.9.11",
-      "published_at": "2026-11-28T06:24:15Z"
+      "tag": "v0.9.12",
+      "published_at": "2026-11-28T23:59:58Z"
     },
     "releases": [
+      {
+        "tag": "v0.9.12",
+        "name": "Slink 0.9.12 for macOS and Windows, CLAP and VST3",
+        "prerelease": false,
+        "published_at": "2026-11-28T23:59:58Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.12",
+        "body": "Slink 0.9.12 adds a VST3 beside the CLAP on macOS and Windows. Both formats hold the same synth and editor, and each ZIP contains both. A project saved with either format opens in the other with the same sound. Each archive includes installation instructions.\n\n| Platform | Download |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.12/Slink-0.9.12-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.12/Slink-0.9.12-Windows-x64.zip) |\n| SP-16 running freesp16 | [freesp16 0.9.11](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.11/Slink-0.9.11-freesp16.zip) |\n| MPC Sample running hdslaveOS or Melodee | [MPC Sample 0.9.0](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.0/Slink-0.9.0-MPC-Sample.zip) |\n\n**VST3.**\n- Slink sounds the same as the CLAP, sample for sample, at every buffer size.\n- Every automation point arrives at its own sample.\n- The six factory presets form the host's program list, with Default first.\n- Notes, pitch bend, the mod wheel and the channel-mode messages arrive on all 16 channels.\n- Automation drawn at a note's start applies to that note.\n\n[VST3 and MIDI details](https://github.com/hdslave/hdslave-Slink-Synth/tree/desktop-v0.9.12/mac-clap#vst3)\n\n**MIDI, both formats.**\n- When the host sends note ids, a note-off ends only the note its id names.\n- Reset All Controllers centres the bend and the wheel.\n- In Mode: Sequence, All Sound Off or a choke of every key shuts the sounding step.\n- A Play that lands mid-step starts the same pattern at every buffer size.\n- A CC learned with MIDI Learn controls its parameter alone. Learn never takes CC 120–127.\n\n**Editor.**\n- Edits made while the host keeps Slink inactive, or stops calling it, are no longer held back.\n- Edits made just before a project or preset loads are no longer applied over it.\n- A value Slink reports during a drag on another control is no longer lost.\n\n**Verification.**\n- On macOS, the plug-ins extracted from the ZIP passed on Apple Silicon and under Rosetta. The VST3 matched the CLAP sample for sample at 1- to 4000-sample buffers, including the MIDI, state, preset and editor checks. The CLAP passed its host, preset and editor suite.\n- The VST3 passed Steinberg's validator: 537 tests, 0 failed.\n- The Windows plug-ins were cross-built with MinGW and checked for their entry points. They have not been run on Windows for this release.\n- Neither format has been tried in a DAW yet.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.12/SHA256SUMS.txt)\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices, among them the MIT licences of clap-wrapper and the VST 3 SDK. VST is a registered trademark of Steinberg Media Technologies GmbH.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.9.11",
         "name": "Slink 0.9.11 for freesp16, macOS and Windows",
@@ -1768,15 +1777,6 @@
         "published_at": "2026-11-27T06:35:01Z",
         "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.10",
         "body": "Slink 0.9.10 brings the Thorn Crown sequencer to the SP-16 running freesp16 and packages the 0.9.10 desktop editor for macOS and Windows. Each ZIP includes installation instructions.\n\n| Platform | Download |\n| --- | --- |\n| SP-16 running freesp16 | [freesp16 plug-in](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.10/Slink-0.9.10-freesp16.zip) |\n| macOS 11 or later, Apple Silicon and Intel | [Universal macOS CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.10/Slink-0.9.10-macOS-universal.zip) |\n| Windows x64 | [Windows CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.10/Slink-0.9.10-Windows-x64.zip) |\n\n**On freesp16**, drag the pitch trace or a black note key to change a step. Press its number to audition it. On the Voice page, drag across the filter plot for cutoff and up for resonance. The animated chrome smiley and step display share the desktop panel’s artwork. [See the six freesp16 pages](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.10/docs/screen.md#thorn-crown-on-freesp16)\n\n**On desktop**, edit up to 32 steps and reach all 34 parameters in one resizable window. Drag the filter and LFO plots, paint gates, accents and slides across a row, or right-click a control for MIDI Learn. [Desktop controls and playback preview](https://github.com/hdslave/hdslave-Slink-Synth/tree/desktop-v0.9.10/mac-clap)\n\n**Validation.** The packaged freesp16 plug-in passed 6,250 checks under Cortex-A9 emulation. The desktop packages passed host tests on Apple Silicon, on the Intel slice under Rosetta, and on Windows x64 under CrossOver. The freesp16 host preview also opened the custom panel in the Ball project.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.10/SHA256SUMS.txt) · [freesp16 source](https://github.com/hdslave/hdslave-Slink-Synth/tree/v0.9.10) · [Desktop source](https://github.com/hdslave/hdslave-Slink-Synth/tree/desktop-v0.9.10) · [MPC Sample download (0.8.1)](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.8.1)\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
-        "truncated": false
-      },
-      {
-        "tag": "v0.9.0",
-        "name": "Slink 0.9.0 for MPC Sample",
-        "prerelease": false,
-        "published_at": "2026-11-27T17:35:23Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.0",
-        "body": "**Slink 0.9.0** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `3c6feaa`. The previous release was 0.8.2.\n\n### Changes\n\n- The plug-in now carries a drum map, so hdslaveOS (and Melodee) play its pads A01–A16 as keys 36–51 whatever the track's octave, key or scale. **−** / **+** then move the pad bank (B, C, D) instead of the octave, and the plug-in decides what each bank plays, so they can no longer shuffle or silence the pads ([hdslaveOS issue 1](https://github.com/hdslave/hdslaveOS/issues/1)). The Keys page shows the pads' names.\n- In **Mode: Sequence**, every bank plays the same 16 step pads, an octave up a bank (A as before, D three octaves up).\n- Keys outside the pads no longer transpose the pattern; use **Transpose**. Steps 17–32 are played by the sequencer.\n- In **Mode: Notes**, every key plays exactly the pitch it did in 0.8.2.\n- The freesp16, macOS and Windows builds are unchanged (0.9.10).\n\n### Install\n\nUnzip `Slink-0.9.0-MPC-Sample.zip` at the root of the MPC Sample's SD card, so `hdslave TB-MPC-3-P-0.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged. The [complete hdslaveOS installer](https://github.com/hdslave/hdslaveOS/releases/latest) carries this build too.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan. Sound fingerprints are unchanged except 31 of 77 Sequence-mode scenarios that play keys outside the pads, changed on purpose; the TB-3PO reference stays at 0 failed. The new pad behaviour has tests that fail on the previous release. It loaded and played in hdslaveOS's CLAP host, in software. It has not yet been run on MPC Sample hardware, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `Slink-0.9.0-MPC-Sample.zip`: `c1fd7584374e21fe9779209ed9c52e1d5827963c72b6da36dec7f8bee703130b`\n- `hdslave TB-MPC-3-P-0.clap`: `448aaea6c9776637bb68dd6fa332f27836143d8feed434dac584aacb7c8590da`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
         "truncated": false
       }
     ],
@@ -2562,7 +2562,7 @@
     "pushed_at": "2026-11-28T19:55:07Z",
     "last_commit_at": "2026-11-28T19:50:35Z",
     "contributors": 3,
-    "open_issues": 14,
+    "open_issues": 15,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -2889,11 +2889,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 226,
-    "forks": 107,
-    "pushed_at": "2026-11-27T12:15:01Z",
+    "forks": 108,
+    "pushed_at": "2026-11-28T23:19:10Z",
     "last_commit_at": "2026-11-27T11:08:24Z",
     "contributors": 85,
-    "open_issues": 20,
+    "open_issues": 24,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -3039,7 +3039,7 @@
     "pushed_at": "2026-11-28T19:51:43Z",
     "last_commit_at": "2026-11-28T19:51:41Z",
     "contributors": 1,
-    "open_issues": 4,
+    "open_issues": 5,
     "license": null,
     "description": "One card, every OS: a boot selector for the Akai MPC Sample. Pick the stock firmware, Melodee, SampQOL OS or any custom OS with the encoder at power-on.",
     "default_branch": "main",
