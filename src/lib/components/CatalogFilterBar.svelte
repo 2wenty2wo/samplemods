@@ -359,7 +359,7 @@
 
 .section-buttons {
 		display: grid;
-		grid-template-columns: repeat(8, minmax(0, 1fr));
+		grid-template-columns: repeat(9, minmax(0, 1fr));
 		gap: 0.4rem;
 	}
 
@@ -611,11 +611,20 @@
 			letter-spacing: 0.04em;
 			gap: 0.25rem;
 		}
+
+		/* 9 equal columns: "Developers" is the long label — use short form while still 1-row. */
+		.sec-label-full {
+			display: none;
+		}
+
+		.sec-label-short {
+			display: inline;
+		}
 	}
 
 @media (max-width: 920px) {
 		.section-buttons {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
 		.section-buttons .hw-btn {
@@ -648,7 +657,7 @@
 		}
 
 		.section-buttons {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 0.32rem;
 		}
 
