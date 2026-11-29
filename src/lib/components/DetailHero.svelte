@@ -6,10 +6,7 @@ import { base } from '$app/paths';
 		entryPath,
 		sectionLabel,
 		sectionSingular,
-		sectionSingularLabel,
-		PLUGIN_TYPE_LABELS,
-		pluginType,
-		pluginSupportText
+		sectionSingularLabel
 	} from '$lib/categories.js';
 
 	/** @type {{
@@ -38,7 +35,9 @@ import { base } from '$app/paths';
 		onScreenImageLoad,
 		openLightbox
 	} = $props();
-	const type = $derived(pluginType(mod));
+	const hostByline = $derived(
+		Array.isArray(mod.host_names) && mod.host_names.length ? mod.host_names.join(' / ') : ''
+	);
 	const fwClass = $derived(
 		mod.firmware_status === '1.4'
 			? 'fw-1-4'
@@ -112,7 +111,7 @@ import { base } from '$app/paths';
 			<div class="hero-info-col">
 				<div class="hero-badges">
 					<span class="chip chip-category">
-						{PLUGIN_TYPE_LABELS[type] ?? sectionSingularLabel(mod.section)}
+						{sectionSingularLabel(mod.section)}
 					</span>
 					{#if install}
 						<span class="chip chip-install">{install}</span>
@@ -165,8 +164,8 @@ import { base } from '$app/paths';
 					{/if}
 				</p>
 				<p class="detail-lead">{mod.description}</p>
-				{#if type}
-					<p class="detail-byline">{pluginSupportText(mod)}</p>
+				{#if hostByline}
+					<p class="detail-byline">{hostByline}</p>
 				{/if}
 				{#if mod.status === 'removed'}
 					<p class="detail-removed-note">

@@ -6,10 +6,7 @@ import { base } from '$app/paths';
 		sectionSingularLabel,
 		entryPath,
 		installLabel,
-		priceBadge,
-		PLUGIN_TYPE_LABELS,
-		pluginType,
-		pluginSupportText
+		priceBadge
 	} from '$lib/categories.js';
 	import { assetUrl } from '$lib/media.js';
 	import { formatCatalogDate } from '$lib/format-date.js';
@@ -42,7 +39,9 @@ import { base } from '$app/paths';
 
 	const media = $derived(cardScreenMedia(mod));
 	const install = $derived(installLabel(mod.install));
-	const type = $derived(pluginType(mod));
+	const hostByline = $derived(
+		Array.isArray(mod.host_names) && mod.host_names.length ? mod.host_names.join(' / ') : ''
+	);
 	const fwClass = $derived(
 		mod.firmware_status === '1.4'
 			? 'fw-1-4'
@@ -57,7 +56,7 @@ import { base } from '$app/paths';
 	href="{base}{entryPath(mod)}"
 	style="--pad-glow: {sectionGlow(mod.section)}"
 	aria-labelledby="card-section-{mod.id} card-title-{mod.id}"
-	aria-describedby={type ? `card-plugin-${mod.id}` : undefined}
+	aria-describedby={hostByline ? `card-plugin-${mod.id}` : undefined}
 >
 	<!-- 4:3 Glossy Black Bezel Screen Display -->
 	<div class="bezel-screen card-screen">
@@ -97,7 +96,7 @@ import { base } from '$app/paths';
 
 	<div class="card-badges">
 		<span id="card-section-{mod.id}" class="chip chip-category">
-			{PLUGIN_TYPE_LABELS[type] ?? sectionSingularLabel(mod.section)}
+			{sectionSingularLabel(mod.section)}
 		</span>
 		{#if install}
 			<span class="chip chip-install">{install}</span>
@@ -113,8 +112,8 @@ import { base } from '$app/paths';
 	<div class="card-body">
 		<h2 id="card-title-{mod.id}" class="card-title">{mod.name}</h2>
 		<p class="card-desc">{mod.description}</p>
-		{#if type}
-			<p id="card-plugin-{mod.id}" class="card-desc plugin-support">{pluginSupportText(mod)}</p>
+		{#if hostByline}
+			<p id="card-plugin-{mod.id}" class="card-desc plugin-support">{hostByline}</p>
 		{/if}
 	</div>
 

@@ -4,8 +4,14 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 
 export const SECTION_FILES = {
-	mods: 'mod.yaml', apps: 'app.yaml', plugins: 'plugin.yaml', games: 'game.yaml',
-	tools: 'tool.yaml', guides: 'guide.yaml', dev: 'dev.yaml'
+	mods: 'mod.yaml',
+	apps: 'app.yaml',
+	plugins: 'plugin.yaml',
+	'knob-fx': 'knob-fx.yaml',
+	games: 'game.yaml',
+	tools: 'tool.yaml',
+	guides: 'guide.yaml',
+	dev: 'dev.yaml'
 };
 const IMAGE_EXTS = new Set(['.svg', '.png', '.webp', '.jpg', '.jpeg', '.gif']);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

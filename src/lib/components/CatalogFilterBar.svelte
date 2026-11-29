@@ -7,14 +7,12 @@
 		sectionExplainer,
 		FIRMWARE_FILTERS,
 		firmwareFilterLabel,
-		firmwareFilterGlow,
-		PLUGIN_TYPE_LABELS
+		firmwareFilterGlow
 	} from '$lib/categories.js';
 
 	/** @type {{
 	 *   section: string,
 	 *   firmware: string,
-	 *   pluginFilter: string,
 	 *   sort: string,
 	 *   totalMods: number,
 	 *   sectionCounts: Record<string, number>,
@@ -23,13 +21,11 @@
 	 *   query: string,
 	 *   selectSection: (next: string) => void,
 	 *   selectFirmware: (next: string) => void,
-	 *   selectPluginFilter: (next: string) => void,
 	 *   onQueryInput?: (next: string) => void
 	 * }} */
 	let {
 		section,
 		firmware = '',
-		pluginFilter,
 		sort = $bindable('name'),
 		totalMods,
 		sectionCounts,
@@ -38,7 +34,6 @@
 		query = $bindable(''),
 		selectSection,
 		selectFirmware,
-		selectPluginFilter,
 		onQueryInput
 	} = $props();
 
@@ -165,19 +160,6 @@
 			<p class="section-explainer" style="--explainer-accent: {sectionGlow(section)}">
 				{sectionExplainer(section)}
 			</p>
-		{/if}
-		{#if section === 'plugins'}
-			<div class="plugin-filters" role="group" aria-label="Plugin type">
-				{#each Object.entries(PLUGIN_TYPE_LABELS) as [type, label]}
-					<button
-						type="button"
-						class="hw-btn"
-						style="--btn-lit: {sectionGlow('plugins')}"
-						aria-pressed={pluginFilter === type}
-						onclick={() => selectPluginFilter(type)}
-					>{label}</button>
-				{/each}
-			</div>
 		{/if}
 	</div>
 
@@ -377,7 +359,7 @@
 
 .section-buttons {
 		display: grid;
-		grid-template-columns: repeat(8, minmax(0, 1fr));
+		grid-template-columns: repeat(9, minmax(0, 1fr));
 		gap: 0.4rem;
 	}
 
@@ -420,18 +402,6 @@
 		font-size: 0.86rem;
 		font-weight: 600;
 		color: var(--mpc-silkscreen);
-	}
-
-.plugin-filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-top: 0.15rem;
-	}
-
-.plugin-filters .hw-btn {
-		text-transform: none;
-		letter-spacing: normal;
 	}
 
 .deck-bottom-row {
@@ -641,11 +611,20 @@
 			letter-spacing: 0.04em;
 			gap: 0.25rem;
 		}
+
+		/* 9 equal columns: "Developers" is the long label — use short form while still 1-row. */
+		.sec-label-full {
+			display: none;
+		}
+
+		.sec-label-short {
+			display: inline;
+		}
 	}
 
 @media (max-width: 920px) {
 		.section-buttons {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
 		.section-buttons .hw-btn {
@@ -678,7 +657,7 @@
 		}
 
 		.section-buttons {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 0.32rem;
 		}
 

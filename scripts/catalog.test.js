@@ -225,18 +225,25 @@ try {
 	write('apps/player/app.yaml', playerRecord);
 	const pluginRecord = 'name: FX\ndescription: Hosted effect\nrepo: owner/fx\nauthor: owner\n';
 	write('plugins/fx/plugin.yaml', pluginRecord);
-	assert.match(validate().stderr, /plugins need hosts or MPC Sample 1\.4 firmware/);
-	write('plugins/fx/plugin.yaml', pluginRecord + 'firmware: 1.3.0.12\n');
-	assert.match(validate().stderr, /plugins need hosts or MPC Sample 1\.4 firmware/);
+	assert.match(validate().stderr, /plugins need hosts \(host app ids\)/);
+	write('plugins/fx/plugin.yaml', pluginRecord + 'firmware: 1.4.0.8\n');
+	assert.match(validate().stderr, /plugins need hosts \(host app ids\)/);
 	const invalidPluginBuild = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.notEqual(invalidPluginBuild.status, 0);
-	assert.match(invalidPluginBuild.stderr, /plugins need hosts or MPC Sample 1\.4 firmware/);
-	write('plugins/fx/plugin.yaml', 'name: FX\ndescription: Hosted effect\nrepo: owner/fx\nauthor: owner\nfirmware: 1.4.0.8\n');
-	assert.equal(validate().status, 0, 'plugin with firmware but no hosts must validate');
+	assert.match(invalidPluginBuild.stderr, /plugins need hosts \(host app ids\)/);
 	write('plugins/fx/plugin.yaml', 'name: FX\ndescription: Hosted effect\nrepo: owner/fx\nauthor: owner\nhosts: [missing-host]\n');
 	assert.match(validate().stderr, /hosts unknown entry/);
 	write('plugins/fx/plugin.yaml', 'name: FX\ndescription: Hosted effect\nrepo: owner/fx\nauthor: owner\nhosts: [host]\n');
 	assert.equal(validate().status, 0, 'plugin with valid hosts must validate');
+	const knobRecord = 'name: Tube\ndescription: Stock Knob FX\nrepo: owner/tube\nauthor: owner\n';
+	write('knob-fx/tube/knob-fx.yaml', knobRecord);
+	assert.match(validate().stderr, /knob-fx entries need MPC Sample 1\.4 firmware/);
+	write('knob-fx/tube/knob-fx.yaml', knobRecord + 'firmware: 1.3.0.12\n');
+	assert.match(validate().stderr, /knob-fx entries need MPC Sample 1\.4 firmware/);
+	write('knob-fx/tube/knob-fx.yaml', knobRecord + 'firmware: 1.4.0.8\nhosts: [host]\n');
+	assert.match(validate().stderr, /knob-fx entries must not list hosts/);
+	write('knob-fx/tube/knob-fx.yaml', knobRecord + 'firmware: 1.4.0.8\n');
+	assert.equal(validate().status, 0, 'knob-fx with 1.4 firmware and no hosts must validate');
 	write('apps/player/app.yaml', playerRecord + 'category: app\n');
 	assert.match(validate().stderr, /schema validation failed/);
 	write('apps/player/app.yaml', playerRecord);
@@ -358,6 +365,11 @@ try {
 	assert.deepEqual(Object.keys(page.mods[0]).sort(), ['id', 'logo', 'name', 'screenshots', 'section', 'status']);
 	assert.deepEqual(load({ params: { section: 'mod', id: 'player' } }), { id: 'player', redirectTo: '/app/player/' });
 	assert.throws(() => load({ params: { section: 'game', id: 'player' } }), (error) => error.status === 404);
+	assert.deepEqual(load({ params: { section: 'plugin', id: 'tube' } }), {
+		id: 'tube',
+		redirectTo: '/knob-fx/tube/'
+	});
+	fs.rmSync(path.join(dataDir, 'knob-fx'), { recursive: true, force: true });
 	fs.unlinkSync(path.join(dataDir, 'apps/player/screenshots/02-screen.png'));
 	result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);

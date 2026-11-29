@@ -12,7 +12,7 @@
 	let { data } = $props();
 	const releases = $derived(data.releases ?? []);
 
-	const FILTER_SECTIONS = ['mods', 'apps', 'plugins', 'games', 'tools'];
+	const FILTER_SECTIONS = ['mods', 'apps', 'plugins', 'knob-fx', 'games', 'tools'];
 
 	let section = $state('');
 

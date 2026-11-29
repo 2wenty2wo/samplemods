@@ -30,6 +30,7 @@ properties:
       - mods
       - apps
       - plugins
+      - knob-fx
       - games
       - tools
       - guides
@@ -68,7 +69,7 @@ properties:
       type: string
       description: >-
         Catalog entry ids of host apps this plugin runs in (any one is enough); required for
-        plugins
+        plugins, forbidden for knob-fx
   based_on:
     type: array
     items:
