@@ -15,9 +15,7 @@
 		FIRMWARE_FILTERS,
 		firmwareFromParam,
 		firmwareFilterParam,
-		matchesFirmwareFilter,
-		PLUGIN_TYPE_LABELS,
-		pluginType
+		matchesFirmwareFilter
 	} from '$lib/categories.js';
 	import HomeHero from '$lib/components/HomeHero.svelte';
 	import LatestReleasesStrip from '$lib/components/LatestReleasesStrip.svelte';
@@ -43,7 +41,6 @@
 	let query = $state('');
 	let section = $state('');
 	let firmware = $state('');
-	let pluginFilter = $state('');
 	let sort = $state('name');
 	let ready = false;
 	/** @type {import('@formkit/auto-animate').AnimationController | undefined} */
@@ -80,8 +77,6 @@
 		const params = new URLSearchParams(window.location.search);
 		section = sectionFromParam(params.get('section'));
 		firmware = firmwareFromParam(params.get('fw'));
-		const plugin = params.get('plugin') ?? '';
-		pluginFilter = section === 'plugins' && Object.hasOwn(PLUGIN_TYPE_LABELS, plugin) ? plugin : '';
 		query = params.get('q') ?? '';
 		if (!ready) {
 			await tick();
@@ -95,7 +90,6 @@
 	/** @param {string} next */
 	function selectSection(next) {
 		section = next;
-		if (next !== 'plugins') pluginFilter = '';
 		if (typeof window !== 'undefined') {
 			const url = new URL(window.location.href);
 			if (next) {
@@ -103,18 +97,8 @@
 			} else {
 				url.searchParams.delete('section');
 			}
-			if (next !== 'plugins') url.searchParams.delete('plugin');
 			window.history.replaceState(window.history.state, '', url);
 		}
-	}
-
-	/** @param {string} next */
-	function selectPluginFilter(next) {
-		pluginFilter = pluginFilter === next ? '' : next;
-		const url = new URL(window.location.href);
-		if (pluginFilter) url.searchParams.set('plugin', pluginFilter);
-		else url.searchParams.delete('plugin');
-		window.history.replaceState(window.history.state, '', url);
 	}
 
 	/** @param {string} next */
@@ -151,7 +135,6 @@
 		let list = mods.filter((mod) => {
 			if (section && mod.section !== section) return false;
 			if (firmware && !matchesFirmwareFilter(mod, firmware)) return false;
-			if (pluginFilter && pluginType(mod) !== pluginFilter) return false;
 			if (!q) return true;
 			const hay = [
 				mod.name,
@@ -215,7 +198,6 @@
 	<CatalogFilterBar
 		{section}
 		{firmware}
-		{pluginFilter}
 		bind:sort
 		{totalMods}
 		{sectionCounts}
@@ -224,7 +206,6 @@
 		bind:query
 		{selectSection}
 		{selectFirmware}
-		{selectPluginFilter}
 		{onQueryInput}
 	/>
 

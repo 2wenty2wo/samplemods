@@ -129,9 +129,19 @@ export function computeFirmwareStatus(input) {
 
 /** @param {{ section: string, record: { hosts?: string[], firmware?: string }, file: string }} entry */
 export function pluginFirmwareError({ section, record, file }) {
-	if (section !== 'plugins' || (Array.isArray(record.hosts) && record.hosts.length)) return null;
-	if (computeFirmwareStatus(record.firmware).firmware_lines.includes('1.4')) return null;
-	return `${file}: plugins need hosts or MPC Sample 1.4 firmware`;
+	const hasHosts = Array.isArray(record.hosts) && record.hosts.length > 0;
+	if (section === 'knob-fx') {
+		if (hasHosts) return `${file}: knob-fx entries must not list hosts`;
+		if (!computeFirmwareStatus(record.firmware).firmware_lines.includes('1.4')) {
+			return `${file}: knob-fx entries need MPC Sample 1.4 firmware`;
+		}
+		return null;
+	}
+	if (section === 'plugins') {
+		if (!hasHosts) return `${file}: plugins need hosts (host app ids)`;
+		return null;
+	}
+	return null;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

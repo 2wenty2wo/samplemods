@@ -1,6 +1,13 @@
 /** @type {Record<string, string>} */
 export const SECTION_LABELS = {
-	mods: 'Mods', apps: 'Apps', plugins: 'Plugins', games: 'Games', tools: 'Tools', guides: 'Guides', dev: 'Developers'
+	mods: 'Mods',
+	apps: 'Apps',
+	plugins: 'Plugins',
+	'knob-fx': 'Knob FX',
+	games: 'Games',
+	tools: 'Tools',
+	guides: 'Guides',
+	dev: 'Developers'
 };
 
 /** @type {Record<string, string>} */
@@ -8,6 +15,7 @@ export const SECTION_SINGULAR = {
 	mods: 'mod',
 	apps: 'app',
 	plugins: 'plugin',
+	'knob-fx': 'knob-fx',
 	games: 'game',
 	tools: 'tool',
 	guides: 'guide',
@@ -19,6 +27,7 @@ export const SECTION_SINGULAR_LABELS = {
 	mods: 'MOD',
 	apps: 'APP',
 	plugins: 'PLUGIN',
+	'knob-fx': 'KNOB FX',
 	games: 'GAME',
 	tools: 'TOOL',
 	guides: 'GUIDE',
@@ -29,7 +38,9 @@ export const SECTION_SINGULAR_LABELS = {
 export const SECTION_EXPLAINERS = {
 	mods: 'Mods add features to the stock MPC Sample firmware, keeping its familiar workflow.',
 	apps: 'Apps run their own workflow and interface on the MPC Sample.',
-	plugins: 'Stock firmware 1.4 loads Knob FX, while other instruments and effects need a host app.',
+	plugins: 'Instruments and effects that load inside a host app such as Melodee or hdslaveOS.',
+	'knob-fx':
+		'Third-party effects that stock firmware 1.4 loads into Knob FX and Input FX, no app needed.',
 	games: 'Games and game runtimes playable directly on the MPC Sample.',
 	tools: 'Launchers, emulators and computer or browser companions for the MPC Sample.',
 	guides: 'Handbooks, hardware references and step-by-step modding instructions.',
@@ -37,13 +48,25 @@ export const SECTION_EXPLAINERS = {
 };
 
 export const SECTION_GLOW = {
-	mods: '#FF4D7D', apps: '#2EE65A', plugins: '#FF9E2C', games: '#C8F526',
-	tools: '#B07CFF', guides: '#E8C811', dev: '#1DA1DB'
+	mods: '#FF4D7D',
+	apps: '#2EE65A',
+	plugins: '#FF9E2C',
+	'knob-fx': '#FF9E2C',
+	games: '#C8F526',
+	tools: '#B07CFF',
+	guides: '#E8C811',
+	dev: '#1DA1DB'
 };
 
 export const SECTION_TINTS = {
-	mods: '#E8A0B4', apps: '#A8E8B8', plugins: '#E8C8A0', games: '#D8E8A0',
-	tools: '#C8B0E8', guides: '#E8D888', dev: '#98CEE8'
+	mods: '#E8A0B4',
+	apps: '#A8E8B8',
+	plugins: '#E8C8A0',
+	'knob-fx': '#FF9E2C',
+	games: '#D8E8A0',
+	tools: '#C8B0E8',
+	guides: '#E8D888',
+	dev: '#98CEE8'
 };
 
 /** @type {Record<string, string>} */
@@ -74,23 +97,6 @@ export const AUDIENCE_LABELS = {
 };
 
 export const SECTIONS = Object.keys(SECTION_LABELS);
-
-/** @type {Record<string, string>} */
-export const PLUGIN_TYPE_LABELS = {
-	'knob-fx': 'Knob FX',
-	'needs-app': 'Needs an app'
-};
-
-/** @param {{ section: string, hosts?: string[] }} entry */
-export function pluginType(entry) {
-	if (entry.section !== 'plugins') return '';
-	return entry.hosts?.length ? 'needs-app' : 'knob-fx';
-}
-
-/** @param {{ hosts?: string[], host_names?: string[] }} entry */
-export function pluginSupportText(entry) {
-	return entry.hosts?.length ? entry.host_names?.join(' / ') : 'Stock 1.4, no app needed';
-}
 
 /** @type {Record<string, string>} */
 export const FIRMWARE_FILTER_LABELS = {
@@ -157,6 +163,7 @@ export const SECTION_YAML_FILES = {
 	mods: 'mod.yaml',
 	apps: 'app.yaml',
 	plugins: 'plugin.yaml',
+	'knob-fx': 'knob-fx.yaml',
 	games: 'game.yaml',
 	tools: 'tool.yaml',
 	guides: 'guide.yaml',

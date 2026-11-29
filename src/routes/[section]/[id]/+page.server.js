@@ -14,6 +14,10 @@ export function entries() {
 		if (sing !== 'mod') {
 			list.push({ section: 'mod', id: m.id });
 		}
+		// Legacy /plugin/<id>/ URLs after Knob FX split out of Plugins
+		if (sing === 'knob-fx') {
+			list.push({ section: 'plugin', id: m.id });
+		}
 	}
 	return list;
 }
@@ -48,6 +52,9 @@ export function load({ params }) {
 		return { mod, mods: related, redirectTo: null, canonicalPath };
 	}
 	if (params.section === 'mod' && canonicalSection !== 'mod') {
+		return { id: summary.id, redirectTo: canonicalPath };
+	}
+	if (params.section === 'plugin' && canonicalSection === 'knob-fx') {
 		return { id: summary.id, redirectTo: canonicalPath };
 	}
 	throw error(404, `Entry "${params.id}" not found in /${params.section}/`);
