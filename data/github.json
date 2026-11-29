@@ -1787,8 +1787,8 @@
     "database_id": 1466411311,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-11-29T03:52:18Z",
-    "last_commit_at": "2026-11-29T03:52:07Z",
+    "pushed_at": "2026-11-29T19:54:24Z",
+    "last_commit_at": "2026-11-29T19:54:22Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1835,8 +1835,8 @@
     "database_id": 1466012529,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-11-29T03:43:09Z",
-    "last_commit_at": "2026-11-29T03:34:05Z",
+    "pushed_at": "2026-11-29T19:34:17Z",
+    "last_commit_at": "2026-11-29T19:28:27Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -1844,10 +1844,19 @@
     "default_branch": "hdslave",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.10.0-hdslave.1",
-      "published_at": "2026-11-28T09:27:05Z"
+      "tag": "v0.10.4-hdslave.1",
+      "published_at": "2026-11-29T19:36:53Z"
     },
     "releases": [
+      {
+        "tag": "v0.10.4-hdslave.1",
+        "name": "hdslaveOS 0.10.4-hdslave.1 + MPC Sample plug-ins",
+        "prerelease": false,
+        "published_at": "2026-11-29T19:36:53Z",
+        "html_url": "https://github.com/hdslave/hdslaveOS/releases/tag/v0.10.4-hdslave.1",
+        "body": "hdslaveOS now runs on Melodee 0.10.4 by Kerem Kiliç (Ellic Studio).\n\n## Downloads\n\n- **Complete SD-card install** includes hdslaveOS and all eleven plug-ins. [Download complete installer](https://github.com/hdslave/hdslaveOS/releases/download/v0.10.4-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.10.4-hdslave.1-unsigned.zip)\n- **OS-only ZIP** updates an existing install. [Download OS-only ZIP](https://github.com/hdslave/hdslaveOS/releases/download/v0.10.4-hdslave.1/hdslaveOS-MPC-Sample-SD-Card-Install-v0.10.4-hdslave.1-unsigned.zip)\n- **11-plug-in pack** carries the same plug-in builds as the previous release, including Anvil 0.10.0. [Download plug-ins](https://github.com/hdslave/hdslaveOS/releases/download/v0.10.4-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.10.4-hdslave.1.zip)\n\nBack up your card, including `Melodee/Projects`, and extract the ZIP on your computer. Install this unsigned build by hand.\n\n- **First install** — open `START-HERE.txt` in the complete installer.\n- **Direct-boot card** — copy both `autorun/` and `autorun.sh` to the card’s top level.\n- **SampleBoot card** — keep the launcher and copy the contents of `autorun/` into `autorun/mods/hdslaveOS 0.10.4-hdslave.1/`.\n- **Plug-ins** — copy the supplied files to `Melodee/Plugins/hdslave/`. Keep their filenames so existing projects can find them.\n\n[Illustrated quickstart](https://github.com/hdslave/hdslaveOS/blob/v0.10.4-hdslave.1/docs/QUICKSTART.md)\n\n## From Melodee 0.10.1 through 0.10.4\n\n- **Record audio into Song.** Pick an audio track’s lane, put the cursor where you want the take, then press **SEQ RECORD** and **PLAY**. The new clip grows as you record. Undo takes back the clip and its audio together.\n- **Flatten a kit pad.** Press **SHIFT** + **B1** on the pad’s **EFFECTS** page to render it to `Samples/Flattened` and put the result on the same pad. The pad’s volume, pan and sends stay live.\n- **Mute quantize has its own setting** under Settings › **SEQ**. It starts with your previous **Rec Quantize** setting. **Rec Quantize** now controls where recorded notes land.\n- **Plug-ins reload when their file changes.** The host reopens the plug-in with its state after the copy settles.\n- **USB-C input at 44.1 kHz** picks up the stream from a Mac or phone without the short bursts of silence some starts produced.\n- **Sequence colours** are in the Sequences and Patterns menus. MIDI keys in **16 Levels** now follow the instrument pad’s tune.\n\n[Melodee changelog](https://github.com/hdslave/hdslaveOS/blob/v0.10.4-hdslave.1/CHANGELOG.md)\n\n## Fixed in hdslaveOS\n\n- A Song take attaches to an already one-bar empty pattern and survives an unrelated edit or undo and redo while its WAV is still being written.\n- Stopping a take preserves clips in bars the recording never reached.\n- Two Pad Flatten jobs keep their own settings while their WAVs load.\n- A pattern frozen without notes counts as occupied. Song, Capture, Vary and sequence copy leave it in place. When all tracks using a transport-following plug-in play their frozen prints, the plug-in hears Stop underneath.\n\n## Checks\n\nThe ARM64 build passed 122 app tests and all four core suites. One Zig-dependent test was skipped. The self-test and the playing, stopped and resting DSP benchmarks matched the reference bit for bit. All 29 staged CLAPs loaded and played, including the eleven in this release, and the VST2 bridge check passed. Physical MPC testing of this version is pending.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.10.0-hdslave.1",
         "name": "hdslaveOS 0.10.0-hdslave.1 + MPC Sample plug-ins",
@@ -1864,15 +1873,6 @@
         "published_at": "2026-11-28T07:04:44Z",
         "html_url": "https://github.com/hdslave/hdslaveOS/releases/tag/v0.9.1-hdslave.4",
         "body": "> **Back up `Melodee/Projects` before you update.** Like 0.9.1-hdslave.1 to .3, this build counts 960 ticks a quarter note, as Melodee 0.9 does. A project saved in 0.9.1 plays ten times too slow in hdslaveOS 0.8.3 and earlier.\n\n## Downloads\n\n- **Complete SD-card install** for hdslaveOS and all eleven plug-ins. [Download complete installer](https://github.com/hdslave/hdslaveOS/releases/download/v0.9.1-hdslave.4/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.9.1-hdslave.4-unsigned.zip)\n- **OS-only ZIP** for updating an existing install. [Download OS-only ZIP](https://github.com/hdslave/hdslaveOS/releases/download/v0.9.1-hdslave.4/hdslaveOS-MPC-Sample-SD-Card-Install-v0.9.1-hdslave.4-unsigned.zip)\n- **11-plug-in pack** with Anvil 0.8.0, Cortex Filter 0.3.5 and Reverie 0.6.6; the other eight are unchanged. [Download plug-ins](https://github.com/hdslave/hdslaveOS/releases/download/v0.9.1-hdslave.4/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.9.1-hdslave.4.zip)\n\nBack up the card and extract the unsigned ZIP on your computer.\n- **First install:** open `START-HERE.txt` in the complete installer.\n- **Direct-boot card:** copy both `autorun/` and `autorun.sh` to the card's top level.\n- **SampleBoot card:** keep its launcher and copy the contents of `autorun/` into `autorun/mods/hdslaveOS 0.9.1-hdslave.4/`.\n- **Plug-ins:** copy the supplied files to `Melodee/Plugins/hdslave/`, and keep their filenames so existing projects can load them.\n\n[Illustrated quickstart](https://github.com/hdslave/hdslaveOS/blob/v0.9.1-hdslave.4/docs/QUICKSTART.md)\n\n## Changes since 0.9.1-hdslave.3\n\n**Freeze a plug-in that plays by itself.** A plug-in with a sequencer or arpeggiator of its own can play with no notes in the pattern. When its **TRANSPORT** is on, you can light such a pattern and freeze it like any other.\n- Its print holds one pass of the pattern, as the plug-in plays it from the pattern's start. A sequence longer than the pattern, or one that changes from pass to pass, repeats that pass. If the plug-in plays nothing there, the pattern is left live.\n- Such patterns are never lit for you, by **ALL** or by default.\n- While a print plays, and while a frozen track is stopped, its plug-in hears the song as stopped. It isn't heard under its own print, and it stops costing CPU. When the track plays live again, the plug-in hears Play at the song's place.\n- Switching the **TRANSPORT** of a plug-in that a print holds asks **Unfreeze track N?** first.\n- See [Tracks](https://github.com/hdslave/hdslaveOS/blob/v0.9.1-hdslave.4/docs/guide/tracks.md).\n\n**Plug-ins:** Anvil 0.8.0, Cortex Filter 0.3.5 and Reverie 0.6.6. [Anvil 0.8.0](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.8.0) adds fifteen factory presets that show off its FM, nine with the sequencer on VCO 2 alone; its first ten presets and the sound of saved projects are unchanged (updated in this release on 2026-11-28, in place of Anvil 0.7.1). Cortex Filter plays and looks as before on the MPC and adds an SP-16 build. Reverie 0.6.6 uses 13.6% fewer instructions per silent block and resets its voices cleanly (0.6.5), with every sound fingerprint unchanged. The other eight plug-ins are the same files as before.\n\n## Also new since 0.9.1-hdslave.2\n\nThese came in [0.9.1-hdslave.3](https://github.com/hdslave/hdslaveOS/releases/tag/v0.9.1-hdslave.3):\n- **Moved files are found.** A project whose samples or plug-ins are no longer where it saved them used to open silent. It now finds them: what needs no search as it opens, the rest after it asks (**NOT NOW**, **FORGET** or **SEARCH**; Play and Stop work meanwhile). See [Moved files](https://github.com/hdslave/hdslaveOS/blob/v0.9.1-hdslave.4/docs/guide/projects-and-files.md#moved-files).\n- **A new ending for the hdslave intro:** the badge holds, the tape loses tracking, and the picture rolls once before it cuts to black.\n- **A plug-in with a linked folder opens after a restart.** MPC Plaits' skins no longer stop it with \"Could not copy: File exists\".\n\n## Checks\n\n- **hdslaveOS:** the ARM64 build passed 118 tests (one skipped, as before), the monkey test and 426 page previews.\n- **Audio:** the self-test, and the bench playing and stopped, are identical to 0.9.1-hdslave.3's and upstream Melodee v0.9.1's, bit for bit.\n- **Old projects:** the whole app, run headless on copies of real cards, plays a project whose samples moved, whose card changed name, or some of whose samples were deleted.\n- **Plug-ins:** all eleven loaded and played in this build's plug-in host.\n- **Device:** physical MPC testing is pending for this build.\n\nBased on Melodee 0.9.1 by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslaveOS/blob/hdslave/LICENSE-hdslave-plugins.txt). Each plug-in download includes the full terms and third-party notices.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.9.1-hdslave.3",
-        "name": "hdslaveOS 0.9.1-hdslave.3 + MPC Sample plug-ins",
-        "prerelease": false,
-        "published_at": "2026-11-28T06:30:00Z",
-        "html_url": "https://github.com/hdslave/hdslaveOS/releases/tag/v0.9.1-hdslave.3",
-        "body": "> **Back up `Melodee/Projects` before you update.** Like 0.9.1-hdslave.1 and .2, this build counts 960 ticks a quarter note, as Melodee 0.9 does. A project saved in 0.9.1 plays ten times too slow in hdslaveOS 0.8.3 and earlier.\n\n## Downloads\n\n- **Complete SD-card install** for hdslaveOS and all eleven plug-ins. [Download complete installer](https://github.com/hdslave/hdslaveOS/releases/download/v0.9.1-hdslave.3/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.9.1-hdslave.3-unsigned.zip)\n- **OS-only ZIP** for updating an existing install. [Download OS-only ZIP](https://github.com/hdslave/hdslaveOS/releases/download/v0.9.1-hdslave.3/hdslaveOS-MPC-Sample-SD-Card-Install-v0.9.1-hdslave.3-unsigned.zip)\n- **11-plug-in pack**, the same plug-ins as 0.9.1-hdslave.2. [Download plug-ins](https://github.com/hdslave/hdslaveOS/releases/download/v0.9.1-hdslave.3/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.9.1-hdslave.3.zip)\n\nBack up the card and extract the unsigned ZIP on your computer.\n- **First install:** open `START-HERE.txt` in the complete installer.\n- **Direct-boot card:** copy both `autorun/` and `autorun.sh` to the card's top level.\n- **SampleBoot card:** keep its launcher and copy the contents of `autorun/` into `autorun/mods/hdslaveOS 0.9.1-hdslave.3/`.\n- **Plug-ins:** unchanged since 0.9.1-hdslave.2. If you installed those, there is nothing to copy.\n\n[Illustrated quickstart](https://github.com/hdslave/hdslaveOS/blob/v0.9.1-hdslave.3/docs/QUICKSTART.md)\n\n## Changes\n\n**Moved files are found.** A project remembers where each sample and plug-in was. Before, a project whose files had moved opened silent, without a word. That happened when the card came up under another name, samples were moved into `Melodee/Samples`, a project folder was moved, or a plug-in moved (the hdslave plug-ins' move into `Melodee/Plugins/hdslave/`). Now the project opens and plays at once with what is in place, and:\n\n- What needs no search is found as the project opens: the same card under another name, a moved project folder, a stock project's sample saved without an extension, the rest of a kit once one of its samples is found, and a plug-in moved within `Melodee/Plugins`.\n- When samples are still missing, a sheet asks: **NOT NOW**, **FORGET** (for samples you deleted; Undo brings them back) or **SEARCH**. The search looks through the card, then the internal sample folders. **CANCEL** stops it and **HIDE** puts it away. Play and Stop work throughout.\n- When several files share a name, the one in the folders most like the saved path wins. Files that differ are never guessed between.\n- Found files are written the next time the project is saved. Opening a project changes nothing on the card, and a stock `.xpj` is never written.\n- **SETTINGS** > **SEQ** > **Find moved files**: **Ask** (the default), **Always** or **Off**. On **SAMPLES**, **SHIFT** + **B1** (**FIND MISSING**) searches again.\n- A plug-in that is not found says **Plug-in missing** and its name, instead of a silent track.\n- See [Moved files](https://github.com/hdslave/hdslaveOS/blob/v0.9.1-hdslave.3/docs/guide/projects-and-files.md#moved-files).\n\n**A plug-in with a linked folder opens after a restart.** When hdslaveOS started a second time in one power-on, a plug-in folder with a folder of its own (MPC Plaits' skins) failed with \"Could not copy: File exists\" and its track stayed silent.\n\n**A new ending for the hdslave intro.** The purple badge starts forming as the camera slides into place, then holds for a beat. The lower edge tears, tracking briefly settles, and the picture rolls once before the static breaks into a narrow strip and cuts to black. The interface fades in from there. A button or pad still skips it.\n\nEverything else in 0.9.1-hdslave.2 is unchanged. The plug-ins are the same files.\n\n## Checks\n\n- **hdslaveOS:** the ARM64 build passed 117 tests (one skipped, as before), the monkey test and 426 page previews. Each new behaviour has a test that fails on 0.9.1-hdslave.2.\n- **Audio:** the self-test is identical to 0.9.1-hdslave.2's and upstream Melodee v0.9.1's, bit for bit. The engine is unchanged.\n- **Old projects:** the whole app, run headless on copies of real cards, plays a project whose samples moved or whose card changed name. Both were silent before. A walk of a 60,000-file card under a playing project caused no stream underruns. Projects that point at Anvil's old folder load Anvil again.\n- **Device:** physical MPC testing is pending for this build, including search times on a full card.\n\nBased on Melodee 0.9.1 by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslaveOS/blob/hdslave/LICENSE-hdslave-plugins.txt). Each plug-in download includes the full terms and third-party notices.",
         "truncated": false
       }
     ],
@@ -1898,7 +1898,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 253,
+    "stars": 254,
     "forks": 54,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
@@ -2562,7 +2562,7 @@
     "pushed_at": "2026-11-29T16:35:23Z",
     "last_commit_at": "2026-11-29T16:34:26Z",
     "contributors": 4,
-    "open_issues": 15,
+    "open_issues": 16,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -2889,11 +2889,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 228,
-    "forks": 112,
+    "forks": 113,
     "pushed_at": "2026-11-29T10:00:29Z",
     "last_commit_at": "2026-11-29T10:00:28Z",
     "contributors": 86,
-    "open_issues": 20,
+    "open_issues": 21,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
