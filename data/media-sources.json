@@ -1583,6 +1583,18 @@
       "source": "https://gazillionindustries.com/landing-20261010/smplutility/media/lockup.png"
     }
   ],
+  "stpztube": [
+    {
+      "file": "screenshots/01-overview.webp",
+      "source": "https://store.stpzlab.com/l/stpztube-mpc",
+      "note": "STPZTUBE's controls in STPZ LAB's product video (not the MPC Sample screen). Frame from STPZ LAB's product video."
+    },
+    {
+      "file": "screenshots/02-controls.webp",
+      "source": "https://store.stpzlab.com/l/stpztube-mpc",
+      "note": "STPZTUBE's controls in STPZ LAB's product video (not the MPC Sample screen). Frame from STPZ LAB's product video."
+    }
+  ],
   "sxl": [
     {
       "file": "screenshots/01-main.webp",
