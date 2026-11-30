@@ -2,9 +2,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { readEntries } from './catalog.js';
 import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, draftEntry, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const starListScript = path.join(root, 'scripts', 'check-star-list.js');
 
 const liveEntries = readEntries();
 assert.equal(new Set(liveEntries.map((entry) => entry.id)).size, liveEntries.length);
@@ -319,4 +324,104 @@ try {
 	assert.equal(path.dirname(fs.realpathSync(validationWorkspace)), tempRoot);
 	fs.rmSync(validationWorkspace, { recursive: true, force: true });
 }
-console.log('Star-list checks passed: comparison, draft generation, PR idempotency, failed validation, permissions and cleanup.');
+
+{
+	const missingRepo = 'Owner/Brand-New-Sample-Tool';
+	const fetchMock = `
+globalThis.fetch = async (url, options = {}) => {
+  const body = options.body ? JSON.parse(options.body) : null;
+  const href = String(url);
+  const reply = (data, status = 200) => ({
+    ok: status < 400,
+    status,
+    json: async () => data,
+    text: async () => JSON.stringify(data)
+  });
+  if (href.includes('graphql') || (body && body.query)) {
+    if (body?.variables?.user) {
+      return reply({
+        data: {
+          user: {
+            lists: {
+              nodes: [{ id: 'list-1', slug: 'mpc-sample' }],
+              pageInfo: { hasNextPage: false, endCursor: null }
+            }
+          }
+        }
+      });
+    }
+    return reply({
+      data: {
+        node: {
+          items: {
+            nodes: [{
+              databaseId: 42,
+              nameWithOwner: ${JSON.stringify(missingRepo)},
+              description: 'A launcher tool for the Akai MPC Sample',
+              stargazerCount: 5
+            }],
+            pageInfo: { hasNextPage: false, endCursor: null }
+          }
+        }
+      }
+    });
+  }
+  if (href.endsWith('/repos/${missingRepo}')) {
+    return reply({
+      full_name: ${JSON.stringify(missingRepo)},
+      description: 'A launcher tool for the Akai MPC Sample',
+      topics: ['mpc-sample'],
+      homepage: null
+    });
+  }
+  if (href.includes('/repos/${missingRepo}/readme')) {
+    return reply({}, 404);
+  }
+  throw new Error('Unexpected star-list CLI fetch: ' + href);
+};
+`;
+	const dry = spawnSync(
+		process.execPath,
+		['--import', `data:text/javascript,${encodeURIComponent(fetchMock)}`, starListScript, '--dry-run'],
+		{
+			encoding: 'utf8',
+			cwd: root,
+			env: {
+				...process.env,
+				STAR_LIST_TOKEN: 'tok',
+				GITHUB_TOKEN: 'tok',
+				GITHUB_REPOSITORY: '2wenty2wo/samplemods',
+				STAR_LIST_USER: '2wenty2wo',
+				STAR_LIST_SLUG: 'mpc-sample'
+			}
+		}
+	);
+	assert.equal(dry.status, 0, dry.stderr || dry.stdout);
+	assert.match(dry.stdout, /missing: 1/);
+	assert.match(dry.stdout, /Would open PR: Add .+/);
+	assert.match(dry.stdout, /Branch: auto\/add-brand-new-sample-tool/);
+	assert.match(dry.stdout, /repo: Owner\/Brand-New-Sample-Tool/);
+	assert.match(dry.stdout, /\*\*GUESS\*\*/);
+	assert.match(dry.stdout, /Dry run: no branch, PR or issue changes/);
+
+	const noToken = spawnSync(process.execPath, [starListScript], {
+		encoding: 'utf8',
+		cwd: root,
+		env: {
+			...process.env,
+			STAR_LIST_TOKEN: '',
+			GITHUB_TOKEN: '',
+			GH_TOKEN: '',
+			GITHUB_REPOSITORY: ''
+		}
+	});
+	assert.notEqual(noToken.status, 0);
+	assert.equal(
+		noToken.stderr.trim(),
+		'A GitHub token is required. Add a STAR_LIST_TOKEN repository secret containing a classic or fine-grained PAT with public read access to the user star list.'
+	);
+}
+
+console.log(
+	'Star-list checks passed: comparison, draft generation, PR idempotency, failed validation, permissions and cleanup, CLI dry-run.'
+);

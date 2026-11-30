@@ -166,7 +166,7 @@ try {
 	assert.throws(() => readEntries(dataDir), /missing mod.yaml/);
 	fs.renameSync(path.join(dataDir, 'mods/host/app.yaml'), path.join(dataDir, 'mods/host/mod.yaml'));
 	fs.mkdirSync(path.join(fixture, 'scripts'));
-	for (const file of ['catalog.js', 'build-data.js', 'validate.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js']) {
+	for (const file of ['catalog.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
@@ -174,7 +174,13 @@ try {
 	fs.copyFileSync(path.join(root, 'src/lib/latest-releases-strip.js'), path.join(fixture, 'src/lib/latest-releases-strip.js'));
 	fs.mkdirSync(path.join(fixture, 'schema'));
 	fs.copyFileSync(path.join(root, 'schema/mod.yaml'), path.join(fixture, 'schema/mod.yaml'));
-	const validate = () => spawnSync(process.execPath, [path.join(fixture, 'scripts/validate.js')], { encoding: 'utf8' });
+	// Run the real scripts/validate.js against the fixture via VALIDATE_ROOT so
+	// coverage is attributed to scripts/validate.js (not a temp copy).
+	const validate = () =>
+		spawnSync(process.execPath, [path.join(root, 'scripts/validate.js')], {
+			encoding: 'utf8',
+			env: { ...process.env, VALIDATE_ROOT: fixture }
+		});
 	assert.match(validate().stderr, /sampleboot/, 'validate requires the PRIMARY_LAUNCHER entry');
 	write('tools/sampleboot/tool.yaml', 'name: SampleBoot\ndescription: Primary launcher\nauthor: pxcm\nwebsite: https://sampleboot.com/\ncompatible: [host]\n');
 	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\n');

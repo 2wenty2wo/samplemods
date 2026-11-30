@@ -8,8 +8,11 @@ import { readEntries, SECTION_FILES } from './catalog.js';
 import { createCatalogPullRequest, markdownText, repoId } from './check-star-list.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const STATE_PATH = path.join(root, 'data', 'watch.json');
+const root = process.env.WATCH_ROOT
+	? path.resolve(process.env.WATCH_ROOT)
+	: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA_DIR = path.join(root, 'data');
+const STATE_PATH = path.join(DATA_DIR, 'watch.json');
 const LABEL = 'release-watch';
 const LABEL_DESCRIPTION = 'Upstream release or page change detected for a catalog entry';
 const SITE_ORIGIN = 'https://samplemods.com';
@@ -556,7 +559,7 @@ export async function runWatch(options = {}) {
 	const repository = options.repository ?? process.env.GITHUB_REPOSITORY ?? null;
 	const canOpenIssues = Boolean(token && repository) && !dryRun;
 
-	const allEntries = options.entries ?? readEntries();
+	const allEntries = options.entries ?? readEntries(DATA_DIR);
 	const releaseEntries = allEntries.filter((entry) => entry.record?.watch);
 	const pageEntries = allEntries.filter(
 		(entry) => Array.isArray(entry.record?.watch_pages) && entry.record.watch_pages.length

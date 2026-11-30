@@ -2,12 +2,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
 	decideWatchUpdate,
 	diffPageWatchLines,
+	extractElementById,
 	extractPageWatchText,
 	fingerprint,
 	manualReleases,
+	pageWatchDisplay,
 	pageWatchFingerprint,
 	pageWatchChangedIssueTitle,
 	pageWatchIssueBody,
@@ -18,6 +22,8 @@ import {
 	serializeState,
 	watchVersionPattern
 } from './watch.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const rssA = `<?xml version="1.0"?>
 <rss version="2.0"><channel>
@@ -480,4 +486,86 @@ assert.equal(manualReleases({ version: '1.01', website: 'https://p.test' }, [])[
 assert.equal(manualReleases({ version: 'r30d-beta3' }, [])[0].prerelease, true);
 assert.deepEqual(manualReleases({ website: 'https://none.test' }, []), []);
 
-console.log('Watch checks passed: RSS channel dates ignored, first-item change, JSON, decideWatchUpdate, HTML hash, no-op runs, alert retry, page watch extract/diff.');
+assert.throws(
+	() => fingerprint('{not-json', 'application/json'),
+	/Invalid JSON body/,
+	'content-type json with invalid body must throw'
+);
+assert.match(
+	fingerprint('{not-json', 'text/plain'),
+	/^[a-f0-9]{64}$/,
+	'non-json content-type still hashes invalid JSON-looking text'
+);
+
+assert.equal(pageWatchDisplay('https://sampleboot.com/#works-with'), 'sampleboot.com#works-with');
+assert.equal(pageWatchDisplay('not a url'), 'not a url');
+
+assert.equal(
+	extractElementById('<meta id="x" content="1"><p id="y">hi</p>', 'x'),
+	'<meta id="x" content="1">',
+	'void elements return the opening tag only'
+);
+assert.equal(extractElementById('<p id="y">hi</p>', 'missing'), null);
+
+const atomLinkOnly = `<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>t</title><link href="https://example.com/via-href"/><guid>not-a-url</guid></item>
+</channel></rss>`;
+assert.equal(
+	parseFeedItems(atomLinkOnly, 'application/rss+xml')[0].html_url,
+	'https://example.com/via-href',
+	'link href attribute is used when link text is empty'
+);
+
+const guidLink = `<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>t</title><guid>https://example.com/via-guid</guid></item>
+</channel></rss>`;
+assert.equal(
+	parseFeedItems(guidLink, 'application/rss+xml')[0].html_url,
+	'https://example.com/via-guid',
+	'http(s) guid is used when link is absent'
+);
+
+{
+	const fixtureDir = fs.mkdtempSync(path.join(os.tmpdir(), 'watch-cli-'));
+	try {
+		const dataDir = path.join(fixtureDir, 'data');
+		const entryDir = path.join(dataDir, 'apps', 'cli-watch-fixture');
+		const statePath = path.join(dataDir, 'watch.json');
+		const url = 'https://watch.example.test/rss';
+		const contentType = 'application/rss+xml';
+		fs.mkdirSync(entryDir, { recursive: true });
+		fs.writeFileSync(path.join(entryDir, 'app.yaml'), `name: CLI Watch Fixture\nwatch: ${url}\n`);
+		const state = {
+			'cli-watch-fixture': { url, fingerprint: fingerprint(rssA, contentType), items: parseFeedItems(rssA, contentType) }
+		};
+		const before = Buffer.from(`${JSON.stringify(state)}\n\n`);
+		fs.writeFileSync(statePath, before);
+
+		const fetchStub = `
+globalThis.fetch = async (url) => {
+  if (url !== ${JSON.stringify(url)}) throw new Error('Unexpected watch fetch: ' + url);
+  return new Response(${JSON.stringify(rssA)}, { headers: { 'content-type': ${JSON.stringify(contentType)} } });
+};
+`;
+		const dryCli = spawnSync(
+			process.execPath,
+			['--import', `data:text/javascript,${encodeURIComponent(fetchStub)}`, path.join(root, 'scripts', 'watch.js'), '--dry-run'],
+			{
+				encoding: 'utf8',
+				cwd: fixtureDir,
+				env: { ...process.env, WATCH_ROOT: fixtureDir, GITHUB_TOKEN: '', GITHUB_REPOSITORY: '' }
+			}
+		);
+		assert.equal(dryCli.status, 0, dryCli.stderr || dryCli.stdout);
+		assert.match(dryCli.stdout, /^cli-watch-fixture: unchanged$/m, dryCli.stderr);
+		assert.match(dryCli.stdout, /Dry run: state not written/);
+		assert.equal(dryCli.stderr, '');
+		assert.deepEqual(fs.readFileSync(statePath), before, 'dry-run must leave fixture state untouched');
+	} finally {
+		fs.rmSync(fixtureDir, { recursive: true, force: true });
+	}
+}
+
+console.log(
+	'Watch checks passed: RSS channel dates ignored, first-item change, JSON, decideWatchUpdate, HTML hash, no-op runs, alert retry, page watch extract/diff, CLI dry-run.'
+);
