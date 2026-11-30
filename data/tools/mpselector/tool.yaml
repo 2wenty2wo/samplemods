@@ -17,3 +17,6 @@ runs_on: [device]
 audience: [musician, player, developer]
 price: free
 source: open
+# Release notes for MPC Calculator v0.1.0-beta: launches via MP Selector (also stock autorun / SampleBoot).
+compatible:
+  - mpc-calculator

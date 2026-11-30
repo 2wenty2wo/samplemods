@@ -881,6 +881,26 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],
+  "mpc-calculator": [
+    {
+      "file": "screenshots/01-main.webp",
+      "source": "https://raw.githubusercontent.com/2wenty2wo/MPC-Calculator/main/tests/golden/preview-calc.png",
+      "repo": "2wenty2wo/MPC-Calculator",
+      "note": "App's own 320x240 render from tests/golden; lossless WebP"
+    },
+    {
+      "file": "screenshots/02-shift.webp",
+      "source": "https://raw.githubusercontent.com/2wenty2wo/MPC-Calculator/main/tests/golden/preview-calc-shift.png",
+      "repo": "2wenty2wo/MPC-Calculator",
+      "note": "App's own 320x240 render from tests/golden; lossless WebP"
+    },
+    {
+      "file": "screenshots/03-settings.webp",
+      "source": "https://raw.githubusercontent.com/2wenty2wo/MPC-Calculator/main/tests/golden/preview-calc-settings.png",
+      "repo": "2wenty2wo/MPC-Calculator",
+      "note": "App's own 320x240 render from tests/golden; lossless WebP"
+    }
+  ],
   "mpc-furnace": [
     {
       "file": "screenshots/01-pattern-editor.webp",
