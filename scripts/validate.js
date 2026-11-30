@@ -8,11 +8,15 @@ import { pluginFirmwareError } from './build-data.js';
 import { readCompat } from './compat.js';
 import { watchVersionPattern } from './watch.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// VALIDATE_ROOT lets tests run this real script against a fixture tree (so c8
+// credits scripts/validate.js instead of a copied temp path).
+const root = process.env.VALIDATE_ROOT
+	? path.resolve(process.env.VALIDATE_ROOT)
+	: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const schema = yaml.load(fs.readFileSync(path.join(root, 'schema', 'mod.yaml'), 'utf8'));
 const validate = new Ajv2020({ allErrors: true, strict: false }).compile(schema);
 let entries;
-try { entries = readEntries(); }
+try { entries = readEntries(path.join(root, 'data')); }
 catch (error) { console.error(error.message); process.exit(1); }
 const ids = new Set(entries.map((entry) => entry.id));
 let failed = false;

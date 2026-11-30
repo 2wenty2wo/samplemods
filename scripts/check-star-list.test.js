@@ -2,9 +2,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { readEntries } from './catalog.js';
 import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, draftEntry, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const starListScript = path.join(root, 'scripts', 'check-star-list.js');
 
 const liveEntries = readEntries();
 assert.equal(new Set(liveEntries.map((entry) => entry.id)).size, liveEntries.length);
@@ -319,4 +324,79 @@ try {
 	assert.equal(path.dirname(fs.realpathSync(validationWorkspace)), tempRoot);
 	fs.rmSync(validationWorkspace, { recursive: true, force: true });
 }
-console.log('Star-list checks passed: comparison, draft generation, PR idempotency, failed validation, permissions and cleanup.');
+
+{
+	const fetchMock = `
+globalThis.fetch = async (url, options = {}) => {
+  const body = options.body ? JSON.parse(options.body) : null;
+  const reply = (data, status = 200) => ({
+    ok: status < 400,
+    status,
+    json: async () => data,
+    text: async () => JSON.stringify(data)
+  });
+  if (String(url).includes('graphql') || (body && body.query)) {
+    if (body?.variables?.user) {
+      return reply({
+        data: {
+          user: {
+            lists: {
+              nodes: [{ id: 'list-1', slug: 'mpc-sample' }],
+              pageInfo: { hasNextPage: false, endCursor: null }
+            }
+          }
+        }
+      });
+    }
+    return reply({
+      data: {
+        node: {
+          items: {
+            nodes: [],
+            pageInfo: { hasNextPage: false, endCursor: null }
+          }
+        }
+      }
+    });
+  }
+  throw new Error('Unexpected star-list CLI fetch: ' + url);
+};
+`;
+	const dry = spawnSync(
+		process.execPath,
+		['--import', `data:text/javascript,${encodeURIComponent(fetchMock)}`, starListScript, '--dry-run'],
+		{
+			encoding: 'utf8',
+			cwd: root,
+			env: {
+				...process.env,
+				STAR_LIST_TOKEN: 'tok',
+				GITHUB_TOKEN: 'tok',
+				GITHUB_REPOSITORY: '2wenty2wo/samplemods',
+				STAR_LIST_USER: '2wenty2wo',
+				STAR_LIST_SLUG: 'mpc-sample'
+			}
+		}
+	);
+	assert.equal(dry.status, 0, dry.stderr || dry.stdout);
+	assert.match(dry.stdout, /missing: 0/);
+	assert.match(dry.stdout, /Dry run: no branch, PR or issue changes/);
+
+	const noToken = spawnSync(process.execPath, [starListScript, '--dry-run'], {
+		encoding: 'utf8',
+		cwd: root,
+		env: {
+			...process.env,
+			STAR_LIST_TOKEN: '',
+			GITHUB_TOKEN: '',
+			GH_TOKEN: '',
+			PATH: ''
+		}
+	});
+	assert.notEqual(noToken.status, 0);
+	assert.match(noToken.stderr, /GitHub token is required|gh/);
+}
+
+console.log(
+	'Star-list checks passed: comparison, draft generation, PR idempotency, failed validation, permissions and cleanup, CLI dry-run.'
+);

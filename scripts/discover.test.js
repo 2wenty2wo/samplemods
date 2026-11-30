@@ -733,8 +733,75 @@ async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus
 		}
 		assert.deepEqual(await fetchDirectoryCandidates([], async () => directoryResponse(directoryList([])), directoryEnv), []);
 		assert.ok(logs.every((message) => !message.includes(privateBody)));
+		assert.equal(
+			await fetchDirectoryCandidates([], async () => { throw new Error('should not fetch'); }, {
+				[DIRECTORY_URL_ENV]: 'not a url'
+			}),
+			null,
+			'invalid directory URL returns null without fetching'
+		);
+		assert.match(logs.at(-1), /mod directory configuration is invalid/i);
 	} finally {
 		Object.assign(console, { warn, log });
+	}
+}
+
+assert.equal(feedHostname('https://Maker.Example.COM/feed.xml'), 'maker.example.com');
+assert.equal(feedHostname('not a url'), null);
+
+{
+	const { argv } = process;
+	const logs = [];
+	const { log, warn } = console;
+	const originalEnv = {
+		GITHUB_TOKEN: process.env.GITHUB_TOKEN,
+		GITHUB_REPOSITORY: process.env.GITHUB_REPOSITORY,
+		[FEED_URL_ENV]: process.env[FEED_URL_ENV],
+		[LIST_URL_ENV]: process.env[LIST_URL_ENV],
+		[DIRECTORY_URL_ENV]: process.env[DIRECTORY_URL_ENV],
+		STAR_LIST_SLUG: process.env.STAR_LIST_SLUG
+	};
+	const { fetch, setTimeout } = globalThis;
+	process.argv = [argv[0], argv[1], '--dry-run', '--since', '2026-11-01'];
+	process.env.GITHUB_TOKEN = 'fixture-token';
+	delete process.env.GITHUB_REPOSITORY;
+	process.env[FEED_URL_ENV] = FEED_FIXTURE_URL;
+	process.env[LIST_URL_ENV] = LIST_FIXTURE_URL;
+	process.env[DIRECTORY_URL_ENV] = directoryUrl;
+	process.env.STAR_LIST_SLUG = 'mpc-sample';
+	console.log = (...args) => logs.push(args.join(' '));
+	console.warn = () => {};
+	globalThis.setTimeout = (callback) => queueMicrotask(callback);
+	globalThis.fetch = async (url, options) => {
+		if (url === FEED_FIXTURE_URL) return reply([], 200);
+		if (url === LIST_FIXTURE_URL) return directoryResponse('');
+		if (url === directoryUrl) return directoryResponse(directoryList([]));
+		const endpoint = String(url).replace('https://api.github.com/', '');
+		if (endpoint === 'graphql') {
+			const { variables } = JSON.parse(options.body);
+			const pageInfo = { hasNextPage: false };
+			return reply({
+				data: variables.user
+					? { user: { lists: { nodes: [{ id: 'fixture', slug: 'mpc-sample' }], pageInfo } } }
+					: { node: { items: { nodes: [], pageInfo } } }
+			});
+		}
+		if (endpoint.startsWith('search/repositories?')) return reply({ items: [] });
+		if (endpoint.startsWith('users/') || endpoint.includes('/forks?')) return reply([]);
+		throw new Error('Unexpected dry-run discover fetch: ' + url);
+	};
+	try {
+		await runDiscovery([{ id: 'maker-known', record: { name: 'Maker Known', repo: 'Fixture/Known' } }]);
+		assert.ok(logs.some((line) => /no candidates — issue would close/i.test(line)));
+		assert.ok(logs.some((line) => /Excluded \(already in catalog or star list\)/i.test(line)));
+	} finally {
+		process.argv = argv;
+		Object.assign(globalThis, { fetch, setTimeout });
+		Object.assign(console, { log, warn });
+		for (const [key, value] of Object.entries(originalEnv)) {
+			if (value === undefined) delete process.env[key];
+			else process.env[key] = value;
+		}
 	}
 }
 
