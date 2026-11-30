@@ -1,5 +1,7 @@
 # Sample Mods
 
+[![codecov](https://codecov.io/gh/2wenty2wo/samplemods/graph/badge.svg)](https://codecov.io/gh/2wenty2wo/samplemods)
+
 [![Sample Mods: mods, apps, games & tools for the Akai MPC Sample](static/og-default.png)](https://samplemods.com)
 
 **[samplemods.com](https://samplemods.com)** is an independent, community-maintained catalog of mods, apps, games, tools, guides and developer resources for the Akai MPC Sample.

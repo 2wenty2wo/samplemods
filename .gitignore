@@ -2,6 +2,7 @@
 /graft/
 
 node_modules/
+coverage/
 build/
 .svelte-kit/
 src/lib/data.json

@@ -4,9 +4,12 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   check:
@@ -22,6 +25,13 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Check bot-owned and generated files
+        if: github.event_name == 'pull_request'
         run: node scripts/check-pr-files.js
       - name: Validate catalog and scripts
-        run: npm test
+        run: npm run coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          use_oidc: true
+          files: coverage/lcov.info
+          fail_ci_if_error: false
