@@ -1,8 +1,8 @@
 name: MPC Calculator
 description: >-
   A calculator for the MPC Sample that uses Microsoft Calculator's engine. Pads act as keys
-  (with Shift for ± √ % 00), with 32-level undo, memory and a history tape. Power → Exit returns
-  to the stock app.
+  (with Shift for +/- , sqrt, % and 00), with 32-level undo, memory and a history tape.
+  Power -> Exit returns to the stock app.
 # Evidence for firmware / launchers (repo description + release v0.1.0-beta, 2026-11-30):
 # - "MPC Calculator: turns the Akai MPC Sample into a calculator"
 # - "Tested on Akai firmware 1.3.0.12. Other firmware: results may vary."
