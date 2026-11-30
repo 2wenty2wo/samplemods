@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
 	TITLE,
 	parseListedBuilds,
@@ -7,6 +10,9 @@ import {
 	formatIssueBody,
 	syncFirmwareIssue
 } from './firmware-watch.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const script = path.join(root, 'scripts', 'firmware-watch.js');
 
 assert.deepEqual(
 	parseListedBuilds('1.3.0.12, 1.4.0.7 (v0.6.6+), 1.4.0.8 (v0.8.0+)'),
@@ -169,4 +175,28 @@ try {
 	globalThis.fetch = originalFetch;
 }
 
-console.log('Firmware-watch checks passed: scan rules, ignore, skip, create/update/close.');
+const dry = spawnSync(process.execPath, [script, '--dry-run'], {
+	encoding: 'utf8',
+	cwd: root,
+	env: { ...process.env, GITHUB_TOKEN: '', GITHUB_REPOSITORY: '' }
+});
+assert.equal(dry.status, 0, dry.stderr);
+assert.match(
+	dry.stdout,
+	/Dry run: no firmware mentions to review\.|Firmware mentions to review/
+);
+
+const missingCreds = spawnSync(process.execPath, [script], {
+	encoding: 'utf8',
+	cwd: root,
+	env: { ...process.env, GITHUB_TOKEN: '', GITHUB_REPOSITORY: '' }
+});
+assert.notEqual(missingCreds.status, 0);
+assert.match(
+	missingCreds.stderr,
+	/GITHUB_TOKEN and GITHUB_REPOSITORY are required/
+);
+
+console.log(
+	'Firmware-watch checks passed: scan rules, ignore, skip, create/update/close, dry-run CLI.'
+);
