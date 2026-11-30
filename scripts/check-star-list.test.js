@@ -326,16 +326,18 @@ try {
 }
 
 {
+	const missingRepo = 'Owner/Brand-New-Sample-Tool';
 	const fetchMock = `
 globalThis.fetch = async (url, options = {}) => {
   const body = options.body ? JSON.parse(options.body) : null;
+  const href = String(url);
   const reply = (data, status = 200) => ({
     ok: status < 400,
     status,
     json: async () => data,
     text: async () => JSON.stringify(data)
   });
-  if (String(url).includes('graphql') || (body && body.query)) {
+  if (href.includes('graphql') || (body && body.query)) {
     if (body?.variables?.user) {
       return reply({
         data: {
@@ -352,14 +354,30 @@ globalThis.fetch = async (url, options = {}) => {
       data: {
         node: {
           items: {
-            nodes: [],
+            nodes: [{
+              databaseId: 42,
+              nameWithOwner: ${JSON.stringify(missingRepo)},
+              description: 'A launcher tool for the Akai MPC Sample',
+              stargazerCount: 5
+            }],
             pageInfo: { hasNextPage: false, endCursor: null }
           }
         }
       }
     });
   }
-  throw new Error('Unexpected star-list CLI fetch: ' + url);
+  if (href.endsWith('/repos/${missingRepo}')) {
+    return reply({
+      full_name: ${JSON.stringify(missingRepo)},
+      description: 'A launcher tool for the Akai MPC Sample',
+      topics: ['mpc-sample'],
+      homepage: null
+    });
+  }
+  if (href.includes('/repos/${missingRepo}/readme')) {
+    return reply({}, 404);
+  }
+  throw new Error('Unexpected star-list CLI fetch: ' + href);
 };
 `;
 	const dry = spawnSync(
@@ -379,10 +397,14 @@ globalThis.fetch = async (url, options = {}) => {
 		}
 	);
 	assert.equal(dry.status, 0, dry.stderr || dry.stdout);
-	assert.match(dry.stdout, /missing: 0/);
+	assert.match(dry.stdout, /missing: 1/);
+	assert.match(dry.stdout, /Would open PR: Add .+/);
+	assert.match(dry.stdout, /Branch: auto\/add-brand-new-sample-tool/);
+	assert.match(dry.stdout, /repo: Owner\/Brand-New-Sample-Tool/);
+	assert.match(dry.stdout, /\*\*GUESS\*\*/);
 	assert.match(dry.stdout, /Dry run: no branch, PR or issue changes/);
 
-	const noToken = spawnSync(process.execPath, [starListScript, '--dry-run'], {
+	const noToken = spawnSync(process.execPath, [starListScript], {
 		encoding: 'utf8',
 		cwd: root,
 		env: {
@@ -390,11 +412,14 @@ globalThis.fetch = async (url, options = {}) => {
 			STAR_LIST_TOKEN: '',
 			GITHUB_TOKEN: '',
 			GH_TOKEN: '',
-			PATH: ''
+			GITHUB_REPOSITORY: ''
 		}
 	});
 	assert.notEqual(noToken.status, 0);
-	assert.match(noToken.stderr, /GitHub token is required|gh/);
+	assert.equal(
+		noToken.stderr.trim(),
+		'A GitHub token is required. Add a STAR_LIST_TOKEN repository secret containing a classic or fine-grained PAT with public read access to the user star list.'
+	);
 }
 
 console.log(

@@ -786,7 +786,18 @@ assert.equal(feedHostname('not a url'), null);
 					: { node: { items: { nodes: [], pageInfo } } }
 			});
 		}
-		if (endpoint.startsWith('search/repositories?')) return reply({ items: [] });
+		if (endpoint.startsWith('search/repositories?')) {
+			return reply({
+				items: [{
+					full_name: 'Fixture/Known',
+					description: 'Maker Known for the Akai MPC Sample',
+					stargazers_count: 3,
+					created_at: '2026-11-12T00:00:00Z',
+					html_url: 'https://github.com/Fixture/Known',
+					archived: false
+				}]
+			});
+		}
 		if (endpoint.startsWith('users/') || endpoint.includes('/forks?')) return reply([]);
 		throw new Error('Unexpected dry-run discover fetch: ' + url);
 	};
@@ -794,6 +805,10 @@ assert.equal(feedHostname('not a url'), null);
 		await runDiscovery([{ id: 'maker-known', record: { name: 'Maker Known', repo: 'Fixture/Known' } }]);
 		assert.ok(logs.some((line) => /no candidates — issue would close/i.test(line)));
 		assert.ok(logs.some((line) => /Excluded \(already in catalog or star list\)/i.test(line)));
+		assert.ok(
+			logs.some((line) => /Fixture\/Known: already in catalog/i.test(line)),
+			'known catalog repo from search must appear in the exclusion list'
+		);
 	} finally {
 		process.argv = argv;
 		Object.assign(globalThis, { fetch, setTimeout });

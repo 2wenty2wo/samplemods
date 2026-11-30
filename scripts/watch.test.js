@@ -525,13 +525,55 @@ assert.equal(
 	'http(s) guid is used when link is absent'
 );
 
-const dryCli = spawnSync(process.execPath, [path.join(root, 'scripts', 'watch.js'), '--dry-run'], {
-	encoding: 'utf8',
-	cwd: root,
-	env: { ...process.env, GITHUB_TOKEN: '', GITHUB_REPOSITORY: '' }
-});
-assert.equal(dryCli.status, 0, dryCli.stderr || dryCli.stdout);
-assert.match(dryCli.stdout, /Dry run: state not written/);
+{
+	const watchStatePath = path.join(root, 'data', 'watch.json');
+	const fixtureDir = fs.mkdtempSync(path.join(os.tmpdir(), 'watch-cli-'));
+	const fixtureState = path.join(fixtureDir, 'watch.json');
+	const before = fs.existsSync(watchStatePath) ? fs.readFileSync(watchStatePath) : null;
+	if (before) fs.writeFileSync(fixtureState, before);
+	const fetchStub = `
+const rss = ${JSON.stringify(rssA)};
+const json = ${JSON.stringify(jsonBody)};
+const html = '<html><body><main>DFOS release notes body</main></body></html>';
+globalThis.fetch = async (url, options = {}) => {
+  const href = String(url);
+  const accept = String(options.headers?.Accept ?? '');
+  if (/wp-json|edd-downloads|application\\/json/i.test(href + accept)) {
+    return new Response(json, { status: 200, headers: { 'content-type': 'application/json' } });
+  }
+  if (/html/i.test(accept) || /getdfos|release-notes/i.test(href)) {
+    return new Response(html, { status: 200, headers: { 'content-type': 'text/html' } });
+  }
+  return new Response(rss, { status: 200, headers: { 'content-type': 'application/rss+xml' } });
+};
+`;
+	const dryCli = spawnSync(
+		process.execPath,
+		['--import', `data:text/javascript,${encodeURIComponent(fetchStub)}`, path.join(root, 'scripts', 'watch.js'), '--dry-run'],
+		{
+			encoding: 'utf8',
+			cwd: root,
+			env: { ...process.env, GITHUB_TOKEN: '', GITHUB_REPOSITORY: '' }
+		}
+	);
+	assert.equal(dryCli.status, 0, dryCli.stderr || dryCli.stdout);
+	assert.match(dryCli.stdout, /Dry run: state not written/);
+	assert.doesNotMatch(
+		`${dryCli.stdout}\n${dryCli.stderr}`,
+		/watch failed/,
+		'stubbed dry-run must not report fetch failures'
+	);
+	const after = fs.existsSync(watchStatePath) ? fs.readFileSync(watchStatePath) : null;
+	assert.deepEqual(after, before, 'dry-run must leave data/watch.json untouched');
+	if (before) {
+		assert.equal(
+			fs.readFileSync(fixtureState, 'utf8'),
+			before.toString('utf8'),
+			'temp fixture snapshot must match the pre-run state'
+		);
+	}
+	fs.rmSync(fixtureDir, { recursive: true, force: true });
+}
 
 console.log(
 	'Watch checks passed: RSS channel dates ignored, first-item change, JSON, decideWatchUpdate, HTML hash, no-op runs, alert retry, page watch extract/diff, CLI dry-run.'
