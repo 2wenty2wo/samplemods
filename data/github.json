@@ -137,8 +137,8 @@
     "database_id": 1452320825,
     "stars": 7,
     "forks": 2,
-    "pushed_at": "2026-11-25T04:42:22Z",
-    "last_commit_at": "2026-11-25T04:08:46Z",
+    "pushed_at": "2026-11-30T07:46:50Z",
+    "last_commit_at": "2026-11-30T07:46:46Z",
     "contributors": 2,
     "open_issues": 3,
     "license": "MIT",
@@ -156,7 +156,7 @@
         "prerelease": true,
         "published_at": "2026-11-25T04:30:51Z",
         "html_url": "https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/fw1.4-plug-and-play-v1",
-        "body": "Plug-and-play card for the **MPC Sample, firmware 1.4.0.7 only**: D.S.B, HS 25, HS Treble Bass and 16 HS effects (official plugins).\n\nUnzip to the root of the SD card and follow `README-INSTALL.txt`. Back up your card first. Taking the card out returns the Sample to stock.\n\n**Pre-release:** the Developer Mode and Enhancements menu steps are taken from Akai's SDK docs and have not been confirmed on a real Sample. The launcher only runs on the exact 1.4.0.7 firmware.\n\nNo SampQOL (it doesn't work on 1.4). Other providers' OS can't be added to this card; use a separate card per OS.\n\nLicences: includes third-party parts under GPL-3, AGPL-3 and the JUCE licence; texts are in `DSB-Performance/os/dsb-os/licenses`. To request the corresponding source for the GPL/AGPL parts, open an issue on this repository.\n\nUnofficial. Not made, endorsed or supported by Akai Professional or inMusic.\n",
+        "body": "> **Download availability (30 November 2026):** ZIP downloads from this release are temporarily withheld pending distribution review. These notes are retained for reference.\n\nPlug-and-play card for the **MPC Sample, firmware 1.4.0.7 only**: D.S.B, HS 25, HS Treble Bass and 16 HS effects (official plugins).\n\nUnzip to the root of the SD card and follow `README-INSTALL.txt`. Back up your card first. Taking the card out returns the Sample to stock.\n\n**Pre-release:** the Developer Mode and Enhancements menu steps are taken from Akai's SDK docs and have not been confirmed on a real Sample. The launcher only runs on the exact 1.4.0.7 firmware.\n\nNo SampQOL (it doesn't work on 1.4). Other providers' OS can't be added to this card; use a separate card per OS.\n\nLicences: includes third-party parts under GPL-3, AGPL-3 and the JUCE licence; texts are in `DSB-Performance/os/dsb-os/licenses`. To request the corresponding source for the GPL/AGPL parts, open an issue on this repository.\n\nUnofficial. Not made, endorsed or supported by Akai Professional or inMusic.\n",
         "truncated": false
       },
       {
@@ -165,7 +165,7 @@
         "prerelease": true,
         "published_at": "2026-11-25T04:42:23Z",
         "html_url": "https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/fw1.3-tester-v1",
-        "body": "Early tester build of the plug-and-play card for the **MPC Sample, firmware 1.3.0.12 only**: boot menu, D.S.B, HS 25, HS FX (Para EQ, Tube Strip, Saturator), SampQOL 0.4.0 and a Stock entry.\n\n**Not the latest of everything, and not fully tested.** D.S.B and HS 25 are rebuilt from source and have not run on a real Sample yet. Stems and project import are untested. The HS QOL add-ons and HS 20, 30, 40 and 60 are not in this build.\n\nBack up your SD card first. Unzip, copy `autorun` and `HS-OS` to the top level of the card, power on and follow `README-TESTERS.txt`. Pull the card and the Sample is stock again. `ADD-OTHER-OS.md` covers adding another OS to the menu.\n\nSampQOL OS is by Snare Bes, included with the author's approval; see its licence in `autorun/os/SampQOL-0.4.0/LICENSE.txt`. Boot menu follows SampleBoot by Alessandro D'Esposito (MIT). Other third-party parts are under the GPL-3; licence texts are in `LICENSES/`. To request the corresponding source for the GPL parts, open an issue on this repository.\n\nUnofficial. Not made, endorsed or supported by Akai Professional, inMusic or the SampQOL author.\n",
+        "body": "> **Download availability (30 November 2026):** ZIP downloads from this release are temporarily withheld pending distribution review. These notes are retained for reference.\n\nEarly tester build of the plug-and-play card for the **MPC Sample, firmware 1.3.0.12 only**: boot menu, D.S.B, HS 25, HS FX (Para EQ, Tube Strip, Saturator), SampQOL 0.4.0 and a Stock entry.\n\n**Not the latest of everything, and not fully tested.** D.S.B and HS 25 are rebuilt from source and have not run on a real Sample yet. Stems and project import are untested. The HS QOL add-ons and HS 20, 30, 40 and 60 are not in this build.\n\nBack up your SD card first. Unzip, copy `autorun` and `HS-OS` to the top level of the card, power on and follow `README-TESTERS.txt`. Pull the card and the Sample is stock again. `ADD-OTHER-OS.md` covers adding another OS to the menu.\n\nSampQOL OS is by Snare Bes, included with the author's approval; see its licence in `autorun/os/SampQOL-0.4.0/LICENSE.txt`. Boot menu follows SampleBoot by Alessandro D'Esposito (MIT). Other third-party parts are under the GPL-3; licence texts are in `LICENSES/`. To request the corresponding source for the GPL parts, open an issue on this repository.\n\nUnofficial. Not made, endorsed or supported by Akai Professional, inMusic or the SampQOL author.\n",
         "truncated": false
       },
       {
@@ -248,19 +248,28 @@
     "database_id": 1457053337,
     "stars": 19,
     "forks": 3,
-    "pushed_at": "2026-11-28T03:29:51Z",
-    "last_commit_at": "2026-11-28T03:29:29Z",
+    "pushed_at": "2026-11-30T01:16:08Z",
+    "last_commit_at": "2026-11-30T01:15:38Z",
     "contributors": 1,
-    "open_issues": 22,
+    "open_issues": 24,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.0K",
-      "published_at": "2026-11-28T03:29:51Z"
+      "tag": "v2.0L",
+      "published_at": "2026-11-30T01:16:08Z"
     },
     "releases": [
+      {
+        "tag": "v2.0L",
+        "name": "LA Version 2.0L",
+        "prerelease": false,
+        "published_at": "2026-11-30T01:16:08Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0L",
+        "body": "## LA Version 2.0L\n\n- **No more noise when sampling through USB.** The computer's audio is now read with a 16-tap windowed sinc as the two clocks drift apart (it was read linearly, which put noise in the high end: -17 dB at 9 kHz, now -78 dB). The same reader is used for USB Audio Out and USB Indiv Outs.\n- **A loaded program plays on the current track.** Loading a program (600 S, MPC 1000/2500 or 2000XL) into another program slot now sets the current DRUM track and the pads to it; the track kept playing the program it had.\n- **Imported attack and decay.** MPC 1000/2500 and 2000XL programs had their attack and decay converted 10 times too long (up to 30 s), so Note On pads rang on after release. 0-100 now converts to 0-3 s, and back the same way when saving.\n- **Track names.** A named track shows its name on Main and Track Mute before anything is recorded on it (it showed \"(unused)\").\n- Manual updated.\n",
+        "truncated": false
+      },
       {
         "tag": "v2.0K",
         "name": "LA Version 2.0K",
@@ -278,15 +287,6 @@
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0J",
         "body": "## LA Version 2.0J\n\n- **Live Looper footswitch: LOOP NEXT** (MIDI Settings, Footswitch). The first press starts a Live Looper take on the selected pad (or the next empty pad after it), from any page. Each press after that arms the next empty pad, and a message names it (`Next take: Pad A03`). Pressed while a take is recording, the next take starts on the bar 1 after it drops in. The pedal never stops a take: **STOP** ends it.\n- **Playhead in every program.** The playhead on Trim, Loop and Zone Assign only showed in program 1; on any other program it was missing. It now shows in every program.\n- **USB Indiv Out, by track:** a pad pressed by hand comes out on its part's output. When the active track doesn't play that pad, it plays through the track of the sequence that does (same program) and has an output.\n- **Outs to DAW** (Additional Settings 3, default ON): with USB Indiv Out on, the MPC 600 S tells the computer what is on each output (mono or a stereo side, and the track or sound name) over USB MIDI, when anything changes and at each Start. LA DAW names its tracks from it; other programs ignore it. OFF sends nothing extra.\n- **Note Repeat starts at Start TC.** At power-on, Note Repeat's rate is the Start TC value (Additional Settings). Repeat has no 1/64: 1/64 and 1/64T start it at 1/32 and 1/32T, OFF at 1/16.\n- Manual updated.\n",
         "truncated": false
-      },
-      {
-        "tag": "v2.0I",
-        "name": "LA Version 2.0I",
-        "prerelease": false,
-        "published_at": "2026-11-27T04:38:31Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0I",
-        "body": "## LA Version 2.0I\n\n- **Phantom pads, buttons and wheel fixed.** At power-on the stock app can switch the panel's MIDI port to timestamp framing (every message wrapped in a 32-byte block with the time). Linux keeps that setting for whoever opens the port next. On those boots the MPC 600 S read the timestamps as messages: pads you didn't touch played, pages opened by themselves (Input Effects), the wheel jumped. Whether it happened depended on how far the stock app got before being stopped, so it came and went between boots. The MPC 600 S now switches framing off on the panel, the MIDI jacks and USB MIDI when it opens them. `mpc-os.log` on the card records `panel port: plain bytes (framing off)` at each start.\n- **Real presses no longer thrown away.** A raw recording of the panel showed that pad hits don't move the wheel or press buttons, and that turning the wheel doesn't play pads. The filters that assumed they did are gone. They were dropping pad hits under velocity 80 for 0.4 s after the wheel moved (ghost notes), single wheel steps just after a pad, B1-B3 and -/+ just after a pad, and a softer pad played together with a harder neighbour. Pad Thresh (default 30) is the pads' one filter for light hits. The guards after K1-K3 and the slider stay.\n- **Track Mute setting** (Additional Settings 2): **AT ONCE** (default, as since 2.0F) or **NEXT NOTE** (as before 2.0F: a mute lets the sound end, an unmute waits for the track's next note).\n- **Clear Pgm asks which program.** SHIFT + B3 on Program Config starts on the program shown, and the wheel picks any other program with sounds. Before, reaching another program meant moving the track onto it, and Undo after clearing could leave the track on another program, so a chopped sequence played another program's pads (chops \"out of order\").\n- **Start screen:** Original MPC design by Roger Linn, Akai Electric Co., Ltd.\n- Manual updated.",
-        "truncated": false
       }
     ],
     "archived": false
@@ -296,8 +296,8 @@
     "database_id": 1456339402,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-11-24T07:32:03Z",
-    "last_commit_at": "2026-11-24T07:32:01Z",
+    "pushed_at": "2026-11-30T07:48:32Z",
+    "last_commit_at": "2026-11-30T07:48:31Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -305,10 +305,28 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.0.7.4",
-      "published_at": "2026-11-22T15:19:55Z"
+      "tag": "v0.1.1.3",
+      "published_at": "2026-11-29T21:46:38Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1.3",
+        "name": "ArpeggiGator v0.1.1.3",
+        "prerelease": false,
+        "published_at": "2026-11-29T21:46:38Z",
+        "html_url": "https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.1.3",
+        "body": "ArpeggiGator v0.1.1.3\r\n\r\n- New ninth engine, BOMBARDINO, added to `EngineMode`; selectable with SHIFT+DATA as `0/9...9/9`.\r\n- Panel and visual updates: panel layout (HOLD y=133, HOLD OFF y=147, SHIFT+DATA MENU y=163 with font 10); comet (wide head, four phases, HELP! only on an active pad); T-REX B3 (`TrexDanger` LOW/MED/HIGH/EXTREME, immediately audible, rotator cue withdrawn); B2 version label `v0.1.1.3`.\r\n- BOMBARDINO animation and audio: large jaw, 45-degree front view, four-phase propellers, 40 ms vortex, smoke, cords-free bombs, HOLD freezes animation; B2 `TAXI/CLIMB/CRUISE/AFTERBR`, B3 `GLIDE/BANK/LOOP/PULLUP`, offsets `0..7`.\r\n- Right-frame palette updated: `METAL_DARK 0xff465463`, orange frame/title `0xffffc04d`, `PULSE 0xff8bd044`, `SUB 0xff87ceeb`, `PROP_BLADE 0xff253040`, green `SKIN` frame, yellow `RATE 0xfff8ca69`, grey B1 background with orange text and frame.\r\n- Verification: `201 passed / 0 failed` with `--no-default-features --lib` and with `--features native-audio --lib`.\r\n- Artifact SHA-256: `arpeggigator-v0.1.1.3.zip` = `5571902cc63d192ab8ea655c14be49d995465b7c5ebdc42686f95b49643e747d`; `arpeggigator-v0.1.1.3-lab.so` = `4c5ab3d1272d02e67ffca714aaeddb171075bda2e89b59696c84314a829af064`. The ZIP contains exactly seven entries: six under `autorun/` plus the English handoff file at the archive root.\r\n- Delivery: the ZIP is the ready-to-use SD-card package (unzip, copy `autorun/` to the card); the `.so` is supplied separately for emulator / QA-DEV.\r\n\r\n---\r\n\r\nArpeggiGator is BETA software, unofficial and provided AS IS. Back up your SD card before installing.\r\n\r\nDownload: ZIP is the ready-to-use SD-card package; the .so is for emulator / QA-DEV only.\r\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.0.7.12",
+        "name": "ArpeggiGator v0.0.7.12",
+        "prerelease": false,
+        "published_at": "2026-11-29T21:46:17Z",
+        "html_url": "https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.0.7.12",
+        "body": "ArpeggiGator v0.0.7.12\r\n\r\n- Verified build of the 0.0.7.x line, keeping the native-audio SD-card package and the firmware 1.3.0.12 guard.\r\n- Verification: `116 passed / 0 failed` with `--no-default-features --lib` and with `--features native-audio --lib`.\r\n- Artifact SHA-256: `arpeggigator-v0.0.7.12.zip` = `c066f1214d4acd80473af7229d9a9030491a7461ca0e00f02957dd8395d98e2a`; `arpeggigator-v0.0.7.12-lab.so` = `054a1a7fdc8bda7e325a34d610bec3d703e6a54fed1695fda58a0d5ffe7f204c`. The ZIP contains exactly seven entries: six under `autorun/` plus the English handoff file at the archive root.\r\n- Delivery: the ZIP is the ready-to-use SD-card package (unzip, copy `autorun/` to the card); the `.so` is supplied separately for emulator / QA-DEV.\r\n\r\n---\r\n\r\nArpeggiGator is BETA software, unofficial and provided AS IS. Back up your SD card before installing.\r\n\r\nDownload: ZIP is the ready-to-use SD-card package; the .so is for emulator / QA-DEV only.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.0.7.4",
         "name": "ArpeggiGator v0.0.7.4",
@@ -316,24 +334,6 @@
         "published_at": "2026-11-22T15:19:55Z",
         "html_url": "https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.0.7.4",
         "body": "# ArpeggiGator v0.0.7.4\r\n\r\nNative pad LED restoration fix, on top of the v0.0.7.3 STOP repaint fix.\r\n\r\n## What's new\r\n- Removed `extinguish_pads()`: leaving 16 Levels / Sample for MUTE no longer forces all 16 pads to black. The mod now calls `lighting::restore_pad_rgbs()`, which actively re-sends the MPC's native colours, so active tracks stay lit (orange in MUTE, cyan in Sample) without touching a pad.\r\n- Applies to engine-state reset, background-playback exit and `Drop`.\r\n- Unit test `mutator_mute_sample_pad_lighting_restoration` added; full suite **88 passed, 0 failed**.\r\n- Verified on DEV (:8765), QA (:8766) and on physical AKAI MPC Sample (firmware 1.3.0.12) by the project owner.\r\n\r\n## Downloads\r\n\r\n| File | Purpose | SHA-256 |\r\n|---|---|---|\r\n| `arpeggigator-v0.0.7.4.zip` | Physical MPC Sample 1.3.0.12 - extract `autorun/` to a clean SD card. Includes the pre-insertion handoff | `dea08ff69b0db23a0f79e053d40f8acede78801139e5f102cd41464ab7119c97` |\r\n| `arpeggigator-v0.0.7.4-lab.so` | Emulator / QA - `python3 lab.py preload <path>`. Not an SD-card package | `60b1cbed5a74def68873fb6ef898946e66619a9ad8198aaf9d9da458375f50ad` |\r\n\r\nPackage integrity: **20/20** checks PASS (`scripts/verify-v070.py`).\r\n\r\n## Note\r\nFirmware-guarded (hash `44507c7a...`) and writes only to `/run`. Removing the card without a restart leaves the module loaded until power cycle. Beta software - back up your SD card and projects before installing. Independent project, not affiliated with AKAI Professional.",
-        "truncated": false
-      },
-      {
-        "tag": "v0.0.7.3",
-        "name": "ArpeggiGator v0.0.7.3",
-        "prerelease": false,
-        "published_at": "2026-11-22T14:43:11Z",
-        "html_url": "https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.0.7.3",
-        "body": "# ArpeggiGator v0.0.7.3\r\n\r\nRepaint fix after STOP in 16 Levels, on top of the native audio engine and the first-pad fix.\r\n\r\n## What's new\r\n- Dashboard refresh and stale-frame cleanup after STOP (code 81) in 16 Levels — the LCD no longer freezes on the last frame.\r\n- Verified in the DEV/QA emulator and confirmed on physical AKAI MPC Sample hardware (30-60 min session, firmware 1.3.0.12).\r\n\r\n## Downloads\r\n\r\n| File | Purpose | SHA-256 |\r\n|---|---|---|\r\n| `arpeggigator-v0.0.7.3.zip` | Physical MPC Sample 1.3.0.12 - extract `autorun/` to a clean SD card | `1d1a884cfbe8afaf92e47b64567a4d0f7de5110a99c20319ec42a617ddaf4369` |\r\n| `arpeggigator-v0.0.7.3-lab.so` | Emulator / QA - `python3 lab.py preload <path>`. Not an SD-card package | `4799d4a0279ee47269ca7a45ec9497a891b611953104c75023179e5b0da6b3e7` |\r\n\r\n## Note\r\nFirmware-guarded (hash `44507c7a...`) and writes only to `/run`. Removing the card without a restart leaves the module loaded until power cycle. Beta software - back up your SD card and projects before installing. Independent project, not affiliated with AKAI Professional.",
-        "truncated": false
-      },
-      {
-        "tag": "v0.0.7.2",
-        "name": "ArpeggiGator v0.0.7.2",
-        "prerelease": false,
-        "published_at": "2026-11-18T22:34:33Z",
-        "html_url": "https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.0.7.2",
-        "body": "# ArpeggiGator v0.0.7.2\r\n\r\nCosmetic caption release. Same audio engine, same firmware guard and same safety guarantees as v0.0.7.1.\r\n\r\n## What's new\r\n- `ACORDATOR` → `ACCORDATOR`\r\n- `MODE: ACORD` → `MODE: ACCORD`\r\n- MUTATOR no longer prints the freeze state twice: `SUBTLE FRZ:OFF` instead of `SUBTLE FRZ OFF FRZ:OFF`.\r\n- QA visual verification 10/10, 87/87 tests, 20/20 package checks, 15/15 independent verification.\r\n\r\n## Downloads\r\n\r\n| File | Purpose | SHA-256 |\r\n|---|---|---|\r\n| `arpeggigator-v0.0.7.2.zip` | Physical MPC Sample 1.3.0.12 — extract into `autorun/` on a clean SD card | `79d7db740ef1d27ac5250c33c27fc186beaa7129f8890ccbd295515da2924f2b` |\r\n| `arpeggigator-v0.0.7.2-lab.so` | Emulator / QA — `python3 lab.py preload <path>` | `3e2fac83cc4a9c5fe3421b2e58b4ec47f1943be60d1988cec01ef013d785aca8` |\r\n\r\n## Note\r\nFirmware-guarded (hash `44507c7a…`) and writes only to `/run`. Removing the card without a restart leaves the module in memory; the console returns to its factory state after a restart.",
         "truncated": false
       }
     ],
@@ -619,8 +619,8 @@
     "database_id": 1453118236,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-11-29T17:58:45Z",
-    "last_commit_at": "2026-11-29T17:58:43Z",
+    "pushed_at": "2026-11-30T03:08:59Z",
+    "last_commit_at": "2026-11-30T03:07:03Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -634,16 +634,16 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-11-29 01:46 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-11-30 03:08 UTC)",
         "prerelease": true,
-        "published_at": "2026-11-29T01:47:02Z",
+        "published_at": "2026-11-30T03:08:59Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
       },
       {
         "tag": "bridge-latest",
-        "name": "MPC bridge (built 2026-11-29 01:46 UTC, 69cacfd)",
+        "name": "MPC bridge (built 2026-11-30 03:08 UTC, 0853802)",
         "prerelease": true,
         "published_at": "2026-11-29T00:47:23Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/bridge-latest",
@@ -893,10 +893,10 @@
     "database_id": 1290369582,
     "stars": 7,
     "forks": 0,
-    "pushed_at": "2026-11-23T20:14:38Z",
+    "pushed_at": "2026-11-30T02:48:02Z",
     "last_commit_at": "2026-11-23T20:14:37Z",
     "contributors": 3,
-    "open_issues": 4,
+    "open_issues": 3,
     "license": "MIT",
     "description": "Manage your sample library and export it to the Akai MPC Sample — organised by category into folders, straight to your SD card.",
     "default_branch": "main",
@@ -992,7 +992,7 @@
     "pushed_at": "2026-11-29T15:26:38Z",
     "last_commit_at": "2026-11-27T18:14:16Z",
     "contributors": 1,
-    "open_issues": 8,
+    "open_issues": 9,
     "license": "GPL-2.0",
     "description": "One card, many firmwares. A microSD launcher for the Akai MPC Sample: turn the dial to pick which app or mod runs.",
     "default_branch": "main",
@@ -1881,7 +1881,7 @@
   "inmusic-software/az0x-open-source": {
     "full_name": "inmusic-software/az0x-open-source",
     "database_id": 1445866743,
-    "stars": 248,
+    "stars": 249,
     "forks": 28,
     "pushed_at": "2026-11-25T14:00:03Z",
     "last_commit_at": "2026-11-24T19:23:57Z",
@@ -1898,12 +1898,12 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 254,
-    "forks": 54,
+    "stars": 260,
+    "forks": 56,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
-    "open_issues": 31,
+    "open_issues": 32,
     "license": null,
     "description": "Build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description, with an AI coding agent. You never have to read C++ if you do not want to.",
     "default_branch": "main",
@@ -2557,10 +2557,10 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 92,
+    "stars": 93,
     "forks": 17,
-    "pushed_at": "2026-11-29T16:35:23Z",
-    "last_commit_at": "2026-11-29T16:34:26Z",
+    "pushed_at": "2026-11-29T23:32:23Z",
+    "last_commit_at": "2026-11-29T23:24:22Z",
     "contributors": 4,
     "open_issues": 16,
     "license": "AGPL-3.0",
@@ -2568,10 +2568,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.10.7",
-      "published_at": "2026-11-29T16:36:16Z"
+      "tag": "v0.10.8",
+      "published_at": "2026-11-29T23:33:14Z"
     },
     "releases": [
+      {
+        "tag": "v0.10.8",
+        "name": "Melodee 0.10.8",
+        "prerelease": false,
+        "published_at": "2026-11-29T23:33:14Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.8",
+        "body": "Melodee 0.10.8 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.7:** copy `Melodee-MPC-Sample-v0.10.8.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.8?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## New\n\n- **Expansion covers.** In `Samples/Expansions` the sample browser shows one expansion at a time: its cover, its name, its maker, and how many kits (pads icon) and keygroups (keyboard icon) it holds. Turn the encoder to go through them and push it to open one; an expansion without a picture shows its initials. Inside an expansion, a band of its cover runs over the list. With the cursor on an `.xpn`, a sheet under its row shows its cover, name, maker, programs and size before you install it. The cover also shows on **LOAD KIT**, beside a keygroup's facts on **ZONES**, and on the rows of **STARRED** and **RECENT**. Covers come from the picture an expansion's `Expansion.xml` names, any picture at its top, a picture named `cover`, `folder` or `artwork` in any folder, or a DecentSampler preset's background. See [Expansions and covers](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#expansions-and-covers).\n- **Keygroups first on a keygroup track.** On a **KEYGROUP** track the browser lists the expansions that hold keygroups first, and in a folder keygroup programs before kits. On any other track kits come first. Melodee reads each program to tell a kit from a keygroup.\n- **Screensaver art.** Settings > **SCREEN** > **Screensaver art**: **Logo**, or **Cover**, the cover of the selected track's kit or keygroup. A track without a cover shows the logo. See [Screensaver](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/settings.md#screensaver).\n- **Recall length.** Settings > **SAMPLING** > **Recall length**: 25 s, 1, 2 or 4 min, how far back Audio Recall reaches. A longer buffer takes more memory (4 minutes at 48 kHz: about 92 MB), and a new length starts the buffer empty. With **Resample** as the Input Config source, the buffer keeps the mix while you monitor an input through an audio track, a loop or a MIDI track's **AUDIO** input. See [Audio Recall and Resample](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#audio-recall-and-resample).\n- **Chop: slices into any bank.** On the **TO PADS** sheet, **PAD BANK** (**SHIFT** + **PAD BANK** for the bank before) picks the bank the slices start in; the sheet shows the first empty pad from there, such as **from C01**. Filled pads are skipped. With no empty pad from that bank on, the sheet says so and stays open. See [Slices on pads](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#slices-on-pads).\n- **Chop: B2 PREVIEW.** **B2** (**PREVIEW**) turns off hearing a cut after you move it; the choice is kept. On Auto, **B2** stays **CLEAN**. See [Chop](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#chop).\n- **The mixer names the selected channel** (#88). Its name shows in its colour next to **SELECT**. A pad on an empty track only selects it there; push the encoder for its new track cards. See [The mixer](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/mixer-and-effects.md#the-mixer).\n\n## Faster\n\n- **MPC 3 expansions open sooner.** A folder of `.xty` programs opens about 4 seconds sooner, and the browser no longer reads them again while you stay in the folder.\n\n## Fixed\n\n- **Long names show in full in the browser.** File and folder names were cut after 26 characters.\n- **A long folder name no longer runs into the track number** at the top of the browser. The pad it loads onto, then the folder's item count, make room for it.\n\nEarlier changes are in the [0.10.7](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.7) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.10.7",
         "name": "Melodee 0.10.7",
@@ -2588,15 +2597,6 @@
         "published_at": "2026-11-29T14:07:50Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.6",
         "body": "Melodee 0.10.6 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.5:** copy `Melodee-MPC-Sample-v0.10.6.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.6?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## New\n\n- **Draw Motion by hand.** On Motion, **SHIFT** + **B3** (**DRAW**) turns draw mode on or off; the header shows **DRAW** and where the cursor is. Turn the encoder to move the cursor a step of **Q** at a time, and push it to add a point on the lane in hand. The lane goes in a straight line from each point to the next, and before the first point it holds that point's value. With **SEQ RECORD** off, the lane's knob sets the point's value (so does the fader when it follows that knob), **SHIFT** + encoder moves the point, a push on a point switches it between a line and a step that holds, and **ERASE** takes it out. To start a new lane, turn its parameter on any page first: Motion lists it while drawing. Points recorded with **SEQ RECORD** hold as before. A project with drawn lines opened in 0.10.5 or earlier plays each drawn point as a step that holds. See [The pattern editors](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#the-pattern-editors). Contributed by Maarten O. (@mo-66-gh) in #58 and keremimo/ellic-core#2.\n\n## Fixed\n\n- **The fader follows Motion's knobs again.** Since 0.10.5, turning **K1**–**K3** on Motion left the fader where it was. It moves onto that knob's lane again, as on other pages.\n- **Messages in the header show in full.** A long message was cut short. The transport and tempo now make room for it, and it wraps onto up to three lines.\n\nEarlier changes are in the [0.10.5](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.5) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.10.5",
-        "name": "Melodee 0.10.5",
-        "prerelease": false,
-        "published_at": "2026-11-29T13:06:35Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.5",
-        "body": "Melodee 0.10.5 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.4:** copy `Melodee-MPC-Sample-v0.10.5.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.5?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## New\n\n- **Save several banks in one file.** In the sample browser, **SHIFT** + **SAMPLE SELECT** opens **SAVE BANK** with the bank in view picked. Push a bank's card to add it or leave it out, or use **WHOLE KIT** for every filled bank, then push **SAVE** and name the file. A kit with one filled bank goes straight to the name. Push the encoder on a file of several banks and **LOAD KIT** opens, each bank going into the bank it was saved from. Earlier versions load the first bank of such a file. See [Banks](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#banks).\n- **Motion lists every lane.** Motion now shows every lane of the pattern that holds recorded movement, one row each with its name and line, so a movement recorded by accident is easy to find. Before, it showed three lanes and left the rest out. The header shows how many lanes there are; seven rows show at a time and the list scrolls past that. **K1**–**K3** are the lane in hand and the two beside it in its group of three, marked in their knob colours. **−** / **+** step through the lanes, a knob turn takes its lane, and on a kit a pad takes its first lane; pads with Motion are lit, the pad of the lane in hand white. A lane left from an effect that has since been removed is listed by its slot (**FX 2 PARAM 1**). Lanes no longer appear for knobs that hold no movement, so an empty pattern shows **No motion**. See [The pattern editors](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#the-pattern-editors).\n- **Erase Motion.** On Motion, turn the encoder to walk through the points of the lane in hand; the header shows where the point under the cursor is and its value, and **ERASE** takes it out. Hold **ERASE** while the pattern plays to erase the lane in hand's points as the playhead passes them. **ERASE** + **K1**–**K3** erases that lane at once, without a question. Each is one undo. See [The pattern editors](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#the-pattern-editors).\n- **Fader lock.** On the Fader page (**SHIFT** + **Pad 9**), **B1** (**LOCK**) locks the fader to the volume of the last pad you played, on every page except the mixer, where it still controls the selected channel's level. On a track without pads it controls the track level. Fader lock is also in Settings > **KNOBS**. See [Fader](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/mixer-and-effects.md#fader).\n\n## Fixed\n\n- **A song clip cut short stops its sounds** (#85). When a clip ends part way through its pattern, its one-shot samples and held notes stop at its end instead of playing on into the next clip. A clip that plays its whole pattern lets them ring out, and a muted clip after it stops them. See [Song](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/song.md).\n\nEarlier changes are in the [0.10.4](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.4) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
         "truncated": false
       }
     ],
@@ -2782,7 +2782,7 @@
   "mattaereal/awesome-mpc-sample": {
     "full_name": "mattaereal/awesome-mpc-sample",
     "database_id": 1472559972,
-    "stars": 1,
+    "stars": 2,
     "forks": 1,
     "pushed_at": "2026-11-26T02:12:51Z",
     "last_commit_at": "2026-11-26T02:12:51Z",
@@ -2890,10 +2890,10 @@
     "database_id": 1383422545,
     "stars": 228,
     "forks": 113,
-    "pushed_at": "2026-11-29T10:00:29Z",
-    "last_commit_at": "2026-11-29T10:00:28Z",
-    "contributors": 86,
-    "open_issues": 21,
+    "pushed_at": "2026-11-30T06:20:46Z",
+    "last_commit_at": "2026-11-30T06:20:45Z",
+    "contributors": 91,
+    "open_issues": 13,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -2938,8 +2938,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-11-29T12:33:11Z",
-    "last_commit_at": "2026-11-29T12:33:09Z",
+    "pushed_at": "2026-11-30T06:38:38Z",
+    "last_commit_at": "2026-11-30T06:38:32Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
