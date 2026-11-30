@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
 	collectEntryYamlChanges,
 	extractRepoField,
@@ -6,6 +9,11 @@ import {
 	repoFieldChanged,
 	shouldEnrichOnPush
 } from './enrich-on-push.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const script = path.join(root, 'scripts', 'enrich-on-push.js');
+const runCli = (...args) =>
+	spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', cwd: root });
 
 assert.equal(isEntryYamlPath('data/plugins/mpc-vst-plaits/plugin.yaml'), true);
 assert.equal(isEntryYamlPath('data/apps/dfos/app.yaml'), true);
@@ -125,6 +133,83 @@ assert.equal(
 	'collected repo change triggers'
 );
 
+const renameGit = (args) => {
+	if (args[0] === 'diff') return 'R100\tdata/tools/old/tool.yaml\tdata/tools/new/tool.yaml\n';
+	if (args[0] === 'show' && args[1].startsWith('aaa:')) return 'repo: a/old\n';
+	if (args[0] === 'show' && args[1].startsWith('bbb:')) return 'repo: a/new\n';
+	throw new Error(`unexpected git ${args.join(' ')}`);
+};
+const renamed = collectEntryYamlChanges('aaa', 'bbb', { git: renameGit });
+assert.deepEqual(renamed, [
+	{
+		path: 'data/tools/new/tool.yaml',
+		oldPath: 'data/tools/old/tool.yaml',
+		status: 'R',
+		repoChanged: true
+	}
+]);
+assert.equal(shouldEnrichOnPush({ changes: renamed }), true, 'rename with repo change triggers');
+
+const renameMissGit = (args) => {
+	if (args[0] === 'diff') return 'R050\tdata/readme/a.md\tdata/readme/b.md\n';
+	throw new Error(`unexpected git ${args.join(' ')}`);
+};
+assert.deepEqual(
+	collectEntryYamlChanges('aaa', 'bbb', { git: renameMissGit }),
+	[],
+	'rename of non-entry paths is ignored'
+);
+
+const showFailGit = (args) => {
+	if (args[0] === 'diff') return 'M\tdata/apps/dfos/app.yaml\n';
+	throw new Error('show unavailable');
+};
+assert.deepEqual(
+	collectEntryYamlChanges('aaa', 'bbb', { git: showFailGit }),
+	[{ path: 'data/apps/dfos/app.yaml', status: 'M', repoChanged: false }],
+	'missing git show treats repo as unchanged'
+);
+
+const renameShowFailGit = (args) => {
+	if (args[0] === 'diff') return 'R100\tdata/tools/old/tool.yaml\tdata/tools/new/tool.yaml\n';
+	throw new Error('show unavailable');
+};
+assert.deepEqual(
+	collectEntryYamlChanges('aaa', 'bbb', { git: renameShowFailGit }),
+	[
+		{
+			path: 'data/tools/new/tool.yaml',
+			oldPath: 'data/tools/old/tool.yaml',
+			status: 'R',
+			repoChanged: false
+		}
+	],
+	'rename with failed show still records the rename'
+);
+
+const skipNull = runCli('--before', '0000000', '--after', 'abc123');
+assert.equal(skipNull.status, 1);
+assert.match(skipNull.stdout, /skip: missing or null before SHA/);
+
+const skipMissing = runCli('--after', 'abc123');
+assert.equal(skipMissing.status, 1);
+assert.match(skipMissing.stdout, /skip: missing or null before SHA/);
+
+const head = spawnSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', cwd: root }).stdout.trim();
+const parent = spawnSync('git', ['rev-parse', 'HEAD~1'], { encoding: 'utf8', cwd: root }).stdout.trim();
+const cliRun = runCli(
+	'--before',
+	parent,
+	'--after',
+	head,
+	'--actor',
+	'github-actions[bot]',
+	'--message',
+	'chore: refresh GitHub metadata'
+);
+assert.equal(cliRun.status, 1, 'bot metadata refresh must skip');
+assert.match(cliRun.stdout, /^skip$/m);
+
 console.log(
-	'Enrich-on-push checks passed: path filter, add/repo/rename triggers, ordinary edit skip, bot metadata guard.'
+	'Enrich-on-push checks passed: path filter, add/repo/rename triggers, ordinary edit skip, bot metadata guard, CLI.'
 );

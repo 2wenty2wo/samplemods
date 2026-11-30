@@ -1,10 +1,43 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
 	TITLE,
 	open404Entries,
 	format404IssueBody,
 	sync404Issue
 } from './enrich-404-issue.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const script = path.join(root, 'scripts', 'enrich-404-issue.js');
+const fetchMock = `
+globalThis.fetch = async (url, options = {}) => {
+  const method = options.method ?? 'GET';
+  if (method === 'GET' && url.includes('/issues')) {
+    return { ok: true, status: 200, json: async () => [] };
+  }
+  if (method === 'GET' && url.includes('/labels/')) {
+    return { ok: false, status: 404, json: async () => ({}) };
+  }
+  if (method === 'POST') {
+    return { ok: true, status: 201, json: async () => ({ number: 7 }) };
+  }
+  return { ok: true, status: 200, json: async () => ({}) };
+};
+`;
+const runCli = (env = {}, args = []) =>
+	spawnSync(
+		process.execPath,
+		['--import', `data:text/javascript,${encodeURIComponent(fetchMock)}`, script, ...args],
+		{
+			encoding: 'utf8',
+			cwd: root,
+			env: { ...process.env, GITHUB_TOKEN: '', GITHUB_REPOSITORY: '', ENRICH_404_PATH: '', ...env }
+		}
+	);
 
 const entries = [
 	{ id: 'gone-mod', section: 'mods', record: { repo: 'owner/gone', status: 'beta' } },
@@ -84,4 +117,44 @@ try {
 	globalThis.fetch = originalFetch;
 }
 
-console.log('Enrich 404 issue checks passed: filter removed, format body, create/update/close without duplicates.');
+const missingCreds = runCli();
+assert.notEqual(missingCreds.status, 0);
+assert.match(missingCreds.stderr, /GITHUB_TOKEN and GITHUB_REPOSITORY are required/);
+
+const noReport = runCli({ GITHUB_TOKEN: 'tok', GITHUB_REPOSITORY: '2wenty2wo/samplemods' });
+assert.equal(noReport.status, 0, noReport.stderr);
+assert.match(noReport.stdout, /No enrich 404 report; skipping issue sync/);
+
+const reportDir = fs.mkdtempSync(path.join(os.tmpdir(), 'enrich-404-'));
+const reportPath = path.join(reportDir, '404.json');
+fs.writeFileSync(reportPath, JSON.stringify([{ id: 'gone-mod', section: 'mods', repo: 'owner/gone' }]));
+const withRows = runCli({
+	GITHUB_TOKEN: 'tok',
+	GITHUB_REPOSITORY: '2wenty2wo/samplemods',
+	ENRICH_404_PATH: reportPath
+});
+assert.equal(withRows.status, 0, withRows.stderr);
+assert.match(withRows.stdout, /Synced 404 tracking issue \(1 entry\)/);
+
+fs.writeFileSync(reportPath, '[]');
+const emptyRows = runCli({
+	GITHUB_TOKEN: 'tok',
+	GITHUB_REPOSITORY: '2wenty2wo/samplemods',
+	ENRICH_404_PATH: reportPath
+});
+assert.equal(emptyRows.status, 0, emptyRows.stderr);
+assert.match(emptyRows.stdout, /Closed 404 tracking issue/);
+
+fs.writeFileSync(reportPath, '{"not":"array"}');
+const badRows = runCli({
+	GITHUB_TOKEN: 'tok',
+	GITHUB_REPOSITORY: '2wenty2wo/samplemods',
+	ENRICH_404_PATH: reportPath
+});
+assert.notEqual(badRows.status, 0);
+assert.match(badRows.stderr, /expected a JSON array/);
+fs.rmSync(reportDir, { recursive: true, force: true });
+
+console.log(
+	'Enrich 404 issue checks passed: filter removed, format body, create/update/close without duplicates, CLI.'
+);
