@@ -1,0 +1,4 @@
+{
+  "include": ["scripts/**/*.js", "src/**/*.js"],
+  "exclude": ["**/*.test.js"]
+}
