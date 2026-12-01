@@ -7,9 +7,9 @@ repo: samplefound/found-os
 author: samplefound
 # README: "Found OS runs on the Akai MPC Sample in place of Akai's app, started from the microSD card."
 install: sd-card
-# README: "Test builds run day to day on one MPC Sample, on firmware 1.4.0.8."
+# README: "An Akai MPC Sample on firmware 1.3.0.12, 1.4.0.7 or 1.4.0.8. Found OS has been tested on 1.4.0.8 only; the runtime under it starts on all three."
+firmware: 1.3.0.12, 1.4.0.7, 1.4.0.8
 # README: "On firmware 1.4, Found OS needs Developer Mode"
-firmware: 1.4.0.8
 status: experimental
 # README: "There is no download yet. For now, Found OS is built from source"
 tags:
