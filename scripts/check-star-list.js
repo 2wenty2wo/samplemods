@@ -31,6 +31,7 @@ function runtimeSignals(description, topics, readme, homepage) {
 
 export function guessSection(description = '', topics = [], readme = '', homepage = '') {
 	const primary = `${description ?? ''} ${topics.join(' ')}`;
+	const blob = `${primary}\n${readme}`;
 	const signals = runtimeSignals(description, topics, readme, homepage);
 	const library = matches(primary, /\b(?:sdk|library|framework)\b/gi);
 	if (library.length) return { section: 'dev', reason: `description/topics: ${library.join(', ')}` };
@@ -41,6 +42,16 @@ export function guessSection(description = '', topics = [], readme = '', homepag
 	const plugin = matches(primary, /\b(?:clap|vst[23]?|lv2)\s+plug-?ins?\b|\bplug-?in\s+(?:for|that|instrument|effect)\b/gi);
 	const hostApp = matches(primary, /\b(?:replaces|own interface|groovebox|tracker|daw)\b/gi);
 	if (plugin.length && !hostApp.length) return { section: 'plugins', reason: `description/topics: ${plugin.join(', ')}` };
+	const knobFx = matches(blob, /\bknob\s*fx\b|\binput\s*fx\b|\bcustom\s+plug-?in\s+support\b|\bvst2\s+plugins?\b/gi);
+	if (knobFx.length) return { section: 'knob-fx', reason: `Knob FX / Custom Plug-In cues: ${knobFx.join(', ')}` };
+	const customOs = matches(blob, /\bcustom\s+os\b|\bin\s+place\s+of\s+akai['’]?s?\s+app\b|\breplaces\s+the\s+stock\s+(?:app|firmware\s+ui)\b|\bruns\s+instead\s+of\b/gi);
+	const osWithAutorun = /\bos\b/i.test(`${description ?? ''} ${topics.join(' ')}`) && /\bautorun\b/i.test(blob)
+		? matches(blob, /\bos\b|\bautorun\b/gi)
+		: [];
+	if (customOs.length || osWithAutorun.length) {
+		const found = [...customOs, ...osWithAutorun];
+		return { section: 'apps', reason: `custom OS / stock-app replacement cues: ${[...new Set(found)].join(', ')}` };
+	}
 	if (signals.device.length) {
 		const app = hostApp.length ? hostApp : matches(primary, /\b(?:replaces|own interface|groovebox|tracker|daw)\b/gi);
 		return { section: app.length ? 'apps' : 'mods', reason: `device keywords: ${[...signals.device, ...app].join(', ')}` };
@@ -61,6 +72,78 @@ export function guessSection(description = '', topics = [], readme = '', homepag
 		}
 	}
 	return { section: 'mods', reason: 'No matching keywords; default to mods.' };
+}
+
+/** First usable prose sentence(s) from a README, capped near 220 characters. */
+export function descriptionFromReadme(readme) {
+	const chunks = [];
+	for (const raw of String(readme ?? '').split(/\r?\n/)) {
+		const trimmed = raw.trim();
+		if (!trimmed) continue;
+		if (/^#{1,6}\s/.test(trimmed)) continue;
+		if (/^(!?\[[^\]]*\]\([^)]*\)\s*)+$/.test(trimmed)) continue;
+		if (/^<\/?[a-z][\s\S]*>$/i.test(trimmed) || /^<(?:div|p|img|br|hr|table|thead|tbody|tr|td|th|ul|ol|li)\b/i.test(trimmed)) continue;
+		if (/shields\.io|badge\.svg|img\.shields|\/badge\b/i.test(trimmed)) continue;
+		if (/^\[!\[/.test(trimmed)) continue;
+		let text = trimmed
+			.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+			.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+			.replace(/<\/?[^>]+>/g, '')
+			.replace(/[*_`#~>]+/g, '')
+			.replace(/\s+/g, ' ')
+			.trim();
+		if (!text || text.length < 24) continue;
+		chunks.push(text);
+		const joined = chunks.join(' ');
+		if (/[.!?]/.test(joined)) break;
+	}
+	if (!chunks.length) return null;
+	let text = chunks.join(' ').replace(/\s+/g, ' ').trim();
+	if (text.length > 220) {
+		const slice = text.slice(0, 220);
+		const end = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+		text = end >= 40 ? slice.slice(0, end + 1).trim() : `${slice.replace(/\s+\S*$/, '').trim()}…`;
+	}
+	if (!/[.!?…]$/.test(text)) text += '.';
+	return text[0].toUpperCase() + text.slice(1);
+}
+
+/** Match README lineage cues to an existing catalog entry by repo or name. */
+export function guessBasedOn(readme, catalogEntries = []) {
+	if (!catalogEntries.length) return null;
+	const text = String(readme ?? '');
+	const patterns = [
+		/\b(?:started|forked)\s+from\s+\[([^\]]+)\]\((https?:\/\/github\.com\/[^)\s]+)\)/gi,
+		/\bbased\s+on\s+\[([^\]]+)\]\((https?:\/\/github\.com\/[^)\s]+)\)/gi,
+		/\b(?:started|forked)\s+from\s+([A-Za-z0-9][\w ./-]{0,80}?)(?=\s+by\b|\s*\(|[.,;:]|$)/gi,
+		/\bbased\s+on\s+([A-Za-z0-9][\w ./-]{0,80}?)(?=\s+by\b|\s*\(|[.,;:]|$)/gi
+	];
+	for (const pattern of patterns) {
+		for (const match of text.matchAll(pattern)) {
+			const label = (match[1] ?? '').replace(/\s+/g, ' ').trim();
+			if (/^(?:the|a|an)\b/i.test(label)) continue;
+			const urlRepo = match[2] ? githubRepoFromUrl(match[2]) : null;
+			const needle = (urlRepo ?? label).toLowerCase();
+			if (!needle || needle.length < 3) continue;
+			const hit = catalogEntries.find(({ id, record }) => {
+				const repo = String(record.repo ?? '').toLowerCase();
+				const name = String(record.name ?? '').toLowerCase();
+				return repo === needle
+					|| repo.endsWith(`/${needle}`)
+					|| name === needle
+					|| (needle.length >= 4 && (name.includes(needle) || needle.includes(name)))
+					|| id === needle
+					|| id === needle.replace(/\s+/g, '-');
+			});
+			if (hit) {
+				return {
+					ids: [hit.id],
+					reason: `README lineage “${match[0].replace(/\s+/g, ' ').trim()}” → ${hit.id}`
+				};
+			}
+		}
+	}
+	return null;
 }
 
 /** True when a description prefix is status/emoji fluff rather than a product name. */
@@ -134,27 +217,42 @@ export function guessFields(metadata, readme, section) {
 	return { fields, evidence };
 }
 
-export function draftEntry(metadata, readme = '', existingIds = new Set()) {
+export function draftEntry(metadata, readme = '', existingIds = new Set(), catalogEntries = []) {
 	const [author, repositoryName] = metadata.full_name.split('/');
 	const id = repoId(repositoryName);
 	if (!id || existingIds.has(id)) return null;
 	const guess = guessSection(metadata.description, metadata.topics, readme, metadata.homepage);
 	const { name, reason: nameReason } = guessName(metadata, readme);
 	const text = metadata.description?.replace(/\s+/g, ' ').trim();
-	const record = { name, description: text ? text[0].toUpperCase() + text.slice(1).replace(/[.!?]+$/, '') + '.' : 'TODO: describe',
-		repo: metadata.full_name, author };
+	const fromReadme = !text ? descriptionFromReadme(readme) : null;
+	const description = text
+		? text[0].toUpperCase() + text.slice(1).replace(/[.!?]+$/, '') + '.'
+		: (fromReadme ?? 'TODO: describe');
+	const record = { name, description, repo: metadata.full_name, author };
 	if (metadata.homepage) record.website = metadata.homepage;
 	const facts = guessFields(metadata, readme, guess.section);
 	Object.assign(record, facts.fields);
-	const evidence = { section: guess.reason, name: nameReason, description: text ? 'repository description, normalized punctuation' : 'description absent; TODO fallback', ...facts.evidence };
+	const basedOn = guessBasedOn(readme, catalogEntries);
+	if (basedOn) record.based_on = basedOn.ids;
+	const evidence = {
+		section: guess.reason,
+		name: nameReason,
+		description: text
+			? 'repository description, normalized punctuation'
+			: (fromReadme ? 'first README prose sentence(s)' : 'description absent; TODO fallback'),
+		...facts.evidence,
+		...(basedOn ? { based_on: basedOn.reason } : {})
+	};
 	return { id, ...guess, record, evidence, branch: `auto/add-${id}`, path: `data/${guess.section}/${id}/${SECTION_FILES[guess.section]}`,
 		yaml: yaml.dump(record, { lineWidth: 100, noRefs: true }) };
 }
 
 export function formatPullRequestBody(draft, listUrl, validation = null) {
+	const fields = ['section', 'name', 'description', 'install', 'runs_on', 'audience', 'tags'];
+	if (draft.record.based_on) fields.push('based_on');
 	const lines = [`Draft catalog entry for [${draft.record.repo}](https://github.com/${draft.record.repo}), found in the [star list](${listUrl}).`, '',
 		'Each inferred field below is a **GUESS** to check.', '',
-		...['section', 'name', 'description', 'install', 'runs_on', 'audience', 'tags'].map((field) => {
+		...fields.map((field) => {
 			const value = field === 'section' ? draft.section : draft.record[field];
 			return `- **${field}**: ${markdownText(Array.isArray(value) ? value.join(', ') : value ?? 'omitted')} — ${markdownText(draft.evidence[field])}`;
 		}), '',
@@ -445,7 +543,7 @@ async function main() {
 			if (!/^[\w.-]+\/[\w.-]+$/.test(repo.nameWithOwner)) throw new Error(`Invalid GitHub repository: ${repo.nameWithOwner}`);
 			const metadata = await request(`repos/${repo.nameWithOwner}`, token);
 			const readme = await optionalRequest(`repos/${repo.nameWithOwner}/readme`, token);
-			const draft = draftEntry(metadata, readme ? Buffer.from(readme.content, 'base64').toString('utf8') : '', ids);
+			const draft = draftEntry(metadata, readme ? Buffer.from(readme.content, 'base64').toString('utf8') : '', ids, entries);
 			if (!draft) { console.log(`Skipped ${metadata.full_name}: id already exists or cannot be generated.`); continue; }
 			ids.add(draft.id);
 			if (dryRun) {

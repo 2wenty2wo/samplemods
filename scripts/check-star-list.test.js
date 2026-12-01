@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { readEntries } from './catalog.js';
-import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, draftEntry, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
+import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, draftEntry, descriptionFromReadme, guessBasedOn, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const starListScript = path.join(root, 'scripts', 'check-star-list.js');
@@ -171,6 +171,42 @@ assert.equal(handbook.section, 'guides');
 assert.deepEqual(handbook.record.runs_on, ['docs']);
 assert.equal(handbook.record.install, 'none');
 assert.deepEqual(handbook.record.audience, ['curious']);
+
+const foundOsReadme = [
+	'# Found OS',
+	'',
+	"Found OS runs on the Akai MPC Sample in place of Akai's app, started from the microSD card.",
+	'',
+	'Found OS started from Melodee by Kerem Kilic (Ellic Studio), as it stood on 2026-11-25 (commit c14eec5), and has been changed by Sample Found from there.'
+].join('\n');
+const foundOs = draftEntry(
+	{ full_name: 'samplefound/found-os', description: null, topics: [] },
+	foundOsReadme,
+	new Set(),
+	[{ id: 'melodee-sample', record: { name: 'Melodee', repo: 'keremimo/melodee-sample' } }]
+);
+assert.equal(foundOs.section, 'apps', 'in place of Akai\'s app → apps');
+assert.match(foundOs.record.description, /in place of Akai/i);
+assert.notEqual(foundOs.record.description, 'TODO: describe');
+assert.deepEqual(foundOs.record.based_on, ['melodee-sample']);
+assert.match(foundOs.evidence.based_on, /Melodee/);
+assert.match(foundOs.evidence.description, /README/);
+
+const pluginsReadme = 'MPC Sample: effects run as Knob FX (firmware 1.4.0 or later, MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support). Copy the folder to the SD card\'s VST2 Plugins folder.';
+const mpcPlugins = draftEntry({ full_name: 'jnehring/mpc-plugins', description: '', topics: [] }, pluginsReadme);
+assert.equal(mpcPlugins.section, 'knob-fx', 'Knob FX / Custom Plug-In Support → knob-fx');
+assert.match(mpcPlugins.record.description, /Knob FX/i);
+assert.notEqual(mpcPlugins.record.description, 'TODO: describe');
+assert.equal(mpcPlugins.path, 'data/knob-fx/mpc-plugins/knob-fx.yaml');
+
+assert.equal(
+	guessSection('', [], 'Custom OS package that is still in BETA for Akai MPC Sample firmware 1.3.0.12').section,
+	'apps',
+	'Toxitron-style Custom OS README → apps'
+);
+
+assert.equal(descriptionFromReadme('# Title\n\n![badge](https://img.shields.io/x.svg)\n\nShort.\n\nA longer prose sentence about the project that should be kept.'), 'A longer prose sentence about the project that should be kept.');
+assert.equal(guessBasedOn('Based on nothing-real-here by Alice.', [{ id: 'melodee-sample', record: { name: 'Melodee', repo: 'keremimo/melodee-sample' } }]), null);
 
 const originalFetch = globalThis.fetch;
 const reply = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });
