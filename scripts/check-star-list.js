@@ -123,27 +123,52 @@ export function guessBasedOn(readme, catalogEntries = []) {
 			const label = (match[1] ?? '').replace(/\s+/g, ' ').trim();
 			if (/^(?:the|a|an)\b/i.test(label)) continue;
 			const urlRepo = match[2] ? githubRepoFromUrl(match[2]) : null;
-			const needle = (urlRepo ?? label).toLowerCase();
+			const repoNeedle = urlRepo?.toLowerCase() ?? null;
+			const labelNeedle = label.toLowerCase();
+			const needle = (repoNeedle ?? labelNeedle);
 			if (!needle || needle.length < 3) continue;
-			const hit = catalogEntries.find(({ id, record }) => {
-				const repo = String(record.repo ?? '').toLowerCase();
-				const name = String(record.name ?? '').toLowerCase();
-				return repo === needle
-					|| repo.endsWith(`/${needle}`)
-					|| name === needle
-					|| (needle.length >= 4 && (name.includes(needle) || needle.includes(name)))
-					|| id === needle
-					|| id === needle.replace(/\s+/g, '-');
-			});
-			if (hit) {
-				return {
-					ids: [hit.id],
-					reason: `README lineage “${match[0].replace(/\s+/g, ' ').trim()}” → ${hit.id}`
-				};
-			}
+			const ranked = rankBasedOnMatches(catalogEntries, { repoNeedle, labelNeedle: repoNeedle ? labelNeedle : needle });
+			if (!ranked) continue;
+			return {
+				ids: [ranked.id],
+				reason: `README lineage “${match[0].replace(/\s+/g, ' ').trim()}” → ${ranked.id}`
+			};
 		}
 	}
 	return null;
+}
+
+/** Prefer exact repo, then exact name/id, then repo suffix, then a unique substring. */
+function rankBasedOnMatches(catalogEntries, { repoNeedle, labelNeedle }) {
+	const exactRepo = repoNeedle || (/^[\w.-]+\/[\w.-]+$/.test(labelNeedle) ? labelNeedle : null);
+	const scored = [];
+	for (const entry of catalogEntries) {
+		const repo = String(entry.record.repo ?? '').toLowerCase();
+		const name = String(entry.record.name ?? '').toLowerCase();
+		const id = entry.id;
+		const idFromLabel = labelNeedle.replace(/\s+/g, '-');
+		if (exactRepo && repo === exactRepo) {
+			scored.push({ entry, rank: 1 });
+			continue;
+		}
+		if (labelNeedle && (name === labelNeedle || id === labelNeedle || id === idFromLabel)) {
+			scored.push({ entry, rank: 2 });
+			continue;
+		}
+		if (labelNeedle && repo.endsWith(`/${labelNeedle}`)) {
+			scored.push({ entry, rank: 3 });
+			continue;
+		}
+		if (labelNeedle.length >= 4 && (name.includes(labelNeedle) || labelNeedle.includes(name))) {
+			scored.push({ entry, rank: 4 });
+		}
+	}
+	if (!scored.length) return null;
+	scored.sort((a, b) => a.rank - b.rank || a.entry.id.localeCompare(b.entry.id));
+	const best = scored[0].rank;
+	const top = scored.filter((item) => item.rank === best);
+	if (best === 4 && top.length !== 1) return null;
+	return top[0].entry;
 }
 
 /** True when a description prefix is status/emoji fluff rather than a product name. */
