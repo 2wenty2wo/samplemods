@@ -79,6 +79,7 @@
 		}
 		if (nextText === displayedExplainer) {
 			displayedAccent = nextAccent;
+			explainerSwapping = false;
 			return;
 		}
 		displayedAccent = nextAccent;
