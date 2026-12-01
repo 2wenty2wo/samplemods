@@ -1054,6 +1054,20 @@
       "note": "NAM Player phone settings UI from the README; lossless WebP"
     }
   ],
+  "mpc-plugins": [
+    {
+      "file": "screenshots/01-dj-effects.webp",
+      "source": "https://github.com/jnehring/mpc-plugins/releases/tag/dj-effects-v1.1.0",
+      "repo": "jnehring/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), DJ Effects 1.1.0"
+    },
+    {
+      "file": "screenshots/02-dj-effects-dub-echo.webp",
+      "source": "https://github.com/jnehring/mpc-plugins/releases/tag/dj-effects-v1.1.0",
+      "repo": "jnehring/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), DJ Effects 1.1.0"
+    }
+  ],
   "mpc-remote": [
     {
       "file": "screenshots/01-tile.webp",
