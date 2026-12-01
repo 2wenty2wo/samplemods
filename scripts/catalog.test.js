@@ -196,7 +196,7 @@ try {
 	write('readme/external.md', 'Works on 1.4.0.7\nWorks on 1.4.0.8\n');
 	const firmwareWatch = spawnSync(process.execPath, [path.join(fixture, 'scripts/firmware-watch.js'), '--dry-run'], { encoding: 'utf8' });
 	assert.equal(firmwareWatch.status, 0, firmwareWatch.stderr);
-	assert.match(firmwareWatch.stdout, /`external` \(mods\).*`1\.4\.0\.7`/);
+	assert.match(firmwareWatch.stdout, /auto\/firmware-external[\s\S]*firmware: 1\.4\.0\.7/);
 	assert.doesNotMatch(firmwareWatch.stdout, /1\.4\.0\.8/);
 	write('mods/external/mod.yaml', externalRecord + "watch_version: '(v.+)'\n");
 	assert.match(validate().stderr, /watch_version requires watch/);
