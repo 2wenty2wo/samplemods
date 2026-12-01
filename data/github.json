@@ -2,10 +2,10 @@
   "2wenty2wo/MPC-Calculator": {
     "full_name": "2wenty2wo/MPC-Calculator",
     "database_id": 1476750250,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-11-30T23:28:18Z",
-    "last_commit_at": "2026-11-30T23:27:23Z",
+    "pushed_at": "2026-12-01T14:17:25Z",
+    "last_commit_at": "2026-12-01T14:16:43Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -296,19 +296,28 @@
     "database_id": 1457053337,
     "stars": 19,
     "forks": 3,
-    "pushed_at": "2026-11-30T01:16:08Z",
-    "last_commit_at": "2026-11-30T01:15:38Z",
+    "pushed_at": "2026-12-01T21:28:50Z",
+    "last_commit_at": "2026-12-01T21:28:40Z",
     "contributors": 1,
-    "open_issues": 26,
+    "open_issues": 9,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.0L",
-      "published_at": "2026-11-30T01:16:08Z"
+      "tag": "v2.0M",
+      "published_at": "2026-12-01T21:28:50Z"
     },
     "releases": [
+      {
+        "tag": "v2.0M",
+        "name": "LA Version 2.0M",
+        "prerelease": false,
+        "published_at": "2026-12-01T21:28:50Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0M",
+        "body": "## LA Version 2.0M\n\n- **Pad timing.** The panel is now read on its own thread the moment a message arrives, and each hit is time-stamped. A hit that came while the screen was busy was played and recorded late; it is now recorded where it was played. Two quick hits on one pad are both played (one could be lost before), and quick button taps are no longer taken for glitches.\n- **Steadier sequencer.** When the screen briefly holds the sequence, the audio waits for it (up to 0.3 ms) instead of playing that block's notes a block late; a late block keeps the later notes in their places.\n- **Erase with several pads.** While playing, hold ERASE and several pads: each pad's notes are erased. With 16 Levels, a pad erases only its own level (it erased all 16).\n- **Clear Sq.** Erase page, B2 <Clear Sq>: the sequence shown becomes exactly a new sequence (events, names, tracks and mixer, time signature, loop; tempo and length from Start BPM and Start Bars). Asks first; SHIFT + − undoes.\n- **MPC 2500 levels.** Projects saved for the MPC 2500 played quieter there: the pad volume went into the MPC's mixer, and the MPC 2500's levels fall off much faster (50 is −20 dB there, −12 dB here). Each pad's volume now goes into its Level, converted to sound as loud, with the mixer at 100. Loading MPC 2500 programs and projects converts the other way.\n- **Log.** mpc-os.log now shows light pad hits under Pad Thresh apart from other noise, how long pad hits waited, sequencer late blocks, USB audio gaps, and whether Input Thru is on.\n- USB audio threads run at real-time priority.\n- Manual updated.\n",
+        "truncated": false
+      },
       {
         "tag": "v2.0L",
         "name": "LA Version 2.0L",
@@ -325,15 +334,6 @@
         "published_at": "2026-11-28T03:29:51Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0K",
         "body": "## LA Version 2.0K\n\n- **Sync RECEIVE now locks to the clock.** The sequence follows each incoming MIDI clock, a little faster or slower to stay with it, and waits if the clock pauses. The tempo shown matches within a beat of Start (it used to guess after 2 seconds and then drift). A Start while playing goes back to the top. MIDI in is also read as it arrives, no longer up to a second late. Set **Sync In** to USB for a computer, EXT for the MIDI IN jack.\n- **Volume knob at power-on.** The MPC 600 S now asks the panel where its knobs are at start-up, so it starts at the volume the knob is set to: knob down, no sound. The bottom of the knob is silent, and a fast turn all the way down is no longer missed.\n- **Track Mute defaults to NEXT NOTE** (Additional Settings 2): a mute lets the sound end, an unmute waits for the track's next note. Settings saved before 2.0K start at NEXT NOTE once; AT ONCE can still be chosen.\n- Manual updated.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v2.0J",
-        "name": "LA Version 2.0J",
-        "prerelease": false,
-        "published_at": "2026-11-27T20:27:11Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0J",
-        "body": "## LA Version 2.0J\n\n- **Live Looper footswitch: LOOP NEXT** (MIDI Settings, Footswitch). The first press starts a Live Looper take on the selected pad (or the next empty pad after it), from any page. Each press after that arms the next empty pad, and a message names it (`Next take: Pad A03`). Pressed while a take is recording, the next take starts on the bar 1 after it drops in. The pedal never stops a take: **STOP** ends it.\n- **Playhead in every program.** The playhead on Trim, Loop and Zone Assign only showed in program 1; on any other program it was missing. It now shows in every program.\n- **USB Indiv Out, by track:** a pad pressed by hand comes out on its part's output. When the active track doesn't play that pad, it plays through the track of the sequence that does (same program) and has an output.\n- **Outs to DAW** (Additional Settings 3, default ON): with USB Indiv Out on, the MPC 600 S tells the computer what is on each output (mono or a stereo side, and the track or sound name) over USB MIDI, when anything changes and at each Start. LA DAW names its tracks from it; other programs ignore it. OFF sends nothing extra.\n- **Note Repeat starts at Start TC.** At power-on, Note Repeat's rate is the Start TC value (Additional Settings). Repeat has no 1/64: 1/64 and 1/64T start it at 1/32 and 1/32T, OFF at 1/16.\n- Manual updated.\n",
         "truncated": false
       }
     ],
@@ -1037,19 +1037,28 @@
     "database_id": 1471286338,
     "stars": 12,
     "forks": 0,
-    "pushed_at": "2026-11-30T15:23:19Z",
-    "last_commit_at": "2026-11-27T18:14:16Z",
+    "pushed_at": "2026-12-01T16:20:25Z",
+    "last_commit_at": "2026-12-01T16:20:18Z",
     "contributors": 1,
-    "open_issues": 10,
+    "open_issues": 9,
     "license": "GPL-2.0",
     "description": "One card, many firmwares. A microSD launcher for the Akai MPC Sample: turn the dial to pick which app or mod runs.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.2.2",
-      "published_at": "2026-11-27T18:14:50Z"
+      "tag": "v1.3.0",
+      "published_at": "2026-12-01T16:20:25Z"
     },
     "releases": [
+      {
+        "tag": "v1.3.0",
+        "name": "MP Selector 1.3.0",
+        "prerelease": false,
+        "published_at": "2026-12-01T16:20:25Z",
+        "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.3.0",
+        "body": "MP Selector now reads the MP Selector Standard.\n\n**For firmware makers.** The [MP Selector Standard](https://github.com/fomoPhil/mpselector/blob/main/docs/STANDARD.md) is three rules and one small file, `mpselector.txt`, in the download you already ship. A firmware that follows it opens from MP Selector as it is, shows how to quit under its title, and comes back to Cover Flow when the user quits. It still works alone on a card.\n\n- The [Add Firmware page](https://philwoolley.com/mpselector/add/) and `node importer/cli.mjs your-release.zip` check a ZIP against the standard and list what to fix, rule by rule.\n- The standard has a prompt you can paste into an AI assistant.\n\n**For everyone else.** Nothing changes in how you add firmware. Downloads without the file open as they did in 1.2.2. If your favorite firmware does not open, or does not come back to Cover Flow, send its developer [this page](https://philwoolley.com/mpselector/standard/).\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `1cb44868b2cec885faf36f87bde7f439b93c5850323cb882243da206ddd354d5`\n",
+        "truncated": false
+      },
       {
         "tag": "v1.2.2",
         "name": "MP Selector 1.2.2",
@@ -1066,15 +1075,6 @@
         "published_at": "2026-11-27T17:44:02Z",
         "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.2.1",
         "body": "DFOS and MP DOOM now open from their own downloads, copied in as they are.\n\n- DFOS 0.1.105 Beta starts on Akai 1.4.0.8. DFOS checks for the Akai 1.3.0.12 app and stops on anything else. MP Selector lets it start, and it ran on one MPC Sample with pads, buttons and sound working. Its author says it is for 1.3.0.12 and does not support it on 1.4.\n- MP DOOM 1.0.4: copy the whole starter download into a folder in `firmware`. No extra file needed.\n\nFourteen firmwares now open this way on Akai 1.4.0.8. The list is in the [README](https://github.com/fomoPhil/mpselector#add-firmware).\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `8e4d1f5e68eed5ab42431b5d1d20496dcf9ca8588f0cb8b459158bb4a5b01a33`\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.2.0",
-        "name": "MP Selector 1.2.0",
-        "prerelease": false,
-        "published_at": "2026-11-26T08:19:15Z",
-        "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.2.0",
-        "body": "Copy a firmware onto your card as it is. Download it from its maker, unzip it, make a new folder inside `firmware` on your card and copy everything in. It opens from Cover Flow and runs the way it would alone on a card.\n\nThirteen firmwares opened this way on Akai 1.4.0.8, among them Melodee, MPC Simple, Rhythmer OS, hdslaveOS, EPICYCLE, MPC 600 S and MPCTRACKER. The full list, and what does not run on 1.4 yet, is in the [README](https://github.com/fomoPhil/mpselector#add-firmware).\n\nCover art can now be a picture. Put a square `cover.png` or `cover.jpg` in the firmware's folder.\n\nFirmware that changes the Akai app itself was made for Akai 1.3. On 1.4 its cover says \"Requires Akai firmware 1.3.0.12\" and nothing runs.\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `a378d3c01e02df140c6e74dfc4b754d3295e579258e589375965646a4bb308ee`",
         "truncated": false
       }
     ],
@@ -1946,12 +1946,12 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 261,
-    "forks": 58,
+    "stars": 265,
+    "forks": 59,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
-    "open_issues": 33,
+    "open_issues": 34,
     "license": null,
     "description": "Build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description, with an AI coding agent. You never have to read C++ if you do not want to.",
     "default_branch": "main",
@@ -1965,8 +1965,8 @@
     "database_id": 1443616889,
     "stars": 16,
     "forks": 2,
-    "pushed_at": "2026-11-30T20:02:03Z",
-    "last_commit_at": "2026-11-30T20:02:01Z",
+    "pushed_at": "2026-12-01T22:02:44Z",
+    "last_commit_at": "2026-12-01T22:01:35Z",
     "contributors": 3,
     "open_issues": 1,
     "license": "MIT",
@@ -1974,10 +1974,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.11.0",
-      "published_at": "2026-11-17T21:20:25Z"
+      "tag": "v0.12.0",
+      "published_at": "2026-12-01T22:03:25Z"
     },
     "releases": [
+      {
+        "tag": "v0.12.0",
+        "name": "v0.12.0 — Firmware 1.4 support and native Microtonal",
+        "prerelease": false,
+        "published_at": "2026-12-01T22:03:25Z",
+        "html_url": "https://github.com/ioma8/mpc-minimod/releases/tag/v0.12.0",
+        "body": "## What's new since v0.11.0\n\n- **Firmware 1.4.0.8 support.** MiniMod now ships four SD-card ZIPs for firmware 1.3.0.12 and 1.4.0.8, with standard and Moonshine dictation variants for each. The packages include the top-level autorun required by 1.4, stage the mod atomically, and check that the app restarts.\n- **Native Microtonal and scale-aware Tune.** Firmware 1.4 adds a half-semitone Microtonal grid alongside all 19 stock scales. Hold `16 LEVELS` to open Scale and turn `DATA` back one detent from Chromatic. `PLUS` and `MINUS` move eight scale degrees in Tune, even after opening the Scale dialog. Holding both resets the shift.\n- **Reliable repeated pad playback.** MiniMod pairs physical press and release events even when the firmware changes the pad or input ID. A full tracking ledger no longer silences subsequent hits, including in Sample and Chop modes.\n- **AutoTrim across Sample tabs.** `SHIFT` + `STOP` uses the selected sample on any visible Sample tab outside Chop mode, including before the first knob turn on 1.4. The trim cycle resets on a new SHIFT hold, and B3 keeps its native Filter label.\n- **More reliable voice naming.** Dictation recognizes the native Save Project dialog on 1.4, boosts quiet speech, and stops capture on the second `SAMPLE RECORD` press. Stalled workers time out, diagnostics stay in the log, and `SAMPLE RECORD` remains available for regular sampling after the dialog closes.\n- **SDK and code maintenance.** The updated SDK refreshes ALSA geometry when stream settings change and keeps pitch conversion independent of the UI lock. MiniMod separates input dispatch, repaint, job reports, and dictation into focused modules. The project now includes an MIT license.\n- **Release builds and regression checks.** Docker Buildx produces all four release variants. GitHub Actions checks both firmware profiles, the dictation build, and the ARM64 cross-build. Lab regressions cover repeated pad hits, native AutoTrim, Microtonal pitch, and Tune shifting in all 20 scales.\n\n[Full commit history from v0.11.0 to v0.12.0](https://github.com/ioma8/mpc-minimod/compare/v0.11.0...v0.12.0)\n\n## Features\n\n- **AutoTrim** for sample edges, **HPSS** for harmonic/percussive separation, and **Spectral Chop** for musical regions.\n- **Add Reverb**, **Vinyl**, and **Lo-Fi** on sample copies, plus an eight-character **Synth** with pad preview and render.\n- **16 Levels Tune** with pitch shifting and full-keyboard chromatic playback from external MIDI. Firmware 1.4 also has the half-semitone **Microtonal** scale.\n- **Live Looper** with 16 pads, overdubbing, sync, loop-length quantization, and latency compensation.\n- **Recent Samples** in the native sample browser.\n- **Voice project names** with on-device Moonshine Tiny English in the dictation ZIPs. Open Project with `SHIFT` + `PAD 16`, choose **Save Project**, then press `SAMPLE RECORD` to start and again to finish.\n\n## Install\n\n| MPC Sample firmware | Standard | With voice dictation |\n| --- | --- | --- |\n| **1.3.0.12** | `minimod-1.3-standard.zip` | `minimod-1.3-dictation.zip` |\n| **1.4.0.8** | `minimod-1.4-standard.zip` | `minimod-1.4-dictation.zip` |\n\n1. Choose one ZIP matching your firmware. The dictation ZIP includes the model and runtime.\n2. Extract its contents to the root of the SD card. Keep `autorun.sh` and the `autorun/` folder at the root and keep the folder contents together.\n3. Insert the card and power on. On firmware 1.4.0.8, enable **Developer Mode** and approve the autorun prompt.\n4. To return to stock, reboot without the card or remove both `autorun.sh` and `autorun/` from the card and reboot.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.11.0",
         "name": "v0.11.0 — Moonshine CPU dictation",
@@ -1995,15 +2004,6 @@
         "html_url": "https://github.com/ioma8/mpc-minimod/releases/tag/v0.10.3",
         "body": "## Features\n\n- **16 Levels:** shift the pad row by eight semitones; external MIDI plays the selected sample across the keyboard.\n- **AutoTrim:** trim silence from the selected sample in three steps, then clear.\n- **Sample Options:** HPSS, Spectral Chop, Add Reverb, Vinyl, Lo-Fi and an eight-character Synth.\n- **Live Looper:** record, play, overdub, clear and sync loops across 16 pads.\n- **Recent Samples:** find up to 20 recently loaded sounds in the native Load Sample browser at the SD-card root. Entries open their original paths; no sample files are copied.\n\n## Install\n\nDownload `minimod.zip` from this release, unzip it, and copy the `autorun` folder to the top level of an SD card. Insert the card and power on the MPC Sample.\n\n## Changes in v0.10.3\n\n- Fix repeated Chop playback: physical chop-pad releases now match their presses, so ledger slots do not fill and later regions do not become silent.\n- Keep button releases with the recipient of their press when the SDK callback is temporarily unavailable.\n- Update to `mpc-sample-sdk` v0.7.3 for scoped surface-event context and press/release ownership across callback gaps.\n\n## Verification and compatibility\n\n- `rust/check.sh`: formatting, strict Clippy, rustdoc, 89 minimod tests, 63 DSP tests, and AArch64 cross-build.\n- Emulator: menu, AutoTrim, pad octave, synth shift, 21 rounds of four-region Chop playback, and Recent Samples; all six cases passed.\n- Supports MPC Sample firmware **1.3.0.12**.\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.10.2",
-        "name": "v0.10.2 — Recent Samples",
-        "prerelease": false,
-        "published_at": "2026-11-17T06:52:51Z",
-        "html_url": "https://github.com/ioma8/mpc-minimod/releases/tag/v0.10.2",
-        "body": "## Features\n\n- **16 Levels:** shift the pad row by eight semitones; external MIDI plays the selected sample across the keyboard.\n- **AutoTrim:** trim silence from the selected sample in three steps, then clear.\n- **Sample Options:** HPSS, Spectral Chop, Add Reverb, Vinyl, Lo-Fi and an eight-character Synth.\n- **Live Looper:** record, play, overdub, clear and sync loops across 16 pads.\n- **Recent Samples:** find up to 20 recently loaded sounds in the native Load Sample browser at the SD-card root. Entries open their original paths; no sample files are copied.\n\n## Install\n\nDownload `minimod.zip` from this release, unzip it, and copy the `autorun` folder to the top level of an SD card. Insert the card and power on the MPC Sample.\n\n## Changes in v0.10.2\n\n- Add Recent Samples to the native Load Sample browser. Only samples loaded onto pads appear; audition previews do not.\n- Update to `mpc-sample-sdk` v0.7.2 for virtual browser directories and successful file-open observation.\n- Correct emulator test navigation through the SD-card root.\n\n## Verification and compatibility\n\n- Complete emulator suite: 17/17 passed, including loading from Recent Samples and confirming no files were copied.\n- Strict Rust checks: 87 minimod tests, 63 DSP tests, formatting, Clippy, rustdoc, and AArch64 cross-build.\n- Release package checks passed; highest GLIBC requirement is 2.30.\n- Supports MPC Sample firmware **1.3.0.12**.\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -2013,8 +2013,8 @@
     "database_id": 1451755859,
     "stars": 12,
     "forks": 3,
-    "pushed_at": "2026-11-30T20:51:08Z",
-    "last_commit_at": "2026-11-30T20:51:06Z",
+    "pushed_at": "2026-12-01T19:41:57Z",
+    "last_commit_at": "2026-12-01T19:41:54Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "MIT",
@@ -2588,12 +2588,12 @@
   "jsensurreal/mpc-sxl-releases": {
     "full_name": "jsensurreal/mpc-sxl-releases",
     "database_id": 1477425527,
-    "stars": 8,
+    "stars": 10,
     "forks": 0,
     "pushed_at": "2026-11-30T17:50:18Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 9,
     "license": null,
     "description": "MPC SXL Releases",
     "default_branch": "main",
@@ -2607,6 +2607,45 @@
         "published_at": "2026-11-30T17:50:19Z",
         "html_url": "https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.0.5",
         "body": "## Installation\r\n\r\n1. Download and extract the Web Installer ZIP.\r\n2. Copy `autorun` and `autorun.sh` to your SD card root. On existing installations, merge the folder and preserve `autorun/releases` and `/SXL`.\r\n3. Boot the MPC Sample and connect it to your computer by USB.\r\n4. Open the address displayed on the MPC: usually http://sxl.local:8080/ or http://192.168.155.1:8080/\r\n5. Drop the `.sxl` app package into the **App update** panel, or select it and click **Upload / resume**.\r\n6. Wait for verification to complete, then select **Install and restart**. An animated indicator appears while verification is in progress.\r\n\r\nSee the attached **readme.txt** for complete instructions, firmware requirements, and troubleshooting.\r\n\r\n## Install content libraries through the web installer\r\n\r\nDo not manually unzip `.sxlc` files or copy them onto the SD card. No restart is required after installing content.\r\n\r\n**Already have the libraries installed on this card?** Your existing libraries are preserved. Reinstall Core Content if you want the updated license and source notices. SFZ content is unchanged.\r\n\r\nFor a fresh SD card, return to the SXL web installer and upload these `.sxlc` files through the **Content library** panel, one at a time:\r\n\r\n1. **Core Content:** Pianos, guitars, bass, plugins, models, and presets. NAM capture/profile files are no longer included. Updated license and source information is installed under `/SXL/Licenses`.\r\n2. **SFZ:** Sonatina orchestral library.\r\n\r\nFor each package:\r\n\r\n- Drop the file anywhere inside the **Content library** panel, or select it and click **Upload / resume**.\r\n- The installer uploads and automatically extracts it into the correct folders on your SD card.\r\n- Wait for **Content ready / No restart required** before uploading the next package.\r\n\r\nApp `.sxl` files belong in **App update**. Content `.sxlc` files and the Hype ZIP belong in **Content library**.\r\n\r\n## Download and install Hype separately\r\n\r\nHype is no longer included as a downloadable `.sxlc` package.\r\n\r\n1. Expand **Download Additional Content** in the **Content library** panel.\r\n2. Follow the Akai download link to download the Hype ZIP onto your computer.\r\n3. Keep the ZIP intact. Drop it into the **Content library** panel, or select it using the Hype file selector.\r\n4. Wait for confirmation that Hype has been installed on the SD card.\r\n\r\nYour computer handles the download; the MPC Sample does not need internet access. The installer copies and extracts Hype into `/SXL/Synths`. No restart is required.\r\n\r\nIf your browser blocks the download as insecure, copy the download link and open it directly in a new tab.\r\n\r\n## Beta feedback\r\n\r\n[Submit bug reports or feature requests using this Google Form](https://forms.gle/Q9Q8FrwUwTcNHcG87)\r\n\r\nBack up your SD card before installing this prerelease.\r\n\r\n## Trademarks\r\n\r\nSXL is not affiliated with or endorsed by inMusic or Akai Professional. MPC and MPC Sample are trademarks of inMusic Brands.\r\n\r\n<!-- sxl-update: {\"schema\":1,\"product\":\"MPC-SXL\",\"variant\":\"main\",\"release\":2026113019,\"asset\":\"SXL-main-alpha.0.0.5.sxl\",\"sha256\":\"aa6c09fc3eeb5a5ee6c09f48e35c1f409f6af148745b43adedb17c2f0d3f5e8d\"} -->",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "justinknight93/pitchsnap": {
+    "full_name": "justinknight93/pitchsnap",
+    "database_id": 1479713165,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-01T22:22:16Z",
+    "last_commit_at": "2026-12-01T22:13:41Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "A vocal tune knob effect for the MPC Sample.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "1.1.0",
+      "published_at": "2026-12-01T22:19:43Z"
+    },
+    "releases": [
+      {
+        "tag": "1.1.0",
+        "name": "1.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-01T22:19:43Z",
+        "html_url": "https://github.com/justinknight93/pitchsnap/releases/tag/1.1.0",
+        "body": "# Changelog\r\n \r\nAll notable changes to Pitch Snap.\r\n \r\n## 1.1.0\r\n \r\nThis release is about sound quality. If you heard pops or little glitches in 1.0.0, this update fixes them.\r\n \r\n### Fixed\r\n \r\n- **Popping and clicking.** Pitch Snap rebuilds your audio to retune it. In 1.0.0 that rebuild was slightly imperfect: every so often it dropped or repeated one cycle of the waveform, which you heard as a pop. The rebuild has been rewritten. When a note doesn't need correcting, it now passes through untouched, apart from the plugin's fixed delay. That includes when Threshold is at 100 % or a note is already in tune.\r\n- **Warbling when using Threshold.** The tune-or-don't-tune decision used to be made on the instantaneous pitch. Natural vibrato crossed the threshold several times a second and switched the correction on and off, causing a fast warble. The decision is now made on each note's average pitch, so in-tune notes keep their natural vibrato. When a note does cross the threshold, the correction fades in or out over about 50 ms instead of jumping.\r\n- **Notes occasionally retuned to the wrong pitch.** On voices with a strong 2nd or 3rd harmonic (common with \"ah\" and \"oh\" vowels), the pitch detector could mistake the harmonic for the note and retune by the wrong amount. It now checks for this. A sudden jump of more than 4 semitones also has to last about 13 ms before the plugin believes it.\r\n- **Clicks when pulling notes down.** A bug made the plugin's internal delay creep up while correcting flat-going notes until it reset with a click. Fixed.\r\n- **Slightly off results on high notes.** Notes above roughly 440 Hz are now measured more precisely, so they land within a cent of the target instead of up to 7 cents off.\r\n### Improved\r\n \r\n- **About 5× less CPU use.** The pitch detector now does a small, even amount of work every sample instead of a burst every few milliseconds. Every audio block is the same weight, which matters most on smaller MPCs like the MPC Sample.\r\n- **Steady volume across all Formant settings.** Moving the Formant knob no longer changes the level.",
+        "truncated": false
+      },
+      {
+        "tag": "1.0.0",
+        "name": "1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-01T18:49:22Z",
+        "html_url": "https://github.com/justinknight93/pitchsnap/releases/tag/1.0.0",
+        "body": "",
         "truncated": false
       }
     ],
@@ -2673,19 +2712,28 @@
     "database_id": 1453175677,
     "stars": 95,
     "forks": 17,
-    "pushed_at": "2026-11-29T23:32:23Z",
-    "last_commit_at": "2026-11-29T23:24:22Z",
+    "pushed_at": "2026-12-01T20:26:07Z",
+    "last_commit_at": "2026-12-01T20:22:16Z",
     "contributors": 4,
-    "open_issues": 22,
+    "open_issues": 27,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.10.8",
-      "published_at": "2026-11-29T23:33:14Z"
+      "tag": "v0.11.0",
+      "published_at": "2026-12-01T20:26:54Z"
     },
     "releases": [
+      {
+        "tag": "v0.11.0",
+        "name": "Melodee 0.11.0",
+        "prerelease": false,
+        "published_at": "2026-12-01T20:26:54Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.11.0",
+        "body": "Melodee 0.11.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.8:** copy `Melodee-MPC-Sample-v0.11.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.11.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## New\n\n- **Screen Mirror on firmware 1.4.** With Settings > **SCREEN** > **Screen mirror** on, firmware 1.4 sends the MPC's screen over the USB-C network. Open **melodee.local/mirror** in a browser on the computer, or in OBS add a **Media Source** with `http://melodee.local:8090/stream.mjpg` as its input. The row shows **READY** or **LIVE** and the address. On firmware 1.3.0.12 the MPC is a USB camera, as before. See [Over the network](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/settings.md#over-the-network-firmware-14).\n- **Sample Plugin SDK.** The formats for a plug-in's own screen, companion screens and page files now have their own MIT repository, [sample-plugin-sdk](https://github.com/keremimo/sample-plugin-sdk): the headers, a host library other apps on the MPC Sample can use, Screen Example, and a preview tool that draws a screen on a Mac or Linux computer. Melodee loads plug-ins and screens built against the SDK (`sample.screen/1`, `sampleScreen`, `sample_companion_entry`) and those built against Melodee's earlier header. Page files can be named `sample-pages.json` as well as `melodee-pages.json`. Plug-ins and screens you have work as before.\n\n## Faster\n\n- **The Expansions folder lists at once.** Each expansion's maker, program counts and cover fill in after.\n- **Folders of MPC 3 kits list sooner.** Melodee reads only the start of each `.xty` or `.xtd` kit, and does not open files that are not MPC programs.\n\n## Fixed\n\n- **Firmware 1.4: a moving play head no longer tears** on the screen.\n- **Firmware 1.4 with Developer Mode: the USB-C network and melodee.local stay up.** They were lost when Melodee set up its USB audio. melodee.local also answers when the MPC gets its network address after Melodee has started.\n- **MPC Sample projects from firmware 1.4: Note On pads.** A pad on Note On in the stock app opens with **NOTE ON** on. It opened as a one-shot pad.\n- **MPC Sample projects keep more.** A project opened in Melodee keeps its pads' **PAD LINK** and **OFFSET**, and notes recorded with 16 Levels Tune play at their tuned pitch.\n- **Fine Tune past ±50 cents.** A pad from an MPC Sample project with Fine Tune past ±50 cents (the stock app goes to ±90) keeps its tuning, also through saves. It was cut to ±50. **FINE** still turns within ±50.\n- **Presets in `.xpl` files** with the plug-in's ID written as a decimal number, as inMusic's MPC plug-in SDK writes them, show only for their own plug-in. They showed for every plug-in.\n\nEarlier changes are in the [0.10.8](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.8) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.10.8",
         "name": "Melodee 0.10.8",
@@ -2702,15 +2750,6 @@
         "published_at": "2026-11-29T16:36:16Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.7",
         "body": "Melodee 0.10.7 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.6:** copy `Melodee-MPC-Sample-v0.10.7.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.7?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Fixed\n\n- **Pad pressure records.** With **SEQ RECORD** on, pad pressure on a plug-in or MIDI track is recorded into the pattern and played back. Each note gets its own **PRESSURE** lane on Motion (**PRESSURE C4**), which goes back to none when you let go of the pad. Pressure from a MIDI keyboard records the same way. A MIDI track sends it out as its **PRESSURE** setting says. Kits record no pressure lane: there pressure sets Note Repeat's velocity and Pad FX depth, which the repeats and the punches keep. A project with pressure lanes opened in 0.10.6 or earlier keeps them but does not play them. See [The pattern editors](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#the-pattern-editors).\n\nEarlier changes are in the [0.10.6](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.6) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.10.6",
-        "name": "Melodee 0.10.6",
-        "prerelease": false,
-        "published_at": "2026-11-29T14:07:50Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.6",
-        "body": "Melodee 0.10.6 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.5:** copy `Melodee-MPC-Sample-v0.10.6.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.6?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## New\n\n- **Draw Motion by hand.** On Motion, **SHIFT** + **B3** (**DRAW**) turns draw mode on or off; the header shows **DRAW** and where the cursor is. Turn the encoder to move the cursor a step of **Q** at a time, and push it to add a point on the lane in hand. The lane goes in a straight line from each point to the next, and before the first point it holds that point's value. With **SEQ RECORD** off, the lane's knob sets the point's value (so does the fader when it follows that knob), **SHIFT** + encoder moves the point, a push on a point switches it between a line and a step that holds, and **ERASE** takes it out. To start a new lane, turn its parameter on any page first: Motion lists it while drawing. Points recorded with **SEQ RECORD** hold as before. A project with drawn lines opened in 0.10.5 or earlier plays each drawn point as a step that holds. See [The pattern editors](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#the-pattern-editors). Contributed by Maarten O. (@mo-66-gh) in #58 and keremimo/ellic-core#2.\n\n## Fixed\n\n- **The fader follows Motion's knobs again.** Since 0.10.5, turning **K1**–**K3** on Motion left the fader where it was. It moves onto that knob's lane again, as on other pages.\n- **Messages in the header show in full.** A long message was cut short. The transport and tempo now make room for it, and it wraps onto up to three lines.\n\nEarlier changes are in the [0.10.5](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.5) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
         "truncated": false
       }
     ],
@@ -2839,10 +2878,10 @@
   "keremimo/sample-base": {
     "full_name": "keremimo/sample-base",
     "database_id": 1451223895,
-    "stars": 3,
+    "stars": 4,
     "forks": 2,
-    "pushed_at": "2026-11-28T11:05:05Z",
-    "last_commit_at": "2026-11-28T10:22:59Z",
+    "pushed_at": "2026-12-01T21:01:29Z",
+    "last_commit_at": "2026-12-01T21:01:28Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -2930,7 +2969,7 @@
   "mikefeedback/mpc-simple-plugin-sdk": {
     "full_name": "mikefeedback/mpc-simple-plugin-sdk",
     "database_id": 1476088162,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-11-30T00:38:27Z",
     "last_commit_at": "2026-11-30T00:38:27Z",
@@ -3019,12 +3058,12 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 228,
-    "forks": 115,
-    "pushed_at": "2026-12-01T05:25:48Z",
-    "last_commit_at": "2026-12-01T03:19:25Z",
+    "stars": 229,
+    "forks": 117,
+    "pushed_at": "2026-12-01T22:21:30Z",
+    "last_commit_at": "2026-12-01T21:06:58Z",
     "contributors": 94,
-    "open_issues": 16,
+    "open_issues": 26,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -3069,8 +3108,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-01T03:40:55Z",
-    "last_commit_at": "2026-12-01T03:40:52Z",
+    "pushed_at": "2026-12-01T21:59:01Z",
+    "last_commit_at": "2026-12-01T21:58:58Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -3167,19 +3206,28 @@
     "database_id": 1459432585,
     "stars": 38,
     "forks": 2,
-    "pushed_at": "2026-11-28T19:51:43Z",
-    "last_commit_at": "2026-11-28T19:51:41Z",
-    "contributors": 1,
-    "open_issues": 11,
+    "pushed_at": "2026-12-01T19:12:20Z",
+    "last_commit_at": "2026-12-01T19:08:42Z",
+    "contributors": 2,
+    "open_issues": 4,
     "license": null,
     "description": "One card, every OS: a boot selector for the Akai MPC Sample. Pick the stock firmware, Melodee, SampQOL OS or any custom OS with the encoder at power-on.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.0.4",
-      "published_at": "2026-11-28T19:43:19Z"
+      "tag": "v1.0.5",
+      "published_at": "2026-12-01T19:12:20Z"
     },
     "releases": [
+      {
+        "tag": "v1.0.5",
+        "name": "SampleBoot 1.0.5",
+        "prerelease": false,
+        "published_at": "2026-12-01T19:12:20Z",
+        "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.5",
+        "body": "**SampleBoot 1.0.5: the menu now shows on a real MPC with firmware 1.4.0.8.**\r\n\r\n### Fixed\r\n- **Black screen on firmware 1.4.0.8** (#6). On a real MPC with 1.4.0.8 the menu stayed black while the countdown beeps and the encoder worked, because the 1.4.0.8 kernel has no `/dev/fb0`. SampleBoot now draws the menu through DRM/KMS, as the stock app does. Nothing changes on 1.3.0.12.\r\n- **Smoother splash on 1.4.0.8** (#8). The splash animation was choppy on the 1.4 display (17 frames in 2 s). Only the part of the screen that changes is now sent, so it runs smoothly (46 frames).\r\n\r\n### Added\r\n- `ROTATE` setting (default `auto`), in case the menu ever shows turned. You don't need it on the MPC Sample.\r\n\r\n### Tested on real hardware\r\nMany thanks to @fabiomorena, who wrote these fixes and tested them on a real MPC Sample with 1.4.0.8. The stock firmware, Melodee 0.10.4 and Rhythmer OS 0.3.0 start from the menu. SampQOL OS and Am MOD still run only on 1.3.0.12: if you use them, stay on 1.3.0.12 for now.\r\n\r\nKnown limit: on 1.4.0.8 the screen is black for a moment between \"Starting …\" and the system you chose.\r\n\r\n### Update\r\nCopy the new `autorun` folder and `autorun.sh` to the top of your card. Your systems in `mods/` stay. Copying replaces `sampleboot/sampleboot.conf` too: if you changed it, keep a copy and put it back.\r\n\r\nOn firmware 1.4 for the first time? Turn on **Developer Mode** (hold **SHIFT** and press **Pad 8**, then **Dev Enhancements (Beta)**), put the card in and choose **Yes** when the MPC asks to run the card's script. See [Firmware 1.4](https://github.com/pxcm/SampleBoot#firmware-14) in the README.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v1.0.4",
         "name": "SampleBoot 1.0.4",
@@ -3196,15 +3244,6 @@
         "published_at": "2026-11-24T00:38:02Z",
         "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.3",
         "body": "**SampleBoot 1.0.3: one card, every OS.**\r\n\r\n### Fixed\r\n- Systems with `sampleboot.inplace` no longer get the `ROOT_FILES` binds (`mpcqol.conf` shown in `autorun/mods/`). They run from `autorun/`, so they find the card-root files by themselves.\r\n  - **Am MOD** (r30d-beta3) refused to start while that bind was there: it now starts with the default settings. No need to set `ROOT_FILES=\"\"` anymore.\r\n  - **SampQOL OS** keeps its 16 USB outputs.\r\n  - Nothing changes for systems without `sampleboot.inplace`.\r\n\r\n### Compatibility list\r\nNew in the [Works with](https://github.com/pxcm/SampleBoot#works-with) list: Melodee up to 0.7.0, SampQOL OS up to 0.4.2, MPC Simple up to Beta 8, MPC 600 S, Rhythmer OS, and Am MOD, which supports SampleBoot itself.\r\n\r\n### Update\r\nReplace `autorun/sampleboot/sampleboot.sh` and `autorun/sampleboot/sampleboot-ui` on your card with the ones in the zip. Keep your `sampleboot.conf` and your `mods/` folder as they are.\r\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.0.2",
-        "name": "SampleBoot 1.0.2",
-        "prerelease": false,
-        "published_at": "2026-11-17T21:51:26Z",
-        "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.2",
-        "body": "One card, every OS: a boot selector for the Akai MPC Sample. Website: https://sampleboot.com\r\n\r\n## Added\r\n\r\n- **`sampleboot.inplace`.** An empty file with this name in a system's folder makes SampleBoot run it from `autorun/` itself, as if it were alone on the card. For systems that take \"the folder above their own\" for the card. **MPCTRACKER 0.1.0 needs it**: without it, its file browser stays inside `autorun/mods/` and it looks for its songs and samples there.\r\n- **Boot history.** `autorun/sampleboot/boot-history.log` keeps the logs of the last 10 boots, each headed by its date, to compare tests. `BOOT_HISTORY` in `sampleboot.conf` sets how many (0 = none).\r\n- **[Notes for OS authors](https://github.com/pxcm/SampleBoot/blob/main/docs/OS-AUTHORS.md):** how to make a system that runs from SampleBoot exactly as it runs on its own.\r\n\r\n## Fixed\r\n\r\n- The last line of `last-boot.log` could be missing when the card was read from a computer through SD card access without a restart. It is now written to the card at once.\r\n\r\n## Works with\r\n\r\nFirmware 1.3.0 (1.3.0.12) with SampQOL OS 0.1.4.7 to 0.3.0, Melodee 0.1.0 to 0.3.0, MPC Simple 1.0 Beta 1 to Beta 3 and MPCTRACKER 0.1.0 (tested), ODDFORM 1.2.0 beta (reported by a user). See the [list](https://github.com/pxcm/SampleBoot#works-with).\r\n\r\n## Updating\r\n\r\nCopy the `autorun` folder from the zip over the one on your card (your systems in `autorun/mods/` stay), or run `tools/add_mod.py` with your card's path to keep your settings too. A `sampleboot.conf` from 1.0.x works as it is.\r\n",
         "truncated": false
       }
     ],

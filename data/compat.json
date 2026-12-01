@@ -1,7 +1,7 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-11-28",
+    "updated": "2026-12-01",
     "entries": {
       "sampqol-os": {
         "versions": "0.1.4.7 – 0.4.2",
@@ -12,8 +12,9 @@
       "melodee-sample": {
         "versions": "0.1.0 – 0.10.3",
         "status": "Works",
-        "checked_by": "Tested",
-        "notes": "Update it by replacing its folder"
+        "checked_by": "Tested; 1.4: user report",
+        "notes": "Update it by replacing its folder",
+        "versions_1_4": "0.10.4"
       },
       "mpc-simple": {
         "versions": "1.0 Beta 1 – Beta 11",
@@ -48,15 +49,16 @@
       "rhythmer-os": {
         "versions": "0.2.0 – 0.3.0",
         "status": "Works",
-        "checked_by": "Tested",
-        "notes": "Keep its Rhythmer and Samples folders at the card root"
+        "checked_by": "Tested; 1.4: user report",
+        "notes": "Keep its Rhythmer and Samples folders at the card root",
+        "versions_1_4": "0.3.0"
       }
     },
     "stock": {
       "versions": "✓",
       "status": "Works",
-      "checked_by": "Tested",
-      "notes": "On 1.4, checked in the Virtual MPC Sample emulator",
+      "checked_by": "Tested; 1.4: user report",
+      "notes": "On 1.4, checked in the Virtual MPC Sample emulator and on a real MPC",
       "versions_1_4": "✓"
     }
   },

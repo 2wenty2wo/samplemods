@@ -44,7 +44,7 @@ Sample mod:
 [hands-on guide](https://github.com/ioma8/mpc-sample-sdk/blob/main/docs/README.md).
 
 The SDK ships a ready-to-use **`build-mod.sh`**; minimod's `mod/build.sh` is a
-thin wrapper around it. Install `uv` and `zig` first. The optional dictation
+thin wrapper around it. For a host build, install `uv` and `zig` first. The optional dictation
 build downloads Moonshine Tiny English's quantized model (about 43 MB) and
 bundles it with its ARM64 runtime. First-time builds need network access.
 Build from the root:
@@ -62,8 +62,8 @@ level of the SD card and power on; see [Install](#install).
 | what | how |
 | --- | --- |
 | **AutoTrim** — trims the selected sample to its silent edges; each further press tightens it (3 %, 6 %, 9 %), the fourth removes the trim; only on the trim screen | `SHIFT` + `STOP` |
-| **Octave shift** of pads in 16 Levels mode — by half the grid | `PLUS` / `MINUS` keys (both = reset) |
-| **Microtonal 16 Levels** — halves the pad grid so each pad is half a semitone (the row spans 8 semitones); the other turn restores whole semitones, and a toast shows the mode | 16 Levels on: hold `16 LEVELS` and turn `DATA` |
+| **Pitch shift** in 16 Levels Tune mode — eight pads in the selected scale on firmware 1.4 | `PLUS` / `MINUS` keys (both = reset) |
+| **Microtonal 16 Levels** (firmware 1.4 only) — adds **Microtonal** as the last item in the native Scale list; each pad is half a semitone above the previous one. Hold `16 LEVELS` ~3 s, turn `DATA` one detent back from `Chromatic`, then release to play. Turning forward returns to `Chromatic`; all stock scales remain | 16 Levels on: hold `16 LEVELS` ~3 s, `DATA` backward, release |
 | **External MIDI chromatic playback** of the selected sample while in 16 Levels, in the sample's own key (C3 when it has no root note) | Enable **Pad MIDI In** in MIDI Config, then play a MIDI keyboard |
 | **HPSS** — splits the selected sample into harmonic and percussive copies on two empty pads; the source sample is left untouched | `SHIFT` + `DATA`, choose **HPSS**, `DATA` |
 | **Spectral Chop** — cuts the selected sample into musical regions — a new chord, a new phrase, a different drum — and chops that same pad at those boundaries (Manual slice markers, up to 16) | `SHIFT` + `DATA`, choose **Spectral Chop**, `DATA` |
@@ -117,13 +117,13 @@ it resets to Off on every start. Details:
 
 ## Install
 
-1. Download **`minimod.zip`** or **`minimod-dictation.zip`** (includes voice
-   project names) from the [latest release](https://github.com/ioma8/mpc-minimod/releases/latest).
-2. Unzip it and copy the `autorun` folder to the **top level** of the SD card —
-   not inside another folder.
+1. Download the ZIP for your firmware and dictation preference from the
+   [latest release](https://github.com/ioma8/mpc-minimod/releases/latest).
+2. Extract the ZIP contents directly to the **top level** of the SD card,
+   including the `autorun` folder and the top-level `autorun.sh`.
 3. Put the card in the MPC Sample and power it on.
 
-To go back to stock, delete `autorun` from the card (or boot without the card).
+To go back to stock, remove `autorun` and `autorun.sh` from the card, or boot without it.
 
 ## Building
 
@@ -140,6 +140,26 @@ That writes the release packages `mod/build/minimod.zip` and
 
 The build is delegated to the SDK's `build-mod.sh`; minimod does not maintain a
 second copy of the cross-compile, strip, glibc or autorun logic.
+
+### Docker release builds
+
+From the repository root, Docker Buildx builds and exports all four release ZIPs
+under `dist/`.
+
+```sh
+docker buildx bake
+docker buildx bake minimod-1-4-dictation  # build only one package
+```
+
+| Firmware | Without dictation | With Moonshine dictation |
+| --- | --- | --- |
+| 1.3.0.12 | `minimod-1-3-standard` | `minimod-1-3-dictation` |
+| 1.4.0.8 | `minimod-1-4-standard` | `minimod-1-4-dictation` |
+
+The builder runs on Linux ARM64. On x86-64, Docker needs ARM64 emulation.
+The GitHub Actions **Release builds** workflow runs the same command on an ARM64
+runner for `v*` tags and manual runs. Download the four ZIPs from that run's
+`minimod-release-packages` artifact.
 
 ### Firmware profile
 
