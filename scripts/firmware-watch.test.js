@@ -12,9 +12,13 @@ import {
 	isPositiveSupport,
 	partitionFlags,
 	mergeFirmware,
+	parseFirmwareField,
 	applyFirmwareUpdate,
 	draftFirmwarePullRequest,
-	syncFirmwarePullRequests
+	syncFirmwarePullRequests,
+	planFirmwareActions,
+	formatDryRun,
+	formatSyncSummary
 } from './firmware-watch.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -136,8 +140,39 @@ assert.equal(TITLE, 'Firmware mentions to review');
 
 assert.equal(isPositiveSupport('Requires firmware 1.4.0.8 for Developer Mode.'), true);
 assert.equal(isPositiveSupport('Supported stock firmware: 1.3.0.12, 1.4.0.7 and 1.4.0.8.'), true);
+assert.equal(isPositiveSupport('Tested on 1.4.0.8'), true);
 assert.equal(isPositiveSupport('Does not work on 1.4.0.7.'), false);
 assert.equal(isPositiveSupport('Mentions firmware 1.4.0.8 in passing.'), false);
+assert.equal(isPositiveSupport('Crashes on firmware 1.4.0.8.'), false, 'crash claims are not affirmative');
+assert.equal(isPositiveSupport('Support for firmware 1.4.0.8 is planned.'), false, 'planned support is not affirmative');
+assert.equal(isPositiveSupport(''), false);
+
+const crashFlags = scanEntry(base, { readme: 'Crashes on firmware 1.4.0.8.' });
+assert.deepEqual(partitionFlags(crashFlags).auto, [], 'crash line → issue only');
+assert.equal(partitionFlags(crashFlags).review.length, 1);
+
+const plannedFlags = scanEntry(base, { readme: 'Support for firmware 1.4.0.8 is planned.' });
+assert.deepEqual(partitionFlags(plannedFlags).auto, [], 'planned support → issue only');
+assert.equal(partitionFlags(plannedFlags).review.length, 1);
+
+const foundOsLine = 'An Akai MPC Sample on firmware 1.3.0.12, 1.4.0.7 or 1.4.0.8. Found OS has been tested on 1.4.0.8 only; the runtime under it starts on all three.';
+assert.equal(isPositiveSupport(foundOsLine), true);
+const foundOsEntry = { id: 'found-os', section: 'apps', record: { name: 'Found OS' } };
+const foundOsFlags = scanEntry(foundOsEntry, { readme: foundOsLine });
+assert.deepEqual(foundOsFlags.map((flag) => flag.build), ['1.3.0.12', '1.4.0.7', '1.4.0.8']);
+const foundOsPartition = partitionFlags(foundOsFlags);
+assert.equal(foundOsPartition.auto.length, 3);
+assert.equal(foundOsPartition.review.length, 0);
+assert.equal(
+	draftFirmwarePullRequest(foundOsEntry, foundOsPartition.auto).firmware,
+	'1.3.0.12, 1.4.0.7, 1.4.0.8',
+	'Found OS requirements line → PR with all three builds'
+);
+
+const testedFlags = scanEntry(base, { readme: 'Tested on 1.4.0.8' });
+assert.deepEqual(testedFlags.map((flag) => flag.build), ['1.4.0.8']);
+assert.equal(partitionFlags(testedFlags).auto.length, 1, 'Tested on → PR');
+assert.equal(partitionFlags(testedFlags).review.length, 0);
 
 const positiveFlags = scanEntry(base, {
 	readme: 'Supported stock firmware: 1.3.0.12, 1.4.0.7 and 1.4.0.8.'
@@ -152,11 +187,50 @@ assert.equal(positiveDraft.firmware, '1.3.0.12, 1.4.0.7, 1.4.0.8');
 assert.match(applyFirmwareUpdate('name: Demo\nfirmware: 1.3.0.12\n', positiveDraft.firmware, positiveDraft.quote), /# "Supported stock firmware/);
 assert.match(applyFirmwareUpdate('name: Demo\nfirmware: 1.3.0.12\n', positiveDraft.firmware, positiveDraft.quote), /firmware: 1\.3\.0\.12, 1\.4\.0\.7, 1\.4\.0\.8/);
 assert.equal(mergeFirmware('1.3.0.12', ['1.4.0.8', '1.4.0.7']), '1.3.0.12, 1.4.0.7, 1.4.0.8');
+assert.equal(
+	mergeFirmware('1.3.0.12, 1.4.0.7 (v1.0.4+)', ['1.4.0.8']),
+	'1.3.0.12, 1.4.0.7 (v1.0.4+), 1.4.0.8',
+	'merge keeps annotations on existing builds'
+);
+assert.equal(parseFirmwareField('name: Demo\nfirmware: 1.3.0.12, 1.4.0.7 (v1.0.4+) # note\n'), '1.3.0.12, 1.4.0.7 (v1.0.4+)');
+assert.equal(parseFirmwareField('name: Demo\n'), null);
+
+const yamlBefore = [
+	'name: Demo',
+	'author: owner',
+	'install: sd-card',
+	'firmware: 1.3.0.12',
+	'runs_on: [device]',
+	''
+].join('\n');
+const yamlAfter = applyFirmwareUpdate(yamlBefore, '1.3.0.12, 1.4.0.8', 'Requires firmware 1.4.0.8.');
+assert.match(yamlAfter, /^name: Demo$/m);
+assert.match(yamlAfter, /^author: owner$/m);
+assert.match(yamlAfter, /^install: sd-card$/m);
+assert.match(yamlAfter, /^runs_on: \[device\]$/m);
+assert.match(yamlAfter, /# "Requires firmware 1\.4\.0\.8\."\nfirmware: 1\.3\.0\.12, 1\.4\.0\.8/);
+assert.equal(
+	applyFirmwareUpdate('name: Demo\n', '1.4.0.8', 'Tested on 1.4.0.8'),
+	'name: Demo\n# "Tested on 1.4.0.8"\nfirmware: 1.4.0.8\n'
+);
+
+assert.equal(
+	draftFirmwarePullRequest(base, positivePartition.auto, {
+		existingFirmware: '1.3.0.12, 1.4.0.7'
+	}).firmware,
+	'1.3.0.12, 1.4.0.7, 1.4.0.8',
+	'draft can merge into fetched firmware that is ahead of the local checkout'
+);
+assert.equal(draftFirmwarePullRequest(base, []), null);
+assert.throws(
+	() => draftFirmwarePullRequest({ id: 'Bad_ID', section: 'apps', record: {} }, positivePartition.auto),
+	/Refusing firmware PR/
+);
 
 const negativeFlags = scanEntry(base, { readme: 'Does not work on 1.4.0.7.' });
 assert.deepEqual(negativeFlags.map((flag) => flag.build), ['1.4.0.7']);
 const negativePartition = partitionFlags(negativeFlags);
-assert.equal(negativePartition.auto.length, 0, 'negative support stays off the auto-PR path');
+assert.equal(negativePartition.auto.length, 0, 'Does not work on → issue only');
 assert.equal(negativePartition.review.length, 1);
 assert.match(formatIssueBody(negativePartition.review, '2wenty2wo/samplemods'), /Possible incompatibility/);
 
@@ -215,25 +289,42 @@ try {
 	const prCalls = [];
 	const apiCalls = [];
 	const entriesById = new Map([[base.id, base]]);
-	const yamlText = 'name: Demo\nauthor: owner\nfirmware: 1.3.0.12\n';
+	let yamlText = 'name: Demo\nauthor: owner\nfirmware: 1.3.0.12\n';
+	let branchExists = false;
+	let contentsMissing = false;
 	const api = async (endpoint, _token, method = 'GET', body) => {
 		apiCalls.push([method, endpoint, body]);
 		if (endpoint.includes('/git/ref/heads/auto/firmware-demo')) {
+			if (branchExists) return { object: { sha: 'branchsha' } };
 			const error = new Error('missing');
 			error.status = 404;
 			throw error;
 		}
 		if (endpoint.includes('/git/ref/heads/main')) return { object: { sha: 'mainsha' } };
 		if (endpoint.includes('/contents/') && method === 'GET') {
+			if (contentsMissing) {
+				const error = new Error('missing file');
+				error.status = 404;
+				throw error;
+			}
 			return { sha: 'filesha', content: Buffer.from(yamlText).toString('base64') };
 		}
 		if (method === 'POST' && endpoint.endsWith('/git/refs')) return {};
 		if (method === 'PUT' && endpoint.includes('/contents/')) {
-			assert.match(Buffer.from(body.content, 'base64').toString('utf8'), /firmware: 1\.3\.0\.12, 1\.4\.0\.8/);
-			assert.match(Buffer.from(body.content, 'base64').toString('utf8'), /# "Requires firmware 1\.4\.0\.8\."/);
+			const written = Buffer.from(body.content, 'base64').toString('utf8');
+			assert.match(written, /firmware: 1\.3\.0\.12(?:, 1\.4\.0\.7)?, 1\.4\.0\.8/);
+			assert.match(written, /# "Requires firmware 1\.4\.0\.8\."/);
+			assert.match(written, /^name: Demo$/m);
+			assert.match(written, /^author: owner$/m);
 			return {};
 		}
 		return {};
+	};
+	const ghOk = (args) => {
+		prCalls.push(args);
+		if (args[0] === 'pr' && args[1] === 'list') return '[]';
+		if (args[0] === 'pr' && args[1] === 'create') return 'https://github.com/owner/catalog/pull/99\n';
+		throw new Error(`unexpected gh ${args.join(' ')}`);
 	};
 	const opened = await syncFirmwarePullRequests(
 		'pr-token',
@@ -246,20 +337,91 @@ try {
 			quote: 'Requires firmware 1.4.0.8.',
 			source: { type: 'readme' }
 		}],
-		{
-			api,
-			gh(args) {
-				prCalls.push(args);
-				if (args[0] === 'pr' && args[1] === 'list') return '[]';
-				if (args[0] === 'pr' && args[1] === 'create') return 'https://github.com/owner/catalog/pull/99\n';
-				throw new Error(`unexpected gh ${args.join(' ')}`);
-			}
-		}
+		{ api, gh: ghOk }
 	);
 	assert.equal(opened.length, 1);
 	assert.equal(opened[0].firmware, '1.3.0.12, 1.4.0.8');
 	assert.ok(prCalls.some((args) => args.includes('pr') && args.includes('create')));
 	assert.ok(apiCalls.some(([method, endpoint]) => method === 'PUT' && endpoint.includes('/contents/')));
+	assert.ok(apiCalls.some(([method, endpoint]) => method === 'POST' && endpoint.endsWith('/git/refs')));
+
+	// Local checkout is stale; fetched YAML already has 1.4.0.7.
+	yamlText = 'name: Demo\nauthor: owner\nfirmware: 1.3.0.12, 1.4.0.7\n';
+	apiCalls.length = 0;
+	prCalls.length = 0;
+	const staleOpened = await syncFirmwarePullRequests(
+		'pr-token',
+		'owner/catalog',
+		entriesById,
+		[{
+			id: 'demo',
+			section: 'apps',
+			build: '1.4.0.8',
+			quote: 'Requires firmware 1.4.0.8.',
+			source: { type: 'readme' }
+		}],
+		{ api, gh: ghOk }
+	);
+	assert.equal(staleOpened.length, 1);
+	assert.equal(staleOpened[0].firmware, '1.3.0.12, 1.4.0.7, 1.4.0.8', 'merge into fetched YAML, not local record');
+	const stalePut = apiCalls.find(([method, endpoint]) => method === 'PUT' && endpoint.includes('/contents/'));
+	assert.match(Buffer.from(stalePut[2].content, 'base64').toString('utf8'), /firmware: 1\.3\.0\.12, 1\.4\.0\.7, 1\.4\.0\.8/);
+
+	// Existing branch: reuse ref, do not create a new one.
+	branchExists = true;
+	yamlText = 'name: Demo\nauthor: owner\nfirmware: 1.3.0.12\n';
+	apiCalls.length = 0;
+	prCalls.length = 0;
+	const branchOpened = await syncFirmwarePullRequests(
+		'pr-token',
+		'owner/catalog',
+		entriesById,
+		[{
+			id: 'demo',
+			section: 'apps',
+			build: '1.4.0.8',
+			quote: 'Requires firmware 1.4.0.8.',
+			source: { type: 'readme' }
+		}],
+		{ api, gh: ghOk }
+	);
+	assert.equal(branchOpened.length, 1);
+	assert.ok(!apiCalls.some(([method, endpoint]) => method === 'POST' && endpoint.endsWith('/git/refs')));
+	branchExists = false;
+
+	contentsMissing = true;
+	apiCalls.length = 0;
+	prCalls.length = 0;
+	const missingFile = await syncFirmwarePullRequests(
+		'pr-token',
+		'owner/catalog',
+		entriesById,
+		[{
+			id: 'demo',
+			section: 'apps',
+			build: '1.4.0.8',
+			quote: 'Requires firmware 1.4.0.8.',
+			source: { type: 'readme' }
+		}],
+		{ api, gh: ghOk }
+	);
+	assert.equal(missingFile.length, 0, 'skip when entry YAML is missing on the remote');
+	contentsMissing = false;
+
+	const missingEntry = await syncFirmwarePullRequests(
+		'pr-token',
+		'owner/catalog',
+		new Map(),
+		[{
+			id: 'demo',
+			section: 'apps',
+			build: '1.4.0.8',
+			quote: 'Requires firmware 1.4.0.8.',
+			source: { type: 'readme' }
+		}],
+		{ api, gh: ghOk }
+	);
+	assert.equal(missingEntry.length, 0, 'skip flags with no matching catalog entry');
 
 	prCalls.length = 0;
 	const skipped = await syncFirmwarePullRequests(
@@ -285,9 +447,73 @@ try {
 		}
 	);
 	assert.equal(skipped.length, 0, 'already-open firmware PR is left untouched');
+
+	// Remote YAML already has the merged firmware + quote comment → no contents PUT.
+	yamlText = 'name: Demo\nauthor: owner\n# "Requires firmware 1.4.0.8."\nfirmware: 1.3.0.12, 1.4.0.8\n';
+	apiCalls.length = 0;
+	prCalls.length = 0;
+	const noopWrite = await syncFirmwarePullRequests(
+		'pr-token',
+		'owner/catalog',
+		entriesById,
+		[{
+			id: 'demo',
+			section: 'apps',
+			build: '1.4.0.8',
+			quote: 'Requires firmware 1.4.0.8.',
+			source: { type: 'readme' }
+		}],
+		{ api, gh: ghOk }
+	);
+	assert.equal(noopWrite.length, 1);
+	assert.ok(!apiCalls.some(([method]) => method === 'PUT'), 'unchanged YAML skips the contents write');
 } finally {
 	globalThis.fetch = originalFetch;
 }
+
+const planned = planFirmwareActions(
+	[
+		{ id: 'demo', section: 'apps', record: { name: 'Demo', firmware: '1.3.0.12' } },
+		{ id: 'crashy', section: 'mods', record: { name: 'Crashy', firmware: '1.3.0.12' } }
+	],
+	{
+		demo: { readme: 'Tested on 1.4.0.8\n', releases: [] },
+		crashy: { readme: 'Crashes on firmware 1.4.0.7.\n', releases: [] }
+	},
+	'owner/catalog'
+);
+assert.equal(planned.autoDrafts.length, 1);
+assert.equal(planned.autoDrafts[0].branch, 'auto/firmware-demo');
+assert.equal(planned.review.length, 1);
+assert.match(planned.body, /crashy/);
+assert.match(
+	formatDryRun(planned.autoDrafts, planned.review, planned.body),
+	/Ready PR `auto\/firmware-demo`[\s\S]*Firmware builds mentioned upstream/
+);
+assert.equal(formatDryRun([], [], ''), 'Dry run: no firmware mentions to review.');
+assert.equal(formatSyncSummary([{ url: 'https://example.com/1' }], []), 'opened 1 firmware PR; closed or cleared review issue.');
+assert.equal(
+	formatSyncSummary([{ url: 'a' }, { url: 'b' }], [{ id: 'x' }]),
+	'opened 2 firmware PRs; synced review issue (1 flag).'
+);
+assert.equal(formatSyncSummary([], [{ id: 'x' }, { id: 'y' }]), 'synced review issue (2 flags).');
+assert.match(
+	draftFirmwarePullRequest(
+		{ id: 'demo', section: 'apps', record: { firmware: '1.3.0.12' } },
+		[{ id: 'demo', section: 'apps', build: '1.4.0.8', quote: 'Tested on 1.4.0.8' }]
+	).title,
+	/Add firmware 1\.4\.0\.8 to demo/
+);
+assert.match(
+	draftFirmwarePullRequest(
+		{ id: 'demo', section: 'apps', record: { name: 'Demo', firmware: '1.3.0.12' } },
+		[
+			{ id: 'demo', section: 'apps', build: '1.4.0.7', quote: 'Tested on 1.4.0.7' },
+			{ id: 'demo', section: 'apps', build: '1.4.0.8', quote: 'Tested on 1.4.0.8' }
+		]
+	).title,
+	/Add firmware 1\.4\.0\.7, 1\.4\.0\.8 to Demo/
+);
 
 const dry = spawnSync(process.execPath, [script, '--dry-run'], {
 	encoding: 'utf8',

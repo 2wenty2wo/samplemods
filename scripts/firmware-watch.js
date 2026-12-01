@@ -14,7 +14,12 @@ const BUILD_RE = () => /\b(1\.[3-9]\.\d+\.\d+)\b/g;
 const BUILD_CONTEXT = /\b(?:MPC\s+Sample|OS|(?:works?|runs?|starts?|boots?|tested)\s+on)(?:\s+(?:version|build))?[\s:*_`(]*(?:1\.\d+\.\d+\.\d+[\s*_`)]*(?:,\s*(?:and\s+|or\s+)?|\band\b|\bor\b)[\s*_`(]*)*$/i;
 const INCOMPATIBILITY = /\b(?:(?:does not|doesn['’]t|will not|won['’]t|cannot|can['’]t)\s+(?:work|run|start|boot)|not supported|not compatible|incompatible|unsupported)\b/i;
 const NEGATION = /\b(?:not|doesn['’]t|won['’]t|unsupported|broken|no\s+longer|does\s+not\s+work|will\s+not|cannot|can['’]t|incompatible|not\s+supported|not\s+compatible)\b/i;
-const POSITIVE_SUPPORT = /\b(?:requires?|required|needs?|works?\s+on|runs?\s+on|starts?\s+on|boots?\s+on|tested\s+on|supported|support(?:ed)?\s+(?:on|for|stock)|compatible\s+with|for\s+(?:stock\s+)?firmware|on\s+(?:stock\s+)?firmware)\b/i;
+/** Soft/negative cues — when present, stay on the review issue even if affirmative words appear nearby. */
+const AMBIGUOUS = /\b(?:crash(?:es|ed|ing)?|fail(?:s|ed|ing|ure)?|broken|bugs?|issues?|planned|coming|soon|future|will|roadmap|not\s+yet|untested|experimental\s+support|beta\s+support)\b/i;
+/** Clear affirmative compatibility — bare "on firmware" / "support for" are intentionally excluded. */
+const AFFIRMATIVE = /\b(?:supports?\b|supported\b|works?\s+(?:on|with)|tested\s+on|requires?(?:\s+[\w.-]+){0,6}\s+firmware|needs?(?:\s+[\w.-]+){0,4}\s+firmware|compatible\s+with|runs?\s+on|starts?\s+on|boots?\s+on)\b/i;
+/** Requirements-style listing such as "An Akai MPC Sample on firmware X, Y or Z". */
+const REQUIREMENTS_LIST = /\b(?:an?\s+)?akai\s+mpc\s+sample\s+on\s+firmware\b|\bsupported\s+stock\s+firmware\b|\bstock\s+firmware\s*:\s*1\.\d/i;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Builds already declared on the entry's firmware string. */
@@ -53,13 +58,12 @@ function earliestReleaseForBuild(releases, build) {
 	return matches.sort((a, b) => String(a.published_at ?? '').localeCompare(String(b.published_at ?? '')))[0];
 }
 
-/** True when the quote positively lists the build as required/supported with no nearby negation. */
+/** True when the quote clearly affirms support/requirement; ambiguous or soft claims stay on the issue. */
 export function isPositiveSupport(quote) {
 	const text = String(quote ?? '');
 	if (!text.trim()) return false;
-	if (NEGATION.test(text) || INCOMPATIBILITY.test(text)) return false;
-	if (POSITIVE_SUPPORT.test(text)) return true;
-	return /\bsupported\b/i.test(text) && /\bfirmware\b/i.test(text);
+	if (NEGATION.test(text) || INCOMPATIBILITY.test(text) || AMBIGUOUS.test(text)) return false;
+	return AFFIRMATIVE.test(text) || REQUIREMENTS_LIST.test(text);
 }
 
 /** Split flags into ready-to-merge auto updates vs human-review leftovers. */
@@ -80,16 +84,19 @@ export function mergeFirmware(existing, buildsToAdd) {
 		parts.push(part);
 		for (const match of part.matchAll(BUILD_RE())) seen.add(match[1]);
 	}
-	const hadBase = seen.has('1.3.0.12');
 	for (const build of [...buildsToAdd].sort((a, b) => a.localeCompare(b))) {
 		if (seen.has(build)) continue;
 		seen.add(build);
 		parts.push(build);
 	}
-	if (hadBase && !seen.has('1.3.0.12')) {
-		parts.unshift('1.3.0.12');
-	}
 	return parts.join(', ');
+}
+
+/** Read the firmware field value from entry YAML text (annotations kept, trailing comments stripped). */
+export function parseFirmwareField(text) {
+	const match = String(text ?? '').match(/^firmware:[ \t]*([^\r\n]*)$/m);
+	if (!match) return null;
+	return match[1].replace(/[ \t]+#.*$/, '').trim();
 }
 
 /** Rewrite or insert the firmware field, with the upstream quote as a YAML comment. */
@@ -106,17 +113,15 @@ export function applyFirmwareUpdate(text, firmware, quote) {
 }
 
 /** Draft a ready-to-merge firmware PR for one catalog entry. */
-export function draftFirmwarePullRequest(entry, flags) {
+export function draftFirmwarePullRequest(entry, flags, { existingFirmware } = {}) {
 	if (!flags.length) return null;
 	const id = entry.id;
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || !Object.hasOwn(SECTION_FILES, entry.section)) {
 		throw new Error(`Refusing firmware PR for unexpected entry: ${entry.section}/${id}`);
 	}
 	const builds = [...new Set(flags.map((flag) => flag.build))].sort((a, b) => a.localeCompare(b));
-	const firmware = mergeFirmware(entry.record.firmware, builds);
-	if (parseListedBuilds(entry.record.firmware).includes('1.3.0.12') && !parseListedBuilds(firmware).includes('1.3.0.12')) {
-		throw new Error(`Refusing to drop 1.3.0.12 from ${id}`);
-	}
+	const baseFirmware = existingFirmware !== undefined ? existingFirmware : entry.record.firmware;
+	const firmware = mergeFirmware(baseFirmware, builds);
 	const quote = flags.map((flag) => flag.quote).find(Boolean) ?? '';
 	const name = entry.record.name || id;
 	const pathInRepo = `data/${entry.section}/${id}/${SECTION_FILES[entry.section]}`;
@@ -159,21 +164,25 @@ export async function syncFirmwarePullRequests(token, repository, entriesById, a
 	for (const [id, flags] of [...byId.entries()].sort(([a], [b]) => a.localeCompare(b))) {
 		const entry = entriesById.get(id);
 		if (!entry) continue;
-		const draft = draftFirmwarePullRequest(entry, flags);
-		if (!draft) continue;
+		const provisional = draftFirmwarePullRequest(entry, flags);
+		if (!provisional) continue;
 		const existing = JSON.parse(gh(
-			['pr', 'list', '--repo', repository, '--state', 'open', '--head', draft.branch, '--json', 'url', '--limit', '1'],
+			['pr', 'list', '--repo', repository, '--state', 'open', '--head', provisional.branch, '--json', 'url', '--limit', '1'],
 			token
 		));
 		if (existing.length) continue;
 
 		const base = `repos/${repository}`;
-		const file = `${base}/contents/${draft.path}`;
-		const ref = await optionalRequest(`${base}/git/ref/heads/${draft.branch}`, token, api);
+		const file = `${base}/contents/${provisional.path}`;
+		const ref = await optionalRequest(`${base}/git/ref/heads/${provisional.branch}`, token, api);
 		const mainSha = ref ? null : (await api(`${base}/git/ref/heads/main`, token)).object.sha;
-		const previous = await optionalRequest(`${file}?ref=${encodeURIComponent(ref ? draft.branch : 'main')}`, token, api);
+		const previous = await optionalRequest(`${file}?ref=${encodeURIComponent(ref ? provisional.branch : 'main')}`, token, api);
 		if (!previous) continue;
 		const text = Buffer.from(previous.content, 'base64').toString('utf8');
+		const remoteFirmware = parseFirmwareField(text);
+		const draft = draftFirmwarePullRequest(entry, flags, {
+			existingFirmware: remoteFirmware !== null ? remoteFirmware : entry.record.firmware
+		});
 		const next = applyFirmwareUpdate(text, draft.firmware, draft.quote);
 		if (!ref) {
 			await api(`${base}/git/refs`, token, 'POST', { ref: `refs/heads/${draft.branch}`, sha: mainSha });
@@ -336,13 +345,10 @@ function loadSources(entries, dataDir) {
 	return sources;
 }
 
-async function main() {
-	const dryRun = process.argv.includes('--dry-run');
-	const dataDir = path.join(root, 'data');
-	const entries = readEntries(dataDir);
-	const flags = scanFlags(entries, loadSources(entries, dataDir));
+/** Partition scan results into ready PR drafts and review-issue flags. */
+export function planFirmwareActions(entries, sourcesById, repository) {
+	const flags = scanFlags(entries, sourcesById);
 	const { auto, review } = partitionFlags(flags);
-	const repository = process.env.GITHUB_REPOSITORY || '2wenty2wo/samplemods';
 	const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
 	const autoDrafts = [];
 	const byId = new Map();
@@ -356,21 +362,46 @@ async function main() {
 		const draft = draftFirmwarePullRequest(entry, entryFlags);
 		if (draft) autoDrafts.push(draft);
 	}
-	const body = review.length ? formatIssueBody(review, repository) : '';
+	return {
+		auto,
+		review,
+		autoDrafts,
+		entriesById,
+		body: review.length ? formatIssueBody(review, repository) : ''
+	};
+}
+
+export function formatDryRun(autoDrafts, review, body) {
+	if (!autoDrafts.length && !review.length) return 'Dry run: no firmware mentions to review.';
+	const lines = [TITLE];
+	for (const draft of autoDrafts) {
+		lines.push('', `Ready PR \`${draft.branch}\`: set \`firmware: ${draft.firmware}\``, `> ${draft.quote}`);
+	}
+	if (review.length) lines.push('', body);
+	return lines.join('\n');
+}
+
+export function formatSyncSummary(opened, review) {
+	const parts = [];
+	if (opened.length) parts.push(`opened ${opened.length} firmware PR${opened.length === 1 ? '' : 's'}`);
+	if (review.length) parts.push(`synced review issue (${review.length} flag${review.length === 1 ? '' : 's'})`);
+	else parts.push('closed or cleared review issue');
+	return `${parts.join('; ')}.`;
+}
+
+async function main() {
+	const dryRun = process.argv.includes('--dry-run');
+	const dataDir = path.join(root, 'data');
+	const entries = readEntries(dataDir);
+	const repository = process.env.GITHUB_REPOSITORY || '2wenty2wo/samplemods';
+	const { auto, review, autoDrafts, entriesById, body } = planFirmwareActions(
+		entries,
+		loadSources(entries, dataDir),
+		repository
+	);
 
 	if (dryRun) {
-		if (!autoDrafts.length && !review.length) {
-			console.log('Dry run: no firmware mentions to review.');
-			return;
-		}
-		console.log(TITLE);
-		for (const draft of autoDrafts) {
-			console.log(`\nReady PR \`${draft.branch}\`: set \`firmware: ${draft.firmware}\``);
-			console.log(`> ${draft.quote}`);
-		}
-		if (review.length) {
-			console.log(`\n${body}`);
-		}
+		console.log(formatDryRun(autoDrafts, review, body));
 		return;
 	}
 
@@ -380,11 +411,7 @@ async function main() {
 	}
 	const opened = await syncFirmwarePullRequests(token, process.env.GITHUB_REPOSITORY, entriesById, auto);
 	await syncFirmwareIssue(token, process.env.GITHUB_REPOSITORY, review, body);
-	const parts = [];
-	if (opened.length) parts.push(`opened ${opened.length} firmware PR${opened.length === 1 ? '' : 's'}`);
-	if (review.length) parts.push(`synced review issue (${review.length} flag${review.length === 1 ? '' : 's'})`);
-	else parts.push('closed or cleared review issue');
-	console.log(parts.join('; ') + '.');
+	console.log(formatSyncSummary(opened, review));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
