@@ -10,6 +10,20 @@ import { hostnameOf } from '$lib/categories.js';
 	 *   formatUpdated: (value: string | number | null | undefined) => string | null
 	 * }} */
 	let { mod, releases, formatUpdated } = $props();
+
+	/** @type {Record<string, boolean>} */
+	let openByTag = $state({});
+
+	$effect(() => {
+		mod.id;
+		const firstTag = releases[0]?.tag;
+		openByTag = firstTag ? { [firstTag]: true } : {};
+	});
+
+	/** @param {string} tag */
+	function toggleRelease(tag) {
+		openByTag = { ...openByTag, [tag]: !openByTag[tag] };
+	}
 </script>
 
 {#if releases.length}
@@ -56,8 +70,16 @@ import { hostnameOf } from '$lib/categories.js';
 					</div>
 
 					{#if rel.body_html?.trim()}
-						<details class="release-details" open={i === 0}>
-							<summary class="release-summary">
+						{@const isOpen = !!openByTag[rel.tag]}
+						{@const panelId = `release-notes-${i}`}
+						<div class="release-details" data-open={isOpen}>
+							<button
+								type="button"
+								class="release-summary"
+								aria-expanded={isOpen}
+								aria-controls={panelId}
+								onclick={() => toggleRelease(rel.tag)}
+							>
 								<span class="release-summary-label">
 									<CaretIcon />
 									<span>Release notes</span>
@@ -65,19 +87,23 @@ import { hostnameOf } from '$lib/categories.js';
 								{#if rel.truncated}
 									<span class="trunc-badge">Truncated</span>
 								{/if}
-							</summary>
-							<div class="release-notes-box">
-								<EntryProse html={rel.body_html} className="release-prose" />
+							</button>
+							<div id={panelId} class="release-body-wrap" inert={!isOpen}>
+								<div class="release-body-inner">
+									<div class="release-notes-box">
+										<EntryProse html={rel.body_html} className="release-prose" />
+									</div>
+									{#if rel.truncated && mod.status !== 'removed' && rel.html_url}
+										<p class="release-truncated-note">
+											Truncated,
+											<a href={rel.html_url} target="_blank" rel="noopener noreferrer">
+												see full notes on GitHub&nbsp;<ExternalIcon />
+											</a>
+										</p>
+									{/if}
+								</div>
 							</div>
-							{#if rel.truncated && mod.status !== 'removed' && rel.html_url}
-								<p class="release-truncated-note">
-									Truncated,
-									<a href={rel.html_url} target="_blank" rel="noopener noreferrer">
-										see full notes on GitHub&nbsp;<ExternalIcon />
-									</a>
-								</p>
-							{/if}
-						</details>
+						</div>
 					{/if}
 				</li>
 			{/each}
@@ -157,7 +183,8 @@ import { hostnameOf } from '$lib/categories.js';
 	}
 
 .release-summary {
-		list-style: none;
+		width: 100%;
+		border: 0;
 		padding: 0.5rem 0.85rem;
 		background: #e8e5e0;
 		font-family: var(--font-sans);
@@ -175,14 +202,12 @@ import { hostnameOf } from '$lib/categories.js';
 		transition: background 120ms ease, color 120ms ease;
 	}
 
-.release-summary::-webkit-details-marker {
-		display: none;
-	}
-
-.release-summary:hover {
+@media (hover: hover) and (pointer: fine) {
+	.release-summary:hover {
 		background: #dedad3;
 		color: var(--mpc-pad-text);
 	}
+}
 
 .release-summary-label {
 		display: inline-flex;
@@ -195,15 +220,44 @@ import { hostnameOf } from '$lib/categories.js';
 		height: 0.85rem;
 		color: var(--mpc-accent-red);
 		flex-shrink: 0;
+		transition: transform 180ms var(--ease-out);
 	}
 
-.release-details[open] .release-summary-label :global(.caret-icon) {
+.release-details[data-open='true'] .release-summary-label :global(.caret-icon) {
 		transform: rotate(90deg);
 	}
 
-.release-details[open] .release-summary {
+.release-details[data-open='true'] .release-summary {
 		border-bottom: 1px solid #c9c5be;
 	}
+
+.release-body-wrap {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition:
+			grid-template-rows 200ms var(--ease-out),
+			opacity 180ms var(--ease-out);
+	}
+
+.release-details[data-open='true'] .release-body-wrap {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+
+.release-body-inner {
+		overflow: hidden;
+	}
+
+@media (prefers-reduced-motion: reduce) {
+	.release-body-wrap {
+		transition: opacity 150ms ease;
+	}
+
+	.release-summary-label :global(.caret-icon) {
+		transition: none;
+	}
+}
 
 .trunc-badge {
 		font-family: var(--font-mono);

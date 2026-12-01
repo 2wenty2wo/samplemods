@@ -21,13 +21,18 @@
 
 	/** @type {HTMLDivElement | undefined} */
 	let tailEl = $state();
+	/** @type {HTMLDivElement | undefined} */
+	let tailWrapEl = $state();
 
 	$effect(() => {
 		if (!tailEl) return;
-		if (!readmeExpanded) {
-			tailEl.setAttribute('hidden', 'until-found');
-		} else {
+		if (readmeExpanded) {
 			tailEl.removeAttribute('hidden');
+		} else if (
+			typeof window !== 'undefined' &&
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		) {
+			tailEl.setAttribute('hidden', 'until-found');
 		}
 		const handleBeforeMatch = () => {
 			readmeExpanded = true;
@@ -35,6 +40,13 @@
 		tailEl.addEventListener('beforematch', handleBeforeMatch);
 		return () => tailEl.removeEventListener('beforematch', handleBeforeMatch);
 	});
+
+	/** @param {TransitionEvent} e */
+	function onTailTransitionEnd(e) {
+		if (e.target === tailWrapEl && e.propertyName === 'grid-template-rows' && !readmeExpanded) {
+			tailEl?.setAttribute('hidden', 'until-found');
+		}
+	}
 </script>
 
 <section class="detail-section" aria-label="About">
@@ -49,17 +61,20 @@
 				{#if isLongReadme && readmeTailHtml}
 					<EntryProse html={readmeHeadHtml} className="readme-prose readme-prose-head" />
 					<div
-						bind:this={tailEl}
-						id="readme-overflow"
-						class="readme-tail"
-						hidden={!readmeExpanded ? 'until-found' : undefined}
-						inert={!readmeExpanded}
+						bind:this={tailWrapEl}
+						class="readme-tail-wrap"
+						ontransitionend={onTailTransitionEnd}
 					>
-						<EntryProse html={readmeTailHtml} className="readme-prose readme-prose-tail" />
+						<div
+							bind:this={tailEl}
+							id="readme-overflow"
+							class="readme-tail"
+							inert={!readmeExpanded}
+						>
+							<EntryProse html={readmeTailHtml} className="readme-prose readme-prose-tail" />
+						</div>
 					</div>
-					{#if !readmeExpanded}
-						<div class="readme-fade" aria-hidden="true"></div>
-					{/if}
+					<div class="readme-fade" aria-hidden="true"></div>
 				{:else}
 					<EntryProse html={mod.readme_html} className="readme-prose" />
 				{/if}
@@ -155,12 +170,26 @@
 		padding-bottom: 1.75rem;
 	}
 
-.readme-tail {
-		margin-top: 0.9rem;
+.readme-tail-wrap {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition:
+			grid-template-rows 220ms var(--ease-out),
+			opacity 200ms var(--ease-out);
 	}
 
-.readme-tail[hidden] {
-		display: none;
+.readme-card.is-expanded .readme-tail-wrap {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+
+.readme-tail {
+		overflow: hidden;
+	}
+
+.readme-tail :global(.readme-prose-tail) {
+		padding-top: 0.9rem;
 	}
 
 .readme-fade {
@@ -169,7 +198,23 @@
 		height: 120px;
 		background: linear-gradient(180deg, rgb(244 242 239 / 0) 0%, #f4f2ef 90%);
 		pointer-events: none;
+		opacity: 1;
+		transition: opacity 180ms var(--ease-out);
 	}
+
+.readme-card.is-expanded .readme-fade {
+		opacity: 0;
+	}
+
+@media (prefers-reduced-motion: reduce) {
+	.readme-tail-wrap {
+		transition: opacity 150ms ease;
+	}
+
+	.readme-fade {
+		transition: opacity 150ms ease;
+	}
+}
 
 .readme-toggle-bar {
 		display: flex;

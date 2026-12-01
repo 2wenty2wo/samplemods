@@ -63,6 +63,7 @@
 
 	/** @type {Date | null} */
 	let now = $state(null);
+	let notesOpen = $state(false);
 
 	onMount(() => {
 		if (compact) now = new Date();
@@ -220,8 +221,15 @@
 		</div>
 
 		{#if rel.body_html?.trim()}
-			<details class="release-details">
-				<summary class="release-summary">
+			{@const panelId = `rel-notes-${rel.key}`}
+			<div class="release-details" data-open={notesOpen}>
+				<button
+					type="button"
+					class="release-summary"
+					aria-expanded={notesOpen}
+					aria-controls={panelId}
+					onclick={() => (notesOpen = !notesOpen)}
+				>
 					<span class="release-summary-label">
 						<CaretIcon />
 						<span>Release notes</span>
@@ -229,32 +237,36 @@
 					{#if rel.truncated}
 						<span class="trunc-badge">Truncated</span>
 					{/if}
-				</summary>
-				<div class="release-notes-box">
-					<EntryProse html={rel.body_html} className="release-prose" />
-				</div>
-				{#if rel.truncated || (rel.html_url && rel.status !== 'removed')}
-					<div class="release-notes-footer">
-						{#if rel.truncated}
-							<span class="release-truncated-text">{rel.html_url && rel.status !== 'removed' ? 'Truncated ·' : 'Truncated'}</span>
-						{/if}
-						{#if rel.html_url && rel.status !== 'removed'}
-							<a
-								class="release-ext-link"
-								href={rel.html_url}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{#if rel.repo}
-									Release on GitHub&nbsp;<ExternalIcon />
-								{:else}
-									Download{hostnameOf(rel.html_url) ? ` on ${hostnameOf(rel.html_url)}` : ''}&nbsp;<ExternalIcon />
+				</button>
+				<div id={panelId} class="release-body-wrap" inert={!notesOpen}>
+					<div class="release-body-inner">
+						<div class="release-notes-box">
+							<EntryProse html={rel.body_html} className="release-prose" />
+						</div>
+						{#if rel.truncated || (rel.html_url && rel.status !== 'removed')}
+							<div class="release-notes-footer">
+								{#if rel.truncated}
+									<span class="release-truncated-text">{rel.html_url && rel.status !== 'removed' ? 'Truncated ·' : 'Truncated'}</span>
 								{/if}
-							</a>
+								{#if rel.html_url && rel.status !== 'removed'}
+									<a
+										class="release-ext-link"
+										href={rel.html_url}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{#if rel.repo}
+											Release on GitHub&nbsp;<ExternalIcon />
+										{:else}
+											Download{hostnameOf(rel.html_url) ? ` on ${hostnameOf(rel.html_url)}` : ''}&nbsp;<ExternalIcon />
+										{/if}
+									</a>
+								{/if}
+							</div>
 						{/if}
 					</div>
-				{/if}
-			</details>
+				</div>
+			</div>
 		{/if}
 	</article>
 {/if}
@@ -485,7 +497,8 @@
 	}
 
 	.release-summary {
-		list-style: none;
+		width: 100%;
+		border: 0;
 		padding: 0.45rem 0.8rem;
 		background: #e8e5e0;
 		font-family: var(--font-sans);
@@ -503,13 +516,11 @@
 		transition: background 120ms ease, color 120ms ease;
 	}
 
-	.release-summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.release-summary:hover {
-		background: #dedad3;
-		color: var(--mpc-pad-text);
+	@media (hover: hover) and (pointer: fine) {
+		.release-summary:hover {
+			background: #dedad3;
+			color: var(--mpc-pad-text);
+		}
 	}
 
 	.release-summary-label {
@@ -523,14 +534,43 @@
 		height: 0.85rem;
 		color: var(--mpc-accent-red);
 		flex-shrink: 0;
+		transition: transform 180ms var(--ease-out);
 	}
 
-	.release-details[open] .release-summary-label :global(.caret-icon) {
+	.release-details[data-open='true'] .release-summary-label :global(.caret-icon) {
 		transform: rotate(90deg);
 	}
 
-	.release-details[open] .release-summary {
+	.release-details[data-open='true'] .release-summary {
 		border-bottom: 1px solid #c9c5be;
+	}
+
+	.release-body-wrap {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition:
+			grid-template-rows 200ms var(--ease-out),
+			opacity 180ms var(--ease-out);
+	}
+
+	.release-details[data-open='true'] .release-body-wrap {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+
+	.release-body-inner {
+		overflow: hidden;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.release-body-wrap {
+			transition: opacity 150ms ease;
+		}
+
+		.release-summary-label :global(.caret-icon) {
+			transition: none;
+		}
 	}
 
 	.trunc-badge {
