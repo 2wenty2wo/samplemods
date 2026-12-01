@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { readEntries } from './catalog.js';
-import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, draftEntry, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
+import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, draftEntry, descriptionFromReadme, guessBasedOn, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const starListScript = path.join(root, 'scripts', 'check-star-list.js');
@@ -171,6 +171,113 @@ assert.equal(handbook.section, 'guides');
 assert.deepEqual(handbook.record.runs_on, ['docs']);
 assert.equal(handbook.record.install, 'none');
 assert.deepEqual(handbook.record.audience, ['curious']);
+
+const melodeeCatalog = [
+	{ id: 'melodee-chip', record: { name: 'Melodee Chip', repo: 'someone/melodee-chip' } },
+	{ id: 'melodee-sample', record: { name: 'Melodee', repo: 'keremimo/melodee-sample' } }
+].sort((a, b) => a.id.localeCompare(b.id));
+
+const foundOsReadme = [
+	'# Found OS',
+	'',
+	"Found OS runs on the Akai MPC Sample in place of Akai's app, started from the microSD card.",
+	'',
+	'Found OS started from Melodee by Kerem Kilic (Ellic Studio), as it stood on 2026-11-25 (commit c14eec5), and has been changed by Sample Found from there.'
+].join('\n');
+const foundOs = draftEntry(
+	{ full_name: 'samplefound/found-os', description: null, topics: [] },
+	foundOsReadme,
+	new Set(),
+	melodeeCatalog
+);
+assert.equal(foundOs.section, 'apps', 'in place of Akai\'s app → apps');
+assert.match(foundOs.record.description, /in place of Akai/i);
+assert.notEqual(foundOs.record.description, 'TODO: describe');
+assert.deepEqual(foundOs.record.based_on, ['melodee-sample']);
+assert.match(foundOs.evidence.based_on, /Melodee/);
+assert.match(foundOs.evidence.description, /README/);
+
+assert.deepEqual(
+	guessBasedOn(
+		'Found OS started from [Melodee](https://github.com/keremimo/melodee-sample).',
+		melodeeCatalog
+	)?.ids,
+	['melodee-sample'],
+	'URL lineage prefers melodee-sample over melodee-chip'
+);
+assert.deepEqual(
+	guessBasedOn('Found OS started from Melodee by Kerem.', melodeeCatalog)?.ids,
+	['melodee-sample'],
+	'plain-text Melodee exact name beats Melodee Chip substring'
+);
+assert.equal(
+	guessBasedOn('Based on Melodee by Alice.', [
+		{ id: 'melodee-chip', record: { name: 'Melodee Chip', repo: 'someone/melodee-chip' } },
+		{ id: 'melodee-extra', record: { name: 'Melodee Extra', repo: 'someone/melodee-extra' } }
+	]),
+	null,
+	'ambiguous substring lineage returns null'
+);
+
+const pluginsReadme = 'MPC Sample: effects run as Knob FX (firmware 1.4.0 or later, MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support). Copy the folder to the SD card\'s VST2 Plugins folder.';
+const mpcPlugins = draftEntry({ full_name: 'jnehring/mpc-plugins', description: '', topics: [] }, pluginsReadme);
+assert.equal(mpcPlugins.section, 'knob-fx', 'Knob FX / Custom Plug-In Support → knob-fx');
+assert.match(mpcPlugins.record.description, /Knob FX/i);
+assert.notEqual(mpcPlugins.record.description, 'TODO: describe');
+assert.equal(mpcPlugins.path, 'data/knob-fx/mpc-plugins/knob-fx.yaml');
+
+assert.equal(
+	guessSection('', [], 'Custom OS package that is still in BETA for Akai MPC Sample firmware 1.3.0.12').section,
+	'apps',
+	'Toxitron-style Custom OS README → apps'
+);
+assert.equal(
+	guessSection('replacement OS for autorun launches', ['os'], 'Boots from autorun on the SD card.').section,
+	'apps',
+	'OS topic plus autorun → apps'
+);
+assert.equal(
+	guessSection('', [], 'This build replaces the stock firmware UI on device.').section,
+	'apps',
+	'replaces the stock firmware UI → apps'
+);
+
+assert.equal(descriptionFromReadme('# Title\n\n![badge](https://img.shields.io/x.svg)\n\nShort.\n\nA longer prose sentence about the project that should be kept.'), 'A longer prose sentence about the project that should be kept.');
+assert.equal(descriptionFromReadme('<div>ignore</div>\n\n[link only](https://example.com)\n\n'), null);
+assert.equal(
+	descriptionFromReadme(`# Title\n\n${'Word '.repeat(60)}end.`).endsWith('…') || descriptionFromReadme(`# Title\n\n${'Word '.repeat(60)}First sentence ends here. Second should be cut.`).includes('First sentence'),
+	true
+);
+const longProse = `${'Alpha words stay together for a while. '.repeat(8)}Tail.`;
+assert.ok(descriptionFromReadme(`Intro\n\n${longProse}`).length <= 221);
+assert.equal(guessBasedOn('Based on nothing-real-here by Alice.', [{ id: 'melodee-sample', record: { name: 'Melodee', repo: 'keremimo/melodee-sample' } }]), null);
+assert.deepEqual(
+	guessBasedOn('Forked from owner/unique-mod.', [{ id: 'unique-mod', record: { name: 'Unique Mod', repo: 'owner/unique-mod' } }])?.ids,
+	['unique-mod']
+);
+assert.deepEqual(
+	guessBasedOn('Started from cooltool by Bob.', [{ id: 'other-id', record: { name: 'Cool Tool App', repo: 'owner/cooltool' } }])?.ids,
+	['other-id'],
+	'repo suffix /cooltool ranks after exact name/id'
+);
+assert.deepEqual(
+	guessBasedOn('Based on [Cool Tool](https://github.com/owner/cooltool) extras.', [{ id: 'cool-tool', record: { name: 'Cool Tool', repo: 'owner/cooltool' } }])?.ids,
+	['cool-tool'],
+	'based-on markdown link uses exact repo'
+);
+assert.match(descriptionFromReadme(`# Title\n\n${'abcdefghij '.repeat(30)}`), /…$/);
+assert.match(
+	formatPullRequestBody(
+		draftEntry(
+			{ full_name: 'samplefound/found-os', description: null, topics: [] },
+			foundOsReadme,
+			new Set(),
+			melodeeCatalog
+		),
+		'https://example.com/list'
+	),
+	/\*\*based_on\*\*/
+);
 
 const originalFetch = globalThis.fetch;
 const reply = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });
