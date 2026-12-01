@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {
+	addPullRequestAuthors,
 	isHumanContributor,
 	normalizeCatalogContributors
 } from './catalog-contributors.js';
@@ -60,5 +61,30 @@ assert.deepEqual(normalized, [
 		contributions: 2
 	}
 ]);
+
+// Merged-PR authors fill gaps (unlinked commit email); bots, unmerged PRs and known logins don't.
+const pr = (login, type = 'User', merged_at = '2026-12-01T21:01:06Z') => ({
+	merged_at,
+	user: { login, type, avatar_url: `https://example.com/${login}`, html_url: `https://github.com/${login}` }
+});
+assert.deepEqual(
+	addPullRequestAuthors(normalized, [
+		pr('justinknight93'),
+		pr('justinknight93'),
+		pr('dependabot[bot]', 'Bot'),
+		pr('Alice'),
+		pr('unmerged', 'User', null)
+	]),
+	[
+		normalized[0],
+		normalized[1],
+		{
+			login: 'justinknight93',
+			avatar_url: 'https://example.com/justinknight93',
+			html_url: 'https://github.com/justinknight93',
+			contributions: 2
+		}
+	]
+);
 
 console.log('Catalog-contributor filter checks passed.');

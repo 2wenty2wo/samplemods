@@ -48,3 +48,21 @@ export function normalizeCatalogContributors(users) {
 				b.contributions - a.contributions || a.login.localeCompare(b.login, 'en')
 		);
 }
+
+/**
+ * Add merged-PR authors that the contributors API missed, e.g. commits made with an email
+ * not linked to their GitHub account. A PR-only author counts one per merged PR.
+ * @param {ReturnType<typeof normalizeCatalogContributors>} contributors
+ * @param {Array<{ merged_at?: string | null, user?: { login?: string, avatar_url?: string, html_url?: string, type?: string } | null }>} pulls
+ */
+export function addPullRequestAuthors(contributors, pulls) {
+	const known = new Set(contributors.map((c) => c.login.toLowerCase()));
+	const extra = new Map();
+	for (const { merged_at, user } of pulls) {
+		if (!merged_at || !isHumanContributor(user) || known.has(user.login.toLowerCase())) continue;
+		const entry = extra.get(user.login) ?? { ...user, contributions: 0 };
+		entry.contributions += 1;
+		extra.set(user.login, entry);
+	}
+	return normalizeCatalogContributors([...contributors, ...extra.values()]);
+}
