@@ -1,0 +1,12 @@
+name: Toxitron
+description: >-
+  Beta SD-card mod that adds the AB-1 sequence grid (SHIFT+SEQ) and the GrainTek granular
+  effect (SHIFT+DATA) on top of the stock MPC Sample app, with a custom boot logo.
+repo: Trinzik-Labs2/Toxitron-or-TOS
+author: Trinzik-Labs2
+status: beta
+tags: [sequencer, granular]
+install: sd-card
+firmware: 1.3.0.12
+runs_on: [device]
+audience: [musician]
