@@ -237,6 +237,32 @@
       "note": "EPICYCLE boot splash from the maker README assets; lossless WebP"
     }
   ],
+  "found-os": [
+    {
+      "file": "screenshots/01-sequences.webp",
+      "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/seqownkey.png",
+      "repo": "samplefound/found-os",
+      "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
+    },
+    {
+      "file": "screenshots/02-generate.webp",
+      "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/generate.png",
+      "repo": "samplefound/found-os",
+      "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
+    },
+    {
+      "file": "screenshots/03-overview.webp",
+      "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/overview.png",
+      "repo": "samplefound/found-os",
+      "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
+    },
+    {
+      "file": "screenshots/04-stage.webp",
+      "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/stage.png",
+      "repo": "samplefound/found-os",
+      "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
+    }
+  ],
   "gridzilla": [
     {
       "file": "screenshots/01-splash.webp",
