@@ -1,0 +1,10 @@
+name: MPC Plugins
+description: 'TODO: describe'
+repo: jnehring/mpc-plugins
+author: jnehring
+runs_on:
+  - desktop
+  - device
+install: sd-card
+audience:
+  - musician
