@@ -53,6 +53,49 @@
 	let fwPillAnimate = $state(false);
 
 	const fwPillLit = $derived(firmwareFilterGlow(firmware));
+	const currentExplainer = $derived(section ? sectionExplainer(section) : '');
+	const currentExplainerAccent = $derived(section ? sectionGlow(section) : '');
+	const explainerOpen = $derived(Boolean(currentExplainer));
+
+	let displayedExplainer = $state('');
+	let displayedAccent = $state('');
+	let explainerSwapping = $state(false);
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	let explainerTimer;
+
+	$effect(() => {
+		const nextText = currentExplainer;
+		const nextAccent = currentExplainerAccent;
+		clearTimeout(explainerTimer);
+		if (!nextText) {
+			explainerSwapping = false;
+			return;
+		}
+		if (!displayedExplainer) {
+			displayedExplainer = nextText;
+			displayedAccent = nextAccent;
+			explainerSwapping = false;
+			return;
+		}
+		if (nextText === displayedExplainer) {
+			displayedAccent = nextAccent;
+			return;
+		}
+		displayedAccent = nextAccent;
+		const reduced =
+			typeof window !== 'undefined' &&
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduced) {
+			displayedExplainer = nextText;
+			return;
+		}
+		explainerSwapping = true;
+		explainerTimer = setTimeout(() => {
+			displayedExplainer = nextText;
+			explainerSwapping = false;
+		}, 95);
+		return () => clearTimeout(explainerTimer);
+	});
 
 	function measureFwPill() {
 		const rocker = fwRockerEl;
@@ -156,11 +199,22 @@
 			{/each}
 		</div>
 
-		{#if section && sectionExplainer(section)}
-			<p class="section-explainer" style="--explainer-accent: {sectionGlow(section)}">
-				{sectionExplainer(section)}
-			</p>
-		{/if}
+		<div
+			class="explainer-wrap"
+			data-open={explainerOpen}
+			aria-hidden={!explainerOpen ? 'true' : undefined}
+		>
+			<div class="explainer-inner">
+				<p
+					class="section-explainer"
+					style="--explainer-accent: {displayedAccent || 'var(--mpc-btn-orange)'}"
+				>
+					<span class="explainer-text" class:is-swapping={explainerSwapping}>
+						{displayedExplainer || '\u00a0'}
+					</span>
+				</p>
+			</div>
+		</div>
 	</div>
 
 	<div class="deck-bottom-row">
@@ -305,6 +359,8 @@
 		color: var(--mpc-accent-red);
 		text-decoration: underline;
 		cursor: pointer;
+		opacity: 1;
+		transition: opacity 160ms var(--ease-out);
 	}
 
 /* Hit target without growing .deck-top-head (layout height stays text-sized). */
@@ -393,6 +449,24 @@
 		opacity: 0.95;
 	}
 
+.explainer-wrap {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition:
+			grid-template-rows 200ms var(--ease-out),
+			opacity 180ms var(--ease-out);
+	}
+
+.explainer-wrap[data-open='true'] {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+
+.explainer-inner {
+		overflow: hidden;
+	}
+
 .section-explainer {
 		margin: 0.15rem 0 0;
 		padding: 0.45rem 0.75rem;
@@ -402,6 +476,19 @@
 		font-size: 0.86rem;
 		font-weight: 600;
 		color: var(--mpc-silkscreen);
+		transition: border-left-color 180ms var(--ease-out);
+	}
+
+.explainer-text {
+		display: block;
+		transition:
+			opacity 120ms ease,
+			transform 160ms var(--ease-out);
+	}
+
+.explainer-text.is-swapping {
+		opacity: 0;
+		transform: translateY(3px);
 	}
 
 .deck-bottom-row {
@@ -518,15 +605,33 @@
 
 .fw-rocker-pill.animate {
 		transition:
-			transform 250ms cubic-bezier(0.22, 1.2, 0.36, 1),
-			width 250ms cubic-bezier(0.22, 1.2, 0.36, 1),
-			background-color 220ms ease-out,
-			box-shadow 220ms ease-out;
+			transform 220ms var(--ease-out),
+			width 220ms var(--ease-out),
+			background-color 180ms var(--ease-out),
+			box-shadow 180ms var(--ease-out);
 	}
 
 @media (prefers-reduced-motion: reduce) {
 		.fw-rocker-pill.animate {
-			transition: none;
+			transition:
+				background-color 140ms ease,
+				box-shadow 140ms ease;
+		}
+
+		.explainer-wrap {
+			transition: opacity 140ms ease;
+		}
+
+		.explainer-text {
+			transition: opacity 120ms ease;
+		}
+
+		.explainer-text.is-swapping {
+			transform: none;
+		}
+
+		.reset-link {
+			transition: opacity 140ms ease;
 		}
 	}
 
@@ -549,13 +654,15 @@
 		border-radius: 3px;
 		cursor: pointer;
 		white-space: nowrap;
-		transition: background 100ms ease, color 100ms ease, box-shadow 100ms ease;
+		transition: background 100ms ease, color 140ms ease, box-shadow 100ms ease;
 	}
 
-.fw-rocker-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+	.fw-rocker-btn:hover {
 		color: #ffffff;
 		background: rgb(255 255 255 / 0.06);
 	}
+}
 
 .fw-rocker-btn:focus-visible {
 		outline: 2px solid var(--mpc-focus-ring);
