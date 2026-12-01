@@ -255,12 +255,6 @@
       "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/overview.png",
       "repo": "samplefound/found-os",
       "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
-    },
-    {
-      "file": "screenshots/04-stage.webp",
-      "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/stage.png",
-      "repo": "samplefound/found-os",
-      "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
     }
   ],
   "gridzilla": [
