@@ -87,6 +87,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore: refresh GitHub metadata'
+          # Main can move during the ~3 min run (e.g. two quick merges); replay our commit on top.
+          git pull --rebase origin main
           git push origin HEAD:main
           echo 'changed=true' >> "$GITHUB_OUTPUT"
       - name: Deploy refreshed catalog
