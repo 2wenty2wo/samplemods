@@ -30,7 +30,7 @@ jobs:
       - name: Validate catalog and scripts
         run: npm run coverage
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           use_oidc: true
           files: coverage/lcov.info
