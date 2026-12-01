@@ -1,0 +1,12 @@
+name: CLAP plugin SDK for MPC Simple, the custom OS for the Akai MPC Sample
+description: >-
+  CLAP plugin SDK for MPC Simple, the custom OS for the Akai MPC Sample: extensions, C++ SDK,
+  examples.
+repo: mikefeedback/mpc-simple-plugin-sdk
+author: mikefeedback
+runs_on:
+  - desktop
+  - device
+install: sd-card
+audience:
+  - developer
