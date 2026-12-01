@@ -8,7 +8,9 @@ import {
 	scanEntry,
 	scanFlags,
 	formatIssueBody,
-	syncFirmwareIssue
+	syncFirmwareIssue,
+	mergeFirmware,
+	hasCautionCue
 } from './firmware-watch.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -124,9 +126,74 @@ assert.match(body, /- \[ \] `demo` \(apps\) — `1\.4\.0\.8`/);
 assert.match(body, /> Needs firmware 1\.4\.0\.8/);
 assert.match(body, /Confirm the maker states support/);
 assert.match(body, /firmware_ignore/);
-const incompatibility = scanEntry(base, { readme: 'Does not work on 1.4.0.8.' });
-assert.match(formatIssueBody(incompatibility, '2wenty2wo/samplemods'), /Possible incompatibility/);
 assert.equal(TITLE, 'Firmware mentions to review');
+
+assert.equal(mergeFirmware('1.3.0.12, 1.4.0.7 (v1.0.4+)', ['1.4.0.8']), '1.3.0.12, 1.4.0.7 (v1.0.4+), 1.4.0.8');
+assert.equal(hasCautionCue('Does not work on 1.4.0.8.'), true);
+assert.equal(hasCautionCue('Requires firmware 1.4.0.8.'), false);
+
+// Snapshot: normal flag with a simple current firmware value.
+const normalBody = formatIssueBody(
+	scanEntry(base, { readme: 'Requires firmware 1.4.0.8 for Developer Mode.' }),
+	'2wenty2wo/samplemods'
+);
+assert.equal(
+	normalBody,
+	[
+		'Firmware builds mentioned upstream that are not yet listed on the catalog entry:',
+		'',
+		'- [ ] `demo` (apps) — `1.4.0.8` · [entry YAML](https://github.com/2wenty2wo/samplemods/blob/main/data/apps/demo/app.yaml) · [edit](https://github.com/2wenty2wo/samplemods/edit/main/data/apps/demo/app.yaml)',
+		'  > Requires firmware 1.4.0.8 for Developer Mode.',
+		'  Current: `firmware: 1.3.0.12` · Suggested (check qualifiers like `(vX+)`): `firmware: 1.3.0.12, 1.4.0.8`',
+		'  False alarm? `firmware_ignore: [1.4.0.8]`',
+		'  Source: README cache',
+		'',
+		"Confirm the maker states support (not a 'does not work' warning), then add the build to `firmware` as `1.x.x.x (vX+)`, keeping the builds already listed (a new build never replaces 1.3.0.12). Check version qualifiers like `(vX+)` before pasting the suggestion. False alarm? Paste the `firmware_ignore` line into the entry YAML."
+	].join('\n')
+);
+assert.doesNotMatch(normalBody, /⚠️/);
+
+// Snapshot: annotated existing firmware keeps `(v1.0.4+)`.
+const annotatedEntry = {
+	id: 'demo',
+	section: 'apps',
+	record: { firmware: '1.3.0.12, 1.4.0.7 (v1.0.4+)', repo: 'owner/demo' }
+};
+const annotatedBody = formatIssueBody(
+	scanEntry(annotatedEntry, { readme: 'Works on firmware 1.4.0.8.' }),
+	'2wenty2wo/samplemods'
+);
+assert.match(
+	annotatedBody,
+	/Current: `firmware: 1\.3\.0\.12, 1\.4\.0\.7 \(v1\.0\.4\+\)` · Suggested \(check qualifiers like `\(vX\+\)`\): `firmware: 1\.3\.0\.12, 1\.4\.0\.7 \(v1\.0\.4\+\), 1\.4\.0\.8`/
+);
+assert.match(annotatedBody, /False alarm\? `firmware_ignore: \[1\.4\.0\.8\]`/);
+assert.match(annotatedBody, /- \[ \] `demo` \(apps\) — `1\.4\.0\.8` · \[entry YAML\]/);
+
+// Snapshot: negative line → ⚠️ Probably ignore (classified on the full line).
+const filler = 'More context before the late warning. '.repeat(8);
+const longNegation = `Requires firmware 1.4.0.8. ${filler}Finally this build does not work on 1.4.0.8.`;
+assert.ok(longNegation.length > 200);
+const negativeFlags = scanEntry(base, { readme: longNegation });
+assert.equal(negativeFlags.length, 1);
+assert.match(negativeFlags[0].line, /does not work/);
+assert.equal(hasCautionCue(negativeFlags[0].line), true, 'caution uses the full line, not the truncated quote');
+assert.ok(negativeFlags[0].quote.endsWith('...'));
+assert.ok(
+	negativeFlags[0].quote.length < negativeFlags[0].line.length,
+	'display quote is truncated while the stored line stays full'
+);
+const negativeBody = formatIssueBody(negativeFlags, '2wenty2wo/samplemods');
+assert.match(negativeBody, /- \[ \] `demo` \(apps\) — `1\.4\.0\.8` ⚠️ Probably ignore ·/);
+assert.match(negativeBody, /Suggested \(check qualifiers like `\(vX\+\)`\): `firmware: 1\.3\.0\.12, 1\.4\.0\.8`/);
+assert.match(negativeBody, /False alarm\? `firmware_ignore: \[1\.4\.0\.8\]`/);
+assert.match(negativeBody, /\[edit\]\(https:\/\/github\.com\/2wenty2wo\/samplemods\/edit\/main\/data\/apps\/demo\/app\.yaml\)/);
+
+const shortNegative = formatIssueBody(
+	scanEntry(base, { readme: 'Does not work on 1.4.0.8.' }),
+	'2wenty2wo/samplemods'
+);
+assert.match(shortNegative, /⚠️ Probably ignore/);
 
 const originalFetch = globalThis.fetch;
 const reply = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });

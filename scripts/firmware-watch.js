@@ -9,10 +9,12 @@ export const LABEL = 'firmware-watch';
 
 const CLOSE_COMMENT = 'No firmware mentions to review.';
 const GUIDANCE =
-	'Confirm the maker states support (not a \'does not work\' warning), then add the build to `firmware` as `1.x.x.x (vX+)`, keeping the builds already listed (a new build never replaces 1.3.0.12). False alarm? Add it to `firmware_ignore`.';
+	'Confirm the maker states support (not a \'does not work\' warning), then add the build to `firmware` as `1.x.x.x (vX+)`, keeping the builds already listed (a new build never replaces 1.3.0.12). Check version qualifiers like `(vX+)` before pasting the suggestion. False alarm? Paste the `firmware_ignore` line into the entry YAML.';
 const BUILD_RE = () => /\b(1\.[3-9]\.\d+\.\d+)\b/g;
 const BUILD_CONTEXT = /\b(?:MPC\s+Sample|OS|(?:works?|runs?|starts?|boots?|tested)\s+on)(?:\s+(?:version|build))?[\s:*_`(]*(?:1\.\d+\.\d+\.\d+[\s*_`)]*(?:,\s*(?:and\s+|or\s+)?|\band\b|\bor\b)[\s*_`(]*)*$/i;
 const INCOMPATIBILITY = /\b(?:(?:does not|doesn['’]t|will not|won['’]t|cannot|can['’]t)\s+(?:work|run|start|boot)|not supported|not compatible|incompatible|unsupported)\b/i;
+/** Negative / soft claims — classify on the full line before truncating the quote for display. */
+const CAUTION = /\b(?:crash(?:es|ed|ing)?|fail(?:s|ed|ing|ure)?|broken|bugs?|issues?|planned|coming|soon|future|will|roadmap|not\s+yet|untested|experimental\s+support|beta\s+support|not|doesn['’]t|won['’]t|unsupported|no\s+longer|cannot|can['’]t|incompatible)\b/i;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Builds already declared on the entry's firmware string. */
@@ -21,8 +23,34 @@ export function parseListedBuilds(firmware) {
 	return [...String(firmware).matchAll(BUILD_RE())].map((match) => match[1]);
 }
 
+/** Merge new builds into an existing firmware string; keep annotations; never drop listed builds. */
+export function mergeFirmware(existing, buildsToAdd) {
+	const parts = [];
+	const seen = new Set();
+	for (const part of String(existing ?? '').split(',').map((item) => item.trim()).filter(Boolean)) {
+		parts.push(part);
+		for (const match of part.matchAll(BUILD_RE())) seen.add(match[1]);
+	}
+	for (const build of [...buildsToAdd].sort((a, b) => a.localeCompare(b))) {
+		if (seen.has(build)) continue;
+		seen.add(build);
+		parts.push(build);
+	}
+	return parts.join(', ');
+}
+
+/** True when the full upstream line has negative or ambiguous cues (probably ignore). */
+export function hasCautionCue(line) {
+	const text = String(line ?? '');
+	return INCOMPATIBILITY.test(text) || CAUTION.test(text);
+}
+
+function normalizeLine(raw) {
+	return raw.trim().replace(/\s+/g, ' ');
+}
+
 function trimQuote(line) {
-	const text = line.trim().replace(/\s+/g, ' ');
+	const text = normalizeLine(line);
 	return text.length > 200 ? `${text.slice(0, 197)}...` : text;
 }
 
@@ -33,7 +61,7 @@ function buildsOnFirmwareLines(text) {
 		const mentionsFirmware = /firmware/i.test(raw);
 		for (const match of raw.matchAll(BUILD_RE())) {
 			if (!mentionsFirmware && !BUILD_CONTEXT.test(raw.slice(0, match.index))) continue;
-			hits.push({ build: match[1], quote: trimQuote(raw) });
+			hits.push({ build: match[1], line: normalizeLine(raw) });
 		}
 	}
 	return hits;
@@ -67,7 +95,9 @@ export function scanEntry(entry, { readme = '', releases = [] } = {}) {
 				id,
 				section,
 				build: hit.build,
-				quote: hit.quote,
+				line: hit.line,
+				quote: trimQuote(hit.line),
+				firmware: record.firmware ?? null,
 				source: { type: 'readme' },
 				earliestRelease: null
 			});
@@ -82,7 +112,9 @@ export function scanEntry(entry, { readme = '', releases = [] } = {}) {
 					id,
 					section,
 					build: hit.build,
-					quote: hit.quote,
+					line: hit.line,
+					quote: trimQuote(hit.line),
+					firmware: record.firmware ?? null,
 					source: { type: 'release', tag: release.tag, html_url: release.html_url },
 					earliestRelease: null
 				});
@@ -116,16 +148,24 @@ export function scanFlags(entries, sourcesById) {
 export function formatIssueBody(flags, repository) {
 	const lines = ['Firmware builds mentioned upstream that are not yet listed on the catalog entry:', ''];
 	for (const flag of flags) {
-		const yaml = `https://github.com/${repository}/blob/main/data/${flag.section}/${flag.id}/${SECTION_FILES[flag.section]}`;
+		const file = SECTION_FILES[flag.section];
+		const pathInRepo = `data/${flag.section}/${flag.id}/${file}`;
+		const view = `https://github.com/${repository}/blob/main/${pathInRepo}`;
+		const edit = `https://github.com/${repository}/edit/main/${pathInRepo}`;
 		const source = flag.source.type === 'readme'
 			? 'README cache'
 			: `release [${flag.source.tag}](${flag.source.html_url})`;
 		const earliest = flag.earliestRelease
 			? ` · earliest release: [${flag.earliestRelease.tag}](${flag.earliestRelease.html_url})`
 			: '';
-		const caveat = INCOMPATIBILITY.test(flag.quote) ? ' · Possible incompatibility' : '';
-		lines.push(`- [ ] \`${flag.id}\` (${flag.section}) — \`${flag.build}\`${caveat} · [entry YAML](${yaml})`);
+		const fullLine = flag.line ?? flag.quote;
+		const caution = hasCautionCue(fullLine) ? ' ⚠️ Probably ignore' : '';
+		const current = flag.firmware ? `firmware: ${flag.firmware}` : '(none)';
+		const suggested = `firmware: ${mergeFirmware(flag.firmware, [flag.build])}`;
+		lines.push(`- [ ] \`${flag.id}\` (${flag.section}) — \`${flag.build}\`${caution} · [entry YAML](${view}) · [edit](${edit})`);
 		lines.push(`  > ${flag.quote}`);
+		lines.push(`  Current: \`${current}\` · Suggested (check qualifiers like \`(vX+)\`): \`${suggested}\``);
+		lines.push(`  False alarm? \`firmware_ignore: [${flag.build}]\``);
 		lines.push(`  Source: ${source}${earliest}`);
 		lines.push('');
 	}
