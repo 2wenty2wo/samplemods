@@ -1,0 +1,9 @@
+name: Found OS
+description: 'TODO: describe'
+repo: samplefound/found-os
+author: samplefound
+runs_on:
+  - desktop
+install: desktop
+audience:
+  - musician
