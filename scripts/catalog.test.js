@@ -411,6 +411,55 @@ try {
 	assert.deepEqual(kit.latest_release, { tag: 'v2.0.0', published_at: '2026-02-01', label: 'v2.0.0' });
 	assert.deepEqual(boot.latest_release, { tag: 'boot-1.1', published_at: '2026-03-01', label: 'boot-1.1' });
 	assert.deepEqual(output.find((entry) => entry.id === 'player').latest_release, { tag: 'v1', published_at: '2026-01-01', label: 'v1' }, 'entries without release_prefix stay on gh.latest_release');
+
+	write('apps/prerelease-only/app.yaml', 'name: Pre Only\ndescription: Prerelease only\nrepo: owner/pre-only\nauthor: owner\n');
+	write('apps/stable-wins/app.yaml', 'name: Stable Wins\ndescription: Stable beats newer pre\nrepo: owner/stable-wins\nauthor: owner\n');
+	write('github.json', JSON.stringify({
+		'owner/player': {
+			default_branch: 'develop', readme_path: 'docs/README.md', contributors: 4, open_issues: 2,
+			last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' },
+			releases: [{ tag: 'v1', body: '**New**', html_url: 'https://github.com/owner/player/releases/tag/v1' }]
+		},
+		'owner/kit': {
+			latest_release: { tag: 'v2.0.0', published_at: '2026-02-01' },
+			releases: [
+				{ tag: 'v0.8.0', published_at: '2025-11-01', html_url: 'https://example/v0.8', body: 'kit oldest' },
+				{ tag: 'boot-1.0', published_at: '2026-01-15', html_url: 'https://example/boot-1.0', body: 'boot old' },
+				{ tag: 'v1.0.0', published_at: '2026-01-01', html_url: 'https://example/v1', body: 'kit old' },
+				{ tag: 'v0.9.0', published_at: '2025-12-01', html_url: 'https://example/v0.9', body: 'kit older' },
+				{ tag: 'boot-1.1', published_at: '2026-03-01', html_url: 'https://example/boot-1.1', body: 'boot new' },
+				{ tag: 'v2.0.0', published_at: '2026-02-01', html_url: 'https://example/v2', body: 'kit new' }
+			]
+		},
+		'owner/pre-only': {
+			latest_release: null,
+			releases: [
+				{ tag: 'v0.1.0-alpha.2', published_at: '2026-04-02', html_url: 'https://example/pre2', body: 'newer pre', prerelease: true },
+				{ tag: 'v0.1.0-alpha.1', published_at: '2026-04-01', html_url: 'https://example/pre1', body: 'older pre', prerelease: true }
+			]
+		},
+		'owner/stable-wins': {
+			latest_release: { tag: 'v1.0.0', published_at: '2026-03-01' },
+			releases: [
+				{ tag: 'v1.1.0-beta.1', published_at: '2026-04-01', html_url: 'https://example/beta', body: 'newer pre', prerelease: true },
+				{ tag: 'v1.0.0', published_at: '2026-03-01', html_url: 'https://example/stable', body: 'stable' }
+			]
+		}
+	}));
+	result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
+	assert.equal(result.status, 0, result.stderr);
+	output = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/data.json'), 'utf8'));
+	assert.deepEqual(
+		output.find((entry) => entry.id === 'prerelease-only').latest_release,
+		{ tag: 'v0.1.0-alpha.2', published_at: '2026-04-02', label: 'v0.1.0-alpha.2' },
+		'prerelease-only repos fall back to newest listed release'
+	);
+	assert.deepEqual(
+		output.find((entry) => entry.id === 'stable-wins').latest_release,
+		{ tag: 'v1.0.0', published_at: '2026-03-01', label: 'v1.0.0' },
+		'stable latest_release wins over a newer prerelease in the list'
+	);
+
 	const splitDetails = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'), 'utf8'));
 	assert.deepEqual(splitDetails.kit.releases.map((release) => release.tag), ['v2.0.0', 'v1.0.0', 'v0.9.0']);
 	assert.deepEqual(splitDetails.boot.releases.map((release) => release.tag), ['boot-1.1', 'boot-1.0']);
