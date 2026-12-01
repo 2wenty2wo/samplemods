@@ -308,7 +308,11 @@ const mods = entries.map(({ id, section, dir, record: raw, media }) => {
 						? withLabel({ tag: newestMatching.tag, published_at: newestMatching.published_at, name: newestMatching.name })
 						: null;
 				}
-				return withLabel(gh.latest_release ?? null);
+				// GitHub /releases/latest skips prereleases; fall back to the newest listed release.
+				const fallback = newestMatching
+					? { tag: newestMatching.tag, published_at: newestMatching.published_at, name: newestMatching.name }
+					: null;
+				return withLabel(gh.latest_release ?? fallback);
 			}
 			if (newestWatch) {
 				return withLabel({
