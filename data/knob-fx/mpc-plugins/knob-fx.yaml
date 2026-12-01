@@ -1,8 +1,9 @@
 name: Jan Nehring MPC Plugins
 description: >-
-  Jan Nehring's open-source effects (DJ Effects, Echo Line) that load as Knob FX on the MPC Sample.
-  The Boom 808 instrument is not for the MPC Sample, which loads only effects. macOS Apple silicon
-  VST2 builds are also included for desktop hosts.
+  Jan Nehring's open-source DJ Effects Knob FX for the MPC Sample (released as VST2 on the SD card).
+  Echo Line is in the repo but has no public release yet. The Boom 808 instrument is not for the
+  MPC Sample, which loads only effects. macOS Apple silicon VST2 builds are also included for
+  desktop hosts.
 repo: jnehring/mpc-plugins
 author: jnehring
 tags:
