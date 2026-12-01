@@ -19,3 +19,5 @@ runs_on: [device]
 audience: [musician]
 price: free
 source: open
+# README: "Found OS started from Melodee by Kerem Kilic (Ellic Studio), as it stood on 2026-11-25 (commit c14eec5), and has been changed by Sample Found from there."
+based_on: [melodee-sample]
