@@ -4,6 +4,7 @@ description: >-
   effect (SHIFT+DATA) on top of the stock MPC Sample app, with a custom boot logo.
 repo: Trinzik-Labs2/Toxitron-or-TOS
 author: Trinzik-Labs2
+source: closed # No licence or source code published; the repo ships packaged zips and docs only.
 status: beta
 tags: [sequencer, granular]
 install: sd-card
