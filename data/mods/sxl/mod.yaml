@@ -12,10 +12,8 @@ tags:
   - sequencer
   - usb-host
   - looper
-# Primary route is the browser web installer over USB after copying autorun to the SD card
-# (readme.txt: "A computer connected to the MPC Sample by USB for the local web installer."
-# and install steps 1-2: copy autorun, then open http://sxl.local:8080/ to install the .sxl app).
-install: web-installer
+# Installs to the SD card; the on-device web installer (USB) uploads the .sxl app and content.
+install: sd-card
 # readme.txt: "MPC Sample running supported stock firmware: 1.3.0.12, 1.4.0.7 or 1.4.0.8."
 firmware: 1.3.0.12, 1.4.0.7, 1.4.0.8
 status: experimental
