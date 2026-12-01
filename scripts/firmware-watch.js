@@ -39,6 +39,20 @@ export function mergeFirmware(existing, buildsToAdd) {
 	return parts.join(', ');
 }
 
+/** Merge a new ignore build into the entry's existing list; keep order, drop duplicates. */
+export function suggestFirmwareIgnore(existing, build) {
+	const list = [];
+	const seen = new Set();
+	for (const item of existing ?? []) {
+		const value = String(item);
+		if (seen.has(value)) continue;
+		seen.add(value);
+		list.push(value);
+	}
+	if (!seen.has(build)) list.push(build);
+	return list;
+}
+
 /** True when the full upstream line has negative or ambiguous cues (probably ignore). */
 export function hasCautionCue(line) {
 	const text = String(line ?? '');
@@ -98,6 +112,7 @@ export function scanEntry(entry, { readme = '', releases = [] } = {}) {
 				line: hit.line,
 				quote: trimQuote(hit.line),
 				firmware: record.firmware ?? null,
+				firmware_ignore: [...(record.firmware_ignore ?? [])],
 				source: { type: 'readme' },
 				earliestRelease: null
 			});
@@ -115,6 +130,7 @@ export function scanEntry(entry, { readme = '', releases = [] } = {}) {
 					line: hit.line,
 					quote: trimQuote(hit.line),
 					firmware: record.firmware ?? null,
+					firmware_ignore: [...(record.firmware_ignore ?? [])],
 					source: { type: 'release', tag: release.tag, html_url: release.html_url },
 					earliestRelease: null
 				});
@@ -162,10 +178,11 @@ export function formatIssueBody(flags, repository) {
 		const caution = hasCautionCue(fullLine) ? ' ⚠️ Probably ignore' : '';
 		const current = flag.firmware ? `firmware: ${flag.firmware}` : '(none)';
 		const suggested = `firmware: ${mergeFirmware(flag.firmware, [flag.build])}`;
+		const ignoreList = suggestFirmwareIgnore(flag.firmware_ignore, flag.build);
 		lines.push(`- [ ] \`${flag.id}\` (${flag.section}) — \`${flag.build}\`${caution} · [entry YAML](${view}) · [edit](${edit})`);
 		lines.push(`  > ${flag.quote}`);
 		lines.push(`  Current: \`${current}\` · Suggested (check qualifiers like \`(vX+)\`): \`${suggested}\``);
-		lines.push(`  False alarm? \`firmware_ignore: [${flag.build}]\``);
+		lines.push(`  False alarm? \`firmware_ignore: [${ignoreList.join(', ')}]\``);
 		lines.push(`  Source: ${source}${earliest}`);
 		lines.push('');
 	}

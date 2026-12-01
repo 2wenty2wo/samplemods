@@ -197,7 +197,8 @@ try {
 	const firmwareWatch = spawnSync(process.execPath, [path.join(fixture, 'scripts/firmware-watch.js'), '--dry-run'], { encoding: 'utf8' });
 	assert.equal(firmwareWatch.status, 0, firmwareWatch.stderr);
 	assert.match(firmwareWatch.stdout, /`external` \(mods\).*`1\.4\.0\.7`/);
-	assert.doesNotMatch(firmwareWatch.stdout, /1\.4\.0\.8/);
+	assert.doesNotMatch(firmwareWatch.stdout, /mods\) — `1\.4\.0\.8`/, 'ignored build must not be flagged');
+	assert.match(firmwareWatch.stdout, /firmware_ignore: \[1\.4\.0\.8, 1\.4\.0\.7\]/, 'suggestion keeps the existing ignore');
 	write('mods/external/mod.yaml', externalRecord + "watch_version: '(v.+)'\n");
 	assert.match(validate().stderr, /watch_version requires watch/);
 	const watchRecord = externalRecord + 'watch: https://example.com/project/feed\n';

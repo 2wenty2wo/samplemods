@@ -10,6 +10,7 @@ import {
 	formatIssueBody,
 	syncFirmwareIssue,
 	mergeFirmware,
+	suggestFirmwareIgnore,
 	hasCautionCue
 } from './firmware-watch.js';
 
@@ -129,6 +130,8 @@ assert.match(body, /firmware_ignore/);
 assert.equal(TITLE, 'Firmware mentions to review');
 
 assert.equal(mergeFirmware('1.3.0.12, 1.4.0.7 (v1.0.4+)', ['1.4.0.8']), '1.3.0.12, 1.4.0.7 (v1.0.4+), 1.4.0.8');
+assert.deepEqual(suggestFirmwareIgnore(['1.4.0.7'], '1.4.0.8'), ['1.4.0.7', '1.4.0.8']);
+assert.deepEqual(suggestFirmwareIgnore(['1.4.0.8', '1.4.0.7'], '1.4.0.8'), ['1.4.0.8', '1.4.0.7']);
 assert.equal(hasCautionCue('Does not work on 1.4.0.8.'), true);
 assert.equal(hasCautionCue('Requires firmware 1.4.0.8.'), false);
 
@@ -194,6 +197,19 @@ const shortNegative = formatIssueBody(
 	'2wenty2wo/samplemods'
 );
 assert.match(shortNegative, /⚠️ Probably ignore/);
+
+// Existing firmware_ignore must be preserved in the paste-ready suggestion.
+const alreadyIgnoring = {
+	id: 'hs-tools',
+	section: 'mods',
+	record: { firmware: '1.3.0.12', firmware_ignore: ['1.4.0.7'], repo: 'owner/hs-tools' }
+};
+const ignoreFlags = scanEntry(alreadyIgnoring, { readme: 'Mentions firmware 1.4.0.8 in passing.' });
+assert.deepEqual(ignoreFlags.map((flag) => flag.build), ['1.4.0.8']);
+assert.deepEqual(ignoreFlags[0].firmware_ignore, ['1.4.0.7']);
+const ignoreBody = formatIssueBody(ignoreFlags, '2wenty2wo/samplemods');
+assert.match(ignoreBody, /False alarm\? `firmware_ignore: \[1\.4\.0\.7, 1\.4\.0\.8\]`/);
+assert.doesNotMatch(ignoreBody, /False alarm\? `firmware_ignore: \[1\.4\.0\.8\]`/);
 
 const originalFetch = globalThis.fetch;
 const reply = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });
