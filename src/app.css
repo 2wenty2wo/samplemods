@@ -498,13 +498,12 @@ a:hover {
 		0 6px 12px rgb(0 0 0 / 0.08);
 	text-decoration: none;
 	transition:
-		transform 120ms ease,
-		background 120ms ease,
-		border-color 120ms ease,
-		box-shadow 120ms ease;
+		transform 150ms var(--ease-out),
+		background 150ms ease,
+		border-color 150ms ease,
+		box-shadow 150ms var(--ease-out);
 }
 
-.pad-card:hover,
 .pad-card:focus-visible {
 	background: linear-gradient(180deg, #d3d0cb 0%, var(--mpc-pad-card-hover) 100%);
 	border-color: var(--pad-glow);
@@ -517,12 +516,28 @@ a:hover {
 	color: var(--mpc-pad-text);
 }
 
+@media (hover: hover) and (pointer: fine) {
+	.pad-card:hover {
+		background: linear-gradient(180deg, #d3d0cb 0%, var(--mpc-pad-card-hover) 100%);
+		border-color: var(--pad-glow);
+		transform: translateY(1.5px);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.65),
+			0 2.5px 0 #1b1d24,
+			0 0 0 1px var(--pad-glow),
+			0 0 16px color-mix(in srgb, var(--pad-glow) 75%, transparent);
+		color: var(--mpc-pad-text);
+	}
+}
+
 .pad-card:active {
-	transform: translateY(3px);
+	border-color: var(--pad-glow);
+	transform: translateY(3px) scale(0.985);
 	box-shadow:
-		inset 0 1px 2px rgb(0 0 0 / 0.2),
+		inset 0 2px 4px rgb(0 0 0 / 0.22),
 		0 1px 0 #1b1d24,
-		0 0 12px var(--pad-glow);
+		0 0 0 1px var(--pad-glow),
+		0 0 18px color-mix(in srgb, var(--pad-glow) 85%, transparent);
 }
 
 .silk-label {
@@ -572,18 +587,19 @@ a:hover {
 		inset 0 1px 0 rgb(255 255 255 / 0.24),
 		0 2px 0 var(--mpc-silkscreen);
 	cursor: pointer;
-	transform: none;
 	transition:
-		background 100ms ease,
-		color 100ms ease,
-		filter 100ms ease,
-		box-shadow 100ms ease;
+		transform 140ms var(--ease-out),
+		background 160ms var(--ease-out),
+		color 160ms var(--ease-out),
+		filter 120ms ease,
+		box-shadow 140ms var(--ease-out);
 }
 
-.hw-btn:hover,
-.hw-action-btn:hover {
-	filter: brightness(1.07);
-	transform: none;
+@media (hover: hover) and (pointer: fine) {
+	.hw-btn:hover,
+	.hw-action-btn:hover {
+		filter: brightness(1.07);
+	}
 }
 
 .hw-btn:focus-visible,
@@ -595,9 +611,7 @@ a:hover {
 		inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
-.hw-btn:active,
-.hw-btn[aria-pressed='true'],
-.hw-action-btn:active {
+.hw-btn[aria-pressed='true'] {
 	background: var(--btn-lit, var(--mpc-btn-orange));
 	color: var(--mpc-pad-text);
 	border-color: var(--mpc-silkscreen);
@@ -606,7 +620,24 @@ a:hover {
 		inset 0 1px 0 rgb(255 255 255 / 0.45),
 		0 2px 0 var(--mpc-silkscreen),
 		0 0 10px color-mix(in srgb, var(--btn-lit, var(--mpc-btn-orange)) 65%, transparent);
-	transform: none;
+}
+
+.hw-btn:active,
+.hw-action-btn:active {
+	transform: translateY(1.5px) scale(0.97);
+	box-shadow:
+		inset 0 1px 2px rgb(0 0 0 / 0.22),
+		0 0.5px 0 var(--mpc-silkscreen);
+}
+
+.hw-btn:active {
+	background: var(--btn-lit, var(--mpc-btn-orange));
+	color: var(--mpc-pad-text);
+	border-color: var(--mpc-silkscreen);
+	box-shadow:
+		inset 0 1px 2px rgb(0 0 0 / 0.22),
+		0 0.5px 0 var(--mpc-silkscreen),
+		0 0 10px color-mix(in srgb, var(--btn-lit, var(--mpc-btn-orange)) 65%, transparent);
 }
 
 .hw-btn[aria-pressed='true']:focus-visible {
@@ -1109,9 +1140,17 @@ a.hw-band-chip:hover {
 
 @media (prefers-reduced-motion: reduce) {
 	.pad-card,
-	.hw-band-chip,
 	.hw-btn,
-	.hw-action-btn,
+	.hw-action-btn {
+		transition:
+			background 140ms ease,
+			border-color 140ms ease,
+			color 140ms ease,
+			filter 120ms ease,
+			box-shadow 140ms ease;
+	}
+
+	.hw-band-chip,
 	.nav-btn-blue,
 	.nav-link {
 		transition: none;
