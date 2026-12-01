@@ -24,6 +24,8 @@ compatible:
   - rhythmer-os
   - console-mpc
   - am-mod
+  # Release v0.1.0-beta README.txt: launches via SampleBoot (also stock autorun / MP Selector).
+  - mpc-calculator
 compatible_versions:
   # Maker-reported SampleBoot startup fix: https://github.com/briwil/console-mpc/releases/tag/v0.0.27
   console-mpc: 0.0.27 or later
