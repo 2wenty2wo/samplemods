@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
 	collectEntryYamlChanges,
@@ -12,8 +14,8 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const script = path.join(root, 'scripts', 'enrich-on-push.js');
-const runCli = (...args) =>
-	spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', cwd: root });
+const runCli = (cwd, ...args) =>
+	spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', cwd });
 
 assert.equal(isEntryYamlPath('data/plugins/mpc-vst-plaits/plugin.yaml'), true);
 assert.equal(isEntryYamlPath('data/apps/dfos/app.yaml'), true);
@@ -187,28 +189,45 @@ assert.deepEqual(
 	'rename with failed show still records the rename'
 );
 
-const skipNull = runCli('--before', '0000000', '--after', 'abc123');
+const skipNull = runCli(root, '--before', '0000000', '--after', 'abc123');
 assert.equal(skipNull.status, 1);
 assert.match(skipNull.stdout, /skip: missing or null before SHA/);
 
-const skipMissing = runCli('--after', 'abc123');
+const skipMissing = runCli(root, '--after', 'abc123');
 assert.equal(skipMissing.status, 1);
 assert.match(skipMissing.stdout, /skip: missing or null before SHA/);
 
-const head = spawnSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', cwd: root }).stdout.trim();
-const parent = spawnSync('git', ['rev-parse', 'HEAD~1'], { encoding: 'utf8', cwd: root }).stdout.trim();
-const cliRun = runCli(
-	'--before',
-	parent,
-	'--after',
-	head,
-	'--actor',
-	'github-actions[bot]',
-	'--message',
-	'chore: refresh GitHub metadata'
-);
-assert.equal(cliRun.status, 1, 'bot metadata refresh must skip');
-assert.match(cliRun.stdout, /^skip$/m);
+const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'enrich-on-push-'));
+try {
+	const git = (...args) => execFileSync('git', args, { cwd: fixture, encoding: 'utf8' }).trim();
+	git('init', '--quiet');
+	git('config', 'user.name', 'github-actions[bot]');
+	git('config', 'user.email', 'github-actions[bot]@users.noreply.github.com');
+	git('config', 'commit.gpgsign', 'false');
+
+	const metadata = path.join(fixture, 'data/github.json');
+	const entry = path.join(fixture, 'data/apps/demo/app.yaml');
+	fs.mkdirSync(path.dirname(entry), { recursive: true });
+	fs.writeFileSync(metadata, '{}\n');
+	fs.writeFileSync(entry, 'name: Demo\nrepo: fixture/original\n');
+	git('add', 'data');
+	git('commit', '--quiet', '-m', 'Seed catalog fixture');
+	const parent = git('rev-parse', 'HEAD');
+
+	fs.writeFileSync(metadata, '{"fixture/updated":{"stars":1}}\n');
+	// A repo change would trigger enrichment without the bot metadata guard.
+	fs.writeFileSync(entry, 'name: Demo\nrepo: fixture/updated\n');
+	git('add', 'data');
+	const message = 'chore: refresh GitHub metadata';
+	git('commit', '--quiet', '-m', message);
+	const head = git('rev-parse', 'HEAD');
+
+	const cliRun = runCli(fixture, '--before', parent, '--after', head, '--actor', 'github-actions[bot]', '--message', message);
+	assert.equal(cliRun.status, 1, 'bot metadata refresh must skip');
+	assert.equal(cliRun.stdout.trim(), 'skip', cliRun.stderr);
+} finally {
+	fs.rmSync(fixture, { recursive: true, force: true });
+}
 
 console.log(
 	'Enrich-on-push checks passed: path filter, add/repo/rename triggers, ordinary edit skip, bot metadata guard, CLI.'
