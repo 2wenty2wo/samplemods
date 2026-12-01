@@ -133,7 +133,6 @@
 
 	function closeLightbox() {
 		lightbox?.close();
-		lightboxSrc = null;
 	}
 
 	/**
