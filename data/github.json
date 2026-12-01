@@ -2888,6 +2888,23 @@
     "releases": [],
     "archived": false
   },
+  "mikefeedback/mpc-simple-plugin-sdk": {
+    "full_name": "mikefeedback/mpc-simple-plugin-sdk",
+    "database_id": 1476088162,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-11-30T00:38:27Z",
+    "last_commit_at": "2026-11-30T00:38:27Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "CLAP plugin SDK for MPC Simple, the custom OS for the Akai MPC Sample: extensions, C++ SDK, examples",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
+    "archived": false
+  },
   "odeo0/usb-declick-mpc-sample": {
     "full_name": "odeo0/usb-declick-mpc-sample",
     "database_id": 1467485435,
@@ -3247,6 +3264,23 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "samplefound/found-os": {
+    "full_name": "samplefound/found-os",
+    "database_id": 1475134854,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-01T03:26:49Z",
+    "last_commit_at": "2026-12-01T03:26:42Z",
+    "contributors": 4,
+    "open_issues": 0,
+    "license": "AGPL-3.0",
+    "description": null,
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
     "archived": false
   },
   "savicreations/mpc-sample-export-downloads": {
