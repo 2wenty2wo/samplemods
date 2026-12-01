@@ -883,6 +883,12 @@
   ],
   "mpc-calculator": [
     {
+      "file": "screenshots/00-splash.webp",
+      "source": "https://raw.githubusercontent.com/2wenty2wo/MPC-Calculator/main/assets/splash/splash4-3.png",
+      "repo": "2wenty2wo/MPC-Calculator",
+      "note": "README header splash (1600x1200 4:3); lossless WebP. Chosen over splash1-1.png because catalog cards, detail hero, and bezel frames are 4:3."
+    },
+    {
       "file": "screenshots/01-main.webp",
       "source": "https://raw.githubusercontent.com/2wenty2wo/MPC-Calculator/main/tests/golden/preview-calc.png",
       "repo": "2wenty2wo/MPC-Calculator",
