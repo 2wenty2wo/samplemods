@@ -1693,6 +1693,32 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],
+  "toxitron": [
+    {
+      "file": "screenshots/01-graintek-sample-mode.webp",
+      "source": "https://github.com/Trinzik-Labs2/Toxitron-or-TOS/blob/02fa0d8d4228e43bc166325c690fc81109a043c4/toxitron.zip",
+      "repo": "Trinzik-Labs2/Toxitron-or-TOS",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    },
+    {
+      "file": "screenshots/02-ab1-grid.webp",
+      "source": "https://github.com/Trinzik-Labs2/Toxitron-or-TOS/blob/02fa0d8d4228e43bc166325c690fc81109a043c4/toxitron.zip",
+      "repo": "Trinzik-Labs2/Toxitron-or-TOS",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    },
+    {
+      "file": "screenshots/03-graintek-panel.webp",
+      "source": "https://github.com/Trinzik-Labs2/Toxitron-or-TOS/blob/02fa0d8d4228e43bc166325c690fc81109a043c4/toxitron.zip",
+      "repo": "Trinzik-Labs2/Toxitron-or-TOS",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    },
+    {
+      "file": "screenshots/04-boot-splash.webp",
+      "source": "https://github.com/Trinzik-Labs2/Toxitron-or-TOS/blob/02fa0d8d4228e43bc166325c690fc81109a043c4/toxitron.zip",
+      "repo": "Trinzik-Labs2/Toxitron-or-TOS",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    }
+  ],
   "trackyard": [
     {
       "file": "screenshots/01-editor.webp",
