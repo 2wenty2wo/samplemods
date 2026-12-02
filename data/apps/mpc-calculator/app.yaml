@@ -9,6 +9,8 @@ description: >-
 # - Asset mpc-calculator-MPC-Sample-v0.1.0-beta.zip; launches via stock autorun, SampleBoot or MP Selector.
 repo: 2wenty2wo/MPC-Calculator
 author: 2wenty2wo
+# README: "MPC Calculator uses [sample-base](https://github.com/keremimo/sample-base)"; base/ is a sample-base submodule.
+based_on: [sample-base]
 tags:
   - calculator
 install: sd-card
