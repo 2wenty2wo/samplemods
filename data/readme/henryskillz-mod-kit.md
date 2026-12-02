@@ -1,7 +1,13 @@
+<p align="center">
+  <a href="https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/press/"><img src="assets/readme-banner.png" alt="HenrySkillz D.S.B Effects: Drums. Sample. Bass. A free mod kit for the Akai MPC Sample"></a>
+</p>
+
 # HenrySkillz D.S.B (Drums. Sample. Bass.) for the MPC Sample
 
 **Nine studio effects for the Akai MPC Sample, installed from a web page in about 15 minutes.**
 No coding, no terminal, no apps to install, no AI tools. Free.
+
+### [See the press page](https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/press/) with every screenshot and detail.
 
 Made by [Henry Skillz](https://www.henryskillz.com) in Melbourne. Built on top of [SampQOL OS](https://github.com/snarebes/SampQOL-OS) by **Snare Bes**.
 
@@ -177,7 +183,7 @@ DJ, producer and creative from Melbourne. Ableton Live and an Akai MPC.
 - TikTok: [@henryskillzau](https://www.tiktok.com/@henryskillzau)
 - Spotify: [Henry Skillz](https://open.spotify.com/artist/1zC2DSxilYhhqyojCBerYl)
 - Mixcloud: [DJ sets](https://www.mixcloud.com/incredibleskillz/)
-- Email: [henryskillz@spacely.clothing](mailto:henryskillz@spacely.clothing)
+- Email: [djskillz@me.com](mailto:djskillz@me.com)
 
 **Digging for samples?** [Crate Source](https://crate-source.app) is Henry's crate-digging app: find a record, chop it, load it onto your MPC.
 
