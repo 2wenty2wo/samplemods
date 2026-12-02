@@ -1,0 +1,10 @@
+name: Sample Plugin SDK
+description: >-
+  Plug-ins that draw their own screens on the MPC Sample, for any app or OS that hosts them:
+  formats, host library, preview tool. MIT.
+repo: keremimo/sample-plugin-sdk
+author: keremimo
+runs_on:
+  - desktop
+audience:
+  - developer
