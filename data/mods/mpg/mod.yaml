@@ -1,0 +1,9 @@
+name: Sample Glitch (MPG)
+description: MPC SAMPLE GLITCH SEQUENCER.
+repo: tubedigga/MPG
+author: tubedigga
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
