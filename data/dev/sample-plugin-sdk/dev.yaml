@@ -1,0 +1,15 @@
+name: Sample Plugin SDK
+description: >-
+  An SDK for MPC Sample plug-ins that draw their own screens under a host OS such as Melodee,
+  with the host library and a desktop preview tool.
+repo: keremimo/sample-plugin-sdk
+author: keremimo
+status: experimental
+tags:
+  - sdk
+  - plugins
+install: none
+runs_on: [desktop]
+audience: [developer]
+price: free
+source: open
