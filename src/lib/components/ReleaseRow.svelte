@@ -482,6 +482,22 @@
 		border: 1.5px solid #b8b4ad;
 		border-radius: 5px;
 		overflow: hidden;
+		interpolate-size: allow-keywords;
+	}
+
+	.release-details::details-content {
+		block-size: 0;
+		overflow: clip;
+		opacity: 0;
+		transition:
+			block-size 200ms var(--ease-out),
+			opacity 180ms var(--ease-out),
+			content-visibility 200ms allow-discrete;
+	}
+
+	.release-details[open]::details-content {
+		block-size: auto;
+		opacity: 1;
 	}
 
 	.release-summary {
@@ -507,9 +523,11 @@
 		display: none;
 	}
 
-	.release-summary:hover {
-		background: #dedad3;
-		color: var(--mpc-pad-text);
+	@media (hover: hover) and (pointer: fine) {
+		.release-summary:hover {
+			background: #dedad3;
+			color: var(--mpc-pad-text);
+		}
 	}
 
 	.release-summary-label {
@@ -523,6 +541,7 @@
 		height: 0.85rem;
 		color: var(--mpc-accent-red);
 		flex-shrink: 0;
+		transition: transform 180ms var(--ease-out);
 	}
 
 	.release-details[open] .release-summary-label :global(.caret-icon) {
@@ -531,6 +550,18 @@
 
 	.release-details[open] .release-summary {
 		border-bottom: 1px solid #c9c5be;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.release-details::details-content {
+			transition:
+				opacity 150ms ease,
+				content-visibility 0ms allow-discrete;
+		}
+
+		.release-summary-label :global(.caret-icon) {
+			transition: none;
+		}
 	}
 
 	.trunc-badge {

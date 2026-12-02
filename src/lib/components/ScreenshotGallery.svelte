@@ -109,11 +109,30 @@
 		width: 100%;
 		padding: 0;
 		cursor: zoom-in;
-		transition: border-color 120ms ease, box-shadow 120ms ease;
+		transition:
+			transform 150ms var(--ease-out),
+			border-color 150ms var(--ease-out),
+			box-shadow 150ms var(--ease-out);
 	}
 
-.shot-thumb-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+	.shot-thumb-btn:hover {
 		border-color: var(--pad-glow, var(--mpc-btn-orange));
 		box-shadow: 0 0 12px color-mix(in srgb, var(--pad-glow, var(--mpc-btn-orange)) 65%, transparent);
 	}
+}
+
+.shot-thumb-btn:active {
+		transform: scale(0.975);
+	}
+
+@media (prefers-reduced-motion: reduce) {
+	.shot-thumb-btn {
+		transition: border-color 140ms ease, box-shadow 140ms ease;
+	}
+
+	.shot-thumb-btn:active {
+		transform: none;
+	}
+}
 </style>
