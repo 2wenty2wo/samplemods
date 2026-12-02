@@ -1537,6 +1537,26 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],
+  "sample-glitch": [
+    {
+      "file": "screenshots/01-waveform-trim.webp",
+      "source": "https://github.com/tubedigga/MPG/tree/7f26cd3f0286f41dcdd23c6b43cc5cbdde0e750c",
+      "repo": "tubedigga/MPG",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-clip-sequencer.webp",
+      "source": "https://github.com/tubedigga/MPG/tree/7f26cd3f0286f41dcdd23c6b43cc5cbdde0e750c",
+      "repo": "tubedigga/MPG",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/03-amp-envelope.webp",
+      "source": "https://github.com/tubedigga/MPG/tree/7f26cd3f0286f41dcdd23c6b43cc5cbdde0e750c",
+      "repo": "tubedigga/MPG",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "sampleboot": [
     {
       "file": "screenshots/01-splash.gif",

@@ -1,0 +1,18 @@
+name: Sample Glitch
+description: >-
+  A live glitch sampler OS for the MPC Sample, with 2 pads as clip cells, a one-lane clip
+  sequencer, launch modes, knob automation, and a sample browser that reads Samples/ on the card.
+repo: tubedigga/MPG
+author: tubedigga
+# README: "Chassis: sample-base (AGPL)"
+based_on: [sample-base]
+# docs/sample-autorun-path.md: "stay on firmware 1.4.0.x (Dev Mode / SDK). Do not drop to 1.3." Boot scripts accept 1.4.0.7 + 1.4.0.8.
+firmware: 1.4.0.7, 1.4.0.8
+status: experimental
+tags:
+  - glitch
+  - sampler
+  - sequencer
+install: sd-card
+runs_on: [device]
+audience: [musician]
