@@ -256,6 +256,11 @@
 				data-group={group.key}
 			>
 				<h2 class="silk-heading">{group.heading}</h2>
+				{#if group.key === 'boots' || (group.key === 'compatible' && modIsBootLauncher)}
+					<p class="hw-band-sub">
+						<a href="{base}/boots/">See the full launcher matrix →</a>
+					</p>
+				{/if}
 				<ul class="related-row-list">
 					{#each group.ids as id, index}
 						{@const rel = byId[id]}
