@@ -15,3 +15,7 @@ runs_on: [device]
 audience: [musician]
 price: free
 source: closed
+note: Downloads on hold pending hardware verification and review. See henryskillz.com/dsb.
+downloads:
+  - label: Download status (on hold)
+    url: https://www.henryskillz.com/dsb
