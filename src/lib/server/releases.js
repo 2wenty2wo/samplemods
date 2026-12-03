@@ -34,6 +34,7 @@ export function getAllReleases(entries = mods, entryDetails = details) {
 	/** @type {Array<{
 	 *   key: string,
 	 *   entryId: string,
+	 *   author: string,
 	 *   entryName: string,
 	 *   entryPath: string,
 	 *   section: string,
@@ -72,6 +73,7 @@ export function getAllReleases(entries = mods, entryDetails = details) {
 				key: `${entry.id}:${tag}:${published ?? ''}`,
 				entryId: entry.id,
 				entryName: entry.name,
+				author: entry.author,
 				entryPath: path,
 				section: entry.section,
 				status: entry.status ?? null,

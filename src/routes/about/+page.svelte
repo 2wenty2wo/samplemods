@@ -46,7 +46,7 @@
 		<p>
 			Versions, dates and links are refreshed automatically but may be out of date. Check the original
 			source before installing anything. READMEs, screenshots and logos shown here belong to their
-			authors.
+			makers.
 		</p>
 		<p>
 			Akai, Akai Professional and MPC are trademarks of inMusic Brands, Inc. Other names belong to
@@ -74,7 +74,7 @@
 	</article>
 
 	<article class="info-card">
-		<h2>Project Authors &amp; Takedown / Edit Requests</h2>
+		<h2>Project Makers &amp; Takedown / Edit Requests</h2>
 		<p>
 			Made one of these projects? Want your listing, description or images changed or removed? Prefer
 			<strong>Edit this entry on GitHub</strong> on the entry page (opens a pull request). Or

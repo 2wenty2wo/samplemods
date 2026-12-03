@@ -1,10 +1,11 @@
 <script>
+	import { base } from '$app/paths';
 /** @type {{
 	 *   totalMods: number,
-	 *   totalAuthors: number,
+	 *   totalMakers: number,
 	 *   latestUpdateLabel: string | null
 	 * }} */
-	let { totalMods, totalAuthors, latestUpdateLabel } = $props();
+	let { totalMods, totalMakers, latestUpdateLabel } = $props();
 </script>
 
 <section class="hero-band" aria-label="Catalog overview">
@@ -24,8 +25,8 @@
 						<dd class="stat-val amber">{totalMods}</dd>
 					</div>
 					<div class="stat-box">
-						<dt>AUTHORS</dt>
-						<dd class="stat-val white">{totalAuthors}</dd>
+						<dt>MAKERS</dt>
+						<dd class="stat-val white"><a href="{base}/makers/" aria-label="Browse {totalMakers} makers">{totalMakers}</a></dd>
 					</div>
 					<div class="stat-box">
 						<dt>LATEST PUSH</dt>
@@ -38,6 +39,7 @@
 </section>
 
 <style>
+	.stat-val a { color: inherit; }
 .hero-band {
 		background: var(--mpc-bezel-black);
 		color: var(--mpc-screen-text);

@@ -7,6 +7,7 @@ import { readEntries } from './catalog.js';
 import { pluginFirmwareError } from './build-data.js';
 import { readCompat } from './compat.js';
 import { watchVersionPattern } from './watch.js';
+import { readMakerProfiles } from './makers.js';
 
 // VALIDATE_ROOT lets tests run this real script against a fixture tree (so c8
 // credits scripts/validate.js instead of a copied temp path).
@@ -22,6 +23,8 @@ const ids = new Set(entries.map((entry) => entry.id));
 /** @type {Map<string, string>} alias → owning entry id */
 const redirectAliases = new Map();
 let failed = false;
+try { readMakerProfiles(path.join(root, 'data'), entries); }
+catch (error) { console.error(error.message); failed = true; }
 try { readCompat(path.join(root, 'data')); }
 catch (error) {
 	console.error('data/compat.json: ' + error.message);

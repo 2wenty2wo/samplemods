@@ -1,0 +1,24 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Optional maker profile
+type: object
+additionalProperties: false
+properties:
+  bio:
+    type: string
+    minLength: 1
+    maxLength: 600
+  links:
+    type: object
+    additionalProperties: false
+    properties:
+      github: { $ref: '#/$defs/link' }
+      website: { $ref: '#/$defs/link' }
+      discord: { $ref: '#/$defs/link' }
+      youtube: { $ref: '#/$defs/link' }
+      reddit: { $ref: '#/$defs/link' }
+      instagram: { $ref: '#/$defs/link' }
+      bandcamp: { $ref: '#/$defs/link' }
+$defs:
+  link:
+    type: string
+    pattern: '^https?://[^\s]+$'
