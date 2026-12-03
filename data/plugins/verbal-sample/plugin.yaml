@@ -1,0 +1,19 @@
+name: Verbal Sample
+description: >-
+  A mic-controlled synth for Melodee on the MPC Sample: pitch tracking turns your voice into an
+  in-key synth line with scales and chords. Also ships as a playable two-oscillator instrument for
+  Plugin tracks. Based on Verbal by Paul Weigl.
+repo: MartialsArt82/verbal-sample
+author: MartialsArt82
+status: experimental # README: "Experimental builds; hardware testing pending for the instrument."
+tags:
+  - vst
+  - synth
+  - vocal
+install: sd-card
+hosts:
+  - melodee-sample
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
