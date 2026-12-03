@@ -68,10 +68,9 @@
 	const isLongReadme = $derived(readmeFold.tail.length > 0);
 	const readmeHeadHtml = $derived(readmeFold.head);
 	const readmeTailHtml = $derived(readmeFold.tail);
-	/** Boot menus / launchers — not companion tools that only list this entry as compatible. */
+	/** Boot menus only — tools tagged boot-menu (not companions / plug-and-play cards). */
 	function isBootLauncher(entry) {
-		const tags = entry?.tags ?? [];
-		return tags.includes('boot-menu') || tags.includes('launcher');
+		return entry?.section === 'tools' && (entry.tags ?? []).includes('boot-menu');
 	}
 
 	// Skip entries already shown via Requires / Required by / Based on / OSes built on it.

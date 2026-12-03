@@ -11,7 +11,7 @@
 
 	/** Show the ECOSYSTEM summary when an entry has at least this many related links. */
 	const ECOSYSTEM_THRESHOLD = 5;
-	/** Visible rows per group before SHOW ALL. */
+	/** Visible rows per group before SHOW ALL (after hydration). */
 	const ROW_CAP = 4;
 
 	/** @typedef {{ checked_by: string, versions: string, notes: string, status?: string, versions_1_4?: string }} CompatRow */
@@ -27,11 +27,21 @@
 
 	/** @type {Record<string, boolean>} */
 	let expanded = $state({});
+	/** Cap / SHOW ALL only after mount so SSR and no-JS show every row. */
+	let hydrated = $state(false);
 
 	$effect(() => {
 		mod.id;
 		expanded = {};
 	});
+
+	$effect(() => {
+		hydrated = true;
+	});
+
+	const modIsBootLauncher = $derived(
+		mod?.section === 'tools' && (mod.tags ?? []).includes('boot-menu')
+	);
 
 	/** @param {{ logo?: string | null, screenshots?: string[] }} entry */
 	function rowMedia(entry) {
@@ -101,13 +111,23 @@
 			});
 		}
 		if (compat.length) {
-			list.push({
-				key: 'compatible',
-				heading: `Works with (${compat.length})`,
-				showAllLabel: `Show all ${compat.length} companions`,
-				ids: compat,
-				withCompat: true
-			});
+			if (modIsBootLauncher) {
+				list.push({
+					key: 'compatible',
+					heading: `Boots (${compat.length})`,
+					showAllLabel: `Show all ${compat.length} entries`,
+					ids: compat,
+					withCompat: true
+				});
+			} else {
+				list.push({
+					key: 'compatible',
+					heading: `Works with (${compat.length})`,
+					showAllLabel: `Show all ${compat.length} companions`,
+					ids: compat,
+					withCompat: true
+				});
+			}
 		}
 		if (hosts.length) {
 			list.push({
@@ -185,9 +205,13 @@
 			}
 		}
 		if (compatCount) {
-			parts.push(
-				`${compatCount} compatible companion${compatCount === 1 ? '' : 's'}`
-			);
+			if (modIsBootLauncher) {
+				parts.push(`boots ${compatCount} entr${compatCount === 1 ? 'y' : 'ies'}`);
+			} else {
+				parts.push(
+					`${compatCount} compatible companion${compatCount === 1 ? '' : 's'}`
+				);
+			}
 		}
 		if (hostCount) {
 			parts.push(`runs in ${hostCount}`);
@@ -212,98 +236,111 @@
 	}
 </script>
 
-{#if showEcosystem && ecosystemLine}
-	<section class="detail-section ecosystem-summary" aria-label="Ecosystem">
-		<h2 class="silk-heading">Ecosystem</h2>
-		<div class="ecosystem-card">
-			<p class="ecosystem-title">{mod.name} ecosystem</p>
-			<p class="ecosystem-line">{ecosystemLine}</p>
-		</div>
-	</section>
+{#if showEcosystem || groups.length}
+	<div class="related-stack" class:hydrated>
+		{#if showEcosystem && ecosystemLine}
+			<section class="detail-section ecosystem-summary" aria-label="Ecosystem">
+				<h2 class="silk-heading">Ecosystem</h2>
+				<div class="ecosystem-card">
+					<p class="ecosystem-title">{mod.name} ecosystem</p>
+					<p class="ecosystem-line">{ecosystemLine}</p>
+				</div>
+			</section>
+		{/if}
+
+		{#each groups as group (group.key)}
+			{@const open = !hydrated || isExpanded(group.key) || group.ids.length <= ROW_CAP}
+			<section
+				class="detail-section related-group"
+				class:is-expanded={open}
+				data-group={group.key}
+			>
+				<h2 class="silk-heading">{group.heading}</h2>
+				<ul class="related-row-list">
+					{#each group.ids as id, index}
+						{@const rel = byId[id]}
+						{@const row = group.withCompat ? compatRows?.[id] : null}
+						{@const capped = index >= ROW_CAP}
+						<li class="related-row-item" class:is-capped={capped}>
+							{#if rel}
+								{@const media = rowMedia(rel)}
+								<a
+									class="related-row"
+									href="{base}{entryPath(rel)}"
+									style="--pad-glow: {sectionGlow(rel.section)}"
+								>
+									<div class="related-thumb" aria-hidden="true">
+										{#if media.src}
+											<img
+												class="related-thumb-img"
+												class:is-logo={media.kind === 'logo'}
+												src={media.src}
+												alt=""
+												loading="lazy"
+												width="36"
+												height="27"
+											/>
+										{:else}
+											<span class="related-initials">{initials(rel.name)}</span>
+										{/if}
+									</div>
+									<div class="related-main">
+										<div class="related-title-row">
+											<span class="related-name">{rel.name}</span>
+											<span class="chip chip-category related-chip"
+												>{sectionSingularLabel(rel.section)}</span
+											>
+										</div>
+										{#if row?.versions}
+											<p class="related-meta">
+												{#if row.checked_by.startsWith('Tested') && !['Not yet', '–'].includes(row.status ?? '')}<CheckIcon />{/if}
+												{#if row.versions_1_4}
+													<span class="compat-pair"
+														><span class="compat-fw">FW 1.3</span> {row.versions}</span
+													>
+													<span class="compat-pair"
+														><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span
+													>
+												{:else}
+													{row.versions}
+												{/if}
+											</p>
+										{/if}
+										{#if row?.notes}
+											<p class="related-note">{row.notes}</p>
+										{/if}
+									</div>
+								</a>
+							{:else}
+								<div class="related-row related-row-missing">
+									<code>{id}</code>
+								</div>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+				{#if hydrated && group.ids.length > ROW_CAP}
+					<button
+						type="button"
+						class="hw-btn related-show-all"
+						aria-expanded={open}
+						onclick={() => toggleGroup(group.key)}
+					>
+						{open ? 'Show fewer' : group.showAllLabel}
+						<span class="related-show-caret" aria-hidden="true">{open ? '▴' : '▾'}</span>
+					</button>
+				{/if}
+			</section>
+		{/each}
+	</div>
 {/if}
 
-{#each groups as group (group.key)}
-	{@const open = isExpanded(group.key) || group.ids.length <= ROW_CAP}
-	<section class="detail-section related-group" class:is-expanded={open} data-group={group.key}>
-		<h2 class="silk-heading">{group.heading}</h2>
-		<ul class="related-row-list">
-			{#each group.ids as id, index}
-				{@const rel = byId[id]}
-				{@const row = group.withCompat ? compatRows?.[id] : null}
-				{@const capped = index >= ROW_CAP}
-				<li class="related-row-item" class:is-capped={capped}>
-					{#if rel}
-						{@const media = rowMedia(rel)}
-						<a
-							class="related-row"
-							href="{base}{entryPath(rel)}"
-							style="--pad-glow: {sectionGlow(rel.section)}"
-						>
-							<div class="related-thumb" aria-hidden="true">
-								{#if media.src}
-									<img
-										class="related-thumb-img"
-										class:is-logo={media.kind === 'logo'}
-										src={media.src}
-										alt=""
-										loading="lazy"
-										width="36"
-										height="27"
-									/>
-								{:else}
-									<span class="related-initials">{initials(rel.name)}</span>
-								{/if}
-							</div>
-							<div class="related-main">
-								<div class="related-title-row">
-									<span class="related-name">{rel.name}</span>
-									<span class="chip chip-category related-chip"
-										>{sectionSingularLabel(rel.section)}</span
-									>
-								</div>
-								{#if row?.versions}
-									<p class="related-meta">
-										{#if row.checked_by.startsWith('Tested') && !['Not yet', '–'].includes(row.status ?? '')}<CheckIcon />{/if}
-										{#if row.versions_1_4}
-											<span class="compat-pair"
-												><span class="compat-fw">FW 1.3</span> {row.versions}</span
-											>
-											<span class="compat-pair"
-												><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span
-											>
-										{:else}
-											{row.versions}
-										{/if}
-									</p>
-								{/if}
-								{#if row?.notes}
-									<p class="related-note">{row.notes}</p>
-								{/if}
-							</div>
-						</a>
-					{:else}
-						<div class="related-row related-row-missing">
-							<code>{id}</code>
-						</div>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-		{#if group.ids.length > ROW_CAP}
-			<button
-				type="button"
-				class="hw-btn related-show-all"
-				aria-expanded={open}
-				onclick={() => toggleGroup(group.key)}
-			>
-				{open ? 'Show fewer' : group.showAllLabel}
-				<span class="related-show-caret" aria-hidden="true">{open ? '▴' : '▾'}</span>
-			</button>
-		{/if}
-	</section>
-{/each}
-
 <style>
+	.related-stack {
+		display: grid;
+		gap: 0.85rem;
+	}
+
 	.ecosystem-card {
 		display: grid;
 		gap: 0.28rem;
@@ -350,7 +387,8 @@
 		border-top: 1px solid var(--mpc-body-recess);
 	}
 
-	.related-group:not(.is-expanded) .related-row-item.is-capped {
+	/* Cap only after JS hydration so no-JS / SSR keeps every row visible. */
+	.related-stack.hydrated .related-group:not(.is-expanded) .related-row-item.is-capped {
 		display: none;
 	}
 
@@ -389,7 +427,7 @@
 	.related-thumb-img {
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
+		object-fit: contain;
 		display: block;
 	}
 
@@ -475,7 +513,8 @@
 	}
 
 	.related-show-all {
-		justify-self: start;
+		width: 100%;
+		justify-content: center;
 		margin-top: 0.1rem;
 		font-size: 0.68rem;
 		padding: 0.38rem 0.7rem;
