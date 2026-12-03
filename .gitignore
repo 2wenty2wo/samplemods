@@ -9,6 +9,7 @@ src/lib/data.json
 src/lib/catalog-meta.json
 src/lib/server/details.json
 src/lib/server/makers.json
+src/lib/server/scene.json
 static/catalog.json
 .screenshots/
 
