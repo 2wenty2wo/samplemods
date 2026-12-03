@@ -1,6 +1,6 @@
 # Sample Mods
 
-[![Deploy](https://github.com/2wenty2wo/samplemods/actions/workflows/deploy.yml/badge.svg)](https://github.com/2wenty2wo/samplemods/actions/workflows/deploy.yml)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/2wenty2wo/samplemods/deploy.yml?branch=main&label=deploy)](https://github.com/2wenty2wo/samplemods/actions/workflows/deploy.yml)
 [![codecov](https://codecov.io/gh/2wenty2wo/samplemods/graph/badge.svg)](https://codecov.io/gh/2wenty2wo/samplemods)
 [![Catalog entries](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsamplemods.com%2Fcatalog.json&query=%24.length&label=catalog&suffix=%20entries)](https://samplemods.com/catalog.json)
 [![Catalog data: CC BY 4.0](https://img.shields.io/badge/catalog%20data-CC%20BY%204.0-lightgrey)](LICENSE)
