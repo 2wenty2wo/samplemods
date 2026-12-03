@@ -35,50 +35,40 @@ export function load({ params }) {
 	if (!VALID_SINGULARS.has(params.section)) {
 		throw error(404, `Section "${params.section}" not found`);
 	}
-	const summary = mods.find((m) => m.id === params.id);
-	if (summary) {
-		const canonicalSection = sectionSingular(summary.section);
-		const canonicalPath = entryPath(summary);
-
-		if (params.section === canonicalSection) {
-			const mod = { ...summary, ...details[summary.id] };
-			const relatedIds = new Set([
-				...(mod.requires ?? []),
-				...mod.required_by,
-				...(mod.based_on ?? []),
-				...(mod.derived ?? []),
-				...(mod.compatible ?? []),
-				...(mod.launchers ?? []),
-				...(mod.hosts ?? []),
-				...(mod.plugins ?? [])
-			]);
-			const related = mods.filter((entry) => relatedIds.has(entry.id)).map((entry) => ({
-				id: entry.id, section: entry.section, name: entry.name, status: entry.status, logo: entry.logo, screenshots: entry.screenshots.slice(0, 1)
-			}));
-			return { mod, mods: related, redirectTo: null, canonicalPath };
-		}
-		if (params.section === 'mod' && canonicalSection !== 'mod') {
-			return { id: summary.id, redirectTo: canonicalPath };
-		}
-		if (params.section === 'plugin' && canonicalSection === 'knob-fx') {
-			return { id: summary.id, redirectTo: canonicalPath };
-		}
-		throw error(404, `Entry "${params.id}" not found in /${params.section}/`);
+	const summary = mods.find((m) => m.id === params.id)
+		?? mods.find((m) => m.redirect_from?.includes(params.id));
+	if (!summary) {
+		throw error(404, `Entry "${params.id}" not found`);
 	}
+	const isAlias = summary.id !== params.id;
+	const canonicalSection = sectionSingular(summary.section);
+	const canonicalPath = entryPath(summary);
 
-	const aliasOwner = mods.find((m) => (m.redirect_from ?? []).includes(params.id));
-	if (aliasOwner) {
-		const canonicalSection = sectionSingular(aliasOwner.section);
-		const canonicalPath = entryPath(aliasOwner);
-		if (
-			params.section === canonicalSection ||
-			(params.section === 'mod' && canonicalSection !== 'mod') ||
-			(params.section === 'plugin' && canonicalSection === 'knob-fx')
-		) {
+	if (params.section === canonicalSection) {
+		if (isAlias) {
 			return { id: params.id, redirectTo: canonicalPath };
 		}
-		throw error(404, `Entry "${params.id}" not found in /${params.section}/`);
+		const mod = { ...summary, ...details[summary.id] };
+		const relatedIds = new Set([
+			...(mod.requires ?? []),
+			...mod.required_by,
+			...(mod.based_on ?? []),
+			...(mod.derived ?? []),
+			...(mod.compatible ?? []),
+			...(mod.launchers ?? []),
+			...(mod.hosts ?? []),
+			...(mod.plugins ?? [])
+		]);
+		const related = mods.filter((entry) => relatedIds.has(entry.id)).map((entry) => ({
+			id: entry.id, section: entry.section, name: entry.name, status: entry.status, logo: entry.logo, screenshots: entry.screenshots.slice(0, 1)
+		}));
+		return { mod, mods: related, redirectTo: null, canonicalPath };
 	}
-
-	throw error(404, `Entry "${params.id}" not found`);
+	if (params.section === 'mod' && canonicalSection !== 'mod') {
+		return { id: params.id, redirectTo: canonicalPath };
+	}
+	if (params.section === 'plugin' && canonicalSection === 'knob-fx') {
+		return { id: params.id, redirectTo: canonicalPath };
+	}
+	throw error(404, `Entry "${params.id}" not found in /${params.section}/`);
 }
