@@ -3,6 +3,7 @@
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
+	import { makerPath } from '$lib/makers.js';
 	import {
 		sectionGlow,
 		sectionSingularLabel,
@@ -17,6 +18,7 @@
 	 *   rel: {
 	 *     key: string,
 	 *     entryId: string,
+	 *     author?: string,
 	 *     entryName: string,
 	 *     entryPath: string,
 	 *     section: string,
@@ -175,6 +177,7 @@
 						<a class="release-entry-link" href="{base}{rel.entryPath}" title={rel.entryName}>
 							{rel.entryName}
 						</a>
+						{#if rel.author}<span class="maker-byline">by <a href="{base}{makerPath(rel.author)}">{rel.author}</a></span>{/if}
 						<span class="chip chip-category">{sectionSingularLabel(rel.section)}</span>
 						{#if rel.html_url && rel.status !== 'removed'}
 							<a
@@ -260,6 +263,7 @@
 {/if}
 
 <style>
+	.maker-byline { font-size: 0.75rem; }
 	.release-row {
 		background: var(--mpc-body-mid);
 		border: 2px solid #282b34;

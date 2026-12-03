@@ -228,7 +228,7 @@
 					type="search"
 					value={query}
 					oninput={(e) => setQuery(e.currentTarget.value)}
-					placeholder="Filter by name, description, tag, author, or firmware…"
+					placeholder="Filter by name, description, tag, maker, or firmware…"
 					autocomplete="off"
 					autocapitalize="off"
 					spellcheck="false"

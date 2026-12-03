@@ -3,7 +3,7 @@ description: >-
   A from-scratch operating system for the MPC Sample that brings back the classic MPC workflow:
   programs, a shared sample pool and MPC2000XL-style sequence editing, plus stem separation and
   CLAP plugins. Runs from the SD card.
-author: Mike Feedback
+author: mikefeedback
 author_url: https://mikefeedback.com
 website: https://mpcsimple.com/
 watch: https://sourceforge.net/projects/mpcsimple/rss?path=/

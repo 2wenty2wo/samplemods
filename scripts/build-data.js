@@ -8,6 +8,8 @@ import { COMPAT_LAUNCHERS, readCompat } from './compat.js';
 import { parseListedBuilds } from './firmware-watch.js';
 import { renderMarkdown } from './render-markdown.js';
 import { manualReleases } from './watch.js';
+import { collectReleaseHistory } from './release-history.js';
+import { buildMakers, readMakerProfiles } from './makers.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -366,6 +368,10 @@ fs.mkdirSync(path.dirname(publicCatalogPath), { recursive: true });
 fs.writeFileSync(publicCatalogPath, json);
 fs.mkdirSync(path.dirname(detailsPath), { recursive: true });
 fs.writeFileSync(detailsPath, JSON.stringify(details, null, 2) + '\n');
+const history = await collectReleaseHistory(root, github);
+const makers = buildMakers(mods, history, readMakerProfiles(path.join(root, 'data'), mods), details);
+fs.writeFileSync(path.join(root, 'src/lib/server/makers.json'), JSON.stringify({ makers, history: { complete: history.complete, snapshots: history.snapshots } }, null, 2) + '\n');
+console.log(`Release history: ${history.releases.length} tags from ${history.snapshots} snapshots in ${history.elapsed_ms} ms; ${makers.length} makers.`);
 fs.mkdirSync(path.dirname(catalogMetaPath), { recursive: true });
 fs.writeFileSync(catalogMetaPath, JSON.stringify({ stars: catalogStars }, null, 2) + '\n');
 console.log(

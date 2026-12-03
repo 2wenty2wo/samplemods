@@ -1,6 +1,7 @@
 <script>
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 import { base } from '$app/paths';
+	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import {
 		entryPath,
@@ -137,21 +138,7 @@ import { base } from '$app/paths';
 				<h1 class="detail-title">{mod.name}</h1>
 				<p class="detail-byline">
 					by
-					{#if mod.author_url}
-						<a href={mod.author_url} target="_blank" rel="noopener noreferrer">
-							{mod.author}
-						</a>
-					{:else if mod.repo}
-						<a
-							href="https://github.com/{mod.author}"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{mod.author}
-						</a>
-					{:else}
-						{mod.author}
-					{/if}
+					<a href="{base}{makerPath(mod.author)}">{mod.author}</a>
 					{#if mod.repo && mod.status !== 'removed'}
 						<span class="byline-sep">·</span>
 						<a
@@ -169,7 +156,7 @@ import { base } from '$app/paths';
 				{/if}
 				{#if mod.status === 'removed'}
 					<p class="detail-removed-note">
-						The author deleted the source repository. Details are as last captured.
+						The maker deleted the source repository. Details are as last captured.
 					</p>
 				{/if}
 				{#if mod.note}

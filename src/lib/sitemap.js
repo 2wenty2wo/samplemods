@@ -1,4 +1,5 @@
 import { entryPath } from './categories.js';
+import { makerPath } from './makers.js';
 import { absoluteUrl } from './seo.js';
 import { SITE_ORIGIN } from './site.js';
 
@@ -23,6 +24,7 @@ export function buildSitemapEntries(entries, base = '') {
 	const pages = [
 		{ loc: absoluteUrl('/', base) },
 		{ loc: absoluteUrl('/releases/', base) },
+		{ loc: absoluteUrl('/makers/', base) },
 		{ loc: absoluteUrl('/about/', base) },
 		{ loc: absoluteUrl('/submit/', base) }
 	];
@@ -34,6 +36,9 @@ export function buildSitemapEntries(entries, base = '') {
 		pages.push(item);
 	}
 
+	for (const author of [...new Set(entries.map((entry) => entry.author).filter(Boolean))].sort()) {
+		pages.push({ loc: absoluteUrl(makerPath(author), base) });
+	}
 	return pages;
 }
 

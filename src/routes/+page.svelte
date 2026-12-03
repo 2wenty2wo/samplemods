@@ -66,7 +66,7 @@
 			mods.filter((m) => matchesFirmwareFilter(m, fw)).length
 		])
 	);
-	const totalAuthors = new Set(mods.map((m) => m.author)).size;
+	const totalMakers = new Set(mods.map((m) => m.author)).size;
 	const latestUpdateTimestamp = mods.reduce((max, m) => {
 		const t = m.pushed_at ? Date.parse(m.pushed_at) : 0;
 		return t > max ? t : max;
@@ -188,7 +188,7 @@
 
 <HomeHero
 	{totalMods}
-	{totalAuthors}
+	{totalMakers}
 	latestUpdateLabel={formatUpdated(latestUpdateTimestamp)}
 />
 
