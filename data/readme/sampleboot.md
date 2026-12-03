@@ -86,16 +86,16 @@ starts from `autorun` should work. These are the ones known to work so far.
 
 | System | Firmware 1.3.0.12 | Firmware 1.4.0.8 | Checked by | Notes | From |
 |---|---|---|---|---|---|
-| Stock firmware | ✓ | ✓ | Tested | On 1.4, checked in the [Virtual MPC Sample](https://github.com/orrpunk-art/virtual-mpc-sample) emulator | Akai Professional |
+| Stock firmware | ✓ | ✓ | Tested; 1.4: user report | On 1.4, checked in the [Virtual MPC Sample](https://github.com/orrpunk-art/virtual-mpc-sample) emulator and on a real MPC | Akai Professional |
 | SampQOL OS | 0.1.4.7 – 0.4.2 | Not yet | Tested | 16 USB outputs: SampleBoot 1.0.1 or later | [beatops.io/sampqol](https://beatops.io/sampqol) |
-| Melodee | 0.1.0 – 0.10.3 | – | Tested | Update it by replacing its folder | [keremimo/melodee-sample](https://github.com/keremimo/melodee-sample) |
+| Melodee | 0.1.0 – 0.10.3 | 0.10.4 | Tested; 1.4: user report | Update it by replacing its folder | [keremimo/melodee-sample](https://github.com/keremimo/melodee-sample) |
 | MPC Simple | 1.0 Beta 1 – Beta 11 | – | Tested | | [mpcsimple.com](https://mpcsimple.com/) |
 | MPCTRACKER | 0.1.0 | – | Tested | Needs an empty `sampleboot.inplace` file in its folder (SampleBoot 1.0.2 or later) | [jeffwebb-to/mpc-sample-tracker](https://github.com/jeffwebb-to/mpc-sample-tracker) |
 | MPC 600 S | v1.7b – v2.0K | – | Tested | Needs an empty `sampleboot.inplace` file in its folder (SampleBoot 1.0.2 or later) | [LA-2500/MPC-600-S](https://github.com/LA-2500/MPC-600-S) |
 | Am MOD | r30d-beta3 – r31a | Not yet | Tested | Needs SampleBoot 1.0.3 or later | [AlekseyMalykh/am-mod](https://github.com/AlekseyMalykh/am-mod) |
 | DFOS | V.0.1.105 | – | Tested | | – |
 | ODDFORM | 1.2.0 beta | – | User report | | – |
-| Rhythmer OS | 0.2.0 – 0.3.0 | – | Tested | Keep its `Rhythmer` and `Samples` folders at the card root | [jazzyrhythmer.github.io/mpc-sample](https://jazzyrhythmer.github.io/mpc-sample/) |
+| Rhythmer OS | 0.2.0 – 0.3.0 | 0.3.0 | Tested; 1.4: user report | Keep its `Rhythmer` and `Samples` folders at the card root | [jazzyrhythmer.github.io/mpc-sample](https://jazzyrhythmer.github.io/mpc-sample/) |
 
 The firmware columns show the versions known to work. *Not yet*: the system
 itself runs only on 1.3.0.12 for now (SampQOL and Am MOD change the stock app
@@ -118,7 +118,7 @@ and it goes on the list.
 
 **Back up your SD card first.**
 
-1. Download `SampleBoot-1.0.4.zip` from
+1. Download `SampleBoot-1.0.5.zip` from
    [Releases](../../releases) and unzip it.
 2. Copy its `autorun` folder and its `autorun.sh` file to the top level of the
    SD card. (Firmware 1.3.0.12 only needs the folder; 1.4 needs the file too.)
@@ -165,11 +165,17 @@ starts first and asks. Systems that change the stock app of 1.3.0.12 (SampQOL,
 Am MOD) don't run on 1.4: see [Works with](#works-with). If the card has an
 `autorun.sh` at the top from another launcher, replace it with SampleBoot's.
 
-Firmware 1.4 support was tested in the [Virtual MPC Sample](https://github.com/orrpunk-art/virtual-mpc-sample) emulator,
-not yet on a real MPC: many thanks to its author, orrpunk-art. In the emulator,
-systems built on sample-base (Melodee, Rhythmer OS) stop when they look for
-the MPC's audio card, which the emulator doesn't have. If you try SampleBoot
-on a real MPC with firmware 1.4, please tell us how it goes.
+SampleBoot 1.0.5 was tested on a real MPC Sample with 1.4.0.8 (many thanks to
+fabiomorena): the stock firmware, Melodee 0.10.4 and Rhythmer OS 0.3.0 start
+from the menu. Earlier, 1.4 support was tested in the
+[Virtual MPC Sample](https://github.com/orrpunk-art/virtual-mpc-sample)
+emulator: many thanks to its author, orrpunk-art. SampleBoot 1.0.4 and earlier
+can't show the menu on a real MPC with 1.4.0.8, because its kernel has no
+`/dev/fb0` ([#6](https://github.com/pxcm/SampleBoot/issues/6)): use 1.0.5 or
+later. For Rhythmer OS, its `autorun` folder goes into `autorun/mods/` as
+usual and its `Rhythmer` folder at the card root; its own top-level
+`autorun.sh` is not needed. If you try other systems on 1.4, please tell us
+how it goes.
 
 ### Updating SampleBoot
 
@@ -242,6 +248,7 @@ it were alone on the card. Nothing on the card is moved.
 | `ROOT_FILES` | `"mpcqol.conf"` | Settings files an OS keeps at the card root and reads from the folder above its own; SampleBoot shows them in `autorun/mods/` too (SampQOL's 16 USB outputs need this). Not done for systems with `sampleboot.inplace`, which find them by themselves |
 | `SPLASH` | `"dark"` | Splash screen: `"dark"`, `"light"`, `"off"`, or a name of your own to show `splash-<name>.png` (320×240) from `autorun/sampleboot/` |
 | `SPLASH_TIME` | 2 | Seconds the splash stays on screen; turning or pushing the encoder skips it |
+| `ROTATE` | `auto` | Screen rotation on firmware 1.4: `auto`, `0`, `90`, `180` or `270`. Not in the file: add the line only if the menu shows turned |
 
 The rest of the file sets every colour on screen, and the opacity of the bars,
 as `"#RRGGBB"`. `sampleboot.original.conf`, next to it, keeps the original values.
@@ -283,6 +290,9 @@ and sends nothing anywhere:
 - Firmware 1.4: if the MPC doesn't ask to run the card's script, check that
   Developer Mode is on and that `autorun.sh` is at the top of the card, next to
   the `autorun` folder.
+- Firmware 1.4: if the screen stays black but you hear the countdown beeps,
+  and `last-boot.log` says `cannot open /dev/fb0`, update to SampleBoot 1.0.5
+  or later.
 - Folder names may contain spaces. If an OS does not start from such a folder,
   rename the folder without spaces and put the name in `sampleboot.txt`.
 - To report a problem, open an [issue](../../issues) and attach

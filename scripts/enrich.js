@@ -5,6 +5,7 @@ import { readEntries } from './catalog.js';
 import { updateCompat } from './compat.js';
 import {
 	CATALOG_REPO,
+	addPullRequestAuthors,
 	normalizeCatalogContributors
 } from './catalog-contributors.js';
 import { open404Entries } from './enrich-404-issue.js';
@@ -41,17 +42,24 @@ function writeIfChanged(file, text) {
 	fs.renameSync(temporary, file);
 }
 
-/** Paginate GitHub contributors for the catalog repository itself. */
-async function fetchCatalogContributors() {
-	const users = [];
+/** Fetch every page of a list endpoint (`endpoint` already carries a query string). */
+async function requestAll(endpoint) {
+	const items = [];
 	for (let page = 1; ; page += 1) {
-		const result = await request(`${CATALOG_REPO}/contributors?per_page=100&page=${page}`);
+		const result = await request(`${endpoint}&per_page=100&page=${page}`);
 		const batch = Array.isArray(result.data) ? result.data : [];
-		users.push(...batch);
+		items.push(...batch);
 		const link = result.headers.get('link') ?? '';
 		if (!link.includes('rel="next"') || batch.length === 0) break;
 	}
-	return normalizeCatalogContributors(users);
+	return items;
+}
+
+/** Commit contributors for the catalog repo, plus merged-PR authors GitHub couldn't match to a commit. */
+async function fetchCatalogContributors() {
+	const users = await requestAll(`${CATALOG_REPO}/contributors?anon=0`);
+	const pulls = await requestAll(`${CATALOG_REPO}/pulls?state=closed`);
+	return addPullRequestAuthors(normalizeCatalogContributors(users), pulls);
 }
 
 const entries = readEntries();

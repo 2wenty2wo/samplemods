@@ -237,6 +237,26 @@
       "note": "EPICYCLE boot splash from the maker README assets; lossless WebP"
     }
   ],
+  "found-os": [
+    {
+      "file": "screenshots/01-sequences.webp",
+      "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/seqownkey.png",
+      "repo": "samplefound/found-os",
+      "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
+    },
+    {
+      "file": "screenshots/02-generate.webp",
+      "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/generate.png",
+      "repo": "samplefound/found-os",
+      "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
+    },
+    {
+      "file": "screenshots/03-overview.webp",
+      "source": "https://raw.githubusercontent.com/samplefound/found-os/main/docs/images/screens/overview.png",
+      "repo": "samplefound/found-os",
+      "note": "Upstream docs/images/screens; AGPL-3.0-only; converted to WebP"
+    }
+  ],
   "gridzilla": [
     {
       "file": "screenshots/01-splash.webp",
@@ -854,6 +874,44 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],
+  "mpc-custom-vst": [
+    {
+      "file": "screenshots/01-shimmerverb.webp",
+      "source": "https://github.com/TheWisePand4/MPC_Custom_VST/tree/fb018803b6f327fc60e1df552be56e6adb30401b",
+      "repo": "TheWisePand4/MPC_Custom_VST",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shimmerverb-shift.webp",
+      "source": "https://github.com/TheWisePand4/MPC_Custom_VST/tree/fb018803b6f327fc60e1df552be56e6adb30401b",
+      "repo": "TheWisePand4/MPC_Custom_VST",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/03-nebula-grains.webp",
+      "source": "https://github.com/TheWisePand4/MPC_Custom_VST/tree/fb018803b6f327fc60e1df552be56e6adb30401b",
+      "repo": "TheWisePand4/MPC_Custom_VST",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/04-nebula-grains-shift.webp",
+      "source": "https://github.com/TheWisePand4/MPC_Custom_VST/tree/fb018803b6f327fc60e1df552be56e6adb30401b",
+      "repo": "TheWisePand4/MPC_Custom_VST",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/05-sweetres.webp",
+      "source": "https://github.com/TheWisePand4/MPC_Custom_VST/tree/fb018803b6f327fc60e1df552be56e6adb30401b",
+      "repo": "TheWisePand4/MPC_Custom_VST",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/06-sweetres-shift.webp",
+      "source": "https://github.com/TheWisePand4/MPC_Custom_VST/tree/fb018803b6f327fc60e1df552be56e6adb30401b",
+      "repo": "TheWisePand4/MPC_Custom_VST",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "mpc-extractor": [
     {
       "file": "screenshots/01-extractor.webp",
@@ -1032,6 +1090,20 @@
       "source": "https://raw.githubusercontent.com/iwazowsky/mpc-nam-player/main/docs/screenshots/phone-settings.png",
       "repo": "iwazowsky/mpc-nam-player",
       "note": "NAM Player phone settings UI from the README; lossless WebP"
+    }
+  ],
+  "mpc-plugins": [
+    {
+      "file": "screenshots/01-dj-effects.webp",
+      "source": "https://github.com/jnehring/mpc-plugins/releases/tag/dj-effects-v1.1.0",
+      "repo": "jnehring/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), DJ Effects 1.1.0"
+    },
+    {
+      "file": "screenshots/02-dj-effects-dub-echo.webp",
+      "source": "https://github.com/jnehring/mpc-plugins/releases/tag/dj-effects-v1.1.0",
+      "repo": "jnehring/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), DJ Effects 1.1.0"
     }
   ],
   "mpc-remote": [
@@ -1465,6 +1537,26 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],
+  "sample-glitch": [
+    {
+      "file": "screenshots/01-waveform-trim.webp",
+      "source": "https://github.com/tubedigga/MPG/tree/7f26cd3f0286f41dcdd23c6b43cc5cbdde0e750c",
+      "repo": "tubedigga/MPG",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-clip-sequencer.webp",
+      "source": "https://github.com/tubedigga/MPG/tree/7f26cd3f0286f41dcdd23c6b43cc5cbdde0e750c",
+      "repo": "tubedigga/MPG",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/03-amp-envelope.webp",
+      "source": "https://github.com/tubedigga/MPG/tree/7f26cd3f0286f41dcdd23c6b43cc5cbdde0e750c",
+      "repo": "tubedigga/MPG",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "sampleboot": [
     {
       "file": "screenshots/01-splash.gif",
@@ -1656,6 +1748,32 @@
       "file": "screenshots/04-fmini-piano-roll.webp",
       "source": "https://github.com/bsauce42/tape-workshop-mpc-sample",
       "repo": "bsauce42/tape-workshop-mpc-sample",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    }
+  ],
+  "toxitron": [
+    {
+      "file": "screenshots/01-graintek-sample-mode.webp",
+      "source": "https://github.com/Trinzik-Labs2/Toxitron-or-TOS/blob/02fa0d8d4228e43bc166325c690fc81109a043c4/toxitron.zip",
+      "repo": "Trinzik-Labs2/Toxitron-or-TOS",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    },
+    {
+      "file": "screenshots/02-ab1-grid.webp",
+      "source": "https://github.com/Trinzik-Labs2/Toxitron-or-TOS/blob/02fa0d8d4228e43bc166325c690fc81109a043c4/toxitron.zip",
+      "repo": "Trinzik-Labs2/Toxitron-or-TOS",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    },
+    {
+      "file": "screenshots/03-graintek-panel.webp",
+      "source": "https://github.com/Trinzik-Labs2/Toxitron-or-TOS/blob/02fa0d8d4228e43bc166325c690fc81109a043c4/toxitron.zip",
+      "repo": "Trinzik-Labs2/Toxitron-or-TOS",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    },
+    {
+      "file": "screenshots/04-boot-splash.webp",
+      "source": "https://github.com/Trinzik-Labs2/Toxitron-or-TOS/blob/02fa0d8d4228e43bc166325c690fc81109a043c4/toxitron.zip",
+      "repo": "Trinzik-Labs2/Toxitron-or-TOS",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],

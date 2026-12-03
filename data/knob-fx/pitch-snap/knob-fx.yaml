@@ -1,0 +1,19 @@
+name: Pitch Snap
+description: >-
+  A real-time auto-tune Knob FX that snaps vocals and other monophonic sources to any of the 12 keys
+  and 18 scales, with independent formant shift, an out-of-tune threshold and adjustable retune speed
+  (from natural glide to hard robotic snap). Runs as a stock Custom Plug-In insert from the SD card.
+repo: justinknight93/pitchsnap
+author: justinknight93
+tags:
+  - vst
+  - effect
+  - pitch
+  - autotune
+  - vocal
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Requires MPC Sample firmware 1.4.0 or later with Custom Plug-In Support enabled.
+runs_on: [device]
+audience: [musician]
+source: open # C++ source in the repo (src/PitchSnap.cpp), MIT licence stated in README.

@@ -1,0 +1,23 @@
+name: Found OS
+description: >-
+  An old-MPC-style custom OS with 16 tracks one-to-a-pad, sequences and songs, and Sample Found's
+  Generate grooves and Render chords built in. Runs from the SD card in place of Akai's app; the
+  stock app returns when it stops. No download yet — built from source.
+repo: samplefound/found-os
+author: samplefound
+# README: "Found OS runs on the Akai MPC Sample in place of Akai's app, started from the microSD card."
+install: sd-card
+# README: "An Akai MPC Sample on firmware 1.3.0.12, 1.4.0.7 or 1.4.0.8. Found OS has been tested on 1.4.0.8 only; the runtime under it starts on all three."
+firmware: 1.3.0.12, 1.4.0.7, 1.4.0.8
+# README: "On firmware 1.4, Found OS needs Developer Mode"
+status: experimental
+# README: "There is no download yet. For now, Found OS is built from source"
+tags:
+  - os
+  - sequencer
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+# README: "Found OS started from Melodee by Kerem Kilic (Ellic Studio), as it stood on 2026-11-25 (commit c14eec5), and has been changed by Sample Found from there."
+based_on: [melodee-sample]
