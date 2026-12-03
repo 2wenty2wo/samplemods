@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildEntryReleaseHistories } from './release-history.js';
+import { releaseTimeline } from '../src/lib/release-timeline.js';
+import { entryPath } from '../src/lib/categories.js';
+
+const entries = [
+	{ id: 'one', repo: 'Maker/Shared', release_prefix: 'v' },
+	{ id: 'two', repo: 'Maker/Shared', release_prefix: 'card-' },
+	{ id: 'renamed', repo: 'hdslave/hdslave-Synths-and-Drum-Machines' },
+	{ id: 'removed', repo: 'Maker/Shared', status: 'removed' },
+	{ id: 'external' }, { id: 'empty', repo: 'Maker/Empty' }
+];
+const history = { releases: [
+	{ repo: 'maker/shared', tag: 'v1', name: 'First', published_at: '2026-11-01', html_url: 'https://example.com/v1' },
+	{ repo: 'maker/shared', tag: 'v2', published_at: '2026-11-03' },
+	{ repo: 'maker/shared', tag: 'card-1', published_at: '2026-11-02' },
+	{ repo: 'hdslave/hdslave-MPCSample-Synths-and-Drum-Machines', tag: 'v1' }
+] };
+const detail = {
+	one: { releases: [{ tag: 'v1', name: 'Updated title', body_html: '<b>Body is not timeline data</b>' }] },
+	external: { releases: [{ tag: 'beta1', published_at: null, html_url: 'https://download.example/' }, { tag: 'beta2', published_at: '2026-11-02' }] }
+};
+const result = buildEntryReleaseHistories(entries, history, detail);
+assert.deepEqual(result.one.map((release) => release.tag), ['v2', 'v1']);
+assert.equal(result.one[1].name, 'Updated title');
+assert.equal(result.one[1].published_at, '2026-11-01', 'sparse current cache preserves known history');
+assert.equal(result.one[1].html_url, 'https://example.com/v1');
+assert.ok(result.one.every((release) => !Object.hasOwn(release, 'body_html')));
+assert.deepEqual(result.two.map((release) => release.tag), ['card-1'], 'shared repo tags respect each entry prefix');
+assert.equal(result.renamed.length, 1, 'renamed repositories retain history');
+assert.ok(result.removed.every((release) => release.html_url === null), 'removed entries never regain outbound links');
+assert.deepEqual(result.external.map((release) => release.tag), ['beta2', 'beta1']);
+assert.equal(result.external[1].published_at, null);
+assert.deepEqual(result.empty, []);
+assert.equal(buildEntryReleaseHistories(entries, { releases: [] }, detail).one.length, 1, 'current releases work without git history');
+
+const axis = releaseTimeline([
+	{ tag: 'latest', published_at: '2026-11-05' },
+	{ tag: 'unknown', published_at: null },
+	{ tag: 'first', published_at: '2026-11-01' },
+	{ tag: 'middle', published_at: '2026-11-02' }
+]);
+assert.deepEqual(axis.points.map((point) => point.x), [8, 154, 592], 'one day uses one quarter of a four-day span');
+assert.equal(axis.undated, 1);
+assert.equal(axis.first.tag, 'first');
+assert.equal(axis.last.tag, 'latest');
+assert.deepEqual(releaseTimeline([]).points, []);
+assert.equal(releaseTimeline([{ published_at: 'invalid' }]).undated, 1);
+assert.deepEqual(releaseTimeline([{ published_at: '2026-11-01' }, { published_at: '2026-11-01' }]).points.map((point) => point.x), [300, 300]);
+
+if (process.argv.includes('--require-build')) {
+	const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+	const details = JSON.parse(fs.readFileSync(path.join(root, 'src/lib/server/details.json'), 'utf8'));
+	const catalog = JSON.parse(fs.readFileSync(path.join(root, 'src/lib/data.json'), 'utf8'));
+	for (const id of ['melodee-sample', 'mpc-600-s', 'mpc-simple']) {
+		const route = entryPath(catalog.find((entry) => entry.id === id));
+		const html = fs.readFileSync(path.join(root, 'build', route, 'index.html'), 'utf8');
+		assert.equal((html.match(/data-history-tag=/g) ?? []).length, details[id].release_history.length, `${id}: all compact rows are prerendered`);
+		assert.equal((html.match(/class="release-card[" ]/g) ?? []).length, Math.min(3, details[id].releases.length), `${id}: recent release cards are preserved`);
+		assert.doesNotMatch(html, /One mark per release|honest time axis/);
+		assert.doesNotMatch(html, /release-history hydrated/, 'SSR must not activate the client-only cap');
+	}
+}
+console.log('Release timeline checks passed: history selection, dates, removed links, proportional positions' + (process.argv.includes('--require-build') ? ', and full SSR rows.' : '.'));

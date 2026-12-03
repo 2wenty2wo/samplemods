@@ -1,5 +1,6 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
+import { releaseDisplayLabel } from '../src/lib/release-label.js';
 
 // Repository rename recorded in catalog commit b3b0bb0. Tags retain their case.
 const REPO_ALIASES = {
@@ -25,6 +26,35 @@ export function mergeReleaseSnapshot(releases, snapshot) {
 			});
 		}
 	}
+}
+
+/** Small per-entry records; release bodies stay in the existing recent-release cache. */
+export function buildEntryReleaseHistories(entries, history, entryDetails = {}) {
+	const byRepo = new Map();
+	for (const release of history.releases) {
+		const repo = canonicalRepo(release.repo);
+		if (!byRepo.has(repo)) byRepo.set(repo, []);
+		byRepo.get(repo).push(release);
+	}
+	return Object.fromEntries(entries.map((entry) => {
+		const recorded = new Map();
+		const historic = entry.repo ? byRepo.get(canonicalRepo(entry.repo)) ?? [] : [];
+		for (const release of [...historic, ...(entryDetails[entry.id]?.releases ?? [])]) {
+			if (!release.tag || (entry.release_prefix && !String(release.tag).startsWith(entry.release_prefix))) continue;
+			const previous = recorded.get(release.tag);
+			const name = release.name || previous?.name || null;
+			const published = release.published_at || previous?.published_at || null;
+			recorded.set(release.tag, {
+				tag: release.tag, name,
+				label: releaseDisplayLabel(release.tag, name),
+				published_at: published && Number.isFinite(Date.parse(published)) ? published : null,
+				html_url: entry.status === 'removed' ? null : release.html_url || previous?.html_url || null,
+				prerelease: release.prerelease ?? previous?.prerelease ?? false
+			});
+		}
+		return [entry.id, [...recorded.values()].sort((a, b) =>
+			(Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0) || a.tag.localeCompare(b.tag))];
+	}));
 }
 
 /** Stream git's length-delimited blobs. Memory is bounded by one snapshot plus unique tags. */

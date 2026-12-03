@@ -3,6 +3,7 @@
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 import { hostnameOf } from '$lib/categories.js';
 	import EntryProse from '$lib/components/EntryProse.svelte';
+	import ReleaseHistory from '$lib/components/ReleaseHistory.svelte';
 
 	/** @type {{
 	 *   mod: any,
@@ -12,7 +13,7 @@ import { hostnameOf } from '$lib/categories.js';
 	let { mod, releases, formatUpdated } = $props();
 </script>
 
-{#if releases.length}
+{#if releases.length || mod.release_history?.length}
 	<section id="releases" class="detail-section" aria-label="Recent releases">
 		<h2 class="silk-heading">Recent releases</h2>
 		<ul class="release-list">
@@ -82,6 +83,9 @@ import { hostnameOf } from '$lib/categories.js';
 				</li>
 			{/each}
 		</ul>
+		{#if (mod.release_history?.length ?? 0) > releases.length}
+			<ReleaseHistory {mod} history={mod.release_history} />
+		{/if}
 	</section>
 {/if}
 
