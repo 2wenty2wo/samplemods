@@ -309,6 +309,8 @@ try {
 	assert.equal(external.contributors, null);
 	assert.deepEqual(external.latest_release, { tag: '0.15.2', published_at: '2026-11-07', html_url: 'https://example.com/project', label: '0.15.2' });
 	const details = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
+	assert.equal(details.external.release_history.length, 1, 'non-GitHub entries expose cached release history');
+	assert.equal(details.player.release_history[0].tag, 'v1', 'current releases remain available without git history');
 	assert.match(details.external.readme_html, /<h2>Local About<\/h2>/);
 	assert.match(details.external.readme_html, /https:\/\/example.com\/guide.pdf/);
 	assert.doesNotMatch(details.external.readme_html, /script|iframe|unsafe|Stale GitHub/);
@@ -323,7 +325,7 @@ try {
 	assert.doesNotMatch(details.player.releases[0].body_html, /iframe|unsafe/);
 	for (const catalogPath of ['src/lib/data.json', 'static/catalog.json']) {
 		const text = fs.readFileSync(path.join(fixture, catalogPath), 'utf8');
-		assert.doesNotMatch(text, /readme_html|body_html|"releases"|readme_from_repo/, 'detail content must stay out of the public catalog and homepage import');
+		assert.doesNotMatch(text, /readme_html|body_html|"releases"|release_history|readme_from_repo/, 'detail content must stay out of the public catalog and homepage import');
 	}
 	fs.copyFileSync(path.join(root, 'src/lib/categories.js'), path.join(fixture, 'src/lib/categories.js'));
 	const route = fs.readFileSync(path.join(root, 'src/routes/[section]/[id]/+page.server.js'), 'utf8')
