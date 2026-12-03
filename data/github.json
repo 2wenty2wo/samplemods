@@ -435,7 +435,7 @@
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
-    "stars": 19,
+    "stars": 20,
     "forks": 3,
     "pushed_at": "2026-12-03T02:28:38Z",
     "last_commit_at": "2026-12-03T02:28:03Z",
@@ -2166,8 +2166,8 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 267,
-    "forks": 61,
+    "stars": 268,
+    "forks": 62,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
@@ -2953,7 +2953,7 @@
     "pushed_at": "2026-12-01T20:26:07Z",
     "last_commit_at": "2026-12-01T20:22:16Z",
     "contributors": 4,
-    "open_issues": 33,
+    "open_issues": 34,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
