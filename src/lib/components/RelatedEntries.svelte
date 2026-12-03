@@ -104,27 +104,24 @@ import { base } from '$app/paths';
 							{/if}
 						</div>
 						<div class="compat-info">
-							<div class="compat-head">
-								<div class="compat-title-group">
-									<p class="mini-card-title compat-title">{rel.name}</p>
-									<span class="chip chip-category compat-chip">{sectionSingularLabel(rel.section)}</span>
-									{#if rel.status}
-										<span class="badge-status {rel.status} compat-chip">{rel.status}</span>
-									{/if}
-								</div>
-								{#if row}
-									<span class="compat-version">
-										{#if row.checked_by === 'Tested' && !['Not yet', '–'].includes(row.status ?? '')}
-											<CheckIcon />{row.versions}
-										{:else}
-											{[row.checked_by, row.versions].filter(Boolean).join(' ')}
-										{/if}
-										{#if row.versions_1_4}
-											<span>· 1.4: {row.versions_1_4}</span>
-										{/if}
-									</span>
+							<div class="compat-title-group">
+								<p class="mini-card-title compat-title">{rel.name}</p>
+								<span class="chip chip-category compat-chip">{sectionSingularLabel(rel.section)}</span>
+								{#if rel.status}
+									<span class="badge-status {rel.status} compat-chip">{rel.status}</span>
 								{/if}
 							</div>
+							{#if row?.versions}
+								<p class="compat-version">
+									{#if row.checked_by.startsWith('Tested') && !['Not yet', '–'].includes(row.status ?? '')}<CheckIcon />{/if}
+									{#if row.versions_1_4}
+										<span class="compat-pair"><span class="compat-fw">FW 1.3</span> {row.versions}</span>
+										<span class="compat-pair"><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span>
+									{:else}
+										{row.versions}
+									{/if}
+								</p>
+							{/if}
 							{#if row?.notes}
 								<p class="compat-note">{row.notes}</p>
 							{/if}
@@ -288,15 +285,6 @@ import { base } from '$app/paths';
 		gap: 0.14rem;
 	}
 
-.compat-head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.16rem 0.5rem;
-		min-width: 0;
-	}
-
 .compat-title-group {
 		display: flex;
 		flex-wrap: wrap;
@@ -321,12 +309,25 @@ import { base } from '$app/paths';
 	}
 
 .compat-version {
+		margin: 0;
 		font-family: var(--font-screen);
 		font-size: 0.72rem;
-		line-height: 1.3;
+		line-height: 1.35;
 		color: var(--mpc-silkscreen-muted);
 		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
+		overflow-wrap: anywhere;
+	}
+
+.compat-pair {
+		display: inline-block;
+		margin-right: 0.9em;
+	}
+
+.compat-fw {
+		font-family: var(--font-sans);
+		font-size: 0.62rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
 	}
 
 .compat-note {
