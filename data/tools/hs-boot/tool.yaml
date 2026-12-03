@@ -27,3 +27,7 @@ compatible:
   - melodee-sample
   # Maker-reported (exit to bootloader returns to D.S.B): https://github.com/AlekseyMalykh/am-mod/releases/tag/r30d-beta3
   - am-mod
+note: Downloads on hold pending hardware verification and review. See henryskillz.com/dsb.
+downloads:
+  - label: Download status (on hold)
+    url: https://www.henryskillz.com/dsb
