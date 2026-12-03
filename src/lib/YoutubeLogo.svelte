@@ -5,4 +5,3 @@
 <style>
 	svg { display: inline-block; vertical-align: -0.125em; margin-right: 0.3em; flex-shrink: 0; }
 </style>
-
