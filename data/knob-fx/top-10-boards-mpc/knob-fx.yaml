@@ -1,0 +1,20 @@
+name: Top 10 Boards + B-50 + MasterSuite
+description: >-
+  Twelve free, open-source VST2 effects that run as Knob FX on the MPC Sample with firmware 1.4:
+  ten console-inspired mastering chains, the EaSkiB50Pre preamp and MasterSuite. Each effect has
+  three knob controls plus three SHIFT controls.
+repo: billbiggah-sudo/top-10-boards-mpc
+author: Fleet Warzone
+author_url: https://github.com/billbiggah-sudo
+tags:
+  - effects
+  - vst
+install: sd-card
+firmware: 1.4.0+ # README: "Effects also run on the MPC Sample as Knob FX (firmware v1.4.0+)"
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
+downloads:
+  - label: v1.0.0 (choose a plugin)
+    url: https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/tag/v1.0.0

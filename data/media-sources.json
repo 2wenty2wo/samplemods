@@ -1964,5 +1964,49 @@
       "source": "https://custommpc.com/mods/mpc-sample/",
       "note": "Captured by Sample Mods from the live CUSTOM MPC page for MPC Sample mods, apps and games on 2026-12-03. Browser viewport screenshot at 1280x960, lossless WebP."
     }
+  ],
+  "top-10-boards-mpc": [
+    {
+      "file": "screenshots/01-api-selected.webp",
+      "source": "https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/download/v1.0.0/api1608punch-1.0.0-mpc.zip",
+      "repo": "billbiggah-sudo/top-10-boards-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Api1608Punch selected in the Knob FX list from public release v1.0.0; only this pack and stock effects installed. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/02-api-controls.webp",
+      "source": "https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/download/v1.0.0/api1608punch-1.0.0-mpc.zip",
+      "repo": "billbiggah-sudo/top-10-boards-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Api1608Punch with knob controls adjusted from public release v1.0.0; only this pack and stock effects installed. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/03-api-shift.webp",
+      "source": "https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/download/v1.0.0/api1608punch-1.0.0-mpc.zip",
+      "repo": "billbiggah-sudo/top-10-boards-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Api1608Punch with SHIFT controls visible from public release v1.0.0; only this pack and stock effects installed. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/04-b50-controls.webp",
+      "source": "https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/download/v1.0.0/easkib50pre-1.0.0-mpc.zip",
+      "repo": "billbiggah-sudo/top-10-boards-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). EaSkiB50Pre with knob controls adjusted from public release v1.0.0; only this pack and stock effects installed. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/05-b50-shift.webp",
+      "source": "https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/download/v1.0.0/easkib50pre-1.0.0-mpc.zip",
+      "repo": "billbiggah-sudo/top-10-boards-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). EaSkiB50Pre with SHIFT controls visible from public release v1.0.0; only this pack and stock effects installed. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/06-mastersuite-controls.webp",
+      "source": "https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/download/v1.0.0/mastersuite-1.0.0-mpc.zip",
+      "repo": "billbiggah-sudo/top-10-boards-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). MasterSuite with knob controls adjusted from public release v1.0.0; only this pack and stock effects installed. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/07-mastersuite-shift.webp",
+      "source": "https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/download/v1.0.0/mastersuite-1.0.0-mpc.zip",
+      "repo": "billbiggah-sudo/top-10-boards-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). MasterSuite with SHIFT controls visible from public release v1.0.0; only this pack and stock effects installed. Lossless WebP, 320x240."
+    }
   ]
 }
