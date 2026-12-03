@@ -1957,5 +1957,12 @@
       "source": "https://drive.google.com/file/d/1WW4jayP9yzjS0Mcc_TVJFGEnJcedEeJN/view?usp=sharing",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). MultiFX 1.0.0 with SHIFT held, showing Rst Cut, Rst Dly and Rst Rev; lossless WebP, 320x240. Only MultiFX is installed alongside the stock effects."
     }
+  ],
+  "custommpc": [
+    {
+      "file": "screenshots/01-sample-view.webp",
+      "source": "https://custommpc.com/mods/mpc-sample/",
+      "note": "Captured by Sample Mods from the live CUSTOM MPC page for MPC Sample mods, apps and games on 2026-12-03. Browser viewport screenshot at 1280x960, lossless WebP."
+    }
   ]
 }

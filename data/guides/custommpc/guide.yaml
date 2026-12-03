@@ -1,0 +1,16 @@
+name: CUSTOM MPC
+description: >-
+  An MPC Sample directory of community mods, apps, plugins and games from independent publication
+  CUSTOM MPC, with firmware notes, project links, release updates and filters for type, platform
+  and price.
+author: CUSTOM MPC
+author_url: https://custommpc.com/about/
+tags:
+  - directory
+  - community
+  - reference
+install: none
+website: https://custommpc.com/mods/mpc-sample/
+source: closed
+runs_on: [browser, docs]
+audience: [musician, curious, developer]
