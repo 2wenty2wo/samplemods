@@ -13,7 +13,7 @@ Hold **SHIFT** and move the corresponding knob to reset its effect.
 ## Install
 
 1. Download the [plugin and installation guide](https://drive.google.com/file/d/1WW4jayP9yzjS0Mcc_TVJFGEnJcedEeJN/view?usp=sharing).
-2. In MIDI Config, enable **Dev Enhancements (Beta)** and **Custom Plug-In Support (Beta)**.
+2. Press **SHIFT + PAD 8** to open MIDI Config. Scroll down to **Dev Enhancements (Beta)**, enable it, then enable **Custom Plug-In Support**.
 3. Connect the MPC Sample to a PC or Mac over USB. Copy the inner `wookieehannes - VST - MultiFX` folder, containing `plugin.json` and `VST`, into the card's `VST2 Plugins` folder.
 4. Select **MultiFX** near the bottom of the Knob FX list.
 
