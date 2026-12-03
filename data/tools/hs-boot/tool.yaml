@@ -1,21 +1,26 @@
-name: HenrySkillz D.S.B Boot
+name: HS Boot
 description: >-
-  A boot menu for the MPC Sample. Keep Stock, stock with three HS effects, and other installed
-  systems on one SD card, then choose a setup with the encoder at startup.
-repo: Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit
-release_prefix: dsb-boot-
+  SD-card boot menu loader for the MPC Sample (loader only, no OS). Pick Stock or any
+  installed system at power-on; Records, SD Card, Classic and Carousel themes, custom covers,
+  and an Official D.S.B edition.
+repo: Holla-Back-Entertainment/hs-boot-loader
 author: Holla-Back-Entertainment
-website: https://www.henryskillz.com/dsb-guide
+website: https://www.henryskillz.com/dsb-guide#hs-boot-downloads
 price: free
+status: experimental
 tags:
   - boot-menu
   - launcher
 install: sd-card
-firmware: 1.3.0.12, 1.4.0.7 (fw1.4 plug-and-play card)
+# README firmware table: 1.3.0.12 → autorun/; 1.4.0.7 or 1.4.0.8 → autorun.sh + boot/ + os/.
+firmware: 1.3.0.12, 1.4.0.7, 1.4.0.8
 runs_on: [device]
 audience: [musician, player, developer]
+# Former catalog id; same product renamed after the loader moved to hs-boot-loader.
+redirect_from:
+  - dsb-boot
 # From https://www.henryskillz.com/dsb-guide#boot (Any OS section).
-# Hardware tested 18 Nov 2026 on firmware 1.3.0.12; menu images are emulator captures.
+# Hardware: 1.3 source lineage 19 Nov 2026; first 1.4 Sample run 26 Nov 2026; Classic/Carousel on 1.4.0.8.
 compatible:
   - henryskillz-mod-kit # same author; boots a SampQOL card with D.S.B installed
   - sampqol-os

@@ -184,8 +184,17 @@ try {
 	assert.match(validate().stderr, /sampleboot/, 'validate requires the PRIMARY_LAUNCHER entry');
 	write('tools/sampleboot/tool.yaml', 'name: SampleBoot\ndescription: Primary launcher\nauthor: pxcm\nwebsite: https://sampleboot.com/\ncompatible: [host]\n');
 	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\n');
-	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\n');
+	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [legacy-boot]\n');
 	assert.equal(validate().status, 0, 'requires must resolve across sections');
+	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [host]\n');
+	assert.match(validate().stderr, /redirect_from "host" collides with an existing entry id/);
+	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [other-boot]\n');
+	assert.match(validate().stderr, /redirect_from "other-boot" cannot be the entry id/);
+	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\nredirect_from: [legacy-boot]\n');
+	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [legacy-boot]\n');
+	assert.match(validate().stderr, /redirect_from "legacy-boot" already claimed/);
+	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\n');
+	assert.equal(validate().status, 0, 'unique redirect_from aliases must validate');
 	const externalRecord = 'name: External\ndescription: Independent project\nauthor: Maker\nwebsite: https://example.com/project\n';
 	write('mods/external/mod.yaml', externalRecord.replace('website: https://example.com/project\n', ''));
 	assert.match(validate().stderr, /website is required when repo is absent/);
@@ -321,7 +330,28 @@ try {
 		.replace("'$lib/server/details.json'", "'../src/lib/server/details.json' with { type: 'json' }")
 		.replace("'$lib/categories.js'", "'../src/lib/categories.js'");
 	fs.writeFileSync(path.join(fixture, 'scripts/detail-route.js'), route);
-	const { load } = await import(pathToFileURL(path.join(fixture, 'scripts/detail-route.js')).href);
+	const { load, entries: detailEntries } = await import(pathToFileURL(path.join(fixture, 'scripts/detail-route.js')).href);
+	assert.ok(
+		detailEntries().some((entry) => entry.section === 'tool' && entry.id === 'legacy-boot'),
+		'entries() must prerender redirect_from aliases under the canonical section'
+	);
+	assert.ok(
+		detailEntries().some((entry) => entry.section === 'mod' && entry.id === 'legacy-boot'),
+		'entries() must prerender redirect_from aliases under the legacy /mod/ path'
+	);
+	assert.deepEqual(load({ params: { section: 'tool', id: 'legacy-boot' } }), {
+		id: 'legacy-boot',
+		redirectTo: '/tool/other-boot/'
+	});
+	assert.deepEqual(load({ params: { section: 'mod', id: 'legacy-boot' } }), {
+		id: 'legacy-boot',
+		redirectTo: '/tool/other-boot/'
+	});
+	assert.throws(
+		() => load({ params: { section: 'game', id: 'legacy-boot' } }),
+		(error) => error.status === 404,
+		'redirect_from aliases must not resolve under unrelated sections'
+	);
 	const externalPage = load({ params: { section: 'mod', id: 'external' } });
 	assert.equal(externalPage.mod.source, 'closed');
 	assert.equal(externalPage.mod.stars, null);

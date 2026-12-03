@@ -76,6 +76,14 @@ properties:
       type: string
       description: >-
         Entry ids this project was forked or built from; it runs instead of them, unlike requires
+  redirect_from:
+    type: array
+    uniqueItems: true
+    minItems: 1
+    items:
+      type: string
+      pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      description: Former entry ids that should redirect to this entry
   compatible:
     type: array
     items:

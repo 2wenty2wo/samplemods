@@ -19,6 +19,8 @@ let entries;
 try { entries = readEntries(path.join(root, 'data')); }
 catch (error) { console.error(error.message); process.exit(1); }
 const ids = new Set(entries.map((entry) => entry.id));
+/** @type {Map<string, string>} alias → owning entry id */
+const redirectAliases = new Map();
 let failed = false;
 try { readCompat(path.join(root, 'data')); }
 catch (error) {
@@ -97,6 +99,20 @@ for (const { id, section, file, dir, record, media } of entries) {
 			console.error(`${file}: ${compatibleId === id ? 'cannot list itself as compatible' : `compatible unknown entry id "${compatibleId}"`}`);
 			failed = true;
 		}
+	}
+	for (const alias of record.redirect_from ?? []) {
+		if (alias === id || ids.has(alias)) {
+			console.error(`${file}: redirect_from "${alias}" ${alias === id ? 'cannot be the entry id' : 'collides with an existing entry id'}`);
+			failed = true;
+			continue;
+		}
+		const owner = redirectAliases.get(alias);
+		if (owner) {
+			console.error(`${file}: redirect_from "${alias}" already claimed by "${owner}"`);
+			failed = true;
+			continue;
+		}
+		redirectAliases.set(alias, id);
 	}
 	for (const versionId of Object.keys(record.compatible_versions ?? {})) {
 		if (!record.compatible?.includes(versionId)) {

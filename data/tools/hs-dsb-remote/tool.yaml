@@ -18,6 +18,6 @@ audience: [musician]
 price: free
 source: closed
 compatible:
-  - dsb-boot
+  - hs-boot
   - henryskillz-mod-kit
   - sampqol-os
