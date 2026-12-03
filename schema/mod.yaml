@@ -80,10 +80,13 @@ properties:
     type: array
     uniqueItems: true
     minItems: 1
+    description: >-
+      Former entry ids (any section) that should redirect here after a rename or
+      repo move; list one or more old slugs and update compatible/works-with refs
     items:
       type: string
       pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
-      description: Former entry ids that should redirect to this entry
+      description: Former catalog entry id (kebab-case directory name)
   compatible:
     type: array
     items:

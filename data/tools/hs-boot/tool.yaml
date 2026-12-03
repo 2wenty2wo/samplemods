@@ -16,9 +16,8 @@ install: sd-card
 firmware: 1.3.0.12, 1.4.0.7, 1.4.0.8
 runs_on: [device]
 audience: [musician, player, developer]
-# Former catalog id; same product renamed after the loader moved to hs-boot-loader.
-redirect_from:
-  - dsb-boot
+# Renamed from dsb-boot when the loader moved to hs-boot-loader.
+redirect_from: [dsb-boot]
 # From https://www.henryskillz.com/dsb-guide#boot (Any OS section).
 # Hardware: 1.3 source lineage 19 Nov 2026; first 1.4 Sample run 26 Nov 2026; Classic/Carousel on 1.4.0.8.
 compatible:
