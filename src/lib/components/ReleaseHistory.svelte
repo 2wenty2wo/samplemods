@@ -1,6 +1,6 @@
 <script>
 	import { formatCatalogDate } from '$lib/format-date.js';
-	import { releaseTimeline } from '$lib/release-timeline.js';
+	import { releaseTimeline, releaseHistoryTitle } from '$lib/release-timeline.js';
 	let { mod, history } = $props();
 	let hydrated = $state(false);
 	let expanded = $state(false);
@@ -11,10 +11,10 @@
 </script>
 
 {#snippet releaseContents(release)}
+	{@const title = releaseHistoryTitle(mod.name, release)}
 	<div class="history-identity">
-		<span class="screen-badge date history-tag">{release.tag}</span>
-		{#if release.name && release.name !== release.tag}<span class="history-name">{release.name}</span>{/if}
-		{#if release.prerelease}<span class="badge-status beta">Pre-release</span>{/if}
+		<span class="screen-badge date history-tag" title={release.tag}>{release.tag}</span>
+		<span class="history-name" {title}>{title}</span>
 	</div>
 	{#if formatCatalogDate(release.published_at)}
 		<time datetime={release.published_at}>{formatCatalogDate(release.published_at)}</time>
@@ -81,9 +81,9 @@
 	.history-row + .history-row { border-top: 1px solid var(--mpc-body-recess); }
 	.history-row a, .unlinked { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.7rem; padding: 0.6rem; color: var(--mpc-silkscreen); text-decoration: none; }
 	.history-row a:hover .history-name { text-decoration: underline; }
-	.history-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; min-width: 0; }
-	.history-tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-	.history-name { font: 700 0.82rem var(--font-display); overflow-wrap: anywhere; }
+	.history-identity { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
+	.history-tag { display: block; flex-shrink: 0; max-width: 50%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.history-name { min-width: 0; font: 700 0.82rem var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	time, .unknown-date { font: 0.68rem var(--font-mono); color: var(--mpc-silkscreen-muted); white-space: nowrap; }
 	.release-history.hydrated:not(.is-expanded) .history-list { display: none; }
 	@media (max-width: 480px) {

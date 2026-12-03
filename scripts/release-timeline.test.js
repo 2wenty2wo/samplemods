@@ -3,8 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildEntryReleaseHistories } from './release-history.js';
-import { releaseTimeline } from '../src/lib/release-timeline.js';
+import { releaseTimeline, releaseHistoryTitle } from '../src/lib/release-timeline.js';
 import { entryPath } from '../src/lib/categories.js';
+
+assert.equal(releaseHistoryTitle('MPC Simple', { name: 'MPC-Simple-1.0-Beta-14.zip', tag: 'beta14', label: '1.0 Beta 14' }), 'MPC Simple 1.0 Beta 14');
+assert.equal(releaseHistoryTitle('MPC Simple', { tag: '1.0 Beta 14' }), 'MPC Simple 1.0 Beta 14');
+assert.equal(releaseHistoryTitle('Example', { name: 'example-v2.tar.gz', tag: 'v2' }), 'Example v2');
+assert.equal(releaseHistoryTitle('Melodee', { name: 'Melodee 0.11.0', tag: 'v0.11.0' }), 'Melodee 0.11.0');
 
 const entries = [
 	{ id: 'one', repo: 'Maker/Shared', release_prefix: 'v' },
