@@ -28,7 +28,7 @@ const catalogFixture = [
 	{ id: 'tape-workshop', name: 'Tape Workshop', added: '2026-11-20T22:00:00Z' },
 	{ id: 'sampleseq3000', name: 'SampleSeq3000', added: '2026-11-20T21:04:56+11:00' },
 	{ id: 'padhead', name: 'Padhead', added: '2026-11-20T19:23:59+11:00' },
-	{ id: 'dsb-boot', name: 'HenrySkillz D.S.B Boot', added: '2026-11-19T15:36:21+11:00' },
+	{ id: 'hs-boot', name: 'HS Boot', added: '2026-11-19T15:36:21+11:00' },
 	{ id: 'vigobeatz-stems-grid64', name: 'VigoBeatz Stems + Grid64', added: '2026-11-19T07:24:41+11:00' },
 	{ id: 'mpc-sample-engine-ports', name: 'MPC Sample Engine Ports', added: '2026-11-17T21:20:49+11:00' },
 	{ id: 'le-resampler', name: 'Le Resampler', added: '2026-11-17T21:20:44+11:00' },
@@ -42,7 +42,7 @@ assert.deepEqual(
 		'tape-workshop',
 		'sampleseq3000',
 		'padhead',
-		'dsb-boot',
+		'hs-boot',
 		'vigobeatz-stems-grid64'
 	],
 	'keeps entries also present in Latest releases strip when among newest, sorts by added timestamp, and caps at limit'

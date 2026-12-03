@@ -5,18 +5,26 @@ import { SECTION_SINGULAR, sectionSingular, entryPath } from '$lib/categories.js
 
 const VALID_SINGULARS = new Set(Object.values(SECTION_SINGULAR));
 
+/** @param {string | undefined} sectionSingularName @param {string} id */
+function pushEntryPaths(list, sectionSingularName, id) {
+	list.push({ section: sectionSingularName, id });
+	if (sectionSingularName !== 'mod') {
+		list.push({ section: 'mod', id });
+	}
+	// Legacy /plugin/<id>/ URLs after Knob FX split out of Plugins
+	if (sectionSingularName === 'knob-fx') {
+		list.push({ section: 'plugin', id });
+	}
+}
+
 export function entries() {
 	/** @type {Array<{ section: string, id: string }>} */
 	const list = [];
 	for (const m of mods) {
 		const sing = sectionSingular(m.section);
-		list.push({ section: sing, id: m.id });
-		if (sing !== 'mod') {
-			list.push({ section: 'mod', id: m.id });
-		}
-		// Legacy /plugin/<id>/ URLs after Knob FX split out of Plugins
-		if (sing === 'knob-fx') {
-			list.push({ section: 'plugin', id: m.id });
+		pushEntryPaths(list, sing, m.id);
+		for (const alias of m.redirect_from ?? []) {
+			pushEntryPaths(list, sing, alias);
 		}
 	}
 	return list;
@@ -27,14 +35,19 @@ export function load({ params }) {
 	if (!VALID_SINGULARS.has(params.section)) {
 		throw error(404, `Section "${params.section}" not found`);
 	}
-	const summary = mods.find((m) => m.id === params.id);
+	const summary = mods.find((m) => m.id === params.id)
+		?? mods.find((m) => m.redirect_from?.includes(params.id));
 	if (!summary) {
 		throw error(404, `Entry "${params.id}" not found`);
 	}
+	const isAlias = summary.id !== params.id;
 	const canonicalSection = sectionSingular(summary.section);
 	const canonicalPath = entryPath(summary);
 
 	if (params.section === canonicalSection) {
+		if (isAlias) {
+			return { id: params.id, redirectTo: canonicalPath };
+		}
 		const mod = { ...summary, ...details[summary.id] };
 		const relatedIds = new Set([
 			...(mod.requires ?? []),
@@ -52,10 +65,10 @@ export function load({ params }) {
 		return { mod, mods: related, redirectTo: null, canonicalPath };
 	}
 	if (params.section === 'mod' && canonicalSection !== 'mod') {
-		return { id: summary.id, redirectTo: canonicalPath };
+		return { id: params.id, redirectTo: canonicalPath };
 	}
 	if (params.section === 'plugin' && canonicalSection === 'knob-fx') {
-		return { id: summary.id, redirectTo: canonicalPath };
+		return { id: params.id, redirectTo: canonicalPath };
 	}
 	throw error(404, `Entry "${params.id}" not found in /${params.section}/`);
 }

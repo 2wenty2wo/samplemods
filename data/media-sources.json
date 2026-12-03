@@ -195,7 +195,7 @@
       "repo": "jacob-sabella/mpc-addin-sample-draw-handler"
     }
   ],
-  "dsb-boot": [
+  "hs-boot": [
     {
       "file": "screenshots/01-records-theme.webp",
       "source": "https://www.henryskillz.com/img/dsb/boot-records.png",
