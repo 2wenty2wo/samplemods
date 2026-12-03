@@ -1,0 +1,8 @@
+name: Verbal Sample 0.2.2
+description: A Mic-controlled Synth for the Melodee-Mod (MPC Sample).
+repo: MartialsArt82/verbal-sample
+author: MartialsArt82
+runs_on:
+  - device
+audience:
+  - musician
