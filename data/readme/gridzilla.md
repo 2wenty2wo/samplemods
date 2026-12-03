@@ -13,6 +13,10 @@
 
 The two builds have separate downloads and installation instructions. The firmware 1.4 build includes automatic startup.
 
+[See the new Mixer, Arranger, and Articulation demo screens](https://zootedandrebooted.github.io/GRIDZILLA/#latest-screens) · [Illustrated 1.4 Mixer guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md)
+
+The new demo screens show a hardware-tested build, not the current public 1.4 ZIP.
+
 ---
 
 # GRIDZILLA for firmware 1.3

@@ -1,7 +1,9 @@
 <h1 align="center">hdslaveOS</h1>
 
+> **Work in progress.**
+
 <p align="center"><strong>A techno OS for the Akai MPC Sample</strong><br>
-Drum machines, acid bass and kick synths with their own screens, on a 16-track groovebox OS built on <a href="https://github.com/keremimo/melodee-sample">Melodee</a> by Kerem Kiliç (Ellic Studio). Currently on Melodee v0.10.4.</p>
+Drum machines, acid bass and kick synths with their own screens, on a 16-track groovebox OS built on <a href="https://github.com/keremimo/melodee-sample">Melodee</a> by Kerem Kiliç (Ellic Studio). Currently on Melodee v0.11.0.</p>
 
 <p align="center">
   <a href="https://github.com/hdslave/hdslaveOS/releases/latest"><b>Download</b></a> ·
@@ -100,7 +102,7 @@ Melodee's official `melodee.screen/1` extension.
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/hdslave/hdslave-Reverie-Synth"><img src="docs/images/plugins/reverie.gif" alt="Reverie chord and pad synth interface on hdslaveOS" width="320"></a><br>
-      <b><a href="https://github.com/hdslave/hdslave-Reverie-Synth">Reverie</a></b> — pad and chord synth: the pads play chord progressions
+      <b><a href="https://github.com/hdslave/hdslave-Reverie-Synth">Reverie</a></b> — pad and chord synth. The pads play chord progressions. <a href="https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.7">Reverie 0.6.7</a>
     </td>
   </tr>
   <tr>
@@ -288,9 +290,10 @@ Melodee 0.9 does. Projects from earlier versions load with their timing
 kept, but a project saved in 0.9.1 plays ten times too slow in hdslaveOS
 0.8.3 and earlier. Back up `Melodee/Projects` before you update.
 
-On firmware 1.4, Screen Mirror is not available and hdslaveOS runs at
-44.1 kHz only: the firmware no longer lets apps load their own kernel
-drivers, and its audio driver takes 44.1 kHz alone.
+On firmware 1.4, hdslaveOS runs at 44.1 kHz only, and Screen Mirror sends
+the screen over the USB-C network instead of as a camera (open
+melodee.local/mirror in a browser): the firmware no longer lets apps load
+their own kernel drivers, and its audio driver takes 44.1 kHz alone.
 
 The [quickstart](docs/QUICKSTART.md) has the full steps, with screenshots.
 
@@ -310,7 +313,7 @@ plug-in picker shows them dimmed, with the reason.
 
 The latest complete installer and the standalone collection contain the same
 eleven MPC plug-ins. The included `MPC-PLUGINS.tsv` lists the exact source
-revisions and file hashes. [Complete installer](https://github.com/hdslave/hdslaveOS/releases/latest) · [11-plug-in collection](https://github.com/hdslave/hdslave-MPCSample-Synths-and-Drum-Machines/releases/latest)
+revisions and file hashes. [Complete installer](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Reverie-0.6.7-unsigned.zip) · [11-plug-in collection](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Reverie-0.6.7.zip)
 
 The installer includes **hdslave Slink 0.9.0**. Select Slink and open **Stage → Panel** to see its silver panel. [Standalone MPC download](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.0) · [Slink 0.9.11 for freesp16, macOS and Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.11)
 Keep the supplied `hdslave TB-MPC-3-P-0.clap` filename for saved projects.
@@ -353,8 +356,8 @@ and package (`release.sh` itself makes Melodee's
 signed releases and needs its author's key):
 
 ```sh
-MELODEE_VERSION=v0.10.0-hdslave.1 ./build.sh
-python3 tools/package_unsigned.py v0.10.0-hdslave.1
+MELODEE_VERSION=v0.11.0-hdslave.1 ./build.sh
+python3 tools/package_unsigned.py v0.11.0-hdslave.1
 ```
 
 This writes `dist/hdslaveOS-MPC-Sample-<version>-unsigned.zip`.
