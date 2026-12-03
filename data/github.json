@@ -384,6 +384,54 @@
     ],
     "archived": false
   },
+  "Holla-Back-Entertainment/hs-mpc-free": {
+    "full_name": "Holla-Back-Entertainment/hs-mpc-free",
+    "database_id": 1479985597,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-03T03:12:13Z",
+    "last_commit_at": "2026-12-03T03:12:12Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Eight free Henry Skillz effects for the Akai MPC (OS 3.10.1+), built with the official plugin SDK. MIT.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "hs-squash-vst-v1.0.0",
+      "published_at": "2026-12-02T20:42:48Z"
+    },
+    "releases": [
+      {
+        "tag": "hs-squash-vst-v1.0.0",
+        "name": "HS Squash 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-02T20:42:48Z",
+        "html_url": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-squash-vst-v1.0.0",
+        "body": "HS Squash 1.0.0 for the Akai MPC Sample on firmware 1.4 (plugins are a 1.4 feature). MIT licensed. What it shows on screen depends on what the unit is running. Back up your device before installing.",
+        "truncated": false
+      },
+      {
+        "tag": "hs-tube-strip-vst-v1.0.0",
+        "name": "HS Tube Strip 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-01T23:35:07Z",
+        "html_url": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-tube-strip-vst-v1.0.0",
+        "body": "HS Tube Strip 1.0.0 for the Akai MPC Sample on firmware 1.4 (plugins are a 1.4 feature). MIT licensed. What it shows on screen depends on what the unit is running. Back up your device before installing.",
+        "truncated": false
+      },
+      {
+        "tag": "hs-talkbox-vst-v1.0.0",
+        "name": "HS Talkbox 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-01T23:35:18Z",
+        "html_url": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-talkbox-vst-v1.0.0",
+        "body": "HS Talkbox 1.0.0 for the Akai MPC Sample on firmware 1.4 (plugins are a 1.4 feature). MIT licensed. What it shows on screen depends on what the unit is running. Back up your device before installing.",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
@@ -427,6 +475,51 @@
         "published_at": "2026-11-30T01:16:08Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0L",
         "body": "## LA Version 2.0L\n\n- **No more noise when sampling through USB.** The computer's audio is now read with a 16-tap windowed sinc as the two clocks drift apart (it was read linearly, which put noise in the high end: -17 dB at 9 kHz, now -78 dB). The same reader is used for USB Audio Out and USB Indiv Outs.\n- **A loaded program plays on the current track.** Loading a program (600 S, MPC 1000/2500 or 2000XL) into another program slot now sets the current DRUM track and the pads to it; the track kept playing the program it had.\n- **Imported attack and decay.** MPC 1000/2500 and 2000XL programs had their attack and decay converted 10 times too long (up to 30 s), so Note On pads rang on after release. 0-100 now converts to 0-3 s, and back the same way when saving.\n- **Track names.** A named track shows its name on Main and Track Mute before anything is recorded on it (it showed \"(unused)\").\n- Manual updated.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "MartialsArt82/verbal-sample": {
+    "full_name": "MartialsArt82/verbal-sample",
+    "database_id": 1480461825,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-02T23:02:57Z",
+    "last_commit_at": "2026-12-02T23:00:43Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A Mic-controlled Synth for the Melodee-Mod (MPC Sample)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [
+      {
+        "tag": "v0.2.2",
+        "name": "Verbal Sample 0.2.2 — Melodee 0.11.0 test build",
+        "prerelease": true,
+        "published_at": "2026-12-02T23:02:57Z",
+        "html_url": "https://github.com/MartialsArt82/verbal-sample/releases/tag/v0.2.2",
+        "body": "# Verbal Sample 0.2.2 — zero-input instrument crash fix\n\nVerbal by Paul Weigl, for Melodee by Kerem Kiliç (Ellic Studio).\n\nFixes the crash while loading/starting Verbal Instrument: the zero-input synth adapter incorrectly inspected a second audio input pointer. Melodee may supply a one-slot dummy input table for an instrument with zero inputs; reading beyond it caused the reported SIGSEGV. The instrument now never reads audio input pointers. The two-input effect retains its normal audio path.\n\nA guarded-memory regression test reproduces the old crash and passes with this correction, alongside MIDI/DSP/state/UI tests. IDs `VbSi`/`VbSm`, 31 parameter positions and project state remain compatible. All native UI, mixer, oscillator and Grid features are retained.\n\n**Firmware 1.4 is not required for this fix.** The integration continues to target MPC Sample base firmware 1.3.0.12 as well as supported 1.4 builds.\n\nFor an existing integrated v0.11.0-verbal.2 setup, shut down and replace the `Verbal Instrument` folder under `Melodee/Plugins/` with the one from this ZIP. A complete matching [Melodee SD package](https://github.com/MartialsArt82/melodee-sample/releases/tag/v0.11.0-verbal.3) is also supplied. Installing these plugins alone does not add automatic Grid recording to unmodified Melodee.\n\nAutomated native/ARM64 verification does not substitute for checking the correction on the user's physical unit. Keep your working card backup. No firmware flash, SSH or root commands are involved.\n\n[Support development on Ko-fi](https://ko-fi.com/paulweigl/tip)\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.2.1",
+        "name": "Verbal Sample 0.2.1 — Melodee 0.11.0 test build",
+        "prerelease": true,
+        "published_at": "2026-12-02T16:16:37Z",
+        "html_url": "https://github.com/MartialsArt82/verbal-sample/releases/tag/v0.2.1",
+        "body": "# Verbal Sample 0.2.1 — native Melodee integration UI\n\nVerbal by Paul Weigl, for Melodee by Kerem Kiliç (Ellic Studio).\n\n- Negotiates native Melodee parameter controls in the integration fork through an optional host capability. Older hosts retain the compatibility screen.\n- Eight-octave compatibility keyboard and removal of the extra outside pot markers.\n- Clear percentage levels and Express units. Instrument Express now scales MIDI velocity amplitude; the neutral default keeps the previous sound.\n- Existing VbSi/VbSm identities, 31 parameter slots and state chunks remain compatible.\n\nFor direct **Voice2MIDI** track creation, independent voice/synth monitoring and automatic Grid recording, use the [complete integrated Melodee SD package](https://github.com/MartialsArt82/melodee-sample/releases/tag/v0.11.0-verbal.2), with the illustrated handbook. Installing these plugins alone does not add host recording APIs to unmodified Melodee 0.11.0. Compatibility screenshots in this plugin package show the older-host fallback; integrated Melodee uses its native renderer.\n\nExperimental hardware-test build. Keep your working card backup. No SSH/root installer is included.\n\n[Support development on Ko-fi](https://ko-fi.com/paulweigl/tip)\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.2.0",
+        "name": "Verbal Sample 0.2.0 — Melodee 0.11.0 test build",
+        "prerelease": true,
+        "published_at": "2026-12-02T13:45:47Z",
+        "html_url": "https://github.com/MartialsArt82/verbal-sample/releases/tag/v0.2.0",
+        "body": "# Verbal Sample 0.2.0 — instrument and effect\n\nAdds **Verbal Instrument**, a MIDI-playable ARM64 synth for Melodee Plugin tracks, alongside the existing microphone effect. Both share the two-oscillator synth engine. The instrument has a separate VbSi identity, 16 synth voices and four native display pages.\n\nFor microphone recording directly into a pattern, use the matching custom Melodee Verbal integration build. This feature belongs to the host; installing these plugins alone on unchanged Melodee 0.11.0 does not enable it. See the instrument guide in the ZIP and the linked Melodee integration branch.\n\nNative DSP/ABI and instrument MIDI tests pass. Hardware validation of the instrument and integrated host workflow remains pending. Existing effect VbSm projects and parameter positions are retained. The original Live III Verbal is unchanged.\n\nExtract the ZIP and copy the Verbal Instrument / Verbal Sample folders into Melodee/Plugins. Load the instrument on a Plugin track; load the effect only in an FX chain.\n\nMelodee is the work of **Kerem Kiliç (Ellic Studio)**.\n\n[Support development on Ko-fi](https://ko-fi.com/paulweigl/tip)\n",
         "truncated": false
       }
     ],
@@ -2729,7 +2822,7 @@
     "pushed_at": "2026-11-30T17:50:18Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
     "contributors": 1,
-    "open_issues": 16,
+    "open_issues": 18,
     "license": null,
     "description": "MPC SXL Releases",
     "default_branch": "main",
@@ -3222,7 +3315,7 @@
     "database_id": 1383422545,
     "stars": 231,
     "forks": 125,
-    "pushed_at": "2026-12-03T04:37:33Z",
+    "pushed_at": "2026-12-03T06:36:55Z",
     "last_commit_at": "2026-12-03T04:37:31Z",
     "contributors": 100,
     "open_issues": 15,
