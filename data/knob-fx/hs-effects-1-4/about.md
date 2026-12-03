@@ -7,9 +7,8 @@ with its own faceplate.
 
 ## Install
 
-1. Download
-   [HS-Effects-for-MPC-Sample-1.4.zip](https://www.henryskillz.com/downloads/HS-Effects-for-MPC-Sample-1.4.zip)
-   from the [build log](https://www.henryskillz.com/mpc-sample).
+1. The ZIP is temporarily withheld pending distribution review. Check
+   [download status](https://www.henryskillz.com/mpc-sample) before preparing a card.
 2. Unzip and copy the `VST2 Plugins` folder to the top level of the SD card
    (merge if one already exists; do not rename folders inside it).
 3. On the Sample, if Preferences shows Enhancements (Beta), turn on external

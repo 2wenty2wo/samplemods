@@ -23,3 +23,7 @@ source: open
 compatible:
   - hs-boot
   - henryskillz-mod-kit
+note: Downloads on hold pending hardware verification and review. See henryskillz.com/dsb.
+downloads:
+  - label: Download status (on hold)
+    url: https://www.henryskillz.com/dsb
