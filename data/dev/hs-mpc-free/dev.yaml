@@ -1,0 +1,13 @@
+name: Henry Skillz free MPC plugins
+description: >-
+  Eight free Henry Skillz effects for the Akai MPC (OS 3.10.1+), built with the official plugin SDK.
+  MIT.
+repo: Holla-Back-Entertainment/hs-mpc-free
+author: Holla-Back-Entertainment
+runs_on:
+  - device
+audience:
+  - developer
+tags:
+  - audio-effects
+  - vst2
