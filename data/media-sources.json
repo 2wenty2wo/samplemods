@@ -1940,5 +1940,22 @@
       "repo": "MartialsArt82/verbal-sample",
       "note": "Maker public v0.2.2 preview, rendered by the actual native plugin screen callback (see release validation report); lossless WebP at original 320x218; source archive SHA256 d3b0d350a459c1be72e5550c0fb1fe1b8f6b24ce3f283c1c65542faf3919f214"
     }
+  ],
+  "wookieehannes-multifx": [
+    {
+      "file": "screenshots/01-selected.webp",
+      "source": "https://drive.google.com/file/d/1WW4jayP9yzjS0Mcc_TVJFGEnJcedEeJN/view?usp=sharing",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). MultiFX 1.0.0 selected in the stock Knob FX list; lossless WebP, 320x240. Only MultiFX is installed alongside the stock effects."
+    },
+    {
+      "file": "screenshots/02-controls.webp",
+      "source": "https://drive.google.com/file/d/1WW4jayP9yzjS0Mcc_TVJFGEnJcedEeJN/view?usp=sharing",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). MultiFX 1.0.0 with Cutoff, Delay and Reverb knobs adjusted; lossless WebP, 320x240. Only MultiFX is installed alongside the stock effects."
+    },
+    {
+      "file": "screenshots/03-shift-reset-controls.webp",
+      "source": "https://drive.google.com/file/d/1WW4jayP9yzjS0Mcc_TVJFGEnJcedEeJN/view?usp=sharing",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). MultiFX 1.0.0 with SHIFT held, showing Rst Cut, Rst Dly and Rst Rev; lossless WebP, 320x240. Only MultiFX is installed alongside the stock effects."
+    }
   ]
 }

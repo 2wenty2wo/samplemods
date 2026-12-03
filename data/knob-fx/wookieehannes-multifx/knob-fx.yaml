@@ -1,0 +1,21 @@
+name: MultiFX
+description: >-
+  A free Knob FX for the MPC Sample on firmware 1.4, combining a low-pass filter, beat repeat,
+  high-pass filter, reverb and shimmer across three knobs. Hold SHIFT and move a knob to reset it.
+author: wookieehannes
+author_url: https://www.reddit.com/user/wookieehannes/
+website: https://www.reddit.com/r/mpcsample/comments/1yb7i6z/free_multifx_lp_filter_beat_repeat_hp_filter/
+version: "1.0.0" # plugin.json; version.xml lists 1.0.0.0.
+status: experimental # readme.txt: "Use at own risk!"
+tags:
+  - effects
+  - vst
+install: sd-card
+firmware: "1.4" # readme.txt: "MultiFX for firmware version 1.4"
+runs_on: [device]
+audience: [musician]
+price: free
+source: closed # plugin.json says MIT, but only binaries and UI assets are shared.
+downloads:
+  - label: MultiFX 1.0.0 (plugin and guide)
+    url: https://drive.google.com/file/d/1WW4jayP9yzjS0Mcc_TVJFGEnJcedEeJN/view?usp=sharing
