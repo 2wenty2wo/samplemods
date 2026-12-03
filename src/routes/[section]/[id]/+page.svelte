@@ -68,16 +68,34 @@
 	const isLongReadme = $derived(readmeFold.tail.length > 0);
 	const readmeHeadHtml = $derived(readmeFold.head);
 	const readmeTailHtml = $derived(readmeFold.tail);
-	// Skip entries already shown via Requires / Required by / Based on / Builds based on this.
-	const compatibleIds = $derived(
+	/** Boot menus / launchers — not companion tools that only list this entry as compatible. */
+	function isBootLauncher(entry) {
+		const tags = entry?.tags ?? [];
+		return tags.includes('boot-menu') || tags.includes('launcher');
+	}
+
+	// Skip entries already shown via Requires / Required by / Based on / OSes built on it.
+	const outgoingCompatibleIds = $derived(
 		(mod.compatible ?? []).filter(
 			(id) => !(mod.required_by ?? []).includes(id) && !(mod.derived ?? []).includes(id)
 		)
 	);
-	const launcherIds = $derived(
+	// Entries that list this one as compatible (launchers + companions).
+	const reverseCompatibleIds = $derived(
 		(mod.launchers ?? []).filter(
 			(id) => !(mod.requires ?? []).includes(id) && !(mod.based_on ?? []).includes(id)
 		)
+	);
+	// "Boots from": reverse-compatible boot menus only.
+	const launcherIds = $derived(
+		reverseCompatibleIds.filter((id) => isBootLauncher(byId[id]))
+	);
+	// "Works with": outgoing links plus non-launcher reverse companions (e.g. HS-DSB Remote).
+	const compatibleIds = $derived(
+		[
+			...outgoingCompatibleIds,
+			...reverseCompatibleIds.filter((id) => !isBootLauncher(byId[id]))
+		].filter((id, index, all) => all.indexOf(id) === index)
 	);
 
 	let readmeExpanded = $state(false);
