@@ -22,7 +22,7 @@ One machine. Zero explaining yourself to IT.
 
 ---
 
-<p align="center"><img src="docs/casio-mpc-sample-meme.webp" width="520" alt="Corporate needs you to find the difference between a Casio calculator and an MPC Sample running MPC Calculator. They're the same picture."></p>
+https://github.com/user-attachments/assets/a93407f9-a28c-4dbc-a0af-4f5560361fe8
 
 ## 📺 Has this ever happened to you?
 

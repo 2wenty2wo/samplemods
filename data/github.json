@@ -4,8 +4,8 @@
     "database_id": 1476750250,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-01T14:17:25Z",
-    "last_commit_at": "2026-12-01T14:16:43Z",
+    "pushed_at": "2026-12-03T10:44:57Z",
+    "last_commit_at": "2026-12-03T10:44:57Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -1959,8 +1959,8 @@
     "database_id": 1467117816,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-03T00:44:38Z",
-    "last_commit_at": "2026-12-03T00:42:14Z",
+    "pushed_at": "2026-12-03T10:26:17Z",
+    "last_commit_at": "2026-12-03T10:24:53Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1968,10 +1968,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.6.7",
-      "published_at": "2026-12-03T00:35:46Z"
+      "tag": "v0.6.8",
+      "published_at": "2026-12-03T10:27:10Z"
     },
     "releases": [
+      {
+        "tag": "v0.6.8",
+        "name": "Reverie 0.6.8 · MPC Sample, SP-16, macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-03T10:27:10Z",
+        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8",
+        "body": "Reverie spends less time rendering dense chords while keeping 24 voices, both oscillators’ four-way unison, the factory sounds and the existing editors. Saved projects keep their plug-in, parameter and preset IDs.\n\n| Platform | Version | Download |\n| --- | --- | --- |\n| MPC Sample | 0.6.8 | [MPC plug-in](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.6.8-MPC-Sample.zip) |\n| SP-16 | 0.4.4-sp16.23 | [SP-16 plug-in](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.4.4-sp16.23-SP-16.zip) |\n| macOS 11 or later, Apple Silicon and Intel | 0.3.11 | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.3.11-macOS-universal.zip) |\n| Windows x64 | 0.3.11 | [CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.3.11-Windows-x64.zip) |\n\nExtract the MPC ZIP at the root of the MPC’s SD card or the SP-16 ZIP at the root of the stick used by hdslaveOS-SP16. Each desktop archive includes both plug-in formats and four optional VST3 pad presets. The Mac bundles are ad-hoc signed and unnotarized. [Desktop installation guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/mac-clap/README.md#download-and-install) · [SHA-256 checksums](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/SHA256SUMS.txt)\n\n### Performance\n\nCompared with the previous releases, the sustained 24-voice test with both oscillators at four-way unison, LP24 filtering and wet effects gave these results.\n\n| Target | Previous | This release | Measurement |\n| --- | ---: | ---: | --- |\n| SP-16 | 474,234 | 442,429 | Mean guest instructions per 64-frame callback, Cortex-A9 QEMU |\n| MPC Sample | 780,740 | 773,230 | Mean guest instructions per 128-frame callback, Cortex-A55 QEMU |\n| Apple Silicon Mac | 39.64 µs | 38.48 µs | Time per 128-frame callback |\n| Intel Mac build under Rosetta | 61.53 µs | 51.23 µs | Time per 128-frame callback |\n| Windows x64 build under CrossOver | 87.89 µs | 72.81 µs | Time per 128-frame callback |\n\nOn SP-16, replacing five chords on the same sample reduced the peak callback from 653,595 to 620,535 instructions. On Rosetta, a single default chord averaged 16.21 µs per callback, down from 17.37 µs. Desktop figures are the median of eight interleaved runs per build. Physical MPC and SP-16 underrun rates and native Windows and Intel Mac DAW timings remain unmeasured. [SP-16 benchmark](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.23/docs/sp16-software-map.md#further-reductions-against-sp1622) · [MPC benchmark](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/README.md#cost)\n\n### Compatibility checks\n\nThe SP-16 build matched all 74 reference audio fingerprints, ten panel captures and 240 animated frames with their redraw regions. The existing modulation-phase advisory after wake remains. The MPC audio, screen and state checks passed. On desktop, all 25 factory sounds matched the previous release at 44.1, 48 and 96 kHz, and the macOS and Windows VST3 builds each passed 537 Steinberg validator checks.\n\nThe archives include the hdslave Plug-in License and platform-specific third-party notices. Melodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). VST is a registered trademark of Steinberg Media Technologies GmbH. [Plug-in license](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/LICENSE.txt)\n",
+        "truncated": false
+      },
       {
         "tag": "v0.6.7",
         "name": "Reverie 0.6.7 · MPC Sample, SP-16, macOS and Windows",
@@ -1982,21 +1991,12 @@
         "truncated": false
       },
       {
-        "tag": "sp16-v0.4.4-sp16.22",
-        "name": "Reverie 0.4.4-sp16.22 (SP-16)",
+        "tag": "sp16-v0.4.4-sp16.23",
+        "name": "Reverie 0.4.4-sp16.23 (SP-16)",
         "prerelease": false,
-        "published_at": "2026-12-03T00:44:18Z",
-        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.22",
-        "body": "Reverie 0.4.4-sp16.22 tracks separate CLAP note IDs when overlapping strikes use the same pad. Either strike can be released or choked while the other remains held. The editor requests its first redraw when it opens.\n\nExtract the ZIP at the USB stick root. The plug-in is `Plugins/Reverie.clap`. The manual, software map and licences are in `PluginDocs/hdslave Reverie-docs/`.\n\nThe ARM build matched all 74 stereo audio fingerprints from sp16.21. The SP-16 screen and host tests passed. The sp16plugins 0.2 checker reported 42 passes, zero failures and the existing, permitted modulation-phase advisory after waking. The ZIP passed the layout check. Physical SP-16 testing is pending.\n",
-        "truncated": false
-      },
-      {
-        "tag": "sp16-v0.4.4-sp16.21",
-        "name": "Reverie 0.4.4-sp16.21 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-03T00:23:07Z",
-        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.21",
-        "body": "Reverie uses less audio-thread time when chords overlap, voices are stolen, or automation splits a block into short spans. The SP-16 build retains 24 voices, the existing preset and project formats, and the six-encoder panel.\n\n| Workload | sp16.20 | sp16.21 | Reduction |\n|---|---:|---:|---:|\n| 24 sustained voices, dual four-way unison, LP24 and wet effects, mean | 803,805 | 471,828 | 41.3% |\n| Five chords replaced on the same sample, peak | 1,104,126 | 651,682 | 41.0% |\n| One automation event per sample, peak | 1,544,835 | 994,526 | 35.6% |\n\nMeasurements are guest instructions per 64-frame callback at 44.1 kHz under Cortex-A9 QEMU. Physical SP-16 underrun rates still need a hardware comparison. See the [software map and reproducible benchmark](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.21/docs/sp16-software-map.md).\n\nThe published sp16.20 binary and this build matched on all 74 stereo audio fingerprints, ten screenshots and 240 animated frames. SP-16 conformance checks passed, with the same permitted free-running modulation warning on sleep/wake as sp16.20. A clean source build reproduced the packaged CLAP byte for byte.\n\nExtract the ZIP at the root of the USB stick. The instrument is `Plugins/Reverie.clap`. Its manual, software map and licenses are in `PluginDocs/Reverie-docs/`. The attached `SHA256SUMS.txt` covers the ZIP.\n",
+        "published_at": "2026-12-03T10:27:08Z",
+        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.23",
+        "body": "This release reduces the ARM work needed for oscillators, Motion modulation and reverb. Compared with sp16.22, the 24-voice scene used 6.7% fewer instructions per 64-frame callback and the peak when replacing five chords fell by 5.1%. Mean and peak counts fell in all twelve Cortex-A9 QEMU scenes. Physical SP-16 playback is still needed to measure underruns.\n\nThe ARM plug-in matched all 74 reference audio fingerprints, ten panel captures and 240 animated frames, including the redraw regions. Reverb tails were checked with both subnormal modes. The unit specification checker passed with the existing modulation-phase advisory after wake.\n\nExtract the ZIP at the root of your hdslaveOS-SP16 USB stick. The plug-in is `Plugins/Reverie.clap`. Its manual and licenses are under `PluginDocs/hdslave Reverie-docs/`. [SP-16 ZIP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/sp16-v0.4.4-sp16.23/Reverie-0.4.4-sp16.23-SP-16.zip) · [SHA-256 checksum](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/sp16-v0.4.4-sp16.23/SHA256SUMS.txt) · [Performance and compatibility tests](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.23/docs/sp16-software-map.md#further-reductions-against-sp1622)\n",
         "truncated": false
       }
     ],
@@ -2007,8 +2007,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-03T04:21:10Z",
-    "last_commit_at": "2026-12-03T04:19:38Z",
+    "pushed_at": "2026-12-03T10:37:58Z",
+    "last_commit_at": "2026-12-03T10:36:05Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2016,10 +2016,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.9.14",
-      "published_at": "2026-11-29T03:34:06Z"
+      "tag": "v0.9.21",
+      "published_at": "2026-12-03T10:54:21Z"
     },
     "releases": [
+      {
+        "tag": "v0.9.21",
+        "name": "Slink 0.9.21 for MPC Sample, SP-16, macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-03T10:54:21Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21",
+        "body": "Slink 0.9.21 brings per-seed step editing to MPC Sample, hdslaveOS-SP16, macOS and Windows. Change a note, gate, accent or slide, then switch seeds. A fresh seed starts with its generated pattern. Returning to an edited seed restores its changes, including after the project is reopened.\n\n### Choose your download\n\n| Edition | Package |\n| --- | --- |\n| MPC Sample with hdslaveOS or Melodee | [MPC Sample CLAP and panel](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-MPC-Sample.zip) |\n| SP-16 with hdslaveOS-SP16 | [SP-16 CLAP and panel](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-SP-16.zip) |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-Windows-x64.zip) |\n\n### Editing and performance\n\n- **SP-16.** On Perform, turn SELECT to browse steps, tap or press to select one, then turn to edit its pitch. On Pattern, tap a step and use the bottom encoders for pitch, gate, accent and slide. Press SELECT to audition while stopped. Quick edits across seeds are preserved, including a pitch change immediately after Seed Back. A project recall ends a held step drag.\n- **MPC Sample.** From Pattern in Stage → PANEL, press Minus to reach Step Edit. Browse and audition steps, edit the selected note and switches, and choose independent pitch and cutoff LFO waveforms. Existing pad banks retain their octave behavior.\n- **macOS and Windows.** The Perform pads control cutoff and resonance, and envelope modulation and decay. Both LFOs offer five single-cycle waveforms and independent axis locks. Step edits and MIDI mappings travel with desktop projects in CLAP and VST3.\n- **SP-16 readback.** In Cortex-A9 QEMU, reading all 128 step controls took about 12,452 instructions, down from 58,626 in the preceding per-seed preview. All returned values matched. This measures the host reading controls.\n\n### Verification\n\n- The MPC and SP-16 builds retained all 79 prior audio fingerprints for each edition. A saved MPC 0.9.0 project reproduced identical stereo output. Seven SP-16 0.9.20 states, including manual edits, reproduced 617,400 identical stereo frames.\n- The SP-16 binary and ZIP passed the sp16plugins 0.2 checker. Its runtime advisories cover keys outside the Sequence audition range and controls that return to their defaults. AddressSanitizer, UndefinedBehaviorSanitizer and ThreadSanitizer checks passed on the Linux preview.\n- Desktop CLAP and VST3 passed on Apple Silicon, under Rosetta, and on Windows x64 under CrossOver. Steinberg’s VST3 validator passed all 537 checks. A desktop project saved in 0.9.14 restored all 34 original parameters on each target. Physical SP-16, physical MPC Sample and native Windows DAW testing remain outstanding.\n\nKeep the existing plug-in filename when upgrading a hardware project. The SP-16 ZIP extracts at the USB stick root. The MPC archive includes the Melodee plug-in folder and notices. Both desktop archives contain installation instructions. Melodee is by Kerem Kiliç of Ellic Studio. VST is a registered trademark of Steinberg Media Technologies GmbH.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/SHA256SUMS.txt) · [Hardware screen guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.21/docs/screen.md) · [Desktop controls and installation](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.21/mac-clap/README.md) · [Plug-in license](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.21/LICENSE.txt)\n",
+        "truncated": false
+      },
       {
         "tag": "sp16-v0.9.19",
         "name": "Slink 0.9.19 (SP-16)",
@@ -2037,15 +2046,6 @@
         "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.14",
         "body": "Slink **0.9.14** for macOS and Windows fixes a 64-bit Windows VST3 host crash, adds bounded shared artwork caching and stripped Windows binaries, fixes Win32 partial-paint, HiDPI, input and key-forwarding issues, and hardens VST3 preset-selector and flush handling. Both formats hold the same synth and editor, and each ZIP contains both. A project saved with either format opens in the other with the same sound. Each archive includes installation instructions.\n\n| Platform | Download |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.14/Slink-0.9.14-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.14/Slink-0.9.14-Windows-x64.zip) |\n| SP-16 running hdslaveOS-SP16 | [Slink 0.9.20 for SP-16](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.20/Slink-0.9.20-SP-16.zip) |\n| MPC Sample running hdslaveOS or Melodee | [MPC Sample 0.9.0](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.0/Slink-0.9.0-MPC-Sample.zip) |\n\n### What changed since 0.9.12\n\n- **Windows x64 VST3 crash & packaging:** Patched `clap-wrapper`’s `SetWindowLongW` → `SetWindowLongPtrW` (and passed `ghInst` to `CreateWindowExW`) so the 20 ms Windows message-window timer never jumps to a truncated 32-bit address; stripped MinGW debug sections (`Slink.vst3` reduced from 174 MB to 153 MB); replaced external `fminf`/`fmaxf` calls inside the desktop audio loop with inline compares; gated MSVC DAZ/FTZ denormal flush on `_M_X64` / `_M_IX86_FP >= 2`.\n- **VST3 adapter & shell (0.9.13 + 0.9.14):** Panel preset picks hold while a streaming host still sends earlier programs; main-thread idle flush runs only after 100 ms with no process block (no lock contention while processing); post-state-load selector adopt window is two seconds of processed audio at any block size and sample rate; XY pad drags hold one continuous gesture per axis.\n- **Editor performance & Win32/macOS fixes:** Shared thread-safe `HeaderPlate` and `FooterStorm` caches keyed by `(bank, size)` so crest, brand, LCD and smiley plates never clobber each other, globally capped at 264 MiB without LRU-thrashing sequential loops and released when the last editor closes; partial 1:1 top-down DIB repaints slice by row pointer (`ySrc = 0`) avoiding GDI top-down Y-inversion; non-strobing HiDPI density selection; coalesced `WM_MOUSEMOVE` flushed before `mouseUp` and cleared on leave/click/wheel; lost capture cancels active drags; re-entrancy-guarded key forwarding to parent; `CLAP_PARAM_RESCAN_TEXT` refreshes Cutoff’s Hz readout without dropping active drags; hidden windows skip paint and macOS cancels active pointer gestures on view detach.\n\n[VST3 and MIDI details](https://github.com/hdslave/hdslave-Slink-Synth/tree/desktop-v0.9.14/mac-clap#vst3)\n\n### Verification\n\n- On macOS, the plug-ins extracted from the ZIP passed `vst3_test` (matching sample-for-sample at 1- to 4000-sample buffers, including MIDI, state, preset, overflowing pad drag, and editor checks), `host_test`, and `film_cache_test` on Apple Silicon and under Rosetta (`x86_64`).\n- The VST3 passed Steinberg’s validator in extensive mode: **537 tests passed, 0 failed**.\n- The Windows x64 binaries were cross-built with MinGW-w64 and verified for clean exports, standard Windows DLL imports only, `SetWindowLongPtrW` (no `SetWindowLongW` import), and zero debug sections. They have not been executed on Windows or tried in a DAW for this release.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.14/SHA256SUMS.txt)\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices, among them the MIT licences of clap-wrapper and the VST 3 SDK. VST is a registered trademark of Steinberg Media Technologies GmbH.\n\n\n",
         "truncated": false
-      },
-      {
-        "tag": "sp16-v0.9.16",
-        "name": "Slink 0.9.16 (freesp16)",
-        "prerelease": false,
-        "published_at": "2026-11-29T14:28:41Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.16",
-        "body": "Patch release for sp16plugins 0.2 screen/2 audit:\n- Sync `clap.remote-controls` active bank via `suggest_page` on `org.sixteen.screen/2` `on_open` so a fresh v2 host immediately binds its 6 encoders to Slink's default **Pattern** bank (page 4) instead of Perform (page 0), and follows any remembered bank on reopen.\n- Guard `Panel::renderV2` against `dirty == nullptr || max_dirty == 0` (paint nothing, return 0, preserve full redraw on next call).\n- Verified: MPC reference 512 + host 1,605,734 + ASan/UBSan + fingerprint unchanged, `sp16-test` under QEMU Cortex-A9 passed, glibc <= 2.13, `sp16plugins-check --unit` 38 passed / 0 failed, `sp16plugins-check --zip` passed.",
-        "truncated": false
       }
     ],
     "archived": false
@@ -2055,8 +2055,8 @@
     "database_id": 1466411311,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-03T04:25:17Z",
-    "last_commit_at": "2026-12-03T04:20:52Z",
+    "pushed_at": "2026-12-03T10:54:44Z",
+    "last_commit_at": "2026-12-03T10:36:47Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2074,7 +2074,7 @@
         "prerelease": false,
         "published_at": "2026-12-03T00:20:54Z",
         "html_url": "https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/tag/v0.11.0-hdslave.1",
-        "body": "All eleven MPC Sample CLAPs for **hdslaveOS 0.11.0-hdslave.1**: Anvil 0.11.1, Slink 0.9.0, Psychic 0.3.0, Necronomicon 0.3.0, Mystik 0.4.0, MoonBass 0.2.0, Foundry 0.7.0, Machine 0.2.0, Nexus 0.1.9, Cortex Filter 0.3.7 and Reverie 0.6.7. Compared with the 0.10.0-hdslave.1 collection, Anvil 0.11.1 replaces 0.10.0 and Cortex Filter 0.3.7 replaces 0.3.5. Anvil and Cortex Filter keep their sound, presets, saved state and MPC pages. Both now offer CLAP remote-controls pages, so their EDIT list on the MPC follows those pages. Reverie 0.6.7 includes the polyphonic rendering optimizations. Each plug-in keeps its existing card filename.\n\n[Download all eleven MPC plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.7.zip) · [SHA-256](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.7.zip.sha256)\n\n**Install the pack.** Extract the ZIP and copy the files inside `Melodee/Plugins/hdslave/` into the same folder on the MPC card. Replace matching plug-in files and keep the filenames. Slink appears as **hdslave Slink** in the picker and uses `hdslave TB-MPC-3-P-0.clap` on the card.\n\nThe pack includes the plug-in licences and `MPC-PLUGINS.tsv` with the source commits and SHA-256 hashes. All eleven loaded and played in hdslaveOS 0.11.0-hdslave.1 in software. Physical MPC testing is pending. The [hdslaveOS release](https://github.com/hdslave/hdslaveOS/releases/tag/v0.11.0-hdslave.1) has the OS changes, the complete installer and the OS-only ZIP.\n",
+        "body": "All eleven MPC Sample CLAPs for **hdslaveOS 0.11.0-hdslave.1**: Anvil 0.11.1, Slink 0.9.0, Psychic 0.3.0, Necronomicon 0.3.0, Mystik 0.4.0, MoonBass 0.2.0, Foundry 0.7.0, Machine 0.2.0, Nexus 0.1.9, Cortex Filter 0.3.7 and Reverie 0.6.8. Compared with the 0.10.0-hdslave.1 collection, Anvil 0.11.1 replaces 0.10.0 and Cortex Filter 0.3.7 replaces 0.3.5. Anvil and Cortex Filter keep their sound, presets, saved state and MPC pages. Both now offer CLAP remote-controls pages, so their EDIT list on the MPC follows those pages. Reverie 0.6.8 reduces wavetable lookup work during polyphonic playback and preserves all factory sounds and saved projects. Each plug-in keeps its existing card filename.\n\n[Download all eleven MPC plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip) · [SHA-256](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip.sha256)\n\n**Install the pack.** Extract the ZIP and copy the files inside `Melodee/Plugins/hdslave/` into the same folder on the MPC card. Replace matching plug-in files and keep the filenames. Slink appears as **hdslave Slink** in the picker and uses `hdslave TB-MPC-3-P-0.clap` on the card.\n\nThe pack includes the plug-in licences and `MPC-PLUGINS.tsv` with the source commits and SHA-256 hashes. All eleven loaded and played in hdslaveOS 0.11.0-hdslave.1 in software. Physical MPC testing is pending. The [hdslaveOS release](https://github.com/hdslave/hdslaveOS/releases/tag/v0.11.0-hdslave.1) has the OS changes, the complete installer and the OS-only ZIP.\n",
         "truncated": false
       },
       {
@@ -2103,8 +2103,8 @@
     "database_id": 1466012529,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-03T01:08:31Z",
-    "last_commit_at": "2026-12-03T01:08:30Z",
+    "pushed_at": "2026-12-03T10:27:56Z",
+    "last_commit_at": "2026-12-03T10:27:50Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -2122,7 +2122,7 @@
         "prerelease": false,
         "published_at": "2026-12-03T00:19:29Z",
         "html_url": "https://github.com/hdslave/hdslaveOS/releases/tag/v0.11.0-hdslave.1",
-        "body": "hdslaveOS now runs on Melodee 0.11.0 by Kerem Kiliç (Ellic Studio).\n\n## Downloads\n\n- **Complete SD-card install** includes hdslaveOS and all eleven plug-ins, with Reverie 0.6.7. [Download complete installer](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Reverie-0.6.7-unsigned.zip) · [SHA-256](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Reverie-0.6.7-unsigned.zip.sha256)\n- **OS-only ZIP** updates an existing install. [Download OS-only ZIP](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-SD-Card-Install-v0.11.0-hdslave.1-unsigned.zip)\n- **11-plug-in pack** includes Reverie 0.6.7 with its polyphonic rendering optimizations. Anvil 0.11.1 and Cortex Filter 0.3.7 expose their remote-controls pages in the MPC EDIT list. [Download plug-ins](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Reverie-0.6.7.zip) · [SHA-256](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Reverie-0.6.7.zip.sha256)\n\nBack up your card, including `Melodee/Projects`, and extract the ZIP on your computer. Install this unsigned build by hand.\n\n- **First install** — open `START-HERE.txt` in the complete installer.\n- **Direct-boot card** — copy both `autorun/` and `autorun.sh` to the card’s top level.\n- **SampleBoot card** — keep the launcher and copy the contents of `autorun/` into `autorun/mods/hdslaveOS 0.11.0-hdslave.1/`.\n- **Plug-ins** — copy the supplied files to `Melodee/Plugins/hdslave/`. Keep their filenames so existing projects can find them.\n\n[Illustrated quickstart](https://github.com/hdslave/hdslaveOS/blob/v0.11.0-hdslave.1/docs/QUICKSTART.md)\n\n## From Melodee 0.10.5 through 0.11.0\n\n- **Save several banks in one file.** In the sample browser, **SHIFT** + **SAMPLE SELECT** opens **SAVE BANK**. Pick the banks, or **WHOLE KIT**, then name the file. **LOAD KIT** puts each bank back where it was saved from.\n- **Motion lists every lane** that holds movement. Walk a lane’s points with the encoder and take one out with **ERASE**. **SHIFT** + **B3** (**DRAW**) draws a lane by hand, point by point.\n- **Pad pressure records** into the pattern on a plug-in or MIDI track, one **PRESSURE** lane per note.\n- **Fader lock.** On the Fader page, **B1** (**LOCK**) keeps the fader on the volume of the last pad you played. It is also in Settings › **KNOBS**.\n- **Expansion covers** in `Samples/Expansions`, on **LOAD KIT** and on **ZONES**. Settings › **SCREEN** › **Screensaver art** can show the selected track’s cover.\n- **Recall length** (Settings › **SAMPLING**) reaches back 25 s, or 1, 2 or 4 minutes. **Chop** puts slices into any bank, and **B2** turns cut previews off.\n- **Screen Mirror on firmware 1.4** goes over the USB-C network: open **melodee.local/mirror** in a browser.\n- **Sample Plugin SDK.** Plug-in screens now have their own MIT SDK. Plug-ins and screens built for the earlier header still work.\n- Firmware 1.4 fixes: the play head no longer tears, and the USB-C network stays up. Projects from the stock app keep **PAD LINK**, **OFFSET**, **NOTE ON** and Fine Tune past ±50 cents. A song clip cut short stops its sounds at its end.\n\n[Melodee changelog](https://github.com/hdslave/hdslaveOS/blob/v0.11.0-hdslave.1/CHANGELOG.md)\n\n## Fixed in hdslaveOS\n\n- **SAVE BANK saves the kit you opened it on.** If another track was picked before **SAVE**, for example by MIDI Remote, the new multi-bank sheet named and saved that track’s banks instead.\n- On a MIDI track set to **Multi**, recorded pad pressure goes out on that pad’s own channel, as its notes do.\n- **Screensaver art** › **Logo** shows the bouncing hdslaveOS name. A track without a cover shows it too.\n- The Motion page uses the HDSLAVE accented grid. Buttons lit full red dim with the others when the MPC rests.\n- Find moved files, the CPU speed setting (default **Full**), user presets, frozen plug-in tracks and the hdslave plug-in pages all carry over.\n\n## Checks\n\nThe ARM64 build passed 123 app tests and all four core suites. One Zig-dependent test was skipped. The monkey test failed nothing, and all 440 page previews drew without text problems. The self-test and the playing, stopped and resting DSP benchmarks matched Melodee 0.11.0’s own build bit for bit. All 29 staged CLAPs loaded and played, including the eleven in this release. A plug-in page drew the same as in 0.10.4-hdslave.1, and the VST2 bridge check passed with the same hashes. Two independent reviews of the merge found the SAVE BANK bug above, which now has a test. Physical MPC testing of this version is pending.\n\nAll eleven plug-ins from the refreshed pack loaded and played in the hdslaveOS 0.11.0-hdslave.1 software host. The complete installer contains the same eleven binaries.\n",
+        "body": "hdslaveOS now runs on Melodee 0.11.0 by Kerem Kiliç (Ellic Studio).\n\n## Downloads\n\n- **Complete SD-card install** includes hdslaveOS and all eleven plug-ins, with Reverie 0.6.8. [Download complete installer](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Reverie-0.6.8-unsigned.zip) · [SHA-256](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Reverie-0.6.8-unsigned.zip.sha256)\n- **OS-only ZIP** updates an existing install. [Download OS-only ZIP](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-SD-Card-Install-v0.11.0-hdslave.1-unsigned.zip)\n- **11-plug-in pack** includes Reverie 0.6.8 with its polyphonic rendering optimizations. Anvil 0.11.1 and Cortex Filter 0.3.7 expose their remote-controls pages in the MPC EDIT list. [Download plug-ins](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip) · [SHA-256](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip.sha256)\n\nBack up your card, including `Melodee/Projects`, and extract the ZIP on your computer. Install this unsigned build by hand.\n\n- **First install** — open `START-HERE.txt` in the complete installer.\n- **Direct-boot card** — copy both `autorun/` and `autorun.sh` to the card’s top level.\n- **SampleBoot card** — keep the launcher and copy the contents of `autorun/` into `autorun/mods/hdslaveOS 0.11.0-hdslave.1/`.\n- **Plug-ins** — copy the supplied files to `Melodee/Plugins/hdslave/`. Keep their filenames so existing projects can find them.\n\n[Illustrated quickstart](https://github.com/hdslave/hdslaveOS/blob/v0.11.0-hdslave.1/docs/QUICKSTART.md)\n\n## From Melodee 0.10.5 through 0.11.0\n\n- **Save several banks in one file.** In the sample browser, **SHIFT** + **SAMPLE SELECT** opens **SAVE BANK**. Pick the banks, or **WHOLE KIT**, then name the file. **LOAD KIT** puts each bank back where it was saved from.\n- **Motion lists every lane** that holds movement. Walk a lane’s points with the encoder and take one out with **ERASE**. **SHIFT** + **B3** (**DRAW**) draws a lane by hand, point by point.\n- **Pad pressure records** into the pattern on a plug-in or MIDI track, one **PRESSURE** lane per note.\n- **Fader lock.** On the Fader page, **B1** (**LOCK**) keeps the fader on the volume of the last pad you played. It is also in Settings › **KNOBS**.\n- **Expansion covers** in `Samples/Expansions`, on **LOAD KIT** and on **ZONES**. Settings › **SCREEN** › **Screensaver art** can show the selected track’s cover.\n- **Recall length** (Settings › **SAMPLING**) reaches back 25 s, or 1, 2 or 4 minutes. **Chop** puts slices into any bank, and **B2** turns cut previews off.\n- **Screen Mirror on firmware 1.4** goes over the USB-C network: open **melodee.local/mirror** in a browser.\n- **Sample Plugin SDK.** Plug-in screens now have their own MIT SDK. Plug-ins and screens built for the earlier header still work.\n- Firmware 1.4 fixes: the play head no longer tears, and the USB-C network stays up. Projects from the stock app keep **PAD LINK**, **OFFSET**, **NOTE ON** and Fine Tune past ±50 cents. A song clip cut short stops its sounds at its end.\n\n[Melodee changelog](https://github.com/hdslave/hdslaveOS/blob/v0.11.0-hdslave.1/CHANGELOG.md)\n\n## Fixed in hdslaveOS\n\n- **SAVE BANK saves the kit you opened it on.** If another track was picked before **SAVE**, for example by MIDI Remote, the new multi-bank sheet named and saved that track’s banks instead.\n- On a MIDI track set to **Multi**, recorded pad pressure goes out on that pad’s own channel, as its notes do.\n- **Screensaver art** › **Logo** shows the bouncing hdslaveOS name. A track without a cover shows it too.\n- The Motion page uses the HDSLAVE accented grid. Buttons lit full red dim with the others when the MPC rests.\n- Find moved files, the CPU speed setting (default **Full**), user presets, frozen plug-in tracks and the hdslave plug-in pages all carry over.\n\n## Checks\n\nThe ARM64 build passed 123 app tests and all four core suites. One Zig-dependent test was skipped. The monkey test failed nothing, and all 440 page previews drew without text problems. The self-test and the playing, stopped and resting DSP benchmarks matched Melodee 0.11.0’s own build bit for bit. All 29 staged CLAPs loaded and played, including the eleven in this release. A plug-in page drew the same as in 0.10.4-hdslave.1, and the VST2 bridge check passed with the same hashes. Two independent reviews of the merge found the SAVE BANK bug above, which now has a test. Physical MPC testing of this version is pending.\n\nAll eleven plug-ins from the refreshed pack loaded and played in the hdslaveOS 0.11.0-hdslave.1 software host. The complete installer contains the same eleven binaries.\n",
         "truncated": false
       },
       {
@@ -2154,7 +2154,7 @@
     "pushed_at": "2026-11-25T14:00:03Z",
     "last_commit_at": "2026-11-24T19:23:57Z",
     "contributors": 2,
-    "open_issues": 2,
+    "open_issues": 3,
     "license": null,
     "description": "Open source components used in inMusic software. Published in compliance with the terms of their various software licenses.",
     "default_branch": "main",
@@ -2166,7 +2166,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 268,
+    "stars": 269,
     "forks": 62,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
@@ -3315,9 +3315,9 @@
     "database_id": 1383422545,
     "stars": 231,
     "forks": 125,
-    "pushed_at": "2026-12-03T10:08:55Z",
-    "last_commit_at": "2026-12-03T04:37:31Z",
-    "contributors": 100,
+    "pushed_at": "2026-12-03T10:35:56Z",
+    "last_commit_at": "2026-12-03T10:35:55Z",
+    "contributors": 101,
     "open_issues": 15,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
@@ -3363,8 +3363,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-03T05:08:57Z",
-    "last_commit_at": "2026-12-03T05:08:54Z",
+    "pushed_at": "2026-12-03T11:11:17Z",
+    "last_commit_at": "2026-12-03T11:11:15Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -3702,7 +3702,7 @@
     "pushed_at": "2026-11-29T09:33:33Z",
     "last_commit_at": "2026-11-29T09:33:31Z",
     "contributors": 1,
-    "open_issues": 35,
+    "open_issues": 34,
     "license": null,
     "description": "SampQOL OS: a free SD-card mod for the Akai MPC Sample (firmware 1.3.0)",
     "default_branch": "main",

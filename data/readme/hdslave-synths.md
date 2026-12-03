@@ -8,9 +8,9 @@ Ten instruments and one stereo effect for MPC Sample, macOS and Windows. Slink, 
 
 | Platform | Downloads and builds |
 | --- | --- |
-| **MPC Sample** | [All eleven plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.7.zip) or [hdslaveOS with the plug-ins included](https://github.com/hdslave/hdslaveOS/releases/latest) |
-| **SP-16** | [Slink 0.9.20](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.20) · [Reverie 0.4.4-sp16.22](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.22) · [Anvil 0.11.1](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.1) · [Cortex Filter 0.3.7](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.7) |
-| **macOS & Windows** | [Build all eleven desktop plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md). Download [Slink in CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.14) or [Reverie 0.3.10 in CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.7). |
+| **MPC Sample** | [Slink 0.9.21](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-MPC-Sample.zip) · [All eleven plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip) or [hdslaveOS with the plug-ins included](https://github.com/hdslave/hdslaveOS/releases/latest) |
+| **SP-16** | [Slink 0.9.21](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-SP-16.zip) · [Reverie 0.4.4-sp16.23](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.23) · [Anvil 0.11.1](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.1) · [Cortex Filter 0.3.7](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.7) |
+| **macOS & Windows** | [Build all eleven desktop plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md). Download Slink 0.9.21 for [macOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-macOS-universal.zip) or [Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-Windows-x64.zip) in CLAP and VST3 or [Reverie 0.3.11 in CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8). |
 
 Select an interface to open its full-size recording.
 
@@ -18,7 +18,7 @@ Select an interface to open its full-size recording.
 
 ### [Slink](https://github.com/hdslave/hdslave-Slink-Synth)
 
-Slink makes acid bass lines with the TB-3PO pattern generator. Dial in a seed, density and scale to recall a line, then edit its notes, gates, accents and slides. On hdslaveOS-SP16, select a step to adjust its pitch, gate, accent and slide. The Perform page pairs a compact sequence with touch pads for cutoff and resonance, envelope modulation and decay.
+Slink makes acid bass lines with the TB-3PO pattern generator. Dial in a seed, density and scale to recall a line, then edit its notes, gates, accents and slides. The MPC Sample and SP-16 editions save edits with each seed. Returning to an edited seed restores its notes. On hdslaveOS-SP16, tap a step or select it with the encoder. The SP-16 Perform page pairs a compact sequence with touch pads for cutoff and resonance, envelope modulation and decay. On MPC Sample, Minus opens Step Edit from Pattern. [Slink 0.9.21 release notes and checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21)
 
 <p>
   <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/screen.md#thorn-crown-on-hdslaveos-sp16">Perform and Pattern controls</a><br>
@@ -40,7 +40,7 @@ Slink makes acid bass lines with the TB-3PO pattern generator. Dial in a seed, d
 Each pad plays a voiced chord. Pick one of 46 progressions or 18 Mood sets, then trace an X/Y Motion path to move the wavetable sound as the chord rings. The SP-16 chord page shows which notes the held pad is playing.
 
 <p>
-  <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.22">Dawn Mood chord page</a><br>
+  <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.23">Dawn Mood chord page</a><br>
   <a href="https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/reverie-sp16.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Reverie-Synth/main/docs/reverie-sp16.webp" width="780" alt="Dawn chord pads and the keyboard lighting up as Reverie plays on SP-16"></a>
 </p>
 
@@ -196,11 +196,11 @@ Move through the eight corners of a stereo filter cube on three axes. Sequence c
 
 ## Installation & source
 
-**MPC Sample.** Extract the [plug-in pack](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/latest) and copy its plug-ins into `Melodee/Plugins/hdslave/` on the microSD card. The [0.11.0-hdslave.1 pack with Reverie 0.6.7](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.7.zip) has all eleven, among them [Anvil 0.11.1](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.1), [Cortex Filter 0.3.7](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.7), Slink 0.9.0 and [Reverie 0.6.7](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.7).
+**MPC Sample.** Extract the [plug-in pack](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/latest) and copy its plug-ins into `Melodee/Plugins/hdslave/` on the microSD card. The [0.11.0-hdslave.1 pack with Reverie 0.6.8](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip) has all eleven, among them [Anvil 0.11.1](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.1), [Cortex Filter 0.3.7](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.7), Slink 0.9.0 and [Reverie 0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8).
 
 On an instrument track in hdslaveOS, press **B1** on Stage to switch from **PRESETS** to **PANEL**. Load Cortex Filter in an FX slot. Keep Slink’s device filename, `hdslave TB-MPC-3-P-0.clap`, so existing projects can find it.
 
-**SP-16.** Use hdslaveOS-SP16 or a compatible freesp16 build. Extract the SP-16 package for [Slink](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.20), [Reverie](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.22) or [Anvil](https://github.com/hdslave/hdslave-Anvil-Synth#freesp16) to the root of the USB stick so its `.clap` file lands in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). Choose **Track Type → Plugin → Select Plugin**, select the instrument, then choose **Open UI**. For [Cortex Filter](https://github.com/hdslave/hdslave-Cortex-Filter#sp-16-effect-editor), select **Plugin** in an FX1, FX2, Send or Master slot instead.
+**SP-16.** Use hdslaveOS-SP16 or a compatible freesp16 build. Extract the SP-16 package for [Slink 0.9.21](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-SP-16.zip), [Reverie](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.23) or [Anvil](https://github.com/hdslave/hdslave-Anvil-Synth#freesp16) to the root of the USB stick so its `.clap` file lands in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). Choose **Track Type → Plugin → Select Plugin**, select the instrument, then choose **Open UI**. For [Cortex Filter](https://github.com/hdslave/hdslave-Cortex-Filter#sp-16-effect-editor), select **Plugin** in an FX1, FX2, Send or Master slot instead.
 
 **macOS & Windows.** The [desktop build guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) covers building and installing the CLAP suite. The Slink and Reverie downloads above include builds for Apple Silicon, Intel Mac and Windows x64.
 
