@@ -10,6 +10,7 @@ import { renderMarkdown } from './render-markdown.js';
 import { manualReleases } from './watch.js';
 import { collectReleaseHistory, buildEntryReleaseHistories } from './release-history.js';
 import { buildMakers, readMakerProfiles } from './makers.js';
+import { buildSceneStats, collectCatalogGrowth } from './scene-stats.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -373,6 +374,15 @@ for (const mod of mods) details[mod.id].release_history = entryHistories[mod.id]
 fs.writeFileSync(detailsPath, JSON.stringify(details, null, 2) + '\n');
 const makers = buildMakers(mods, history, readMakerProfiles(path.join(root, 'data'), mods), details);
 fs.writeFileSync(path.join(root, 'src/lib/server/makers.json'), JSON.stringify({ makers, history: { complete: history.complete, snapshots: history.snapshots } }, null, 2) + '\n');
+const asOf = new Date().toISOString();
+const catalogThrough = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date(asOf));
+const mediaSourcesPath = path.join(root, 'data/media-sources.json');
+const scene = buildSceneStats(mods, makers, history, {
+	asOf, growth: history.complete ? collectCatalogGrowth(root, catalogThrough, mods.length) : null,
+	details, watch: watchState,
+	mediaSources: fs.existsSync(mediaSourcesPath) ? JSON.parse(fs.readFileSync(mediaSourcesPath, 'utf8')) : {}
+});
+fs.writeFileSync(path.join(root, 'src/lib/server/scene.json'), JSON.stringify(scene, null, 2) + '\n');
 console.log(`Release history: ${history.releases.length} tags from ${history.snapshots} snapshots in ${history.elapsed_ms} ms; ${makers.length} makers.`);
 fs.mkdirSync(path.dirname(catalogMetaPath), { recursive: true });
 fs.writeFileSync(catalogMetaPath, JSON.stringify({ stars: catalogStars }, null, 2) + '\n');
