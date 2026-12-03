@@ -105,13 +105,11 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 	 *   archived: boolean,
 	 *   firmware_lines: string[],
 	 *   firmware_label: string | null,
-	 *   short_label: string,
 	 *   logo: string | null,
 	 *   screenshot: string | null
 	 * }>} */
 	const columns = launchers.map((launcher) => {
 		const archived = Boolean(launcher.archived) || launcher.status === 'removed';
-		const short = launcher.id === 'mpc-boot-thingy' ? 'Boot Thingy' : launcher.name;
 		return {
 			id: launcher.id,
 			name: launcher.name,
@@ -125,7 +123,6 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 				: Array.isArray(launcher.firmware_lines) && launcher.firmware_lines.length
 					? launcher.firmware_lines.join(' · ')
 					: null,
-			short_label: short,
 			logo: launcher.logo ?? null,
 			screenshot: launcher.screenshots?.[0] ?? null
 		};
