@@ -1832,5 +1832,113 @@
       "source": "https://raw.githubusercontent.com/orrpunk-art/virtual-mpc-sample/HEAD/docs/img/screen-shutdown.png",
       "repo": "orrpunk-art/virtual-mpc-sample"
     }
+  ],
+  "fm-step": [
+    {
+      "file": "screenshots/01-grid-notes.webp",
+      "source": "https://raw.githubusercontent.com/DarrenAlexanderCole/fm-step/7a553dcc42c4f09af4915fbcff432035f75fffd5/docs/press/now/grid-notes.png",
+      "repo": "DarrenAlexanderCole/fm-step",
+      "note": "Public v0.10.1 README/press asset; lossless WebP, original dimensions 640x480"
+    },
+    {
+      "file": "screenshots/02-song.webp",
+      "source": "https://raw.githubusercontent.com/DarrenAlexanderCole/fm-step/7a553dcc42c4f09af4915fbcff432035f75fffd5/docs/press/now/song.png",
+      "repo": "DarrenAlexanderCole/fm-step",
+      "note": "Public v0.10.1 README/press asset; lossless WebP, original dimensions 640x480"
+    },
+    {
+      "file": "screenshots/03-eq.webp",
+      "source": "https://raw.githubusercontent.com/DarrenAlexanderCole/fm-step/7a553dcc42c4f09af4915fbcff432035f75fffd5/docs/press/media/eq.gif",
+      "repo": "DarrenAlexanderCole/fm-step",
+      "note": "Public v0.10.1 README/press asset; lossless WebP, original dimensions 640x480; static frame 20 (zero-based) from the maker's UI animation"
+    },
+    {
+      "file": "screenshots/05-visualizer.webp",
+      "source": "https://raw.githubusercontent.com/DarrenAlexanderCole/fm-step/7a553dcc42c4f09af4915fbcff432035f75fffd5/docs/press/media/visualizer.gif",
+      "repo": "DarrenAlexanderCole/fm-step",
+      "note": "Public v0.10.1 README/press asset; lossless WebP, original dimensions 640x480; static frame 18 (zero-based) from the maker's UI animation"
+    }
+  ],
+  "hs-mpc-free": [
+    {
+      "file": "screenshots/01-hs-heat.webp",
+      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-heat-vst-v1.0.0",
+      "repo": "Holla-Back-Entertainment/hs-mpc-free",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/02-hs-saturator.webp",
+      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-saturator-vst-v1.0.0",
+      "repo": "Holla-Back-Entertainment/hs-mpc-free",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/03-hs-talkbox.webp",
+      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-talkbox-vst-v1.0.0",
+      "repo": "Holla-Back-Entertainment/hs-mpc-free",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/04-hs-squash.webp",
+      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-squash-vst-v1.0.0",
+      "repo": "Holla-Back-Entertainment/hs-mpc-free",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/05-hs-tube-strip.webp",
+      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-tube-strip-vst-v1.0.0",
+      "repo": "Holla-Back-Entertainment/hs-mpc-free",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/06-hs-hf-exciter.webp",
+      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-hf-exciter-vst-v1.0.0",
+      "repo": "Holla-Back-Entertainment/hs-mpc-free",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/07-hs-bass-focus.webp",
+      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-bass-focus-vst-v1.0.0",
+      "repo": "Holla-Back-Entertainment/hs-mpc-free",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+    },
+    {
+      "file": "screenshots/08-hs-scratch.webp",
+      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-scratch-vst-v1.0.0",
+      "repo": "Holla-Back-Entertainment/hs-mpc-free",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+    }
+  ],
+  "verbal-sample": [
+    {
+      "file": "screenshots/01-input.webp",
+      "source": "https://github.com/MartialsArt82/verbal-sample/releases/download/v0.2.2/Verbal-Sample-0.2.2-Previews.zip",
+      "repo": "MartialsArt82/verbal-sample",
+      "note": "Maker public v0.2.2 preview, rendered by the actual native plugin screen callback (see release validation report); lossless WebP at original 320x218; source archive SHA256 d3b0d350a459c1be72e5550c0fb1fe1b8f6b24ce3f283c1c65542faf3919f214"
+    },
+    {
+      "file": "screenshots/02-tracking.webp",
+      "source": "https://github.com/MartialsArt82/verbal-sample/releases/download/v0.2.2/Verbal-Sample-0.2.2-Previews.zip",
+      "repo": "MartialsArt82/verbal-sample",
+      "note": "Maker public v0.2.2 preview, rendered by the actual native plugin screen callback (see release validation report); lossless WebP at original 320x218; source archive SHA256 d3b0d350a459c1be72e5550c0fb1fe1b8f6b24ce3f283c1c65542faf3919f214"
+    },
+    {
+      "file": "screenshots/03-scale.webp",
+      "source": "https://github.com/MartialsArt82/verbal-sample/releases/download/v0.2.2/Verbal-Sample-0.2.2-Previews.zip",
+      "repo": "MartialsArt82/verbal-sample",
+      "note": "Maker public v0.2.2 preview, rendered by the actual native plugin screen callback (see release validation report); lossless WebP at original 320x218; source archive SHA256 d3b0d350a459c1be72e5550c0fb1fe1b8f6b24ce3f283c1c65542faf3919f214"
+    },
+    {
+      "file": "screenshots/05-oscillator-1.webp",
+      "source": "https://github.com/MartialsArt82/verbal-sample/releases/download/v0.2.2/Verbal-Sample-0.2.2-Previews.zip",
+      "repo": "MartialsArt82/verbal-sample",
+      "note": "Maker public v0.2.2 preview, rendered by the actual native plugin screen callback (see release validation report); lossless WebP at original 320x218; source archive SHA256 d3b0d350a459c1be72e5550c0fb1fe1b8f6b24ce3f283c1c65542faf3919f214"
+    },
+    {
+      "file": "screenshots/08-envelope.webp",
+      "source": "https://github.com/MartialsArt82/verbal-sample/releases/download/v0.2.2/Verbal-Sample-0.2.2-Previews.zip",
+      "repo": "MartialsArt82/verbal-sample",
+      "note": "Maker public v0.2.2 preview, rendered by the actual native plugin screen callback (see release validation report); lossless WebP at original 320x218; source archive SHA256 d3b0d350a459c1be72e5550c0fb1fe1b8f6b24ce3f283c1c65542faf3919f214"
+    }
   ]
 }
