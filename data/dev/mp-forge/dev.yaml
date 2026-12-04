@@ -1,0 +1,15 @@
+name: "Mp Forge: plugin and app maker for Akai MPC"
+description: >-
+  A desktop app for making instruments and effects for Akai MPC hardware with an AI of your
+  choice and Akai's MPC Plugin SDK. Experimental MPC Sample support covers apps that take over
+  the device and Knob FX played with its three knobs.
+repo: Forge-Audio/mp-forge
+author: Forge-Audio
+website: https://forge-audio.github.io/mp-forge/
+status: experimental # README: "For the MPC Sample too. Experimental: apps that take over the whole device, and effects played with its three knobs as Knob FX."
+runs_on: [desktop]
+install: desktop
+audience: [developer, musician]
+price: free
+source: open # GPL-3.0-or-later
+tags: [ai, audio-plugin, plugin-development]
