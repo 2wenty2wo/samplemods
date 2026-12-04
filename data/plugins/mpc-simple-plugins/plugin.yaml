@@ -1,0 +1,13 @@
+name: MPC Simple Plugins
+description: >-
+  Plugins built for MPC Simple on the Akai MPC Sample, ready to copy to the SD card.
+  Includes Surge XT, a hybrid synthesizer with factory and third-party patches and wavetables.
+repo: mikefeedback/mpc-simple-plugins
+author: mikefeedback
+hosts: [mpc-simple] # README: "Plugins built for MPC Simple on the Akai MPC Sample"
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # README: "third-party plugins built from their makers' source, without changes"; Surge XT is GPL-3.0.
+tags: [synth, clap]
