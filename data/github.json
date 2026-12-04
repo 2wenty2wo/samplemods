@@ -168,7 +168,7 @@
     "database_id": 1447460297,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-04T07:02:17Z",
+    "pushed_at": "2026-12-04T09:09:26Z",
     "last_commit_at": "2026-12-03T21:32:47Z",
     "contributors": 2,
     "open_issues": 1,
@@ -226,6 +226,54 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
+    "archived": false
+  },
+  "Forge-Audio/mp-forge": {
+    "full_name": "Forge-Audio/mp-forge",
+    "database_id": 1460189692,
+    "stars": 10,
+    "forks": 2,
+    "pushed_at": "2026-12-03T02:21:13Z",
+    "last_commit_at": "2026-12-03T02:20:56Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "GPL-3.0",
+    "description": "Make plugins for your Akai MPC creatively. Free and open source.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.15",
+      "published_at": "2026-12-01T06:52:31Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.15",
+        "name": "MP Forge 0.1.15",
+        "prerelease": false,
+        "published_at": "2026-12-01T06:52:31Z",
+        "html_url": "https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.15",
+        "body": "MP Forge makes plugins for your Akai MPC from a description in your own words.\n\n**New to MP Forge?** Start at [Get started](https://forge-audio.github.io/mp-forge/getting-started/).\n\n## Which file to download\n\n| Your computer | File |\n| --- | --- |\n| macOS, on either Apple chip or Intel | `MP.Forge_0.1.15_universal.dmg` |\n| Windows | `MP.Forge_0.1.15_x64-setup.exe` |\n| Linux, most systems | `MP.Forge_0.1.15_amd64.AppImage` |\n| Linux, Debian or Ubuntu | `MP.Forge_0.1.15_amd64.deb` |\n\nThe installers are not signed yet, so macOS and Windows each warn the first time MP Forge is opened. [Get started](https://forge-audio.github.io/mp-forge/getting-started/#the-first-time-you-open-it) says what to do.\n\nThe other files (`latest.json` and `MP.Forge_0.1.15_universal.app.tar.gz`) are what MP Forge updates itself from. You do not need to download them.\n\n**Already on 0.1.9 or later?** MP Forge offers this version by itself when it opens. If it does not arrive, download the file for your computer above and install it over the old one.\n\n## New since 0.1.14\n\n### Leave a comment on a spot, and send it along with the plugin\n\nA plugin, or an app for the MPC Sample, has a new speech-bubble button above its screen.\n\n- **Click a spot or drag over an area**, as with a screenshot tool, and type what you think.\n- **Each comment is a numbered pin** on the page it belongs to, and an area keeps an outline. Point at a pin to read it, with who wrote it and which controls it is about.\n- **DONE**, **DELETE**, or **ASK MP FORGE TO DO IT**, which hands the comment to the AI as a request about that spot or area.\n- **Comments travel in the exported file**, under your maker name. So they are a way to tell somebody what you would change in their plugin.\n\n### Review a copy that comes back, and take the parts you want\n\nHand a plugin to somebody, and when their changed copy comes back MP Forge knows it is a copy of yours. It offers **REVIEW THE CHANGES**, or **BRING IN AS A NEW PLUGIN** as before.\n\n- **The changes are told part by part:** how it works, the look you arranged, the sound files, the words, the name card and the comments. An app for the MPC Sample has the app, its sound files, its words and its comments.\n- **Each part says who changed it:** only them, only you, or both.\n- **See the changed lines** of a file of code before you decide.\n- **Tick the parts you want and press TAKE THESE.** MP Forge keeps a version first and runs the safety check after, so going back undoes it. A mix that does not fit the screen is refused in words, and nothing is changed.\n- **Sound files are only added or replaced.** The ones replaced are set aside, and **Put sound files back** in the plugin's menu brings them back.\n\nA file exported with an earlier version is still known as a copy, without who changed what.\n\n### Web lookups for every model\n\nClaude, the ChatGPT sign-in through Codex, and OpenRouter look things up for their models themselves. Every other model had no way onto the web: one from OpenAI, Google, xAI, Mistral or DeepSeek with a key, one on the ChatGPT plan sign-in, and one on your own computer through Ollama. MP Forge now does it for them. Switch **Web lookups** on in the model menu; for these models it starts off.\n\n- **Reading a page needs no key.** MP Forge fetches the page and hands the model the words on it.\n- **Searching goes through Tavily.** A few searches work with no key and no account. With a Tavily key of your own, added under **Settings → AI → Web search**, every search is counted against your own Tavily account.\n- **It only reads, and only the open web.** Never your computer, your home network or your MPC, and no sign-in or key is sent to any page.\n- **You see what it does.** The conversation shows the address of every page read and the words of every search. One request is given at most 30 pages and 12 searches.\n\n[Choosing an AI](https://forge-audio.github.io/mp-forge/choosing-an-ai/#web-lookups-for-models-that-have-none-of-their-own) has more. I'M FEELING LUCKY does not use these lookups yet: for these models a find still comes from what the model already knows.\n\n### Smaller changes\n\n- **The safety check runs by itself as soon as a plugin is brought in**, from a file, a folder or the Open MPC catalog. Until it had run, an imported plugin showed without its skin, its pictures or its presets and looked broken.\n- **The help pages cover the MPC Sample.** [Make things for the MPC Sample](https://forge-audio.github.io/mp-forge/mpc-sample/) says what an app and a Knob FX are, what each needs, and how each gets onto the device. [Share a plugin](https://forge-audio.github.io/mp-forge/sharing-plugins/) covers comments and copies that come back.\n\n## Where it stands\n\nMP Forge is tested by hand on a Mac and on Windows. On Linux it is built and tested by automated tests only so far. Apps for the MPC Sample, Knob FX and plugins that go online are experimental. Apps were tried on one device with firmware 1.3; Knob FX needs firmware 1.4.0 and has not been tried on a device. MP Forge's own web lookups are new: reading a page and searching were each tried for real, but not yet by hand with every service's models. It is not affiliated with Akai or inMusic.\n\n**Full changelog**: https://github.com/Forge-Audio/mp-forge/compare/v0.1.14...v0.1.15\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.14",
+        "name": "MP Forge 0.1.14",
+        "prerelease": false,
+        "published_at": "2026-11-30T17:10:56Z",
+        "html_url": "https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.14",
+        "body": "MP Forge makes plugins for your Akai MPC from a description in your own words.\n\n**New to MP Forge?** Start at [Get started](https://forge-audio.github.io/mp-forge/getting-started/).\n\n## Which file to download\n\n| Your computer | File |\n| --- | --- |\n| macOS, on either Apple chip or Intel | `MP.Forge_0.1.14_universal.dmg` |\n| Windows | `MP.Forge_0.1.14_x64-setup.exe` |\n| Linux, most systems | `MP.Forge_0.1.14_amd64.AppImage` |\n| Linux, Debian or Ubuntu | `MP.Forge_0.1.14_amd64.deb` |\n\nThe installers are not signed yet, so macOS and Windows each warn the first time MP Forge is opened. [Get started](https://forge-audio.github.io/mp-forge/getting-started/#the-first-time-you-open-it) says what to do.\n\nThe other files (`latest.json` and `MP.Forge_0.1.14_universal.app.tar.gz`) are what MP Forge updates itself from. You do not need to download them.\n\n**Already on 0.1.9 or later?** MP Forge offers this version by itself when it opens. If it does not arrive, download the file for your computer above and install it over the old one.\n\n## New since 0.1.13\n\n### Your effects on the MPC Sample, as Knob FX (experimental)\n\nAkai's firmware 1.4.0 for the MPC Sample loads effects made with its SDK. The device shows none of an effect's pages: you play it with the three knobs, and three more controls with SHIFT held.\n\n- **Every effect gets its six knobs.** MP Forge's AI chooses them, and you can change which control sits on which knob, and its label, under **Six knobs for MPC Sample…** in an effect's menu.\n- **Try it on the drawing of the MPC Sample.** A new button in an effect's heading shows it on the drawn device. Press play and drag the knobs; SHIFT swaps to the other three. The screen there is MP Forge's own stand-in, not Akai's.\n- **Export to MPC Sample…** copies the effect into `VST2 Plugins` on a card you choose, after the safety check. It replaces only an older copy of the same effect and touches nothing else on the card.\n- **Make one from the start.** The new-plugin form offers **MPC SAMPLE KNOB FX**, so the effect is designed around its six knobs first.\n\nOn the device this needs firmware 1.4.0 or later, and Custom Plug-In Support switched on under MIDI Config → Dev Enhancements (Beta). An MPC Sample loads effects only, so an instrument does not go there.\n\n**This has not been tried on a real MPC Sample yet.** It follows what Akai has written about Knob FX.\n\n### Game controllers are taken out\n\n0.1.10 to 0.1.13 let an app for the MPC Sample take a game controller, and said that on the device itself it was still being tried. It cannot work there: the MPC Sample's one USB socket gives no power, so a controller plugged into it never switches on. Akai's published source for firmware 1.3 and 1.4 says the same.\n\nA controller that only played an app in MP Forge's window, and never on the device the app is made for, is not worth offering. So it is gone from both, and MP Forge no longer turns the device's USB socket round.\n\n**Made an app that uses a game controller?** It will not build in this version until that part is taken out. Ask MP Forge to take the game controller out of the app, and to put what it did on the pads, the knobs or a MIDI keyboard.\n\n### Smaller changes\n\n- **New effects build reliably.** Akai's starter wrote knob numbers for the MPC Sample into every new effect, which could point at the wrong controls, or stop the build of an effect with fewer than three. MP Forge now keeps the knobs by the names of the controls instead.\n- **The notes of a run are shorter.** `last-run.txt` no longer lists what the device's system says of USB.\n\n**Made an app for the MPC Sample with an earlier version?** Run the safety check on it once in this version before you send it to the device again.\n\n## Where it stands\n\nMP Forge is tested by hand on a Mac and on Windows. On Linux it is built and tested by automated tests only so far. Apps for the MPC Sample, Knob FX and plugins that go online are experimental. Apps were tried on one device with firmware 1.3; Knob FX needs firmware 1.4.0 and has not been tried on a device. It is not affiliated with Akai or inMusic.\n\n**Full changelog**: https://github.com/Forge-Audio/mp-forge/compare/v0.1.13...v0.1.14\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.13",
+        "name": "MP Forge 0.1.13",
+        "prerelease": false,
+        "published_at": "2026-11-25T00:04:06Z",
+        "html_url": "https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.13",
+        "body": "MP Forge makes plugins for your Akai MPC from a description in your own words.\n\n**New to MP Forge?** Start at [Get started](https://forge-audio.github.io/mp-forge/getting-started/).\n\n## Which file to download\n\n| Your computer | File |\n| --- | --- |\n| macOS, on either Apple chip or Intel | `MP.Forge_0.1.13_universal.dmg` |\n| Windows | `MP.Forge_0.1.13_x64-setup.exe` |\n| Linux, most systems | `MP.Forge_0.1.13_amd64.AppImage` |\n| Linux, Debian or Ubuntu | `MP.Forge_0.1.13_amd64.deb` |\n\nThe installers are not signed yet, so macOS and Windows each warn the first time MP Forge is opened. [Get started](https://forge-audio.github.io/mp-forge/getting-started/#the-first-time-you-open-it) says what to do.\n\nThe other files (`latest.json` and `MP.Forge_0.1.13_universal.app.tar.gz`) are what MP Forge updates itself from. You do not need to download them.\n\n**Already on 0.1.9?** MP Forge offers this version by itself when it opens. This is the first update delivered that way. If it does not arrive, download the file for your computer above and install it over the old one.\n\n## New since 0.1.9\n\nEverything here is for apps for the MPC Sample, which stay experimental.\n\n### An app can hear the device and light its level lights\n\n- **Microphone and line in on the device.** An app that listens now hears the MPC Sample's built-in microphone or its line in when it runs on the device. Before, it only heard the computer's microphone while it ran in MP Forge.\n- **The level lights beside the screen.** They show how loud an app is by themselves, and an app can show levels of its own on them instead.\n\nBoth are new and have been tried only a little on a real device.\n\n### Game controllers\n\n- **In MP Forge:** a game controller plugged into your computer plays an app that takes one, on the drawing of the MPC Sample. Ask for a controller when you describe the app. The computer notices a controller once a button on it has been pressed.\n- **On the MPC Sample itself: still being tried, and not known to work yet.** The device has one USB socket, and it puts no power on it, so a controller has to go through a USB hub with its own power. For an app that takes a controller, MP Forge turns the socket round when the app is started from the boot menu with no computer talking to the device, and puts it back when the app is left. Nothing is written to the device's own storage. An app that takes no controller leaves the socket alone.\n\n### Smaller changes\n\n- **The right-click menu leaves out what does not fit an app**, such as listing on Open MPC.\n- **The notes of a run say more.** `last-run.txt` in an app's folder on the card now says what the device's system lists of USB, and how the microphone and the sound card answered.\n- **Built on Akai's newer SDK**, the one that knows the MPC Sample.\n\n**Made an app with an earlier version?** Run the safety check on it once in this version before you send it to the device again.\n\n## Where it stands\n\nMP Forge is tested by hand on a Mac and on Windows. On Linux it is built and tested by automated tests only so far. Apps for the MPC Sample and plugins that go online are experimental, and what is said above about a real MPC Sample was tried on one device with firmware 1.3. It is not affiliated with Akai or inMusic.\n\n**Full changelog**: https://github.com/Forge-Audio/mp-forge/compare/v0.1.9...v0.1.13\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit": {
@@ -530,7 +578,7 @@
     "database_id": 1456339402,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-03T08:45:27Z",
+    "pushed_at": "2026-12-04T08:15:05Z",
     "last_commit_at": "2026-12-03T08:45:26Z",
     "contributors": 3,
     "open_issues": 0,
@@ -1329,52 +1377,6 @@
       }
     ],
     "archived": false
-  },
-  "garrettjwilke/mpc-boot-thingy": {
-    "stars": 26,
-    "forks": 3,
-    "pushed_at": "2026-11-17T01:29:13Z",
-    "last_commit_at": "2026-11-17T01:29:13Z",
-    "contributors": 6,
-    "open_issues": 0,
-    "license": "MIT",
-    "description": "boot menu for mpc sample",
-    "default_branch": "main",
-    "readme_path": "README.md",
-    "latest_release": {
-      "tag": "v1.2.1",
-      "published_at": "2026-11-17T01:16:47Z"
-    },
-    "releases": [
-      {
-        "tag": "v1.2.1",
-        "name": "v1.2.1",
-        "prerelease": false,
-        "published_at": "2026-11-17T01:16:47Z",
-        "html_url": "https://github.com/garrettjwilke/mpc-boot-thingy/releases/tag/v1.2.1",
-        "body": "sampQOL 16 usb outs\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.2.0",
-        "name": "v1.2.0",
-        "prerelease": false,
-        "published_at": "2026-11-17T00:54:55Z",
-        "html_url": "https://github.com/garrettjwilke/mpc-boot-thingy/releases/tag/v1.2.0",
-        "body": "updated to support melodee 0.3 stems\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.1.9",
-        "name": "v1.1.9",
-        "prerelease": false,
-        "published_at": "2026-11-16T00:20:33Z",
-        "html_url": "https://github.com/garrettjwilke/mpc-boot-thingy/releases/tag/v1.1.9",
-        "body": "added MPC-Simple to supported apps\n",
-        "truncated": false
-      }
-    ],
-    "archived": true
   },
   "garrettjwilke/mpc-cavestory": {
     "full_name": "garrettjwilke/mpc-cavestory",
@@ -2702,6 +2704,45 @@
     ],
     "archived": false
   },
+  "jbrisbin/mpc-guitar": {
+    "full_name": "jbrisbin/mpc-guitar",
+    "database_id": 1481550216,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-04T00:37:55Z",
+    "last_commit_at": "2026-12-04T00:36:48Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": "Apache-2.0",
+    "description": "MPC Guitar OSS Pedal Plugin",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.0",
+      "published_at": "2026-12-04T00:37:59Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.0",
+        "name": "MPC Guitar 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-04T00:37:59Z",
+        "html_url": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.2.0",
+        "body": "MPC Guitar 1.2.0 trims the built-in cabinet IRs to **six distinct cabs**. The plugin still works out of the box, and it's now designed around **adding the IRs you actually want to play through**. The convolver itself is unchanged from 1.1.0.\n\n## What's new\n- **Six factory cabs instead of 27.** Many of the 1.1.0 IRs were near-duplicates. These six are the most different from each other:\n\n  | Cab | IR | Character |\n  |---|---|---|\n  | 1 | 4x12 Selfish Gene | Balanced 4×12 (default) |\n  | 2 | 4x12 Moonbow | Darkest, big low end |\n  | 3 | 2x12 Red Spot | Scooped mids, bright top |\n  | 4 | 1x10 Beagle 2 | Small combo |\n  | 5 | Brutal 01 | Measured 4×12, Vintage 30, SM57 |\n  | 6 | Brutal 03 | Measured 4×12, Rockdriver Jr, e606 |\n\n- **Smaller download:** the zip is 3.1 MB, down from 6.2 MB, and each MPC library is about 650 KB, down from about 2.7 MB.\n- **Guide to finding IRs:** `Content/IRs/README.txt` in the plugin folder lists free IR sources.\n\n## Add your own IRs\n1. Copy WAV files into `Content/IRs/` inside the installed **MPC Guitar Project - VST - MPC Guitar** folder.\n2. Remove and re-add MPC Guitar on the insert, or reload your project.\n3. Your IRs appear on **Cab** after the six factory cabs.\n\nUp to 64 files load. Any sample rate and any common WAV format works (PCM 8/16/24/32-bit or 32-bit float), and only the first 1 s of each IR is used.\n\nFree sources to start with:\n- [Darwin's Cat free cab IRs](https://darwinscat.com/felitronics/ir/guitar-cab-free-irs): 69 IRs, including all of 1.1.0's synthesized cabs.\n- [Jester Dyne Productions](https://jester-dyne-productions.com): the full Brutal Pack and the Emerald Pack. Both are also on [this page](https://darwinscat.com/sound-utils/cabinet-ir-utility).\n\n## Upgrading from 1.1.0\n- **Projects that used one of the 21 removed IRs will load with a different cab:** the one now at the same Cab position, or Brutal 03 for positions past 6. Projects using any of the six kept IRs are unaffected.\n- Copying a removed IR into `Content/IRs/` adds it as a new Cab choice, but **doesn't reconnect old projects** to it. Select it again and re-save the project.\n- Before replacing the plugin folder, copy out your own `Content/IRs/` files and put them back afterwards.\n\n## Install\n1. Requires **MPC OS 3.10.1+**. Turn on Preferences → Enhancements (Beta) → **Enable Enhancements** and **External Plugin Support**.\n2. Unzip, then copy **MPC Guitar Project - VST - MPC Guitar** into **VST2 Plugins** at the root of an MPC drive, SD card or USB drive.\n3. Add **MPC Guitar** from **External Plugins** to an insert slot.\n\n## Testing\n- The audio code is unchanged from 1.1.0, which was tested on MPC hardware by the author. 1.2.0 itself passes the SDK host simulator and desktop tests.\n- CPU use varies by MPC model; check it with your longest IRs. Save your work first: third-party plugins run inside the MPC process.\n\n## IR credits\n- Cab 1–4: **IR: Darwin's Cat, darwinscat.com**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Distributed unmodified apart from file names.\n- Cab 5–6: Jester's Brutal Pack by Jester Dyne Productions (https://jester-dyne-productions.com), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Distributed unmodified apart from file names.\n\nFull credits and original file names are in [`irs/CREDITS.md`](https://github.com/jbrisbin/mpc-guitar/blob/v1.2.0/plugins/MPC%20Guitar/irs/CREDITS.md).\n\n**SHA-256** `mpc-guitar-1.2.0-mpc.zip`: `ad951ed1d65c0c19aea0c100a3fa4b75258d523a412503fe95e24d8a632a8554`\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.1.0",
+        "name": "MPC Guitar 1.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-04T00:11:20Z",
+        "html_url": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.1.0",
+        "body": "MPC Guitar is now a **zero-latency guitar cabinet impulse-response (IR) convolver** for Akai MPC standalone hardware. It ships with 27 cab IRs, and you can add your own without rebuilding.\n\n## Highlights\n- **Cab IR convolution with no added latency.** The first 128 IR taps are processed sample by sample and the rest with FFT convolution, so nothing is delayed. Changing cabs crossfades over about 12 ms.\n- **27 factory cab IRs** on the new **Cab** control:\n  - 1–12: Darwin's Cat \"Top 12\" (synthesized cabinets)\n  - 13–27: \"Brutal 01\"–\"Brutal 15\" from Jester's Brutal Pack (measured 4×12)\n- **Load your own IRs.** Copy WAV files into `Content/IRs/` inside the installed plugin folder, then remove and re-add the plugin. They appear after the factory IRs.\n  - Up to 64 files; formats: PCM 8/16/24/32-bit or 32-bit float, any sample rate.\n  - Only the first 1 s of each IR is used.\n- **Even levels.** Every IR is levelled to 0 dB average gain over 80 Hz–8 kHz, so guitar plays at about its dry level whichever cab you pick.\n- **Projects remember the cab by name**, so adding or removing IRs doesn't switch a saved project to a different cab.\n- **Controls:**\n  - Touchscreen: Gain, Tone, Mix and Cab knobs.\n  - Q-Links: 13–16 in Screen mode, 1–4 in Program mode.\n  - MPC Sample: Knob FX 1–3 are Gain, Tone and Mix; SHIFT + knob 1 is Cab.\n\n## Install\n1. Requires **MPC OS 3.10.1+**. Turn on Preferences → Enhancements (Beta) → **Enable Enhancements** and **External Plugin Support**.\n2. Unzip `mpc-guitar-1.1.0-mpc.zip`.\n3. Copy the **MPC Guitar Project - VST - MPC Guitar** folder into **VST2 Plugins** at the root of an MPC drive, SD card or USB drive.\n4. Add **MPC Guitar** from **External Plugins** to an insert slot.\n\n**Upgrading from 1.0.0:** remove the old plugin folder first. If you add your own IRs later, copy `Content/IRs/` out before replacing the plugin folder in a future update.\n\n## Changes from 1.0.0 that affect sound\n- **Mix now defaults to 100%** (1.0.0 loaded dry at 0%).\n- The presets (Clean, Warm, Dark) are fully wet with the first cab IR.\n\n## Known limitations\n- **Tested on MPC hardware** by the author, as well as with the SDK's host simulator and desktop tests.\n  - CPU use varies by MPC model; check it with the longer Brutal IRs (about 1 s) before relying on it live.\n  - Save your work first: third-party plugins run inside the MPC process and can crash it.\n- No amp or drive model is included. Put an amp or drive before MPC Guitar.\n\n## IR credits\n- Cab 1–12: **IR: Darwin's Cat, darwinscat.com**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Distributed unmodified apart from file names.\n- Cab 13–27: Jester's Brutal Pack by Jester Dyne Productions (https://jester-dyne-productions.com), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Distributed unmodified apart from file names.\n\nFull credits and original file names are in [`irs/CREDITS.md`](https://github.com/jbrisbin/mpc-guitar/blob/v1.1.0/plugins/MPC%20Guitar/irs/CREDITS.md).\n\n**SHA-256** `mpc-guitar-1.1.0-mpc.zip`: `96adb9e210ddadd325e0cb17ec973364d7f7907983984acb595b4c3f55dc84e4`\n\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "jeffwebb-to/mpc-sample-doom": {
     "full_name": "jeffwebb-to/mpc-sample-doom",
     "database_id": 1450518490,
@@ -2980,10 +3021,10 @@
     "database_id": 1453175677,
     "stars": 99,
     "forks": 18,
-    "pushed_at": "2026-12-03T20:52:41Z",
-    "last_commit_at": "2026-12-03T20:47:18Z",
-    "contributors": 4,
-    "open_issues": 33,
+    "pushed_at": "2026-12-04T08:19:11Z",
+    "last_commit_at": "2026-12-04T08:12:45Z",
+    "contributors": 6,
+    "open_issues": 34,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -3148,8 +3189,8 @@
     "database_id": 1451223895,
     "stars": 6,
     "forks": 2,
-    "pushed_at": "2026-12-01T21:01:29Z",
-    "last_commit_at": "2026-12-01T21:01:28Z",
+    "pushed_at": "2026-12-04T08:19:08Z",
+    "last_commit_at": "2026-12-04T08:12:26Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -3217,6 +3258,36 @@
     ],
     "archived": false
   },
+  "mansj/triphase-chorus": {
+    "full_name": "mansj/triphase-chorus",
+    "database_id": 1480560001,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-03T10:25:37Z",
+    "last_commit_at": "2026-12-02T14:19:34Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": null,
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.3",
+      "published_at": "2026-12-02T13:57:56Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.3",
+        "name": "TriPhase Chorus 1.0.3",
+        "prerelease": false,
+        "published_at": "2026-12-02T13:57:56Z",
+        "html_url": "https://github.com/mansj/triphase-chorus/releases/tag/v1.0.3",
+        "body": "TriPhase Chorus 1.0.3: a circuit model of the Kawai SX-240 triple-phase BBD ensemble, for Akai MPC standalone, macOS and Windows.\n\n## What's new\n- **Drive, Hiss and Compander are now audible.** Drive saturates the input stage from about +6 dB on loud sources, at the same loudness. Compander off lets the BBD noise through.\n- **Gentler Hiss above 100 %.** 0–100 % is the real chip's noise level, buried under the compander as on the original board. Above that it rises 20 dB per 100 %, to clearly audible hiss at 300 % that doesn't drown the music.\n- **Ensemble is no longer on the MPC screen,** because it duplicated the MPC's own insert bypass. The parameter is kept, so saved projects and automation still work.\n\n## Downloads\n- `TriPhase-Chorus-1.0.3-mpc-sdk.zip`: the Akai MPC plugin.\n- `TriPhase-Chorus-1.0.3-macOS.zip`: macOS 10.13+, universal. Contains a `.pkg` installer (VST3 + Audio Unit + VST2) and the bundles for manual install.\n- `TriPhase-Chorus-1.0.3-Windows.zip`: Windows 10/11, 64-bit. Contains a one-click Setup (VST3 + VST2) that tests the plugin after installing.\n\n## Installing on an MPC\n1. You need MPC OS 3.10.1 or later.\n2. Turn on Preferences → Enhancements (Beta) → **Enable Enhancements and External Plugin Support**.\n3. Unzip, then copy the `Proxi - VST - TriPhase Chorus` folder into a folder named `VST2 Plugins` on a drive the MPC uses.\n4. Restart the MPC.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "mattaereal/awesome-mpc-sample": {
     "full_name": "mattaereal/awesome-mpc-sample",
     "database_id": 1472559972,
@@ -3266,6 +3337,36 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
+    "archived": false
+  },
+  "mikefeedback/mpc-simple-plugins": {
+    "full_name": "mikefeedback/mpc-simple-plugins",
+    "database_id": 1481570529,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-03T02:56:57Z",
+    "last_commit_at": "2026-12-03T02:56:34Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Plugins built for MPC Simple on the Akai MPC Sample, ready for the SD card",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "surge-xt-1.3.4",
+      "published_at": "2026-12-03T02:56:57Z"
+    },
+    "releases": [
+      {
+        "tag": "surge-xt-1.3.4",
+        "name": "Surge XT 1.3.4 for MPC Simple",
+        "prerelease": false,
+        "published_at": "2026-12-03T02:56:57Z",
+        "html_url": "https://github.com/mikefeedback/mpc-simple-plugins/releases/tag/surge-xt-1.3.4",
+        "body": "Surge XT 1.3.4, the free open-source hybrid synthesizer by the Surge Synth Team, built for MPC Simple on the Akai MPC Sample from the unmodified release source. Includes its factory and third-party patches and wavetables.\n\n**Install:** unzip, then copy the `MPC-Simple` folder to the top level of the MPC Sample's SD card. Surge XT then appears in MPC Simple's instrument browser under Synthesizer. See `README.txt` in the zip.\n\n- Source: https://github.com/surge-synthesizer/surge (tag `release_xt_1.3.4`). Build settings: [surge-xt/](https://github.com/mikefeedback/mpc-simple-plugins/tree/main/surge-xt)\n- License: GPL-3.0\n- `Surge XT.clap` MD5 `0547b812cfdd8fe5d7f845ebd1b44360`\n- Zip SHA-256 `7577e5eddc174813c8331dcc9e54d70d7a26b849c8554fdfc793ae16eb6c3098`\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "odeo0/usb-declick-mpc-sample": {
@@ -3343,7 +3444,7 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 231,
+    "stars": 232,
     "forks": 126,
     "pushed_at": "2026-12-04T06:51:42Z",
     "last_commit_at": "2026-12-04T06:51:41Z",
@@ -3403,31 +3504,6 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
-    "archived": false
-  },
-  "orrpunk-art/MPC-Mix": {
-    "stars": 1,
-    "forks": 0,
-    "pushed_at": "2026-11-24T20:04:36Z",
-    "last_commit_at": "2026-11-24T19:48:18Z",
-    "contributors": 2,
-    "open_issues": 0,
-    "license": null,
-    "description": "Native iPhone companion and SD bridge for Akai MPC Sample",
-    "default_branch": "main",
-    "readme_path": "README.md",
-    "latest_release": null,
-    "releases": [
-      {
-        "tag": "v0.1.0-beta.1",
-        "name": "MPC Mix 0.1.0 beta 1",
-        "prerelease": true,
-        "published_at": "2026-11-22T20:02:35Z",
-        "html_url": "https://github.com/orrpunk-art/MPC-Mix/releases/tag/v0.1.0-beta.1",
-        "body": "## MPC Mix 0.1.0 beta 1\n\nNative iPhone editor and mixer for Akai MPC Sample firmware **1.3.0.12**.\n\n- Use the SD ZIP with a microSD card labelled `MPCMOD`. The bridge and the project store accept exFAT and FAT32. Keep the existing format and back up any current `autorun/` before copying.\n- Live inserts support 256-frame blocks with Warmth or AUv3 alongside Delay and Reverb. Recording and incompatible routes retain the 512-frame path. New live insert streams use 512 frames when the project opens 27 or more live inserts.\n- AUv3 racks work for the current session on internal projects. To recall them across launches, open the project from microSD.\n\n## Validation\n\n- Direct iPhone–MPC USB on exFAT hardware. Added median latency relative to dry playback was **17.1 ms** with Warmth, Delay and Spring, and **28.4 ms** with Pitch Drift, Delay and Plate. One Pitch Drift trial measured **37.8 ms**. The groove capture showed no exact-zero gaps between audible windows. Timeline playback worked and all eight exported WAVs matched the take.\n- FAT32 on a disposable image under QEMU. After card insertion, the stock Start prompt, bridge and project-store startup, transport endpoint, and the ARM64 save/restore test passed. QEMU required reinsertion to show the Start prompt after boot on both FAT32 and exFAT. Physical FAT32 validation is pending.\n- Swift DSP checks for IR convolution, Delay, and AUv3 passed. The iPhone app is distributed as source for local Xcode signing.\n\nSee the README for installation and Xcode signing. Open `mobile/ios/MPCChop.xcworkspace` and sign the iPhone app with your Apple team for device installation.\n",
-        "truncated": false
-      }
-    ],
     "archived": false
   },
   "orrpunk-art/mpc-sample-root-ssh": {
