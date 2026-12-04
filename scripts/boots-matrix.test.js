@@ -22,6 +22,12 @@ assert.equal(isBootLauncher({ section: 'tools', tags: ['boot-menu'] }), true);
 assert.equal(isBootLauncher({ section: 'tools', tags: ['companion'] }), false);
 assert.equal(isBootLauncher({ section: 'apps', tags: ['boot-menu'] }), false);
 
+const launcher = mods.find((entry) => entry.id === 'sampleboot');
+assert.deepEqual(buildBootsMatrix([
+	{ ...launcher, id: 'first-custom', name: 'Zulu' },
+	{ ...launcher, id: 'second-custom', name: 'Alpha' }
+]).columns.map((column) => column.id), ['second-custom', 'first-custom'], 'unlisted launchers sort by name, not input order or id');
+
 const matrix = buildBootsMatrix(mods, compat);
 
 assert.equal(matrix.columns.length, 4);
