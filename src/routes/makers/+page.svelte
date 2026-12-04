@@ -8,19 +8,31 @@
 
 	let { data } = $props();
 	let query = $state('');
-	let filterMode = $state('all');
+	/** @type {'projects' | 'stars' | 'releases'} */
+	let sortBy = $state('projects');
 
 	const totalProjects = $derived(data.makers.reduce((sum, maker) => sum + maker.entry_count, 0));
 	const multiProjectCount = $derived(data.makers.filter((maker) => maker.entry_count > 1).length);
 
+	/** @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} a
+	 *  @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} b */
+	function compareMakers(a, b) {
+		let primary = 0;
+		if (sortBy === 'stars') primary = (b.stars ?? 0) - (a.stars ?? 0);
+		else if (sortBy === 'releases') primary = (b.release_count ?? 0) - (a.release_count ?? 0);
+		else primary = b.entry_count - a.entry_count;
+		if (primary !== 0) return primary;
+		return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+	}
+
 	const visibleMakers = $derived.by(() => {
 		const q = query.trim().toLowerCase();
-		return data.makers.filter((maker) => {
-			if (filterMode === 'multi' && maker.entry_count <= 1) return false;
+		const filtered = data.makers.filter((maker) => {
 			if (!q) return true;
 			const hay = `${maker.name} ${maker.sections.join(' ')}`.toLowerCase();
 			return hay.includes(q);
 		});
+		return [...filtered].sort(compareMakers);
 	});
 </script>
 
@@ -65,30 +77,28 @@
 </section>
 
 <div class="wrap makers-content">
-	<search class="makers-controls" aria-label="Filter makers">
+	<search class="makers-controls" aria-label="Sort and filter makers">
 		<div class="controls-left">
-			<span class="silk-label">SHOW</span>
-			<div class="filter-group" role="group" aria-label="Filter by project count">
+			<span class="silk-label">Sort by</span>
+			<div class="fw-seg" role="group" aria-label="Sort makers">
 				<button
 					type="button"
-					class="hw-btn filter-btn"
-					style="--btn-lit: #FF8A1E"
-					aria-pressed={filterMode === 'all'}
-					onclick={() => (filterMode = 'all')}
+					class:is-on={sortBy === 'projects'}
+					aria-pressed={sortBy === 'projects'}
+					onclick={() => (sortBy = 'projects')}>Projects</button
 				>
-					<span>All</span>
-					<span class="btn-count">{data.makers.length}</span>
-				</button>
 				<button
 					type="button"
-					class="hw-btn filter-btn"
-					style="--btn-lit: #38B6E8"
-					aria-pressed={filterMode === 'multi'}
-					onclick={() => (filterMode = 'multi')}
+					class:is-on={sortBy === 'stars'}
+					aria-pressed={sortBy === 'stars'}
+					onclick={() => (sortBy = 'stars')}>Stars</button
 				>
-					<span>Multi-project</span>
-					<span class="btn-count">{multiProjectCount}</span>
-				</button>
+				<button
+					type="button"
+					class:is-on={sortBy === 'releases'}
+					aria-pressed={sortBy === 'releases'}
+					onclick={() => (sortBy = 'releases')}>Releases</button
+				>
 			</div>
 		</div>
 
@@ -163,16 +173,7 @@
 	{:else}
 		<div class="empty-box">
 			<p>No makers match "{query.trim()}".</p>
-			<button
-				type="button"
-				class="hw-btn"
-				onclick={() => {
-					query = '';
-					filterMode = 'all';
-				}}
-			>
-				Reset filter
-			</button>
+			<button type="button" class="hw-btn" onclick={() => (query = '')}>Clear search</button>
 		</div>
 	{/if}
 </div>
@@ -329,35 +330,33 @@
 		gap: 0.5rem 0.7rem;
 	}
 
-	.filter-group {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-	}
-
-	.filter-btn {
-		padding: 0.34rem 0.62rem;
-		font-size: 0.72rem;
-		gap: 0.35rem;
-	}
-
-	.btn-count {
+	/* Same segmented control as /boots/ firmware view */
+	.fw-seg {
 		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-family: var(--font-screen);
-		font-size: 0.66rem;
-		font-weight: 700;
-		line-height: 1;
-		opacity: 0.86;
-		padding: 0.12rem 0.3rem;
-		border-radius: 3px;
-		background: rgb(0 0 0 / 0.22);
+		background: #2a2d36;
+		border: 1px solid #1b1d24;
+		border-radius: 6px;
+		overflow: hidden;
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
 	}
-
-	.filter-btn[aria-pressed='true'] .btn-count {
-		background: rgb(0 0 0 / 0.16);
-		opacity: 0.95;
+	.fw-seg button {
+		appearance: none;
+		border: 0;
+		margin: 0;
+		padding: 0.48rem 0.85rem;
+		background: transparent;
+		color: #d8d4ce;
+		font: 700 0.72rem/1.2 var(--font-sans);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+	.fw-seg button + button {
+		border-left: 1px solid #1b1d24;
+	}
+	.fw-seg button.is-on {
+		background: var(--mpc-btn-orange);
+		color: var(--mpc-pad-text);
 	}
 
 	.search-wrap {
