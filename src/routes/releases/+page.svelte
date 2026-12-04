@@ -80,7 +80,7 @@
 />
 
 <section class="mpc-hero-band" aria-label="Release feed overview">
-	<div class="mpc-hero-inner is-narrow">
+	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
 			<a href="{base}/">← All projects</a>
 		</div>
@@ -98,7 +98,7 @@
 	</div>
 </section>
 
-<div class="wrap releases-wrap">
+<div class="wrap">
 	<section class="filter-bar mpc-panel" aria-label="Filter releases by section">
 		<div class="filter-group">
 			<span class="silk-label">SECTION</span>
@@ -182,10 +182,6 @@
 	.page-rss a span {
 		text-decoration: underline;
 		text-underline-offset: 0.15em;
-	}
-
-	.releases-wrap {
-		width: min(920px, 100% - 2rem);
 	}
 
 	.filter-bar {
@@ -309,10 +305,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.releases-wrap {
-			width: calc(100% - 1.25rem);
-		}
-
 		.filter-bar {
 			padding: 0.65rem 0.75rem;
 			margin-bottom: 0.65rem;

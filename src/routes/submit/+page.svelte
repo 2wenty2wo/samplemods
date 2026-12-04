@@ -22,7 +22,7 @@
 <SeoHead title={title} description={description} url={absoluteUrl('/submit/', base)} image={defaultShareImage(base)} />
 
 <section class="mpc-hero-band" aria-label="Contributing guide">
-	<div class="mpc-hero-inner is-narrow">
+	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
 			<a href="{base}/">← All projects</a>
 		</div>
@@ -139,7 +139,6 @@ audience: [musician]
 
 <style>
 	.info-grid {
-		max-width: 920px;
 		display: grid;
 		gap: 1.35rem;
 	}

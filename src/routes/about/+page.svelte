@@ -13,7 +13,7 @@
 <SeoHead title={title} description={description} url={absoluteUrl('/about/', base)} image={defaultShareImage(base)} />
 
 <section class="mpc-hero-band" aria-label="About this project">
-	<div class="mpc-hero-inner is-narrow">
+	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
 			<a href="{base}/">← All projects</a>
 		</div>
@@ -105,7 +105,6 @@
 
 <style>
 	.info-grid {
-		max-width: 920px;
 		display: grid;
 		gap: 1.35rem;
 	}

@@ -875,10 +875,6 @@ a:hover {
 	margin-inline: auto;
 }
 
-.mpc-hero-inner.is-narrow {
-	width: min(920px, 100% - 2rem);
-}
-
 .hero-crumb {
 	margin-bottom: 0.65rem;
 }
@@ -1212,7 +1208,6 @@ a.hw-band-chip:hover {
 	.wrap,
 	.hw-band,
 	.mpc-hero-inner,
-	.mpc-hero-inner.is-narrow,
 	.site-topbar-inner,
 	.site-footer-inner {
 		width: calc(100% - 1.25rem);
