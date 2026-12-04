@@ -1,0 +1,8 @@
+name: Groundswell MPC plugins
+description: >-
+  Open-source instrument and effect plugins for Akai MPC standalone hardware, built with the MPC
+  Plugin SDK.
+repo: gkparishphilp/groundswell-mpc-plugins
+author: gkparishphilp
+audience:
+  - developer
