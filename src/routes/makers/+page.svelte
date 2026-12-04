@@ -1,4 +1,5 @@
 <script>
+	import autoAnimate from '@formkit/auto-animate';
 	import { base } from '$app/paths';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import SearchIcon from '$lib/SearchIcon.svelte';
@@ -112,7 +113,7 @@
 		<p class="results-line" role="status" aria-live="polite">
 			Showing <strong>{visibleMakers.length}</strong> of {data.makers.length} makers
 		</p>
-		<ul class="makers-grid">
+		<ul class="makers-grid" use:autoAnimate={{ duration: 200, easing: 'ease-out' }}>
 			{#each visibleMakers as maker (maker.id)}
 				<li>
 					<a class="maker-row mpc-panel" href="{base}/maker/{maker.id}/">
