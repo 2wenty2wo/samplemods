@@ -1,0 +1,9 @@
+name: MPC Guitar
+description: MPC Guitar OSS Pedal Plugin.
+repo: jbrisbin/mpc-guitar
+author: jbrisbin
+runs_on:
+  - desktop
+install: desktop
+audience:
+  - musician
