@@ -8,6 +8,8 @@ tags:
   - autotrim
   - workflow
 install: sd-card
-firmware: 1.3.0.12, 1.4.0.8 (source only)
+# "MiniMod now ships four SD-card ZIPs for firmware 1.3.0.12 and 1.4.0.8"
+# https://github.com/ioma8/mpc-minimod/releases/tag/v0.12.0
+firmware: 1.3.0.12, 1.4.0.8
 runs_on: [device]
 audience: [musician]

@@ -27,3 +27,6 @@ compatible:
   - melodee-sample
   # Maker-reported (exit to bootloader returns to D.S.B): https://github.com/AlekseyMalykh/am-mod/releases/tag/r30d-beta3
   - am-mod
+  # "FM-STEP 0.10.1 (experimental) for the Akai MPC Sample on stock firmware 1.3.0.12, booting from HS Boot by Henry Skillz."
+  # https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.10.1
+  - fm-step
