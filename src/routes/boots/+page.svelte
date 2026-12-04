@@ -472,9 +472,15 @@
 		border-radius: 3px;
 		background: var(--mpc-bezel-black);
 	}
+	/* Launcher column thumbs: 4:3 screen frame, full image (contain) */
 	.launcher-head .entry-thumb {
-		width: 36px;
-		height: 36px;
+		width: 40px;
+		height: 30px;
+		aspect-ratio: 4 / 3;
+	}
+	.launcher-head .entry-thumb img {
+		object-fit: contain;
+		padding: 2px;
 	}
 	.entry-thumb img {
 		width: 100%;
