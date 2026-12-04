@@ -442,15 +442,6 @@
 		align-items: center;
 	}
 
-.deck-search-wrap :global(.search-icon) {
-		position: absolute;
-		left: 0.68rem;
-		width: 14px;
-		height: 14px;
-		color: var(--mpc-screen-cyan);
-		pointer-events: none;
-	}
-
 .deck-search-wrap input[type='search'] {
 		width: 100%;
 		min-height: 36px;

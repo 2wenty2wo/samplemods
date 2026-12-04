@@ -130,7 +130,7 @@
 			{:else if cell.plainVersion}
 				<span class="plain-ok"><CheckIcon />{cell.plainVersion}</span>
 			{:else}
-				<span class="plain-ok" title="Compatible"><CheckIcon /><span class="sr-only">Works</span></span>
+				<span class="plain-ok" title="Compatible"><CheckIcon /><span class="visually-hidden">Works</span></span>
 			{/if}
 		</span>
 	{:else}
@@ -480,17 +480,6 @@
 	.cell-blank {
 		color: #9a958e;
 		font-weight: 600;
-	}
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
 	}
 	.empty {
 		margin: 1rem;
