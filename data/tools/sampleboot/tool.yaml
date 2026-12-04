@@ -5,6 +5,8 @@ description: >-
 repo: pxcm/SampleBoot
 author: pxcm
 website: https://sampleboot.com/
+watch_pages:
+  - https://sampleboot.com/#works-with
 tags:
   - boot-menu
   - launcher
