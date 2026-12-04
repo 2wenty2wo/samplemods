@@ -1,15 +1,15 @@
-# SampQOL OS: free mod for the Akai MPC Sample
+# SampQOL: free mod for the Akai MPC Sample
 
-SampQOL OS is a free mod for the Akai Professional MPC Sample. It adds up to
+SampQOL is a free mod for the Akai Professional MPC Sample. It adds up to
 16 drum tracks, a step sequencer, a mixer with inserts, 128-slice chop, stem
 export and more to the stock app.
 
 - It starts from the SD card. It does not change the stock firmware.
 - One SD card works on MPC Sample firmware 1.3.0.12 and 1.4.0.8. The mod
   finds the firmware by itself.
-- Firmware 1.4: at each start, the MPC asks if it can start SampQOL OS.
-  Push Yes for SampQOL OS, or No for stock. Firmware 1.3.0: with the SD
-  card in, SampQOL OS starts by itself. Without the SD card, the MPC starts
+- Firmware 1.4: at each start, the MPC asks if it can start SampQOL.
+  Push Yes for SampQOL, or No for stock. Firmware 1.3.0: with the SD
+  card in, SampQOL starts by itself. Without the SD card, the MPC starts
   as stock.
 - Tested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12.
   MPC One, Live and X are not tested yet.
@@ -85,7 +85,7 @@ manual.
 - Screen Mirror: see the MPC screen live in a browser on your computer.
   For blind users, the screen reader of the computer reads it aloud
 
-This list shows only the main features. SampQOL OS has many more: see
+This list shows only the main features. SampQOL has many more: see
 [Manual and changes](#manual-and-changes).
 
 ## Buttons that work differently
@@ -106,7 +106,7 @@ This list shows only the main features. SampQOL OS has many more: see
 Download the zip from [Releases](../../releases). Use the file with the
 highest version number. The release notes show the SHA256 of the zip.
 
-Download SampQOL OS only from [Releases](../../releases) or from
+Download SampQOL only from [Releases](../../releases) or from
 [beatops.io](https://beatops.io). Do not upload or share the zip (see
 [LICENSE](LICENSE)).
 
@@ -116,7 +116,7 @@ Download SampQOL OS only from [Releases](../../releases) or from
    **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must
    show **v1.3.0** or **v1.4.0**. With **v1.4.0**, the firmware must be
    1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai.
-   (When SampQOL OS runs, it shows the SampQOL OS version there.)
+   (When SampQOL runs, it shows the SampQOL version there.)
 2. Unzip the zip file. Copy the file `autorun.sh` and the folder `autorun`
    to the root of an exFAT microSD card. Copy both on all firmware.
 3. Do the steps for your firmware below.
@@ -142,7 +142,7 @@ Firmware 1.4 (v1.4.0):
 Firmware 1.3.0 (v1.3.0):
 
 1. Turn off the MPC. Put the card in the MPC. Turn on the MPC.
-2. SampQOL OS starts by itself. You do not push a button.
+2. SampQOL starts by itself. You do not push a button.
 
 Update from an earlier version: delete the file `autorun.sh` and the folder
 `autorun` from the card. Then copy the new ones (step 2). Your settings
@@ -152,8 +152,8 @@ stay: `mpcqol.conf` is on the top level of the card, not in the folder
 Go back to stock: turn on the MPC without the card. On firmware 1.4, you
 can also push **No** at the question. To use the card on stock, rename the
 file `autorun.sh` (for example to `autorun-off.sh`). Put the name back to
-start SampQOL OS. Before you stop using SampQOL OS, save your project:
-stock does not open the last SampQOL OS project by itself.
+start SampQOL. Before you stop using SampQOL, save your project:
+stock does not open the last SampQOL project by itself.
 
 If the MPC hangs at start-up: hold the power button until the MPC goes off,
 then remove the card. See Troubleshooting in the
@@ -168,27 +168,27 @@ then remove the card. See Troubleshooting in the
 
 ## Report a problem
 
-Open an [issue](../../issues). Give the firmware version, the SampQOL OS
+Open an [issue](../../issues). Give the firmware version, the SampQOL
 version and what you did.
 
 ## Source code
 
-SampQOL OS is closed source for now. When Akai shares more about its open
+SampQOL is closed source for now. When Akai shares more about its open
 firmware plans, I will decide about the source.
 
 ## Support me
-I'm Snare Bes, a producer. I built SampQOL OS to improve my own quality of life on the MPC Sample. It is free and stays free.
+I'm Snare Bes, a producer. I built SampQOL to improve my own quality of life on the MPC Sample. It is free and stays free.
 
-Want to support SampQOL OS? [Leave a tip](https://beatops.io/donate), or check out [BeatOps](https://beatops.io), my other project. Beat finished? BeatOps uploads it to YouTube, BeatStars and SoundCloud in a couple of clicks. It makes the video, thumbnail and tags for you. You can start for free.
+Want to support SampQOL? [Leave a tip](https://beatops.io/donate), or check out [BeatOps](https://beatops.io), my other project. Beat finished? BeatOps uploads it to YouTube, BeatStars and SoundCloud in a couple of clicks. It makes the video, thumbnail and tags for you. You can start for free.
 
 ## License
 
-SampQOL OS is freeware, not open source. See [LICENSE](LICENSE).
+SampQOL is freeware, not open source. See [LICENSE](LICENSE).
 
-You may study and modify SampQOL OS for your own use. Made a modified version
+You may study and modify SampQOL for your own use. Made a modified version
 and want to share it? Ask first: open an [issue](../../issues).
 
-SampQOL OS (c) 2026 Snare Bes. All rights reserved.
+SampQOL (c) 2026 Snare Bes. All rights reserved.
 Akai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.
-SampQOL OS is not affiliated with, endorsed by or supported by inMusic
+SampQOL is not affiliated with, endorsed by or supported by inMusic
 Brands, Inc. or Akai Professional.

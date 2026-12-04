@@ -435,7 +435,7 @@
   "Holla-Back-Entertainment/hs-mpc-free": {
     "full_name": "Holla-Back-Entertainment/hs-mpc-free",
     "database_id": 1479985597,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-03T13:57:02Z",
     "last_commit_at": "2026-12-03T13:53:51Z",
@@ -578,8 +578,8 @@
     "database_id": 1456339402,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-04T18:16:25Z",
-    "last_commit_at": "2026-12-04T18:06:21Z",
+    "pushed_at": "2026-12-04T18:46:54Z",
+    "last_commit_at": "2026-12-04T18:46:51Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -1991,8 +1991,8 @@
     "database_id": 1467117816,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-04T15:51:02Z",
-    "last_commit_at": "2026-12-04T15:48:50Z",
+    "pushed_at": "2026-12-04T19:57:49Z",
+    "last_commit_at": "2026-12-04T19:39:07Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2000,10 +2000,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "desktop-v0.3.12",
-      "published_at": "2026-12-04T15:51:16Z"
+      "tag": "desktop-v0.3.13",
+      "published_at": "2026-12-04T20:49:17Z"
     },
     "releases": [
+      {
+        "tag": "desktop-v0.3.13",
+        "name": "Reverie Desktop 0.3.13",
+        "prerelease": false,
+        "published_at": "2026-12-04T20:49:17Z",
+        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.13",
+        "body": "Reverie Desktop **0.3.13** fixes two editor issues on macOS and Windows that a review found after 0.3.12. The sound is unchanged. The plug-in IDs, parameter IDs, choice order, preset keys and saved projects carry over. MPC Sample and SP-16 stay at [0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8).\n\n### Downloads\n\n| Platform | Package |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.13/Reverie-0.3.13-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.13/Reverie-0.3.13-Windows-x64.zip) |\n| MPC Sample 0.6.8 and SP-16 0.4.4-sp16.23 | [Reverie 0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8) |\n\nBoth archives include installation instructions, four optional VST3 pad presets, the hdslave Plug-in License and third-party notices. The Mac bundles are ad-hoc signed and unnotarized. [SHA-256 checksums](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.13/SHA256SUMS.txt)\n\n### Fixes\n\n- **A second deactivation mid-drag (VST3).** If the host deactivates the plug-in during a drag and then deactivates it again before reactivating, for example after a failed restart, the rest of the drag is still recorded as automation. Before, the second deactivation ended the drag's edit without telling Reverie, and the rest of the drag reached the host as plain values.\n- **MIDI Learn.** A double-click on a control that MIDI Learn is waiting on now restores its default again; 0.3.12 ignored it. Only the double-click that selects the control for Learn leaves its value alone.\n\n### Verification\n\n- Each fix has a test that fails without it. The VST3 check deactivates a second time while a drag goes on. The editor check double-clicks Key while Learn waits on it.\n- On macOS, the CLAP and VST3 passed the host, preset, editor, automation, voice-stealing and VST3-parity tests on Apple Silicon. Under Rosetta they passed the host and VST3-parity tests. Steinberg's VST3 validator passed all 537 checks.\n- On Windows x64, the same tests passed under CrossOver.\n- Rendered by a host, all 75 fingerprint scenes hash the same as 0.3.11 and 0.3.12, on Apple Silicon and under Rosetta.\n- Native Windows, real DAWs and touch screens have not been tried.\n\nMelodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). VST is a registered trademark of Steinberg Media Technologies GmbH. [Desktop source and install guide](https://github.com/hdslave/hdslave-Reverie-Synth/tree/desktop-v0.3.13/mac-clap) · [Plug-in license](https://github.com/hdslave/hdslave-Reverie-Synth/blob/desktop-v0.3.13/LICENSE.txt)\n",
+        "truncated": false
+      },
       {
         "tag": "desktop-v0.3.12",
         "name": "Reverie Desktop 0.3.12",
@@ -2021,15 +2030,6 @@
         "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8",
         "body": "Reverie spends less time rendering dense chords while keeping 24 voices, both oscillators’ four-way unison, the factory sounds and the existing editors. Saved projects keep their plug-in, parameter and preset IDs.\n\n| Platform | Version | Download |\n| --- | --- | --- |\n| MPC Sample | 0.6.8 | [MPC plug-in](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.6.8-MPC-Sample.zip) |\n| SP-16 | 0.4.4-sp16.23 | [SP-16 plug-in](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.4.4-sp16.23-SP-16.zip) |\n| macOS 11 or later, Apple Silicon and Intel | 0.3.11 | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.3.11-macOS-universal.zip) |\n| Windows x64 | 0.3.11 | [CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.3.11-Windows-x64.zip) |\n\nExtract the MPC ZIP at the root of the MPC’s SD card or the SP-16 ZIP at the root of the stick used by hdslaveOS-SP16. Each desktop archive includes both plug-in formats and four optional VST3 pad presets. The Mac bundles are ad-hoc signed and unnotarized. [Desktop installation guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/mac-clap/README.md#download-and-install) · [SHA-256 checksums](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/SHA256SUMS.txt)\n\n### Performance\n\nCompared with the previous releases, the sustained 24-voice test with both oscillators at four-way unison, LP24 filtering and wet effects gave these results.\n\n| Target | Previous | This release | Measurement |\n| --- | ---: | ---: | --- |\n| SP-16 | 474,234 | 442,429 | Mean guest instructions per 64-frame callback, Cortex-A9 QEMU |\n| MPC Sample | 780,740 | 773,230 | Mean guest instructions per 128-frame callback, Cortex-A55 QEMU |\n| Apple Silicon Mac | 39.64 µs | 38.48 µs | Time per 128-frame callback |\n| Intel Mac build under Rosetta | 61.53 µs | 51.23 µs | Time per 128-frame callback |\n| Windows x64 build under CrossOver | 87.89 µs | 72.81 µs | Time per 128-frame callback |\n\nOn SP-16, replacing five chords on the same sample reduced the peak callback from 653,595 to 620,535 instructions. On Rosetta, a single default chord averaged 16.21 µs per callback, down from 17.37 µs. Desktop figures are the median of eight interleaved runs per build. Physical MPC and SP-16 underrun rates and native Windows and Intel Mac DAW timings remain unmeasured. [SP-16 benchmark](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.23/docs/sp16-software-map.md#further-reductions-against-sp1622) · [MPC benchmark](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/README.md#cost)\n\n### Compatibility checks\n\nThe SP-16 build matched all 74 reference audio fingerprints, ten panel captures and 240 animated frames with their redraw regions. The existing modulation-phase advisory after wake remains. The MPC audio, screen and state checks passed. On desktop, all 25 factory sounds matched the previous release at 44.1, 48 and 96 kHz, and the macOS and Windows VST3 builds each passed 537 Steinberg validator checks.\n\nThe archives include the hdslave Plug-in License and platform-specific third-party notices. Melodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). VST is a registered trademark of Steinberg Media Technologies GmbH. [Plug-in license](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/LICENSE.txt)\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.6.7",
-        "name": "Reverie 0.6.7 · MPC Sample, SP-16, macOS and Windows",
-        "prerelease": false,
-        "published_at": "2026-12-03T00:35:46Z",
-        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.7",
-        "body": "The polyphonic rendering improvements from Reverie SP-16 now ship on MPC Sample, macOS and Windows. All editions retain 24 voices, the existing sounds, project and preset IDs, and their original editors.\n\n| Platform | Version | Download |\n| --- | --- | --- |\n| MPC Sample running Melodee or hdslaveOS | 0.6.7 | [MPC Sample ZIP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.7/Reverie-0.6.7-MPC-Sample.zip) |\n| SP-16 running hdslaveOS-SP16 or a compatible plug-in host | 0.4.4-sp16.22 | [SP-16 ZIP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.7/Reverie-0.4.4-sp16.22-SP-16.zip) |\n| macOS 11 or later, Apple Silicon and Intel | 0.3.10 | [Universal CLAP and VST3 ZIP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.7/Reverie-0.3.10-macOS-universal.zip) |\n| Windows x64 | 0.3.10 | [Windows CLAP and VST3 ZIP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.7/Reverie-0.3.10-Windows-x64.zip) |\n\nExtract the MPC ZIP at the root of the SD card or the SP-16 ZIP at the root of the USB stick. For desktop, quit the DAW, extract the ZIP and copy the desired plug-in formats to their installation folders. Both desktop downloads include four optional VST3 presets. The Mac bundles are ad-hoc signed and unnotarized. The SP-16 download now includes the .22 compatibility update. [SP-16 .22 release notes](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.22) · [SP-16 .22 SHA-256](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.7/Reverie-0.4.4-sp16.22-SP-16.zip.sha256). [Desktop installation guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.7/mac-clap/README.md#download-and-install) · [SHA-256 checksums](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.7/SHA256SUMS.txt)\n\n### Heavy-chord performance\n\nVoices share free-running Motion calculations, fixed delay taps clear stale samples in batches, and common render spans use fixed loop sizes. The AArch64 builds vectorize oscillator interpolation, pan and detune and process both stereo LP24 stages in one pass. Windows x64 uses SSE2 for stereo mixing. Each renderer retains the original order of stream additions.\n\n| Target and comparison | 24 sustained voices with 4+4 unison, LP24 and wet effects |\n| --- | --- |\n| MPC Sample vs 0.6.6 | 23.9% fewer mean instructions per 128-frame callback in AArch64 QEMU |\n| SP-16 vs 0.4.4-sp16.20 | 41.3% fewer mean instructions per 64-frame callback in Cortex-A9 QEMU |\n| Apple Silicon vs 0.3.9 | 27.4% lower median engine render time |\n| Intel Mac build under Rosetta vs 0.3.9 | 22.2% lower median engine render time |\n| Windows x64 build under CrossOver vs 0.3.9 | 9.1% lower median engine render time |\n\nReplacing five chords on the same sample reduced peak instructions by 23.7% on MPC and 41.0% on SP-16. With an automation event every sample the peaks fell by 28.2% and 35.6%, respectively. Desktop timings compare four 1,500-block runs per version at 128 frames per block. The single default chord was 1.9% slower in the final Rosetta run and even in an earlier comparison. Physical instrument underruns and native Intel Mac and Windows DAW timings remain unmeasured. [MPC measurements](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.7/README.md#cost) · [SP-16 software map and benchmark](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.21/docs/sp16-software-map.md)\n\n### Verification\n\n- The packaged MPC plug-in matched the published 0.6.6 binary on 75 stereo audio fingerprints and seven screens. The host and sanitizer suites each passed 4,443,566 checks. The hdslaveOS CLAP host loaded the packaged plug-in, played it and exercised state recall.\n- The desktop builds matched 0.3.9 sample for sample across all 25 factory sounds at 44.1, 48 and 96 kHz on Apple Silicon, Rosetta and Windows x64 under CrossOver. The captured editor image on each matched its prior version. Mac and Windows VST3 each passed all 537 Steinberg validator tests. CLAP/VST3 comparison, dense automation and voice-stealing checks also passed.\n- An independent comparison of the packaged MPC and three desktop binaries matched the previous releases on 70 randomized stereo renders per target, covering 8–192 kHz, voice stealing, automation and resets.\n- SP-16 .22 matched all 74 ARM audio fingerprints from .21, passed the SP-16 host tests, and passed the spec checker with the existing modulation-phase advisory after waking. The original .21 build matched .20 on 74 stereo audio fingerprints, ten screenshots and 240 animated frames.\n\nMelodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). The downloads include the full hdslave Plug-in License and platform-specific third-party notices. VST is a registered trademark of Steinberg Media Technologies GmbH. [Plug-in license](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.7/LICENSE.txt)\n\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -2039,8 +2039,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-04T06:53:04Z",
-    "last_commit_at": "2026-12-04T06:51:11Z",
+    "pushed_at": "2026-12-04T19:57:46Z",
+    "last_commit_at": "2026-12-04T16:19:47Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2048,10 +2048,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.9.22",
-      "published_at": "2026-12-04T07:07:31Z"
+      "tag": "v0.9.23",
+      "published_at": "2026-12-04T20:48:21Z"
     },
     "releases": [
+      {
+        "tag": "v0.9.23",
+        "name": "Slink 0.9.23 for macOS and Windows, CLAP and VST3",
+        "prerelease": false,
+        "published_at": "2026-12-04T20:48:21Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.23",
+        "body": "Slink 0.9.23 fixes editor input on macOS and Windows. The sound is unchanged. MPC Sample and SP-16 stay at [0.9.21](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21).\n\n### Choose your download\n\n| Edition | Package |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.23/Slink-0.9.23-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.23/Slink-0.9.23-Windows-x64.zip) |\n| MPC Sample and SP-16 | [Slink 0.9.21](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21) |\n\n### Fixes\n\n- **MIDI Learn.** Selecting a control to learn no longer changes it, whether by a click or a double-click. Before, the double-click's second click reset a knob to its default, rolled a new seed on Regen or set an LFO shape. A later double-click still resets the control while Learn waits for a controller.\n- **Arrow keys during a drag.** An arrow key pressed while you drag a control, or while a finger holds a pad, stays with the editor and doesn't move the DAW's selection.\n- **Windows double-click.** The second click of a quick double-click on a pad or a step now keeps the mouse, so releasing it outside the editor no longer leaves the pad held. A quick second right-click now opens or closes the menu like the first.\n- **Windows cancelled drag.** When a dialog interrupts a drag, the editor lets go of the mouse.\n- **Host restarts mid-drag.** If the host deactivates the plug-in during a drag, for example after an audio device change, the VST3 now records the rest of the drag as one new edit per parameter, even when the host deactivates more than once. Before, the rest of the drag reached the host as plain values, not as automation. The CLAP already kept the drag's gesture open.\n\n### Verification\n\n- Each fix has a test that fails without it. The Windows double-click, right-click, cancelled-drag and arrow-key checks drive the real Win32 window. The VST3 check holds a drag while the host deactivates, and while it deactivates a second time.\n- On macOS, the CLAP and VST3 passed the host, preset, editor and VST3-parity tests on Apple Silicon and under Rosetta. Steinberg's VST3 validator passed all 537 checks.\n- On Windows x64, the same tests passed under CrossOver.\n- The published 0.9.22 CLAP against the new VST3, and the new CLAP against the published 0.9.22 VST3, play the parity performances to the same samples at every block size tested.\n- Native Windows, real DAWs and touch screens have not been tried.\n\nThe plug-in IDs, parameter IDs, choice order, preset keys and saved projects are unchanged. Both archives contain installation instructions. Keep the existing filename when upgrading if your host saves plug-ins by path. VST is a registered trademark of Steinberg Media Technologies GmbH.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.23/SHA256SUMS.txt) · [Desktop controls and installation](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.23/mac-clap/README.md) · [Plug-in license](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.23/LICENSE.txt)\n",
+        "truncated": false
+      },
       {
         "tag": "v0.9.22",
         "name": "Slink 0.9.22 for macOS and Windows, CLAP and VST3",
@@ -2068,15 +2077,6 @@
         "published_at": "2026-12-03T10:54:21Z",
         "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21",
         "body": "Slink 0.9.21 brings per-seed step editing to MPC Sample, hdslaveOS-SP16, macOS and Windows. Change a note, gate, accent or slide, then switch seeds. A fresh seed starts with its generated pattern. Returning to an edited seed restores its changes, including after the project is reopened.\n\n### Choose your download\n\n| Edition | Package |\n| --- | --- |\n| MPC Sample with hdslaveOS or Melodee | [MPC Sample CLAP and panel](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-MPC-Sample.zip) |\n| SP-16 with hdslaveOS-SP16 | [SP-16 CLAP and panel](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-SP-16.zip) |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-Windows-x64.zip) |\n\n### Editing and performance\n\n- **SP-16.** On Perform, turn SELECT to browse steps, tap or press to select one, then turn to edit its pitch. On Pattern, tap a step and use the bottom encoders for pitch, gate, accent and slide. Press SELECT to audition while stopped. Quick edits across seeds are preserved, including a pitch change immediately after Seed Back. A project recall ends a held step drag.\n- **MPC Sample.** From Pattern in Stage → PANEL, press Minus to reach Step Edit. Browse and audition steps, edit the selected note and switches, and choose independent pitch and cutoff LFO waveforms. Existing pad banks retain their octave behavior.\n- **macOS and Windows.** The Perform pads control cutoff and resonance, and envelope modulation and decay. Both LFOs offer five single-cycle waveforms and independent axis locks. Step edits and MIDI mappings travel with desktop projects in CLAP and VST3.\n- **SP-16 readback.** In Cortex-A9 QEMU, reading all 128 step controls took about 12,452 instructions, down from 58,626 in the preceding per-seed preview. All returned values matched. This measures the host reading controls.\n\n### Verification\n\n- The MPC and SP-16 builds retained all 79 prior audio fingerprints for each edition. A saved MPC 0.9.0 project reproduced identical stereo output. Seven SP-16 0.9.20 states, including manual edits, reproduced 617,400 identical stereo frames.\n- The SP-16 binary and ZIP passed the sp16plugins 0.2 checker. Its runtime advisories cover keys outside the Sequence audition range and controls that return to their defaults. AddressSanitizer, UndefinedBehaviorSanitizer and ThreadSanitizer checks passed on the Linux preview.\n- Desktop CLAP and VST3 passed on Apple Silicon, under Rosetta, and on Windows x64 under CrossOver. Steinberg’s VST3 validator passed all 537 checks. A desktop project saved in 0.9.14 restored all 34 original parameters on each target. Physical SP-16, physical MPC Sample and native Windows DAW testing remain outstanding.\n\nKeep the existing plug-in filename when upgrading a hardware project. The SP-16 ZIP extracts at the USB stick root. The MPC archive includes the Melodee plug-in folder and notices. Both desktop archives contain installation instructions. Melodee is by Kerem Kiliç of Ellic Studio. VST is a registered trademark of Steinberg Media Technologies GmbH.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/SHA256SUMS.txt) · [Hardware screen guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.21/docs/screen.md) · [Desktop controls and installation](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.21/mac-clap/README.md) · [Plug-in license](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.21/LICENSE.txt)\n",
-        "truncated": false
-      },
-      {
-        "tag": "sp16-v0.9.19",
-        "name": "Slink 0.9.19 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-03T00:44:18Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.19",
-        "body": "Slink 0.9.19 handles overlapping CLAP note IDs independently in Notes mode and scopes step-pad chokes to the addressed note. State and preset loads refresh the editor and its encoder assignments on hosts without timers. Seed changes are sent again if the host's output queue is full.\n\nThis release also carries the 0.9.17 and 0.9.18 audio-processing and screen-drawing improvements.\n\nExtract the ZIP at the USB stick root. The plug-in keeps its filename at `Plugins/TB-MPC-3-P-0.clap`. The manual and licences are in `PluginDocs/hdslave Slink-docs/`.\n\nThe ARM host tests and sp16plugins 0.2 binary and ZIP checks passed. The checker reports advisories for the existing Regen and Seed Back controls and keys outside the step-audition range. The MPC audio fingerprint is unchanged. Physical SP-16 testing is pending.\n",
         "truncated": false
       }
     ],
@@ -3019,12 +3019,12 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 100,
-    "forks": 18,
+    "stars": 101,
+    "forks": 19,
     "pushed_at": "2026-12-04T08:19:11Z",
     "last_commit_at": "2026-12-04T08:12:45Z",
     "contributors": 6,
-    "open_issues": 35,
+    "open_issues": 36,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -3444,7 +3444,7 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 233,
+    "stars": 234,
     "forks": 127,
     "pushed_at": "2026-12-04T12:31:33Z",
     "last_commit_at": "2026-12-04T12:31:32Z",
@@ -3805,8 +3805,8 @@
     "database_id": 1434987820,
     "stars": 144,
     "forks": 11,
-    "pushed_at": "2026-12-04T17:56:05Z",
-    "last_commit_at": "2026-12-04T17:56:04Z",
+    "pushed_at": "2026-12-04T19:41:49Z",
+    "last_commit_at": "2026-12-04T19:38:08Z",
     "contributors": 1,
     "open_issues": 35,
     "license": null,
@@ -3814,10 +3814,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.5.0",
-      "published_at": "2026-12-03T19:09:42Z"
+      "tag": "v0.5.1",
+      "published_at": "2026-12-04T19:41:49Z"
     },
     "releases": [
+      {
+        "tag": "v0.5.1",
+        "name": "SampQOL 0.5.1 (beta)",
+        "prerelease": false,
+        "published_at": "2026-12-04T19:41:49Z",
+        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.1",
+        "body": "SampQOL is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.1\n\n- Firmware 1.4: a message tells you when a VST2 plugin is in the wrong folder on the SD card (for example one folder too deep). The MPC does not load such a plugin, and stock shows no message.\n\n## Fixed in 0.5.1\n\n- Firmware 1.3.0: a change of the MIDI Port in MIDI Config applies to all tracks at once, as on firmware 1.4. Before, only the current track changed.\n- Firmware 1.4: when the VST2 plugin of the Knob FX is gone (SD card out, plugin removed), the Knob FX is LP Filter, as in stock. It changed to the next plugin in the list.\n\n## Fixed in 0.5.1 (stock problems)\n\n- 16 LEVELS Tune and Scale: when a recorded note overlaps the next note of the same pad, the next note plays to its end. Stock stopped it at the end of the first note (Mono pads).\n\n## Known issues\n\n- The EQ page does not record automation: the MPC records no EQ knob moves.\n- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type SP1200 Ring, on the effect page of the insert, not in Knob FX. The other types play 100 % wet, as in stock.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\n1. Check the MPC. Start the MPC **without** the SampQOL card. Push **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must show **v1.3.0** or **v1.4.0**. With **v1.4.0**, the firmware must be 1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai. (When SampQOL runs, it shows the SampQOL version there.)\n2. Download **SampQOL-OS-v0.5.1.zip** below and unzip it.\n3. Copy the file **autorun.sh** and the folder **autorun** to the root of an exFAT microSD card. Copy both on all firmware.\n\nFirmware 1.4 (v1.4.0):\n\n4. Start the MPC without the card. Push **SHIFT** + **PAD 8**, then **B2** (Settings). In **DEV ENHANCEMENTS (BETA)**, set **Dev Enhancements (Beta)** to On, then **Developer Mode** to On. Push **OK** at each warning. **Warning:** Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See [\"Is it safe?\"](https://snarebes.github.io/SampQOL-OS/#is-it-safe) in the manual.\n5. Turn off the MPC with the power button and push **Yes**. The MPC keeps Developer Mode only after this power off.\n6. Put the card in the MPC. Turn on the MPC.\n7. The MPC asks \"Autorun script ... Do you want to run it now?\". Push **Yes** at once: the question shows for about 1 second only. Missed it? Wait until the project is loaded. Then take the card out and put it back in: the MPC asks again.\n\nFirmware 1.3.0 (v1.3.0):\n\n4. Turn off the MPC. Put the card in the MPC. Turn on the MPC.\n5. SampQOL starts by itself. You do not push a button.\n\nUpdate from an earlier version: delete the file **autorun.sh** and the folder **autorun** from the card, then copy the new ones. Your settings stay: mpcqol.conf is on the top level of the card, not in the folder autorun.\n\nGo back to stock: turn on the MPC without the card. On firmware 1.4, you can also push **No** at the question. To use the card on stock, rename the file **autorun.sh** (for example to **autorun-off.sh**). Before you stop using SampQOL, save your project: stock does not open the last SampQOL project by itself.\n\nIf the MPC hangs at start-up: hold the power button until the MPC goes off, then remove the card. See Troubleshooting in Manual.html.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 32445832c68f5bae6cce2f27f0098928e5bfee27a335f3e6114a09f561fb80ff\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.5.0",
         "name": "SampQOL OS 0.5.0 (beta)",
@@ -3834,15 +3843,6 @@
         "published_at": "2026-11-23T22:28:04Z",
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.2",
         "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It starts from the SD card and does not change the stock firmware. With the SD card in, it starts by itself. Without the SD card, the MPC starts as stock 1.3.0.\n\nTested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## Fixed in 0.4.2\n\n- Notes that you copy to another track play with the same timing. RT Swing (SEQ, K3) is one value for the whole sequence, for all drum tracks. Each track had its own RT Swing, so the copy played with a different swing (GitHub #95).\n- 16 LEVELS in Scale, on a track with its own MIDI channel: the pad pressure (aftertouch) goes out on the note that plays. It went out on the pad's own note, a note that did not play. A synth could then keep a note playing after you let go of the pad.\n- Load Kit loads a drum program (.xpm) that MPC 3.9 or newer saved. It showed \"Only a drum program can load as a kit\", also for a drum program. MPC 3.9 saves a .xpm in a new file format, with its WAV files in a folder next to it: for Boom Kit.xpm, the folder Boom Kit_[ProgramData]. As before, only the samples load.\n\n## Known issues\n\n- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, that pad does not record again until you restart the MPC. Other pads still record. To prevent this, erase the pad on the SAMPLE screen. The next version fixes this.\n- Resample Pad: SHIFT shows Pad FX (B2) and Knob FX (B3) only when that effect is on. With no effect on, SHIFT shows nothing. Turn the effect on first (a Pad FX in Fixed or Latch, or the Knob FX). The next version always shows both.\n- The FADER MIDI CC Number and MIDI CC Channel go back to CC 7 and channel 1 when you restart the MPC. This also occurs when you set them in mpcqol.conf. Set them again after each start.\n- A project with a different time signature per sequence opens with one time signature for all sequences on a stock MPC Sample, and with Time Sig set to All.\n- Without SampQOL OS (also on the MPC Live), the pad mutes of each sequence do not play. The pads have the mutes of the save in all sequences.\n- Mute notes uses the probability of the note: a muted note has probability 0, and unmute sets it to 100 %. The MPC Sample has no probability, so you do not lose anything there. On an MPC with probability (MPC Live, One, X): a muted note shows 0 %, and a note that you mute and unmute on the MPC Sample loses its old probability.\n- Without SampQOL OS (also on the MPC Live), a Chop Mode recording with Note On can stop a slice too early: at the end of the slice before it.\n- MIDI Config: when you change the MIDI Port, only the track that you see changes to the new port. The other tracks still send to the old port until you select them. After a port change, select each track once. The next version changes the port of all tracks.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 305fc0620f38032be76b4346905635f98bfc5c037801329312a54dcf74a288b1\n\n## License\n\nSampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n\n\n\n\n\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.4.1",
-        "name": "SampQOL OS 0.4.1 (beta)",
-        "prerelease": false,
-        "published_at": "2026-11-23T19:46:58Z",
-        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.1",
-        "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It starts from the SD card and does not change the stock firmware. With the SD card in, it starts by itself. Without the SD card, the MPC starts as stock 1.3.0.\n\nTested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## Fixed in 0.4.1\n\n- Save Sample and Save Project: Do It! (B3) shows the folder page again, so you can pick the folder and the drive. In 0.4.0 the page did not show: the first B3 seemed to do nothing, the second B3 saved into the default folder (Samples/User or Projects/User on Internal, or the Projects folder on the SD card), and after the first B3 the ENCODER seemed to stop working.\n- Monitor On: from start-up, you hear the input without the Knob FX and the master effects. Before, you heard these effects on the input until you opened SAMPLE RECORD one time.\n- Stems Separation: when the internal storage is too full, the screen tells you to save the project to the SD card and load it again. It showed only \"Not enough space\", without what to do.\n- Stems Separation works with a sample name that holds \" * : < > ? \\ or |, and with a long sample name that has an accent (é, ü). The split failed: the SD card did not accept the stem file name. The stem names get \"_\" in place of these characters.\n- Stems Separation: when a split file is missing on the SD card, the screen shows which file and where (\"Not found: autorun/split/spl4h.bin\"). It showed only \"Split files missing\".\n- The mod screens show names with accents and other special characters (é, ü, ñ, €) correctly. \"café\" showed as \"cafÃ©\".\n- Time Sig Per Seq: a loaded project gives each sequence the right length for its time signature. In 0.4.0 a sequence in for example 7/8 could load with the length of 4/4 bars, so it played too long.\n- Pad View and Track View: each note of a pad shows as its own block. In 0.4.0 two notes side by side, or a note inside a long note, showed as one block, so you could not see the second note. In the Track View with very many notes, the last notes did not show.\n\n## Fixed in 0.4.1 (stock problems)\n\n- Resample: a second pad push on the \"Select pad\" screen does nothing. Stock started a second render, and the MPC froze on the progress bar.\n\n## Known issues\n\n- A project with a different time signature per sequence opens with one time signature for all sequences on a stock MPC Sample, and with Time Sig set to All.\n- Without SampQOL OS (also on the MPC Live), the pad mutes of each sequence do not play. The pads have the mutes of the save in all sequences.\n- Mute notes uses the probability of the note: a muted note has probability 0, and unmute sets it to 100 %. The MPC Sample has no probability, so you do not lose anything there. On an MPC with probability (MPC Live, One, X): a muted note shows 0 %, and a note that you mute and unmute on the MPC Sample loses its old probability.\n- Without SampQOL OS (also on the MPC Live), a Chop Mode recording with Note On can stop a slice too early: at the end of the slice before it.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 489fb4d81ee638740381b364ae29888d14cbc217b65b99b1702dabae334f1e7e\n\n## License\n\nSampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n",
         "truncated": false
       }
     ],
