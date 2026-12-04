@@ -256,7 +256,7 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
-		gap: 1.05rem;
+		gap: 1.25rem;
 		align-items: stretch;
 	}
 

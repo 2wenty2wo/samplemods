@@ -162,7 +162,7 @@
 </section>
 
 <div class="wrap boots-wrap">
-	<section class="filter-bar" aria-label="Firmware view">
+	<section class="filter-bar mpc-panel" aria-label="Firmware view">
 		<span class="silk-label">Firmware view</span>
 		<RockerSwitch
 			ariaLabel="Firmware"
@@ -173,56 +173,58 @@
 		<p class="filter-hint">{hint}</p>
 	</section>
 
-	<div class="matrix-desktop" role="region" aria-label="Compatibility matrix">
-		<table class="boots-table">
-			<thead>
-				<tr>
-					<th scope="col" class="col-entry">Entry · {filtered.rows.length}</th>
-					{#each matrix.columns as col (col.id)}
-						<th
-							scope="col"
-							class="col-launcher"
-							class:is-archived={col.archived}
-							class:is-dimmed={dimmed.has(col.id)}
-						>
-							<a href="{base}{col.path}" class="launcher-head">
-								{@render launcherThumb(col)}
-								<span class="launcher-name">{col.name}</span>
-								{#if col.firmware_label}
-									<span class="launcher-fw">{col.firmware_label}</span>
-								{/if}
-							</a>
-						</th>
-					{/each}
-				</tr>
-			</thead>
-			<tbody>
-				{#each filtered.rows as row (row.id)}
+	<div class="matrix-desktop mpc-panel" role="region" aria-label="Compatibility matrix">
+		<div class="matrix-scroll mpc-tray">
+			<table class="boots-table">
+				<thead>
 					<tr>
-						<th scope="row" class="row-entry">
-							<a href="{base}{row.path}" class="entry-link">
-								{@render entryThumb(row, 40, 30)}
-								<span class="entry-text">
-									<span class="entry-name">{row.name}</span>
-									<span class="chip chip-category" style="--pad-glow: {sectionGlow(row.section)}"
-										>{sectionSingularLabel(row.section)}</span
-									>
-								</span>
-							</a>
-						</th>
+						<th scope="col" class="col-entry">Entry · {filtered.rows.length}</th>
 						{#each matrix.columns as col (col.id)}
-							<td
-								class="cell"
+							<th
+								scope="col"
+								class="col-launcher"
 								class:is-archived={col.archived}
 								class:is-dimmed={dimmed.has(col.id)}
 							>
-								{@render cellBody(row.cells[col.id])}
-							</td>
+								<a href="{base}{col.path}" class="launcher-head">
+									{@render launcherThumb(col)}
+									<span class="launcher-name">{col.name}</span>
+									{#if col.firmware_label}
+										<span class="launcher-fw">{col.firmware_label}</span>
+									{/if}
+								</a>
+							</th>
 						{/each}
 					</tr>
-				{/each}
-			</tbody>
-		</table>
+				</thead>
+				<tbody>
+					{#each filtered.rows as row (row.id)}
+						<tr>
+							<th scope="row" class="row-entry">
+								<a href="{base}{row.path}" class="entry-link">
+									{@render entryThumb(row, 40, 30)}
+									<span class="entry-text">
+										<span class="entry-name">{row.name}</span>
+										<span class="chip chip-category" style="--pad-glow: {sectionGlow(row.section)}"
+											>{sectionSingularLabel(row.section)}</span
+										>
+									</span>
+								</a>
+							</th>
+							{#each matrix.columns as col (col.id)}
+								<td
+									class="cell"
+									class:is-archived={col.archived}
+									class:is-dimmed={dimmed.has(col.id)}
+								>
+									{@render cellBody(row.cells[col.id])}
+								</td>
+							{/each}
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
 		{#if !filtered.rows.length}
 			<p class="empty">No entries have an explicit {fw} compatibility record yet.</p>
 		{/if}
@@ -230,7 +232,7 @@
 
 	<ul class="matrix-mobile">
 		{#each filtered.rows as row (row.id)}
-			<li class="mobile-card">
+			<li class="mobile-card mpc-panel">
 				<a href="{base}{row.path}" class="entry-link mobile-head">
 					{@render entryThumb(row, 44, 33)}
 					<span class="entry-text">
@@ -240,7 +242,7 @@
 						>
 					</span>
 				</a>
-				<div class="mobile-grid">
+				<div class="mobile-grid mpc-tray">
 					{#each matrix.columns as col (col.id)}
 						<a
 							href="{base}{col.path}"
@@ -375,7 +377,8 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.65rem 1rem;
-		margin-bottom: 1rem;
+		padding: 0.8rem 1rem;
+		margin-bottom: 1.25rem;
 	}
 	.filter-hint {
 		margin: 0;
@@ -385,9 +388,9 @@
 	}
 
 	.matrix-desktop {
-		border: 1px solid #b8b3ac;
-		border-radius: var(--radius);
-		background: color-mix(in srgb, var(--mpc-body-light) 88%, white);
+		padding: 0.7rem;
+	}
+	.matrix-scroll {
 		overflow-x: auto;
 	}
 	.boots-table {
@@ -397,16 +400,20 @@
 	}
 	.boots-table th,
 	.boots-table td {
-		border-bottom: 1px solid #b8b3ac;
-		border-right: 1px solid #b8b3ac;
+		border-bottom: 1px solid rgb(27 28 32 / 0.12);
+		border-right: 1px solid rgb(27 28 32 / 0.12);
 		padding: 0.55rem 0.6rem;
 		vertical-align: middle;
+	}
+	.boots-table tbody tr:last-child :is(th, td) {
+		border-bottom: none;
 	}
 	.boots-table :is(th, td):last-child {
 		border-right: none;
 	}
 	.boots-table thead th {
-		background: color-mix(in srgb, var(--mpc-body-mid) 70%, white);
+		background: color-mix(in srgb, var(--mpc-body-mid) 65%, var(--mpc-body-light));
+		border-bottom: 1px solid rgb(27 28 32 / 0.18);
 		font-weight: 700;
 		text-align: left;
 	}
@@ -416,11 +423,11 @@
 		left: 0;
 		z-index: 1;
 		min-width: 11rem;
-		box-shadow: 1px 0 0 #b8b3ac;
-		background: color-mix(in srgb, var(--mpc-body-mid) 70%, white);
+		box-shadow: 1px 0 0 rgb(27 28 32 / 0.14);
+		background: color-mix(in srgb, var(--mpc-body-mid) 65%, var(--mpc-body-light));
 	}
 	.row-entry {
-		background: color-mix(in srgb, var(--mpc-body-light) 88%, white);
+		background: var(--mpc-body-light);
 		text-align: left;
 		font-weight: 600;
 	}
@@ -552,6 +559,8 @@
 	}
 	.fw-tag {
 		opacity: 0.75;
+		white-space: nowrap;
+		flex-shrink: 0;
 	}
 	.plain-ok {
 		display: inline-flex;
@@ -593,13 +602,10 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		gap: 0.75rem;
+		gap: 0.95rem;
 	}
 	.mobile-card {
-		border: 1px solid #b8b3ac;
-		border-radius: var(--radius);
-		padding: 0.75rem;
-		background: color-mix(in srgb, var(--mpc-body-light) 88%, white);
+		padding: 0.85rem 0.9rem;
 	}
 	.mobile-head {
 		margin-bottom: 0.65rem;
@@ -611,23 +617,22 @@
 	.mobile-grid {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 0.45rem;
+		gap: 1px;
+		background: rgb(27 28 32 / 0.14);
 	}
 	.mobile-cell {
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
 		min-height: 3.6rem;
-		padding: 0.45rem 0.5rem;
-		border: 1px solid #b8b3ac;
-		border-radius: 4px;
-		background: color-mix(in srgb, var(--mpc-body-recess) 18%, white);
+		padding: 0.5rem 0.55rem;
+		background: var(--mpc-body-light);
 		text-decoration: none;
 		color: inherit;
 		font-size: 0.72rem;
 	}
 	.mobile-cell.is-hit {
-		border-color: color-mix(in srgb, #2ee65a 35%, #b8b3ac);
+		background: color-mix(in srgb, var(--mpc-body-light) 82%, var(--mpc-screen-white));
 	}
 	.mobile-launcher {
 		display: flex;

@@ -97,7 +97,7 @@
 </section>
 
 <div class="wrap releases-wrap">
-	<section class="filter-bar" aria-label="Filter releases by section">
+	<section class="filter-bar mpc-panel" aria-label="Filter releases by section">
 		<div class="filter-group">
 			<span class="silk-label">SECTION</span>
 			<div class="hw-buttons" role="group" aria-label="Section">
@@ -254,13 +254,7 @@
 		justify-content: space-between;
 		gap: 1rem 1.5rem;
 		padding: 0.95rem 1.1rem;
-		background: var(--mpc-body-mid);
-		border: 1px solid var(--mpc-body-recess);
-		border-radius: var(--radius);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 2px 4px rgb(0 0 0 / 0.06);
-		margin-bottom: 0.9rem;
+		margin-bottom: 1.1rem;
 	}
 
 	.filter-group {

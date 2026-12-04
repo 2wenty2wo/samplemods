@@ -329,7 +329,7 @@
 .detail-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 74ch) minmax(300px, 1fr);
-		gap: 2rem;
+		gap: 2.25rem;
 		align-items: start;
 	}
 
@@ -337,7 +337,7 @@
 		grid-column: 1;
 		grid-row: 1;
 		display: grid;
-		gap: 2rem;
+		gap: 2.15rem;
 		min-width: 0;
 	}
 
@@ -345,7 +345,7 @@
 		grid-column: 2;
 		grid-row: 1;
 		display: grid;
-		gap: 1.5rem;
+		gap: 1.65rem;
 		min-width: 0;
 	}
 
