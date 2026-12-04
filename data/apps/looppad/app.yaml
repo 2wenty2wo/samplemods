@@ -8,9 +8,10 @@ tags:
   - looper
   - live
   - mixing
-install: boot-thingy
+install: sd-card
 firmware: 1.3.0.12
-requires:
-  - mpc-boot-thingy
+# README: "LoopPad currently has no standalone Exit / Power-Off function."
+# https://github.com/larsoholm/LoopPad#installation — the required launcher is no longer available.
+note: The maker's supported installation and reboot/recovery workflow requires a launcher whose repository is no longer available.
 runs_on: [device]
 audience: [musician, developer]

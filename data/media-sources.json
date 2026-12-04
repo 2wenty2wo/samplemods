@@ -835,31 +835,6 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],
-  "mpc-boot-thingy": [
-    {
-      "file": "screenshots/01-splash-screen.webp",
-      "source": "https://raw.githubusercontent.com/garrettjwilke/mpc-boot-thingy/HEAD/splash-screen.png",
-      "repo": "garrettjwilke/mpc-boot-thingy"
-    },
-    {
-      "file": "screenshots/02-app-grid.webp",
-      "source": "supplied by the catalog owner",
-      "repo": "garrettjwilke/mpc-boot-thingy",
-      "note": "320x240 device capture, converted from PNG to lossless WebP"
-    },
-    {
-      "file": "screenshots/03-app-list.webp",
-      "source": "supplied by the catalog owner",
-      "repo": "garrettjwilke/mpc-boot-thingy",
-      "note": "320x240 device capture, converted from PNG to lossless WebP"
-    },
-    {
-      "file": "screenshots/04-settings.webp",
-      "source": "supplied by the catalog owner",
-      "repo": "garrettjwilke/mpc-boot-thingy",
-      "note": "320x240 device capture, converted from PNG to lossless WebP"
-    }
-  ],
   "mpc-cavestory": [
     {
       "file": "screenshots/01-pad-rebind-no-game-data.webp",
@@ -1050,26 +1025,6 @@
       "file": "screenshots/04-looper.webp",
       "source": "https://raw.githubusercontent.com/ioma8/mpc-minimod/HEAD/docs/images/looper.png",
       "repo": "ioma8/mpc-minimod"
-    }
-  ],
-  "mpc-mix": [
-    {
-      "file": "screenshots/01-mixer.webp",
-      "source": "https://raw.githubusercontent.com/orrpunk-art/MPC-Mix/main/docs/screenshots/mixer.png",
-      "repo": "orrpunk-art/MPC-Mix",
-      "note": "Mixer screenshot from the project README; converted to WebP quality 92"
-    },
-    {
-      "file": "screenshots/02-eq.webp",
-      "source": "https://raw.githubusercontent.com/orrpunk-art/MPC-Mix/main/docs/screenshots/eq.png",
-      "repo": "orrpunk-art/MPC-Mix",
-      "note": "EQ screenshot from the project README; converted to WebP quality 92"
-    },
-    {
-      "file": "screenshots/03-chop-editor.webp",
-      "source": "https://raw.githubusercontent.com/orrpunk-art/MPC-Mix/main/docs/screenshots/chop-editor.png",
-      "repo": "orrpunk-art/MPC-Mix",
-      "note": "Chop Editor screenshot from the project README; converted to WebP quality 92"
     }
   ],
   "mpc-nam-player": [

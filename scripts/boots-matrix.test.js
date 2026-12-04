@@ -30,14 +30,14 @@ assert.deepEqual(buildBootsMatrix([
 
 const matrix = buildBootsMatrix(mods, compat);
 
-assert.equal(matrix.columns.length, 4);
+assert.equal(matrix.columns.length, 3);
 assert.deepEqual(
 	matrix.columns.map((c) => c.id),
-	['sampleboot', 'mpselector', 'hs-boot', 'mpc-boot-thingy']
+	['sampleboot', 'mpselector', 'hs-boot']
 );
-assert.equal(matrix.columns.at(-1)?.archived, true);
-assert.equal(matrix.stats.entries, 25);
-assert.equal(matrix.stats.links, 48);
+assert.ok(!mods.some((entry) => ['mpc-boot-thingy', 'mpc-mix'].includes(entry.id)));
+assert.equal(matrix.stats.entries, 20);
+assert.equal(matrix.stats.links, 33);
 assert.equal(matrix.stats.scopedCells, 24);
 assert.equal(matrix.stats.fw13, 8);
 assert.equal(matrix.stats.fw14, 14);
@@ -47,7 +47,12 @@ assert.ok(am);
 assert.ok(am.cells.sampleboot?.badges.some((b) => b.fw === '1.3'));
 assert.equal(am.cells.mpselector, null);
 assert.equal(am.cells['hs-boot']?.plainCheck, true);
-assert.equal(am.cells['mpc-boot-thingy']?.plainCheck, true);
+
+for (const [id, launcherId] of [['epicycle', 'sampleboot'], ['hdslaveos', 'sampleboot'], ['fm-step', 'hs-boot']]) {
+	const row = matrix.rows.find((r) => r.id === id);
+	assert.equal(row?.cells[launcherId]?.plainCheck, true, `${id} has its maker-documented launcher link`);
+	assert.equal(row?.status, 'experimental');
+}
 
 const consoleRow = matrix.rows.find((r) => r.id === 'console-mpc');
 assert.ok(consoleRow);
@@ -65,7 +70,6 @@ assert.ok(melodee.cells.mpselector?.badges.some((b) => b.fw === '1.4' && b.versi
 const filtered14 = filterBootsMatrix(matrix, '1.4');
 assert.equal(filtered14.rows.length, 14);
 assert.ok(filtered14.dimmedLauncherIds.includes('hs-boot'));
-assert.ok(filtered14.dimmedLauncherIds.includes('mpc-boot-thingy'));
 assert.ok(!filtered14.dimmedLauncherIds.includes('sampleboot'));
 assert.ok(!filtered14.dimmedLauncherIds.includes('mpselector'));
 
@@ -74,7 +78,7 @@ assert.equal(filtered13.rows.length, 8);
 assert.ok(filtered13.dimmedLauncherIds.includes('mpselector'));
 
 const all = filterBootsMatrix(matrix, '');
-assert.equal(all.rows.length, 25);
+assert.equal(all.rows.length, 20);
 assert.deepEqual(all.dimmedLauncherIds, []);
 
 console.log('boots-matrix tests passed');

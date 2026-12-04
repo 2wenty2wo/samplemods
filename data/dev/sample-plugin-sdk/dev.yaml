@@ -9,6 +9,9 @@ tags:
   - sdk
   - plugins
 install: none
+# "The stock MPC Sample (firmware 1.4) loads effect plug-ins only, as Knob FX"
+# https://github.com/keremimo/sample-plugin-sdk — firmware scope of built effects; the SDK runs on desktop.
+firmware: "1.4"
 runs_on: [desktop]
 audience: [developer]
 price: free
