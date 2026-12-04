@@ -76,6 +76,23 @@
 	</span>
 {/snippet}
 
+{#snippet launcherThumb(entry)}
+	{@const media = thumb(entry)}
+	<span class="bezel-screen" style="width: 2.75rem; border-width: 2px" aria-hidden="true">
+		{#if media.src}
+			<img
+				class="screen-img"
+				class:is-logo={media.kind === 'logo'}
+				src={media.src}
+				alt=""
+				loading="lazy"
+			/>
+		{:else}
+			<span class="entry-initials">{initials(entry.name)}</span>
+		{/if}
+	</span>
+{/snippet}
+
 {#snippet cellBody(cell)}
 	{#if cell}
 		{@const badges = cellBadges(cell, fw)}
@@ -162,7 +179,7 @@
 							class:is-dimmed={dimmed.has(col.id)}
 						>
 							<a href="{base}{col.path}" class="launcher-head">
-								{@render entryThumb(col, 36, 36)}
+								{@render launcherThumb(col)}
 								<span class="launcher-name">{col.name}</span>
 								{#if col.firmware_label}
 									<span class="launcher-fw">{col.firmware_label}</span>
@@ -471,16 +488,6 @@
 		flex-shrink: 0;
 		border-radius: 3px;
 		background: var(--mpc-bezel-black);
-	}
-	/* Launcher column thumbs: 4:3 screen frame, full image (contain) */
-	.launcher-head .entry-thumb {
-		width: 40px;
-		height: 30px;
-		aspect-ratio: 4 / 3;
-	}
-	.launcher-head .entry-thumb img {
-		object-fit: contain;
-		padding: 2px;
 	}
 	.entry-thumb img {
 		width: 100%;

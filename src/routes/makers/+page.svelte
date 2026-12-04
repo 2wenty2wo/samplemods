@@ -80,25 +80,34 @@
 	<search class="makers-controls" aria-label="Sort and filter makers">
 		<div class="controls-left">
 			<span class="silk-label">Sort by</span>
-			<div class="fw-seg" role="group" aria-label="Sort makers">
+			<div class="filter-group" role="group" aria-label="Sort makers">
 				<button
 					type="button"
-					class:is-on={sortBy === 'projects'}
+					class="hw-btn filter-btn"
+					style="--btn-lit: #FF8A1E"
 					aria-pressed={sortBy === 'projects'}
-					onclick={() => (sortBy = 'projects')}>Projects</button
+					onclick={() => (sortBy = 'projects')}
 				>
+					Projects
+				</button>
 				<button
 					type="button"
-					class:is-on={sortBy === 'stars'}
+					class="hw-btn filter-btn"
+					style="--btn-lit: #FF8A1E"
 					aria-pressed={sortBy === 'stars'}
-					onclick={() => (sortBy = 'stars')}>Stars</button
+					onclick={() => (sortBy = 'stars')}
 				>
+					Stars
+				</button>
 				<button
 					type="button"
-					class:is-on={sortBy === 'releases'}
+					class="hw-btn filter-btn"
+					style="--btn-lit: #FF8A1E"
 					aria-pressed={sortBy === 'releases'}
-					onclick={() => (sortBy = 'releases')}>Releases</button
+					onclick={() => (sortBy = 'releases')}
 				>
+					Releases
+				</button>
 			</div>
 		</div>
 
@@ -330,33 +339,15 @@
 		gap: 0.5rem 0.7rem;
 	}
 
-	/* Same segmented control as /boots/ firmware view */
-	.fw-seg {
-		display: inline-flex;
-		background: #2a2d36;
-		border: 1px solid #1b1d24;
-		border-radius: 6px;
-		overflow: hidden;
-		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+	.filter-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
 	}
-	.fw-seg button {
-		appearance: none;
-		border: 0;
-		margin: 0;
-		padding: 0.48rem 0.85rem;
-		background: transparent;
-		color: #d8d4ce;
-		font: 700 0.72rem/1.2 var(--font-sans);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		cursor: pointer;
-	}
-	.fw-seg button + button {
-		border-left: 1px solid #1b1d24;
-	}
-	.fw-seg button.is-on {
-		background: var(--mpc-btn-orange);
-		color: var(--mpc-pad-text);
+
+	.filter-btn {
+		padding: 0.34rem 0.62rem;
+		font-size: 0.72rem;
 	}
 
 	.search-wrap {
