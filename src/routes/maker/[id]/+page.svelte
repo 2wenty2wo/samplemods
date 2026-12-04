@@ -54,12 +54,12 @@
 	image={defaultShareImage(base)}
 />
 
-<section class="page-hero-band" aria-label="Maker overview">
-	<div class="hero-inner">
+<section class="mpc-hero-band" aria-label="Maker overview">
+	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
 			<a href="{base}/makers/">← All makers</a>
 		</div>
-		<div class="maker-screen">
+		<div class="mpc-hero-screen">
 			<div class="maker-top">
 				<div class="maker-identity">
 					{#if maker.avatar}
@@ -68,39 +68,39 @@
 						<span class="avatar monogram" aria-hidden="true">{initials(maker.name)}</span>
 					{/if}
 					<div class="maker-text">
-						<p class="maker-kicker">MPC SAMPLE MAKER</p>
-						<h1 class="maker-name">{maker.name}</h1>
+						<p class="mpc-hero-kicker maker-kicker">MPC SAMPLE MAKER</p>
+						<h1 class="mpc-hero-title maker-name">{maker.name}</h1>
 						{#if maker.bio}
-							<p class="maker-bio">{maker.bio}</p>
+							<p class="mpc-hero-lead maker-bio">{maker.bio}</p>
 						{/if}
 						<MakerLinks links={maker.links} />
 					</div>
 				</div>
 
-				<dl class="maker-stats" aria-label="Maker statistics">
-					<div class="stat-box">
-						<dt>ENTRIES</dt>
-						<dd class="stat-val amber">{maker.entry_count}</dd>
+				<dl class="mpc-hero-stats maker-stats" aria-label="Maker statistics">
+					<div class="mpc-stat-box">
+						<dt>PROJECTS</dt>
+						<dd class="stat-amber">{maker.entry_count}</dd>
 					</div>
 					{#if maker.release_count !== null}
-						<div class="stat-box">
+						<div class="mpc-stat-box">
 							<dt>RELEASES</dt>
-							<dd class="stat-val cyan">{maker.release_count}</dd>
+							<dd class="stat-cyan">{maker.release_count}</dd>
 						</div>
 					{/if}
 					{#if maker.stars !== null}
-						<div class="stat-box">
+						<div class="mpc-stat-box">
 							<dt>STARS</dt>
-							<dd class="stat-val white">{maker.stars}</dd>
+							<dd class="stat-white">{maker.stars}</dd>
 						</div>
 					{/if}
 					{#if maker.making_since}
 						<div
-							class="stat-box"
+							class="mpc-stat-box"
 							title="Date this maker's first project was listed in the Sample Mods catalog."
 						>
 							<dt>LISTED SINCE</dt>
-							<dd class="stat-val green">{formatCatalogDate(maker.making_since)}</dd>
+							<dd class="stat-green stat-date">{formatCatalogDate(maker.making_since)}</dd>
 						</div>
 					{/if}
 				</dl>
@@ -193,49 +193,6 @@
 </div>
 
 <style>
-	/* —— Maker Hero Band (matches HomeHero MPC screen grammar) —— */
-	.page-hero-band {
-		background: var(--mpc-bezel-black);
-		color: var(--mpc-screen-text);
-		border-bottom: 4px solid var(--mpc-body-recess);
-		padding: 1.05rem 0 1.45rem;
-		margin-bottom: 1.45rem;
-	}
-
-	.hero-inner {
-		width: min(1200px, 100% - 2rem);
-		margin-inline: auto;
-	}
-
-	.hero-crumb {
-		margin-bottom: 0.65rem;
-	}
-
-	.hero-crumb a {
-		display: inline-flex;
-		align-items: center;
-		min-block-size: var(--target-size, 24px);
-		font-family: var(--font-sans);
-		font-size: 0.74rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--mpc-screen-cyan);
-		text-decoration: none;
-	}
-
-	.hero-crumb a:hover {
-		text-decoration: underline;
-	}
-
-	.maker-screen {
-		background: #000;
-		border: 1px solid #404048;
-		border-radius: 8px;
-		padding: 1.3rem 1.45rem;
-		box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
-	}
-
 	.maker-top {
 		display: flex;
 		flex-wrap: wrap;
@@ -279,84 +236,20 @@
 	}
 
 	.maker-kicker {
-		display: inline-block;
-		margin: 0 0 0.4rem;
-		padding: 0.16rem 0.52rem;
-		border-radius: 1px;
-		background: var(--mpc-screen-white);
-		color: #000;
-		font-family: var(--font-screen);
-		font-size: 0.7rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
+		margin-bottom: 0.4rem;
 	}
 
 	.maker-name {
-		margin: 0;
-		font-family: var(--font-display);
-		font-weight: 700;
-		font-variation-settings: 'wdth' 105, 'wght' 700;
-		font-size: clamp(1.5rem, 3vw, 2.15rem);
-		line-height: 1.1;
-		color: var(--mpc-screen-white);
-		letter-spacing: -0.01em;
+		margin-bottom: 0;
 		overflow-wrap: anywhere;
 	}
 
 	.maker-bio {
-		margin: 0.45rem 0 0;
-		font-size: 0.94rem;
-		line-height: 1.48;
-		color: #d5d8e0;
+		margin-top: 0.45rem;
 		max-width: 58ch;
 	}
 
-	.maker-stats {
-		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.55rem;
-	}
-
-	.stat-box {
-		background: #181818;
-		border: 1px solid #404048;
-		border-radius: 2px;
-		padding: 0.44rem 0.74rem;
-		min-width: 90px;
-	}
-
-	.stat-box dt {
-		font-family: var(--font-screen);
-		font-size: 0.7rem;
-		font-weight: 500;
-		letter-spacing: 0.02em;
-		color: var(--mpc-screen-grey);
-		margin-bottom: 0.1rem;
-	}
-
-	.stat-box dd {
-		margin: 0;
-		font-family: var(--font-screen);
-		font-size: 1.02rem;
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.stat-val.amber {
-		color: var(--mpc-screen-amber);
-	}
-
-	.stat-val.cyan {
-		color: var(--mpc-screen-cyan);
-	}
-
-	.stat-val.white {
-		color: var(--mpc-screen-white);
-	}
-
-	.stat-val.green {
-		color: var(--mpc-btn-green);
+	.stat-date {
 		font-size: 0.92rem;
 	}
 
@@ -480,14 +373,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.hero-inner {
-			width: calc(100% - 1.25rem);
-		}
-
-		.maker-screen {
-			padding: 0.95rem 1rem;
-		}
-
 		.avatar {
 			width: 54px;
 			height: 54px;
@@ -498,21 +383,11 @@
 		}
 
 		.maker-stats {
-			width: 100%;
-			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.stat-box {
-			min-width: 0;
 		}
 
 		.activity-panel {
 			padding: 0.85rem 0.9rem;
-		}
-
-		.activity-list :global(.release-row.is-compact) {
-			padding: 0.42rem 0.55rem;
 		}
 
 		.show-all-btn {

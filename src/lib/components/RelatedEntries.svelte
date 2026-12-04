@@ -397,13 +397,14 @@
 	.related-thumb {
 		width: 36px;
 		height: 27px;
+		aspect-ratio: 4 / 3;
 		flex-shrink: 0;
 		display: grid;
 		place-items: center;
 		overflow: hidden;
 		border-radius: 3px;
-		border: 1px solid var(--mpc-silkscreen);
-		background: var(--mpc-bezel-black);
+		border: 1.5px solid var(--mpc-bezel-black);
+		background: var(--mpc-screen-bg);
 	}
 
 	.related-thumb-img {
@@ -411,12 +412,13 @@
 		height: 100%;
 		object-fit: contain;
 		display: block;
+		background: var(--mpc-screen-bg);
 	}
 
 	.related-thumb-img.is-logo {
 		object-fit: contain;
 		padding: 2px;
-		background: var(--mpc-bezel-black);
+		background: var(--mpc-screen-bg);
 	}
 
 	.related-initials {

@@ -150,14 +150,17 @@
 	image={defaultShareImage(base)}
 />
 
-<section class="scene-hero" aria-label="State of the scene overview">
-	<div class="scene-hero-inner">
-		<div class="scene-screen">
-			<div class="scene-head-row">
+<section class="mpc-hero-band" aria-label="State of the scene overview">
+	<div class="mpc-hero-inner">
+		<div class="hero-crumb">
+			<a href="{base}/">← All entries</a>
+		</div>
+		<div class="mpc-hero-screen scene-screen">
+			<div class="mpc-hero-top">
 				<div>
-					<p class="scene-kicker">MPC SAMPLE SCENE · AS OF {asOfLabel.toUpperCase()}</p>
-					<h1 class="scene-h1">State of the MPC Sample Scene</h1>
-					<p class="scene-lead">
+					<p class="mpc-hero-kicker">MPC SAMPLE SCENE · AS OF {asOfLabel.toUpperCase()}</p>
+					<h1 class="mpc-hero-title">State of the MPC Sample Scene</h1>
+					<p class="mpc-hero-lead">
 						Measured directly from the Sample Mods catalog and {scene.history.snapshots} tracked
 						GitHub snapshots since {obsStartLabel}.
 					</p>
@@ -171,9 +174,9 @@
 			</div>
 
 			<dl class="scene-kpi-row" aria-label="Headline catalog metrics">
-				<div class="scene-kpi">
+				<div class="mpc-stat-box scene-kpi">
 					<dt class="scene-kpi-label">Catalog Entries</dt>
-					<dd class="scene-kpi-val amber">{scene.totals.entries}</dd>
+					<dd class="scene-kpi-val stat-amber">{scene.totals.entries}</dd>
 					<dd class="scene-kpi-sub">
 						{#if growthChart}
 							Up from {growthChart.first.cumulative_entries} on {shortDate(growthChart.first.date)}{growthChart.pct !== null ? ` (+${growthChart.pct}%)` : ''}
@@ -183,15 +186,15 @@
 					</dd>
 				</div>
 
-				<div class="scene-kpi">
+				<div class="mpc-stat-box scene-kpi">
 					<dt class="scene-kpi-label">Tracked Releases</dt>
-					<dd class="scene-kpi-val cyan">{scene.totals.releases}</dd>
+					<dd class="scene-kpi-val stat-cyan">{scene.totals.releases}</dd>
 					<dd class="scene-kpi-sub">Deduplicated GitHub tags</dd>
 				</div>
 
-				<div class="scene-kpi">
+				<div class="mpc-stat-box scene-kpi">
 					<dt class="scene-kpi-label">Makers</dt>
-					<dd class="scene-kpi-val white">
+					<dd class="scene-kpi-val stat-white">
 						<a href="{base}/makers/">{scene.totals.makers}</a>
 					</dd>
 					<dd class="scene-kpi-sub">
@@ -199,9 +202,9 @@
 					</dd>
 				</div>
 
-				<div class="scene-kpi">
+				<div class="mpc-stat-box scene-kpi">
 					<dt class="scene-kpi-label">Media Captured</dt>
-					<dd class="scene-kpi-val green">{scene.media.screenshot_files}</dd>
+					<dd class="scene-kpi-val stat-green">{scene.media.screenshot_files}</dd>
 					<dd class="scene-kpi-sub">
 						Screenshots across {scene.media.entries_with_screenshots} entries
 					</dd>
@@ -467,7 +470,7 @@
 						<a class="rank-row" href="{base}{hub.path}">
 							<div class="rank-left">
 								{#if src}
-									<img class="rank-thumb" {src} alt="" width="34" height="26" loading="lazy" />
+									<img class="rank-thumb" {src} alt="" width="36" height="27" loading="lazy" />
 								{:else}
 									<span class="rank-thumb rank-init" aria-hidden="true"
 										>{initials(hub.name)}</span
@@ -520,7 +523,7 @@
 								<div class="rank-maker-copy">
 									<strong class="rank-name">{maker.name}</strong>
 									<span class="rank-sub"
-										>{maker.entry_count} {maker.entry_count === 1 ? 'entry' : 'entries'}</span
+										>{maker.entry_count} {maker.entry_count === 1 ? 'project' : 'projects'}</span
 									>
 								</div>
 							</div>
@@ -602,65 +605,9 @@
 </div>
 
 <style>
-	/* —— Scene Hero Band (matches HomeHero MPC screen grammar) —— */
-	.scene-hero {
-		background: var(--mpc-bezel-black);
-		color: var(--mpc-screen-text);
-		border-bottom: 4px solid var(--mpc-body-recess);
-		padding: 1.2rem 0 1.5rem;
-		margin-bottom: 1.35rem;
-	}
-
-	.scene-hero-inner {
-		width: min(1200px, 100% - 2rem);
-		margin-inline: auto;
-	}
-
 	.scene-screen {
-		background: #000;
-		border: 1px solid #404048;
-		border-radius: 8px;
-		padding: 1.3rem 1.45rem;
-		box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
 		display: grid;
 		gap: 1.05rem;
-	}
-
-	.scene-head-row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 0.9rem 1.5rem;
-	}
-
-	.scene-kicker {
-		display: inline-block;
-		margin: 0 0 0.5rem;
-		padding: 0.16rem 0.55rem;
-		border-radius: 1px;
-		background: var(--mpc-screen-white);
-		color: #000;
-		font-family: var(--font-screen);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-	}
-
-	.scene-h1 {
-		margin: 0 0 0.35rem;
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-size: clamp(1.5rem, 2.8vw, 2.05rem);
-		line-height: 1.12;
-		color: var(--mpc-screen-white);
-	}
-
-	.scene-lead {
-		margin: 0;
-		font-size: 0.94rem;
-		color: #d5d8e0;
-		max-width: 62ch;
 	}
 
 	.scene-hub-links {
@@ -703,31 +650,17 @@
 	}
 
 	.scene-kpi {
-		background: #14161c;
-		border: 1px solid #353946;
-		border-radius: 4px;
 		padding: 0.65rem 0.85rem;
-	}
-
-	.scene-kpi-label {
-		font-family: var(--font-screen);
-		font-size: 0.7rem;
-		color: var(--mpc-screen-grey);
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		min-width: 0;
 	}
 
 	.scene-kpi-val {
-		margin: 0.12rem 0 0;
-		font-family: var(--font-screen);
+		margin-top: 0.12rem;
 		font-size: 1.65rem;
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
 		line-height: 1.15;
 	}
 
 	.scene-kpi-val a {
-		color: inherit;
 		text-decoration: none;
 	}
 
@@ -735,26 +668,11 @@
 		text-decoration: underline;
 	}
 
-	.scene-kpi-val.amber {
-		color: var(--mpc-screen-amber);
-	}
-
-	.scene-kpi-val.cyan {
-		color: var(--mpc-screen-cyan);
-	}
-
-	.scene-kpi-val.white {
-		color: var(--mpc-screen-white);
-	}
-
-	.scene-kpi-val.green {
-		color: var(--mpc-btn-green);
-	}
-
 	.scene-kpi-sub {
 		margin: 0.12rem 0 0;
 		font-family: var(--font-sans);
 		font-size: 0.74rem;
+		font-weight: 400;
 		color: #9ba3b4;
 	}
 
@@ -954,10 +872,11 @@
 	}
 
 	.rank-thumb {
-		width: 34px;
-		height: 26px;
+		width: 36px;
+		height: 27px;
+		aspect-ratio: 4 / 3;
 		border-radius: 3px;
-		border: 1px solid var(--mpc-bezel-black);
+		border: 1.5px solid var(--mpc-bezel-black);
 		background: var(--mpc-screen-bg);
 		object-fit: contain;
 		flex-shrink: 0;
@@ -1117,14 +1036,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.scene-hero-inner {
-			width: calc(100% - 1.25rem);
-		}
-
-		.scene-screen {
-			padding: 0.95rem 1rem;
-		}
-
 		.scene-kpi-val {
 			font-size: 1.32rem;
 		}

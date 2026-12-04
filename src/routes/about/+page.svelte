@@ -12,13 +12,15 @@
 
 <SeoHead title={title} description={description} url={absoluteUrl('/about/', base)} image={defaultShareImage(base)} />
 
-<section class="page-hero-band">
-	<div class="page-hero-inner">
-		<a class="back-link" href="{base}/">← All entries</a>
-		<div class="page-screen-box">
-			<p class="page-kicker">ABOUT THIS PROJECT</p>
-			<h1 class="page-title">{SITE_NAME}</h1>
-			<p class="page-lead">
+<section class="mpc-hero-band" aria-label="About this project">
+	<div class="mpc-hero-inner is-narrow">
+		<div class="hero-crumb">
+			<a href="{base}/">← All entries</a>
+		</div>
+		<div class="mpc-hero-screen">
+			<p class="mpc-hero-kicker">ABOUT THIS PROJECT</p>
+			<h1 class="mpc-hero-title">{SITE_NAME}</h1>
+			<p class="mpc-hero-lead">
 				A fast, static, community-curated directory of custom firmware mods, synths, games,
 				developer tools, and guides for the Akai MPC Sample standalone sampler.
 			</p>
@@ -102,69 +104,8 @@
 </div>
 
 <style>
-	.page-hero-band {
-		background: var(--mpc-bezel-black);
-		color: var(--mpc-screen-text);
-		border-bottom: 4px solid var(--mpc-body-recess);
-		padding: 1.15rem 0 1.5rem;
-		margin-bottom: 1.75rem;
-	}
-
-	.page-hero-inner {
-		width: min(920px, 100% - 2rem);
-		margin-inline: auto;
-	}
-
-	.back-link {
-		display: inline-block;
-		margin-bottom: 0.75rem;
-		font-size: 0.76rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.09em;
-		color: var(--mpc-screen-cyan);
-		text-decoration: none;
-	}
-
-	.page-screen-box {
-		background: var(--mpc-screen-bg);
-		border: 2px solid #252934;
-		border-left: 4px solid var(--mpc-btn-blue-light);
-		border-radius: 8px;
-		padding: 1.25rem;
-	}
-
-	.page-kicker {
-		display: inline-block;
-		margin: 0 0 0.7rem;
-		padding: 0.2rem 0.6rem;
-		border-radius: 1px;
-		background: var(--mpc-screen-white);
-		color: #000;
-		font-family: var(--font-screen);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-	}
-
-	.page-title {
-		margin: 0 0 0.45rem;
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-variation-settings: 'wdth' 100, 'wght' 600;
-		font-size: clamp(1.4rem, 3vw, 2rem);
-		color: var(--mpc-screen-white);
-		letter-spacing: -0.01em;
-	}
-
-	.page-lead {
-		margin: 0;
-		color: var(--mpc-screen-text);
-		max-width: 65ch;
-	}
-
 	.info-grid {
-		width: min(920px, 100% - 2rem);
+		max-width: 920px;
 		display: grid;
 		gap: 1.35rem;
 	}

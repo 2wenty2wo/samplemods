@@ -50,32 +50,32 @@
 	image={defaultShareImage(base)}
 />
 
-<section class="page-hero-band" aria-label="Makers overview">
-	<div class="hero-inner">
+<section class="mpc-hero-band" aria-label="Makers overview">
+	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
 			<a href="{base}/">← All entries</a>
 		</div>
-		<div class="maker-screen">
-			<div class="hero-top">
+		<div class="mpc-hero-screen">
+			<div class="mpc-hero-top">
 				<div class="hero-copy">
-					<p class="hero-kicker">MPC SAMPLE COMMUNITY</p>
-					<h1 class="hero-title">Makers</h1>
-					<p class="hero-lead">
+					<p class="mpc-hero-kicker">MPC SAMPLE COMMUNITY</p>
+					<h1 class="mpc-hero-title">Makers</h1>
+					<p class="mpc-hero-lead">
 						The people and teams behind the catalog, ordered by number of projects.
 					</p>
 				</div>
-				<dl class="hero-stats" aria-label="Maker directory statistics">
-					<div class="stat-box">
+				<dl class="mpc-hero-stats" aria-label="Maker directory statistics">
+					<div class="mpc-stat-box">
 						<dt>MAKERS</dt>
-						<dd class="stat-val amber">{data.makers.length}</dd>
+						<dd class="stat-amber">{data.makers.length}</dd>
 					</div>
-					<div class="stat-box">
+					<div class="mpc-stat-box">
 						<dt>PROJECTS</dt>
-						<dd class="stat-val white">{totalProjects}</dd>
+						<dd class="stat-white">{totalProjects}</dd>
 					</div>
-					<div class="stat-box">
+					<div class="mpc-stat-box">
 						<dt>MULTI-PROJECT</dt>
-						<dd class="stat-val cyan">{multiProjectCount}</dd>
+						<dd class="stat-cyan">{multiProjectCount}</dd>
 					</div>
 				</dl>
 			</div>
@@ -145,7 +145,9 @@
 							>
 							<div class="metric-badges">
 								{#if maker.release_count !== null && maker.release_count > 0}
-									<span class="screen-badge date metric-badge">{maker.release_count} rel</span>
+									<span class="screen-badge date metric-badge"
+										>{maker.release_count} {maker.release_count === 1 ? 'release' : 'releases'}</span
+									>
 								{/if}
 								{#if maker.stars !== null && maker.stars > 0}
 									<span class="screen-badge stars metric-badge"
@@ -167,130 +169,8 @@
 </div>
 
 <style>
-	/* —— Makers Directory Hero Band —— */
-	.page-hero-band {
-		background: var(--mpc-bezel-black);
-		color: var(--mpc-screen-text);
-		border-bottom: 4px solid var(--mpc-body-recess);
-		padding: 1.05rem 0 1.45rem;
-		margin-bottom: 1.35rem;
-	}
-
-	.hero-inner {
-		width: min(1200px, 100% - 2rem);
-		margin-inline: auto;
-	}
-
-	.hero-crumb {
-		margin-bottom: 0.65rem;
-	}
-
-	.hero-crumb a {
-		display: inline-flex;
-		align-items: center;
-		min-block-size: var(--target-size, 24px);
-		font-family: var(--font-sans);
-		font-size: 0.74rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--mpc-screen-cyan);
-		text-decoration: none;
-	}
-
-	.hero-crumb a:hover {
-		text-decoration: underline;
-	}
-
-	.maker-screen {
-		background: #000;
-		border: 1px solid #404048;
-		border-radius: 8px;
-		padding: 1.25rem 1.4rem;
-		box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
-	}
-
-	.hero-top {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 1rem 1.5rem;
-	}
-
 	.hero-copy {
 		max-width: 58ch;
-	}
-
-	.hero-kicker {
-		display: inline-block;
-		margin: 0 0 0.5rem;
-		padding: 0.16rem 0.52rem;
-		border-radius: 1px;
-		background: var(--mpc-screen-white);
-		color: #000;
-		font-family: var(--font-screen);
-		font-size: 0.7rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-	}
-
-	.hero-title {
-		margin: 0 0 0.3rem;
-		font-family: var(--font-display);
-		font-weight: 700;
-		font-size: clamp(1.5rem, 3vw, 2.05rem);
-		line-height: 1.1;
-		color: var(--mpc-screen-white);
-	}
-
-	.hero-lead {
-		margin: 0;
-		font-size: 0.94rem;
-		color: #d5d8e0;
-	}
-
-	.hero-stats {
-		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.55rem;
-	}
-
-	.stat-box {
-		background: #181818;
-		border: 1px solid #404048;
-		border-radius: 2px;
-		padding: 0.44rem 0.74rem;
-		min-width: 90px;
-	}
-
-	.stat-box dt {
-		font-family: var(--font-screen);
-		font-size: 0.7rem;
-		font-weight: 500;
-		color: var(--mpc-screen-grey);
-		margin-bottom: 0.1rem;
-	}
-
-	.stat-box dd {
-		margin: 0;
-		font-family: var(--font-screen);
-		font-size: 1.02rem;
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.stat-val.amber {
-		color: var(--mpc-screen-amber);
-	}
-
-	.stat-val.white {
-		color: var(--mpc-screen-white);
-	}
-
-	.stat-val.cyan {
-		color: var(--mpc-screen-cyan);
 	}
 
 	/* —— Makers Controls Bar (Hybrid MPC Chassis) —— */
@@ -513,25 +393,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.hero-inner {
-			width: calc(100% - 1.25rem);
-		}
-
-		.maker-screen {
-			padding: 0.95rem 1rem;
-		}
-
-		.hero-stats {
-			width: 100%;
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-
-		.stat-box {
-			min-width: 0;
-			padding: 0.4rem 0.55rem;
-		}
-
 		.search-wrap {
 			max-width: none;
 		}

@@ -1,6 +1,7 @@
 <script>
 	import { base } from '$app/paths';
 	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
+	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import RssIcon from '$lib/RssIcon.svelte';
 
 	/** @type {{ releases: any[], newEntries?: any[] }} */
@@ -11,47 +12,35 @@
 	let mobileTab = $state('releases');
 	let hydrated = $state(false);
 
+	const mobileTabOptions = $derived([
+		{
+			value: 'releases',
+			label: 'Latest releases',
+			count: releases.length,
+			lit: 'var(--mpc-btn-orange)'
+		},
+		{
+			value: 'new',
+			label: 'New in catalog',
+			count: newEntries.length,
+			lit: 'var(--mpc-btn-green)'
+		}
+	]);
+
 	$effect(() => {
 		hydrated = true;
 	});
-
-	/** @param {KeyboardEvent} event */
-	function onTabKeydown(event) {
-		if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-			event.preventDefault();
-			mobileTab = mobileTab === 'releases' ? 'new' : 'releases';
-		}
-	}
 </script>
 
 {#if releases.length || newEntries.length}
 	<div class="hw-band top-strips-wrap" class:is-paired={hasBoth} class:is-hydrated={hydrated}>
 		{#if hasBoth}
-			<div class="mobile-strip-tabs" role="tablist" aria-label="Catalog activity strips">
-				<button
-					type="button"
-					id="strip-tab-releases"
-					class="mobile-strip-tab"
-					role="tab"
-					aria-selected={mobileTab === 'releases'}
-					aria-controls="strip-panel-releases"
-					onclick={() => (mobileTab = 'releases')}
-					onkeydown={onTabKeydown}
-				>
-					Latest releases · {releases.length}
-				</button>
-				<button
-					type="button"
-					id="strip-tab-new"
-					class="mobile-strip-tab"
-					role="tab"
-					aria-selected={mobileTab === 'new'}
-					aria-controls="strip-panel-new"
-					onclick={() => (mobileTab = 'new')}
-					onkeydown={onTabKeydown}
-				>
-					New in catalog · {newEntries.length}
-				</button>
+			<div class="mobile-strip-rocker">
+				<RockerSwitch
+					bind:value={mobileTab}
+					options={mobileTabOptions}
+					ariaLabel="Catalog activity strips"
+				/>
 			</div>
 		{/if}
 
@@ -122,7 +111,7 @@
 		margin-bottom: 1.15rem;
 	}
 
-	.mobile-strip-tabs {
+	.mobile-strip-rocker {
 		display: none;
 	}
 
@@ -193,38 +182,32 @@
 			margin-bottom: 0.9rem;
 		}
 
-		.top-strips-wrap.is-paired.is-hydrated .mobile-strip-tabs {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 3px;
-			background: #14161c;
-			padding: 3px;
-			border-radius: 5px;
-			border: 1.5px solid #282b34;
-			box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.75);
+		.top-strips-wrap.is-paired.is-hydrated .mobile-strip-rocker {
+			display: block;
 			margin-bottom: 0.5rem;
 		}
 
-		.mobile-strip-tab {
-			border: none;
-			background: transparent;
-			color: #c5cad6;
-			font-family: var(--font-sans);
-			font-size: 0.68rem;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.05em;
-			padding: 0.42rem 0.4rem;
-			min-block-size: var(--target-size, 24px);
-			border-radius: 3px;
-			text-align: center;
-			cursor: pointer;
-			transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+		.mobile-strip-rocker :global(.rocker) {
+			width: 100%;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
 		}
 
-		.mobile-strip-tab[aria-selected='true'] {
-			background: var(--mpc-btn-orange);
-			color: var(--mpc-pad-text);
+		.mobile-strip-rocker :global(.rocker-btn) {
+			font-size: 0.68rem;
+			padding: 0.38rem 0.35rem;
+			letter-spacing: 0.04em;
+		}
+
+		/* Active rocker tab already names the panel — avoid repeating the heading inside. */
+		.top-strips-wrap.is-paired.is-hydrated .strip-panel .hw-band-title,
+		.top-strips-wrap.is-paired.is-hydrated .new-entries-band .hw-band-head {
+			display: none;
+		}
+
+		.top-strips-wrap.is-paired.is-hydrated .latest-releases-band .hw-band-head {
+			justify-content: flex-end;
+			padding-bottom: 0.38rem;
 		}
 
 		.strip-panel.mobile-hidden {
@@ -242,12 +225,6 @@
 
 		.strip-panel .hw-band-head {
 			padding-bottom: 0.4rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.mobile-strip-tab {
-			transition: none;
 		}
 	}
 </style>
