@@ -75,6 +75,7 @@ export function buildMakers(entries, history, profiles = {}, entryDetails = {}) 
 		return {
 			id, name, bio: profiles[id]?.bio ?? null, links,
 			avatar: owner ? `https://github.com/${owner}.png?size=160` : null,
+			thumbs: projects.map((entry) => entry.thumbs?.[0]).filter(Boolean).slice(0, 4),
 			entry_ids: projects.map((entry) => entry.id), sections: [...new Set(projects.map((entry) => entry.section))],
 			entry_count: projects.length, release_count: repos.size || releases.length ? releases.length : null,
 			stars: knownStars.length ? knownStars.reduce((sum, entry) => sum + entry.stars, 0) : null,

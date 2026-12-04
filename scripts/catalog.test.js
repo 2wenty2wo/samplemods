@@ -10,7 +10,8 @@ import {
 	latestReleasesOnePerEntry,
 	selectNewestCatalogEntries
 } from '../src/lib/latest-releases-strip.js';
-import { computeFirmwareStatus, parseEntryAddedDates } from './build-data.js';
+import { buildScreenshotThumbs, computeFirmwareStatus, parseEntryAddedDates } from './build-data.js';
+import sharp from 'sharp';
 import { matchesFirmwareFilter } from '../src/lib/categories.js';
 
 assert.equal(deriveVersionFromTitle('/MPC-Simple-1.0-Beta-3.zip'), '1.0 Beta 3');
@@ -128,6 +129,46 @@ assert.equal(releaseDisplayLabel('GRIDZILLA', null), 'GRIDZILLA');
 	assert.ok(matchesFirmwareFilter(dual, '1.4'), '1.4 filter keeps dual-firmware entries');
 	assert.equal(matchesFirmwareFilter(dual, 'none'), false);
 	assert.ok(matchesFirmwareFilter(computeFirmwareStatus(null), 'none'));
+}
+
+// buildScreenshotThumbs: 200px WebP thumbs, first-frame GIF, empty skip, warn-and-skip on corrupt input
+{
+	const thumbTmp = fs.mkdtempSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), '.thumb-test-'));
+	try {
+		const entryDir = path.join(thumbTmp, 'entry');
+		const outMedia = path.join(thumbTmp, 'media');
+		fs.mkdirSync(path.join(entryDir, 'screenshots'), { recursive: true });
+		await sharp({ create: { width: 320, height: 240, channels: 3, background: { r: 40, g: 120, b: 200 } } })
+			.png()
+			.toFile(path.join(entryDir, 'screenshots/01-wide.png'));
+		const realGif = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'data/games/beat-train/screenshots/01-gameplay.gif');
+		fs.copyFileSync(realGif, path.join(entryDir, 'screenshots/02-anim.gif'));
+		fs.writeFileSync(path.join(entryDir, 'screenshots/03-bad.png'), 'not-a-valid-image');
+
+		const warnings = [];
+		assert.deepEqual(await buildScreenshotThumbs(['logo.png'], entryDir, 'demo', outMedia, { warn: (m) => warnings.push(m) }), []);
+		const thumbs = await buildScreenshotThumbs(
+			['logo.png', 'screenshots/01-wide.png', 'screenshots/02-anim.gif', 'screenshots/03-bad.png'],
+			entryDir,
+			'demo',
+			outMedia,
+			{ warn: (m) => warnings.push(m) }
+		);
+		assert.deepEqual(thumbs, ['media/demo/thumbs/01-wide.webp', 'media/demo/thumbs/02-anim.webp']);
+		assert.equal(warnings.length, 1);
+		assert.match(warnings[0], /03-bad\.png/);
+
+		const wideMeta = await sharp(fs.readFileSync(path.join(outMedia, 'demo/thumbs/01-wide.webp'))).metadata();
+		assert.equal(wideMeta.format, 'webp');
+		assert.equal(wideMeta.width, 200);
+
+		const gifMeta = await sharp(fs.readFileSync(path.join(outMedia, 'demo/thumbs/02-anim.webp'))).metadata();
+		assert.equal(gifMeta.format, 'webp');
+		assert.equal(gifMeta.pages ?? 1, 1, 'GIF thumbnail must be first frame only');
+		assert.ok(gifMeta.width <= 200);
+	} finally {
+		fs.rmSync(thumbTmp, { recursive: true, force: true, maxRetries: 3 });
+	}
 }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

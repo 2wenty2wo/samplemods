@@ -62,6 +62,14 @@ for (const entry of mods) {
 	if (entry.section !== 'mods') {
 		assert.ok(!locs.has(`https://samplemods.com/mod/${entry.id}/`), entry.id);
 	}
+	assert.equal(
+		(entry.thumbs ?? []).length,
+		(entry.screenshots ?? []).length,
+		`${entry.id}: every screenshot must produce a thumbnail`
+	);
+	for (const thumb of entry.thumbs ?? []) {
+		assert.ok(fs.existsSync(path.join(root, 'static', thumb)), `${entry.id}: missing generated thumbnail ${thumb}`);
+	}
 }
 
 const xml = renderSitemapXml(pages);

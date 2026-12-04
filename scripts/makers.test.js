@@ -24,13 +24,15 @@ assert.equal(releases.size, 2, 'repository rename must not duplicate releases');
 assert.equal([...releases.values()][0].name, 'First title', 'sparse latest_release preserves title');
 
 const projects = [
-	{ id: 'one', author: 'Maker', name: 'One', section: 'apps', repo: 'Maker/shared', release_prefix: 'v', stars: 12, added: '2026-11-16', screenshots: ['one.webp'] },
-	{ id: 'two', author: 'Maker', name: 'Two', section: 'plugins', repo: 'Maker/shared', release_prefix: 'v2', stars: 12, added: '2026-11-14', author_url: 'https://maker.example/' },
+	{ id: 'one', author: 'Maker', name: 'One', section: 'apps', repo: 'Maker/shared', release_prefix: 'v', stars: 12, added: '2026-11-16', screenshots: ['one.webp'], thumbs: ['media/one/thumbs/01.webp'] },
+	{ id: 'two', author: 'Maker', name: 'Two', section: 'plugins', repo: 'Maker/shared', release_prefix: 'v2', stars: 12, added: '2026-11-14', author_url: 'https://maker.example/', thumbs: ['media/two/thumbs/01.webp', 'media/two/thumbs/02.webp'] },
 	{ id: 'three', author: 'Someone Else', name: 'Three', section: 'tools', repo: 'Owner/tool', stars: null },
 	{ id: 'four', author: 'No Repo', name: 'Four', section: 'guides' }
 ];
 const makers = buildMakers(projects, { releases: [{ repo: 'maker/shared', key: 'maker/shared:v2', tag: 'v2', published_at: '2026-11-17' }] }, { maker: { bio: 'A supplied biography.', links: { website: 'https://override.example/' } } });
 assert.equal(makers[0].entry_count, 2);
+assert.deepEqual(makers[0].thumbs, ['media/one/thumbs/01.webp', 'media/two/thumbs/01.webp'], 'maker collage picks first thumb per project in project order');
+assert.deepEqual(makers.find((maker) => maker.name === 'No Repo').thumbs, [], 'maker without screenshots gets empty thumbs');
 assert.equal(makers[0].stars, 12, 'shared repository stars count once');
 assert.equal(makers[0].release_count, 1, 'shared repository releases count once');
 assert.equal(makers[0].releases[0].entryId, 'two', 'more specific release prefix wins');
