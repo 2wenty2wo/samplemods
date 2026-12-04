@@ -7,6 +7,7 @@
 	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 	import { sectionGlow, sectionSingularLabel, initials } from '$lib/categories.js';
+	import { assetUrl } from '$lib/media.js';
 
 	let { data } = $props();
 	let query = $state('');
@@ -117,6 +118,23 @@
 			{#each visibleMakers as maker (maker.id)}
 				<li>
 					<a class="maker-row mpc-panel" href="{base}/maker/{maker.id}/">
+						{#if maker.thumbs?.length}
+							<div class="maker-bg-collage" aria-hidden="true">
+								<div class="collage-track" class:is-single={maker.thumbs.length === 1}>
+									{#each maker.thumbs as thumb (thumb)}
+										<span class="collage-tile">
+											<img
+												src={assetUrl(thumb)}
+												alt=""
+												loading="lazy"
+												decoding="async"
+												aria-hidden="true"
+											/>
+										</span>
+									{/each}
+								</div>
+							</div>
+						{/if}
 						{#if maker.avatar}
 							<img
 								class="avatar"
@@ -265,6 +283,9 @@
 	}
 
 	.maker-row {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
 		display: flex;
 		align-items: center;
 		gap: 0.8rem;
@@ -273,6 +294,74 @@
 		color: inherit;
 		height: 100%;
 		transition: border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
+	}
+
+	.maker-row > :not(.maker-bg-collage) {
+		position: relative;
+		z-index: 2;
+	}
+
+	.maker-bg-collage {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		overflow: hidden;
+		border-radius: inherit;
+		-webkit-mask-image: linear-gradient(
+			90deg,
+			transparent 0%,
+			transparent 24%,
+			rgb(0 0 0 / 0.52) 44%,
+			rgb(0 0 0 / 1) 60%,
+			rgb(0 0 0 / 0.58) 80%,
+			rgb(0 0 0 / 0.22) 100%
+		);
+		mask-image: linear-gradient(
+			90deg,
+			transparent 0%,
+			transparent 24%,
+			rgb(0 0 0 / 0.52) 44%,
+			rgb(0 0 0 / 1) 60%,
+			rgb(0 0 0 / 0.58) 80%,
+			rgb(0 0 0 / 0.22) 100%
+		);
+	}
+
+	.collage-track {
+		position: absolute;
+		top: -18%;
+		bottom: -18%;
+		right: 2%;
+		width: 64%;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		gap: 3px;
+		transform: rotate(-6deg);
+		transform-origin: center;
+		opacity: 0.3;
+		filter: saturate(0.9) contrast(1.05);
+	}
+
+	.collage-track.is-single {
+		width: 52%;
+		right: 8%;
+	}
+
+	.collage-tile {
+		position: relative;
+		overflow: hidden;
+		background: #14161c;
+		border: 1px solid rgb(20 21 24 / 0.35);
+		border-radius: 3px;
+	}
+
+	.collage-tile img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
 	}
 
 	.maker-row:hover {
@@ -397,6 +486,36 @@
 		.avatar {
 			width: 40px;
 			height: 40px;
+		}
+
+		.maker-bg-collage {
+			-webkit-mask-image: linear-gradient(
+				90deg,
+				transparent 0%,
+				transparent 22%,
+				rgb(0 0 0 / 0.88) 54%,
+				rgb(0 0 0 / 0.34) 80%,
+				rgb(0 0 0 / 0.16) 100%
+			);
+			mask-image: linear-gradient(
+				90deg,
+				transparent 0%,
+				transparent 22%,
+				rgb(0 0 0 / 0.88) 54%,
+				rgb(0 0 0 / 0.34) 80%,
+				rgb(0 0 0 / 0.16) 100%
+			);
+		}
+
+		.collage-track {
+			width: 72%;
+			right: 0;
+			opacity: 0.22;
+		}
+
+		.collage-track.is-single {
+			width: 60%;
+			right: 4%;
 		}
 	}
 

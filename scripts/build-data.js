@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 import { readEntries } from './catalog.js';
 import { COMPAT_LAUNCHERS, readCompat } from './compat.js';
@@ -147,6 +148,37 @@ export function pluginFirmwareError({ section, record, file }) {
 	return null;
 }
 
+/**
+ * Generate 200px-wide WebP thumbnails (first frame for GIFs) into `<targetMediaDir>/<id>/thumbs/<name>.webp`.
+ * Warns and skips individual images that fail rather than failing the build.
+ * @param {string[]} media
+ * @param {string} dir
+ * @param {string} id
+ * @param {string} targetMediaDir
+ * @param {{ warn?: (message: string) => void }} [options]
+ * @returns {Promise<string[]>}
+ */
+export async function buildScreenshotThumbs(media, dir, id, targetMediaDir, { warn = console.warn } = {}) {
+	const screenshots = media.filter((file) => file.startsWith('screenshots/'));
+	if (!screenshots.length) return [];
+	const thumbsDir = path.join(targetMediaDir, id, 'thumbs');
+	fs.mkdirSync(thumbsDir, { recursive: true });
+	const thumbs = [];
+	for (const file of screenshots) {
+		const name = `${path.parse(file).name}.webp`;
+		try {
+			await sharp(fs.readFileSync(path.join(dir, file)), { pages: 1 })
+				.resize({ width: 200, withoutEnlargement: true })
+				.webp({ quality: 72 })
+				.toFile(path.join(thumbsDir, name));
+			thumbs.push(`media/${id}/thumbs/${name}`);
+		} catch (err) {
+			warn(`warn: failed to build thumbnail for ${id}/${file}: ${err.message}`);
+		}
+	}
+	return thumbs;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const entries = readEntries();
 for (const entry of entries) {
@@ -209,7 +241,8 @@ if (fs.existsSync(contributorsPath)) {
 }
 
 /** @type {Array<Record<string, unknown>>} */
-const mods = entries.map(({ id, section, dir, record: raw, media }) => {
+const mods = [];
+for (const { id, section, dir, record: raw, media } of entries) {
 	const gh = raw.repo ? github[raw.repo] ?? {} : {};
 	const watchItems = !raw.repo && Array.isArray(watchState[id]?.items) ? watchState[id].items : [];
 	const watchReleases = raw.repo ? [] : manualReleases(raw, watchItems);
@@ -268,11 +301,12 @@ const mods = entries.map(({ id, section, dir, record: raw, media }) => {
 		fs.mkdirSync(path.dirname(destination), { recursive: true });
 		fs.copyFileSync(path.join(dir, file), destination);
 	}
+	const thumbs = await buildScreenshotThumbs(media, dir, id, mediaDir);
 	const logo = media.find((file) => file.startsWith('logo.'));
 	const newestWatch = watchItems.length ? watchReleases[0] ?? null : null;
 	const compatIds = launcherRows[id] ? Object.keys(launcherRows[id]) : [];
 	const fwMeta = computeFirmwareStatus(raw.firmware);
-	return {
+	mods.push({
 		id,
 		section,
 		...raw,
@@ -334,9 +368,10 @@ const mods = entries.map(({ id, section, dir, record: raw, media }) => {
 		archived: gh.archived ?? null,
 		github_description: gh.description ?? null,
 		logo: logo ? `media/${id}/${logo}` : null,
-		screenshots: media.filter((file) => file.startsWith('screenshots/')).map((file) => `media/${id}/${file}`)
-	};
-});
+		screenshots: media.filter((file) => file.startsWith('screenshots/')).map((file) => `media/${id}/${file}`),
+		thumbs
+	});
+}
 
 for (const mod of mods) {
 	mod.required_by = mods
