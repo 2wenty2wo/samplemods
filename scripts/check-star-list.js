@@ -235,7 +235,7 @@ export function guessFields(metadata, readme, section) {
 	else evidence.install = 'installation route unclear; omitted';
 	fields.audience = section === 'dev' ? ['developer'] : section === 'games' ? ['player', 'musician'] : section === 'guides' ? ['curious'] : ['musician'];
 	evidence.audience = `${section} section default`;
-	const generic = new Set(['akai', 'akai-mpc', 'mpc', 'mpc-sample', 'music', 'audio', 'opensource', 'open-source', 'music-production']);
+	const generic = new Set(['akai', 'akai-mpc', 'mpc', 'mpc-sample', 'music', 'audio', 'opensource', 'open-source', 'music-production', 'ai']);
 	const tags = [...new Set(topics.map((topic) => topic.toLowerCase()))].filter((topic) => !generic.has(topic)).slice(0, 4);
 	if (tags.length) fields.tags = tags;
 	evidence.tags = tags.length ? `repository topics: ${tags.join(', ')}` : 'no non-generic repository topics; omitted';
