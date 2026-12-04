@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { buildSceneStats, parseCatalogGrowth } from './scene-stats.js';
+import { fileURLToPath } from 'node:url';
+import { buildSceneStats, collectCatalogGrowth, parseCatalogGrowth } from './scene-stats.js';
 
 const growth = parseCatalogGrowth([
 	'COMMIT:2026-11-14T10:00:00Z', 'A\tdata/mods/old.yaml', 'A\tdata/mods/gone.yaml', 'A\tdata/github.json',
@@ -10,6 +11,12 @@ assert.deepEqual(growth.map((day) => day.cumulative_entries), [2, 1, 1]);
 assert.equal(growth[1].net_change, -1);
 assert.equal(parseCatalogGrowth('', '2026-11-16', 1), null);
 assert.equal(parseCatalogGrowth('COMMIT:2026-11-14T10:00:00Z\nA\tdata/mods/one.yaml', '2026-11-16', 2), null);
+
+const warnings = [];
+// A file cannot be git's working directory; unavailable history must stay non-fatal.
+assert.equal(collectCatalogGrowth(fileURLToPath(import.meta.url), '2026-11-16', 1, { warn: (message) => warnings.push(message) }), null);
+assert.equal(warnings.length, 1);
+assert.match(warnings[0], /^Catalog growth unavailable \(.+\); leaving history unknown\.$/s);
 
 const scene = buildSceneStats([
 	{ id: 'host', name: 'Host', section: 'apps', author: 'Maker', repo: 'Maker/Host', firmware_lines: ['1.3', '1.4'], screenshots: ['media/host/screenshots/ui.webp'], added: '2026-11-14T10:00:00Z' },

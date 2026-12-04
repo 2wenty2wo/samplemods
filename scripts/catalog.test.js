@@ -187,6 +187,12 @@ try {
 	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\n');
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [legacy-boot]\n');
 	assert.equal(validate().status, 0, 'requires must resolve across sections');
+	write('makers/owner.yaml', 'links:\n  discord: not-a-url\n');
+	const invalidMaker = validate();
+	assert.equal(invalidMaker.status, 1, 'invalid maker profiles must fail catalog validation');
+	assert.match(invalidMaker.stderr, /data\/makers\/owner\.yaml:.*"instancePath":"\/links\/discord"/);
+	fs.unlinkSync(path.join(dataDir, 'makers/owner.yaml'));
+	fs.rmdirSync(path.join(dataDir, 'makers'));
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [host]\n');
 	assert.match(validate().stderr, /redirect_from "host" collides with an existing entry id/);
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [other-boot]\n');
