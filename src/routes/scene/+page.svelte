@@ -145,7 +145,7 @@
 
 <SeoHead
 	title="State of the scene · Sample Mods"
-	description="Measured overview of the Akai MPC Sample modding scene: {scene.totals.entries} catalog entries, {scene.totals.makers} makers, and {scene.totals.releases} tracked GitHub releases."
+	description="Measured overview of the Akai MPC Sample modding scene: {scene.totals.entries} catalog projects, {scene.totals.makers} makers, and {scene.totals.releases} tracked GitHub releases."
 	url={absoluteUrl('/scene/', base)}
 	image={defaultShareImage(base)}
 />
@@ -153,7 +153,7 @@
 <section class="mpc-hero-band" aria-label="State of the scene overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← All entries</a>
+			<a href="{base}/">← All projects</a>
 		</div>
 		<div class="mpc-hero-screen scene-screen">
 			<div class="mpc-hero-top">
@@ -175,7 +175,7 @@
 
 			<dl class="scene-kpi-row" aria-label="Headline catalog metrics">
 				<div class="mpc-stat-box scene-kpi">
-					<dt class="scene-kpi-label">Catalog Entries</dt>
+					<dt class="scene-kpi-label">Catalog Projects</dt>
 					<dd class="scene-kpi-val stat-amber">{scene.totals.entries}</dd>
 					<dd class="scene-kpi-sub">
 						{#if growthChart}
@@ -206,7 +206,7 @@
 					<dt class="scene-kpi-label">Media Captured</dt>
 					<dd class="scene-kpi-val stat-green">{scene.media.screenshot_files}</dd>
 					<dd class="scene-kpi-sub">
-						Screenshots across {scene.media.entries_with_screenshots} entries
+						Screenshots across {scene.media.entries_with_screenshots} projects
 					</dd>
 				</div>
 			</dl>
@@ -234,7 +234,7 @@
 						width="100%"
 						height="185"
 						role="img"
-						aria-label="Catalog growth from {growthChart.first.cumulative_entries} entries on {shortDate(growthChart.first.date)} to {growthChart.last.cumulative_entries} entries on {shortDate(growthChart.last.date)}"
+						aria-label="Catalog growth from {growthChart.first.cumulative_entries} projects on {shortDate(growthChart.first.date)} to {growthChart.last.cumulative_entries} projects on {shortDate(growthChart.last.date)}"
 					>
 						{#each growthChart.gridY as tick (tick.val)}
 							<line
@@ -400,7 +400,7 @@
 	<div class="scene-grid">
 		<section class="scene-panel mpc-panel" aria-labelledby="sections-heading">
 			<div class="scene-panel-head">
-				<h2 id="sections-heading" class="scene-panel-title">Entries by Section</h2>
+				<h2 id="sections-heading" class="scene-panel-title">Projects by Section</h2>
 				<p class="scene-panel-sub">
 					{scene.totals.entries} total across {scene.section_totals.length} sections
 				</p>
@@ -448,7 +448,7 @@
 				{/each}
 			</div>
 			<p class="panel-foot">
-				<strong>{fwLine13}</strong> entries declare 1.3 support · <strong>{fwLine14}</strong>
+				<strong>{fwLine13}</strong> projects declare 1.3 support · <strong>{fwLine14}</strong>
 				declare 1.4 support ({fwBoth} support both).
 				<a href="{base}/boots/">See launcher compatibility →</a>
 			</p>
@@ -543,16 +543,16 @@
 
 	<section class="scene-panel mpc-panel footnote-panel" aria-labelledby="footnote-heading">
 		<div class="scene-panel-head">
-			<h2 id="footnote-heading" class="scene-panel-title">Non-GitHub Entries &amp; Data Notes</h2>
+			<h2 id="footnote-heading" class="scene-panel-title">Non-GitHub Projects &amp; Data Notes</h2>
 			<p class="scene-panel-sub">
-				{scene.non_github.entries} entries without a GitHub repository
+				{scene.non_github.entries} projects without a GitHub repository
 			</p>
 		</div>
 
 		<p class="footnote-lead">
 			Charts and maker rankings above use canonical tracked GitHub releases ({scene.totals.releases}
 			tags across {scene.totals.repositories} repositories). Separately,
-			<strong>{scene.non_github.entries}</strong> catalog entries do not have a GitHub repository:
+			<strong>{scene.non_github.entries}</strong> catalog projects do not have a GitHub repository:
 			<strong>{scene.non_github.with_manual_released_date}</strong> carry a manual release date,
 			<strong>{scene.non_github.with_watch}</strong> are watched externally ({scene.non_github.with_cached_feed}
 			cached feed), and <strong>{scene.non_github.known_releases}</strong> releases are recorded ({scene.non_github.undated_releases}
@@ -562,7 +562,7 @@
 		{#if nonGithubRecords.length}
 			<details class="ng-details mpc-tray">
 				<summary class="ng-summary">
-					Show all {nonGithubRecords.length} non-GitHub entries
+					Show all {nonGithubRecords.length} non-GitHub projects
 				</summary>
 				<ul class="ng-list mpc-tray-list">
 					{#each nonGithubRecords as rec (rec.id)}

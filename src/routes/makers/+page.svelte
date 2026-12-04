@@ -53,7 +53,7 @@
 <section class="mpc-hero-band" aria-label="Makers overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← All entries</a>
+			<a href="{base}/">← All projects</a>
 		</div>
 		<div class="mpc-hero-screen">
 			<div class="mpc-hero-top">

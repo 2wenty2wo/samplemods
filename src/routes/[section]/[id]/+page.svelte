@@ -216,7 +216,7 @@
 
 <SeoHead
 	title={data.redirectTo ? `Redirecting · ${SITE_NAME}` : detailTitle}
-	description={data.redirectTo ? `This entry moved to ${data.redirectTo}.` : mod.description}
+	description={data.redirectTo ? `This project moved to ${data.redirectTo}.` : mod.description}
 	url={detailUrl}
 	image={shareImage}
 	type={data.redirectTo ? 'website' : 'article'}
@@ -227,10 +227,10 @@
 {#if data.redirectTo}
 	<div class="wrap redirect-stub">
 		<div class="pad-card redirect-card" style="--pad-glow: {glow}">
-			<p class="silk-label">ENTRY MOVED</p>
+			<p class="silk-label">PROJECT MOVED</p>
 			<h1 class="redirect-title">Redirecting {data.id}…</h1>
 			<p class="redirect-copy">
-				This entry now lives at
+				This project now lives at
 				<a href="{base}{data.redirectTo}"><code>{base}{data.redirectTo}</code></a>.
 			</p>
 		</div>
@@ -276,7 +276,7 @@
 				<SuggestEditBar {editOnGithubUrl} {reportProblemUrl} />
 			</div>
 
-			<aside class="detail-side-col" aria-label="Quick facts and related entries">
+			<aside class="detail-side-col" aria-label="Quick facts and related projects">
 				<EntryQuickFacts
 					{mod}
 					{byId}

@@ -13,8 +13,8 @@
 		githubChangeEntryIssueUrl
 	} from '$lib/categories.js';
 
-	const title = `Submit an Entry · ${SITE_NAME}`;
-	const description = `Add or update a catalog entry on GitHub. Your change becomes a pull request and you're credited as a contributor once it's merged.`;
+	const title = `Submit a Project · ${SITE_NAME}`;
+	const description = `Add or update a catalog project on GitHub. Your change becomes a pull request and you're credited as a contributor once it's merged.`;
 	const newEntryIssueUrl = githubNewEntryIssueUrl();
 	const changeEntryIssueUrl = githubChangeEntryIssueUrl();
 </script>
@@ -24,7 +24,7 @@
 <section class="mpc-hero-band" aria-label="Contributing guide">
 	<div class="mpc-hero-inner is-narrow">
 		<div class="hero-crumb">
-			<a href="{base}/">← All entries</a>
+			<a href="{base}/">← All projects</a>
 		</div>
 		<div class="mpc-hero-screen">
 			<p class="mpc-hero-kicker">CONTRIBUTING GUIDE</p>
@@ -64,8 +64,8 @@
 	<article class="info-card mpc-panel">
 		<h2>Fix a listing</h2>
 		<p>
-			Use <strong>Edit this entry on GitHub</strong> at the bottom of any
-			<a href="{base}/">entry page</a>.
+			Use <strong>Edit on GitHub</strong> at the bottom of any
+			<a href="{base}/">project page</a>.
 		</p>
 	</article>
 
@@ -108,7 +108,7 @@ audience: [musician]
 				</li>
 				<li>Run <code>npm test</code> (validates your YAML, ids and media).</li>
 				<li>
-					Optional: <code>npm run dev</code> to see your entry at
+					Optional: <code>npm run dev</code> to see your project at
 					<code>/&lt;section-singular&gt;/&lt;your-id&gt;/</code>.
 				</li>
 				<li>Commit on a branch, push to your fork, open a pull request to <code>main</code>.</li>

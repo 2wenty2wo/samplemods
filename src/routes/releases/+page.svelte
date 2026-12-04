@@ -82,7 +82,7 @@
 <section class="mpc-hero-band" aria-label="Release feed overview">
 	<div class="mpc-hero-inner is-narrow">
 		<div class="hero-crumb">
-			<a href="{base}/">← All entries</a>
+			<a href="{base}/">← All projects</a>
 		</div>
 		<div class="mpc-hero-screen">
 			<p class="mpc-hero-kicker">RELEASE FEED</p>

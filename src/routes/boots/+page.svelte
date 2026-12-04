@@ -143,7 +143,7 @@
 <section class="mpc-hero-band" aria-label="Launcher compatibility overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← All entries</a>
+			<a href="{base}/">← All projects</a>
 		</div>
 		<div class="mpc-hero-screen">
 			<div class="mpc-hero-top">
@@ -154,7 +154,7 @@
 				</div>
 				<dl class="mpc-hero-stats" aria-label="Matrix totals">
 					<div class="mpc-stat-box">
-						<dt>Entries</dt>
+						<dt>Projects</dt>
 						<dd class="stat-amber">{matrix.stats.entries}</dd>
 					</div>
 					<div class="mpc-stat-box">
@@ -188,7 +188,7 @@
 			<table class="boots-table">
 				<thead>
 					<tr>
-						<th scope="col" class="col-entry">Entry · {filtered.rows.length}</th>
+						<th scope="col" class="col-entry">Project · {filtered.rows.length}</th>
 						{#each matrix.columns as col (col.id)}
 							<th
 								scope="col"
@@ -236,7 +236,7 @@
 			</table>
 		</div>
 		{#if !filtered.rows.length}
-			<p class="empty">No entries have an explicit {fw} compatibility record yet.</p>
+			<p class="empty">No projects have an explicit {fw} compatibility record yet.</p>
 		{/if}
 	</div>
 
@@ -274,7 +274,7 @@
 		{/each}
 	</ul>
 	{#if !filtered.rows.length}
-		<p class="empty mobile-empty">No entries have an explicit {fw} compatibility record yet.</p>
+		<p class="empty mobile-empty">No projects have an explicit {fw} compatibility record yet.</p>
 	{/if}
 </div>
 

@@ -22,5 +22,5 @@
 			Something went wrong loading this page.
 		{/if}
 	</p>
-	<p><a class="back" href="{base}/">← All entries</a></p>
+	<p><a class="back" href="{base}/">← All projects</a></p>
 </section>

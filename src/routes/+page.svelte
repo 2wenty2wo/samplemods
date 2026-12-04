@@ -211,7 +211,7 @@
 
 	{#if filtered.length === 0}
 		<div class="empty-state mpc-panel">
-			<p class="empty-title">No entries match those filters.</p>
+			<p class="empty-title">No projects match those filters.</p>
 			<p class="empty-sub">Try clearing your search query or switching back to All sections.</p>
 		</div>
 	{:else}

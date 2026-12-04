@@ -115,7 +115,7 @@
 				list.push({
 					key: 'compatible',
 					heading: `Boots (${compat.length})`,
-					showAllLabel: `Show all ${compat.length} entries`,
+					showAllLabel: `Show all ${compat.length} projects`,
 					ids: compat,
 					withCompat: true
 				});
@@ -208,7 +208,7 @@
 		}
 		if (compatCount) {
 			if (modIsBootLauncher) {
-				parts.push(`boots ${compatCount} entr${compatCount === 1 ? 'y' : 'ies'}`);
+				parts.push(`boots ${compatCount} project${compatCount === 1 ? '' : 's'}`);
 			} else {
 				parts.push(
 					`${compatCount} compatible companion${compatCount === 1 ? '' : 's'}`

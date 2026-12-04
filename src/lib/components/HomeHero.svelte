@@ -21,7 +21,7 @@
 
 				<dl class="mpc-hero-stats" aria-label="Catalog statistics">
 					<div class="mpc-stat-box">
-						<dt>ENTRIES</dt>
+						<dt>PROJECTS</dt>
 						<dd class="stat-amber">{totalMods}</dd>
 					</div>
 					<div class="mpc-stat-box">
