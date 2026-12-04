@@ -11,8 +11,8 @@ watch_version: 'MPC-Simple-(.+?)\.zip'
 install: sd-card
 firmware: 1.3.0.12, 1.4.0.8 (1.0 Beta 9+) # Beta 9 release notes: "Fixed MPC Simple not starting on stock firmware 1.4"
 status: beta
-version: "1.0 Beta 14"
-released: "2026-12-02" # SourceForge file date for MPC-Simple-1.0-Beta-14.zip.
+version: "1.0 Beta 15"
+released: "2026-12-04" # SourceForge file date for MPC-Simple-1.0-Beta-15.zip.
 tags: [os, sequencer, classic-mpc, stems]
 price: free
 source: closed # No licence or source code published; the release ships a compiled binary.
