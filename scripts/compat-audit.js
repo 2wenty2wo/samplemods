@@ -13,6 +13,7 @@ const escapeRegex = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const otherModel = /\bMPC\s+(?:Live|One|Key|X|XL|Force|Touch|Studio)\b/i;
 const uncertain = /\b(?:beta|alpha|experimental|preview|should|might|untested|unverified)\b|not (?:yet )?tested/i;
 const negative = /\b(?:unsupported|incompatible|not supported|not compatible|does not work|doesn't work|cannot boot|can't boot|will not boot|won't boot)\b/i;
+const noBuild = /\b(?:no|without|not yet|does not|doesn't)\b[^.]{0,80}\b(?:ZIPs?|binaries|packages?)\b|\b(?:ZIPs?|binaries|packages?)\b[^.]{0,40}\b(?:unavailable|not (?:yet )?available)\b/i;
 const clean = text => text.replace(/`([^`]+)`/g, (_, code) => code.replaceAll('<', '&lt;').replaceAll('>', '&gt;'))
 	.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
 	.replace(/<[^>]+>/g, '').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
@@ -79,7 +80,7 @@ export function scanEntry(entry, source, launchers) {
 		for (const launcher of launchers) {
 			const name = launcher.record.name;
 			const pattern = new RegExp('\\b' + name.split(/[\s-]+/).map(escapeRegex).join('[\\s-]*') + '\\b', 'i');
-			const evidence = statements.find(unit => pattern.test(unit.text) && /\b(?:boots?|booting|launch\w*|works?|runs?|running|install\w*|cop(?:y|ied)|autorun|compatible|support\w*|start\w*|select\w*)\b/i.test(unit.text));
+			const evidence = statements.find(unit => pattern.test(unit.text) && (negative.test(unit.text) || /\b(?:boots?|booting|launch\w*|works?|runs?|running|install\w*|cop(?:y|ied)|autorun|compatible|support\w*|start\w*|select\w*)\b/i.test(unit.text)));
 			if (!evidence) continue;
 			const denied = evidence.text.split(/(?:[;!?]|\.(?=\s+[A-Z]))\s*/).some(clause => pattern.test(clause) && negative.test(clause));
 			const listed = launcher.listed.includes(id);
@@ -113,7 +114,7 @@ export function scanEntry(entry, source, launchers) {
 		if (/^source only$/i.test(qualifier)) {
 			const latest = releases[0];
 			const assets = latest?.assets?.filter(asset => !/\b(?:source|src)\b/i.test(asset.name) && /\.(?:zip|tgz|tar\.(?:gz|xz|bz2)|so|clap|bin|img)$/i.test(asset.name)) ?? [];
-			const evidence = relevant.find(unit => unit.tag === latest?.tag_name && !negative.test(unit.text) && !/source.only/i.test(unit.text) && /\b(?:ships?|download\w*|packages?|ZIPs?|binaries|SD.card)\b/i.test(unit.text));
+			const evidence = relevant.find(unit => unit.tag === latest?.tag_name && !negative.test(unit.text) && !noBuild.test(unit.text) && !/source.only/i.test(unit.text) && /\b(?:ships?|download\w*|packages?|ZIPs?|binaries|SD.card)\b/i.test(unit.text));
 			if (assets.length && evidence) add('source-only', build, evidence, match[0], `Review removing (source only) from ${build} in firmware; latest release has ${assets.length} downloadable build asset(s).`, build, false);
 		}
 	}

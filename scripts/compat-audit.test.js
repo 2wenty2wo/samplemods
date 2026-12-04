@@ -17,6 +17,7 @@ const listed = launchersFor([entry, { ...launcher, record: { ...launcher.record,
 assert.equal(scanEntry(entry, source, listed).filter(flag => flag.kind === 'launcher').length, 0);
 assert.equal(scanEntry(entry, source, launchersFor([entry, launcher], { loader: { entries: { demo: {} } } })).filter(flag => flag.kind === 'launcher').length, 0, 'generated compat rows count as site links');
 assert.match(scanEntry(entry, { ...source, readme: 'MPC Sample: SampleBoot is not supported.' }, listed)[0].suggestion, /removing demo/);
+assert.match(scanEntry(entry, { ...source, readme: 'MPC Sample: incompatible with SampleBoot.' }, listed)[0].suggestion, /removing demo/);
 assert.deepEqual(scanEntry(entry, { ...source, readme: 'MPC Sample: works with SampleBoot. Networking is unsupported.' }, listed), [], 'unrelated warnings do not negate a launcher claim');
 assert.deepEqual(scanEntry(entry, { ...source, readme: '# MPC Sample\n\nNothing about launchers.' }, listed), [], 'silence is not a reverse compatibility finding');
 assert.deepEqual(scanEntry(entry, { ...source, readme: '# MPC One\n\nInstall with SampleBoot.' }, launchers), []);
@@ -36,6 +37,7 @@ assert.equal(scanEntry(sourceOnly, shipping, launchers)[0].qualified, true);
 assert.deepEqual(scanEntry(sourceOnly, { ...shipping, releases: [{ ...latest, assets: [] }] }, launchers), []);
 assert.deepEqual(scanEntry(sourceOnly, { ...shipping, releases: [{ ...latest, body: 'Ships MPC Sample ZIPs for firmware 1.3.0.12.' }] }, launchers), [], 'an unrelated firmware asset must not remove source-only');
 assert.deepEqual(scanEntry(sourceOnly, { ...shipping, releases: [{ ...latest, assets: [{ name: 'source.zip' }] }] }, launchers), []);
+assert.deepEqual(scanEntry(sourceOnly, { ...shipping, releases: [{ ...latest, body: 'MPC Sample firmware 1.4.0.8: no binaries are available.' }] }, launchers), [], 'assets must not override an explicit no-binaries statement');
 assert.deepEqual(scanEntry(entry, { ...source, shared: true, readme: 'MPC Sample: another project installs with SampleBoot.' }, launchers), []);
 
 const entries = [entry, launcher];
