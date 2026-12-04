@@ -43,6 +43,9 @@ Sample mod:
 **https://github.com/ioma8/mpc-sample-sdk** ·
 [hands-on guide](https://github.com/ioma8/mpc-sample-sdk/blob/main/docs/README.md).
 
+For MPC Sample project stem conversion, see the standalone
+[mpc2stems project](https://github.com/ioma8/mpc2stems).
+
 The SDK ships a ready-to-use **`build-mod.sh`**; minimod's `mod/build.sh` is a
 thin wrapper around it. For a host build, install `uv` and `zig` first. The optional dictation
 build downloads Moonshine Tiny English's quantized model (about 43 MB) and
@@ -225,4 +228,3 @@ new automatically discovered scenario.
 - [SDK autonomous emulator loop](https://github.com/ioma8/mpc-sample-sdk/blob/main/docs/23-autonomous-development.md) — fast build → preload → test loop for agents
 - [`mod/README.md`](mod/README.md) — controls, anchors, build
 - [`tools/hpss/`](tools/hpss/) — Python reference implementations and WAV helpers
-- [`converter/`](converter/) — separate tool: project → per-pad stems
