@@ -1,9 +1,0 @@
-name: MPC Simple Plugins
-description: Plugins built for MPC Simple on the Akai MPC Sample, ready for the SD card.
-repo: mikefeedback/mpc-simple-plugins
-author: mikefeedback
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
