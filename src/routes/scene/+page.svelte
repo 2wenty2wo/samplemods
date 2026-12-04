@@ -635,6 +635,13 @@
 		transition: border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
 	}
 
+	.hub-pill:hover {
+		border-color: var(--mpc-screen-cyan);
+		background: #1a1f2c;
+		color: var(--mpc-screen-white);
+		text-decoration: none;
+	}
+
 	.scene-kpi-row {
 		margin: 0;
 		display: grid;

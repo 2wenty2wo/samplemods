@@ -107,15 +107,6 @@ body {
 	pointer-events: none;
 }
 
-/* Hover shared by maker link pills + scene hub pills */
-.maker-link-pill:hover,
-.hub-pill:hover {
-	border-color: var(--mpc-screen-cyan);
-	background: #1a1f2c;
-	color: var(--mpc-screen-white);
-	text-decoration: none;
-}
-
 .skip-link {
 	position: absolute;
 	inset-inline-start: 0.75rem;
