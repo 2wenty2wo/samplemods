@@ -7,7 +7,7 @@ export const SECTION_LABELS = {
 	games: 'Games',
 	tools: 'Tools',
 	guides: 'Guides',
-	dev: 'Developers'
+	dev: 'Developer'
 };
 
 /** @type {Record<string, string>} */
