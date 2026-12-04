@@ -1,9 +1,16 @@
 name: MPC Guitar
-description: MPC Guitar OSS Pedal Plugin.
+description: >-
+  A zero-latency guitar cabinet impulse-response convolver with gain, low-pass tone and dry/wet
+  controls. Runs as Knob FX on the MPC Sample; no distortion or amp model is included.
 repo: jbrisbin/mpc-guitar
 author: jbrisbin
 runs_on:
-  - desktop
-install: desktop
+  - device
+install: sd-card
+firmware: 1.4.0+ # README: "The effect also targets MPC Sample Knob FX on firmware 1.4.0+"
 audience:
   - musician
+price: free
+source: open # Apache-2.0; retains the SDK framework's MIT notice.
+tags: [guitar, effect, convolution, vst]
+based_on: [mpc-plugin-builder-sdk] # README: "The starter derives from the SDK's MIT-licensed effect template and framework."
