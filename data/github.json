@@ -1991,8 +1991,8 @@
     "database_id": 1467117816,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-04T19:57:49Z",
-    "last_commit_at": "2026-12-04T19:39:07Z",
+    "pushed_at": "2026-12-04T22:12:33Z",
+    "last_commit_at": "2026-12-04T22:11:02Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2000,10 +2000,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "desktop-v0.3.13",
-      "published_at": "2026-12-04T20:49:17Z"
+      "tag": "desktop-v0.3.14",
+      "published_at": "2026-12-04T22:13:19Z"
     },
     "releases": [
+      {
+        "tag": "desktop-v0.3.14",
+        "name": "Reverie Desktop 0.3.14",
+        "prerelease": false,
+        "published_at": "2026-12-04T22:13:19Z",
+        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.14",
+        "body": "Reverie Desktop **0.3.14** fixes how the VST3 records long drags when the host's own editor updates fall behind. The sound is unchanged. The plug-in IDs, parameter IDs, choice order, preset keys and saved projects carry over. MPC Sample and SP-16 stay at [0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8).\n\n### Downloads\n\n| Platform | Package |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/Reverie-0.3.14-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/Reverie-0.3.14-Windows-x64.zip) |\n| MPC Sample 0.6.8 and SP-16 | [Reverie 0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8) |\n\nBoth archives include installation instructions, four optional VST3 pad presets, the hdslave Plug-in License and third-party notices. The Mac bundles are ad-hoc signed and unnotarized. [SHA-256 checksums](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/SHA256SUMS.txt)\n\n### Fixes\n\n- **Long drags while the host lags (VST3).** The VST3 passes your edits to the host's editor through a queue the host empties when it updates. If the host fell far enough behind during a long drag, the queue overflowed and emptied itself: the host lost the start of the drag's edits and was told ends for edits it never saw begin. Now Reverie waits for room. Each drag stays one edit per parameter, and the host ends on the values Reverie plays.\n- **Host restarts at that moment (VST3).** If the host deactivates the plug-in while that queue is full, the edits that end there wait their turn behind the ones already queued, and the rest of the drag is recorded as one new edit.\n- **A learned controller during such a drag (VST3).** If a MIDI controller learned to the parameter you drag moves it while the queue is full, the host still ends on the controller's value.\n\n### Verification\n\n- Each fix has a test that fails without it. The VST3 checks fill the queue during a drag, deactivate while it is full, move the dragged parameter with a learned controller, start a second drag while the queue is still full, and load a state while a value waits for room. With 0.3.13 the host was told two ends and no begins.\n- The test host now also fails on an edit begun twice, an end with no edit, and a value sent outside an edit, in every VST3 check.\n- On macOS, the CLAP and VST3 passed the host, preset, editor, automation, voice-stealing and VST3-parity tests on Apple Silicon. Under Rosetta they passed the host and VST3-parity tests. Steinberg's VST3 validator passed all 537 checks.\n- On Windows x64, the same tests passed under CrossOver.\n- Rendered by a host, all 75 fingerprint scenes hash the same as 0.3.11 through 0.3.13, on Apple Silicon and under Rosetta.\n- Native Windows, real DAWs and touch screens have not been tried.\n\nMelodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). VST is a registered trademark of Steinberg Media Technologies GmbH. [Desktop source and install guide](https://github.com/hdslave/hdslave-Reverie-Synth/tree/desktop-v0.3.14/mac-clap) · [Plug-in license](https://github.com/hdslave/hdslave-Reverie-Synth/blob/desktop-v0.3.14/LICENSE.txt)\n",
+        "truncated": false
+      },
       {
         "tag": "desktop-v0.3.13",
         "name": "Reverie Desktop 0.3.13",
@@ -2021,15 +2030,6 @@
         "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.12",
         "body": "Reverie Desktop **0.3.12** fixes five editor input problems on macOS and Windows. The sound is unchanged. The plug-in IDs, parameter IDs, choice order, preset keys and saved projects carry over. MPC Sample and SP-16 stay at [0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8).\n\n### Downloads\n\n| Platform | Package |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.12/Reverie-0.3.12-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.12/Reverie-0.3.12-Windows-x64.zip) |\n| MPC Sample 0.6.8 and SP-16 0.4.4-sp16.23 | [Reverie 0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8) |\n\nBoth archives include installation instructions, four optional VST3 pad presets, the hdslave Plug-in License and third-party notices. The Mac bundles are ad-hoc signed and unnotarized. [SHA-256 checksums](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.12/SHA256SUMS.txt)\n\n### Fixes\n\n- **Wheel and arrow keys during a drag.** Turning the wheel or pressing an arrow key no longer changes a control while you drag it. Before, it could cut the drag's automation into pieces in the host. The arrow key stays with the editor and doesn't move the DAW's selection.\n- **MIDI Learn.** Selecting a control to learn no longer changes its value, whether by a click or a double-click. Before, picking Voicing, Key or Octave stepped it, and picking the motion lens moved its point.\n- **Windows double-click.** The second click of a quick double-click on a chord pad now keeps the mouse. Releasing it outside the editor no longer leaves the chord sounding. A quick second right-click now opens or closes the menu like the first.\n- **Windows cancelled drag.** When a dialog interrupts a drag, the editor lets go of the mouse.\n- **Host restarts mid-drag.** If the host deactivates the plug-in during a drag, for example after an audio device change, the rest of the drag is still recorded as automation. In CLAP the drag keeps its gesture. Before, the host was left with a gesture that never ended. In VST3 the drag continues as one new edit per axis. Before, every later movement was a separate edit.\n\n### Verification\n\n- Each fix has a test that fails without it. The Windows double-click, right-click, cancelled-drag and arrow-key checks drive the real Win32 window. The VST3 check holds a drag while the host deactivates and reactivates.\n- On macOS, the CLAP and VST3 passed the host, preset, editor, automation, voice-stealing and VST3-parity tests on Apple Silicon. Under Rosetta they passed the host and VST3-parity tests. Steinberg's VST3 validator passed all 537 checks.\n- On Windows x64, the same tests passed under CrossOver.\n- Rendered by a host, all 75 fingerprint scenes hash the same as the published 0.3.11, on Apple Silicon and under Rosetta. This covers every factory sound, voicing and Motion path, plus the block-size, reset and voice-stealing scenes.\n- The 0.6.7/0.6.8 speed-ups were reviewed again. The pre-speed-up MPC build gives all 75 current MPC fingerprints, including the 17 added with the speed-ups.\n- Native Windows, real DAWs and touch screens have not been tried.\n\nMelodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). VST is a registered trademark of Steinberg Media Technologies GmbH. [Desktop source and install guide](https://github.com/hdslave/hdslave-Reverie-Synth/tree/desktop-v0.3.12/mac-clap) · [Plug-in license](https://github.com/hdslave/hdslave-Reverie-Synth/blob/desktop-v0.3.12/LICENSE.txt)\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.6.8",
-        "name": "Reverie 0.6.8 · MPC Sample, SP-16, macOS and Windows",
-        "prerelease": false,
-        "published_at": "2026-12-03T10:27:10Z",
-        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8",
-        "body": "Reverie spends less time rendering dense chords while keeping 24 voices, both oscillators’ four-way unison, the factory sounds and the existing editors. Saved projects keep their plug-in, parameter and preset IDs.\n\n| Platform | Version | Download |\n| --- | --- | --- |\n| MPC Sample | 0.6.8 | [MPC plug-in](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.6.8-MPC-Sample.zip) |\n| SP-16 | 0.4.4-sp16.23 | [SP-16 plug-in](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.4.4-sp16.23-SP-16.zip) |\n| macOS 11 or later, Apple Silicon and Intel | 0.3.11 | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.3.11-macOS-universal.zip) |\n| Windows x64 | 0.3.11 | [CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/Reverie-0.3.11-Windows-x64.zip) |\n\nExtract the MPC ZIP at the root of the MPC’s SD card or the SP-16 ZIP at the root of the stick used by hdslaveOS-SP16. Each desktop archive includes both plug-in formats and four optional VST3 pad presets. The Mac bundles are ad-hoc signed and unnotarized. [Desktop installation guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/mac-clap/README.md#download-and-install) · [SHA-256 checksums](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.8/SHA256SUMS.txt)\n\n### Performance\n\nCompared with the previous releases, the sustained 24-voice test with both oscillators at four-way unison, LP24 filtering and wet effects gave these results.\n\n| Target | Previous | This release | Measurement |\n| --- | ---: | ---: | --- |\n| SP-16 | 474,234 | 442,429 | Mean guest instructions per 64-frame callback, Cortex-A9 QEMU |\n| MPC Sample | 780,740 | 773,230 | Mean guest instructions per 128-frame callback, Cortex-A55 QEMU |\n| Apple Silicon Mac | 39.64 µs | 38.48 µs | Time per 128-frame callback |\n| Intel Mac build under Rosetta | 61.53 µs | 51.23 µs | Time per 128-frame callback |\n| Windows x64 build under CrossOver | 87.89 µs | 72.81 µs | Time per 128-frame callback |\n\nOn SP-16, replacing five chords on the same sample reduced the peak callback from 653,595 to 620,535 instructions. On Rosetta, a single default chord averaged 16.21 µs per callback, down from 17.37 µs. Desktop figures are the median of eight interleaved runs per build. Physical MPC and SP-16 underrun rates and native Windows and Intel Mac DAW timings remain unmeasured. [SP-16 benchmark](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.23/docs/sp16-software-map.md#further-reductions-against-sp1622) · [MPC benchmark](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/README.md#cost)\n\n### Compatibility checks\n\nThe SP-16 build matched all 74 reference audio fingerprints, ten panel captures and 240 animated frames with their redraw regions. The existing modulation-phase advisory after wake remains. The MPC audio, screen and state checks passed. On desktop, all 25 factory sounds matched the previous release at 44.1, 48 and 96 kHz, and the macOS and Windows VST3 builds each passed 537 Steinberg validator checks.\n\nThe archives include the hdslave Plug-in License and platform-specific third-party notices. Melodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). VST is a registered trademark of Steinberg Media Technologies GmbH. [Plug-in license](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.8/LICENSE.txt)\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -2039,8 +2039,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-04T19:57:46Z",
-    "last_commit_at": "2026-12-04T16:19:47Z",
+    "pushed_at": "2026-12-04T22:12:27Z",
+    "last_commit_at": "2026-12-04T22:10:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -3446,9 +3446,9 @@
     "database_id": 1383422545,
     "stars": 234,
     "forks": 127,
-    "pushed_at": "2026-12-04T12:31:33Z",
-    "last_commit_at": "2026-12-04T12:31:32Z",
-    "contributors": 102,
+    "pushed_at": "2026-12-04T21:06:20Z",
+    "last_commit_at": "2026-12-04T21:06:19Z",
+    "contributors": 103,
     "open_issues": 19,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
@@ -3494,8 +3494,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-04T13:20:00Z",
-    "last_commit_at": "2026-12-04T13:19:57Z",
+    "pushed_at": "2026-12-04T21:40:24Z",
+    "last_commit_at": "2026-12-04T21:40:22Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
