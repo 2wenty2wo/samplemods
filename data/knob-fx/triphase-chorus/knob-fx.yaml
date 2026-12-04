@@ -2,10 +2,16 @@ name: TriPhase Chorus (Proxi)
 description: >-
   A circuit model of the Kawai SX-240 "Ensemble", the triple-phase bucket-brigade chorus on the
   SX-240's ST-17 board.
+  Runs as Knob FX on the MPC Sample and as VST3, Audio Unit and VST2 plugins on desktop.
 repo: mansj/triphase-chorus
 author: mansj
 runs_on:
+  - device
   - desktop
-install: desktop
+install: sd-card
+firmware: 1.4.0+ # README: "MPC Sample (firmware v1.4.0 or later)"
 audience:
   - musician
+price: free
+source: open # MIT
+tags: [chorus, effect, vst]

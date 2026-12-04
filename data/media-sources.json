@@ -1785,6 +1785,20 @@
       "note": "Trackyard editor UI from the README; lossless WebP"
     }
   ],
+  "triphase-chorus": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/mansj/triphase-chorus/releases/tag/v1.0.3",
+      "repo": "mansj/triphase-chorus",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/mansj/triphase-chorus/releases/tag/v1.0.3",
+      "repo": "mansj/triphase-chorus",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "vigobeatz-stems-grid64": [
     {
       "file": "screenshots/01-splash.webp",
