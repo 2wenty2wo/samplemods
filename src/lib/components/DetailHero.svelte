@@ -174,7 +174,7 @@
 							rel="noopener noreferrer"
 						>
 							<GithubLogo />
-							<span>View on GitHub</span>
+							<span>GitHub</span>
 						</a>
 					{:else if mod.website && siteHost}
 						<a
