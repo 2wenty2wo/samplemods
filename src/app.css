@@ -1042,34 +1042,35 @@ a.hw-band-chip:hover {
 	}
 }
 
-/* Narrow phones under 390px: fit the sticky header without sideways scroll */
-@media (max-width: 389px) {
+/* Narrow phones up to 440px: fit 5-item sticky header cleanly at 390px without sideways scroll */
+@media (max-width: 440px) {
 	.site-topbar-inner {
-		gap: 0.15rem;
+		gap: 0.25rem;
 	}
 
 	.brand-lockup {
-		gap: 0.22rem;
+		gap: 0.28rem;
 	}
 
 	.brand-lockup .wordmark {
-		font-size: 0.64rem;
-		letter-spacing: 0.015em;
+		font-size: 0.65rem;
+		letter-spacing: 0.02em;
 	}
 
-	/* Spend free brand↔nav space on readable gaps between labels (≥7px) */
 	.site-nav {
-		gap: 7px;
+		gap: 0.14rem;
 	}
 
 	.nav-link {
-		padding: 0.2rem 0.1rem;
-		letter-spacing: 0.028em;
+		font-size: 0.58rem;
+		padding: 0.2rem 0.14rem;
+		letter-spacing: 0.03em;
 	}
 
 	.nav-btn-blue {
-		padding: 0.2rem 0.26rem;
-		letter-spacing: 0.028em;
+		font-size: 0.58rem;
+		padding: 0.2rem 0.34rem;
+		letter-spacing: 0.03em;
 	}
 
 	/* Tall tap targets; no horizontal bleed into neighbours */
@@ -1083,8 +1084,13 @@ a.hw-band-chip:hover {
 }
 
 @media (max-width: 374px) and (min-width: 360px) {
+	.brand-lockup .wordmark {
+		font-size: 0.6rem;
+		letter-spacing: 0.01em;
+	}
+
 	.site-nav {
-		gap: 4px;
+		gap: 2px;
 	}
 }
 
