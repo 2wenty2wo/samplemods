@@ -46,7 +46,7 @@
 
 <SeoHead
 	title="Makers · Sample Mods"
-	description="The makers behind the MPC Sample community catalog, ordered by number of projects."
+	description="The makers behind the MPC Sample community catalog."
 	url={absoluteUrl('/makers/', base)}
 	image={defaultShareImage(base)}
 />
