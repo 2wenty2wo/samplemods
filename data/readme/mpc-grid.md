@@ -73,15 +73,32 @@ Sample from samples on your computer:
 - The pads are laid out as on the MPC, in banks A-H. Press Enter or drag a sample
   onto a pad, or drop files from the Finder. Click a pad, or use the MPC
   software's keys (Z X C V, A S D F, Q W E R, 1 2 3 4), to hear it.
-- Drag pads onto each other to swap them, or Alt-drag to copy.
+- Drag pads onto each other to swap them, or Alt-drag to copy. A swap moves the
+  pads' notes and knob moves in every sequence too, so patterns keep their sounds.
 - Choose **This computer (kit sounds)** in the Output menu to hear your patterns
   played through the kit from your computer, before saving it, even with no MPC
   connected. **MPC + this computer** plays both.
-- **Save kit as new project** writes a copy of the open project with these pads
-  and the new samples in its folder. Then use Copy to card.
+- **Save** (or Cmd+S, on any tab) saves the pads and your patterns into the open
+  project, with the new samples added to its folder and the previous version kept
+  as a backup. **Save as new** makes a new copy instead. Then use Copy to card.
+  Pads changed and not saved yet are shown in the sequencer's grid in yellow.
 
 WAVs at 44.1 kHz are copied as they are, and other audio is converted to 24-bit
 44.1 kHz WAV. Kits saved this way haven't been tested on the hardware yet.
+
+## Making sounds
+
+The **Sounds** tab (or `#sounds`) makes drum hits (kick, snare, clap, hat, tom,
+block, metal), deep basses (sub, 808, reese, acid, wobble, growl), stabs (house, organ, brass, dub, orch hit) and ambient sounds (pad,
+drone, texture, shimmer, choir, swell, tape) from scratch in the browser. Each sound is a type, its slider settings and a seed, so the same three
+always make the same sound.
+
+- **Make variations** makes 8 sounds near the current one; **How different** sets
+  how far they stray. Click one (or press 1-8) to carry on from it.
+- **Keep** adds the sound to Kept sounds, with favourites, tags and search.
+  They're remembered in this browser.
+- **Put on pad** sends it to the Kit tab's selected pad as a 24-bit 44.1 kHz WAV;
+  **Save WAV** saves it as a file.
 
 ## Playing with S-1 Grid
 

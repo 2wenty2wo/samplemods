@@ -4,8 +4,8 @@
     "database_id": 1476750250,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-03T10:44:57Z",
-    "last_commit_at": "2026-12-03T10:44:57Z",
+    "pushed_at": "2026-12-03T23:18:06Z",
+    "last_commit_at": "2026-12-03T14:13:50Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -13,10 +13,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0-beta",
-      "published_at": "2026-11-30T23:28:18Z"
+      "tag": "v0.1.1-beta",
+      "published_at": "2026-12-03T23:18:45Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1-beta",
+        "name": "MPC Calculator 0.1.1 Beta",
+        "prerelease": false,
+        "published_at": "2026-12-03T23:18:45Z",
+        "html_url": "https://github.com/2wenty2wo/MPC-Calculator/releases/tag/v0.1.1-beta",
+        "body": "A small beta update for the Akai MPC Sample.\n\nTo install, extract `mpc-calculator-MPC-Sample-v0.1.1-beta.zip` to the root of your SD card and follow the included `README.txt`.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0-beta",
         "name": "MPC Calculator 0.1.0 Beta",
@@ -33,15 +42,6 @@
         "published_at": "2026-11-30T20:58:02Z",
         "html_url": "https://github.com/2wenty2wo/MPC-Calculator/releases/tag/v0.1.0-alpha.4",
         "body": "Fourth alpha for real-hardware testing on the Akai MPC Sample.\n\n**Install:** download `mpc-calculator-MPC-Sample-v0.1.0-alpha.4.zip`, unzip to the SD card root and follow `README.txt` inside. It supports stock autorun, SampleBoot and MP Selector. Only tested on Akai firmware 1.3.0.12.\n\n### Fixed from alpha.3 testing\n- **No sound after launching from SampleBoot:** SampleBoot can hand over with the built-in speaker switched off, and the app now turns it back on. The speaker is on when nothing is plugged into the headphone or line-out jacks, and off when something is. It follows plugging and unplugging, and checks once a second that the switch really is in the right state. When you exit, the speaker returns to the state the stock app left it in.\n\nBuilt from ef4622e. The SHA-256 checksum is in the `.sha256` file.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0-alpha.3",
-        "name": "MPC Calculator 0.1.0 Alpha 3",
-        "prerelease": true,
-        "published_at": "2026-11-30T13:19:50Z",
-        "html_url": "https://github.com/2wenty2wo/MPC-Calculator/releases/tag/v0.1.0-alpha.3",
-        "body": "Third alpha for real-hardware testing on the Akai MPC Sample.\n\n**Install:** download `mpc-calculator-MPC-Sample-v0.1.0-alpha.3.zip`, unzip to the SD card root and follow `README.txt` inside. It supports stock autorun, SampleBoot and MP Selector.\n\n### Fixed from alpha.2 testing\n- **Main Volume:** the knob now controls the click volume. It's picked up at startup, so the first click is already at the right level.\n\n### Also in this build\n- Some buttons the calculator doesn't use now respond. Try them.\n\nBuilt from b099e3a. The SHA-256 checksum is in the `.sha256` file.\n",
         "truncated": false
       }
     ],
@@ -168,10 +168,10 @@
     "database_id": 1447460297,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-03T01:19:02Z",
-    "last_commit_at": "2026-12-02T20:11:40Z",
+    "pushed_at": "2026-12-04T00:00:23Z",
+    "last_commit_at": "2026-12-03T21:32:47Z",
     "contributors": 2,
-    "open_issues": 3,
+    "open_issues": 1,
     "license": "GPL-3.0",
     "description": null,
     "default_branch": "main",
@@ -181,6 +181,15 @@
       "published_at": "2026-11-05T20:04:54Z"
     },
     "releases": [
+      {
+        "tag": "v0.11.9",
+        "name": "FM-STEP 0.11.9 (experimental)",
+        "prerelease": true,
+        "published_at": "2026-12-03T21:13:10Z",
+        "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.11.9",
+        "body": "**FM-STEP 0.11.9 (experimental)** for the Akai MPC Sample on stock firmware 1.3.0.12, booting from [HS Boot](https://github.com/Holla-Back-Entertainment/hs-boot-loader) by Henry Skillz.\r\n\r\n### What's new\r\n- **8 banks of 16 pads on every sample track.** Tracks 9–16 each hold 128 pads: PAD BANK pages A–H. Pad mutes, solos and mute groups work across the whole track, and the drum grid shows all its banks.\r\n- **RTS slicing on a pad.** On a pad's TRIM page, press left, then pad 1: the sound plays from the start, and every empty pad you tap cuts a new slice right there. Each slice stays on its own pad, so you can jam on them while it plays. Past pad 16 the next bank comes up.\r\n- **Exact marks on the real waveform.** The RTS screen draws the sound itself, with sharp transients and a line through the samples close in. Zoom with DATA (SHIFT + DATA follows the playhead). Turn K1 / K3 to grab a slice's START / END, move it with DATA a pixel a click, and push the encoder to set it.\r\n- **SEND / ERASE.** SHIFT + middle copies the slice of the pad you hit last to any pad, in any bank. SHIFT + right copies them all. ERASE + pad clears a slice. The pads show every sound on the bank, so you can see what a cut would replace.\r\n- **Fine tempo.** On TAP TEMPO, SHIFT + DATA sets BPM in steps of 0.01 (e.g. 120.84).\r\n- **RTS on SAMPLE IN:** SNAP to the beat (or off), STOP ends a take, and a second take works.\r\n- **GLOBAL MUTE GROUPS.**\r\n\r\nFull list: [CHANGELOG.md](https://github.com/DarrenAlexanderCole/fm-step/blob/main/CHANGELOG.md).\r\n\r\n### Install\r\n1. Download `fm-step-0.11.9-experimental-mpc-sample-1.3.zip` and check it against its `.sha256` file:\r\n   `40b1f70b19df3d6b1ebb99ebe7f6bebed241a590409efa93dc4a7005459e0bb7`\r\n2. Unzip it onto an exFAT SD card, so that `autorun/` and `FMSTEP/` sit at the top level.\r\n3. Put the card in the MPC and power on. Pick FM-STEP in the menu.\r\n\r\nComing from 0.10.x? Replace the card's `autorun/` and `FMSTEP/bin/` with the new ones. Your projects and kits in `FMSTEP/user` stay as they are (an old kit's pads land on bank A).\r\n\r\n### Good to know\r\n- Experimental. It has been tested on one MPC Sample. Use a spare card, or back yours up first.\r\n- On any other firmware the launcher steps aside and the stock software starts.\r\n- If anything goes wrong, hold POWER until the MPC switches off, take the card out, and power on. Nothing on the MPC itself is changed.\r\n- Unofficial: not affiliated with or endorsed by Akai Professional or inMusic.\r\n\r\nThanks to Henry Skillz for HS Boot.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.10.1",
         "name": "FM-STEP 0.10.1 (experimental)",
@@ -197,15 +206,6 @@
         "published_at": "2026-12-01T06:53:36Z",
         "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.10.0",
         "body": "## FM-STEP 0.10.0 — first experimental release, with HS Boot by Henry Skillz\r\n\r\nA synth and sampler groovebox that runs on the **Akai MPC Sample** (stock firmware **1.3.0.12**). One card zip: power on, pick **FM-STEP** in HS Boot's menu, play. Nothing on the MPC is flashed or changed.\r\n\r\n**Experimental:** it works and is played every day, but expect rough edges. Use a spare SD card and save your MPC projects first. Tested on one MPC Sample.\r\n\r\n### Install\r\n1. Download `fm-step-0.10.0-experimental-mpc-sample-1.3.zip` and check it against the `.sha256` file.\r\n2. Unzip and copy everything to the root of an exFAT SD card (`READ-ME-FIRST.txt`, `autorun/`, `FMSTEP/`).\r\n3. Eject properly, insert, power on. In HS Boot's menu, turn the encoder or tap a pad to pick FM-STEP and push the encoder.\r\n\r\n- **Help on the MPC:** SHIFT + 16 LEVELS (it also opens once on the first start).\r\n- **Exit:** SHIFT + STOP, then STOP. FM-STEP saves, the MPC restarts and the menu comes back.\r\n- **Switching off:** pick Stock in the menu, then switch off as usual. (In this HS Boot build, POWER → B3 in the menu opens its text list instead; reported.)\r\n- **Emergency:** hold POWER until off, remove the card, power on.\r\n\r\n### What's inside\r\n- Eight synth tracks and eight sample tracks (16 pads each), a step sequencer with a piano roll and a song arranger, fader performance effects, a mixer with master bus, and a visualizer with live loudness, punch and stereo readings.\r\n- Sampling from the rear inputs, USB-C or FM-STEP's own mix; chop, trim, tune and play pads across the keys.\r\n- A MIXTAPE recorder that writes the jam to the card.\r\n\r\n### Credits\r\n- Boot menu: **HS Boot by Henry Skillz** ([hs-boot-loader](https://github.com/Holla-Back-Entertainment/hs-boot-loader), MIT), used with his blessing and built from his source at commit `54bcc63` (program unchanged; only the artwork this card shows). His LICENSE and NOTICE are in `autorun/boot/`.\r\n- FM-STEP is GPL-3.0-or-later. Third-party notices: `FMSTEP/THIRD_PARTY.txt`.\r\n\r\nUnofficial: not affiliated with or endorsed by Akai Professional or inMusic.\r\n\r\nFull changes: [CHANGELOG.md](CHANGELOG.md) · Install guide: [docs/INSTALL.md](docs/INSTALL.md) · Controls: [docs/CONTROLS.md](docs/CONTROLS.md)\r\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.9.15",
-        "name": "FM-STEP 0.9.15 (public beta)*******OUTDATED",
-        "prerelease": false,
-        "published_at": "2026-11-05T20:04:54Z",
-        "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.9.15",
-        "body": "# Changelog\r\n\r\nDates and times are UTC. The detailed log with measurements and pictures is on the press page (`docs/press`).\r\n\r\n## 0.9.15 — first public beta (Nov 2026)\r\n- Heavier small type for readability; graph flags sit below the graph labels.\r\n- Public repo: MIT licence, install / controls / build / compatibility docs, reproducible `make release` (DSP from pinned upstream sources), interface GIFs.\r\n\r\n## 0.9.13 — 5 Nov 16:46\r\n- EQ: SHIFT + K1 / K3 move the low (40–400 Hz) and high (2–16 kHz) shelf frequencies, like the mid. FLOW shows the page and knobs.\r\n\r\n## 0.9.12 — 5 Nov 14:32\r\n- Screen buttons: left page down, right page up, middle flips to the view's other face. LOOP: hold = loop length (no flash), SHIFT + LOOP = patterns, ERASE + LOOP = clear chain.\r\n\r\n## 0.9.11 — 5 Nov 14:07\r\n- The knob flag on every page and visualizer; FLOW watercolour layer.\r\n\r\n## 0.9.10 — 5 Nov 13:48\r\n- FLOW visualizer (16 LEVELS twice).\r\n\r\n## 0.9.9 — 5 Nov 13:39\r\n- Loop line on every screen; all-tracks notes view next to the mixer; SHIFT + ERASE erase-all with undo.\r\n\r\n## 0.9.8 — 5 Nov 09:47\r\n- Mixer knobs; a different dot motion per page.\r\n\r\n## 0.9.7 — 5 Nov 09:22\r\n- EQ shows the track's own spectrum; the low kill also removes the sub; visualizer knob flags; ambient dot fields.\r\n\r\n## 0.9.6 — 5 Nov 08:48\r\n- Live spectrum (DSP FFT, 48 bands): behind the EQ, and the SPECTRUM visualizer.\r\n\r\n## 0.9.1 – 0.9.5 — 5 Nov 07:40 – 08:36\r\n- Partial screen updates (54 ms → a few ms), big page names, knob colours and watercolour washes, every view redesigned.\r\n\r\n## 0.9 — 5 Nov ≈07:00\r\n- New interface: drawing engine, live graphics on every page, dot-grid step view.\r\n\r\n## 0.7.1 – 0.8.6 — 5 Nov (overnight)\r\n- Gain staging, full-resolution reverb, pop fixes, 64 steps, EQ, resets, effect toggles, USB-C audio, reliability tests on hardware.\r\n\r\n## 0.7 — 4 Nov ≈23:10\r\n- 8-track sequencer, patterns, chains, recording, mutes.\r\n\r\n## 0.5 – 0.6 — 4 Nov ≈18:00\r\n- Plaits engines, dub layer, warmth and tape, fader effects.\r\n\r\n## 0.4 — 4 Nov ≈13:50\r\n- First sound: a four-operator FM voice.\r\n\r\n## 0.1 – 0.3 — 3 Nov 21:32\r\n- Safe launch from the SD card, supervisor and recovery; every recovery test passed on hardware.\r\n",
         "truncated": false
       }
     ],
@@ -389,8 +389,8 @@
     "database_id": 1479985597,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-03T03:12:13Z",
-    "last_commit_at": "2026-12-03T03:12:12Z",
+    "pushed_at": "2026-12-03T13:57:02Z",
+    "last_commit_at": "2026-12-03T13:53:51Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "MIT",
@@ -398,17 +398,17 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "hs-squash-vst-v1.0.0",
-      "published_at": "2026-12-02T20:42:48Z"
+      "tag": "hs-pump-vst-v1.0.0",
+      "published_at": "2026-12-03T13:57:03Z"
     },
     "releases": [
       {
-        "tag": "hs-squash-vst-v1.0.0",
-        "name": "HS Squash 1.0.0",
+        "tag": "hs-pump-vst-v1.0.0",
+        "name": "HS Pump 1.0.0",
         "prerelease": false,
-        "published_at": "2026-12-02T20:42:48Z",
-        "html_url": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-squash-vst-v1.0.0",
-        "body": "HS Squash 1.0.0 for the Akai MPC Sample on firmware 1.4 (plugins are a 1.4 feature). MIT licensed. What it shows on screen depends on what the unit is running. Back up your device before installing.",
+        "published_at": "2026-12-03T13:57:03Z",
+        "html_url": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-pump-vst-v1.0.0",
+        "body": "HS Pump 1.0.0 for the Akai MPC Sample on firmware 1.4 (plugins are a 1.4 feature). MIT licensed. What it shows on screen depends on what the unit is running. Back up your device before installing.\n\nThis is the effect previously released as HS Squash 1.0.0 (`hs-squash-vst-v1.0.0`), restored to its original name. Same DSP; only the name changed. Built from `1f5af5b`.\n\nSHA-256:\n```\n8161c2f6d55a0f8b3594f4f093f2a1666575187ed93e97cbd3b4338b9ae92371  HS-Pump-1.0.0-mpc-aarch64.zip\nf5345e9315853c8d814e7ef86be9305eb5f072fce96325979f8528e494bba41e  HS-Pump-1.0.0-mpc-armv7.zip\n```",
         "truncated": false
       },
       {
@@ -440,7 +440,7 @@
     "pushed_at": "2026-12-03T02:28:38Z",
     "last_commit_at": "2026-12-03T02:28:03Z",
     "contributors": 1,
-    "open_issues": 13,
+    "open_issues": 14,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -917,8 +917,8 @@
     "database_id": 1453118236,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-11-30T17:41:31Z",
-    "last_commit_at": "2026-11-30T17:41:26Z",
+    "pushed_at": "2026-12-03T22:51:38Z",
+    "last_commit_at": "2026-12-03T22:51:33Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -926,35 +926,35 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.0.30",
-      "published_at": "2026-11-23T07:24:14Z"
+      "tag": "v0.0.31",
+      "published_at": "2026-12-03T18:53:16Z"
     },
     "releases": [
       {
+        "tag": "v0.0.31",
+        "name": "Console for the MPC Sample v0.0.31",
+        "prerelease": false,
+        "published_at": "2026-12-03T18:53:16Z",
+        "html_url": "https://github.com/briwil/console-mpc/releases/tag/v0.0.31",
+        "body": "## 0.0.31\n\n- Home view: the 8 instruments as green blocks (volume fill, playing, mute, STEP / ENDLESS, the picked one framed), instruments 1-4 on top and 5-8 below. Pages slide in.\n- Stage bar along the top: MAKE, MIX and TAPE (the stage lit), then the page's name, the pad mode or a message; on the tape it shows what is recording, bar.beat and LOOP. Console opens straight on its first page (no welcome screen).\n- Page changes play a short cut scene on a map of Console (B1 / B2 / B3 move between MAKE, MIX and TAPE); any control cuts it short. New SETTINGS > NO ANIMATION turns it off (off by default).\n- ENDLESS: an OP-1 Endless-style sequencer for each instrument (synths and drum machines), picked in ARP 2 / PADS. Saved with the project. KNOB FX works on its page.\n- SAMPLE RECORD records onto the tape from any page; SEQ RECORD still records into the pattern.\n- A new song's tape starts with every track stereo, each taking the instrument with the same number (changeable as before).\n- Buttons as printed: ERASE on the tape erases (Shift: cut), PAD FX opens the instrument's insert FX (Shift: PADS), 16 LEVELS = velocity pads (Shift: undo).\n- Fix: saving a new song's tape stopped Console (the stereo tracks had no right side). They get one now, and saving no longer fails on a missing one.\n- Video demo runner (tools/demo) and an After Effects captions script in tools/screenrec-convert.py, for making overview videos from the screen recorder.\n\n",
+        "truncated": false
+      },
+      {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-11-30 03:08 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-03 19:29 UTC)",
         "prerelease": true,
-        "published_at": "2026-11-30T03:08:59Z",
+        "published_at": "2026-12-03T19:30:10Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
       },
       {
         "tag": "bridge-latest",
-        "name": "MPC bridge (built 2026-11-30 03:08 UTC, 0853802)",
+        "name": "MPC bridge (built 2026-12-03 19:29 UTC, 3a001a7)",
         "prerelease": true,
         "published_at": "2026-11-29T00:47:23Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/bridge-latest",
         "body": "libjack_mpc.so, bridge_demo, bootmenu and the launcher scripts, built for the MPC Sample (aarch64).",
-        "truncated": false
-      },
-      {
-        "tag": "v0.0.30",
-        "name": "Console for the MPC Sample v0.0.30",
-        "prerelease": false,
-        "published_at": "2026-11-23T07:24:14Z",
-        "html_url": "https://github.com/briwil/console-mpc/releases/tag/v0.0.30",
-        "body": "## 0.0.30\n\n- Fix: 0.0.29 didn't start (Console went back to the MPC OS after the start-up animation): the sound bridge was built in a way the Sample couldn't load.\n\n",
         "truncated": false
       }
     ],
@@ -1290,7 +1290,7 @@
     "pushed_at": "2026-12-01T16:20:25Z",
     "last_commit_at": "2026-12-01T16:20:18Z",
     "contributors": 1,
-    "open_issues": 9,
+    "open_issues": 10,
     "license": "GPL-2.0",
     "description": "One card, many firmwares. A microSD launcher for the Akai MPC Sample: turn the dial to pick which app or mod runs.",
     "default_branch": "main",
@@ -2037,8 +2037,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-03T10:37:58Z",
-    "last_commit_at": "2026-12-03T10:36:05Z",
+    "pushed_at": "2026-12-04T00:47:34Z",
+    "last_commit_at": "2026-12-04T00:47:26Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2085,8 +2085,8 @@
     "database_id": 1466411311,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-03T10:54:44Z",
-    "last_commit_at": "2026-12-03T10:36:47Z",
+    "pushed_at": "2026-12-03T16:59:42Z",
+    "last_commit_at": "2026-12-03T16:49:40Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2104,7 +2104,7 @@
         "prerelease": false,
         "published_at": "2026-12-03T00:20:54Z",
         "html_url": "https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/tag/v0.11.0-hdslave.1",
-        "body": "All eleven MPC Sample CLAPs for **hdslaveOS 0.11.0-hdslave.1**: Anvil 0.11.1, Slink 0.9.0, Psychic 0.3.0, Necronomicon 0.3.0, Mystik 0.4.0, MoonBass 0.2.0, Foundry 0.7.0, Machine 0.2.0, Nexus 0.1.9, Cortex Filter 0.3.7 and Reverie 0.6.8. Compared with the 0.10.0-hdslave.1 collection, Anvil 0.11.1 replaces 0.10.0 and Cortex Filter 0.3.7 replaces 0.3.5. Anvil and Cortex Filter keep their sound, presets, saved state and MPC pages. Both now offer CLAP remote-controls pages, so their EDIT list on the MPC follows those pages. Reverie 0.6.8 reduces wavetable lookup work during polyphonic playback and preserves all factory sounds and saved projects. Each plug-in keeps its existing card filename.\n\n[Download all eleven MPC plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip) · [SHA-256](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip.sha256)\n\n**Install the pack.** Extract the ZIP and copy the files inside `Melodee/Plugins/hdslave/` into the same folder on the MPC card. Replace matching plug-in files and keep the filenames. Slink appears as **hdslave Slink** in the picker and uses `hdslave TB-MPC-3-P-0.clap` on the card.\n\nThe pack includes the plug-in licences and `MPC-PLUGINS.tsv` with the source commits and SHA-256 hashes. All eleven loaded and played in hdslaveOS 0.11.0-hdslave.1 in software. Physical MPC testing is pending. The [hdslaveOS release](https://github.com/hdslave/hdslaveOS/releases/tag/v0.11.0-hdslave.1) has the OS changes, the complete installer and the OS-only ZIP.\n",
+        "body": "All eleven MPC Sample CLAPs for **hdslaveOS 0.11.0-hdslave.1**: Anvil 0.11.1, Slink 0.9.21, Psychic 0.3.0, Necronomicon 0.3.0, Mystik 0.4.0, MoonBass 0.2.0, Foundry 0.7.0, Machine 0.2.0, Nexus 0.1.9, Cortex Filter 0.3.7 and Reverie 0.6.8. Compared with the 0.10.0-hdslave.1 collection, Anvil 0.11.1 replaces 0.10.0 and Cortex Filter 0.3.7 replaces 0.3.5. Anvil and Cortex Filter keep their sound, presets, saved state and MPC pages. Both now offer CLAP remote-controls pages, so their EDIT list on the MPC follows those pages. Reverie 0.6.8 reduces wavetable lookup work during polyphonic playback and preserves all factory sounds and saved projects. Slink 0.9.21 adds per-seed step edits and independent LFO shapes. Each plug-in keeps its existing card filename.\n\n[Download all eleven MPC plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Slink-0.9.21.zip) · [SHA-256](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Slink-0.9.21.zip.sha256)\n\n**Install the pack.** Extract the ZIP and copy the files inside `Melodee/Plugins/hdslave/` into the same folder on the MPC card. Replace matching plug-in files and keep the filenames. Slink appears as **hdslave Slink** in the picker and uses `hdslave TB-MPC-3-P-0.clap` on the card.\n\nThe pack includes the plug-in licences and `MPC-PLUGINS.tsv` with the source commits and SHA-256 hashes. All eleven loaded and played in hdslaveOS 0.11.0-hdslave.1 in software. Physical MPC testing is pending. The [hdslaveOS release](https://github.com/hdslave/hdslaveOS/releases/tag/v0.11.0-hdslave.1) has the OS changes, the complete installer and the OS-only ZIP.\n",
         "truncated": false
       },
       {
@@ -2133,8 +2133,8 @@
     "database_id": 1466012529,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-03T10:27:56Z",
-    "last_commit_at": "2026-12-03T10:27:50Z",
+    "pushed_at": "2026-12-03T16:59:39Z",
+    "last_commit_at": "2026-12-03T16:49:40Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -2152,7 +2152,7 @@
         "prerelease": false,
         "published_at": "2026-12-03T00:19:29Z",
         "html_url": "https://github.com/hdslave/hdslaveOS/releases/tag/v0.11.0-hdslave.1",
-        "body": "hdslaveOS now runs on Melodee 0.11.0 by Kerem Kiliç (Ellic Studio).\n\n## Downloads\n\n- **Complete SD-card install** includes hdslaveOS and all eleven plug-ins, with Reverie 0.6.8. [Download complete installer](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Reverie-0.6.8-unsigned.zip) · [SHA-256](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Reverie-0.6.8-unsigned.zip.sha256)\n- **OS-only ZIP** updates an existing install. [Download OS-only ZIP](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-SD-Card-Install-v0.11.0-hdslave.1-unsigned.zip)\n- **11-plug-in pack** includes Reverie 0.6.8 with its polyphonic rendering optimizations. Anvil 0.11.1 and Cortex Filter 0.3.7 expose their remote-controls pages in the MPC EDIT list. [Download plug-ins](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip) · [SHA-256](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Reverie-0.6.8.zip.sha256)\n\nBack up your card, including `Melodee/Projects`, and extract the ZIP on your computer. Install this unsigned build by hand.\n\n- **First install** — open `START-HERE.txt` in the complete installer.\n- **Direct-boot card** — copy both `autorun/` and `autorun.sh` to the card’s top level.\n- **SampleBoot card** — keep the launcher and copy the contents of `autorun/` into `autorun/mods/hdslaveOS 0.11.0-hdslave.1/`.\n- **Plug-ins** — copy the supplied files to `Melodee/Plugins/hdslave/`. Keep their filenames so existing projects can find them.\n\n[Illustrated quickstart](https://github.com/hdslave/hdslaveOS/blob/v0.11.0-hdslave.1/docs/QUICKSTART.md)\n\n## From Melodee 0.10.5 through 0.11.0\n\n- **Save several banks in one file.** In the sample browser, **SHIFT** + **SAMPLE SELECT** opens **SAVE BANK**. Pick the banks, or **WHOLE KIT**, then name the file. **LOAD KIT** puts each bank back where it was saved from.\n- **Motion lists every lane** that holds movement. Walk a lane’s points with the encoder and take one out with **ERASE**. **SHIFT** + **B3** (**DRAW**) draws a lane by hand, point by point.\n- **Pad pressure records** into the pattern on a plug-in or MIDI track, one **PRESSURE** lane per note.\n- **Fader lock.** On the Fader page, **B1** (**LOCK**) keeps the fader on the volume of the last pad you played. It is also in Settings › **KNOBS**.\n- **Expansion covers** in `Samples/Expansions`, on **LOAD KIT** and on **ZONES**. Settings › **SCREEN** › **Screensaver art** can show the selected track’s cover.\n- **Recall length** (Settings › **SAMPLING**) reaches back 25 s, or 1, 2 or 4 minutes. **Chop** puts slices into any bank, and **B2** turns cut previews off.\n- **Screen Mirror on firmware 1.4** goes over the USB-C network: open **melodee.local/mirror** in a browser.\n- **Sample Plugin SDK.** Plug-in screens now have their own MIT SDK. Plug-ins and screens built for the earlier header still work.\n- Firmware 1.4 fixes: the play head no longer tears, and the USB-C network stays up. Projects from the stock app keep **PAD LINK**, **OFFSET**, **NOTE ON** and Fine Tune past ±50 cents. A song clip cut short stops its sounds at its end.\n\n[Melodee changelog](https://github.com/hdslave/hdslaveOS/blob/v0.11.0-hdslave.1/CHANGELOG.md)\n\n## Fixed in hdslaveOS\n\n- **SAVE BANK saves the kit you opened it on.** If another track was picked before **SAVE**, for example by MIDI Remote, the new multi-bank sheet named and saved that track’s banks instead.\n- On a MIDI track set to **Multi**, recorded pad pressure goes out on that pad’s own channel, as its notes do.\n- **Screensaver art** › **Logo** shows the bouncing hdslaveOS name. A track without a cover shows it too.\n- The Motion page uses the HDSLAVE accented grid. Buttons lit full red dim with the others when the MPC rests.\n- Find moved files, the CPU speed setting (default **Full**), user presets, frozen plug-in tracks and the hdslave plug-in pages all carry over.\n\n## Checks\n\nThe ARM64 build passed 123 app tests and all four core suites. One Zig-dependent test was skipped. The monkey test failed nothing, and all 440 page previews drew without text problems. The self-test and the playing, stopped and resting DSP benchmarks matched Melodee 0.11.0’s own build bit for bit. All 29 staged CLAPs loaded and played, including the eleven in this release. A plug-in page drew the same as in 0.10.4-hdslave.1, and the VST2 bridge check passed with the same hashes. Two independent reviews of the merge found the SAVE BANK bug above, which now has a test. Physical MPC testing of this version is pending.\n\nAll eleven plug-ins from the refreshed pack loaded and played in the hdslaveOS 0.11.0-hdslave.1 software host. The complete installer contains the same eleven binaries.\n",
+        "body": "hdslaveOS now runs on Melodee 0.11.0 by Kerem Kiliç (Ellic Studio).\n\n## Downloads\n\n- **Complete SD-card install** includes hdslaveOS and all eleven plug-ins, with Slink 0.9.21 and Reverie 0.6.8. [Download complete installer](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Slink-0.9.21-unsigned.zip) · [SHA-256](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-Complete-SD-Card-Install-v0.11.0-hdslave.1-Slink-0.9.21-unsigned.zip.sha256)\n- **OS-only ZIP** updates an existing install. [Download OS-only ZIP](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-SD-Card-Install-v0.11.0-hdslave.1-unsigned.zip)\n- **11-plug-in pack** includes Slink 0.9.21 with per-seed step editing and Reverie 0.6.8 with its polyphonic rendering optimizations. Anvil 0.11.1 and Cortex Filter 0.3.7 expose their remote-controls pages in the MPC EDIT list. [Download plug-ins](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Slink-0.9.21.zip) · [SHA-256](https://github.com/hdslave/hdslaveOS/releases/download/v0.11.0-hdslave.1/hdslaveOS-MPC-Sample-11-CLAP-Plugins-v0.11.0-hdslave.1-Slink-0.9.21.zip.sha256)\n\nBack up your card, including `Melodee/Projects`, and extract the ZIP on your computer. Install this unsigned build by hand.\n\n- **First install** — open `START-HERE.txt` in the complete installer.\n- **Direct-boot card** — copy both `autorun/` and `autorun.sh` to the card’s top level.\n- **SampleBoot card** — keep the launcher and copy the contents of `autorun/` into `autorun/mods/hdslaveOS 0.11.0-hdslave.1/`.\n- **Plug-ins** — copy the supplied files to `Melodee/Plugins/hdslave/`. Keep their filenames so existing projects can find them.\n\n[Illustrated quickstart](https://github.com/hdslave/hdslaveOS/blob/v0.11.0-hdslave.1/docs/QUICKSTART.md)\n\n## From Melodee 0.10.5 through 0.11.0\n\n- **Save several banks in one file.** In the sample browser, **SHIFT** + **SAMPLE SELECT** opens **SAVE BANK**. Pick the banks, or **WHOLE KIT**, then name the file. **LOAD KIT** puts each bank back where it was saved from.\n- **Motion lists every lane** that holds movement. Walk a lane’s points with the encoder and take one out with **ERASE**. **SHIFT** + **B3** (**DRAW**) draws a lane by hand, point by point.\n- **Pad pressure records** into the pattern on a plug-in or MIDI track, one **PRESSURE** lane per note.\n- **Fader lock.** On the Fader page, **B1** (**LOCK**) keeps the fader on the volume of the last pad you played. It is also in Settings › **KNOBS**.\n- **Expansion covers** in `Samples/Expansions`, on **LOAD KIT** and on **ZONES**. Settings › **SCREEN** › **Screensaver art** can show the selected track’s cover.\n- **Recall length** (Settings › **SAMPLING**) reaches back 25 s, or 1, 2 or 4 minutes. **Chop** puts slices into any bank, and **B2** turns cut previews off.\n- **Screen Mirror on firmware 1.4** goes over the USB-C network: open **melodee.local/mirror** in a browser.\n- **Sample Plugin SDK.** Plug-in screens now have their own MIT SDK. Plug-ins and screens built for the earlier header still work.\n- Firmware 1.4 fixes: the play head no longer tears, and the USB-C network stays up. Projects from the stock app keep **PAD LINK**, **OFFSET**, **NOTE ON** and Fine Tune past ±50 cents. A song clip cut short stops its sounds at its end.\n\n[Melodee changelog](https://github.com/hdslave/hdslaveOS/blob/v0.11.0-hdslave.1/CHANGELOG.md)\n\n## Fixed in hdslaveOS\n\n- **SAVE BANK saves the kit you opened it on.** If another track was picked before **SAVE**, for example by MIDI Remote, the new multi-bank sheet named and saved that track’s banks instead.\n- On a MIDI track set to **Multi**, recorded pad pressure goes out on that pad’s own channel, as its notes do.\n- **Screensaver art** › **Logo** shows the bouncing hdslaveOS name. A track without a cover shows it too.\n- The Motion page uses the HDSLAVE accented grid. Buttons lit full red dim with the others when the MPC rests.\n- Find moved files, the CPU speed setting (default **Full**), user presets, frozen plug-in tracks and the hdslave plug-in pages all carry over.\n\n## Checks\n\nThe ARM64 build passed 123 app tests and all four core suites. One Zig-dependent test was skipped. The monkey test failed nothing, and all 440 page previews drew without text problems. The self-test and the playing, stopped and resting DSP benchmarks matched Melodee 0.11.0’s own build bit for bit. All 29 staged CLAPs loaded and played, including the eleven in this release. A plug-in page drew the same as in 0.10.4-hdslave.1, and the VST2 bridge check passed with the same hashes. Two independent reviews of the merge found the SAVE BANK bug above, which now has a test. Physical MPC testing of this version is pending.\n\nAll eleven plug-ins from the refreshed pack loaded and played in the hdslaveOS 0.11.0-hdslave.1 software host. The complete installer contains the same eleven binaries.\n",
         "truncated": false
       },
       {
@@ -2179,7 +2179,7 @@
   "inmusic-software/az0x-open-source": {
     "full_name": "inmusic-software/az0x-open-source",
     "database_id": 1445866743,
-    "stars": 250,
+    "stars": 251,
     "forks": 28,
     "pushed_at": "2026-11-25T14:00:03Z",
     "last_commit_at": "2026-11-24T19:23:57Z",
@@ -2196,12 +2196,12 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 269,
-    "forks": 62,
+    "stars": 270,
+    "forks": 64,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
-    "open_issues": 36,
+    "open_issues": 38,
     "license": null,
     "description": "Build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description, with an AI coding agent. You never have to read C++ if you do not want to.",
     "default_branch": "main",
@@ -2657,7 +2657,7 @@
   "jazzyrhythmer/mpc-sample-rhythmer-os": {
     "full_name": "jazzyrhythmer/mpc-sample-rhythmer-os",
     "database_id": 1457968069,
-    "stars": 21,
+    "stars": 23,
     "forks": 0,
     "pushed_at": "2026-12-02T11:41:51Z",
     "last_commit_at": "2026-12-02T11:40:55Z",
@@ -2847,7 +2847,7 @@
   "jsensurreal/mpc-sxl-releases": {
     "full_name": "jsensurreal/mpc-sxl-releases",
     "database_id": 1477425527,
-    "stars": 14,
+    "stars": 15,
     "forks": 0,
     "pushed_at": "2026-11-30T17:50:18Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
@@ -2879,7 +2879,7 @@
     "pushed_at": "2026-12-02T20:06:24Z",
     "last_commit_at": "2026-12-02T20:05:55Z",
     "contributors": 1,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": null,
     "description": "A vocal tune knob effect for the MPC Sample.",
     "default_branch": "main",
@@ -2978,21 +2978,30 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 97,
+    "stars": 98,
     "forks": 18,
-    "pushed_at": "2026-12-01T20:26:07Z",
-    "last_commit_at": "2026-12-01T20:22:16Z",
+    "pushed_at": "2026-12-03T20:52:41Z",
+    "last_commit_at": "2026-12-03T20:47:18Z",
     "contributors": 4,
-    "open_issues": 34,
+    "open_issues": 25,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.11.0",
-      "published_at": "2026-12-01T20:26:54Z"
+      "tag": "v0.12.0",
+      "published_at": "2026-12-03T20:53:31Z"
     },
     "releases": [
+      {
+        "tag": "v0.12.0",
+        "name": "Melodee 0.12.0",
+        "prerelease": false,
+        "published_at": "2026-12-03T20:53:31Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.12.0",
+        "body": "Melodee 0.12.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.11.0:** copy `Melodee-MPC-Sample-v0.12.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.12.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Changed: read this first\n\n- **A pattern launched while playing starts when the pattern playing ends** (#103, #106), as on the stock app. A sequence starts when the longest pattern playing ends. A blink means the pad waits for its launch. To change at the next bar as before, set Settings > **SEQ** > **Launch** to **Next bar**. When stopped, a launch starts at once. See [When a launch starts](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#when-a-launch-starts).\n- **Sequences are off by default.** Settings > **SEQ** > **Sequences**: **Off**, each track plays the pattern you put it on and nothing else changes it; **SEQ** opens Patterns and there is no Sequences page. To use sequences as before, set it to **On**. A project's sequences stay in its file either way.\n\n## New\n\n- **Tuner on TUNE** (#100). Under a pad's waveform on **TUNE**, the tuner shows the note a hit of the pad plays and how many cents it is off (amber off, green within 3 cents). **SHIFT** + **B1** (**TUNE**) sets **K2** so that note is in tune; undo takes it back. A drum, a phrase or a chord shows **No note**. **K2** (fine tune) now goes to ±90 cents, as on the stock app.\n- **Roll zoom** (#92, #10). On Roll, **SHIFT** + **K3** (**ZOOM**) sets the view's width: 1 or 2 beats, 1, 2, 4 or 8 bars, or **ALL**, the whole pattern. Each track keeps its own. Q still sets the wheel's steps and the note lengths.\n- **Roll shows every note.** Its rows reach from the pattern's lowest note to its highest (12 to 31 rows). The wheel stops a quarter of Q at a time and on every note start between them. Turned fast, it crosses empty stops and halts on the first one with a note.\n- **Expansion view in any folder.** A folder whose rows are at least half expansions (folders with an `Expansion.xml`, or `.xpn` files) shows its expansions one cover at a time, as `Samples/Expansions` does. See [Expansions and covers](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#expansions-and-covers).\n- **Expansions order** (#105). Settings > **SCREEN** > **Expansions**: **Track type** (as before), **Name**, or **Maker** (the maker in `Expansion.xml`, then the name).\n\n## Fixed\n\n- **Keygroups: two keys held.** On a keygroup of WAV samples, letting go of one of two held keys stopped both (#102). Now only that one stops.\n- **Pattern queue with a pattern twice in a row.** **SEQ** + pads queued as 1, 1, 4 played pattern 1 forever (#107). Now it plays 1, 1, then 4.\n- **Auto chop: the number of slices.** On a sample whose beats were not a power of two, **SLICES** 8 gave 10 slices and 16 gave 20 (#104). Auto now gives the number asked for, with every cut on a beat.\n- **Copying a pattern to another track** onto a track with no sound, or of another track type, now says so in the notice (#97).\n\nNotes of earlier versions: [0.11.0](https://github.com/keremimo/melodee-sample/releases/tag/v0.11.0) and the [changelog](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.11.0",
         "name": "Melodee 0.11.0",
@@ -3009,15 +3018,6 @@
         "published_at": "2026-11-29T23:33:14Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.8",
         "body": "Melodee 0.10.8 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.7:** copy `Melodee-MPC-Sample-v0.10.8.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.8?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## New\n\n- **Expansion covers.** In `Samples/Expansions` the sample browser shows one expansion at a time: its cover, its name, its maker, and how many kits (pads icon) and keygroups (keyboard icon) it holds. Turn the encoder to go through them and push it to open one; an expansion without a picture shows its initials. Inside an expansion, a band of its cover runs over the list. With the cursor on an `.xpn`, a sheet under its row shows its cover, name, maker, programs and size before you install it. The cover also shows on **LOAD KIT**, beside a keygroup's facts on **ZONES**, and on the rows of **STARRED** and **RECENT**. Covers come from the picture an expansion's `Expansion.xml` names, any picture at its top, a picture named `cover`, `folder` or `artwork` in any folder, or a DecentSampler preset's background. See [Expansions and covers](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#expansions-and-covers).\n- **Keygroups first on a keygroup track.** On a **KEYGROUP** track the browser lists the expansions that hold keygroups first, and in a folder keygroup programs before kits. On any other track kits come first. Melodee reads each program to tell a kit from a keygroup.\n- **Screensaver art.** Settings > **SCREEN** > **Screensaver art**: **Logo**, or **Cover**, the cover of the selected track's kit or keygroup. A track without a cover shows the logo. See [Screensaver](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/settings.md#screensaver).\n- **Recall length.** Settings > **SAMPLING** > **Recall length**: 25 s, 1, 2 or 4 min, how far back Audio Recall reaches. A longer buffer takes more memory (4 minutes at 48 kHz: about 92 MB), and a new length starts the buffer empty. With **Resample** as the Input Config source, the buffer keeps the mix while you monitor an input through an audio track, a loop or a MIDI track's **AUDIO** input. See [Audio Recall and Resample](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#audio-recall-and-resample).\n- **Chop: slices into any bank.** On the **TO PADS** sheet, **PAD BANK** (**SHIFT** + **PAD BANK** for the bank before) picks the bank the slices start in; the sheet shows the first empty pad from there, such as **from C01**. Filled pads are skipped. With no empty pad from that bank on, the sheet says so and stays open. See [Slices on pads](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#slices-on-pads).\n- **Chop: B2 PREVIEW.** **B2** (**PREVIEW**) turns off hearing a cut after you move it; the choice is kept. On Auto, **B2** stays **CLEAN**. See [Chop](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/kits-and-sampling.md#chop).\n- **The mixer names the selected channel** (#88). Its name shows in its colour next to **SELECT**. A pad on an empty track only selects it there; push the encoder for its new track cards. See [The mixer](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/mixer-and-effects.md#the-mixer).\n\n## Faster\n\n- **MPC 3 expansions open sooner.** A folder of `.xty` programs opens about 4 seconds sooner, and the browser no longer reads them again while you stay in the folder.\n\n## Fixed\n\n- **Long names show in full in the browser.** File and folder names were cut after 26 characters.\n- **A long folder name no longer runs into the track number** at the top of the browser. The pad it loads onto, then the folder's item count, make room for it.\n\nEarlier changes are in the [0.10.7](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.7) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.10.7",
-        "name": "Melodee 0.10.7",
-        "prerelease": false,
-        "published_at": "2026-11-29T16:36:16Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.10.7",
-        "body": "Melodee 0.10.7 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.10.6:** copy `Melodee-MPC-Sample-v0.10.7.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.10.7?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Fixed\n\n- **Pad pressure records.** With **SEQ RECORD** on, pad pressure on a plug-in or MIDI track is recorded into the pattern and played back. Each note gets its own **PRESSURE** lane on Motion (**PRESSURE C4**), which goes back to none when you let go of the pad. Pressure from a MIDI keyboard records the same way. A MIDI track sends it out as its **PRESSURE** setting says. Kits record no pressure lane: there pressure sets Note Repeat's velocity and Pad FX depth, which the repeats and the punches keep. A project with pressure lanes opened in 0.10.6 or earlier keeps them but does not play them. See [The pattern editors](https://github.com/keremimo/melodee-sample/blob/main/docs/guide/sequencing.md#the-pattern-editors).\n\nEarlier changes are in the [0.10.6](https://github.com/keremimo/melodee-sample/releases/tag/v0.10.6) release notes and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
         "truncated": false
       }
     ],
@@ -3344,11 +3344,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 231,
-    "forks": 125,
-    "pushed_at": "2026-12-03T10:35:56Z",
-    "last_commit_at": "2026-12-03T10:35:55Z",
+    "forks": 126,
+    "pushed_at": "2026-12-03T21:28:48Z",
+    "last_commit_at": "2026-12-03T21:28:47Z",
     "contributors": 101,
-    "open_issues": 16,
+    "open_issues": 18,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -3393,8 +3393,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-03T11:11:17Z",
-    "last_commit_at": "2026-12-03T11:11:15Z",
+    "pushed_at": "2026-12-03T22:03:25Z",
+    "last_commit_at": "2026-12-03T22:03:23Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -3472,7 +3472,7 @@
   "orrpunk-art/virtual-mpc-sample": {
     "full_name": "orrpunk-art/virtual-mpc-sample",
     "database_id": 1435951391,
-    "stars": 35,
+    "stars": 36,
     "forks": 6,
     "pushed_at": "2026-11-29T11:58:12Z",
     "last_commit_at": "2026-11-29T11:58:10Z",
@@ -3491,8 +3491,8 @@
     "database_id": 1459432585,
     "stars": 39,
     "forks": 2,
-    "pushed_at": "2026-12-01T19:12:20Z",
-    "last_commit_at": "2026-12-01T19:08:42Z",
+    "pushed_at": "2026-12-03T23:03:16Z",
+    "last_commit_at": "2026-12-03T22:59:50Z",
     "contributors": 2,
     "open_issues": 4,
     "license": null,
@@ -3500,10 +3500,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.0.5",
-      "published_at": "2026-12-01T19:12:20Z"
+      "tag": "v1.0.6",
+      "published_at": "2026-12-03T23:03:16Z"
     },
     "releases": [
+      {
+        "tag": "v1.0.6",
+        "name": "SampleBoot 1.0.6",
+        "prerelease": false,
+        "published_at": "2026-12-03T23:03:16Z",
+        "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.6",
+        "body": "**SampleBoot 1.0.6: OS releases go into `mods/` as they are.**\r\n\r\n### Added\r\n- **Release folders as they are.** Copy what an OS release puts at the top of the card (its `autorun` folder and, if it has one, its `autorun.sh`) into `autorun/mods/<name>/`. SampleBoot starts the system from `mods/<name>/autorun/`, so the system finds its own top-level files in the folder above, as it would without SampleBoot. Idea by tomm223.\r\n- This makes **SampQOL OS 0.5.0** start from SampleBoot: its `autorun/autorun.sh` checks and runs the `autorun.sh` in the folder above ([SampQOL #122](https://github.com/snarebes/SampQOL-OS/issues/122)).\r\n- Name (`sampleboot.txt`) and image (`sampleboot.png`) of such a system can be in its `autorun` folder or in `mods/<name>/`. So can `sampleboot.inplace`.\r\n\r\n### Changed\r\n- SampQOL's `mpcqol.conf` is shown in the folder above the system's own: `mods/<name>/` for a release copied as it is, `mods/` as before otherwise.\r\n- `add_mod.py` copies a release with a top-level `autorun.sh` as it is.\r\n- Compatibility list, newly tested on 1.3.0.12: SampQOL OS 0.5.0, Melodee 0.11.0, MPC Simple 1.0 Beta 14, MPCTRACKER 0.1.1, MPC 600 S v2.0N, Am MOD r32c, DFOS V.0.2.0. MPCTRACKER 0.1.1 no longer needs `sampleboot.inplace`.\r\n\r\nCopying only an OS's `autorun` folder into `mods/` and renaming it still works, except for systems that check their own `autorun.sh`, such as SampQOL 0.5.0.\r\n\r\n### Example\r\n```text\r\nautorun/mods/SampQOL 0.5.0/autorun.sh\r\nautorun/mods/SampQOL 0.5.0/autorun/\r\n```\r\nIf you used the workaround from SampQOL #122 (`mods/autorun/` and `mods/autorun.sh`), you can move both into a folder such as `mods/SampQOL 0.5.0/`.\r\n\r\n### Update\r\nCopy the new `autorun` folder and `autorun.sh` to the top of your card. Keep your `sampleboot.conf` and your `mods/` folder as they are.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v1.0.5",
         "name": "SampleBoot 1.0.5",
@@ -3521,15 +3530,6 @@
         "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.4",
         "body": "**SampleBoot 1.0.4: one card, every OS, on firmware 1.3 and 1.4.**\r\n\r\n### Added\r\n- **Stock firmware 1.4.0.8.** The same card now works on 1.3.0.12 and on 1.4.0.8. From 1.4, the MPC no longer starts the card's `autorun` folder by itself: it starts only an `autorun.sh` at the top of the card, with **Developer Mode** on, and asks first. The release now includes that file; it starts SampleBoot. Firmware 1.3.0.12 ignores it.\r\n- 1.4.0.8 in the firmware list, so the menu and the log show its version.\r\n- Systems built on sample-base (Melodee 0.8 and later) start from SampleBoot on 1.4 too: SampleBoot tells them the start was asked for.\r\n\r\n### Changed\r\n- The compatibility list shows which versions work on each firmware. Newly tested on 1.3.0.12: Melodee 0.10.3, MPC Simple 1.0 Beta 11, MPC 600 S v2.0K, Am MOD r31a, Rhythmer OS 0.3.0 and DFOS V.0.1.105.\r\n\r\n### Firmware 1.4 in short\r\n1. On the MPC, hold **SHIFT** and press **Pad 8** (MIDI Config). Under **Dev Enhancements (Beta)**, turn **Developer Mode** on. Note that the MPC records permanently that Developer Mode was turned on.\r\n2. Copy SampleBoot's `autorun` folder **and** `autorun.sh` to the top of the card.\r\n3. Put the card in and choose **Yes** when the MPC asks to run the card's script. If it asks again later, choose **No**.\r\n\r\nSystems that change the stock app of 1.3.0.12, such as SampQOL OS and Am MOD, don't run on 1.4 yet. If you use them, stay on 1.3.0.12 for now.\r\n\r\n### Tested in an emulator\r\nFirmware 1.4 support was tested in the [Virtual MPC Sample](https://github.com/orrpunk-art/virtual-mpc-sample) emulator, not yet on a real MPC: many thanks to its author, @orrpunk-art! In the emulator, systems built on sample-base (Melodee, Rhythmer OS) stop when they look for the MPC's audio card, which the emulator doesn't have. If you try SampleBoot on a real MPC with firmware 1.4, please tell us how it goes.\r\n\r\n### Update\r\nCopy the new `autorun` folder and `autorun.sh` to the top of your card. Keep your `sampleboot.conf` and your `mods/` folder as they are.",
         "truncated": false
-      },
-      {
-        "tag": "v1.0.3",
-        "name": "SampleBoot 1.0.3",
-        "prerelease": false,
-        "published_at": "2026-11-24T00:38:02Z",
-        "html_url": "https://github.com/pxcm/SampleBoot/releases/tag/v1.0.3",
-        "body": "**SampleBoot 1.0.3: one card, every OS.**\r\n\r\n### Fixed\r\n- Systems with `sampleboot.inplace` no longer get the `ROOT_FILES` binds (`mpcqol.conf` shown in `autorun/mods/`). They run from `autorun/`, so they find the card-root files by themselves.\r\n  - **Am MOD** (r30d-beta3) refused to start while that bind was there: it now starts with the default settings. No need to set `ROOT_FILES=\"\"` anymore.\r\n  - **SampQOL OS** keeps its 16 USB outputs.\r\n  - Nothing changes for systems without `sampleboot.inplace`.\r\n\r\n### Compatibility list\r\nNew in the [Works with](https://github.com/pxcm/SampleBoot#works-with) list: Melodee up to 0.7.0, SampQOL OS up to 0.4.2, MPC Simple up to Beta 8, MPC 600 S, Rhythmer OS, and Am MOD, which supports SampleBoot itself.\r\n\r\n### Update\r\nReplace `autorun/sampleboot/sampleboot.sh` and `autorun/sampleboot/sampleboot-ui` on your card with the ones in the zip. Keep your `sampleboot.conf` and your `mods/` folder as they are.\r\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -3539,8 +3539,8 @@
     "database_id": 1444685037,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-03T04:11:48Z",
-    "last_commit_at": "2026-12-03T04:11:47Z",
+    "pushed_at": "2026-12-03T18:06:09Z",
+    "last_commit_at": "2026-12-03T18:06:07Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -3727,10 +3727,10 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 143,
+    "stars": 144,
     "forks": 11,
-    "pushed_at": "2026-11-29T09:33:33Z",
-    "last_commit_at": "2026-11-29T09:33:31Z",
+    "pushed_at": "2026-12-03T19:09:42Z",
+    "last_commit_at": "2026-12-03T19:08:33Z",
     "contributors": 1,
     "open_issues": 34,
     "license": null,
@@ -3738,17 +3738,26 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.4.2",
-      "published_at": "2026-11-23T22:28:04Z"
+      "tag": "v0.5.0",
+      "published_at": "2026-12-03T19:09:42Z"
     },
     "releases": [
+      {
+        "tag": "v0.5.0",
+        "name": "SampQOL OS 0.5.0 (beta)",
+        "prerelease": false,
+        "published_at": "2026-12-03T19:09:42Z",
+        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.0",
+        "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL OS: push Yes for SampQOL OS, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.0\n\n- Pad View: CHOP shows the notes of the selected pad on rows by slice or Tune value (Spread). The Pad View edits (Steps taps, selection, Copy, Paste, Duplicate, Cut, K1-K3, Humanize, MUTE, ERASE) work on each value row.\n- MIDI Learn: a knob, fader, button or key of an external MIDI controller controls an MPC button, pad, K1-K3 or the FADER. The MPC keeps the mappings after a restart. Settings > MIDI Learn shows the mappings: delete them or set a button to Hold or Tap. A MIDI control can also run a command: Play/Stop, Next Seq, Prev Seq or Mute Track 1-16.\n- COPY (SHIFT + ERASE) can also copy the notes and pad automation of the pad, in all sequences, also to another track. While you hold COPY, turn K3 (Events) to Yes. Swap with Events Yes also swaps the notes. The start value of Events is in Settings (Copy Pad Events): No, Yes or Last Used.\n- The AIR Compressor and Bus Compressor effect pages show the gain reduction, as the Mother Ducker does.\n- Default Attack: set the Amp Env Attack (0 to 127) of each new sample on a pad in Settings, for example 0 for drum hits. Default Stock.\n- 16 LEVELS: when the sequence plays, the pads light up white, as the normal pads do. Stock keeps the 16 Levels pads dark.\n- PAD BANK held: the pads show which banks have samples. A bank with samples is red, an empty bank is dim red. The current bank stays white. In Chop Mode the same for slices, on the SEQ screen for sequences.\n- Sort the list of SAMPLE SELECT and Load Project by name, date (newest first) or file type, with SHIFT + B1. Folders are always at the top. Each screen keeps its own sort.\n- When the memory (RAM) gets full, the MPC removes the oldest undo steps one by one. You keep your last steps. Stock removes all steps at once. When the internal storage gets full, the MPC removes the oldest half of the undo steps.\n- Pad Double Hit Guard: for a pad that sometimes plays two times. A second press of the same pad inside 15, 30 or 45 ms plays nothing. Set it in Settings. Default Off.\n- Settings > Hold Mute for Track Mute = Off: MUTE stays in pad Mute mode when you hold it. PAD BANK + MUTE still opens Track Mute (GitHub #107).\n- Metronome sound: SHIFT + TAP TEMPO shows a popup with the metronome mode. Turn K1 to select the click sound (8 stock sounds, for example Clap or Cowbell) and K3 to set the volume. Stock has no sound selection on the MPC Sample.\n\n## Firmware 1.4 (1.4.0.8)\n\n- Install: copy the file autorun.sh and the folder autorun to the card, as on firmware 1.3.0. Then turn on Developer Mode one time (SHIFT + PAD 8, B2 Settings, DEV ENHANCEMENTS (BETA)). See the MANUAL, Install. Warning: Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See the MANUAL, \"Is it safe?\".\n- To start stock with the card in, push No at the start question, or rename the file autorun.sh (this also works on firmware 1.3.0).\n- After Yes, the display shows the SAMPQOL logo until SampQOL OS is ready.\n- VST2 effect plugins (stock Custom Plug-In Support) show in FX Select, in the KNOB FX hold list and in the Insert FX list (group Plugins). You can also use a plugin as an insert effect on a pad, track, submix or the master. The knobs show the names of the plugin settings. The lists show 64 effects at most.\n- MIDI Config: a change of the MIDI Port applies to all tracks at once.\n- SampQOL OS keeps these functions as on firmware 1.3.0, where stock 1.4 is different:\n  - 16 LEVELS Tune always plays chromatic, as on 1.3.0. The stock 16 Level scale of firmware 1.4 does not work with SampQOL OS: use 16 LEVELS Scale.\n  - Sample Record with K2 Seq and To Seq off adds no note to the sequence. Stock firmware 1.4 adds a note at the sequence start.\n- Sample Select: set the preview volume with the stock SHIFT + K3 (Preview Vol). K3 without SHIFT does nothing there. On firmware 1.3.0 (no stock Preview Vol), K3 sets the preview volume, as before.\n\n## Changed in 0.5.0\n\n- SHIFT + PAD 6 opens MIDI Learn. To get the stock Half Speed back, set Shift+Pad 6 to Stock in Settings (Shortcuts).\n- Pad View and Track View: the zoom is on the FADER only. FADER menu, Overrides page: the line Fader Zoom is now Zoom Direction. Horizontal (was Bars): the FADER zooms the bars (Pad View Steps: the Grid) and SHIFT + FADER the rows. Vertical (was Rows): the other way round. A new user gets Horizontal. Your own setting does not change. Up zooms in, for the bars and for the rows.\n- Pad View and Track View: SHIFT + K3 transposes the selected notes (the 16 Levels Tune of each note; in Spread: one row up or down).\n- SampQOL OS keeps your last project in its own folder. This is so that stock on firmware 1.4 does not show \"Unsupported number of Tracks\" at start-up. Stock without SampQOL OS (no card, or No on firmware 1.4) opens an empty project; your project comes back at the next start of SampQOL OS. Before you stop using SampQOL OS, save your project.\n- Less CPU: Submix 2 to 8 use no CPU until you use them (route a pad or track to them, or change one of their settings). When a sequence plays, this saves about 2.5 % of one CPU core. The sound does not change.\n- CPU/RAM Monitor, Warn Only: the bar shows an audio dropout (XRUN) only when you can hear it, for 3 seconds. The bar for a high audio load or RAM use goes away after 5 calm seconds (was 10). On firmware 1.4 the bar does not show for RAM use: the stock \"Low Memory\" message warns for that.\n- Insert FX list: when you load an effect, UNDO and REDO show the effect name and the slot (for example \"Color Comp.\" and \"Slot 1 T01\"), not \"Assign Insert\".\n- Firmware 1.4: Vintage Emulator has a Mix knob (K2) for all types: MPC3000, MPC60, SP1200 and SP1200 Ring. Turn it down to blend the dry sound back in. It works in Knob FX and as an insert, and the project saves it. Firmware 1.3.0: only SP1200 Ring has the Mix knob, on the effect page of the insert (see KNOWN ISSUES).\n- The key of a pad follows its Tune. The Tune page (SHIFT + K2) and the Tuner Key page show the key that the pad plays: the key of the sample plus the Semi and Fine Tune of the pad. Example: a sample in A min with Semi +3 shows C min. The sample keeps its own key in the project and the WAV file.\n- MIDI out: a track with the MIDI channel Glob. (the default) sends the 16 LEVELS Scale and Tune notes that you hear, with all chord tones and the Arp.\n- Stems Separation: each stem pad starts as a copy of the source pad, with its Tune, Warp, envelope, filter, pan and the other pad settings. Mute Grp is Off, so the stems do not cut each other. When the source pad has insert FX, you choose: No FX or Copy FX (each stem pad gets the FX).\n- Export: when a file cannot be saved, the error tells you if the SD card has a fault (\"Try another SD card\") or was removed. The MPC shows this only when it is sure that the card is the cause.\n\n## Fixed in 0.5.0\n\n- Pad View: Paste on another track works at the same step and pad row as the copy. Before, when that track had notes there, Paste did nothing.\n- Export: the mixdown and the stems have sound after you used the Song screen. In 0.4.2, the first export after a visit to a Song screen with steps gave a file of silence.\n- Pad View and Track View: K1 (Nudge) moves a note on the first step of a page back, also after a paste. The view follows the note. Before, such a note moved only forward.\n- Pad View and Track View, while the sequence plays with Follow Playhead: when the view shows another page than the cursor, the first knob turn now shows the page of the cursor and edits nothing. Before, the knobs changed a note that you could not see, and K2 / K3 started from the wrong length and velocity.\n- Pad View: when you zoom in on the bars, the cursor stays on its place. Before, a cursor in the second half of the sequence could jump back to the end of the first half.\n- New track (PAD BANK + turn): the audio no longer stops for a short time. Before, each new track repainted all pad lights 128 times, and the CPU/RAM Monitor could show the orange XRUN bar.\n- Pad Color (Do It! on a pad) and the stock All Pads Color: the audio no longer stops for a short time, also not at Undo. Before, the pad lights were repainted up to 130 times in one go.\n- Dup. Track with events: a note that you add in Step Edit on the copy stays. In 0.4.2, notes added right after the Dup. Track (or after its Redo) were lost until you selected another track and back.\n- Dup. Track with events: REDO brings back the note edits on the copy. After UNDO past the Dup. Track and REDO, the copy lost all later note edits (velocity, tune, Time Correct); the source track kept them.\n- Resample Pad: SHIFT always shows Pad FX (B2) and Knob FX (B3), also when the effect is off. In 0.4.2, SHIFT showed them only with the effect on.\n- 16 USB Outputs On: the input monitor (AUDIO IN) plays on USB 1-2. Before, you heard the input only on the main outputs, not over USB.\n- Sample Select: a kit with an MP3, FLAC, AIFF or OGG preview file in [Previews] plays it. Before, only a WAV preview played.\n- Auto Key: Redo of a new sample (Sample Select, Sample Record, Resample) brings its key back. Before, the sample came back with key Off.\n- A MIDI keyboard plays the current track after a project loads. A project saved without an armed track stayed silent for external notes until you selected another track.\n- ERASE + pad asks first for a pad with notes or automation, also after an update from a version before 0.4.0. The old setting Off erased the pad at once. The update sets Pads With Events one time.\n- Stems Separation: each stem gets the tempo of the source sample. Each stem had its own guessed tempo, so with Warp the stems played at different speeds.\n- The FADER MIDI CC Number and MIDI CC Channel stay as you set them after a restart. In 0.4.0 to 0.4.2 they went back to CC 7 and channel 1 at each start.\n- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, the pad records again. In 0.4.0 to 0.4.2 that pad did not record until you restarted the MPC.\n- View Follow Playhead: the Pad View and the Track View go to the next page at the moment the playhead gets there. Before, the old page stayed on the screen for a short time without the playhead line.\n- A rare crash when you turn off the MPC is gone.\n\n## Fixed in 0.5.0 (stock problems)\n\n- A rare crash at a project load, SEQ COPY or Undo of Clear Seq is gone. Stock read the time signature of the sequence on the audio thread while the MPC changed it.\n- 16 LEVELS Tune and Scale with Note On: when you release a pad, the note of the next pad that you hold keeps its length in a recording, as you hear it, also with a Chord and fast pad changes. Stock ended that note too, so it recorded much shorter than you played it.\n- SEQ COPY: after Undo and Redo of a copy, the copy keeps the edits that you made on it later. After Undo of a copy, Undo also works again for the edits that you made on the target before the copy. Stock lost these edits on Redo, and their Undo did nothing.\n- Clear Seq and Song \"Convert to Sequence\": the same fix as for SEQ COPY. After Undo and Redo, the sequence keeps the edits and recordings that you made on it later. After Undo of a Clear Seq, Undo also works again for the edits that you made before the clear.\n\n## Known issues",
+        "truncated": true
+      },
       {
         "tag": "v0.4.2",
         "name": "SampQOL OS 0.4.2 (beta)",
         "prerelease": false,
         "published_at": "2026-11-23T22:28:04Z",
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.2",
-        "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It starts from the SD card and does not change the stock firmware. With the SD card in, it starts by itself. Without the SD card, the MPC starts as stock 1.3.0.\n\nTested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## Fixed in 0.4.2\n\n- Notes that you copy to another track play with the same timing. RT Swing (SEQ, K3) is one value for the whole sequence, for all drum tracks. Each track had its own RT Swing, so the copy played with a different swing (GitHub #95).\n- 16 LEVELS in Scale, on a track with its own MIDI channel: the pad pressure (aftertouch) goes out on the note that plays. It went out on the pad's own note, a note that did not play. A synth could then keep a note playing after you let go of the pad.\n- Load Kit loads a drum program (.xpm) that MPC 3.9 or newer saved. It showed \"Only a drum program can load as a kit\", also for a drum program. MPC 3.9 saves a .xpm in a new file format, with its WAV files in a folder next to it: for Boom Kit.xpm, the folder Boom Kit_[ProgramData]. As before, only the samples load.\n\n## Known issues\n\n- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, that pad does not record again until you restart the MPC. Other pads still record. To prevent this, erase the pad on the SAMPLE screen. The next version fixes this.\n- Resample Pad: SHIFT shows Pad FX (B2) and Knob FX (B3) only when that effect is on. With no effect on, SHIFT shows nothing. Turn the effect on first (a Pad FX in Fixed or Latch, or the Knob FX). The next version always shows both.\n- The FADER MIDI CC Number and MIDI CC Channel go back to CC 7 and channel 1 when you restart the MPC. This also occurs when you set them in mpcqol.conf. Set them again after each start.\n- A project with a different time signature per sequence opens with one time signature for all sequences on a stock MPC Sample, and with Time Sig set to All.\n- Without SampQOL OS (also on the MPC Live), the pad mutes of each sequence do not play. The pads have the mutes of the save in all sequences.\n- Mute notes uses the probability of the note: a muted note has probability 0, and unmute sets it to 100 %. The MPC Sample has no probability, so you do not lose anything there. On an MPC with probability (MPC Live, One, X): a muted note shows 0 %, and a note that you mute and unmute on the MPC Sample loses its old probability.\n- Without SampQOL OS (also on the MPC Live), a Chop Mode recording with Note On can stop a slice too early: at the end of the slice before it.\n- MIDI Config: when you change the MIDI Port, only the track that you see changes to the new port. The other tracks still send to the old port until you select them. After a port change, select each track once. The next version changes the port of all tracks.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\n1. Make sure that the MPC Sample has firmware 1.3.0. Start the MPC **without** the SampQOL card. Push **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must show **v1.3.0**. The full version number is 1.3.0.12. The display shows only v1.3.0. This is the correct firmware. (When SampQOL OS runs, it shows the SampQOL OS version there.)\n2. Download **SampQOL-OS-v0.4.2.zip** below and unzip it.\n3. Copy the folder **autorun** to the root of an exFAT microSD card.\n4. Turn off the MPC. Put the card in the MPC. Turn on the MPC.\n5. SampQOL OS starts by itself. You do not push a button.\n\nUpdate from an earlier version: replace the folder **autorun** on the card with the new one. Your settings stay: mpcqol.conf is on the top level of the card, not in the folder autorun.\n\nGo back to stock: turn on the MPC without the card. To use the card on stock, rename the folder **autorun** (for example to **autorun-off**), or move it into a different folder on the card.\n\nIf the MPC hangs at start-up: hold the power button until the MPC goes off, then remove the card. See Troubleshooting in Manual.html.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 305fc0620f38032be76b4346905635f98bfc5c037801329312a54dcf74a288b1\n\n## License\n\nSampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n\n\n\n\n",
+        "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It starts from the SD card and does not change the stock firmware. With the SD card in, it starts by itself. Without the SD card, the MPC starts as stock 1.3.0.\n\nTested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## Fixed in 0.4.2\n\n- Notes that you copy to another track play with the same timing. RT Swing (SEQ, K3) is one value for the whole sequence, for all drum tracks. Each track had its own RT Swing, so the copy played with a different swing (GitHub #95).\n- 16 LEVELS in Scale, on a track with its own MIDI channel: the pad pressure (aftertouch) goes out on the note that plays. It went out on the pad's own note, a note that did not play. A synth could then keep a note playing after you let go of the pad.\n- Load Kit loads a drum program (.xpm) that MPC 3.9 or newer saved. It showed \"Only a drum program can load as a kit\", also for a drum program. MPC 3.9 saves a .xpm in a new file format, with its WAV files in a folder next to it: for Boom Kit.xpm, the folder Boom Kit_[ProgramData]. As before, only the samples load.\n\n## Known issues\n\n- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, that pad does not record again until you restart the MPC. Other pads still record. To prevent this, erase the pad on the SAMPLE screen. The next version fixes this.\n- Resample Pad: SHIFT shows Pad FX (B2) and Knob FX (B3) only when that effect is on. With no effect on, SHIFT shows nothing. Turn the effect on first (a Pad FX in Fixed or Latch, or the Knob FX). The next version always shows both.\n- The FADER MIDI CC Number and MIDI CC Channel go back to CC 7 and channel 1 when you restart the MPC. This also occurs when you set them in mpcqol.conf. Set them again after each start.\n- A project with a different time signature per sequence opens with one time signature for all sequences on a stock MPC Sample, and with Time Sig set to All.\n- Without SampQOL OS (also on the MPC Live), the pad mutes of each sequence do not play. The pads have the mutes of the save in all sequences.\n- Mute notes uses the probability of the note: a muted note has probability 0, and unmute sets it to 100 %. The MPC Sample has no probability, so you do not lose anything there. On an MPC with probability (MPC Live, One, X): a muted note shows 0 %, and a note that you mute and unmute on the MPC Sample loses its old probability.\n- Without SampQOL OS (also on the MPC Live), a Chop Mode recording with Note On can stop a slice too early: at the end of the slice before it.\n- MIDI Config: when you change the MIDI Port, only the track that you see changes to the new port. The other tracks still send to the old port until you select them. After a port change, select each track once. The next version changes the port of all tracks.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 305fc0620f38032be76b4346905635f98bfc5c037801329312a54dcf74a288b1\n\n## License\n\nSampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n\n\n\n\n\n",
         "truncated": false
       },
       {
@@ -3759,15 +3768,6 @@
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.1",
         "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It starts from the SD card and does not change the stock firmware. With the SD card in, it starts by itself. Without the SD card, the MPC starts as stock 1.3.0.\n\nTested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## Fixed in 0.4.1\n\n- Save Sample and Save Project: Do It! (B3) shows the folder page again, so you can pick the folder and the drive. In 0.4.0 the page did not show: the first B3 seemed to do nothing, the second B3 saved into the default folder (Samples/User or Projects/User on Internal, or the Projects folder on the SD card), and after the first B3 the ENCODER seemed to stop working.\n- Monitor On: from start-up, you hear the input without the Knob FX and the master effects. Before, you heard these effects on the input until you opened SAMPLE RECORD one time.\n- Stems Separation: when the internal storage is too full, the screen tells you to save the project to the SD card and load it again. It showed only \"Not enough space\", without what to do.\n- Stems Separation works with a sample name that holds \" * : < > ? \\ or |, and with a long sample name that has an accent (é, ü). The split failed: the SD card did not accept the stem file name. The stem names get \"_\" in place of these characters.\n- Stems Separation: when a split file is missing on the SD card, the screen shows which file and where (\"Not found: autorun/split/spl4h.bin\"). It showed only \"Split files missing\".\n- The mod screens show names with accents and other special characters (é, ü, ñ, €) correctly. \"café\" showed as \"cafÃ©\".\n- Time Sig Per Seq: a loaded project gives each sequence the right length for its time signature. In 0.4.0 a sequence in for example 7/8 could load with the length of 4/4 bars, so it played too long.\n- Pad View and Track View: each note of a pad shows as its own block. In 0.4.0 two notes side by side, or a note inside a long note, showed as one block, so you could not see the second note. In the Track View with very many notes, the last notes did not show.\n\n## Fixed in 0.4.1 (stock problems)\n\n- Resample: a second pad push on the \"Select pad\" screen does nothing. Stock started a second render, and the MPC froze on the progress bar.\n\n## Known issues\n\n- A project with a different time signature per sequence opens with one time signature for all sequences on a stock MPC Sample, and with Time Sig set to All.\n- Without SampQOL OS (also on the MPC Live), the pad mutes of each sequence do not play. The pads have the mutes of the save in all sequences.\n- Mute notes uses the probability of the note: a muted note has probability 0, and unmute sets it to 100 %. The MPC Sample has no probability, so you do not lose anything there. On an MPC with probability (MPC Live, One, X): a muted note shows 0 %, and a note that you mute and unmute on the MPC Sample loses its old probability.\n- Without SampQOL OS (also on the MPC Live), a Chop Mode recording with Note On can stop a slice too early: at the end of the slice before it.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 489fb4d81ee638740381b364ae29888d14cbc217b65b99b1702dabae334f1e7e\n\n## License\n\nSampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.4.0",
-        "name": "SampQOL OS 0.4.0 (beta)",
-        "prerelease": false,
-        "published_at": "2026-11-22T17:55:56Z",
-        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.0",
-        "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It starts from the SD card and does not change the stock firmware. With the SD card in, it starts by itself. Without the SD card, the MPC starts as stock 1.3.0.\n\nTested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.4.0\n\n- USB Click Repair (Beta): in Settings. It repairs the short clicks in the USB audio input that some phones send (reported: Google Pixel 8a). Default Off. Idea from USB DeClick by odeo0.\n- Pad FX on the input: put the stock Pad FX (for example Beat Repeat) on the Input FX page. The Pad FX pads then work on the input and the main mix at the same time.\n- The FADER can send a MIDI CC: select MIDI CC in the FADER menu. Set the CC number and the channel on the Overrides page (B2) of the FADER menu.\n- Time signature per sequence: in Settings, set Time Sig to Per Seq. Each sequence keeps its own time signature (for example A01 in 4/4, A02 in 3/4). SHIFT + K2 on the SEQ screen changes only the current sequence.\n- Screen text for blind users: over the USB cable, the screen reader of your computer reads the MPC screen aloud. Open http://mpc-sample.local:7410/speak in a browser. It reads the screen name, the selected item, the knob values, the file names in the browsers, each character that you type, the Step Edit cell under the cursor and what is muted. Other tools can read the text at /a11y.txt.\n- Load Kit from Sample Select: the list also shows kits (.xpm, .xtd and .mpcsample). B3 or the ENCODER loads the kit. When the track has samples, the MPC asks: Replace, or New Track (one UNDO removes the new track and the kit). A kit with a preview file in [Previews] plays it. SHIFT + K1 shows All, Audio (samples only) or Kits; the MPC keeps your last choice.\n- Load Kit also loads a .xtd drum track (MPC 3 expansions, for example from an MPC Live 3): it loads the samples of the first layer of each pad.\n- Stems Separation: separate a sample into stems (Drums, Bass, Vocals, Other), on the MPC itself. Push SAMPLE, select the pad, then SHIFT + B3. Each stem goes to its own pad, or Merge puts the stems that you keep on one pad (for example an instrumental without the vocals). Fast or High quality. The chops of the sample stay on each stem. One UNDO removes the stems. You can also put Stems Separation on a SHIFT + pad (Settings > Shortcuts).\n- ERASE + pad can also erase the notes and automation of the pad in all sequences: set Events on (B2) in the ERASE PAD window. The window shows the sequences that have notes of the pad. The MPC keeps your last choice. It also works on the SAMPLE RECORD screen, so you can remove a To Seq take in one step.\n- ERASE PAD for several pads at once: in the ERASE PAD window, push more pads to add them (also from other pad banks). Do It! erases all of them, and one UNDO brings all of them back. The chosen pads light red.\n- Mute notes in Step Edit: select notes in the Pad View or Track View and push MUTE. The notes stay but do not play, and they show grey. MUTE again on the same notes plays them again. With Mute Type Audio, the pad stops at a muted note. Notes of a pad or track that a mute or a Solo silences also show grey.\n- Humanize in the Pad View (SHIFT + B3): small random changes to the timing, velocity and length of the notes, so a programmed beat sounds played. Feel keeps the strong beats steady and adds a slow drift; Eagerness puts all notes ahead of or behind the beat. Shuffle until you like it, then Done; Cancel puts the notes back. Idea by planjm.\n- Multi Select: change several pads at once. On the SAMPLE screen, hold SAMPLE and hold a pad for 1 second, then add pads with SAMPLE + pad. A knob turn, the Key and the KEYS root note then set the same value on all selected pads. One UNDO puts all of them back. Settings can turn it off.\n- Multi Select in the Mixer: on the Pad, Track and Submix pages, hold PAD FX and hold a pad for 1 second, then add pads, tracks or submixes with PAD FX + pad. K1 then moves the volume of all of them by the same dB, K2 sets the same mute group and K3 the same Out. One UNDO per turn.\n\n## Changed in 0.4.0\n\n- SEQ mode, SEQ + pad and COPY of a sequence: the current sequence is magenta, a sequence with events is dim magenta. Before, they were green and yellow, the same green as the tracks in Track Mute.\n- Submixes 2-8 that no pad or track goes to use less CPU.\n- When a file in the autorun folder is not the file of the release zip, SampQOL OS does not start (as before). The file autorun/logs/events.log then shows \"pin check failed\".\n- Chop Mode Extract: the recorded chop notes go to the new chop pads, in every sequence (K3 Events Yes). Before, they stayed on the chopped pad. With Replace, the MPC removes the old notes of the replaced pads.\n- Load Project: the ENCODER push on a .xpm or .xtd file loads the kit, as B3 Load Kit.\n- Rec Quantize popup (SHIFT + PAD 10): K1 (Swing) shows and sets the swing of the recorded notes (50 to 75 %). It is the Time Correct Swing, which Note Repeat also uses. Stock shows it only as a bar on the Time Correct screen (SHIFT + PAD 14).\n- More Undo steps: the KEYS root note (SAMPLE, Tune page, SHIFT + K1), the Tuner Apply, a pad mute or unmute in Mute mode (as on the Pad Mixer), and in the Mixer a turn of K3 (Out) or of the track or submix mute group (K2). Auto Key is no Undo step of its own: the first Undo after a recording or a load removes the new sample, and its key goes with it.\n- Pad View and Track View: with the FADER on Zoom, SHIFT + FADER zooms the bars (as SHIFT + K3) and the FADER the rows. Settings > Fader Overrides > Fader Zoom swaps them.\n- Pad View and Track View: Bars zooms from 1/4 bar (a column = 1/64) to 32 bars (a column = 2 bars). Was 1 to 8 bars.\n- SHIFT + PLAY loops exactly the selection, also a part of a bar (for example 2 beats or one step), in all time signatures. Before, it looped whole bars of 4/4: in 5/4 it also played the next bar, in 3/4 the bar before.\n- Settings: the groups open and close, so the list is short. The MPC keeps the groups that you opened. On a new install, all groups are closed.\n- CPU/RAM Monitor: a new install uses Warn Only. The bar then shows only when the audio processing is near its limit for 3 seconds, when the RAM is almost full, or after an audio dropout. Your saved setting stays.\n- To Seq and Looper: with the metronome set to Record, you hear the click during the whole take, also in each Looper pass. When the loop only plays, the click stops.\n- Looper (SAMPLE RECORD): when you set Looper on, K2 (the recording length) goes to Free. When you set K2 to Seq, Looper goes off.\n- To Seq: while you record on a pad, you do not hear the old take of that pad. Only a Looper layer plays the old loop, so you can play on top of it. Idea by macdonaldster.\n- Export: the file names have the sequence, for example \"MyTrack - S02 Verse - Tr01 - Drums.wav\", so you can export all sequences of a project. Before, the second sequence asked \"File exists\" and wrote over or next to the files of the first. The row File Name sets the parts of the name and their order: Project, Sequence, BPM and the date (YYMMDD or YY-MM-DD). It replaces the row BPM in Name. B3 Export first shows the name: you can change it or add text. Settings > Time Zone sets the local date (the MPC clock runs in UTC).\n- Name screens (Save Sample, Save Project, Rename): you can type \"_\".\n- Pad mutes per sequence, as track mutes: each sequence keeps its own pad mutes. A pad that you mute is muted only in the current sequence. Before, a pad mute stayed on in all sequences, and a recorded pad mute could stay on in the next sequence.\n- Settings > Ask Before Erase Pad has a new value, Pads With Events: ERASE + pad asks only for a pad that has notes or automation in a sequence. It is the default for a new install; your saved setting stays (On is now Always). Off is the stock ERASE + pad: the MPC erases the sample at once, without a question.\n- Sample Select: a pad with a sample now plays its own sound (Own Sample). The selected pad or an empty pad plays the file. This is the new setting for all users, also after an update. For the old way, turn SHIFT + K2 to the left (Preview). The MPC keeps that choice.\n- Pad View and Track View: a note that you played a little early belongs to the grid line where you see most of it. The cursor and a selection take it there. A short note stays in the cell where you see it.\n- Pad View: the small + shows only on notes that you cannot see apart (two notes of a pad at almost the same time). Before, at Bar zoom it showed on almost every note.\n\n## Fixed in 0.4.0\n\n- Screen changes show no other screen in between: PAD FX to the Mixer and back to SEQ or SAMPLE RECORD, Pad View, Track View, Settings, the Export page, the Input FX page, the Mixer pages (B1, B2) and a quick SEQ tap on the SAMPLE screen. Before, another screen, an empty page or the sequence name could show for a moment.\n- PAD BANK + ENCODER: the pads without a track stay off while you turn. Before, they could light up for a moment at each step.\n- A pad colour that you give with Rename stays after a project load and after a restart. Before, the pads of the current track went back to the default colour.\n- Pad View and Track View show the bar lines, bar numbers and position of the time signature of the sequence. Before, they showed bars of 4/4 in all time signatures.\n- New track: the pads with a sample are blue, as on the other tracks. Before, they were green on the SAMPLE screen (the colour of the track pick and Track Mute). A project with these green tracks gets blue pads when you load it.\n- To Seq with Looper on: you hear the first click of the COUNT-IN. Before, the first click (and all sound for a short moment) was often lost when you tapped the pad.\n- To Seq and Looper: a take gets the tempo of the sequence. With Warp on in mode Pitch, it plays at the right pitch and speed. Before, the MPC guessed the tempo of the take, and the take could play out of tune and too fast (for example half a semitone and 4 BPM).\n- Rename a track, submix, pad or sequence: an ENCODER push goes to the next character, as in stock. Before, the push did nothing.\n- SEQ mode: the pads show which sequences have events at once. Before, the first time after a new or loaded project, all pads lit, and after a recording or an Undo a pad could show the old state until PLAY, STOP or a pad press.\n- SAMPLE screen, Pad FX and Flex Beat with the KNOB FX bar open: SEQ + pad changes the sequence and you stay on the screen. Before, SEQ opened the SEQ screen.\n- Chop Mode: when you go to SEQ and back to SAMPLE, the SAMPLE screen shows the bank of before Chop Mode. Before, it showed bank A, and you had to find the sample again.\n- COPY on the same track, B3 Replace: each destination pad gets its own copy of the sample, as in stock. Before, the pads shared one sample, and a chop change on one pad changed the chops on the other pads too.\n- When the internal storage is full, a project save keeps the pad names and track MIDI channels of before. Before, a save on full storage could lose them.\n- Looper with a long loop: the MPC uses much less memory when it puts the passes together. Before, a loop of almost 3 minutes used more than 100 MB, and with little free memory the MPC could freeze.\n- A home or export folder typed by hand in mpcqol.conf without a \"/\" opens the normal folder. Before, the MPC could crash when you opened the folder pick in QOL Settings or Export.\n\n## Fixed in 0.4.0 (stock problems)",
-        "truncated": true
       }
     ],
     "archived": false

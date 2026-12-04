@@ -5,9 +5,13 @@ SampQOL OS is a free mod for the Akai Professional MPC Sample. It adds up to
 export and more to the stock app.
 
 - It starts from the SD card. It does not change the stock firmware.
-- With the SD card in, SampQOL OS starts by itself. Without the SD card,
-  the MPC starts as stock 1.3.0.
-- Tested only with MPC Sample firmware 1.3.0 (full version number 1.3.0.12).
+- One SD card works on MPC Sample firmware 1.3.0.12 and 1.4.0.8. The mod
+  finds the firmware by itself.
+- Firmware 1.4: at each start, the MPC asks if it can start SampQOL OS.
+  Push Yes for SampQOL OS, or No for stock. Firmware 1.3.0: with the SD
+  card in, SampQOL OS starts by itself. Without the SD card, the MPC starts
+  as stock.
+- Tested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12.
   MPC One, Live and X are not tested yet.
 
 **This is beta software. Back up your projects before you use it.**
@@ -22,8 +26,9 @@ manual.
 - Record pad mutes and track mutes into a sequence. Each sequence keeps its
   own track mutes, as on the MPC Live
 - Note Repeat, Cut and Paste in Step Edit
-- Step Edit: mute single notes, Humanize a programmed beat, zoom from a
-  quarter bar to 32 bars
+- Step Edit: mute single notes, Humanize a programmed beat, transpose
+  notes, zoom from a quarter bar to 32 bars
+- Pad View Spread: the notes of a chopped pad on rows by slice or Tune
 - Pad mutes and time signature for each sequence
 - Automate: fade the volume, low-pass or high-pass filter in or out
   (Linear, Log or S-Curve), erase all automation at once
@@ -34,6 +39,8 @@ manual.
 
 **Mixing and export**
 - Mixer with inserts on pads, tracks, 8 submixes and the master (**PAD FX**)
+- Firmware 1.4: VST2 effect plugins (for example the free HS Effects of
+  Henry Skillz) as Knob FX and as insert effects
 - A 3-band kill EQ for each pad, with a live spectrum
 - Sidechain with the Mother Ducker. More insert effects: AIR Compressor,
   AIR Stereo Width, AIR Lo-Fi and AIR Pitch Shifter
@@ -60,12 +67,17 @@ manual.
 - 16 Levels with Scale, Chord and Arp
 - Keys: play samples chromatically from a MIDI keyboard, with a root note
 - MIDI out for each track, on its own MIDI channel
+- MIDI Learn: an external MIDI controller controls the buttons, pads,
+  knobs and the FADER of the MPC
 
 **Workflow**
 - Undo and Redo with a counter ("Undo 2/7")
 - Settings page, Knob FX List and Insert FX List
 - Change the Knob FX on any screen: hold **KNOB FX** and turn the encoder
 - Template for a new project, random project names
+- COPY a pad with its notes and automation, in all sequences, also to
+  another track
+- Metronome sound and volume
 - Load Kit from Sample Select: a drum program (.xpm), a .mpcsample kit or
   the .xtd drum track of an MPC 3 expansion
 - Multi Select: change several pads at once, on the SAMPLE screen and in
@@ -86,6 +98,7 @@ This list shows only the main features. SampQOL OS has many more: see
   (Bypass). **SHIFT** + **B3** does the stock function.
 - Select a track: hold **PAD BANK** and turn the encoder.
 - Or select a track with **SHIFT** + **PAD BANK** + pad 1-16.
+- **SHIFT** + **PAD 6** opens MIDI Learn. Stock: Half Speed.
 - **Settings > Shortcuts** gives back the stock screens.
 
 ## Download
@@ -99,23 +112,48 @@ Download SampQOL OS only from [Releases](../../releases) or from
 
 ## Install
 
-1. Make sure that the MPC Sample has firmware 1.3.0. Start the MPC
-   **without** the SampQOL card. Push **SHIFT** + **PAD 8** (MIDI Config). The
-   top right of the display must show **v1.3.0**. The full version number is 1.3.0.12. The display shows only v1.3.0.
-   This is the correct firmware. (When SampQOL OS runs, it shows the
-   SampQOL OS version there.)
-2. Unzip the zip file. Copy the folder `autorun` to the root of an exFAT
-   microSD card.
-3. Turn off the MPC. Put the card in the MPC. Turn on the MPC.
-4. SampQOL OS starts by itself. You do not push a button.
+1. Check the MPC. Start the MPC **without** the SampQOL card. Push
+   **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must
+   show **v1.3.0** or **v1.4.0**. With **v1.4.0**, the firmware must be
+   1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai.
+   (When SampQOL OS runs, it shows the SampQOL OS version there.)
+2. Unzip the zip file. Copy the file `autorun.sh` and the folder `autorun`
+   to the root of an exFAT microSD card. Copy both on all firmware.
+3. Do the steps for your firmware below.
 
-Update from an earlier version: replace the folder `autorun` on the card with
-the new one. Your settings stay: `mpcqol.conf` is on the top level of the
-card, not in the folder `autorun`.
+Firmware 1.4 (v1.4.0):
 
-Go back to stock: turn on the MPC without the card. To use the card on stock,
-rename the folder `autorun` (for example to `autorun-off`), or move it into a
-different folder on the card. Name it `autorun` again to start SampQOL OS.
+1. Turn on Developer Mode. Start the MPC without the card. Push **SHIFT** +
+   **PAD 8**, then **B2** (Settings). In **DEV ENHANCEMENTS (BETA)**, set
+   **Dev Enhancements (Beta)** to On, then **Developer Mode** to On. Push
+   **OK** at each warning.
+   **Warning:** Developer Mode lets a computer on the USB cable change all
+   files on the MPC, without a password. Connect the MPC only to a computer
+   that you trust. See ["Is it safe?"](https://snarebes.github.io/SampQOL-OS/#is-it-safe)
+   in the manual.
+2. Turn off the MPC with the power button and push **Yes**. The MPC keeps
+   Developer Mode only after this power off.
+3. Put the card in the MPC. Turn on the MPC.
+4. The MPC asks "Autorun script ... Do you want to run it now?". Push
+   **Yes** at once: the question shows for about 1 second only. Missed it?
+   Wait until the project is loaded. Then take the card out and put it back
+   in: the MPC asks again.
+
+Firmware 1.3.0 (v1.3.0):
+
+1. Turn off the MPC. Put the card in the MPC. Turn on the MPC.
+2. SampQOL OS starts by itself. You do not push a button.
+
+Update from an earlier version: delete the file `autorun.sh` and the folder
+`autorun` from the card. Then copy the new ones (step 2). Your settings
+stay: `mpcqol.conf` is on the top level of the card, not in the folder
+`autorun`.
+
+Go back to stock: turn on the MPC without the card. On firmware 1.4, you
+can also push **No** at the question. To use the card on stock, rename the
+file `autorun.sh` (for example to `autorun-off.sh`). Put the name back to
+start SampQOL OS. Before you stop using SampQOL OS, save your project:
+stock does not open the last SampQOL OS project by itself.
 
 If the MPC hangs at start-up: hold the power button until the MPC goes off,
 then remove the card. See Troubleshooting in the

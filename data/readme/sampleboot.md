@@ -55,7 +55,7 @@ stay on the same card.
 
 **One card, many systems**
 
-- Add an OS by copying its `autorun` folder into `autorun/mods/`. No tools, no
+- Add an OS by copying its release folder into `autorun/mods/`. No tools, no
   computer setup.
 - Keep several versions of the same OS and go back to an older one in a few
   seconds.
@@ -87,19 +87,19 @@ starts from `autorun` should work. These are the ones known to work so far.
 | System | Firmware 1.3.0.12 | Firmware 1.4.0.8 | Checked by | Notes | From |
 |---|---|---|---|---|---|
 | Stock firmware | ✓ | ✓ | Tested; 1.4: user report | On 1.4, checked in the [Virtual MPC Sample](https://github.com/orrpunk-art/virtual-mpc-sample) emulator and on a real MPC | Akai Professional |
-| SampQOL OS | 0.1.4.7 – 0.4.2 | Not yet | Tested | 16 USB outputs: SampleBoot 1.0.1 or later | [beatops.io/sampqol](https://beatops.io/sampqol) |
-| Melodee | 0.1.0 – 0.10.3 | 0.10.4 | Tested; 1.4: user report | Update it by replacing its folder | [keremimo/melodee-sample](https://github.com/keremimo/melodee-sample) |
-| MPC Simple | 1.0 Beta 1 – Beta 11 | – | Tested | | [mpcsimple.com](https://mpcsimple.com/) |
-| MPCTRACKER | 0.1.0 | – | Tested | Needs an empty `sampleboot.inplace` file in its folder (SampleBoot 1.0.2 or later) | [jeffwebb-to/mpc-sample-tracker](https://github.com/jeffwebb-to/mpc-sample-tracker) |
-| MPC 600 S | v1.7b – v2.0K | – | Tested | Needs an empty `sampleboot.inplace` file in its folder (SampleBoot 1.0.2 or later) | [LA-2500/MPC-600-S](https://github.com/LA-2500/MPC-600-S) |
-| Am MOD | r30d-beta3 – r31a | Not yet | Tested | Needs SampleBoot 1.0.3 or later | [AlekseyMalykh/am-mod](https://github.com/AlekseyMalykh/am-mod) |
-| DFOS | V.0.1.105 | – | Tested | | – |
+| SampQOL OS | 0.1.4.7 – 0.5.0 | – | Tested | 0.5.0: copy its release folder as it is (SampleBoot 1.0.6 or later). 16 USB outputs: SampleBoot 1.0.1 or later | [beatops.io/sampqol](https://beatops.io/sampqol) |
+| Melodee | 0.1.0 – 0.11.0 | 0.10.4 | Tested; 1.4: user report | Update it by replacing its folder | [keremimo/melodee-sample](https://github.com/keremimo/melodee-sample) |
+| MPC Simple | 1.0 Beta 1 – Beta 14 | – | Tested | | [mpcsimple.com](https://mpcsimple.com/) |
+| MPCTRACKER | 0.1.0 – 0.1.1 | – | Tested | 0.1.0 needs an empty `sampleboot.inplace` file in its folder (SampleBoot 1.0.2 or later); 0.1.1 doesn't | [jeffwebb-to/mpc-sample-tracker](https://github.com/jeffwebb-to/mpc-sample-tracker) |
+| MPC 600 S | v1.7b – v2.0N | – | Tested | Needs an empty `sampleboot.inplace` file in its folder (SampleBoot 1.0.2 or later) | [LA-2500/MPC-600-S](https://github.com/LA-2500/MPC-600-S) |
+| Am MOD | r30d-beta3 – r32c | Not yet | Tested | Needs SampleBoot 1.0.3 or later | [AlekseyMalykh/am-mod](https://github.com/AlekseyMalykh/am-mod) |
+| DFOS | V.0.1.105 – V.0.2.0 | – | Tested | | – |
 | ODDFORM | 1.2.0 beta | – | User report | | – |
 | Rhythmer OS | 0.2.0 – 0.3.0 | 0.3.0 | Tested; 1.4: user report | Keep its `Rhythmer` and `Samples` folders at the card root | [jazzyrhythmer.github.io/mpc-sample](https://jazzyrhythmer.github.io/mpc-sample/) |
 
 The firmware columns show the versions known to work. *Not yet*: the system
-itself runs only on 1.3.0.12 for now (SampQOL and Am MOD change the stock app
-of 1.3.0.12). *–*: not checked on that firmware yet.
+itself runs only on 1.3.0.12 for now (Am MOD changes the stock app of
+1.3.0.12). *–*: not checked on that firmware yet.
 *Tested*: on the author's MPC Sample.
 *User report*: a user confirmed it works.
 *Author*: the system's author added SampleBoot support and checked it.
@@ -118,15 +118,16 @@ and it goes on the list.
 
 **Back up your SD card first.**
 
-1. Download `SampleBoot-1.0.5.zip` from
+1. Download `SampleBoot-1.0.6.zip` from
    [Releases](../../releases) and unzip it.
 2. Copy its `autorun` folder and its `autorun.sh` file to the top level of the
    SD card. (Firmware 1.3.0.12 only needs the folder; 1.4 needs the file too.)
    If the card already has an `autorun` folder from an OS, move that folder
    aside first: it becomes one of your systems in the next step.
-3. For each OS, copy the `autorun` folder from its release into
-   `autorun/mods/` and rename it to the name you want in the menu. If the OS
-   also comes with a folder for the top level of the card (MPC Simple's
+3. For each OS, make a folder in `autorun/mods/` with the name you want in the
+   menu, and copy into it what the OS's release puts at the top of the card:
+   its `autorun` folder and, if it has one, its `autorun.sh`. If the OS also
+   comes with a folder for the top level of the card (MPC Simple's
    `MPC-Simple`), copy that one to the top level, as its instructions say.
 4. Put the card in the MPC and switch it on. On firmware 1.4, see
    [Firmware 1.4](#firmware-14) first.
@@ -139,9 +140,17 @@ autorun/
   autorun.sh  autorun.json  autorun.check   SampleBoot's launcher, do not edit
   sampleboot/                               SampleBoot itself and its settings
   mods/
-    Melodee 0.3.0/       Melodee's "autorun" folder, renamed
-    SampQOL 0.3.0/       SampQOL's "autorun" folder, renamed
+    SampQOL 0.5.0/
+      autorun.sh         SampQOL's release, as it is
+      autorun/
+    Melodee 0.11.0/
+      autorun.sh         Melodee's release, as it is
+      autorun/
 ```
+
+Copying only an OS's `autorun` folder into `autorun/mods/` and renaming it, as
+before SampleBoot 1.0.6, still works, except for systems that check their own
+`autorun.sh` (SampQOL 0.5.0 and later).
 
 To add, update or remove an OS later, copy, replace or delete its folder in
 `autorun/mods/`. A folder whose name starts with `_` is hidden from the menu.
@@ -172,9 +181,8 @@ from the menu. Earlier, 1.4 support was tested in the
 emulator: many thanks to its author, orrpunk-art. SampleBoot 1.0.4 and earlier
 can't show the menu on a real MPC with 1.4.0.8, because its kernel has no
 `/dev/fb0` ([#6](https://github.com/pxcm/SampleBoot/issues/6)): use 1.0.5 or
-later. For Rhythmer OS, its `autorun` folder goes into `autorun/mods/` as
-usual and its `Rhythmer` folder at the card root; its own top-level
-`autorun.sh` is not needed. If you try other systems on 1.4, please tell us
+later. For Rhythmer OS, its release goes into `autorun/mods/` as usual and its
+`Rhythmer` folder at the card root. If you try other systems on 1.4, please tell us
 how it goes.
 
 ### Updating SampleBoot
@@ -229,9 +237,9 @@ out when something is plugged in. Their volume follows the Main Volume knob.
 A few systems work out where the card is from their own folder, and get it
 wrong from `autorun/mods/`: their file browser stays inside `autorun/mods/`,
 or they don't find their files. Put an empty file named `sampleboot.inplace`
-in the system's folder: SampleBoot then runs it from `autorun/` itself, as if
+in the system's folder (in `autorun/mods/<name>/` or in its `autorun` folder): SampleBoot then runs it from `autorun/` itself, as if
 it were alone on the card. Nothing on the card is moved.
-**MPCTRACKER** and **MPC 600 S** need this file. If you make a system for the MPC Sample, see
+**MPCTRACKER 0.1.0** and **MPC 600 S** need this file (MPCTRACKER 0.1.1 no longer does). If you make a system for the MPC Sample, see
 [the notes for OS authors](docs/OS-AUTHORS.md).
 
 ## Settings and colours
@@ -245,7 +253,7 @@ it were alone on the card. Nothing on the card is moved.
 | `BEEP` | 100 | Level of the countdown beeps, 1–100, scaled by Main Volume (0 = no beeps) |
 | `GRACE` | 60 | Seconds a system gets to start before the stock app starts instead |
 | `BOOT_HISTORY` | 10 | Boots whose logs are kept in `boot-history.log`, each with its date; 0 = none |
-| `ROOT_FILES` | `"mpcqol.conf"` | Settings files an OS keeps at the card root and reads from the folder above its own; SampleBoot shows them in `autorun/mods/` too (SampQOL's 16 USB outputs need this). Not done for systems with `sampleboot.inplace`, which find them by themselves |
+| `ROOT_FILES` | `"mpcqol.conf"` | Settings files an OS keeps at the card root and reads from the folder above its own; SampleBoot shows them in the folder above the system's own too (`autorun/mods/<name>/` for a release copied as it is, else `autorun/mods/`) (SampQOL's 16 USB outputs need this). Not done for systems with `sampleboot.inplace`, which find them by themselves |
 | `SPLASH` | `"dark"` | Splash screen: `"dark"`, `"light"`, `"off"`, or a name of your own to show `splash-<name>.png` (320×240) from `autorun/sampleboot/` |
 | `SPLASH_TIME` | 2 | Seconds the splash stays on screen; turning or pushing the encoder skips it |
 | `ROTATE` | `auto` | Screen rotation on firmware 1.4: `auto`, `0`, `90`, `180` or `270`. Not in the file: add the line only if the menu shows turned |
