@@ -327,41 +327,39 @@ a:hover {
 	background: rgb(255 255 255 / 0.06);
 }
 
-.nav-btn-blue {
+.nav-github {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	position: relative;
-	min-block-size: 24px;
-	background: linear-gradient(180deg, var(--mpc-btn-blue-light) 0%, var(--mpc-btn-blue) 100%);
-	color: #ffffff;
-	font-family: var(--font-sans);
-	font-size: 0.74rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	text-decoration: none;
-	padding: 0.38rem 0.75rem;
+	color: var(--mpc-btn-blue-light);
+	padding: 0.3rem;
 	border-radius: 4px;
-	border: 1.5px solid #040507;
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.32),
-		0 2px 0 #040507;
-	transition: filter 100ms ease, transform 100ms ease;
+	text-decoration: none;
+	transition: color 120ms ease, background 120ms ease;
 }
 
-.nav-btn-blue::after {
+.nav-github svg {
+	display: block;
+	width: 23px;
+	height: 23px;
+	margin: 0;
+	vertical-align: 0;
+}
+
+.nav-github::after {
 	content: '';
 	position: absolute;
-	inset: -6px 0;
+	left: 50%;
+	top: 50%;
+	width: 44px;
+	height: 44px;
+	transform: translate(-50%, -50%);
 }
 
-.nav-btn-blue:hover {
-	filter: brightness(1.08);
-	color: #ffffff;
-}
-
-.nav-btn-blue:active {
-	transform: translateY(1px);
+.nav-github:hover {
+	color: var(--mpc-screen-cyan);
+	background: rgb(255 255 255 / 0.06);
 }
 
 /* —— Shared 4:3 Glossy Black Bezel Screen & Intentional Splash Fallback —— */
@@ -1289,14 +1287,13 @@ a.hw-band-chip:hover {
 		letter-spacing: 0.05em;
 	}
 
-	.nav-btn-blue {
-		font-size: 0.62rem;
-		padding: 0.22rem 0.4rem;
-		letter-spacing: 0.05em;
+	.nav-github {
+		padding: 0.2rem;
 	}
 
-	.nav-btn-blue::after {
-		inset: -10px -2px;
+	.nav-github svg {
+		width: 21px;
+		height: 21px;
 	}
 
 	.hw-btn {
@@ -1330,18 +1327,17 @@ a.hw-band-chip:hover {
 		letter-spacing: 0.03em;
 	}
 
-	.nav-btn-blue {
-		font-size: 0.58rem;
-		padding: 0.2rem 0.34rem;
-		letter-spacing: 0.03em;
+	.nav-github {
+		padding: 0.16rem;
+	}
+
+	.nav-github svg {
+		width: 20px;
+		height: 20px;
 	}
 
 	/* Tall tap targets; no horizontal bleed into neighbours */
 	.nav-link::after {
-		inset: -10px 0;
-	}
-
-	.nav-btn-blue::after {
 		inset: -10px 0;
 	}
 }
@@ -1392,18 +1388,14 @@ a.hw-band-chip:hover {
 		letter-spacing: 0.04em;
 	}
 
-	.nav-btn-blue {
-		padding: 0.2rem 0.35rem;
-		letter-spacing: 0.04em;
-	}
-
 	/* Grow tap area down/sideways only — never up into the logo row */
 	.nav-link::after {
 		inset: 0 -4px -10px;
 	}
 
-	.nav-btn-blue::after {
-		inset: 0 -4px -10px;
+	.nav-github::after {
+		top: 0;
+		transform: translateX(-50%);
 	}
 }
 
@@ -1420,7 +1412,7 @@ a.hw-band-chip:hover {
 	}
 
 	.hw-band-chip,
-	.nav-btn-blue,
+	.nav-github,
 	.nav-link {
 		transition: none;
 	}
@@ -1431,8 +1423,7 @@ a.hw-band-chip:hover {
 	.hw-band-chip:hover,
 	.hw-btn:active,
 	.hw-btn[aria-pressed='true'],
-	.hw-action-btn:active,
-	.nav-btn-blue:active {
+	.hw-action-btn:active {
 		transform: none;
 	}
 }
