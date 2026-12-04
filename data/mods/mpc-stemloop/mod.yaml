@@ -6,7 +6,6 @@ repo: pzuzarte/mpc-stemloop
 author: pzuzarte
 tags:
   - stems
-  - ai
   - offline
 install: sd-card
 firmware: 1.3.0.12
