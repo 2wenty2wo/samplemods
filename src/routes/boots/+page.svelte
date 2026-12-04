@@ -118,7 +118,8 @@
 {/snippet}
 
 {#snippet cellBody(cell)}
-	{#if cell}
+	<!-- Scoped records that don't cover the selected firmware count as not recorded, not as a plain ✓. -->
+	{#if cell && !(fw && cell.badges.length && !cellBadges(cell, fw).length)}
 		{@const badges = cellBadges(cell, fw)}
 		<span class="cell-inner">
 			{#if badges.length}
