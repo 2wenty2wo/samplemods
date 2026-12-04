@@ -62,7 +62,7 @@
 					<p class="mpc-hero-kicker">MPC SAMPLE COMMUNITY</p>
 					<h1 class="mpc-hero-title">Makers</h1>
 					<p class="mpc-hero-lead">
-						The people and teams behind the catalog, ordered by number of projects.
+						The people and teams behind the catalog.
 					</p>
 				</div>
 				<dl class="mpc-hero-stats" aria-label="Maker directory statistics">
