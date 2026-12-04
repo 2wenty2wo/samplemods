@@ -1,0 +1,11 @@
+name: TriPhase Chorus (Proxi)
+description: >-
+  A circuit model of the Kawai SX-240 "Ensemble", the triple-phase bucket-brigade chorus on the
+  SX-240's ST-17 board.
+repo: mansj/triphase-chorus
+author: mansj
+runs_on:
+  - desktop
+install: desktop
+audience:
+  - musician
