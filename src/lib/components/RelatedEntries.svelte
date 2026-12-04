@@ -278,7 +278,7 @@
 									<div class="related-thumb" aria-hidden="true">
 										{#if media.src}
 											<img
-												class="related-thumb-img"
+												class="screen-img"
 												class:is-logo={media.kind === 'logo'}
 												src={media.src}
 												alt=""
@@ -407,18 +407,9 @@
 		background: var(--mpc-screen-bg);
 	}
 
-	.related-thumb-img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		display: block;
-		background: var(--mpc-screen-bg);
-	}
-
-	.related-thumb-img.is-logo {
-		object-fit: contain;
+	/* Keep 2px logo pad — global .screen-img.is-logo uses 14%. */
+	.related-thumb :global(.screen-img.is-logo) {
 		padding: 2px;
-		background: var(--mpc-screen-bg);
 	}
 
 	.related-initials {

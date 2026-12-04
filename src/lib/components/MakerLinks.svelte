@@ -69,13 +69,6 @@
 		height: 15px;
 	}
 
-	.maker-link-pill:hover {
-		border-color: var(--mpc-screen-cyan);
-		background: #1a1f2c;
-		color: var(--mpc-screen-white);
-		text-decoration: none;
-	}
-
 	@media (prefers-reduced-motion: reduce) {
 		.maker-link-pill {
 			transition: none;

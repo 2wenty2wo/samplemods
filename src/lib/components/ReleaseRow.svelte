@@ -472,30 +472,6 @@
 		text-overflow: ellipsis;
 	}
 
-	.release-details {
-		background: var(--mpc-body-light);
-		border: none;
-		border-top: 1px solid rgb(27 28 32 / 0.16);
-		border-radius: 4px;
-		overflow: hidden;
-		interpolate-size: allow-keywords;
-	}
-
-	.release-details::details-content {
-		block-size: 0;
-		overflow: clip;
-		opacity: 0;
-		transition:
-			block-size 200ms var(--ease-out),
-			opacity 180ms var(--ease-out),
-			content-visibility 200ms allow-discrete;
-	}
-
-	.release-details[open]::details-content {
-		block-size: auto;
-		opacity: 1;
-	}
-
 	.release-summary {
 		list-style: none;
 		padding: 0.48rem 0.8rem;
@@ -532,41 +508,8 @@
 		gap: 0.4rem;
 	}
 
-	.release-summary-label :global(.caret-icon) {
-		width: 0.85rem;
-		height: 0.85rem;
-		color: var(--mpc-accent-red);
-		flex-shrink: 0;
-		transition: transform 180ms var(--ease-out);
-	}
-
-	.release-details[open] .release-summary-label :global(.caret-icon) {
-		transform: rotate(90deg);
-	}
-
 	.release-details[open] .release-summary {
 		border-bottom: 1px solid rgb(27 28 32 / 0.12);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.release-details::details-content {
-			transition:
-				opacity 150ms ease,
-				content-visibility 0ms allow-discrete;
-		}
-
-		.release-summary-label :global(.caret-icon) {
-			transition: none;
-		}
-	}
-
-	.trunc-badge {
-		font-family: var(--font-mono);
-		font-size: 0.66rem;
-		padding: 0.1rem 0.38rem;
-		border-radius: 3px;
-		background: var(--mpc-screen-bg);
-		color: var(--mpc-screen-yellow);
 	}
 
 	.release-notes-box {
