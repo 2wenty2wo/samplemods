@@ -3,6 +3,7 @@
 	import SeoHead from '$lib/SeoHead.svelte';
 	import SearchIcon from '$lib/SearchIcon.svelte';
 	import StarIcon from '$lib/StarIcon.svelte';
+	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 	import { sectionGlow, sectionSingularLabel, initials } from '$lib/categories.js';
 
@@ -10,6 +11,12 @@
 	let query = $state('');
 	/** @type {'projects' | 'stars' | 'releases'} */
 	let sortBy = $state('projects');
+
+	const sortOptions = [
+		{ value: 'projects', label: 'Projects', lit: 'var(--mpc-btn-orange)' },
+		{ value: 'stars', label: 'Stars', lit: 'var(--mpc-screen-magenta)' },
+		{ value: 'releases', label: 'Releases', lit: 'var(--mpc-screen-cyan)' }
+	];
 
 	const totalProjects = $derived(data.makers.reduce((sum, maker) => sum + maker.entry_count, 0));
 	const multiProjectCount = $derived(data.makers.filter((maker) => maker.entry_count > 1).length);
@@ -80,35 +87,7 @@
 	<search class="makers-controls" aria-label="Sort and filter makers">
 		<div class="controls-left">
 			<span class="silk-label">Sort by</span>
-			<div class="filter-group" role="group" aria-label="Sort makers">
-				<button
-					type="button"
-					class="hw-btn filter-btn"
-					style="--btn-lit: #FF8A1E"
-					aria-pressed={sortBy === 'projects'}
-					onclick={() => (sortBy = 'projects')}
-				>
-					Projects
-				</button>
-				<button
-					type="button"
-					class="hw-btn filter-btn"
-					style="--btn-lit: #FF8A1E"
-					aria-pressed={sortBy === 'stars'}
-					onclick={() => (sortBy = 'stars')}
-				>
-					Stars
-				</button>
-				<button
-					type="button"
-					class="hw-btn filter-btn"
-					style="--btn-lit: #FF8A1E"
-					aria-pressed={sortBy === 'releases'}
-					onclick={() => (sortBy = 'releases')}
-				>
-					Releases
-				</button>
-			</div>
+			<RockerSwitch bind:value={sortBy} options={sortOptions} ariaLabel="Sort makers" />
 		</div>
 
 		<div class="search-wrap">
@@ -337,17 +316,6 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem 0.7rem;
-	}
-
-	.filter-group {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-	}
-
-	.filter-btn {
-		padding: 0.34rem 0.62rem;
-		font-size: 0.72rem;
 	}
 
 	.search-wrap {
