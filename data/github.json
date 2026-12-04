@@ -168,7 +168,7 @@
     "database_id": 1447460297,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-04T00:00:23Z",
+    "pushed_at": "2026-12-04T07:02:17Z",
     "last_commit_at": "2026-12-03T21:32:47Z",
     "contributors": 2,
     "open_issues": 1,
@@ -233,8 +233,8 @@
     "database_id": 1452320825,
     "stars": 7,
     "forks": 2,
-    "pushed_at": "2026-12-02T13:40:58Z",
-    "last_commit_at": "2026-12-02T13:40:56Z",
+    "pushed_at": "2026-12-04T04:05:00Z",
+    "last_commit_at": "2026-12-04T04:04:59Z",
     "contributors": 2,
     "open_issues": 3,
     "license": "MIT",
@@ -2037,8 +2037,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-04T00:47:34Z",
-    "last_commit_at": "2026-12-04T00:47:26Z",
+    "pushed_at": "2026-12-04T06:53:04Z",
+    "last_commit_at": "2026-12-04T06:51:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2046,10 +2046,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.9.21",
-      "published_at": "2026-12-03T10:54:21Z"
+      "tag": "v0.9.22",
+      "published_at": "2026-12-04T07:07:31Z"
     },
     "releases": [
+      {
+        "tag": "v0.9.22",
+        "name": "Slink 0.9.22 for macOS and Windows, CLAP and VST3",
+        "prerelease": false,
+        "published_at": "2026-12-04T07:07:31Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.22",
+        "body": "Slink 0.9.22 updates the macOS and Windows editor. On a touch screen you can now play two XY pads at once, one finger each. The Voice section no longer repeats the Perform filter pad. MPC Sample and SP-16 stay at [0.9.21](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21).\n\n### Choose your download\n\n| Edition | Package |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.22/Slink-0.9.22-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.22/Slink-0.9.22-Windows-x64.zip) |\n| MPC Sample and SP-16 | [Slink 0.9.21](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21) |\n\n### Touch\n\n- **Two pads at once.** Put one finger on each Perform pad to play cutoff and resonance together with envelope modulation and decay, or one finger on each LFO pad. A finger keeps the pad it touched until it lifts, even if it slides onto another pad. Each unlocked axis records its own automation gesture, and the LFO pads' X and Y locks apply to each pad separately.\n- **Windows.** Fingers come from any multi-touch display. Ordinary controls keep working by touch as before, including double-tap and press-and-hold. Press-and-hold is turned off over the pads, so a resting finger is not taken as a right-click, and tapping a pad and then the knob below it is not taken as a double-click reset.\n- **macOS.** Fingers come from a touch display or a Sidecar iPad as direct touches, where the host app lets the system deliver them to the plug-in window. Otherwise touch arrives as a single mouse pointer, as before.\n- **Neither platform has been tried on touch hardware yet.**\n\n### Panel\n\n- The Voice section shows Waveform, Tuning and Drive on top, and Filter beside Peak Spread below. The Perform filter pad is unchanged.\n- The pitch and cutoff LFOs have their waveform selectors under each plot. The top panels have even gutters, and the lightning strip lines up with the scale key.\n- In wide windows the seed plate's widened middle no longer acts as Seed Back. Only the SEED readout recalls a previous seed.\n- The wheel and the arrow keys no longer change a control while you drag it. An open list scrolls even while a finger holds a pad.\n- Also includes the unreleased desktop fixes on `main` since 0.9.21: knob, XY and button edits survive a host that runs out of event space, and desktop MIDI parameter lookup is faster.\n\n### Verification\n\n- macOS CLAP and VST3 passed the host, preset, editor and VST3-parity tests on Apple Silicon and under Rosetta. Steinberg's VST3 validator passed all 537 checks.\n- Windows x64 CLAP and VST3 passed the same tests under CrossOver, including real Win32 window messages for the touch-promoted mouse paths.\n- Touch is covered through the editor's contact handling and simulated recognizer input. Real touch hardware, native Windows and DAW testing remain outstanding.\n\nThe plug-in IDs, parameter IDs, choice order, preset keys and saved projects are unchanged. Both archives contain installation instructions. Keep the existing filename when upgrading if your host saves plug-ins by path. VST is a registered trademark of Steinberg Media Technologies GmbH.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.22/SHA256SUMS.txt) · [Desktop controls and installation](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.22/mac-clap/README.md) · [Plug-in license](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.22/LICENSE.txt)\n",
+        "truncated": false
+      },
       {
         "tag": "v0.9.21",
         "name": "Slink 0.9.21 for MPC Sample, SP-16, macOS and Windows",
@@ -2066,15 +2075,6 @@
         "published_at": "2026-12-03T00:44:18Z",
         "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.19",
         "body": "Slink 0.9.19 handles overlapping CLAP note IDs independently in Notes mode and scopes step-pad chokes to the addressed note. State and preset loads refresh the editor and its encoder assignments on hosts without timers. Seed changes are sent again if the host's output queue is full.\n\nThis release also carries the 0.9.17 and 0.9.18 audio-processing and screen-drawing improvements.\n\nExtract the ZIP at the USB stick root. The plug-in keeps its filename at `Plugins/TB-MPC-3-P-0.clap`. The manual and licences are in `PluginDocs/hdslave Slink-docs/`.\n\nThe ARM host tests and sp16plugins 0.2 binary and ZIP checks passed. The checker reports advisories for the existing Regen and Seed Back controls and keys outside the step-audition range. The MPC audio fingerprint is unchanged. Physical SP-16 testing is pending.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.9.14",
-        "name": "Slink 0.9.14 for macOS and Windows, CLAP and VST3",
-        "prerelease": false,
-        "published_at": "2026-11-29T03:34:06Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.14",
-        "body": "Slink **0.9.14** for macOS and Windows fixes a 64-bit Windows VST3 host crash, adds bounded shared artwork caching and stripped Windows binaries, fixes Win32 partial-paint, HiDPI, input and key-forwarding issues, and hardens VST3 preset-selector and flush handling. Both formats hold the same synth and editor, and each ZIP contains both. A project saved with either format opens in the other with the same sound. Each archive includes installation instructions.\n\n| Platform | Download |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.14/Slink-0.9.14-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.14/Slink-0.9.14-Windows-x64.zip) |\n| SP-16 running hdslaveOS-SP16 | [Slink 0.9.20 for SP-16](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.20/Slink-0.9.20-SP-16.zip) |\n| MPC Sample running hdslaveOS or Melodee | [MPC Sample 0.9.0](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.0/Slink-0.9.0-MPC-Sample.zip) |\n\n### What changed since 0.9.12\n\n- **Windows x64 VST3 crash & packaging:** Patched `clap-wrapper`’s `SetWindowLongW` → `SetWindowLongPtrW` (and passed `ghInst` to `CreateWindowExW`) so the 20 ms Windows message-window timer never jumps to a truncated 32-bit address; stripped MinGW debug sections (`Slink.vst3` reduced from 174 MB to 153 MB); replaced external `fminf`/`fmaxf` calls inside the desktop audio loop with inline compares; gated MSVC DAZ/FTZ denormal flush on `_M_X64` / `_M_IX86_FP >= 2`.\n- **VST3 adapter & shell (0.9.13 + 0.9.14):** Panel preset picks hold while a streaming host still sends earlier programs; main-thread idle flush runs only after 100 ms with no process block (no lock contention while processing); post-state-load selector adopt window is two seconds of processed audio at any block size and sample rate; XY pad drags hold one continuous gesture per axis.\n- **Editor performance & Win32/macOS fixes:** Shared thread-safe `HeaderPlate` and `FooterStorm` caches keyed by `(bank, size)` so crest, brand, LCD and smiley plates never clobber each other, globally capped at 264 MiB without LRU-thrashing sequential loops and released when the last editor closes; partial 1:1 top-down DIB repaints slice by row pointer (`ySrc = 0`) avoiding GDI top-down Y-inversion; non-strobing HiDPI density selection; coalesced `WM_MOUSEMOVE` flushed before `mouseUp` and cleared on leave/click/wheel; lost capture cancels active drags; re-entrancy-guarded key forwarding to parent; `CLAP_PARAM_RESCAN_TEXT` refreshes Cutoff’s Hz readout without dropping active drags; hidden windows skip paint and macOS cancels active pointer gestures on view detach.\n\n[VST3 and MIDI details](https://github.com/hdslave/hdslave-Slink-Synth/tree/desktop-v0.9.14/mac-clap#vst3)\n\n### Verification\n\n- On macOS, the plug-ins extracted from the ZIP passed `vst3_test` (matching sample-for-sample at 1- to 4000-sample buffers, including MIDI, state, preset, overflowing pad drag, and editor checks), `host_test`, and `film_cache_test` on Apple Silicon and under Rosetta (`x86_64`).\n- The VST3 passed Steinberg’s validator in extensive mode: **537 tests passed, 0 failed**.\n- The Windows x64 binaries were cross-built with MinGW-w64 and verified for clean exports, standard Windows DLL imports only, `SetWindowLongPtrW` (no `SetWindowLongW` import), and zero debug sections. They have not been executed on Windows or tried in a DAW for this release.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.14/SHA256SUMS.txt)\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices, among them the MIT licences of clap-wrapper and the VST 3 SDK. VST is a registered trademark of Steinberg Media Technologies GmbH.\n\n\n",
         "truncated": false
       }
     ],
@@ -2197,7 +2197,7 @@
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
     "stars": 270,
-    "forks": 64,
+    "forks": 65,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
@@ -2261,7 +2261,7 @@
   "ioma8/mpc-sample-sdk": {
     "full_name": "ioma8/mpc-sample-sdk",
     "database_id": 1451755859,
-    "stars": 12,
+    "stars": 13,
     "forks": 3,
     "pushed_at": "2026-12-01T19:41:57Z",
     "last_commit_at": "2026-12-01T19:41:54Z",
@@ -2339,7 +2339,7 @@
   "jacob-sabella/mpc-addin-remote": {
     "full_name": "jacob-sabella/mpc-addin-remote",
     "database_id": 1403287848,
-    "stars": 8,
+    "stars": 9,
     "forks": 3,
     "pushed_at": "2026-11-15T03:01:28Z",
     "last_commit_at": "2026-11-15T03:01:26Z",
@@ -2657,7 +2657,7 @@
   "jazzyrhythmer/mpc-sample-rhythmer-os": {
     "full_name": "jazzyrhythmer/mpc-sample-rhythmer-os",
     "database_id": 1457968069,
-    "stars": 23,
+    "stars": 24,
     "forks": 0,
     "pushed_at": "2026-12-02T11:41:51Z",
     "last_commit_at": "2026-12-02T11:40:55Z",
@@ -2978,12 +2978,12 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 98,
+    "stars": 99,
     "forks": 18,
     "pushed_at": "2026-12-03T20:52:41Z",
     "last_commit_at": "2026-12-03T20:47:18Z",
     "contributors": 4,
-    "open_issues": 25,
+    "open_issues": 33,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -3345,8 +3345,8 @@
     "database_id": 1383422545,
     "stars": 231,
     "forks": 126,
-    "pushed_at": "2026-12-03T21:28:48Z",
-    "last_commit_at": "2026-12-03T21:28:47Z",
+    "pushed_at": "2026-12-04T06:51:42Z",
+    "last_commit_at": "2026-12-04T06:51:41Z",
     "contributors": 101,
     "open_issues": 18,
     "license": null,
@@ -3358,6 +3358,15 @@
       "published_at": "2026-11-13T03:02:10Z"
     },
     "releases": [
+      {
+        "tag": "g2-stick-v2.3.1",
+        "name": "Plugin Manager stick for MPC OS 3.9.1 v2.3.1",
+        "prerelease": false,
+        "published_at": "2026-12-04T04:19:15Z",
+        "html_url": "https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v2.3.1",
+        "body": "**Plugin Manager 2.3.1**\n\nReplaces the withdrawn 2.3.0 stick.\n\n- **Full-drive fixes:** an update without enough space now stops before copying anything, and a failed one cleans up after itself.\n- **APPLY pressed while the list is refreshing** is no longer lost.\n- Everything new in Plugin Manager since 2.2.0: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-g2-v2.3.1\n\nThe stick itself has not been tried on hardware for this release.\n\n**This download: the USB stick for MPC OS 3.x up to 3.9.1 (MPC and Force).** Put the files on an empty USB stick, plug it in and confirm the prompt: it installs Plugin Manager 2.3.1 and restarts MPC. No SSH, no network. Not for MPC OS 3.10.1 (no stick prompt): use the folder zip. The Install page can write the stick: https://open-mpc.github.io/install.html\n\n",
+        "truncated": false
+      },
       {
         "tag": "g2-stick-v2.0.0",
         "name": "Plugin Manager stick for MPC OS 3.9.1 v2.0.0",
@@ -3375,15 +3384,6 @@
         "html_url": "https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v1.3.7",
         "body": "**The Plugin Manager stick for MPC OS 3.x up to 1.3.7 (MPC and Force).** Put these files on an empty USB stick, plug it in and confirm the prompt:\nit installs OpenMPC Plugin Manager 1.3.7 and restarts MPC. No SSH, no network. MPC OS 2.x is refused (the Plugin Manager needs 3.x).\n\nEasiest: the Install page writes the stick for you (https://open-mpc.github.io/install.html), or use the installer app.\nNot for MPC OS 1.3.7 (it has no stick prompt): there, use the Plugin Manager's folder zip.\n\n",
         "truncated": false
-      },
-      {
-        "tag": "g2-stick-v1.3.6",
-        "name": "Plugin Manager stick for MPC OS 3.9.1 v1.3.6",
-        "prerelease": false,
-        "published_at": "2026-11-19T06:18:33Z",
-        "html_url": "https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v1.3.6",
-        "body": "**The Plugin Manager stick for MPC OS 3.x up to 1.3.6 (MPC and Force).** Put these files on an empty USB stick, plug it in and confirm the prompt:\nit installs OpenMPC Plugin Manager 1.3.6 and restarts MPC. No SSH, no network. MPC OS 2.x is refused (the Plugin Manager needs 3.x).\n\nEasiest: the Install page writes the stick for you (https://open-mpc.github.io/install.html), or use the installer app.\nNot for MPC OS 1.3.6 (it has no stick prompt): there, use the Plugin Manager's folder zip.\n\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -3393,8 +3393,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-03T22:03:25Z",
-    "last_commit_at": "2026-12-03T22:03:23Z",
+    "pushed_at": "2026-12-04T07:28:05Z",
+    "last_commit_at": "2026-12-04T07:27:54Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -3732,7 +3732,7 @@
     "pushed_at": "2026-12-03T19:09:42Z",
     "last_commit_at": "2026-12-03T19:08:33Z",
     "contributors": 1,
-    "open_issues": 34,
+    "open_issues": 35,
     "license": null,
     "description": "SampQOL OS: a free SD-card mod for the Akai MPC Sample (firmware 1.3.0)",
     "default_branch": "main",
