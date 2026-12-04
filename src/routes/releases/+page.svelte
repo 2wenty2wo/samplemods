@@ -79,13 +79,15 @@
 	image={defaultShareImage(base)}
 />
 
-<section class="page-hero-band">
-	<div class="page-hero-inner">
-		<a class="back-link" href="{base}/">← All entries</a>
-		<div class="page-screen-box">
-			<p class="page-kicker">RELEASE FEED</p>
-			<h1 class="page-title">Latest Releases</h1>
-			<p class="page-lead">
+<section class="mpc-hero-band" aria-label="Release feed overview">
+	<div class="mpc-hero-inner is-narrow">
+		<div class="hero-crumb">
+			<a href="{base}/">← All projects</a>
+		</div>
+		<div class="mpc-hero-screen">
+			<p class="mpc-hero-kicker">RELEASE FEED</p>
+			<h1 class="mpc-hero-title">Latest Releases</h1>
+			<p class="mpc-hero-lead">
 				Newest firmware mods, apps, games and companion tool updates across the catalog,
 				ordered by release date.
 			</p>
@@ -140,7 +142,7 @@
 	</div>
 
 	{#if grouped.length === 0}
-		<div class="empty-state">
+		<div class="empty-state mpc-panel">
 			<p class="empty-title">No releases found in this section.</p>
 		</div>
 	{:else}
@@ -162,67 +164,6 @@
 </div>
 
 <style>
-	.page-hero-band {
-		background: var(--mpc-bezel-black);
-		color: var(--mpc-screen-text);
-		border-bottom: 4px solid var(--mpc-body-recess);
-		padding: 1.15rem 0 1.5rem;
-		margin-bottom: 1.5rem;
-	}
-
-	.page-hero-inner {
-		width: min(920px, 100% - 2rem);
-		margin-inline: auto;
-	}
-
-	.back-link {
-		display: inline-block;
-		margin-bottom: 0.75rem;
-		font-size: 0.76rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.09em;
-		color: var(--mpc-screen-cyan);
-		text-decoration: none;
-	}
-
-	.page-screen-box {
-		background: var(--mpc-screen-bg);
-		border: 2px solid #252934;
-		border-left: 4px solid var(--mpc-btn-orange);
-		border-radius: 8px;
-		padding: 1.25rem;
-	}
-
-	.page-kicker {
-		display: inline-block;
-		margin: 0 0 0.7rem;
-		padding: 0.2rem 0.6rem;
-		border-radius: 1px;
-		background: var(--mpc-screen-white);
-		color: #000;
-		font-family: var(--font-screen);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-	}
-
-	.page-title {
-		margin: 0 0 0.45rem;
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-variation-settings: 'wdth' 100, 'wght' 600;
-		font-size: clamp(1.4rem, 3vw, 2rem);
-		color: var(--mpc-screen-white);
-		letter-spacing: -0.01em;
-	}
-
-	.page-lead {
-		margin: 0;
-		color: var(--mpc-screen-text);
-		max-width: 65ch;
-	}
-
 	.page-rss {
 		margin: 0.75rem 0 0;
 		font-family: var(--font-mono);
@@ -359,9 +300,6 @@
 
 	.empty-state {
 		padding: 2rem 1.5rem;
-		background: var(--mpc-body-mid);
-		border: 2px dashed var(--mpc-body-recess);
-		border-radius: var(--radius);
 		text-align: center;
 	}
 
@@ -371,7 +309,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.page-hero-inner,
 		.releases-wrap {
 			width: calc(100% - 1.25rem);
 		}

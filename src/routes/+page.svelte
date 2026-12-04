@@ -210,8 +210,8 @@
 	/>
 
 	{#if filtered.length === 0}
-		<div class="empty-state">
-			<p class="empty-title">No entries match those filters.</p>
+		<div class="empty-state mpc-panel">
+			<p class="empty-title">No projects match those filters.</p>
 			<p class="empty-sub">Try clearing your search query or switching back to All sections.</p>
 		</div>
 	{:else}
@@ -232,9 +232,6 @@
 <style>
 .empty-state {
 		padding: 2.5rem 1.5rem;
-		background: var(--mpc-body-mid);
-		border: 2px dashed var(--mpc-body-recess);
-		border-radius: var(--radius);
 		text-align: center;
 	}
 

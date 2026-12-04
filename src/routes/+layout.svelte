@@ -143,7 +143,7 @@
 				</a>
 			</div>
 			<p class="footer-copy">
-				<a href="{base}/submit/">How to submit an entry</a> ·
+				<a href="{base}/submit/">How to submit a project</a> ·
 				<a href="{base}/about/">About this catalog</a> ·
 				<a href="{base}/catalog.json">Public JSON feed</a>
 			</p>

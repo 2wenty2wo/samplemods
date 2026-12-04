@@ -237,11 +237,11 @@ import { base } from '$app/paths';
 	}
 
 .breadcrumbs {
-		margin-bottom: 0.9rem;
-		font-size: 0.76rem;
+		margin-bottom: 0.65rem;
+		font-size: 0.74rem;
 		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: 0.09em;
+		letter-spacing: 0.08em;
 	}
 
 .breadcrumbs ol {
@@ -258,6 +258,7 @@ import { base } from '$app/paths';
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
+		min-block-size: var(--target-size, 24px);
 	}
 
 .breadcrumbs li + li::before {
@@ -272,6 +273,7 @@ import { base } from '$app/paths';
 
 .crumb-link:hover {
 		color: var(--mpc-screen-yellow);
+		text-decoration: underline;
 	}
 
 .crumb-current {

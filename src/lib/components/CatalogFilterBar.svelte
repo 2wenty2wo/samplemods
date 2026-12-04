@@ -100,13 +100,13 @@
 	});
 </script>
 
-<search class="filter-bar mpc-panel" aria-label="Filter and sort entries">
+<search class="filter-bar mpc-panel" aria-label="Filter and sort projects">
 	<div class="deck-top-row">
 		<div class="deck-top-head">
 			<span class="silk-label">SECTION</span>
 			<div class="results-inline">
 				<p class="results-count" role="status" aria-live="polite">
-					Showing <strong>{filteredCount}</strong> of {totalMods} entries
+					Showing <strong>{filteredCount}</strong> of {totalMods} projects
 					{#if section}
 						in <strong>{sectionLabel(section)}</strong>
 					{/if}

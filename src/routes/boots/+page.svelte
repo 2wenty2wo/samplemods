@@ -83,11 +83,17 @@
 	});
 </script>
 
-{#snippet entryThumb(entry, w, h)}
+{#snippet entryThumb(entry, w)}
 	{@const media = thumb(entry)}
-	<span class="entry-thumb" aria-hidden="true">
+	<span class="bezel-screen entry-thumb" style="width: {w}px; border-width: 1.5px" aria-hidden="true">
 		{#if media.src}
-			<img src={media.src} alt="" width={w} height={h} class:is-logo={media.kind === 'logo'} loading="lazy" />
+			<img
+				class="screen-img"
+				class:is-logo={media.kind === 'logo'}
+				src={media.src}
+				alt=""
+				loading="lazy"
+			/>
 		{:else}
 			<span class="entry-initials">{initials(entry.name)}</span>
 		{/if}
@@ -134,29 +140,33 @@
 
 <SeoHead {title} {description} url={absoluteUrl('/boots/', base)} image={defaultShareImage(base)} />
 
-<section class="page-hero-band">
-	<div class="page-hero-inner">
-		<a class="back-link" href="{base}/">← All entries</a>
-		<div class="page-screen-box">
-			<div class="hero-copy">
-				<p class="page-kicker">LAUNCHER COMPATIBILITY</p>
-				<h1 class="page-title">What boots what</h1>
-				<p class="page-lead">{description}</p>
+<section class="mpc-hero-band" aria-label="Launcher compatibility overview">
+	<div class="mpc-hero-inner">
+		<div class="hero-crumb">
+			<a href="{base}/">← All projects</a>
+		</div>
+		<div class="mpc-hero-screen">
+			<div class="mpc-hero-top">
+				<div class="hero-copy">
+					<p class="mpc-hero-kicker">LAUNCHER COMPATIBILITY</p>
+					<h1 class="mpc-hero-title">What boots what</h1>
+					<p class="mpc-hero-lead">{description}</p>
+				</div>
+				<dl class="mpc-hero-stats" aria-label="Matrix totals">
+					<div class="mpc-stat-box">
+						<dt>Projects</dt>
+						<dd class="stat-amber">{matrix.stats.entries}</dd>
+					</div>
+					<div class="mpc-stat-box">
+						<dt>Launchers</dt>
+						<dd class="stat-white">{matrix.stats.launchers}</dd>
+					</div>
+					<div class="mpc-stat-box">
+						<dt>Links</dt>
+						<dd class="stat-cyan">{matrix.stats.links}</dd>
+					</div>
+				</dl>
 			</div>
-			<dl class="hero-stats" aria-label="Matrix totals">
-				<div>
-					<dt>Entries</dt>
-					<dd class="stat-entries">{matrix.stats.entries}</dd>
-				</div>
-				<div>
-					<dt>Launchers</dt>
-					<dd>{matrix.stats.launchers}</dd>
-				</div>
-				<div>
-					<dt>Links</dt>
-					<dd class="stat-links">{matrix.stats.links}</dd>
-				</div>
-			</dl>
 		</div>
 	</div>
 </section>
@@ -178,7 +188,7 @@
 			<table class="boots-table">
 				<thead>
 					<tr>
-						<th scope="col" class="col-entry">Entry · {filtered.rows.length}</th>
+						<th scope="col" class="col-entry">Project · {filtered.rows.length}</th>
 						{#each matrix.columns as col (col.id)}
 							<th
 								scope="col"
@@ -202,7 +212,7 @@
 						<tr>
 							<th scope="row" class="row-entry">
 								<a href="{base}{row.path}" class="entry-link">
-									{@render entryThumb(row, 40, 30)}
+									{@render entryThumb(row, 40)}
 									<span class="entry-text">
 										<span class="entry-name">{row.name}</span>
 										<span class="chip chip-category" style="--pad-glow: {sectionGlow(row.section)}"
@@ -226,7 +236,7 @@
 			</table>
 		</div>
 		{#if !filtered.rows.length}
-			<p class="empty">No entries have an explicit {fw} compatibility record yet.</p>
+			<p class="empty">No projects have an explicit {fw} compatibility record yet.</p>
 		{/if}
 	</div>
 
@@ -234,7 +244,7 @@
 		{#each filtered.rows as row (row.id)}
 			<li class="mobile-card mpc-panel">
 				<a href="{base}{row.path}" class="entry-link mobile-head">
-					{@render entryThumb(row, 44, 33)}
+					{@render entryThumb(row, 44)}
 					<span class="entry-text">
 						<span class="entry-name">{row.name}</span>
 						<span class="chip chip-category" style="--pad-glow: {sectionGlow(row.section)}"
@@ -264,111 +274,17 @@
 		{/each}
 	</ul>
 	{#if !filtered.rows.length}
-		<p class="empty mobile-empty">No entries have an explicit {fw} compatibility record yet.</p>
+		<p class="empty mobile-empty">No projects have an explicit {fw} compatibility record yet.</p>
 	{/if}
 </div>
 
 <style>
-	.page-hero-band {
-		background: var(--mpc-bezel-black);
-		color: var(--mpc-screen-text);
-		border-bottom: 4px solid var(--mpc-body-recess);
-		padding: 1.15rem 0 1.5rem;
-		margin-bottom: 1.25rem;
-	}
-	.page-hero-inner {
-		width: min(1200px, 100% - 2rem);
-		margin-inline: auto;
-	}
-	.back-link {
-		display: inline-block;
-		margin-bottom: 0.75rem;
-		font-size: 0.76rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.09em;
-		color: var(--mpc-screen-cyan);
-		text-decoration: none;
-	}
-	.page-screen-box {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.25rem 1.75rem;
-		align-items: flex-end;
-		justify-content: space-between;
-		background: var(--mpc-screen-bg);
-		border: 2px solid #252934;
-		border-left: 4px solid var(--mpc-btn-blue-light);
-		border-radius: 8px;
-		padding: 1.25rem;
-	}
 	.hero-copy {
 		flex: 1 1 16rem;
 		min-width: 0;
 	}
-	.page-kicker {
-		display: inline-block;
-		margin: 0 0 0.7rem;
-		padding: 0.2rem 0.6rem;
-		border-radius: 1px;
-		background: var(--mpc-screen-white);
-		color: #000;
-		font-family: var(--font-screen);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-	}
-	.page-title {
-		margin: 0 0 0.45rem;
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-variation-settings: 'wdth' 100, 'wght' 600;
-		font-size: clamp(1.5rem, 3.2vw, 2.15rem);
-		color: var(--mpc-screen-white);
-		letter-spacing: -0.01em;
-	}
-	.page-lead {
-		margin: 0;
-		max-width: 54ch;
-		font-size: 0.95rem;
-	}
-	.hero-stats {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(4.5rem, auto));
-		gap: 0.55rem;
-		margin: 0;
-	}
-	.hero-stats > div {
-		background: #12141a;
-		border: 1px solid #2a2e38;
-		border-radius: 4px;
-		padding: 0.55rem 0.7rem;
-		min-width: 4.75rem;
-	}
-	.hero-stats dt {
-		margin: 0;
-		font-size: 0.62rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--mpc-screen-grey);
-	}
-	.hero-stats dd {
-		margin: 0.15rem 0 0;
-		font-family: var(--font-screen);
-		font-size: 1.35rem;
-		font-weight: 700;
-		line-height: 1;
-	}
-	.stat-entries {
-		color: var(--mpc-btn-orange);
-	}
-	.stat-links {
-		color: var(--mpc-screen-cyan);
-	}
 
 	.boots-wrap {
-		width: min(1200px, 100% - 2rem);
 		padding-bottom: 3rem;
 	}
 
@@ -467,29 +383,13 @@
 	}
 
 	.entry-thumb {
-		display: grid;
-		place-items: center;
-		width: 40px;
-		height: 30px;
-		overflow: hidden;
 		flex-shrink: 0;
 		border-radius: 3px;
-		background: var(--mpc-bezel-black);
-	}
-	.entry-thumb img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.entry-thumb img.is-logo {
-		object-fit: contain;
-		padding: 3px;
-		background: #111;
 	}
 	.entry-initials {
 		font-size: 0.65rem;
 		font-weight: 700;
-		color: var(--mpc-screen-text);
+		color: var(--mpc-screen-yellow);
 	}
 	.entry-link {
 		display: flex;
@@ -610,10 +510,6 @@
 	.mobile-head {
 		margin-bottom: 0.65rem;
 	}
-	.mobile-head .entry-thumb {
-		width: 44px;
-		height: 33px;
-	}
 	.mobile-grid {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -658,10 +554,6 @@
 		}
 		.mobile-empty {
 			display: block;
-		}
-		.hero-stats {
-			width: 100%;
-			grid-template-columns: repeat(3, 1fr);
 		}
 	}
 </style>

@@ -137,7 +137,7 @@ a:hover {
 	box-shadow: 0 0 0 2px var(--mpc-silkscreen);
 }
 
-:is(.site-topbar, .hero-band, .detail-hero-band, .page-hero-band) :focus-visible {
+:is(.site-topbar, .hero-band, .detail-hero-band, .page-hero-band, .mpc-hero-band) :focus-visible {
 	box-shadow: none;
 }
 
@@ -794,6 +794,148 @@ a:hover {
 	z-index: 2;
 }
 
+/* —— Shared Dark Bezel Hero Band, Back Link, Screen & Stat Tiles —— */
+.mpc-hero-band {
+	background: var(--mpc-bezel-black);
+	color: var(--mpc-screen-text);
+	border-bottom: 4px solid var(--mpc-body-recess);
+	padding: 1.05rem 0 1.45rem;
+	margin-bottom: 1.35rem;
+}
+
+.mpc-hero-inner {
+	width: min(1200px, 100% - 2rem);
+	margin-inline: auto;
+}
+
+.mpc-hero-inner.is-narrow {
+	width: min(920px, 100% - 2rem);
+}
+
+.hero-crumb {
+	margin-bottom: 0.65rem;
+}
+
+.hero-crumb a {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: var(--target-size, 24px);
+	font-family: var(--font-sans);
+	font-size: 0.74rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--mpc-screen-cyan);
+	text-decoration: none;
+}
+
+.hero-crumb a:hover {
+	color: var(--mpc-screen-yellow);
+	text-decoration: underline;
+}
+
+.mpc-hero-screen {
+	background: #000;
+	border: 1px solid #404048;
+	border-radius: 8px;
+	padding: 1.25rem 1.4rem;
+	box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.mpc-hero-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+}
+
+.mpc-hero-kicker {
+	display: inline-block;
+	margin: 0 0 0.5rem;
+	padding: 0.16rem 0.54rem;
+	border-radius: 1px;
+	background: var(--mpc-screen-white);
+	color: #000;
+	font-family: var(--font-screen);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.mpc-hero-title {
+	margin: 0 0 0.35rem;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 100, 'wght' 600;
+	font-size: clamp(1.45rem, 3vw, 2.05rem);
+	line-height: 1.12;
+	color: var(--mpc-screen-white);
+	letter-spacing: -0.01em;
+}
+
+.mpc-hero-lead {
+	margin: 0;
+	font-size: 0.94rem;
+	line-height: 1.5;
+	color: #d5d8e0;
+	max-width: 62ch;
+}
+
+.mpc-hero-stats {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+}
+
+.mpc-stat-box {
+	background: #181818;
+	border: 1px solid #404048;
+	border-radius: 2px;
+	padding: 0.44rem 0.74rem;
+	min-width: 90px;
+}
+
+.mpc-stat-box dt {
+	margin: 0 0 0.1rem;
+	font-family: var(--font-screen);
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--mpc-screen-grey);
+}
+
+.mpc-stat-box dd {
+	margin: 0;
+	font-family: var(--font-screen);
+	font-size: 1.02rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--mpc-screen-white);
+}
+
+.mpc-stat-box dd a {
+	color: inherit;
+}
+
+.mpc-stat-box .stat-amber {
+	color: var(--mpc-screen-amber);
+}
+
+.mpc-stat-box .stat-white {
+	color: var(--mpc-screen-white);
+}
+
+.mpc-stat-box .stat-cyan {
+	color: var(--mpc-screen-cyan);
+}
+
+.mpc-stat-box .stat-green {
+	color: var(--mpc-btn-green);
+}
+
 /* —— Shared Hybrid MPC Chassis Modules (.mpc-panel, .mpc-tray, .mpc-lcd) —— */
 .mpc-panel {
 	background: var(--mpc-body-mid);
@@ -1002,9 +1144,27 @@ a.hw-band-chip:hover {
 
 	.wrap,
 	.hw-band,
+	.mpc-hero-inner,
+	.mpc-hero-inner.is-narrow,
 	.site-topbar-inner,
 	.site-footer-inner {
 		width: calc(100% - 1.25rem);
+	}
+
+	.mpc-hero-screen {
+		padding: 0.95rem 1rem;
+	}
+
+	.mpc-hero-stats {
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.45rem;
+	}
+
+	.mpc-stat-box {
+		min-width: 0;
+		padding: 0.38rem 0.5rem;
 	}
 
 	.hw-band-inner {
