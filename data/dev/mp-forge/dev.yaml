@@ -12,4 +12,4 @@ install: desktop
 audience: [developer, musician]
 price: free
 source: open # GPL-3.0-or-later
-tags: [ai, audio-plugin, plugin-development]
+tags: [audio-plugin, plugin-development]
