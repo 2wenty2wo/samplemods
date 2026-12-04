@@ -19,5 +19,3 @@ audience: [musician]
 price: free
 source: open # MIT
 # SampQOL OS v0.5.0 README/CHANGELOG: "VST2 effect plugins (for example the free HS Effects of Henry Skillz) work as Knob FX and as insert effects" on firmware 1.4.
-compatible:
-  - sampqol-os
