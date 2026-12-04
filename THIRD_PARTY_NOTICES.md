@@ -1,7 +1,7 @@
 # Icons
 
-`GithubLogo`, `DiscordLogo`, `YoutubeLogo`, `RedditLogo`, `InstagramLogo` and
-`Globe` use the fill SVGs from [Phosphor Icons](https://github.com/phosphor-icons/core).
+`GithubLogo`, `DiscordLogo`, `YoutubeLogo`, `RedditLogo`, `InstagramLogo`,
+`Globe` and `DownloadIcon` use the fill SVGs from [Phosphor Icons](https://github.com/phosphor-icons/core).
 Source paths and Git blob hashes are recorded in each component.
 
 MIT License

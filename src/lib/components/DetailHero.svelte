@@ -1,6 +1,8 @@
 <script>
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-import { base } from '$app/paths';
+	import DownloadIcon from '$lib/DownloadIcon.svelte';
+	import GithubLogo from '$lib/GithubLogo.svelte';
+	import Globe from '$lib/Globe.svelte';
+	import { base } from '$app/paths';
 	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import {
@@ -171,7 +173,8 @@ import { base } from '$app/paths';
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							<span>View on GitHub&nbsp;<ExternalIcon /></span>
+							<GithubLogo />
+							<span>GitHub</span>
 						</a>
 					{:else if mod.website && siteHost}
 						<a
@@ -180,7 +183,8 @@ import { base } from '$app/paths';
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							<span>Get it on <span class="ext-keep">{siteHost}&nbsp;<ExternalIcon /></span></span>
+							<Globe />
+							<span>Get it on {siteHost}</span>
 						</a>
 					{/if}
 
@@ -192,6 +196,7 @@ import { base } from '$app/paths';
 								target="_blank"
 								rel="noopener noreferrer"
 							>
+								<DownloadIcon />
 								<span>{download.label}</span>
 							</a>
 						{/each}
@@ -202,6 +207,7 @@ import { base } from '$app/paths';
 							target="_blank"
 							rel="noopener noreferrer"
 						>
+							<DownloadIcon />
 							<span>Download latest release{latestRelease?.tag ? ` (${latestRelease.label ?? latestRelease.tag})` : ''}</span>
 						</a>
 					{/if}
@@ -213,7 +219,8 @@ import { base } from '$app/paths';
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							<span>Website&nbsp;<ExternalIcon /></span>
+							<Globe />
+							<span>Website</span>
 						</a>
 					{/if}
 				</div>
@@ -388,8 +395,11 @@ import { base } from '$app/paths';
 		padding-top: 0.25rem;
 	}
 
-.ext-keep {
-		white-space: nowrap;
+.hero-actions .hw-action-btn > :global(svg) {
+		width: 1.15em;
+		height: 1.15em;
+		margin-right: 0;
+		vertical-align: 0;
 	}
 
 @media (max-width: 720px) {
