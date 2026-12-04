@@ -104,9 +104,12 @@ export function scanEntry(entry, source, launchers) {
 			for (const evidence of relevant) {
 				// A requirement for another launcher is not this project's own minimum version.
 				if (launchers.some(launcher => launcher.id !== id && evidence.text.toLowerCase().includes(launcher.record.name.toLowerCase()))) continue;
-				const requirement = evidence.text.match(/\b(?:use|requires?|needs?|minimum|from|since)\s+v?(\d+\.\d+(?:\.[\w.-]+)?)\s*(?:\+|or later|and later|or newer|onwards)(?=\W|$)/i);
-				const newer = requirement?.[1];
-				if (!newer || newer === minimum || newer === build) continue;
+				const requirements = [...evidence.text.matchAll(/\b(?:use|requires?|needs?|minimum|from|since)\s+v?(\d+\.\d+(?:\.[\w.-]+)?)\s*(?:\+|or later|and later|or newer|onwards)(?=\W|$)/gi)];
+				// Do not bind one firmware's minimum to another clause.
+				if (new Set(evidence.text.match(/\b1\.[34](?:\.(?:\d+|x)){1,2}\b/g)).size > 1 || requirements.length !== 1) continue;
+				const requirement = requirements[0];
+				const newer = requirement[1];
+				if (newer === minimum || newer === build) continue;
 				add('minimum-version', build, evidence, match[0], `Review changing ${build} (v${minimum}+) to ${build} (v${newer}+) in firmware; retain the other builds.`, requirement[0], newer);
 				break;
 			}

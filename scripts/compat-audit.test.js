@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { audit, fetchSources, findIssue, launchersFor, readState, scanEntry, syncIssue } from './compat-audit.js';
 
 const entry = { id: 'demo', section: 'apps', record: { name: 'Demo', repo: 'maker/demo', firmware: '1.3.0.12, 1.4.0.8 (v1.0.4+)' } };
@@ -13,11 +15,16 @@ assert.deepEqual(flags.map(flag => flag.kind), ['launcher', 'minimum-version']);
 assert.match(flags[0].suggestion, /adding demo to compatible/);
 assert.match(flags[1].suggestion, /1\.4\.0\.8 \(v1\.0\.5\+\)/);
 assert.ok(flags.every(flag => flag.quote.length <= 200));
+assert.deepEqual(scanEntry({ ...entry, record: { ...entry.record, firmware: '1.4.0.8 (v1.0.5+)' } }, {
+	...source, readme: '# MPC Sample\n\nFor firmware 1.3.0.12 use 1.0.0 or later; for firmware 1.4.0.8 use 1.0.5 or later'
+}, launchers), [], 'multiple firmware clauses must not suggest a downgrade');
+assert.deepEqual(scanEntry(entry, { ...source, readme: 'MPC Sample firmware 1.4.0.8: use 1.0.5 or later; use 1.0.7 or later for the alternate package.' }, launchers), [], 'multiple requirements for one build are ambiguous');
 const listed = launchersFor([entry, { ...launcher, record: { ...launcher.record, compatible: ['demo'] } }]);
 assert.equal(scanEntry(entry, source, listed).filter(flag => flag.kind === 'launcher').length, 0);
 assert.equal(scanEntry(entry, source, launchersFor([entry, launcher], { loader: { entries: { demo: {} } } })).filter(flag => flag.kind === 'launcher').length, 0, 'generated compat rows count as site links');
 assert.match(scanEntry(entry, { ...source, readme: 'MPC Sample: SampleBoot is not supported.' }, listed)[0].suggestion, /removing demo/);
 assert.match(scanEntry(entry, { ...source, readme: 'MPC Sample: incompatible with SampleBoot.' }, listed)[0].suggestion, /removing demo/);
+assert.deepEqual(['unsupported', 'incompatible'].map(word => scanEntry(entry, { ...source, readme: `MPC Sample: SampleBoot is ${word}` }, listed)[0]?.kind), ['launcher', 'launcher']);
 assert.deepEqual(scanEntry(entry, { ...source, readme: 'MPC Sample: works with SampleBoot. Networking is unsupported.' }, listed), [], 'unrelated warnings do not negate a launcher claim');
 assert.deepEqual(scanEntry(entry, { ...source, readme: '# MPC Sample\n\nNothing about launchers.' }, listed), [], 'silence is not a reverse compatibility finding');
 assert.deepEqual(scanEntry(entry, { ...source, readme: '# MPC One\n\nInstall with SampleBoot.' }, launchers), []);
@@ -121,6 +128,41 @@ try {
 	assert.equal(live.demo.shared, true);
 	assert.equal(live.demo.releases[0].id, 7);
 	assert.deepEqual(live.sibling.releases, [], 'shared-repository release prefixes scope per-project release memory');
+	globalThis.fetch = async () => ({ ok: false, status: 503, json: async () => ({ message: 'unavailable' }) });
+	const warnings = [], warn = console.warn;
+	try {
+		console.warn = message => warnings.push(message);
+		assert.equal((await fetchSources([entry], 'test-token')).demo, null, 'a failed source stays unknown for state preservation');
+		assert.match(warnings[0], /503.*keeping previous audit state/);
+	} finally { console.warn = warn; }
+	globalThis.fetch = async () => ({ ok: false, status: 403, json: async () => ({ message: 'rate limited' }) });
+	await assert.rejects(fetchSources([entry], 'test-token'), /HTTP 403/, 'authentication/rate-limit failures abort the run');
 } finally { globalThis.fetch = originalFetch; }
+
+const fetchMock = `
+globalThis.fetch = async (url, options = {}) => {
+  const method = options.method || 'GET';
+  if (process.argv.includes('--dry-run') && method !== 'GET') throw new Error('Dry run tried to write');
+  const body = options.body && JSON.parse(options.body);
+  const status = url.includes('/labels/') ? 404 : 200;
+  const data = url.endsWith('/readme')
+    ? { encoding: 'base64', sha: 'cli-sha', content: Buffer.from('MPC Sample.').toString('base64') }
+    : method === 'POST' && url.endsWith('/issues') ? { number: 7, state: 'open', ...body } : [];
+  return { ok: status === 200, status, json: async () => data };
+};`;
+const runCli = (args = [], token = 'test-token') => spawnSync(process.execPath,
+	['--import', `data:text/javascript,${encodeURIComponent(fetchMock)}`, fileURLToPath(new URL('./compat-audit.js', import.meta.url)), ...args],
+	{ encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: token, GITHUB_REPOSITORY: '' } });
+const dryRun = runCli(['--dry-run']);
+assert.equal(dryRun.status, 0, dryRun.stderr);
+assert.match(dryRun.stdout, /No compatibility findings remain/);
+assert.ok(Object.keys(readState(dryRun.stdout).projects).length > 0, 'CLI dry run prints source memory');
+const sync = runCli();
+assert.equal(sync.status, 0, sync.stderr);
+assert.equal(sync.stdout, '');
+assert.match(sync.stderr, /0 findings/);
+const missingToken = runCli([], '');
+assert.equal(missingToken.status, 1);
+assert.match(missingToken.stderr, /GITHUB_TOKEN is required/);
 
 console.log('Compatibility audit checks passed: claims, qualifiers, source scope, incremental state, dismissals and single-issue lifecycle.');
