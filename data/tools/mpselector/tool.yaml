@@ -6,6 +6,8 @@ description: >-
 repo: fomoPhil/mpselector
 author: fomoPhil
 website: https://philwoolley.com/mpselector/
+watch_pages:
+  - https://philwoolley.com/mpselector/#tested
 tags:
   - boot-menu
   - launcher
