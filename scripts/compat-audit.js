@@ -181,6 +181,7 @@ export function audit(entries, sources, compat, previousBody = '', repository = 
 	state.dismissed = [...dismissed].sort();
 	const body = [
 		'Review maker statements against catalog YAML. Tick or remove an item to dismiss it permanently. Keep the hidden state marker.',
+		'Closing this issue dismisses every item still listed. Tick or delete items one at a time to dismiss only those.',
 		'Only explicit statements are reported; beta, experimental and historical claims still need review. New builds and missing repositories have separate alerts.',
 		'', ...visible, '', visible.length ? '' : 'No compatibility findings remain.',
 		'GitHub READMEs and public releases only. Non-GitHub pages are outside this audit; configured page watches run separately.',
