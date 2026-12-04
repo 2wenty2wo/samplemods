@@ -1,6 +1,5 @@
 <script>
 	import DownloadIcon from '$lib/DownloadIcon.svelte';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import GithubLogo from '$lib/GithubLogo.svelte';
 	import Globe from '$lib/Globe.svelte';
 	import { base } from '$app/paths';
@@ -175,7 +174,7 @@
 							rel="noopener noreferrer"
 						>
 							<GithubLogo />
-							<span>View on GitHub&nbsp;<ExternalIcon /></span>
+							<span>View on GitHub</span>
 						</a>
 					{:else if mod.website && siteHost}
 						<a
@@ -185,7 +184,7 @@
 							rel="noopener noreferrer"
 						>
 							<Globe />
-							<span>Get it on <span class="ext-keep">{siteHost}&nbsp;<ExternalIcon /></span></span>
+							<span>Get it on {siteHost}</span>
 						</a>
 					{/if}
 
@@ -221,7 +220,7 @@
 							rel="noopener noreferrer"
 						>
 							<Globe />
-							<span>Website&nbsp;<ExternalIcon /></span>
+							<span>Website</span>
 						</a>
 					{/if}
 				</div>
@@ -401,10 +400,6 @@
 		height: 1.15em;
 		margin-right: 0;
 		vertical-align: 0;
-	}
-
-.ext-keep {
-		white-space: nowrap;
 	}
 
 @media (max-width: 720px) {
