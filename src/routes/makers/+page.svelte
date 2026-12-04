@@ -84,7 +84,7 @@
 </section>
 
 <div class="wrap makers-content">
-	<search class="makers-controls" aria-label="Sort and filter makers">
+	<search class="makers-controls mpc-panel" aria-label="Sort and filter makers">
 		<div class="controls-left">
 			<span class="silk-label">Sort by</span>
 			<RockerSwitch bind:value={sortBy} options={sortOptions} ariaLabel="Sort makers" />
@@ -115,7 +115,7 @@
 		<ul class="makers-grid">
 			{#each visibleMakers as maker (maker.id)}
 				<li>
-					<a class="maker-row" href="{base}/maker/{maker.id}/">
+					<a class="maker-row mpc-panel" href="{base}/maker/{maker.id}/">
 						{#if maker.avatar}
 							<img
 								class="avatar"
@@ -159,7 +159,7 @@
 			{/each}
 		</ul>
 	{:else}
-		<div class="empty-box">
+		<div class="empty-box mpc-panel">
 			<p>No makers match "{query.trim()}".</p>
 			<button type="button" class="hw-btn" onclick={() => (query = '')}>Clear search</button>
 		</div>
@@ -293,10 +293,10 @@
 		color: var(--mpc-screen-cyan);
 	}
 
-	/* —— Quiet Controls Bar (Issue 1A) —— */
+	/* —— Makers Controls Bar (Hybrid MPC Chassis) —— */
 	.makers-content {
 		display: grid;
-		gap: 0.9rem;
+		gap: 1.1rem;
 	}
 
 	.makers-controls {
@@ -305,10 +305,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.65rem 1rem;
-		padding: 0.7rem 0.9rem;
-		background: #dcd8d3;
-		border: 1px solid #b8b3ac;
-		border-radius: var(--radius);
+		padding: 0.85rem 1rem;
 	}
 
 	.controls-left {
@@ -381,14 +378,14 @@
 		color: var(--mpc-silkscreen);
 	}
 
-	/* —— Makers Directory Grid (Quiet Hairline Cards) —— */
+	/* —— Makers Directory Grid (Hybrid MPC Chassis Rows) —— */
 	.makers-grid {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.65rem;
+		gap: 0.85rem;
 	}
 
 	.makers-grid > li {
@@ -399,10 +396,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.8rem;
-		padding: 0.72rem 0.85rem;
-		background: #efede9;
-		border: 1px solid #b8b3ac;
-		border-radius: 6px;
+		padding: 0.78rem 0.92rem;
 		text-decoration: none;
 		color: inherit;
 		height: 100%;
@@ -410,8 +404,8 @@
 	}
 
 	.maker-row:hover {
-		background: #f5f3ef;
-		border-color: #282b34;
+		background: color-mix(in srgb, var(--mpc-body-mid) 72%, var(--mpc-body-light));
+		border-color: var(--mpc-btn-orange);
 		text-decoration: none;
 	}
 
@@ -500,9 +494,6 @@
 	}
 
 	.empty-box {
-		background: #efede9;
-		border: 1px solid #b8b3ac;
-		border-radius: var(--radius);
 		padding: 1.4rem;
 		display: grid;
 		justify-items: start;

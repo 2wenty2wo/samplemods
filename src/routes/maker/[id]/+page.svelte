@@ -155,7 +155,7 @@
 	</section>
 
 	{#if maker.releases.length}
-		<section class="activity-panel" aria-labelledby="activity-heading">
+		<section class="activity-panel mpc-panel" aria-labelledby="activity-heading">
 			<div class="activity-head">
 				<h2 id="activity-heading" class="silk-heading activity-title">Release activity</h2>
 				<span class="activity-count"
@@ -168,7 +168,7 @@
 					Only current release metadata is available in this build.
 				{/if}
 			</p>
-			<ul id="maker-releases" class="activity-list">
+			<ul id="maker-releases" class="activity-list mpc-tray mpc-tray-list">
 				{#each activity as rel (rel.key)}
 					<li class="activity-row">
 						<ReleaseRow {rel} compact={true} />
@@ -363,7 +363,7 @@
 	/* —— Projects Section (Tactile EntryCard Grid) —— */
 	.maker-content {
 		display: grid;
-		gap: 1.85rem;
+		gap: 2.15rem;
 	}
 
 	.projects-bar {
@@ -423,7 +423,7 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
-		gap: 1.05rem;
+		gap: 1.25rem;
 		align-items: stretch;
 	}
 
@@ -432,14 +432,11 @@
 		min-width: 0;
 	}
 
-	/* —— Release Activity Panel (Issue 1A Quiet Chrome + Hairline Rows) —— */
+	/* —— Release Activity Panel (Hybrid MPC Chassis + Hairline Tray) —— */
 	.activity-panel {
-		background: #efede9;
-		border: 1px solid #b8b3ac;
-		border-radius: var(--radius);
-		padding: 1rem 1.15rem;
+		padding: 1.1rem 1.2rem;
 		display: grid;
-		gap: 0.65rem;
+		gap: 0.75rem;
 	}
 
 	.activity-head {
@@ -448,6 +445,8 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 0.4rem 1rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid rgb(27 28 32 / 0.14);
 	}
 
 	.activity-title {
@@ -468,32 +467,6 @@
 		font-size: 0.8rem;
 		line-height: 1.4;
 		color: var(--mpc-silkscreen-muted);
-	}
-
-	.activity-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		background: var(--mpc-body-light);
-		border: 1px solid #d4d0ca;
-		border-radius: 5px;
-		overflow: hidden;
-	}
-
-	.activity-row + .activity-row {
-		border-top: 1px solid #d7d3cd;
-	}
-
-	.activity-list :global(.release-row.is-compact) {
-		background: transparent;
-		border: none;
-		border-radius: 0;
-		box-shadow: none;
-		padding: 0.36rem 0.65rem;
-	}
-
-	.activity-list :global(.release-row.is-compact:hover) {
-		background: #efede9;
 	}
 
 	.activity-footer {

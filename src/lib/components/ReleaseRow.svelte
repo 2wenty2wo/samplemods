@@ -153,7 +153,7 @@
 		</a>
 	</article>
 {:else}
-	<article class="release-row" style="--pad-glow: {glow}">
+	<article class="release-row mpc-panel" style="--pad-glow: {glow}">
 		<div class="release-row-main">
 			<a class="release-thumb-link" href="{base}{rel.entryPath}" aria-label={rel.entryName}>
 				<div class="bezel-screen release-bezel">
@@ -265,14 +265,8 @@
 <style>
 	.maker-byline { font-size: 0.75rem; }
 	.release-row {
-		background: var(--mpc-body-mid);
-		border: 2px solid #282b34;
 		border-left: 4px solid var(--pad-glow, var(--mpc-btn-orange));
-		border-radius: var(--radius);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 3px 0 #1b1d24;
-		padding: 0.8rem 1rem;
+		padding: 0.9rem 1.1rem;
 		display: grid;
 		gap: 0.65rem;
 	}
@@ -280,19 +274,16 @@
 	.release-row.is-compact {
 		width: 100%;
 		display: grid;
-		padding: 0.14rem 0.55rem;
+		padding: 0.36rem 0.62rem;
 		gap: 0;
-		background: var(--mpc-body-light);
-		/* Neutral edge — override .hw-band-chip coloured bottom border */
-		border: 1.5px solid #282b34;
-		border-radius: 5px;
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.65),
-			0 1.5px 0 #1b1d24;
+		background: transparent;
+		border: none;
+		border-radius: 0;
+		box-shadow: none;
 	}
 
 	.release-row.is-compact:hover {
-		background: #f2f0ec;
+		background: rgb(27 28 32 / 0.04);
 	}
 
 	.compact-grid {
@@ -482,9 +473,10 @@
 	}
 
 	.release-details {
-		background: #f4f2ef;
-		border: 1.5px solid #b8b4ad;
-		border-radius: 5px;
+		background: var(--mpc-body-light);
+		border: none;
+		border-top: 1px solid rgb(27 28 32 / 0.16);
+		border-radius: 4px;
 		overflow: hidden;
 		interpolate-size: allow-keywords;
 	}
@@ -506,8 +498,8 @@
 
 	.release-summary {
 		list-style: none;
-		padding: 0.45rem 0.8rem;
-		background: #e8e5e0;
+		padding: 0.48rem 0.8rem;
+		background: color-mix(in srgb, var(--mpc-body-mid) 45%, var(--mpc-body-light));
 		font-family: var(--font-sans);
 		font-size: 0.74rem;
 		font-weight: 700;
@@ -553,7 +545,7 @@
 	}
 
 	.release-details[open] .release-summary {
-		border-bottom: 1px solid #c9c5be;
+		border-bottom: 1px solid rgb(27 28 32 / 0.12);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -578,9 +570,10 @@
 	}
 
 	.release-notes-box {
-		padding: 0.85rem 1rem;
+		padding: 0.95rem 1.05rem;
 		max-height: 340px;
 		overflow-y: auto;
+		line-height: 1.6;
 	}
 
 	.release-notes-footer {
@@ -589,8 +582,8 @@
 		justify-content: flex-end;
 		gap: 0.4rem;
 		padding: 0.45rem 0.85rem;
-		background: #e6e2dc;
-		border-top: 1px solid #c9c5be;
+		background: color-mix(in srgb, var(--mpc-body-mid) 40%, var(--mpc-body-light));
+		border-top: 1px solid rgb(27 28 32 / 0.12);
 		font-family: var(--font-mono);
 		font-size: 0.74rem;
 	}

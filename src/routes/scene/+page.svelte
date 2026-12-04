@@ -213,7 +213,7 @@
 
 <div class="wrap scene-body">
 	<div class="scene-grid">
-		<section class="scene-panel" aria-labelledby="growth-heading">
+		<section class="scene-panel mpc-panel" aria-labelledby="growth-heading">
 			<div class="scene-panel-head">
 				<h2 id="growth-heading" class="scene-panel-title">
 					{#if growthChart}
@@ -225,7 +225,7 @@
 				<p class="scene-panel-sub">Daily count · zero baseline</p>
 			</div>
 			{#if growthChart}
-				<div class="scene-chart-box">
+				<div class="scene-chart-box mpc-lcd">
 					<svg
 						viewBox="0 0 {growthChart.W} {growthChart.H}"
 						width="100%"
@@ -318,7 +318,7 @@
 			{/if}
 		</section>
 
-		<section class="scene-panel" aria-labelledby="weekly-heading">
+		<section class="scene-panel mpc-panel" aria-labelledby="weekly-heading">
 			<div class="scene-panel-head">
 				<h2 id="weekly-heading" class="scene-panel-title">Releases per Week</h2>
 				<p class="scene-panel-sub">
@@ -330,7 +330,7 @@
 				</p>
 			</div>
 			{#if weeklyChart}
-				<div class="scene-chart-box">
+				<div class="scene-chart-box mpc-lcd">
 					<svg
 						viewBox="0 0 {weeklyChart.W} {weeklyChart.H}"
 						width="100%"
@@ -395,7 +395,7 @@
 	</div>
 
 	<div class="scene-grid">
-		<section class="scene-panel" aria-labelledby="sections-heading">
+		<section class="scene-panel mpc-panel" aria-labelledby="sections-heading">
 			<div class="scene-panel-head">
 				<h2 id="sections-heading" class="scene-panel-title">Entries by Section</h2>
 				<p class="scene-panel-sub">
@@ -418,7 +418,7 @@
 			</div>
 		</section>
 
-		<section class="scene-panel" aria-labelledby="firmware-heading">
+		<section class="scene-panel mpc-panel" aria-labelledby="firmware-heading">
 			<div class="scene-panel-head">
 				<h2 id="firmware-heading" class="scene-panel-title">Declared Firmware Split</h2>
 				<p class="scene-panel-sub">Author declarations, not test pass rates</p>
@@ -453,14 +453,14 @@
 	</div>
 
 	<div class="scene-grid">
-		<section class="scene-panel" aria-labelledby="hubs-heading">
+		<section class="scene-panel mpc-panel" aria-labelledby="hubs-heading">
 			<div class="scene-panel-head">
 				<h2 id="hubs-heading" class="scene-panel-title">Top Ecosystem Hubs</h2>
 				<p class="scene-panel-sub">
 					Typed incoming links ({scene.totals.entry_relationships} total)
 				</p>
 			</div>
-			<ul class="rank-list">
+			<ul class="rank-list mpc-tray mpc-tray-list">
 				{#each topHubs as hub (hub.id)}
 					{@const src = thumbUrl(hub.screenshot)}
 					<li>
@@ -493,12 +493,12 @@
 			</p>
 		</section>
 
-		<section class="scene-panel" aria-labelledby="makers-heading">
+		<section class="scene-panel mpc-panel" aria-labelledby="makers-heading">
 			<div class="scene-panel-head">
 				<h2 id="makers-heading" class="scene-panel-title">Most Active Makers</h2>
 				<p class="scene-panel-sub">Canonical tracked GitHub releases</p>
 			</div>
-			<ul class="rank-list">
+			<ul class="rank-list mpc-tray mpc-tray-list">
 				{#each activeMakers as maker (maker.id)}
 					<li>
 						<a class="rank-row" href="{base}/maker/{maker.id}/">
@@ -538,7 +538,7 @@
 		</section>
 	</div>
 
-	<section class="scene-panel footnote-panel" aria-labelledby="footnote-heading">
+	<section class="scene-panel mpc-panel footnote-panel" aria-labelledby="footnote-heading">
 		<div class="scene-panel-head">
 			<h2 id="footnote-heading" class="scene-panel-title">Non-GitHub Entries &amp; Data Notes</h2>
 			<p class="scene-panel-sub">
@@ -557,11 +557,11 @@
 		</p>
 
 		{#if nonGithubRecords.length}
-			<details class="ng-details">
+			<details class="ng-details mpc-tray">
 				<summary class="ng-summary">
 					Show all {nonGithubRecords.length} non-GitHub entries
 				</summary>
-				<ul class="ng-list">
+				<ul class="ng-list mpc-tray-list">
 					{#each nonGithubRecords as rec (rec.id)}
 						<li class="ng-row">
 							<div class="ng-left">
@@ -674,10 +674,13 @@
 		align-items: center;
 		min-block-size: var(--target-size, 24px);
 		padding: 0.34rem 0.7rem;
-		background: #141720;
+		background: #232630;
 		color: var(--mpc-screen-cyan);
-		border: 1px solid #353b4c;
+		border: 1.5px solid #404656;
 		border-radius: 5px;
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.14),
+			0 2px 0 #050608;
 		font-family: var(--font-sans);
 		font-size: 0.78rem;
 		font-weight: 700;
@@ -755,25 +758,22 @@
 		color: #9ba3b4;
 	}
 
-	/* —— Main Dashboard Panels (Issue 1A Quiet Chrome) —— */
+	/* —— Main Dashboard Panels (Hybrid MPC Chassis) —— */
 	.scene-body {
 		display: grid;
-		gap: 1.15rem;
+		gap: 1.35rem;
 	}
 
 	.scene-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.15rem;
+		gap: 1.35rem;
 	}
 
 	.scene-panel {
-		background: #efede9;
-		border: 1px solid #b8b3ac;
-		border-radius: var(--radius);
-		padding: 1.05rem 1.15rem;
+		padding: 1.15rem 1.25rem;
 		display: grid;
-		gap: 0.75rem;
+		gap: 0.85rem;
 		align-content: start;
 		min-width: 0;
 	}
@@ -784,6 +784,8 @@
 		align-items: baseline;
 		gap: 0.4rem 0.75rem;
 		flex-wrap: wrap;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid rgb(27 28 32 / 0.14);
 	}
 
 	.scene-panel-title {
@@ -802,9 +804,6 @@
 	}
 
 	.scene-chart-box {
-		background: var(--mpc-screen-bg);
-		border: 1px solid #282b34;
-		border-radius: 6px;
 		padding: 0.85rem 0.9rem 0.7rem;
 	}
 
@@ -852,7 +851,8 @@
 	.hbar-track {
 		display: block;
 		height: 14px;
-		background: #dad6d0;
+		background: var(--mpc-body-light);
+		border: 1px solid rgb(27 28 32 / 0.14);
 		border-radius: 3px;
 		overflow: hidden;
 	}
@@ -878,7 +878,7 @@
 		height: 26px;
 		border-radius: 4px;
 		overflow: hidden;
-		border: 1px solid #282b34;
+		border: 1.5px solid #282b34;
 	}
 
 	.fw-legend {
@@ -896,7 +896,7 @@
 		padding: 0.32rem 0.52rem;
 		background: var(--mpc-body-light);
 		border-radius: 4px;
-		border: 1px solid #d4d0ca;
+		border: 1px solid rgb(27 28 32 / 0.14);
 	}
 
 	.fw-leg-label {
@@ -924,21 +924,7 @@
 		color: var(--mpc-silkscreen-muted);
 	}
 
-	/* —— Ranked Lists (Hubs & Active Makers, Hairline Divided) —— */
-	.rank-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		background: var(--mpc-body-light);
-		border: 1px solid #d4d0ca;
-		border-radius: 5px;
-		overflow: hidden;
-	}
-
-	.rank-list > li + li {
-		border-top: 1px solid #d7d3cd;
-	}
-
+	/* —— Ranked Lists (Hubs & Active Makers, Hairline Divided via .mpc-tray) —— */
 	.rank-row {
 		display: flex;
 		align-items: center;
@@ -1047,13 +1033,6 @@
 		color: var(--mpc-silkscreen);
 	}
 
-	.ng-details {
-		background: var(--mpc-body-light);
-		border: 1px solid #d4d0ca;
-		border-radius: 5px;
-		overflow: hidden;
-	}
-
 	.ng-summary {
 		padding: 0.55rem 0.75rem;
 		font-family: var(--font-sans);
@@ -1066,10 +1045,7 @@
 	}
 
 	.ng-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		border-top: 1px solid #d4d0ca;
+		border-top: 1px solid rgb(27 28 32 / 0.14);
 	}
 
 	.ng-row {
@@ -1080,10 +1056,6 @@
 		gap: 0.35rem 0.85rem;
 		padding: 0.48rem 0.75rem;
 		font-size: 0.8rem;
-	}
-
-	.ng-row + .ng-row {
-		border-top: 1px solid #d7d3cd;
 	}
 
 	.ng-left {
@@ -1158,7 +1130,7 @@
 		}
 
 		.scene-panel {
-			padding: 0.9rem 0.95rem;
+			padding: 0.95rem 1rem;
 		}
 
 		.hbar-row {

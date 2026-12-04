@@ -45,7 +45,7 @@
 		color: var(--mpc-screen-text);
 		border-bottom: 4px solid var(--mpc-body-recess);
 		padding: 1.35rem 0 1.6rem;
-		margin-bottom: 1.5rem;
+		margin-bottom: 1.25rem;
 	}
 
 .hero-inner {
@@ -160,7 +160,7 @@
 
 .hero-band {
 			padding: 0.75rem 0 0.95rem;
-			margin-bottom: 0.95rem;
+			margin-bottom: 0.9rem;
 		}
 
 .hero-screen {

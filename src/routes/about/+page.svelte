@@ -27,7 +27,7 @@
 </section>
 
 <div class="wrap info-grid">
-	<article class="info-card">
+	<article class="info-card mpc-panel">
 		<h2>Unofficial, Independent &amp; At Your Own Risk</h2>
 		<p>
 			<strong>{SITE_NAME}</strong> is an independent community archive. It is not affiliated with,
@@ -54,7 +54,7 @@
 		</p>
 	</article>
 
-	<article class="info-card">
+	<article class="info-card mpc-panel">
 		<h2>Catalog Data &amp; Public JSON API</h2>
 		<p>
 			The catalog currently indexes <strong>{mods.length} entries</strong> maintained in YAML files
@@ -73,7 +73,7 @@
 		</div>
 	</article>
 
-	<article class="info-card">
+	<article class="info-card mpc-panel">
 		<h2>Project Makers &amp; Takedown / Edit Requests</h2>
 		<p>
 			Made one of these projects? Want your listing, description or images changed or removed? Prefer
@@ -166,20 +166,14 @@
 	.info-grid {
 		width: min(920px, 100% - 2rem);
 		display: grid;
-		gap: 1.15rem;
+		gap: 1.35rem;
 	}
 
 	.info-card {
-		background: var(--mpc-body-mid);
-		border: 2px solid #282b34;
 		border-top: 4px solid var(--mpc-btn-blue-light);
-		border-radius: var(--radius);
 		padding: 1.25rem;
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 4px 0 #1b1d24;
 		display: grid;
-		gap: 0.6rem;
+		gap: 0.65rem;
 	}
 
 	.info-card h2 {

@@ -239,7 +239,7 @@
 </script>
 
 {#if showEcosystem || groups.length}
-	<div class="related-stack" class:hydrated>
+	<div class="related-stack mpc-panel" class:hydrated>
 		{#if showEcosystem && ecosystemLine}
 			<section class="detail-section ecosystem-summary" aria-label="Ecosystem">
 				<h2 class="silk-heading">Ecosystem</h2>
@@ -262,7 +262,7 @@
 						<a href="{base}/boots/">See the full launcher matrix →</a>
 					</p>
 				{/if}
-				<ul class="related-row-list">
+				<ul class="related-row-list mpc-tray mpc-tray-list">
 					{#each group.ids as id, index}
 						{@const rel = byId[id]}
 						{@const row = group.withCompat ? compatRows?.[id] : null}
@@ -344,16 +344,17 @@
 <style>
 	.related-stack {
 		display: grid;
-		gap: 0.85rem;
+		gap: 0.95rem;
+		padding: 0.95rem 1rem;
 	}
 
 	.ecosystem-card {
 		display: grid;
 		gap: 0.28rem;
-		padding: 0.72rem 0.85rem;
-		background: color-mix(in srgb, var(--mpc-body-mid) 55%, var(--mpc-body-light));
-		border: 1px solid var(--mpc-body-recess);
-		border-radius: 6px;
+		padding: 0.65rem 0.8rem;
+		background: var(--mpc-body-light);
+		border-left: 3px solid var(--pad-glow, var(--mpc-btn-orange));
+		border-radius: 4px;
 	}
 
 	.ecosystem-line {
@@ -365,21 +366,7 @@
 	}
 
 	.related-group {
-		gap: 0.55rem;
-	}
-
-	.related-row-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		border: 1px solid var(--mpc-body-recess);
-		border-radius: 6px;
-		background: color-mix(in srgb, var(--mpc-body-mid) 35%, var(--mpc-body-light));
-		overflow: hidden;
-	}
-
-	.related-row-item + .related-row-item {
-		border-top: 1px solid var(--mpc-body-recess);
+		gap: 0.45rem;
 	}
 
 	/* Cap only after JS hydration so no-JS / SSR keeps every row visible. */
@@ -392,7 +379,7 @@
 		align-items: center;
 		gap: 0.55rem;
 		min-width: 0;
-		padding: 0.42rem 0.55rem;
+		padding: 0.44rem 0.6rem;
 		text-decoration: none;
 		color: inherit;
 	}
@@ -403,7 +390,7 @@
 
 	@media (hover: hover) and (pointer: fine) {
 		a.related-row:hover {
-			background: color-mix(in srgb, var(--mpc-body-mid) 55%, var(--mpc-body-light));
+			background: rgb(27 28 32 / 0.04);
 		}
 	}
 

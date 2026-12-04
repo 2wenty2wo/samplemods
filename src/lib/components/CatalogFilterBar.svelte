@@ -100,7 +100,7 @@
 	});
 </script>
 
-<search class="filter-bar" aria-label="Filter and sort entries">
+<search class="filter-bar mpc-panel" aria-label="Filter and sort entries">
 	<div class="deck-top-row">
 		<div class="deck-top-head">
 			<span class="silk-label">SECTION</span>
@@ -226,15 +226,9 @@
 <style>
 .filter-bar {
 		display: grid;
-		gap: 0.75rem;
-		padding: 0.85rem 1rem;
-		background: var(--mpc-body-mid);
-		border: 1.5px solid #282b34;
-		border-radius: var(--radius);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 3px 0 #1b1d24;
-		margin-bottom: 1.05rem;
+		gap: 0.85rem;
+		padding: 0.92rem 1.08rem;
+		margin-bottom: 1.35rem;
 	}
 
 .deck-top-row {
@@ -316,26 +310,30 @@
 	}
 
 @media (max-width: 640px) {
-		/* Always stack so a longer summary can't wrap SECTION onto its own row. */
 		.deck-top-head {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.35rem;
+			flex-direction: row;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 0.25rem 0.5rem;
 		}
 
 		.results-inline {
-			flex-direction: column;
-			align-items: flex-start;
+			flex-direction: row;
+			align-items: baseline;
 			gap: 0.35rem;
-			width: 100%;
+			width: auto;
 			min-width: 0;
 		}
 
-		/* Reserve two lines so short vs long summaries don't jump the bar. */
 		.results-count {
-			min-block-size: calc(2 * 1lh);
+			min-block-size: 0;
+			line-height: 1.25;
 			max-width: 100%;
 			overflow-wrap: anywhere;
+		}
+
+		.reset-link.is-hidden {
+			display: none;
 		}
 	}
 
@@ -428,8 +426,8 @@
 		grid-template-columns: minmax(220px, 1fr) auto auto;
 		align-items: start;
 		gap: 0.75rem 0.85rem;
-		padding-top: 0.7rem;
-		border-top: 1px solid rgb(0 0 0 / 0.12);
+		padding-top: 0.75rem;
+		border-top: 1px solid rgb(27 28 32 / 0.14);
 	}
 
 .deck-field {
@@ -576,9 +574,9 @@
 
 @media (max-width: 640px) {
 		.filter-bar {
-			padding: 0.7rem 0.75rem;
+			padding: 0.8rem 0.85rem;
 			gap: 0.65rem;
-			margin-bottom: 0.85rem;
+			margin-bottom: 1.05rem;
 		}
 
 		.section-buttons {

@@ -21,7 +21,7 @@
 	{:else}<span class="unknown-date">Date unknown</span>{/if}
 {/snippet}
 
-<div class="release-history" class:hydrated class:is-expanded={expanded}>
+<div class="release-history mpc-panel" class:hydrated class:is-expanded={expanded}>
 	<div class="history-header">
 		<h3>{history.length} known releases</h3>
 		{#if hydrated}
@@ -31,7 +31,7 @@
 		{/if}
 	</div>
 	{#if timeline.points.length > 1}
-		<div class="history-axis">
+		<div class="history-axis mpc-lcd">
 			<svg viewBox="0 0 600 44" preserveAspectRatio="none" role="img"
 				aria-label="{timeline.points.length} dated releases from {formatCatalogDate(timeline.first.published_at)} to {formatCatalogDate(timeline.last.published_at)}">
 				<line class="axis-line" x1="8" y1="22" x2="592" y2="22" />
@@ -52,7 +52,7 @@
 		<p class="undated-note">{timeline.undated} {timeline.undated === 1 ? 'release has' : 'releases have'} no recorded publication date.</p>
 	{/if}
 	<!-- Keep every row in SSR and the DOM; collapse only after hydration. -->
-	<ul id={listId} class="history-list" aria-label="All known releases">
+	<ul id={listId} class="history-list mpc-tray mpc-tray-list" aria-label="All known releases">
 		{#each history as release (release.tag)}
 			<li class="history-row" data-history-tag={release.tag}>
 				{#if release.html_url && mod.status !== 'removed'}
@@ -64,11 +64,11 @@
 </div>
 
 <style>
-	.release-history { display: grid; gap: 0.9rem; max-width: 72ch; min-width: 0; margin-top: 0.35rem; padding: 1rem; border: 1px solid var(--mpc-body-recess); border-radius: var(--radius); background: color-mix(in srgb, var(--mpc-body-light) 75%, var(--mpc-screen-white)); }
-	.history-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+	.release-history { display: grid; gap: 0.85rem; max-width: 72ch; min-width: 0; margin-top: 0.55rem; padding: 1rem 1.15rem; border-left: 4px solid var(--pad-glow, var(--mpc-btn-orange)); }
+	.history-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem 0.75rem; }
 	h3 { margin: 0; font: 800 1rem var(--font-display); }
-	.history-toggle { font-size: 0.72rem; padding: 0.45rem 0.7rem; }
-	.history-axis { padding: 0.7rem; background: var(--mpc-screen-bg); border: 1px solid var(--mpc-btn-grey); border-radius: 5px; }
+	.history-toggle { font-size: 0.72rem; padding: 0.42rem 0.7rem; }
+	.history-axis { padding: 0.75rem 0.85rem 0.6rem; }
 	svg { display: block; width: 100%; height: 44px; }
 	.axis-line { stroke: var(--mpc-btn-grey); stroke-width: 1; }
 	.release-mark { stroke: var(--mpc-screen-cyan); stroke-width: 2; stroke-linecap: round; }
@@ -77,17 +77,18 @@
 	.axis-tag { display: block; }
 	.latest-label { text-align: right; color: var(--mpc-btn-orange); }
 	.undated-note { margin: 0; font-size: 0.75rem; color: var(--mpc-silkscreen-muted); }
-	.history-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--mpc-body-recess); border-radius: 5px; }
-	.history-row + .history-row { border-top: 1px solid var(--mpc-body-recess); }
-	.history-row a, .unlinked { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.7rem; padding: 0.6rem; color: var(--mpc-silkscreen); text-decoration: none; }
+	.history-row a, .unlinked { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.7rem; padding: 0.55rem 0.65rem; color: var(--mpc-silkscreen); text-decoration: none; }
+	.history-row a:hover { background: rgb(27 28 32 / 0.04); }
 	.history-row a:hover .history-name { text-decoration: underline; }
 	.history-identity { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
 	.history-tag { display: block; flex-shrink: 0; max-width: 50%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.history-name { min-width: 0; font: 700 0.82rem var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	time, .unknown-date { font: 0.68rem var(--font-mono); color: var(--mpc-silkscreen-muted); white-space: nowrap; }
 	.release-history.hydrated:not(.is-expanded) .history-list { display: none; }
-	@media (max-width: 480px) {
-		.release-history { padding: 0.75rem; }
+	@media (max-width: 520px) {
+		.release-history { padding: 0.85rem 0.9rem; }
+		h3 { font-size: 0.95rem; }
+		.history-toggle { padding: 0.36rem 0.62rem; }
 		.history-row a, .unlinked { gap: 0.45rem; }
 	}
 </style>

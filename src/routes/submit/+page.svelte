@@ -36,7 +36,7 @@
 </section>
 
 <div class="wrap info-grid">
-	<article class="info-card">
+	<article class="info-card mpc-panel">
 		<h2>Add a project</h2>
 		<p>Pick the section that fits, then GitHub opens a starter file for you to edit.</p>
 		<div class="section-picker">
@@ -59,7 +59,7 @@
 		</ol>
 	</article>
 
-	<article class="info-card">
+	<article class="info-card mpc-panel">
 		<h2>Fix a listing</h2>
 		<p>
 			Use <strong>Edit this entry on GitHub</strong> at the bottom of any
@@ -67,7 +67,7 @@
 		</p>
 	</article>
 
-	<details class="info-card details-card">
+	<details class="info-card mpc-panel details-card">
 		<summary><CaretIcon /><span>What goes in the file?</span></summary>
 		<div class="details-body">
 			<pre class="code-screen"><code>name: My Project
@@ -92,7 +92,7 @@ audience: [musician]
 		</div>
 	</details>
 
-	<details class="info-card details-card">
+	<details class="info-card mpc-panel details-card">
 		<summary><CaretIcon /><span>Prefer to work locally?</span></summary>
 		<div class="details-body">
 			<ol class="steps">
@@ -200,18 +200,12 @@ audience: [musician]
 	.info-grid {
 		width: min(920px, 100% - 2rem);
 		display: grid;
-		gap: 1.15rem;
+		gap: 1.35rem;
 	}
 
 	.info-card {
-		background: var(--mpc-body-mid);
-		border: 2px solid #282b34;
 		border-top: 4px solid var(--mpc-btn-orange);
-		border-radius: var(--radius);
 		padding: 1.25rem;
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 4px 0 #1b1d24;
 		display: grid;
 		gap: 0.7rem;
 	}

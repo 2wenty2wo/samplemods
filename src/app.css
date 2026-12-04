@@ -794,6 +794,42 @@ a:hover {
 	z-index: 2;
 }
 
+/* —— Shared Hybrid MPC Chassis Modules (.mpc-panel, .mpc-tray, .mpc-lcd) —— */
+.mpc-panel {
+	background: var(--mpc-body-mid);
+	border: 1.5px solid #282b34;
+	border-radius: var(--radius);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.52),
+		0 2px 0 #1b1d24;
+}
+
+.mpc-tray {
+	background: var(--mpc-body-light);
+	border: 1px solid rgb(27 28 32 / 0.16);
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.mpc-tray-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.mpc-tray-list > li + li {
+	border-top: 1px solid rgb(27 28 32 / 0.12);
+}
+
+.mpc-lcd {
+	background: var(--mpc-screen-bg);
+	border: 2px solid var(--mpc-bezel-black);
+	border-radius: 5px;
+	box-shadow:
+		inset 0 2px 6px rgb(0 0 0 / 0.85),
+		inset 0 0 0 1px #242834;
+}
+
 /* —— Shared Band Frame & Pill Chips (ContributorsBand & LatestReleasesStrip) —— */
 .hw-band {
 	width: min(1200px, 100% - 2rem);
@@ -802,16 +838,14 @@ a:hover {
 
 .hw-band-inner {
 	display: grid;
-	gap: 0.9rem;
-	padding: 1.05rem 1.25rem;
-	background: linear-gradient(180deg, #cac7c2 0%, var(--mpc-pad-card) 100%);
-	border: 2px solid #282b34;
+	gap: 0.75rem;
+	padding: 0.95rem 1.15rem;
+	background: var(--mpc-body-mid);
+	border: 1.5px solid #282b34;
 	border-radius: var(--radius);
 	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.55),
-		inset 0 -2px 0 rgb(0 0 0 / 0.1),
-		0 4px 0 #1b1d24,
-		0 6px 12px rgb(0 0 0 / 0.06);
+		inset 0 1px 0 rgb(255 255 255 / 0.52),
+		0 2px 0 #1b1d24;
 	min-width: 0;
 }
 
@@ -821,8 +855,8 @@ a:hover {
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.4rem 1rem;
-	padding-bottom: 0.65rem;
-	border-bottom: 1px solid rgb(0 0 0 / 0.12);
+	padding-bottom: 0.52rem;
+	border-bottom: 1px solid rgb(27 28 32 / 0.14);
 }
 
 .hw-band-title {

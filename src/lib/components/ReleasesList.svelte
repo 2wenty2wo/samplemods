@@ -18,7 +18,7 @@ import { hostnameOf } from '$lib/categories.js';
 		<h2 class="silk-heading">Recent releases</h2>
 		<ul class="release-list">
 			{#each releases as rel, i (rel.tag)}
-				<li class="release-card">
+				<li class="release-card mpc-panel">
 					<div class="release-header">
 						<div class="release-title-group">
 							{#if rel.html_url && mod.status !== 'removed'}
@@ -97,21 +97,15 @@ import { hostnameOf } from '$lib/categories.js';
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 0.85rem;
+		gap: 1rem;
 		max-width: 72ch;
 	}
 
 .release-card {
-		background: var(--mpc-body-mid);
-		border: 2px solid #282b34;
 		border-left: 4px solid var(--pad-glow, var(--mpc-btn-orange));
-		border-radius: var(--radius);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 3px 0 #1b1d24;
-		padding: 0.9rem 1.1rem;
+		padding: 0.95rem 1.15rem;
 		display: grid;
-		gap: 0.65rem;
+		gap: 0.7rem;
 	}
 
 .release-header {
@@ -154,9 +148,10 @@ import { hostnameOf } from '$lib/categories.js';
 	}
 
 .release-details {
-		background: #f4f2ef;
-		border: 1.5px solid #b8b4ad;
-		border-radius: 5px;
+		background: var(--mpc-body-light);
+		border: none;
+		border-top: 1px solid rgb(27 28 32 / 0.16);
+		border-radius: 4px;
 		overflow: hidden;
 		interpolate-size: allow-keywords;
 	}
@@ -178,8 +173,8 @@ import { hostnameOf } from '$lib/categories.js';
 
 .release-summary {
 		list-style: none;
-		padding: 0.5rem 0.85rem;
-		background: #e8e5e0;
+		padding: 0.48rem 0.8rem;
+		background: color-mix(in srgb, var(--mpc-body-mid) 45%, var(--mpc-body-light));
 		font-family: var(--font-sans);
 		font-size: 0.76rem;
 		font-weight: 700;
@@ -225,7 +220,7 @@ import { hostnameOf } from '$lib/categories.js';
 	}
 
 .release-details[open] .release-summary {
-		border-bottom: 1px solid #c9c5be;
+		border-bottom: 1px solid rgb(27 28 32 / 0.12);
 	}
 
 @media (prefers-reduced-motion: reduce) {
@@ -250,16 +245,17 @@ import { hostnameOf } from '$lib/categories.js';
 	}
 
 .release-notes-box {
-		padding: 0.9rem 1rem;
+		padding: 0.95rem 1.05rem;
 		max-height: 320px;
 		overflow-y: auto;
+		line-height: 1.6;
 	}
 
 .release-truncated-note {
 		margin: 0;
 		padding: 0.55rem 1rem;
-		background: #e6e2dc;
-		border-top: 1px solid #c9c5be;
+		background: color-mix(in srgb, var(--mpc-body-mid) 40%, var(--mpc-body-light));
+		border-top: 1px solid rgb(27 28 32 / 0.12);
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
 		font-weight: 600;
