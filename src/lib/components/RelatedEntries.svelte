@@ -86,8 +86,8 @@
 		if (derived.length) {
 			list.push({
 				key: 'derived',
-				heading: `OSes built on it (${derived.length})`,
-				showAllLabel: `Show all ${derived.length} OSes built on it`,
+				heading: `Projects built on it (${derived.length})`,
+				showAllLabel: `Show all ${derived.length} projects built on it`,
 				ids: derived,
 				withCompat: false
 			});
@@ -185,7 +185,9 @@
 			parts.push(`${pluginCount} plugin${pluginCount === 1 ? '' : 's'}`);
 		}
 		if (derivedCount) {
-			parts.push(`${derivedCount} OS${derivedCount === 1 ? '' : 'es'} built on it`);
+			parts.push(
+				`${derivedCount} project${derivedCount === 1 ? '' : 's'} built on it`
+			);
 		}
 		if (launcherCount) {
 			parts.push(`boots from ${launcherCount} launcher${launcherCount === 1 ? '' : 's'}`);
@@ -242,7 +244,6 @@
 			<section class="detail-section ecosystem-summary" aria-label="Ecosystem">
 				<h2 class="silk-heading">Ecosystem</h2>
 				<div class="ecosystem-card">
-					<p class="ecosystem-title">{mod.name} ecosystem</p>
 					<p class="ecosystem-line">{ecosystemLine}</p>
 				</div>
 			</section>
@@ -353,17 +354,6 @@
 		background: color-mix(in srgb, var(--mpc-body-mid) 55%, var(--mpc-body-light));
 		border: 1px solid var(--mpc-body-recess);
 		border-radius: 6px;
-	}
-
-	.ecosystem-title {
-		margin: 0;
-		font-family: var(--font-display);
-		font-weight: 800;
-		font-stretch: 110%;
-		font-variation-settings: 'wdth' 110, 'wght' 800;
-		font-size: 0.95rem;
-		line-height: 1.2;
-		color: var(--mpc-pad-text);
 	}
 
 	.ecosystem-line {
