@@ -1013,6 +1013,20 @@
       "note": "Screenshot of the official web app (1200×900)"
     }
   ],
+  "mpc-guitar": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.2.0",
+      "repo": "jbrisbin/mpc-guitar",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-cab.webp",
+      "source": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.2.0",
+      "repo": "jbrisbin/mpc-guitar",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "mpc-minimod": [
     {
       "file": "screenshots/01-autotrim.webp",
