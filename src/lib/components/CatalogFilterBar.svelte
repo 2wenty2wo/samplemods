@@ -1,5 +1,6 @@
 <script>
 	import SearchIcon from '$lib/SearchIcon.svelte';
+	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import {
 		SECTIONS,
 		sectionGlow,
@@ -43,19 +44,19 @@
 		onQueryInput?.(next);
 	}
 
-	/** @type {HTMLDivElement | null} */
-	let fwRockerEl = $state(null);
-	let fwPillX = $state(0);
-	let fwPillW = $state(0);
-	/** Pill measured and painted; button active fill hands off to the pill. */
-	let fwPillReady = $state(false);
-	/** Transitions enabled only after the first correct position (no load slide). */
-	let fwPillAnimate = $state(false);
-
-	const fwPillLit = $derived(firmwareFilterGlow(firmware));
 	const currentExplainer = $derived(section ? sectionExplainer(section) : '');
 	const currentExplainerAccent = $derived(section ? sectionGlow(section) : '');
 	const explainerOpen = $derived(Boolean(currentExplainer));
+
+	const firmwareOptions = $derived([
+		{ value: '', label: 'All', count: totalMods, lit: '#FF8A1E' },
+		...FIRMWARE_FILTERS.map((fw) => ({
+			value: fw,
+			label: firmwareFilterLabel(fw),
+			count: firmwareCounts[fw] ?? 0,
+			lit: firmwareFilterGlow(fw)
+		}))
+	]);
 
 	let displayedExplainer = $state('');
 	let displayedAccent = $state('');
@@ -97,56 +98,15 @@
 		}, 95);
 		return () => clearTimeout(explainerTimer);
 	});
-
-	function measureFwPill() {
-		const rocker = fwRockerEl;
-		if (!rocker) return;
-		const active = rocker.querySelector('.fw-rocker-btn[aria-pressed="true"]');
-		if (!(active instanceof HTMLElement)) return;
-		fwPillX = active.offsetLeft;
-		fwPillW = active.offsetWidth;
-	}
-
-	$effect(() => {
-		firmware;
-		filteredCount;
-		totalMods;
-		firmwareCounts;
-		const rocker = fwRockerEl;
-		if (!rocker) return;
-
-		const id = requestAnimationFrame(() => {
-			measureFwPill();
-			if (!fwPillReady) {
-				fwPillReady = true;
-				requestAnimationFrame(() => {
-					fwPillAnimate = true;
-				});
-			}
-		});
-		return () => cancelAnimationFrame(id);
-	});
-
-	$effect(() => {
-		const rocker = fwRockerEl;
-		if (!rocker || typeof ResizeObserver === 'undefined') return;
-
-		const ro = new ResizeObserver(() => measureFwPill());
-		ro.observe(rocker);
-		for (const btn of rocker.querySelectorAll('.fw-rocker-btn')) {
-			ro.observe(btn);
-		}
-		return () => ro.disconnect();
-	});
 </script>
 
-<search class="filter-bar" aria-label="Filter and sort entries">
+<search class="filter-bar mpc-panel" aria-label="Filter and sort projects">
 	<div class="deck-top-row">
 		<div class="deck-top-head">
 			<span class="silk-label">SECTION</span>
 			<div class="results-inline">
 				<p class="results-count" role="status" aria-live="polite">
-					Showing <strong>{filteredCount}</strong> of {totalMods} entries
+					Showing <strong>{filteredCount}</strong> of {totalMods} projects
 					{#if section}
 						in <strong>{sectionLabel(section)}</strong>
 					{/if}
@@ -228,7 +188,7 @@
 					type="search"
 					value={query}
 					oninput={(e) => setQuery(e.currentTarget.value)}
-					placeholder="Filter by name, description, tag, author, or firmware…"
+					placeholder="Filter by name, description, tag, maker, or firmware…"
 					autocomplete="off"
 					autocapitalize="off"
 					spellcheck="false"
@@ -244,41 +204,12 @@
 
 		<div class="deck-field fw-field">
 			<span class="silk-label">FIRMWARE</span>
-			<div
-				class="fw-rocker"
-				class:pill-ready={fwPillReady}
-				bind:this={fwRockerEl}
-				role="group"
-				aria-label="Firmware"
-			>
-				<span
-					class="fw-rocker-pill"
-					class:animate={fwPillAnimate}
-					style="--btn-lit: {fwPillLit}; transform: translateX({fwPillX}px); width: {fwPillW}px;"
-					aria-hidden="true"
-				></span>
-				<button
-					type="button"
-					class="fw-rocker-btn"
-					style="--btn-lit: #FF8A1E"
-					aria-pressed={firmware === ''}
-					onclick={() => selectFirmware('')}
-				>
-					<span>All</span> <span class="r-count">{totalMods}</span>
-				</button>
-				{#each FIRMWARE_FILTERS as fw}
-					<button
-						type="button"
-						class="fw-rocker-btn"
-						style="--btn-lit: {firmwareFilterGlow(fw)}"
-						aria-pressed={firmware === fw}
-						onclick={() => selectFirmware(fw)}
-					>
-						<span>{firmwareFilterLabel(fw)}</span>
-						<span class="r-count">{firmwareCounts[fw] ?? 0}</span>
-					</button>
-				{/each}
-			</div>
+			<RockerSwitch
+				ariaLabel="Firmware"
+				options={firmwareOptions}
+				value={firmware}
+				onChange={selectFirmware}
+			/>
 		</div>
 
 		<div class="deck-field sort-field">
@@ -295,15 +226,9 @@
 <style>
 .filter-bar {
 		display: grid;
-		gap: 0.75rem;
-		padding: 0.85rem 1rem;
-		background: var(--mpc-body-mid);
-		border: 1.5px solid #282b34;
-		border-radius: var(--radius);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 3px 0 #1b1d24;
-		margin-bottom: 1.05rem;
+		gap: 0.85rem;
+		padding: 0.92rem 1.08rem;
+		margin-bottom: 1.35rem;
 	}
 
 .deck-top-row {
@@ -385,26 +310,30 @@
 	}
 
 @media (max-width: 640px) {
-		/* Always stack so a longer summary can't wrap SECTION onto its own row. */
 		.deck-top-head {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.35rem;
+			flex-direction: row;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 0.25rem 0.5rem;
 		}
 
 		.results-inline {
-			flex-direction: column;
-			align-items: flex-start;
+			flex-direction: row;
+			align-items: baseline;
 			gap: 0.35rem;
-			width: 100%;
+			width: auto;
 			min-width: 0;
 		}
 
-		/* Reserve two lines so short vs long summaries don't jump the bar. */
 		.results-count {
-			min-block-size: calc(2 * 1lh);
+			min-block-size: 0;
+			line-height: 1.25;
 			max-width: 100%;
 			overflow-wrap: anywhere;
+		}
+
+		.reset-link.is-hidden {
+			display: none;
 		}
 	}
 
@@ -497,8 +426,8 @@
 		grid-template-columns: minmax(220px, 1fr) auto auto;
 		align-items: start;
 		gap: 0.75rem 0.85rem;
-		padding-top: 0.7rem;
-		border-top: 1px solid rgb(0 0 0 / 0.12);
+		padding-top: 0.75rem;
+		border-top: 1px solid rgb(27 28 32 / 0.14);
 	}
 
 .deck-field {
@@ -511,15 +440,6 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-	}
-
-.deck-search-wrap :global(.search-icon) {
-		position: absolute;
-		left: 0.68rem;
-		width: 14px;
-		height: 14px;
-		color: var(--mpc-screen-cyan);
-		pointer-events: none;
 	}
 
 .deck-search-wrap input[type='search'] {
@@ -573,52 +493,7 @@
 		inset: -8px -4px;
 	}
 
-/* Recessed Segmented Rocker for Firmware */
-.fw-rocker {
-		position: relative;
-		display: inline-flex;
-		align-items: stretch;
-		min-height: 36px;
-		background: #14161c;
-		padding: 3px;
-		border-radius: 5px;
-		border: 1.5px solid #282b34;
-		box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.75);
-		gap: 2px;
-	}
-
-.fw-rocker-pill {
-		position: absolute;
-		top: 3px;
-		bottom: 3px;
-		left: 0;
-		z-index: 0;
-		border-radius: 3px;
-		background-color: var(--btn-lit, var(--mpc-btn-orange));
-		box-shadow: 0 0 8px color-mix(in srgb, var(--btn-lit, var(--mpc-btn-orange)) 55%, transparent);
-		pointer-events: none;
-		opacity: 0;
-	}
-
-.fw-rocker.pill-ready .fw-rocker-pill {
-		opacity: 1;
-	}
-
-.fw-rocker-pill.animate {
-		transition:
-			transform 220ms var(--ease-out),
-			width 220ms var(--ease-out),
-			background-color 180ms var(--ease-out),
-			box-shadow 180ms var(--ease-out);
-	}
-
 @media (prefers-reduced-motion: reduce) {
-		.fw-rocker-pill.animate {
-			transition:
-				background-color 140ms ease,
-				box-shadow 140ms ease;
-		}
-
 		.explainer-wrap {
 			transition: opacity 140ms ease;
 		}
@@ -634,75 +509,6 @@
 		.reset-link {
 			transition: opacity 140ms ease;
 		}
-	}
-
-.fw-rocker-btn {
-		position: relative;
-		z-index: 1;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.3rem;
-		border: none;
-		background: transparent;
-		color: #c5cad6;
-		font-family: var(--font-sans);
-		font-size: 0.71rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		padding: 0.32rem 0.58rem;
-		border-radius: 3px;
-		cursor: pointer;
-		white-space: nowrap;
-		transition: background 100ms ease, color 140ms ease, box-shadow 100ms ease;
-	}
-
-@media (hover: hover) and (pointer: fine) {
-	.fw-rocker-btn:hover {
-		color: #ffffff;
-		background: rgb(255 255 255 / 0.06);
-	}
-}
-
-.fw-rocker-btn:focus-visible {
-		outline: 2px solid var(--mpc-focus-ring);
-		outline-offset: 1px;
-		box-shadow: none;
-	}
-
-.fw-rocker-btn .r-count {
-		font-family: var(--font-mono);
-		font-size: 0.64rem;
-		font-weight: 700;
-		line-height: 1;
-		opacity: 0.75;
-		padding: 0.1rem 0.28rem;
-		border-radius: 2px;
-		background: rgb(255 255 255 / 0.08);
-	}
-
-/* Static active fill until the sliding pill is measured (SSR / first paint). */
-.fw-rocker:not(.pill-ready) .fw-rocker-btn[aria-pressed='true'] {
-		background: var(--btn-lit, var(--mpc-btn-orange));
-		color: var(--mpc-pad-text);
-		box-shadow: 0 0 8px color-mix(in srgb, var(--btn-lit, var(--mpc-btn-orange)) 55%, transparent);
-	}
-
-.fw-rocker.pill-ready .fw-rocker-btn[aria-pressed='true'] {
-		background: transparent;
-		color: var(--mpc-pad-text);
-		box-shadow: none;
-	}
-
-.fw-rocker.pill-ready .fw-rocker-btn[aria-pressed='true']:hover {
-		background: transparent;
-	}
-
-.fw-rocker-btn[aria-pressed='true'] .r-count {
-		background: rgb(0 0 0 / 0.18);
-		color: var(--mpc-pad-text);
-		opacity: 0.95;
 	}
 
 .deck-sort-select {
@@ -750,7 +556,7 @@
 			grid-column: 1 / -1;
 		}
 
-		.fw-rocker {
+		.fw-field :global(.rocker) {
 			width: 100%;
 			display: grid;
 			grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -759,9 +565,9 @@
 
 @media (max-width: 640px) {
 		.filter-bar {
-			padding: 0.7rem 0.75rem;
+			padding: 0.8rem 0.85rem;
 			gap: 0.65rem;
-			margin-bottom: 0.85rem;
+			margin-bottom: 1.05rem;
 		}
 
 		.section-buttons {
@@ -795,20 +601,20 @@
 			padding-top: 0.6rem;
 		}
 
-		.fw-rocker {
+		.fw-field :global(.rocker) {
 			width: 100%;
 			display: grid;
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 
-		.fw-rocker-btn {
+		.fw-field :global(.rocker-btn) {
 			padding: 0.32rem 0.15rem;
 			font-size: 0.6rem;
 			letter-spacing: 0.02em;
 			gap: 0.18rem;
 		}
 
-		.fw-rocker-btn .r-count {
+		.fw-field :global(.rocker-btn .r-count) {
 			font-size: 0.56rem;
 			padding: 0.07rem 0.18rem;
 		}

@@ -66,7 +66,7 @@
 			mods.filter((m) => matchesFirmwareFilter(m, fw)).length
 		])
 	);
-	const totalAuthors = new Set(mods.map((m) => m.author)).size;
+	const totalMakers = new Set(mods.map((m) => m.author)).size;
 	const latestUpdateTimestamp = mods.reduce((max, m) => {
 		const t = m.pushed_at ? Date.parse(m.pushed_at) : 0;
 		return t > max ? t : max;
@@ -188,7 +188,7 @@
 
 <HomeHero
 	{totalMods}
-	{totalAuthors}
+	{totalMakers}
 	latestUpdateLabel={formatUpdated(latestUpdateTimestamp)}
 />
 
@@ -210,8 +210,8 @@
 	/>
 
 	{#if filtered.length === 0}
-		<div class="empty-state">
-			<p class="empty-title">No entries match those filters.</p>
+		<div class="empty-state mpc-panel">
+			<p class="empty-title">No projects match those filters.</p>
 			<p class="empty-sub">Try clearing your search query or switching back to All sections.</p>
 		</div>
 	{:else}
@@ -232,9 +232,6 @@
 <style>
 .empty-state {
 		padding: 2.5rem 1.5rem;
-		background: var(--mpc-body-mid);
-		border: 2px dashed var(--mpc-body-recess);
-		border-radius: var(--radius);
 		text-align: center;
 	}
 
@@ -256,7 +253,7 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
-		gap: 1.05rem;
+		gap: 1.25rem;
 		align-items: stretch;
 	}
 

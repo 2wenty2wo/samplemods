@@ -1,6 +1,7 @@
 <script>
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 import { base } from '$app/paths';
+	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import {
 		entryPath,
@@ -137,21 +138,7 @@ import { base } from '$app/paths';
 				<h1 class="detail-title">{mod.name}</h1>
 				<p class="detail-byline">
 					by
-					{#if mod.author_url}
-						<a href={mod.author_url} target="_blank" rel="noopener noreferrer">
-							{mod.author}
-						</a>
-					{:else if mod.repo}
-						<a
-							href="https://github.com/{mod.author}"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{mod.author}
-						</a>
-					{:else}
-						{mod.author}
-					{/if}
+					<a href="{base}{makerPath(mod.author)}">{mod.author}</a>
 					{#if mod.repo && mod.status !== 'removed'}
 						<span class="byline-sep">·</span>
 						<a
@@ -169,7 +156,7 @@ import { base } from '$app/paths';
 				{/if}
 				{#if mod.status === 'removed'}
 					<p class="detail-removed-note">
-						The author deleted the source repository. Details are as last captured.
+						The maker deleted the source repository. Details are as last captured.
 					</p>
 				{/if}
 				{#if mod.note}
@@ -250,11 +237,11 @@ import { base } from '$app/paths';
 	}
 
 .breadcrumbs {
-		margin-bottom: 0.9rem;
-		font-size: 0.76rem;
+		margin-bottom: 0.65rem;
+		font-size: 0.74rem;
 		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: 0.09em;
+		letter-spacing: 0.08em;
 	}
 
 .breadcrumbs ol {
@@ -271,6 +258,7 @@ import { base } from '$app/paths';
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
+		min-block-size: var(--target-size, 24px);
 	}
 
 .breadcrumbs li + li::before {
@@ -285,6 +273,7 @@ import { base } from '$app/paths';
 
 .crumb-link:hover {
 		color: var(--mpc-screen-yellow);
+		text-decoration: underline;
 	}
 
 .crumb-current {

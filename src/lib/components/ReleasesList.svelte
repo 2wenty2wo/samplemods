@@ -3,6 +3,7 @@
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 import { hostnameOf } from '$lib/categories.js';
 	import EntryProse from '$lib/components/EntryProse.svelte';
+	import ReleaseHistory from '$lib/components/ReleaseHistory.svelte';
 
 	/** @type {{
 	 *   mod: any,
@@ -12,12 +13,12 @@ import { hostnameOf } from '$lib/categories.js';
 	let { mod, releases, formatUpdated } = $props();
 </script>
 
-{#if releases.length}
+{#if releases.length || mod.release_history?.length}
 	<section id="releases" class="detail-section" aria-label="Recent releases">
 		<h2 class="silk-heading">Recent releases</h2>
 		<ul class="release-list">
 			{#each releases as rel, i (rel.tag)}
-				<li class="release-card">
+				<li class="release-card mpc-panel">
 					<div class="release-header">
 						<div class="release-title-group">
 							{#if rel.html_url && mod.status !== 'removed'}
@@ -82,6 +83,9 @@ import { hostnameOf } from '$lib/categories.js';
 				</li>
 			{/each}
 		</ul>
+		{#if (mod.release_history?.length ?? 0) > releases.length}
+			<ReleaseHistory {mod} history={mod.release_history} />
+		{/if}
 	</section>
 {/if}
 
@@ -93,21 +97,15 @@ import { hostnameOf } from '$lib/categories.js';
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 0.85rem;
+		gap: 1rem;
 		max-width: 72ch;
 	}
 
 .release-card {
-		background: var(--mpc-body-mid);
-		border: 2px solid #282b34;
 		border-left: 4px solid var(--pad-glow, var(--mpc-btn-orange));
-		border-radius: var(--radius);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 3px 0 #1b1d24;
-		padding: 0.9rem 1.1rem;
+		padding: 0.95rem 1.15rem;
 		display: grid;
-		gap: 0.65rem;
+		gap: 0.7rem;
 	}
 
 .release-header {
@@ -149,33 +147,10 @@ import { hostnameOf } from '$lib/categories.js';
 		color: var(--mpc-accent-red);
 	}
 
-.release-details {
-		background: #f4f2ef;
-		border: 1.5px solid #b8b4ad;
-		border-radius: 5px;
-		overflow: hidden;
-		interpolate-size: allow-keywords;
-	}
-
-.release-details::details-content {
-		block-size: 0;
-		overflow: clip;
-		opacity: 0;
-		transition:
-			block-size 200ms var(--ease-out),
-			opacity 180ms var(--ease-out),
-			content-visibility 200ms allow-discrete;
-	}
-
-.release-details[open]::details-content {
-		block-size: auto;
-		opacity: 1;
-	}
-
 .release-summary {
 		list-style: none;
-		padding: 0.5rem 0.85rem;
-		background: #e8e5e0;
+		padding: 0.48rem 0.8rem;
+		background: color-mix(in srgb, var(--mpc-body-mid) 45%, var(--mpc-body-light));
 		font-family: var(--font-sans);
 		font-size: 0.76rem;
 		font-weight: 700;
@@ -208,54 +183,22 @@ import { hostnameOf } from '$lib/categories.js';
 		gap: 0.4rem;
 	}
 
-.release-summary-label :global(.caret-icon) {
-		width: 0.85rem;
-		height: 0.85rem;
-		color: var(--mpc-accent-red);
-		flex-shrink: 0;
-		transition: transform 180ms var(--ease-out);
-	}
-
-.release-details[open] .release-summary-label :global(.caret-icon) {
-		transform: rotate(90deg);
-	}
-
 .release-details[open] .release-summary {
-		border-bottom: 1px solid #c9c5be;
-	}
-
-@media (prefers-reduced-motion: reduce) {
-	.release-details::details-content {
-		transition:
-			opacity 150ms ease,
-			content-visibility 0ms allow-discrete;
-	}
-
-	.release-summary-label :global(.caret-icon) {
-		transition: none;
-	}
-}
-
-.trunc-badge {
-		font-family: var(--font-mono);
-		font-size: 0.66rem;
-		padding: 0.1rem 0.38rem;
-		border-radius: 3px;
-		background: var(--mpc-screen-bg);
-		color: var(--mpc-screen-yellow);
+		border-bottom: 1px solid rgb(27 28 32 / 0.12);
 	}
 
 .release-notes-box {
-		padding: 0.9rem 1rem;
+		padding: 0.95rem 1.05rem;
 		max-height: 320px;
 		overflow-y: auto;
+		line-height: 1.6;
 	}
 
 .release-truncated-note {
 		margin: 0;
 		padding: 0.55rem 1rem;
-		background: #e6e2dc;
-		border-top: 1px solid #c9c5be;
+		background: color-mix(in srgb, var(--mpc-body-mid) 40%, var(--mpc-body-light));
+		border-top: 1px solid rgb(27 28 32 / 0.12);
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
 		font-weight: 600;

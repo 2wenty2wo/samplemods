@@ -1,5 +1,6 @@
 <script>
 import { base } from '$app/paths';
+	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import {
 		sectionGlow,
@@ -51,9 +52,8 @@ import { base } from '$app/paths';
 	);
 </script>
 
-<a
+<article
 	class="pad-card"
-	href="{base}{entryPath(mod)}"
 	style="--pad-glow: {sectionGlow(mod.section)}"
 	aria-labelledby="card-section-{mod.id} card-title-{mod.id}"
 	aria-describedby={hostByline ? `card-plugin-${mod.id}` : undefined}
@@ -110,7 +110,7 @@ import { base } from '$app/paths';
 	</div>
 
 	<div class="card-body">
-		<h2 id="card-title-{mod.id}" class="card-title">{mod.name}</h2>
+		<h2 id="card-title-{mod.id}" class="card-title"><a class="card-primary" href="{base}{entryPath(mod)}">{mod.name}</a></h2>
 		<p class="card-desc">{mod.description}</p>
 		{#if hostByline}
 			<p id="card-plugin-{mod.id}" class="card-desc plugin-support">{hostByline}</p>
@@ -118,7 +118,7 @@ import { base } from '$app/paths';
 	</div>
 
 	<div class="card-footer">
-		<span class="card-author">{mod.author}</span>
+		<a class="card-author" href="{base}{makerPath(mod.author)}">{mod.author}</a>
 		<div class="card-readout">
 			{#if mod.stars != null}
 				<span class="screen-badge stars">
@@ -132,9 +132,15 @@ import { base } from '$app/paths';
 			{/if}
 		</div>
 	</div>
-</a>
+</article>
 
 <style>
+.pad-card { position: relative; }
+.card-primary { color: inherit; text-decoration: none; }
+.card-primary::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card-primary:focus-visible { outline: none; }
+.card-primary:focus-visible::after { outline: 3px solid var(--mpc-focus-ring); outline-offset: 3px; }
+.card-author { position: relative; z-index: 1; }
 .card-screen {
 		width: 100%;
 	}

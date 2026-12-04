@@ -166,11 +166,12 @@ try {
 	assert.throws(() => readEntries(dataDir), /missing mod.yaml/);
 	fs.renameSync(path.join(dataDir, 'mods/host/app.yaml'), path.join(dataDir, 'mods/host/mod.yaml'));
 	fs.mkdirSync(path.join(fixture, 'scripts'));
-	for (const file of ['catalog.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js']) {
+	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
 	fs.copyFileSync(path.join(root, 'src/lib/release-label.js'), path.join(fixture, 'src/lib/release-label.js'));
+	for (const file of ['makers.js', 'categories.js']) fs.copyFileSync(path.join(root, 'src/lib', file), path.join(fixture, 'src/lib', file));
 	fs.copyFileSync(path.join(root, 'src/lib/latest-releases-strip.js'), path.join(fixture, 'src/lib/latest-releases-strip.js'));
 	fs.mkdirSync(path.join(fixture, 'schema'));
 	fs.copyFileSync(path.join(root, 'schema/mod.yaml'), path.join(fixture, 'schema/mod.yaml'));
@@ -186,6 +187,12 @@ try {
 	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\n');
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [legacy-boot]\n');
 	assert.equal(validate().status, 0, 'requires must resolve across sections');
+	write('makers/owner.yaml', 'links:\n  discord: not-a-url\n');
+	const invalidMaker = validate();
+	assert.equal(invalidMaker.status, 1, 'invalid maker profiles must fail catalog validation');
+	assert.match(invalidMaker.stderr, /data\/makers\/owner\.yaml:.*"instancePath":"\/links\/discord"/);
+	fs.unlinkSync(path.join(dataDir, 'makers/owner.yaml'));
+	fs.rmdirSync(path.join(dataDir, 'makers'));
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [host]\n');
 	assert.match(validate().stderr, /redirect_from "host" collides with an existing entry id/);
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [other-boot]\n');
@@ -308,6 +315,8 @@ try {
 	assert.equal(external.contributors, null);
 	assert.deepEqual(external.latest_release, { tag: '0.15.2', published_at: '2026-11-07', html_url: 'https://example.com/project', label: '0.15.2' });
 	const details = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
+	assert.equal(details.external.release_history.length, 1, 'non-GitHub entries expose cached release history');
+	assert.equal(details.player.release_history[0].tag, 'v1', 'current releases remain available without git history');
 	assert.match(details.external.readme_html, /<h2>Local About<\/h2>/);
 	assert.match(details.external.readme_html, /https:\/\/example.com\/guide.pdf/);
 	assert.doesNotMatch(details.external.readme_html, /script|iframe|unsafe|Stale GitHub/);
@@ -322,7 +331,7 @@ try {
 	assert.doesNotMatch(details.player.releases[0].body_html, /iframe|unsafe/);
 	for (const catalogPath of ['src/lib/data.json', 'static/catalog.json']) {
 		const text = fs.readFileSync(path.join(fixture, catalogPath), 'utf8');
-		assert.doesNotMatch(text, /readme_html|body_html|"releases"|readme_from_repo/, 'detail content must stay out of the public catalog and homepage import');
+		assert.doesNotMatch(text, /readme_html|body_html|"releases"|release_history|readme_from_repo/, 'detail content must stay out of the public catalog and homepage import');
 	}
 	fs.copyFileSync(path.join(root, 'src/lib/categories.js'), path.join(fixture, 'src/lib/categories.js'));
 	const route = fs.readFileSync(path.join(root, 'src/routes/[section]/[id]/+page.server.js'), 'utf8')
@@ -398,7 +407,10 @@ try {
 	const page = load({ params: { section: 'app', id: 'player' } });
 	assert.equal(page.mod.readme_html, details.player.readme_html);
 	assert.deepEqual(page.mods.map((entry) => entry.id), ['host']);
-	assert.deepEqual(Object.keys(page.mods[0]).sort(), ['id', 'logo', 'name', 'screenshots', 'section', 'status']);
+	assert.deepEqual(
+		Object.keys(page.mods[0]).sort(),
+		['id', 'logo', 'name', 'screenshots', 'section', 'status', 'tags']
+	);
 	assert.deepEqual(load({ params: { section: 'mod', id: 'player' } }), { id: 'player', redirectTo: '/app/player/' });
 	assert.throws(() => load({ params: { section: 'game', id: 'player' } }), (error) => error.status === 404);
 	assert.deepEqual(load({ params: { section: 'plugin', id: 'tube' } }), {

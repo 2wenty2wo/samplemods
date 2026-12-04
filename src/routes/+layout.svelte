@@ -4,6 +4,7 @@
 	import { SITE_NAME } from '$lib/site.js';
 	import catalogMeta from '$lib/catalog-meta.json';
 	import LogoMark from '$lib/LogoMark.svelte';
+	import GithubLogo from '$lib/GithubLogo.svelte';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import WarningIcon from '$lib/WarningIcon.svelte';
 	import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
@@ -79,15 +80,18 @@
 
 		<nav class="site-nav" aria-label="Primary">
 			<a class="nav-link" href="{base}/releases/" aria-current={navCurrent('/releases')}>Releases</a>
+			<a class="nav-link" href="{base}/scene/" aria-current={navCurrent('/scene')}>Scene</a>
 			<a class="nav-link" href="{base}/submit/" aria-current={navCurrent('/submit')}>Submit</a>
 			<a class="nav-link" href="{base}/about/" aria-current={navCurrent('/about')}>About</a>
 			<a
-				class="nav-btn-blue"
+				class="nav-github"
 				href="https://github.com/2wenty2wo/samplemods"
 				target="_blank"
 				rel="noopener noreferrer"
+				aria-label="GitHub"
+				title="GitHub"
 			>
-				GitHub
+				<GithubLogo />
 			</a>
 		</nav>
 	</div>
@@ -142,7 +146,7 @@
 				</a>
 			</div>
 			<p class="footer-copy">
-				<a href="{base}/submit/">How to submit an entry</a> ·
+				<a href="{base}/submit/">How to submit a project</a> ·
 				<a href="{base}/about/">About this catalog</a> ·
 				<a href="{base}/catalog.json">Public JSON feed</a>
 			</p>

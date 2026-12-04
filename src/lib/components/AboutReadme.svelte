@@ -141,12 +141,12 @@
 .readme-card {
 		background: #f4f2ef;
 		color: #1c1e24;
-		border: 2px solid #282b34;
+		border: 1.5px solid #282b34;
 		border-top: 4px solid var(--pad-glow, var(--mpc-btn-orange));
 		border-radius: var(--radius);
 		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.8),
-			0 4px 0 #1b1d24;
+			inset 0 1px 0 rgb(255 255 255 / 0.55),
+			0 2px 0 #1b1d24;
 		overflow: hidden;
 		max-width: 72ch;
 		width: 100%;
@@ -230,7 +230,7 @@
 .readme-footer {
 		padding: 0.65rem 1.5rem;
 		background: var(--mpc-body-mid);
-		border-top: 1px solid var(--mpc-body-recess);
+		border-top: 1px solid rgb(27 28 32 / 0.14);
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
 		display: flex;

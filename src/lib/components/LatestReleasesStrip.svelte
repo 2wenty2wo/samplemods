@@ -1,76 +1,124 @@
 <script>
 	import { base } from '$app/paths';
 	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
+	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import RssIcon from '$lib/RssIcon.svelte';
 
 	/** @type {{ releases: any[], newEntries?: any[] }} */
 	let { releases, newEntries = [] } = $props();
+
+	const hasBoth = $derived(releases.length > 0 && newEntries.length > 0);
+	/** @type {'releases' | 'new'} */
+	let mobileTab = $state('releases');
+	let hydrated = $state(false);
+
+	const mobileTabOptions = $derived([
+		{
+			value: 'releases',
+			label: 'Latest releases',
+			count: releases.length,
+			lit: 'var(--mpc-btn-orange)'
+		},
+		{
+			value: 'new',
+			label: 'New in catalog',
+			count: newEntries.length,
+			lit: 'var(--mpc-btn-green)'
+		}
+	]);
+
+	$effect(() => {
+		hydrated = true;
+	});
 </script>
 
 {#if releases.length || newEntries.length}
-	<div class="hw-band top-strips-grid" class:is-paired={releases.length > 0 && newEntries.length > 0}>
-		{#if releases.length}
-			<section
-				class="strip-panel latest-releases-band"
-				style="--band-led: var(--mpc-btn-orange)"
-				aria-label="Latest releases"
-			>
-				<div class="hw-band-inner">
-					<div class="hw-band-head">
-						<h2 class="silk-heading hw-band-title">Latest releases</h2>
-						<p class="hw-band-sub">
-							{releases.length} newest ·
-							<a href="{base}/releases/">See all releases →</a>
-							·
-							<a
-								class="rss-link"
-								href="{base}/releases.xml"
-								aria-label="RSS feed of latest releases"
-								title="RSS feed"
-							><RssIcon /></a>
-						</p>
-					</div>
-					<ul class="latest-releases-list">
-						{#each releases as rel (rel.key)}
-							<li>
-								<ReleaseRow {rel} compact={true} />
-							</li>
-						{/each}
-					</ul>
-				</div>
-			</section>
+	<div class="hw-band top-strips-wrap" class:is-paired={hasBoth} class:is-hydrated={hydrated}>
+		{#if hasBoth}
+			<div class="mobile-strip-rocker">
+				<RockerSwitch
+					bind:value={mobileTab}
+					options={mobileTabOptions}
+					ariaLabel="Catalog activity strips"
+				/>
+			</div>
 		{/if}
 
-		{#if newEntries.length}
-			<section
-				class="strip-panel new-entries-band"
-				style="--band-led: var(--mpc-btn-green)"
-				aria-label="New in the catalog"
-			>
-				<div class="hw-band-inner">
-					<div class="hw-band-head">
-						<h2 class="silk-heading hw-band-title">New in the catalog</h2>
-						<p class="hw-band-sub">{newEntries.length} newest</p>
+		<div class="top-strips-grid" class:is-paired={hasBoth}>
+			{#if releases.length}
+				<section
+					id="strip-panel-releases"
+					class="strip-panel latest-releases-band"
+					class:mobile-hidden={hasBoth && hydrated && mobileTab !== 'releases'}
+					style="--band-led: var(--mpc-btn-orange)"
+					aria-label="Latest releases"
+				>
+					<div class="hw-band-inner">
+						<div class="hw-band-head">
+							<h2 class="silk-heading hw-band-title">Latest releases</h2>
+							<p class="hw-band-sub">
+								{releases.length} newest ·
+								<a href="{base}/releases/">See all releases →</a>
+								·
+								<a
+									class="rss-link"
+									href="{base}/releases.xml"
+									aria-label="RSS feed of latest releases"
+									title="RSS feed"
+								><RssIcon /></a>
+							</p>
+						</div>
+						<ul class="latest-releases-list mpc-tray mpc-tray-list">
+							{#each releases as rel (rel.key)}
+								<li>
+									<ReleaseRow {rel} compact={true} />
+								</li>
+							{/each}
+						</ul>
 					</div>
-					<ul class="latest-releases-list">
-						{#each newEntries as rel (rel.key)}
-							<li>
-								<ReleaseRow {rel} compact={true} showVersion={false} hrefHash="" />
-							</li>
-						{/each}
-					</ul>
-				</div>
-			</section>
-		{/if}
+				</section>
+			{/if}
+
+			{#if newEntries.length}
+				<section
+					id="strip-panel-new"
+					class="strip-panel new-entries-band"
+					class:mobile-hidden={hasBoth && hydrated && mobileTab !== 'new'}
+					style="--band-led: var(--mpc-btn-green)"
+					aria-label="New in the catalog"
+				>
+					<div class="hw-band-inner">
+						<div class="hw-band-head">
+							<h2 class="silk-heading hw-band-title">New in the catalog</h2>
+							<p class="hw-band-sub">{newEntries.length} newest</p>
+						</div>
+						<ul class="latest-releases-list mpc-tray mpc-tray-list">
+							{#each newEntries as rel (rel.key)}
+								<li>
+									<ReleaseRow {rel} compact={true} showVersion={false} hrefHash="" />
+								</li>
+							{/each}
+						</ul>
+					</div>
+				</section>
+			{/if}
+		</div>
 	</div>
 {/if}
 
 <style>
+	.top-strips-wrap {
+		margin-bottom: 1.15rem;
+	}
+
+	.mobile-strip-rocker {
+		display: none;
+	}
+
 	.top-strips-grid {
-		margin-bottom: 0.85rem;
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 0.85rem;
+		gap: 1.1rem;
 		align-items: stretch;
 	}
 
@@ -85,21 +133,18 @@
 
 	.strip-panel .hw-band-inner {
 		width: 100%;
-		gap: 0.45rem;
-		padding: 0.6rem 0.9rem 0.65rem;
+		gap: 0.55rem;
+		padding: 0.78rem 1rem 0.72rem;
 		align-content: start;
 	}
 
 	.strip-panel .hw-band-head {
-		padding-bottom: 0.4rem;
+		padding-bottom: 0.48rem;
 	}
 
 	.latest-releases-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
 		display: grid;
-		gap: 0.22rem;
+		gap: 0;
 	}
 
 	.rss-link {
@@ -133,18 +178,53 @@
 	}
 
 	@media (max-width: 640px) {
+		.top-strips-wrap {
+			margin-bottom: 0.9rem;
+		}
+
+		.top-strips-wrap.is-paired.is-hydrated .mobile-strip-rocker {
+			display: block;
+			margin-bottom: 0.5rem;
+		}
+
+		.mobile-strip-rocker :global(.rocker) {
+			width: 100%;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.mobile-strip-rocker :global(.rocker-btn) {
+			font-size: 0.68rem;
+			padding: 0.38rem 0.35rem;
+			letter-spacing: 0.04em;
+		}
+
+		/* Active rocker tab already names the panel — avoid repeating the heading inside. */
+		.top-strips-wrap.is-paired.is-hydrated .strip-panel .hw-band-title,
+		.top-strips-wrap.is-paired.is-hydrated .new-entries-band .hw-band-head {
+			display: none;
+		}
+
+		.top-strips-wrap.is-paired.is-hydrated .latest-releases-band .hw-band-head {
+			justify-content: flex-end;
+			padding-bottom: 0.38rem;
+		}
+
+		.strip-panel.mobile-hidden {
+			display: none;
+		}
+
 		.top-strips-grid {
-			margin-bottom: 0.75rem;
 			gap: 0.75rem;
 		}
 
 		.strip-panel .hw-band-inner {
-			padding: 0.55rem 0.7rem 0.6rem;
-			gap: 0.4rem;
+			padding: 0.68rem 0.75rem 0.7rem;
+			gap: 0.48rem;
 		}
 
 		.strip-panel .hw-band-head {
-			padding-bottom: 0.35rem;
+			padding-bottom: 0.4rem;
 		}
 	}
 </style>

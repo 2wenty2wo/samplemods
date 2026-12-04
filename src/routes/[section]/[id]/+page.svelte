@@ -68,16 +68,33 @@
 	const isLongReadme = $derived(readmeFold.tail.length > 0);
 	const readmeHeadHtml = $derived(readmeFold.head);
 	const readmeTailHtml = $derived(readmeFold.tail);
-	// Skip entries already shown via Requires / Required by / Based on / Builds based on this.
-	const compatibleIds = $derived(
+	/** Boot menus only — tools tagged boot-menu (not companions / plug-and-play cards). */
+	function isBootLauncher(entry) {
+		return entry?.section === 'tools' && (entry.tags ?? []).includes('boot-menu');
+	}
+
+	// Skip entries already shown via Requires / Required by / Based on / OSes built on it.
+	const outgoingCompatibleIds = $derived(
 		(mod.compatible ?? []).filter(
 			(id) => !(mod.required_by ?? []).includes(id) && !(mod.derived ?? []).includes(id)
 		)
 	);
-	const launcherIds = $derived(
+	// Entries that list this one as compatible (launchers + companions).
+	const reverseCompatibleIds = $derived(
 		(mod.launchers ?? []).filter(
 			(id) => !(mod.requires ?? []).includes(id) && !(mod.based_on ?? []).includes(id)
 		)
+	);
+	// "Boots from": reverse-compatible boot menus only.
+	const launcherIds = $derived(
+		reverseCompatibleIds.filter((id) => isBootLauncher(byId[id]))
+	);
+	// "Works with": outgoing links plus non-launcher reverse companions (e.g. HS-DSB Remote).
+	const compatibleIds = $derived(
+		[
+			...outgoingCompatibleIds,
+			...reverseCompatibleIds.filter((id) => !isBootLauncher(byId[id]))
+		].filter((id, index, all) => all.indexOf(id) === index)
 	);
 
 	let readmeExpanded = $state(false);
@@ -199,7 +216,7 @@
 
 <SeoHead
 	title={data.redirectTo ? `Redirecting · ${SITE_NAME}` : detailTitle}
-	description={data.redirectTo ? `This entry moved to ${data.redirectTo}.` : mod.description}
+	description={data.redirectTo ? `This project moved to ${data.redirectTo}.` : mod.description}
 	url={detailUrl}
 	image={shareImage}
 	type={data.redirectTo ? 'website' : 'article'}
@@ -210,10 +227,10 @@
 {#if data.redirectTo}
 	<div class="wrap redirect-stub">
 		<div class="pad-card redirect-card" style="--pad-glow: {glow}">
-			<p class="silk-label">ENTRY MOVED</p>
+			<p class="silk-label">PROJECT MOVED</p>
 			<h1 class="redirect-title">Redirecting {data.id}…</h1>
 			<p class="redirect-copy">
-				This entry now lives at
+				This project now lives at
 				<a href="{base}{data.redirectTo}"><code>{base}{data.redirectTo}</code></a>.
 			</p>
 		</div>
@@ -259,7 +276,7 @@
 				<SuggestEditBar {editOnGithubUrl} {reportProblemUrl} />
 			</div>
 
-			<aside class="detail-side-col" aria-label="Quick facts and related entries">
+			<aside class="detail-side-col" aria-label="Quick facts and related projects">
 				<EntryQuickFacts
 					{mod}
 					{byId}
@@ -312,7 +329,7 @@
 .detail-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 74ch) minmax(300px, 1fr);
-		gap: 2rem;
+		gap: 2.25rem;
 		align-items: start;
 	}
 
@@ -320,7 +337,7 @@
 		grid-column: 1;
 		grid-row: 1;
 		display: grid;
-		gap: 2rem;
+		gap: 2.15rem;
 		min-width: 0;
 	}
 
@@ -328,7 +345,7 @@
 		grid-column: 2;
 		grid-row: 1;
 		display: grid;
-		gap: 1.5rem;
+		gap: 1.65rem;
 		min-width: 0;
 	}
 

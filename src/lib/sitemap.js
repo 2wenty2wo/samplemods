@@ -1,4 +1,5 @@
 import { entryPath } from './categories.js';
+import { makerPath } from './makers.js';
 import { absoluteUrl } from './seo.js';
 import { SITE_ORIGIN } from './site.js';
 
@@ -14,7 +15,7 @@ export function entryLastmod(entry) {
 }
 
 /**
- * Canonical sitemap URLs: home, about, submit, and every entry (not legacy /mod/ stubs).
+ * Canonical sitemap URLs: home, releases, makers, boots, about, submit, and every entry (not legacy /mod/ stubs).
  * @param {Array<{ id: string, section: string, pushed_at?: string | null, released?: string | null, latest_release?: { published_at?: string | null } | null }>} entries
  * @param {string} [base='']
  */
@@ -23,6 +24,8 @@ export function buildSitemapEntries(entries, base = '') {
 	const pages = [
 		{ loc: absoluteUrl('/', base) },
 		{ loc: absoluteUrl('/releases/', base) },
+		{ loc: absoluteUrl('/makers/', base) },
+		{ loc: absoluteUrl('/boots/', base) },
 		{ loc: absoluteUrl('/about/', base) },
 		{ loc: absoluteUrl('/submit/', base) }
 	];
@@ -34,6 +37,9 @@ export function buildSitemapEntries(entries, base = '') {
 		pages.push(item);
 	}
 
+	for (const author of [...new Set(entries.map((entry) => entry.author).filter(Boolean))].sort()) {
+		pages.push({ loc: absoluteUrl(makerPath(author), base) });
+	}
 	return pages;
 }
 

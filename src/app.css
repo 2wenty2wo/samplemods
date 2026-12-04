@@ -96,6 +96,17 @@ body {
 	border: 0;
 }
 
+/* Search icon position shared by homepage deck + /makers/ */
+.search-wrap .search-icon,
+.deck-search-wrap .search-icon {
+	position: absolute;
+	left: 0.68rem;
+	width: 14px;
+	height: 14px;
+	color: var(--mpc-screen-cyan);
+	pointer-events: none;
+}
+
 .skip-link {
 	position: absolute;
 	inset-inline-start: 0.75rem;
@@ -137,7 +148,7 @@ a:hover {
 	box-shadow: 0 0 0 2px var(--mpc-silkscreen);
 }
 
-:is(.site-topbar, .hero-band, .detail-hero-band, .page-hero-band) :focus-visible {
+:is(.site-topbar, .hero-band, .detail-hero-band, .page-hero-band, .mpc-hero-band) :focus-visible {
 	box-shadow: none;
 }
 
@@ -316,41 +327,39 @@ a:hover {
 	background: rgb(255 255 255 / 0.06);
 }
 
-.nav-btn-blue {
+.nav-github {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	position: relative;
-	min-block-size: 24px;
-	background: linear-gradient(180deg, var(--mpc-btn-blue-light) 0%, var(--mpc-btn-blue) 100%);
-	color: #ffffff;
-	font-family: var(--font-sans);
-	font-size: 0.74rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	text-decoration: none;
-	padding: 0.38rem 0.75rem;
+	color: var(--mpc-btn-blue-light);
+	padding: 0.3rem;
 	border-radius: 4px;
-	border: 1.5px solid #040507;
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.32),
-		0 2px 0 #040507;
-	transition: filter 100ms ease, transform 100ms ease;
+	text-decoration: none;
+	transition: color 120ms ease, background 120ms ease;
 }
 
-.nav-btn-blue::after {
+.nav-github svg {
+	display: block;
+	width: 23px;
+	height: 23px;
+	margin: 0;
+	vertical-align: 0;
+}
+
+.nav-github::after {
 	content: '';
 	position: absolute;
-	inset: -6px 0;
+	left: 50%;
+	top: 50%;
+	width: 44px;
+	height: 44px;
+	transform: translate(-50%, -50%);
 }
 
-.nav-btn-blue:hover {
-	filter: brightness(1.08);
-	color: #ffffff;
-}
-
-.nav-btn-blue:active {
-	transform: translateY(1px);
+.nav-github:hover {
+	color: var(--mpc-screen-cyan);
+	background: rgb(255 255 255 / 0.06);
 }
 
 /* —— Shared 4:3 Glossy Black Bezel Screen & Intentional Splash Fallback —— */
@@ -378,6 +387,64 @@ a:hover {
 
 .screen-img.is-logo {
 	padding: 14%;
+}
+
+/* Release notes disclosure shared by ReleaseRow + ReleasesList */
+.release-details {
+	background: var(--mpc-body-light);
+	border: none;
+	border-top: 1px solid rgb(27 28 32 / 0.16);
+	border-radius: 4px;
+	overflow: hidden;
+	interpolate-size: allow-keywords;
+}
+
+.release-details::details-content {
+	block-size: 0;
+	overflow: clip;
+	opacity: 0;
+	transition:
+		block-size 200ms var(--ease-out),
+		opacity 180ms var(--ease-out),
+		content-visibility 200ms allow-discrete;
+}
+
+.release-details[open]::details-content {
+	block-size: auto;
+	opacity: 1;
+}
+
+.release-summary-label .caret-icon {
+	width: 0.85rem;
+	height: 0.85rem;
+	color: var(--mpc-accent-red);
+	flex-shrink: 0;
+	transition: transform 180ms var(--ease-out);
+}
+
+.release-details[open] .release-summary-label .caret-icon {
+	transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.release-details::details-content {
+		transition:
+			opacity 150ms ease,
+			content-visibility 0ms allow-discrete;
+	}
+
+	.release-summary-label .caret-icon {
+		transition: none;
+	}
+}
+
+.trunc-badge {
+	font-family: var(--font-mono);
+	font-size: 0.66rem;
+	padding: 0.1rem 0.38rem;
+	border-radius: 3px;
+	background: var(--mpc-screen-bg);
+	color: var(--mpc-screen-yellow);
 }
 
 .pixelated {
@@ -794,6 +861,184 @@ a:hover {
 	z-index: 2;
 }
 
+/* —— Shared Dark Bezel Hero Band, Back Link, Screen & Stat Tiles —— */
+.mpc-hero-band {
+	background: var(--mpc-bezel-black);
+	color: var(--mpc-screen-text);
+	border-bottom: 4px solid var(--mpc-body-recess);
+	padding: 1.05rem 0 1.45rem;
+	margin-bottom: 1.35rem;
+}
+
+.mpc-hero-inner {
+	width: min(1200px, 100% - 2rem);
+	margin-inline: auto;
+}
+
+.mpc-hero-inner.is-narrow {
+	width: min(920px, 100% - 2rem);
+}
+
+.hero-crumb {
+	margin-bottom: 0.65rem;
+}
+
+.hero-crumb a {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: var(--target-size, 24px);
+	font-family: var(--font-sans);
+	font-size: 0.74rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--mpc-screen-cyan);
+	text-decoration: none;
+}
+
+.hero-crumb a:hover {
+	color: var(--mpc-screen-yellow);
+	text-decoration: underline;
+}
+
+.mpc-hero-screen {
+	background: #000;
+	border: 1px solid #404048;
+	border-radius: 8px;
+	padding: 1.25rem 1.4rem;
+	box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.mpc-hero-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+}
+
+.mpc-hero-kicker {
+	display: inline-block;
+	margin: 0 0 0.5rem;
+	padding: 0.16rem 0.54rem;
+	border-radius: 1px;
+	background: var(--mpc-screen-white);
+	color: #000;
+	font-family: var(--font-screen);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.mpc-hero-title {
+	margin: 0 0 0.35rem;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 100, 'wght' 600;
+	font-size: clamp(1.45rem, 3vw, 2.05rem);
+	line-height: 1.12;
+	color: var(--mpc-screen-white);
+	letter-spacing: -0.01em;
+}
+
+.mpc-hero-lead {
+	margin: 0;
+	font-size: 0.94rem;
+	line-height: 1.5;
+	color: #d5d8e0;
+	max-width: 62ch;
+}
+
+.mpc-hero-stats {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+}
+
+.mpc-stat-box {
+	background: #181818;
+	border: 1px solid #404048;
+	border-radius: 2px;
+	padding: 0.44rem 0.74rem;
+	min-width: 90px;
+}
+
+.mpc-stat-box dt {
+	margin: 0 0 0.1rem;
+	font-family: var(--font-screen);
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--mpc-screen-grey);
+}
+
+.mpc-stat-box dd {
+	margin: 0;
+	font-family: var(--font-screen);
+	font-size: 1.02rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--mpc-screen-white);
+}
+
+.mpc-stat-box dd a {
+	color: inherit;
+}
+
+.mpc-stat-box .stat-amber {
+	color: var(--mpc-screen-amber);
+}
+
+.mpc-stat-box .stat-white {
+	color: var(--mpc-screen-white);
+}
+
+.mpc-stat-box .stat-cyan {
+	color: var(--mpc-screen-cyan);
+}
+
+.mpc-stat-box .stat-green {
+	color: var(--mpc-btn-green);
+}
+
+/* —— Shared Hybrid MPC Chassis Modules (.mpc-panel, .mpc-tray, .mpc-lcd) —— */
+.mpc-panel {
+	background: var(--mpc-body-mid);
+	border: 1.5px solid #282b34;
+	border-radius: var(--radius);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.52),
+		0 2px 0 #1b1d24;
+}
+
+.mpc-tray {
+	background: var(--mpc-body-light);
+	border: 1px solid rgb(27 28 32 / 0.16);
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.mpc-tray-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.mpc-tray-list > li + li {
+	border-top: 1px solid rgb(27 28 32 / 0.12);
+}
+
+.mpc-lcd {
+	background: var(--mpc-screen-bg);
+	border: 2px solid var(--mpc-bezel-black);
+	border-radius: 5px;
+	box-shadow:
+		inset 0 2px 6px rgb(0 0 0 / 0.85),
+		inset 0 0 0 1px #242834;
+}
+
 /* —— Shared Band Frame & Pill Chips (ContributorsBand & LatestReleasesStrip) —— */
 .hw-band {
 	width: min(1200px, 100% - 2rem);
@@ -802,16 +1047,14 @@ a:hover {
 
 .hw-band-inner {
 	display: grid;
-	gap: 0.9rem;
-	padding: 1.05rem 1.25rem;
-	background: linear-gradient(180deg, #cac7c2 0%, var(--mpc-pad-card) 100%);
-	border: 2px solid #282b34;
+	gap: 0.75rem;
+	padding: 0.95rem 1.15rem;
+	background: var(--mpc-body-mid);
+	border: 1.5px solid #282b34;
 	border-radius: var(--radius);
 	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.55),
-		inset 0 -2px 0 rgb(0 0 0 / 0.1),
-		0 4px 0 #1b1d24,
-		0 6px 12px rgb(0 0 0 / 0.06);
+		inset 0 1px 0 rgb(255 255 255 / 0.52),
+		0 2px 0 #1b1d24;
 	min-width: 0;
 }
 
@@ -821,8 +1064,8 @@ a:hover {
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.4rem 1rem;
-	padding-bottom: 0.65rem;
-	border-bottom: 1px solid rgb(0 0 0 / 0.12);
+	padding-bottom: 0.52rem;
+	border-bottom: 1px solid rgb(27 28 32 / 0.14);
 }
 
 .hw-band-title {
@@ -968,9 +1211,27 @@ a.hw-band-chip:hover {
 
 	.wrap,
 	.hw-band,
+	.mpc-hero-inner,
+	.mpc-hero-inner.is-narrow,
 	.site-topbar-inner,
 	.site-footer-inner {
 		width: calc(100% - 1.25rem);
+	}
+
+	.mpc-hero-screen {
+		padding: 0.95rem 1rem;
+	}
+
+	.mpc-hero-stats {
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.45rem;
+	}
+
+	.mpc-stat-box {
+		min-width: 0;
+		padding: 0.38rem 0.5rem;
 	}
 
 	.hw-band-inner {
@@ -1026,14 +1287,13 @@ a.hw-band-chip:hover {
 		letter-spacing: 0.05em;
 	}
 
-	.nav-btn-blue {
-		font-size: 0.62rem;
-		padding: 0.22rem 0.4rem;
-		letter-spacing: 0.05em;
+	.nav-github {
+		padding: 0.2rem;
 	}
 
-	.nav-btn-blue::after {
-		inset: -10px -2px;
+	.nav-github svg {
+		width: 21px;
+		height: 21px;
 	}
 
 	.hw-btn {
@@ -1042,49 +1302,54 @@ a.hw-band-chip:hover {
 	}
 }
 
-/* Narrow phones under 390px: fit the sticky header without sideways scroll */
-@media (max-width: 389px) {
+/* Narrow phones up to 440px: fit 5-item sticky header cleanly at 390px without sideways scroll */
+@media (max-width: 440px) {
 	.site-topbar-inner {
-		gap: 0.15rem;
+		gap: 0.25rem;
 	}
 
 	.brand-lockup {
-		gap: 0.22rem;
+		gap: 0.28rem;
 	}
 
 	.brand-lockup .wordmark {
-		font-size: 0.64rem;
-		letter-spacing: 0.015em;
+		font-size: 0.65rem;
+		letter-spacing: 0.02em;
 	}
 
-	/* Spend free brand↔nav space on readable gaps between labels (≥7px) */
 	.site-nav {
-		gap: 7px;
+		gap: 0.14rem;
 	}
 
 	.nav-link {
-		padding: 0.2rem 0.1rem;
-		letter-spacing: 0.028em;
+		font-size: 0.58rem;
+		padding: 0.2rem 0.14rem;
+		letter-spacing: 0.03em;
 	}
 
-	.nav-btn-blue {
-		padding: 0.2rem 0.26rem;
-		letter-spacing: 0.028em;
+	.nav-github {
+		padding: 0.16rem;
+	}
+
+	.nav-github svg {
+		width: 20px;
+		height: 20px;
 	}
 
 	/* Tall tap targets; no horizontal bleed into neighbours */
 	.nav-link::after {
 		inset: -10px 0;
 	}
-
-	.nav-btn-blue::after {
-		inset: -10px 0;
-	}
 }
 
 @media (max-width: 374px) and (min-width: 360px) {
+	.brand-lockup .wordmark {
+		font-size: 0.6rem;
+		letter-spacing: 0.01em;
+	}
+
 	.site-nav {
-		gap: 4px;
+		gap: 2px;
 	}
 }
 
@@ -1123,18 +1388,14 @@ a.hw-band-chip:hover {
 		letter-spacing: 0.04em;
 	}
 
-	.nav-btn-blue {
-		padding: 0.2rem 0.35rem;
-		letter-spacing: 0.04em;
-	}
-
 	/* Grow tap area down/sideways only — never up into the logo row */
 	.nav-link::after {
 		inset: 0 -4px -10px;
 	}
 
-	.nav-btn-blue::after {
-		inset: 0 -4px -10px;
+	.nav-github::after {
+		top: 0;
+		transform: translateX(-50%);
 	}
 }
 
@@ -1151,7 +1412,7 @@ a.hw-band-chip:hover {
 	}
 
 	.hw-band-chip,
-	.nav-btn-blue,
+	.nav-github,
 	.nav-link {
 		transition: none;
 	}
@@ -1162,8 +1423,7 @@ a.hw-band-chip:hover {
 	.hw-band-chip:hover,
 	.hw-btn:active,
 	.hw-btn[aria-pressed='true'],
-	.hw-action-btn:active,
-	.nav-btn-blue:active {
+	.hw-action-btn:active {
 		transform: none;
 	}
 }
