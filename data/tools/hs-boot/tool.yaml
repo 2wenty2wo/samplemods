@@ -6,6 +6,9 @@ description: >-
 repo: Holla-Back-Entertainment/hs-boot-loader
 author: Holla-Back-Entertainment
 website: https://www.henryskillz.com/dsb-guide#hs-boot-downloads
+watch_pages:
+  - https://www.henryskillz.com/dsb-guide#builders
+  - https://www.henryskillz.com/dsb-guide#community
 price: free
 status: experimental
 tags:
