@@ -2,10 +2,12 @@
 	import { afterNavigate } from '$app/navigation';
 	import { base } from '$app/paths';
 	import CheckIcon from '$lib/CheckIcon.svelte';
+	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 	import { SITE_NAME } from '$lib/site.js';
 	import {
+		firmwareFilterGlow,
 		firmwareFromParam,
 		initials,
 		sectionGlow,
@@ -22,6 +24,22 @@
 
 	const filtered = $derived(filterBootsMatrix(matrix, fw));
 	const dimmed = $derived(new Set(filtered.dimmedLauncherIds));
+
+	const fwOptions = $derived([
+		{ value: '', label: 'All', count: matrix.stats.entries, lit: 'var(--mpc-btn-orange)' },
+		{
+			value: '1.3',
+			label: '1.3',
+			count: matrix.stats.fw13,
+			lit: firmwareFilterGlow('1.3')
+		},
+		{
+			value: '1.4',
+			label: '1.4',
+			count: matrix.stats.fw14,
+			lit: firmwareFilterGlow('1.4')
+		}
+	]);
 
 	const title = `What boots what · ${SITE_NAME}`;
 	const description =
@@ -146,23 +164,12 @@
 <div class="wrap boots-wrap">
 	<section class="filter-bar" aria-label="Firmware view">
 		<span class="silk-label">Firmware view</span>
-		<div class="fw-seg" role="group" aria-label="Firmware">
-			<button type="button" class:is-on={fw === ''} aria-pressed={fw === ''} onclick={() => setFw('')}
-				>All · {matrix.stats.entries}</button
-			>
-			<button
-				type="button"
-				class:is-on={fw === '1.3'}
-				aria-pressed={fw === '1.3'}
-				onclick={() => setFw('1.3')}>1.3 · {matrix.stats.fw13}</button
-			>
-			<button
-				type="button"
-				class:is-on={fw === '1.4'}
-				aria-pressed={fw === '1.4'}
-				onclick={() => setFw('1.4')}>1.4 · {matrix.stats.fw14}</button
-			>
-		</div>
+		<RockerSwitch
+			ariaLabel="Firmware"
+			options={fwOptions}
+			value={fw}
+			onChange={setFw}
+		/>
 		<p class="filter-hint">{hint}</p>
 	</section>
 
@@ -369,33 +376,6 @@
 		align-items: center;
 		gap: 0.65rem 1rem;
 		margin-bottom: 1rem;
-	}
-	.fw-seg {
-		display: inline-flex;
-		background: #2a2d36;
-		border: 1px solid #1b1d24;
-		border-radius: 6px;
-		overflow: hidden;
-		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
-	}
-	.fw-seg button {
-		appearance: none;
-		border: 0;
-		margin: 0;
-		padding: 0.48rem 0.85rem;
-		background: transparent;
-		color: #d8d4ce;
-		font: 700 0.72rem/1.2 var(--font-sans);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		cursor: pointer;
-	}
-	.fw-seg button + button {
-		border-left: 1px solid #1b1d24;
-	}
-	.fw-seg button.is-on {
-		background: var(--mpc-btn-orange);
-		color: var(--mpc-pad-text);
 	}
 	.filter-hint {
 		margin: 0;
