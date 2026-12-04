@@ -775,6 +775,14 @@
       "note": "Opening credit screen from the author's MP DOOM page (640x480, unchanged)"
     }
   ],
+  "mp-forge": [
+    {
+      "file": "screenshots/01-plugin-editor.webp",
+      "source": "https://raw.githubusercontent.com/Forge-Audio/mp-forge/v0.1.15/docs/src/assets/bille-tumbler-finished.png",
+      "repo": "Forge-Audio/mp-forge",
+      "note": "Official README screenshot from the public v0.1.15 release: MP Forge editing its Bille Tumbler example."
+    }
+  ],
   "mpc-600-s": [
     {
       "file": "screenshots/01-tour.gif",
