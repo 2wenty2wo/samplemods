@@ -1,0 +1,6 @@
+name: MPC Simple releases
+description: MPC Simple update packages.
+repo: mikefeedback/mpc-simple-releases
+author: mikefeedback
+audience:
+  - musician
