@@ -12,7 +12,7 @@ tags:
   - sampqol
 install: sd-card
 firmware: 1.3.0.12
-# 1.4.0.7 belongs to the HS Plug and Play Card (SampQOL does not work on 1.4)
+# 1.4.0.7 belongs to the HS Plug and Play Card; the D.S.B kit itself is 1.3.0.12 only
 firmware_ignore: ["1.4.0.7"]
 requires:
   - sampqol-os

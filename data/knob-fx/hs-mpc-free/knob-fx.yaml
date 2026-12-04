@@ -2,7 +2,8 @@ name: Henry Skillz Free Effects
 description: >-
   Eight free, open-source insert effects for a stock MPC Sample on firmware 1.4: saturation, an
   exciter, a feedback compressor, drive into filter, a tube strip, bass mono, a scratch scrubber and
-  a talkbox. Separate from the 22-effect HS Effects pack.
+  a talkbox. Separate from the 22-effect HS Effects pack. On firmware 1.4.0.8, SampQOL OS 0.5.0+
+  also loads them as Knob FX and insert effects.
 repo: Holla-Back-Entertainment/hs-mpc-free
 author: Holla-Back-Entertainment
 author_url: https://www.henryskillz.com
@@ -17,3 +18,6 @@ runs_on: [device]
 audience: [musician]
 price: free
 source: open # MIT
+# SampQOL OS v0.5.0 README/CHANGELOG: "VST2 effect plugins (for example the free HS Effects of Henry Skillz) work as Knob FX and as insert effects" on firmware 1.4.
+compatible:
+  - sampqol-os
