@@ -67,19 +67,13 @@
 	}
 
 	/**
-	 * @param {NonNullable<typeof matrix.rows[number]['cells'][string]>} cell
+	 * @param {typeof matrix.rows[number]['cells'][string]} cell
 	 * @param {string} activeFw
 	 */
-	function cellBadges(cell, activeFw) {
-		if (!activeFw) return cell.badges;
-		return cell.badges.filter((b) => b.fw === activeFw);
+	function cellBoots(cell, activeFw) {
+		if (!cell) return false;
+		return !activeFw || cell.firmware.includes(activeFw);
 	}
-
-	const hint = $derived.by(() => {
-		if (fw === '1.4') return 'Showing explicit 1.4 compatibility records. Blank = not yet recorded.';
-		if (fw === '1.3') return 'Showing explicit 1.3 compatibility records. Blank = not yet recorded.';
-		return `1.3 / 1.4 shown only where explicitly scoped (${matrix.stats.scopedCells} cells). Plain ✓ = listed compatible without per-firmware split.`;
-	});
 </script>
 
 {#snippet entryThumb(entry, w)}
@@ -117,21 +111,9 @@
 {/snippet}
 
 {#snippet cellBody(cell)}
-	<!-- Scoped records that don't cover the selected firmware count as not recorded, not as a plain ✓. -->
-	{#if cell && !(fw && cell.badges.length && !cellBadges(cell, fw).length)}
-		{@const badges = cellBadges(cell, fw)}
-		<span class="cell-inner">
-			{#if badges.length}
-				{#each badges as badge}
-					<span class="compat-chip fw-{badge.fw.replace('.', '-')}">
-						{#if !fw}<span class="fw-tag">{badge.fw}:</span>{/if}{badge.version}
-					</span>
-				{/each}
-			{:else if cell.plainVersion}
-				<span class="plain-ok"><CheckIcon />{cell.plainVersion}</span>
-			{:else}
-				<span class="plain-ok" title="Compatible"><CheckIcon /><span class="visually-hidden">Works</span></span>
-			{/if}
+	{#if cell && cellBoots(cell, fw)}
+		<span class="cell-ok" title={cell.titles[fw] ?? 'Boots'}>
+			<CheckIcon /><span class="visually-hidden">Boots</span>
 		</span>
 	{:else}
 		<span class="cell-blank" aria-label="Not recorded">—</span>
@@ -180,7 +162,6 @@
 			value={fw}
 			onChange={setFw}
 		/>
-		<p class="filter-hint">{hint}</p>
 	</section>
 
 	<div class="matrix-desktop mpc-panel" role="region" aria-label="Compatibility matrix">
@@ -253,7 +234,7 @@
 						<a
 							href="{base}{col.path}"
 							class="mobile-cell"
-							class:is-hit={Boolean(row.cells[col.id])}
+							class:is-hit={cellBoots(row.cells[col.id], fw)}
 							class:is-dimmed={dimmed.has(col.id)}
 						>
 							<span class="mobile-launcher">
@@ -291,12 +272,6 @@
 		gap: 0.65rem 1rem;
 		padding: 0.8rem 1rem;
 		margin-bottom: 1.25rem;
-	}
-	.filter-hint {
-		margin: 0;
-		flex: 1 1 14rem;
-		font-size: 0.78rem;
-		color: var(--mpc-silkscreen-muted);
 	}
 
 	.matrix-desktop {
@@ -413,65 +388,17 @@
 	.cell {
 		text-align: center;
 	}
-	.cell-inner {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.25rem;
-	}
-	/* Light green version chip + coloured LED (amber 1.3 / green 1.4), mono text */
-	.compat-chip {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.32rem;
-		max-width: 11rem;
-		padding: 0.16rem 0.42rem;
-		border-radius: 999px;
-		border: 1px solid color-mix(in srgb, #2ee65a 45%, #b8b3ac);
-		background: color-mix(in srgb, #c8f526 28%, white);
-		color: #1b3a12;
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		font-weight: 650;
-		line-height: 1.25;
-		overflow-wrap: anywhere;
-	}
-	.compat-chip::before {
-		content: '';
-		width: 5px;
-		height: 5px;
-		border-radius: 50%;
-		flex-shrink: 0;
-		background: currentColor;
-		box-shadow: 0 0 4px currentColor;
-	}
-	.compat-chip.fw-1-3::before {
-		color: var(--mpc-screen-amber);
-		background: var(--mpc-screen-amber);
-	}
-	.compat-chip.fw-1-4::before {
-		color: var(--mpc-btn-green);
-		background: var(--mpc-btn-green);
-	}
-	.fw-tag {
-		opacity: 0.75;
-		white-space: nowrap;
-		flex-shrink: 0;
-	}
-	.plain-ok {
+	.cell-ok {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.1rem;
-		color: #1f6b28;
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		font-weight: 650;
-		overflow-wrap: anywhere;
-	}
-	.plain-ok :global(.check-icon) {
 		color: #2a9a3a;
-		margin-right: 0.15em;
+		font-size: 1rem;
+		line-height: 1;
+	}
+	.cell-ok :global(.check-icon) {
+		margin-right: 0;
+		vertical-align: middle;
 	}
 	.cell-blank {
 		color: #9a958e;
@@ -497,17 +424,20 @@
 	}
 	.mobile-grid {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1px;
 		background: rgb(27 28 32 / 0.14);
 	}
 	.mobile-cell {
 		display: flex;
 		flex-direction: column;
-		gap: 0.3rem;
-		min-height: 3.6rem;
-		padding: 0.5rem 0.55rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.35rem;
+		min-height: 3.1rem;
+		padding: 0.5rem 0.45rem;
 		background: var(--mpc-body-light);
+		text-align: center;
 		text-decoration: none;
 		color: inherit;
 		font-size: 0.72rem;
@@ -519,7 +449,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.3rem;
+		justify-content: center;
+		gap: 0.25rem;
 		font-size: 0.62rem;
 		font-weight: 800;
 		letter-spacing: 0.04em;

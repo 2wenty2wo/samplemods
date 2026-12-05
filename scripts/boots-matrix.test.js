@@ -38,34 +38,32 @@ assert.deepEqual(
 assert.ok(!mods.some((entry) => ['mpc-boot-thingy', 'mpc-mix'].includes(entry.id)));
 assert.equal(matrix.stats.entries, 20);
 assert.equal(matrix.stats.links, 33);
-assert.equal(matrix.stats.scopedCells, 24);
 assert.equal(matrix.stats.fw13, 8);
 assert.equal(matrix.stats.fw14, 14);
 
 const am = matrix.rows.find((r) => r.id === 'am-mod');
 assert.ok(am);
-assert.ok(am.cells.sampleboot?.badges.some((b) => b.fw === '1.3'));
+assert.deepEqual(am.cells.sampleboot?.firmware, ['1.3']);
 assert.equal(am.cells.mpselector, null);
-assert.equal(am.cells['hs-boot']?.plainCheck, true);
+assert.deepEqual(am.cells['hs-boot']?.firmware, []);
+assert.equal(am.cells['hs-boot']?.titles[''], 'Boots');
 
 for (const [id, launcherId] of [['epicycle', 'sampleboot'], ['hdslaveos', 'sampleboot'], ['fm-step', 'hs-boot']]) {
 	const row = matrix.rows.find((r) => r.id === id);
-	assert.equal(row?.cells[launcherId]?.plainCheck, true, `${id} has its maker-documented launcher link`);
+	assert.deepEqual(row?.cells[launcherId]?.firmware, [], `${id} has its maker-documented launcher link`);
+	assert.equal(row?.cells[launcherId]?.titles[''], 'Boots');
 	assert.equal(row?.status, 'experimental');
 }
 
 const consoleRow = matrix.rows.find((r) => r.id === 'console-mpc');
 assert.ok(consoleRow);
-assert.equal(consoleRow.cells.sampleboot?.plainVersion, '0.0.27 or later');
-assert.equal(consoleRow.cells.sampleboot?.badges.length, 0);
+assert.deepEqual(consoleRow.cells.sampleboot?.firmware, []);
+assert.equal(consoleRow.cells.sampleboot?.titles[''], '0.0.27 or later');
 
 const melodee = matrix.rows.find((r) => r.id === 'melodee-sample');
 assert.ok(melodee);
-assert.deepEqual(
-	melodee.cells.sampleboot?.badges.map((b) => b.fw),
-	['1.3', '1.4']
-);
-assert.ok(melodee.cells.mpselector?.badges.some((b) => b.fw === '1.4' && b.version === '0.8.3'));
+assert.deepEqual(melodee.cells.sampleboot?.firmware, ['1.3', '1.4']);
+assert.equal(melodee.cells.mpselector?.titles['1.4'], '1.4: 0.8.3');
 
 const filtered14 = filterBootsMatrix(matrix, '1.4');
 assert.equal(filtered14.rows.length, 14);
