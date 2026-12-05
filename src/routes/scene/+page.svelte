@@ -165,12 +165,6 @@
 						GitHub snapshots since {obsStartLabel}.
 					</p>
 				</div>
-
-				<nav class="scene-hub-links" aria-label="Explore related views">
-					<a class="hub-pill" href="{base}/boots/">What boots what →</a>
-					<a class="hub-pill" href="{base}/makers/">All {scene.totals.makers} makers →</a>
-					<a class="hub-pill" href="{base}/releases/">Release feed →</a>
-				</nav>
 			</div>
 
 			<dl class="scene-kpi-row" aria-label="Headline catalog metrics">
@@ -602,38 +596,6 @@
 		gap: 1.05rem;
 	}
 
-	.scene-hub-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
-	}
-
-	.hub-pill {
-		display: inline-flex;
-		align-items: center;
-		min-block-size: var(--target-size, 24px);
-		padding: 0.34rem 0.7rem;
-		background: #232630;
-		color: var(--mpc-screen-cyan);
-		border: 1.5px solid #404656;
-		border-radius: 5px;
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.14),
-			0 2px 0 #050608;
-		font-family: var(--font-sans);
-		font-size: 0.78rem;
-		font-weight: 700;
-		text-decoration: none;
-		transition: border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
-	}
-
-	.hub-pill:hover {
-		border-color: var(--mpc-screen-cyan);
-		background: #1a1f2c;
-		color: var(--mpc-screen-white);
-		text-decoration: none;
-	}
-
 	.scene-kpi-row {
 		margin: 0;
 		display: grid;
@@ -1039,12 +1001,6 @@
 
 		.hbar-row {
 			grid-template-columns: 82px 1fr 30px;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.hub-pill {
-			transition: none;
 		}
 	}
 </style>
