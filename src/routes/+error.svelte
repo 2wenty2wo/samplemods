@@ -58,9 +58,9 @@
 			</form>
 		{/if}
 
-		<div class="error-browse">
+		<div class="error-browse" class:has-divider={is404}>
 			{#if is404}
-				<span class="silk-label">OR BROWSE</span>
+				<span class="silk-label error-browse-label">OR BROWSE</span>
 			{/if}
 			<div class="error-browse-btns">
 				<a class="hw-action-btn blue" href="{base}/">All projects</a>
@@ -101,21 +101,21 @@
 
 	.error-deck {
 		display: grid;
-		gap: 1rem;
-		padding: 1rem 1.1rem 1.15rem;
+		gap: 1.1rem;
+		padding: 1.25rem 1.35rem 1.3rem;
 		margin-bottom: 1.5rem;
 	}
 
 	.error-search {
 		display: grid;
-		gap: 0.34rem;
+		gap: 0.4rem;
 	}
 
 	.error-search-row {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: stretch;
-		gap: 0.55rem;
+		align-items: center;
+		gap: 0.65rem;
 	}
 
 	.deck-search-wrap {
@@ -124,6 +124,8 @@
 		align-items: center;
 		flex: 1 1 16rem;
 		min-width: 0;
+		/* ponytail: basis is width-only; column layout must not inherit 16rem as height */
+		min-height: 0;
 	}
 
 	.deck-search-wrap input[type='search'] {
@@ -150,14 +152,20 @@
 		box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.8);
 	}
 
-	.error-search-row :global(.hw-action-btn) {
-		flex: 0 0 auto;
-		align-self: stretch;
+	.error-browse {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem 0.75rem;
 	}
 
-	.error-browse {
-		display: grid;
-		gap: 0.45rem;
+	.error-browse.has-divider {
+		padding-top: 1.05rem;
+		border-top: 1.5px solid rgb(27 28 32 / 0.28);
+	}
+
+	.error-browse-label {
+		flex: 0 0 auto;
 	}
 
 	.error-browse-btns {
@@ -169,10 +177,22 @@
 	@media (max-width: 480px) {
 		.error-search-row {
 			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.deck-search-wrap {
+			flex: 0 0 auto;
+			width: 100%;
 		}
 
 		.error-search-row :global(.hw-action-btn) {
 			width: 100%;
+		}
+
+		.error-browse {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0.5rem;
 		}
 
 		.error-browse-btns {
