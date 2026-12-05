@@ -2,9 +2,10 @@
 	import { base } from '$app/paths';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { sectionGlow, sectionLabel, initials } from '$lib/categories.js';
+	import { sectionLabel, initials } from '$lib/categories.js';
 	import { formatCatalogDate } from '$lib/format-date.js';
 	import EntryCard from '$lib/components/EntryCard.svelte';
+	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
 	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
 	import MakerLinks from '$lib/components/MakerLinks.svelte';
 
@@ -116,32 +117,17 @@
 				Projects <span class="projects-sub">· {projectsSubtitle}</span>
 			</h2>
 			{#if maker.sections.length > 1}
-				<div class="section-filters" role="group" aria-label="Filter projects by section">
-					<button
-						type="button"
-						class="hw-btn filter-btn"
-						style="--btn-lit: #FF8A1E"
-						aria-pressed={section === ''}
-						onclick={() => (section = '')}
-					>
-						<span>All</span>
-						<span class="btn-count">{maker.entry_count}</span>
-					</button>
-					{#each maker.sections as value (value)}
-						<button
-							type="button"
-							class="hw-btn filter-btn"
-							style="--btn-lit: {sectionGlow(value)}"
-							aria-pressed={section === value}
-							onclick={() => (section = value)}
-						>
-							<span>{sectionLabel(value)}</span>
-							<span class="btn-count"
-								>{data.projects.filter((entry) => entry.section === value).length}</span
-							>
-						</button>
-					{/each}
-				</div>
+				<SectionFilterButtons
+					sections={maker.sections}
+					selected={section}
+					totalCount={maker.entry_count}
+					counts={Object.fromEntries(
+						maker.sections.map((s) => [s, data.projects.filter((entry) => entry.section === s).length])
+					)}
+					onSelect={(next) => (section = next)}
+					layout="compact"
+					ariaLabel="Filter projects by section"
+				/>
 			{/if}
 		</div>
 
@@ -277,37 +263,6 @@
 	.projects-sub {
 		color: var(--mpc-silkscreen-muted);
 		font-weight: 600;
-	}
-
-	.section-filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-
-	.filter-btn {
-		padding: 0.34rem 0.62rem;
-		font-size: 0.72rem;
-		gap: 0.35rem;
-	}
-
-	.btn-count {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-family: var(--font-screen);
-		font-size: 0.66rem;
-		font-weight: 700;
-		line-height: 1;
-		opacity: 0.86;
-		padding: 0.12rem 0.3rem;
-		border-radius: 3px;
-		background: rgb(0 0 0 / 0.22);
-	}
-
-	.filter-btn[aria-pressed='true'] .btn-count {
-		background: rgb(0 0 0 / 0.16);
-		opacity: 0.95;
 	}
 
 	.card-grid {

@@ -1,6 +1,7 @@
 <script>
 	import SearchIcon from '$lib/SearchIcon.svelte';
 	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
+	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
 	import {
 		SECTIONS,
 		sectionGlow,
@@ -131,34 +132,14 @@
 			</div>
 		</div>
 
-		<div class="section-buttons" role="group" aria-label="Section">
-			<button
-				type="button"
-				class="hw-btn"
-				style="--btn-lit: #FF8A1E"
-				aria-pressed={section === ''}
-				onclick={() => selectSection('')}
-			>
-				<span class="sec-label">All</span> <span class="btn-count">{totalMods}</span>
-			</button>
-			{#each SECTIONS as cat}
-				<button
-					type="button"
-					class="hw-btn"
-					style="--btn-lit: {sectionGlow(cat)}"
-					aria-pressed={section === cat}
-					onclick={() => selectSection(cat)}
-				>
-					{#if cat === 'dev'}
-						<span class="sec-label-full">{sectionLabel(cat)}</span>
-						<span class="sec-label-short">Dev</span>
-					{:else}
-						<span class="sec-label">{sectionLabel(cat)}</span>
-					{/if}
-					<span class="btn-count">{sectionCounts[cat]}</span>
-				</button>
-			{/each}
-		</div>
+		<SectionFilterButtons
+			sections={SECTIONS}
+			selected={section}
+			totalCount={totalMods}
+			counts={sectionCounts}
+			onSelect={selectSection}
+			layout="grid"
+		/>
 
 		<div
 			class="explainer-wrap"
@@ -343,42 +324,6 @@
 		}
 	}
 
-.section-buttons {
-		display: grid;
-		grid-template-columns: repeat(9, minmax(0, 1fr));
-		gap: 0.4rem;
-	}
-
-.section-buttons .hw-btn {
-		width: 100%;
-		padding: 0.44rem 0.4rem;
-		font-size: 0.72rem;
-		white-space: nowrap;
-	}
-
-.sec-label-short {
-		display: none;
-	}
-
-.btn-count {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-family: var(--font-mono);
-		font-size: 0.66rem;
-		font-weight: 700;
-		line-height: 1;
-		opacity: 0.82;
-		padding: 0.13rem 0.32rem;
-		border-radius: 3px;
-		background: rgb(0 0 0 / 0.22);
-	}
-
-.hw-btn[aria-pressed='true'] .btn-count {
-		background: rgb(0 0 0 / 0.16);
-		opacity: 0.95;
-	}
-
 .explainer-wrap {
 		display: grid;
 		grid-template-rows: 0fr;
@@ -518,36 +463,7 @@
 		font-size: 0.82rem;
 	}
 
-@media (max-width: 1120px) {
-		.section-buttons .hw-btn {
-			padding: 0.42rem 0.25rem;
-			font-size: 0.68rem;
-			letter-spacing: 0.04em;
-			gap: 0.25rem;
-		}
-
-		/* 9 equal columns: "Developers" is the long label — use short form while still 1-row. */
-		.sec-label-full {
-			display: none;
-		}
-
-		.sec-label-short {
-			display: inline;
-		}
-	}
-
 @media (max-width: 920px) {
-		.section-buttons {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-
-		.section-buttons .hw-btn {
-			padding: 0.44rem 0.4rem;
-			font-size: 0.72rem;
-			letter-spacing: 0.07em;
-			gap: 0.35rem;
-		}
-
 		.deck-bottom-row {
 			grid-template-columns: 1fr auto;
 		}
@@ -568,31 +484,6 @@
 			padding: 0.8rem 0.85rem;
 			gap: 0.65rem;
 			margin-bottom: 1.05rem;
-		}
-
-		.section-buttons {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 0.32rem;
-		}
-
-		.section-buttons .hw-btn {
-			padding: 0.36rem 0.25rem;
-			font-size: 0.64rem;
-			letter-spacing: 0.03em;
-			gap: 0.22rem;
-		}
-
-		.sec-label-full {
-			display: none;
-		}
-
-		.sec-label-short {
-			display: inline;
-		}
-
-		.section-buttons .btn-count {
-			font-size: 0.58rem;
-			padding: 0.08rem 0.22rem;
 		}
 
 		.deck-bottom-row {
