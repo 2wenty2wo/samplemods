@@ -7,7 +7,6 @@
 	import LogoMark from '$lib/LogoMark.svelte';
 	import GithubLogo from '$lib/GithubLogo.svelte';
 	import StarIcon from '$lib/StarIcon.svelte';
-	import WarningIcon from '$lib/WarningIcon.svelte';
 	import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 	import interLatin600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
 	import interLatin700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
@@ -97,15 +96,6 @@
 		</nav>
 	</div>
 </header>
-
-<aside class="site-notice" aria-label="Firmware notice" data-nosnippet>
-	<div class="site-notice-inner">
-		<WarningIcon />
-		<strong class="site-notice-lead">Firmware 1.4.x.x breaks many current mods and apps.</strong>
-		<span>Stay on 1.3.0.12 until the ones you use are updated.</span>
-		<a class="site-notice-link" href="{base}/?fw=1-4">See what works on 1.4 →</a>
-	</div>
-</aside>
 
 <main id="main-content" class="site-main" tabindex="-1">
 	{@render children()}
