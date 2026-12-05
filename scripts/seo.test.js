@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makerId, makerPath } from '../src/lib/makers.js';
+import { isBootLauncher } from '../src/lib/boots-matrix.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireBuild = process.argv.includes('--require-build');
@@ -101,6 +102,15 @@ if (requireBuild || hasFreshBuild) {
 	const detail = fs.readFileSync(path.join(root, 'build', 'mod', 'sampqol-os', 'index.html'), 'utf8');
 	assert.match(detail, /property="og:image"\s+content="https:\/\/samplemods\.com\/[^"]+"/);
 	assert.match(detail, /property="og:title"\s+content="SampQOL OS · Sample Mods"/);
+	for (const [entryId, shouldShow] of [['sampqol-os', true], ['sampleboot', false], ['mpselector', false], ['hs-boot', false]]) {
+		const entry = mods.find((mod) => mod.id === entryId);
+		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');
+		assert.equal(html.includes('Did it boot? Tell us'), shouldShow, `${entryId}: boot report link visibility`);
+	}
+	for (const entry of mods.filter((mod) => mod.install !== 'sd-card' || isBootLauncher(mod) || ['guides', 'dev'].includes(mod.section))) {
+		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');
+		assert.ok(!html.includes('Did it boot? Tell us'), `${entry.id}: no boot report for non-SD-card, launcher, guide or developer entries`);
+	}
 	const sitemap = fs.readFileSync(path.join(root, 'build', 'sitemap.xml'), 'utf8');
 	assert.equal((sitemap.match(/<url>/g) ?? []).length, mods.length + 6 + new Set(mods.map((m) => m.author)).size);
 	console.log('SEO checks passed (including build/ HTML assertions).');

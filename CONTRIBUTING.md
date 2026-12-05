@@ -11,6 +11,13 @@ Screenshots belong in `data/<section>/<id>/screenshots/`. Catalog PR checks run 
 
 Rather not edit a file? [Suggest a project](https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml) or [Fix or update a listing](https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml) via an issue form (still needs a GitHub account; issues don't count as contributions) — a maintainer applies those by hand.
 
+## Boot reports
+
+Use **Did it boot? Tell us** on an SD-card project's entry page to report the project, launcher, firmware, versions, and result.
+Shaun reviews each report; only an approved **Booted** report adds the entry ID to `compatible` in `data/tools/<launcher>/tool.yaml`.
+In the same launcher YAML, add the reported version and firmware details to `compatible_versions` under the reported entry ID, and cite the report in a comment; do not infer untested versions.
+Keep failed or unclear results in the issue for review. Apply approved changes by hand to source YAML only; never edit `compat.json` or other generated files.
+
 ## Files you shouldn't edit
 
 Pull requests must leave bot-owned `data/github.json`, `data/readme/**`, `data/contributors.json`, and `data/watch.json` untouched. The refresh job updates these every 6 hours. Generated outputs (`src/lib/data.json`, `src/lib/server/details.json`, `static/catalog.json`, and `static/media/**`) are also blocked; edit the source YAML and entry media instead. The **Catalog PR checks** status checks these paths and runs `npm test`. To undo an accidental change, use `git checkout origin/main -- <file>`; remove newly added generated files from the PR as well.
