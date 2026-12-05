@@ -6,7 +6,7 @@
 	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import SectionIcon from '$lib/SectionIcon.svelte';
-	import SdCardIcon from '$lib/SdCardIcon.svelte';
+	import InstallIcon from '$lib/InstallIcon.svelte';
 	import {
 		entryPath,
 		sectionLabel,
@@ -121,7 +121,7 @@
 					</span>
 					{#if install}
 						<span class="chip chip-install">
-							{#if mod.install === 'sd-card'}<SdCardIcon />{/if}
+							<InstallIcon install={mod.install} />
 							{install}
 						</span>
 					{/if}
