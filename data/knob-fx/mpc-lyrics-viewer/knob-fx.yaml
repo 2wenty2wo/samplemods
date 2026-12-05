@@ -1,0 +1,11 @@
+name: Lyrics
+description: >-
+  Lyrics: shows lyrics, chord charts and notes from .txt files on the Akai MPC touch screen (VST2
+  effect, MIT).
+repo: somogyimarketing-ux/mpc-lyrics-viewer
+author: somogyimarketing-ux
+runs_on:
+  - desktop
+install: desktop
+audience:
+  - musician
