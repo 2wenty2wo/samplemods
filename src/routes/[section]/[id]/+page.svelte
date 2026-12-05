@@ -46,7 +46,11 @@
 		mod.id && mod.section ? githubEditEntryUrl({ id: mod.id, section: mod.section }) : '#'
 	);
 	const reportProblemUrl = $derived(githubChangeEntryIssueUrl(detailUrl));
-	const bootReportUrl = $derived(githubBootReportIssueUrl(detailUrl));
+	const bootReportUrl = $derived(
+		mod.install === 'sd-card' && !isBootLauncher(mod) && !['guides', 'dev'].includes(mod.section)
+			? githubBootReportIssueUrl(detailUrl)
+			: ''
+	);
 
 	const runsOnText = $derived(
 		(mod.runs_on ?? []).map((r) => runsOnLabel(r)).filter(Boolean).join(', ')
@@ -290,10 +294,7 @@
 					{updatedDate}
 					{formatUpdated}
 				/>
-				<RelatedEntries {mod} {byId} {compatibleIds} {launcherIds} compatRows={mod.compat_rows} />
-				{#if mod.install === 'sd-card' && !isBootLauncher(mod) && !['guides', 'dev'].includes(mod.section)}
-					<a class="boot-report-link" href={bootReportUrl} target="_blank" rel="noopener noreferrer">Did it boot? Tell us</a>
-				{/if}
+				<RelatedEntries {mod} {byId} {compatibleIds} {launcherIds} {bootReportUrl} compatRows={mod.compat_rows} />
 			</aside>
 		</div>
 	</article>
@@ -352,12 +353,6 @@
 		display: grid;
 		gap: 1.65rem;
 		min-width: 0;
-	}
-
-.boot-report-link {
-		justify-self: start;
-		padding-block: 0.65rem;
-		font-size: 0.875rem;
 	}
 
 @media (max-width: 960px) {

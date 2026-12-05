@@ -21,9 +21,10 @@
 	 *   byId: Record<string, any>,
 	 *   compatibleIds: string[],
 	 *   launcherIds: string[],
+	 *   bootReportUrl?: string,
 	 *   compatRows?: Record<string, CompatRow>
 	 * }} */
-	let { mod, byId, compatibleIds, launcherIds, compatRows } = $props();
+	let { mod, byId, compatibleIds, launcherIds, bootReportUrl = '', compatRows } = $props();
 
 	/** @type {Record<string, boolean>} */
 	let expanded = $state({});
@@ -92,10 +93,10 @@
 				withCompat: false
 			});
 		}
-		if (boots.length) {
+		if (boots.length || bootReportUrl) {
 			list.push({
 				key: 'boots',
-				heading: `Boots from (${boots.length})`,
+				heading: boots.length ? `Boots from (${boots.length})` : 'Launchers',
 				showAllLabel: `Show all ${boots.length} launchers`,
 				ids: boots,
 				withCompat: true
@@ -262,6 +263,12 @@
 						<a href="{base}/boots/">See the full launcher matrix →</a>
 					</p>
 				{/if}
+				{#if group.key === 'boots' && bootReportUrl}
+					<p class="hw-band-sub">
+						<a class="boot-report-link" href={bootReportUrl} target="_blank" rel="noopener noreferrer">Did it boot? Tell us</a>
+					</p>
+				{/if}
+				{#if group.ids.length}
 				<ul class="related-row-list mpc-tray mpc-tray-list">
 					{#each group.ids as id, index}
 						{@const rel = byId[id]}
@@ -323,6 +330,7 @@
 						</li>
 					{/each}
 				</ul>
+				{/if}
 				{#if hydrated && group.ids.length > ROW_CAP}
 					<button
 						type="button"

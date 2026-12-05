@@ -102,10 +102,15 @@ if (requireBuild || hasFreshBuild) {
 	const detail = fs.readFileSync(path.join(root, 'build', 'mod', 'sampqol-os', 'index.html'), 'utf8');
 	assert.match(detail, /property="og:image"\s+content="https:\/\/samplemods\.com\/[^"]+"/);
 	assert.match(detail, /property="og:title"\s+content="SampQOL OS · Sample Mods"/);
-	for (const [entryId, shouldShow] of [['sampqol-os', true], ['sampleboot', false], ['mpselector', false], ['hs-boot', false]]) {
+	for (const [entryId, shouldShow] of [['sampqol-os', true], ['gridzilla', true], ['sampleboot', false], ['mpselector', false], ['hs-boot', false]]) {
 		const entry = mods.find((mod) => mod.id === entryId);
 		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');
 		assert.equal(html.includes('Did it boot? Tell us'), shouldShow, `${entryId}: boot report link visibility`);
+		if (shouldShow) {
+			const launcherBox = html.match(/<section\b[^>]*data-group="boots"[^>]*>([\s\S]*?)<\/section>/);
+			assert.ok(launcherBox, `${entryId}: launcher box exists even before any launcher is recorded`);
+			assert.match(launcherBox[1], /See the full launcher matrix[\s\S]*Did it boot\? Tell us/, `${entryId}: report link follows the matrix link inside the launcher box`);
+		}
 	}
 	for (const entry of mods.filter((mod) => mod.install !== 'sd-card' || isBootLauncher(mod) || ['guides', 'dev'].includes(mod.section))) {
 		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');

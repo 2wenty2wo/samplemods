@@ -13,10 +13,10 @@ Rather not edit a file? [Suggest a project](https://github.com/2wenty2wo/samplem
 
 ## Boot reports
 
-Use **Did it boot? Tell us** on an SD-card project's entry page to report the project, launcher, firmware, versions, and result.
-Shaun reviews each report; only an approved **Booted** report adds the entry ID to `compatible` in `data/tools/<launcher>/tool.yaml`.
-In the same launcher YAML, add the reported version and firmware details to `compatible_versions` under the reported entry ID, and cite the report in a comment; do not infer untested versions.
-Keep failed or unclear results in the issue for review. Apply approved changes by hand to source YAML only; never edit `compat.json` or other generated files.
+Know GitHub? Add the project id under `compatible:` in the launcher's file and open a PR: [SampleBoot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/sampleboot/tool.yaml), [MP Selector](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/mpselector/tool.yaml), [HS Boot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/hs-boot/tool.yaml).
+For a successful boot, add one line such as `  - your-project-id`; Shaun reviews and merges the PR.
+Prefer a form? Use **Did it boot? Tell us** in the entry's launcher box; failed or unclear results belong in the report too.
+Change source YAML only; never edit `compat.json` or other generated files.
 
 ## Files you shouldn't edit
 

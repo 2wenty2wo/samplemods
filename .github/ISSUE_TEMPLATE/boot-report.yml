@@ -3,6 +3,14 @@ description: Tell us whether a project booted with your launcher and firmware.
 title: "Boot report: "
 labels: ["boot-report"]
 body:
+  - type: markdown
+    attributes:
+      value: >-
+        Know GitHub? Add the project id under `compatible:` in the launcher's file and open a PR:
+        [SampleBoot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/sampleboot/tool.yaml),
+        [MP Selector](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/mpselector/tool.yaml),
+        [HS Boot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/hs-boot/tool.yaml).
+        Otherwise, fill in this report.
   - type: input
     id: entry
     attributes:
