@@ -1,9 +1,9 @@
 <script>
 	import { base } from '$app/paths';
 	import CheckIcon from '$lib/CheckIcon.svelte';
+	import CategoryChip from '$lib/components/CategoryChip.svelte';
 	import {
 		sectionGlow,
-		sectionSingularLabel,
 		entryPath,
 		initials
 	} from '$lib/categories.js';
@@ -293,9 +293,7 @@
 									<div class="related-main">
 										<div class="related-title-row">
 											<span class="related-name">{rel.name}</span>
-											<span class="chip chip-category related-chip"
-												>{sectionSingularLabel(rel.section)}</span
-											>
+											<CategoryChip section={rel.section} class="related-chip" />
 										</div>
 										{#if row?.versions}
 											<p class="related-meta">
@@ -449,7 +447,7 @@
 		white-space: nowrap;
 	}
 
-	.related-chip {
+	.related-title-row :global(.related-chip) {
 		flex-shrink: 0;
 		font-size: 0.58rem;
 		padding: 0.05rem 0.3rem;

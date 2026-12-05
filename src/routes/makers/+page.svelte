@@ -5,8 +5,9 @@
 	import SearchIcon from '$lib/SearchIcon.svelte';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
+	import CategoryChip from '$lib/components/CategoryChip.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { sectionGlow, sectionSingularLabel, initials } from '$lib/categories.js';
+	import { initials } from '$lib/categories.js';
 	import { assetUrl } from '$lib/media.js';
 
 	let { data } = $props();
@@ -151,10 +152,7 @@
 							<strong class="maker-name">{maker.name}</strong>
 							<div class="section-chips">
 								{#each maker.sections as sec (sec)}
-									<span
-										class="chip chip-category maker-chip"
-										style="--pad-glow: {sectionGlow(sec)}">{sectionSingularLabel(sec)}</span
-									>
+									<CategoryChip section={sec} class="maker-chip" />
 								{/each}
 							</div>
 						</div>
@@ -419,7 +417,7 @@
 		gap: 0.26rem;
 	}
 
-	.maker-chip {
+	.section-chips :global(.maker-chip) {
 		font-size: 0.6rem;
 		padding: 0.05rem 0.3rem;
 		border-bottom-width: 2px;

@@ -6,12 +6,12 @@
 	import { makerPath } from '$lib/makers.js';
 	import {
 		sectionGlow,
-		sectionSingularLabel,
 		initials,
 		hostnameOf
 	} from '$lib/categories.js';
 	import { assetUrl } from '$lib/media.js';
 	import { formatCatalogDate, formatRelativeDay } from '$lib/format-date.js';
+	import CategoryChip from '$lib/components/CategoryChip.svelte';
 	import EntryProse from '$lib/components/EntryProse.svelte';
 
 	/** @type {{
@@ -115,9 +115,7 @@
 				{rel.entryName}
 			</span>
 
-			<span id="rel-section-{rel.key}" class="chip chip-category compact-cat"
-				>{sectionSingularLabel(rel.section)}</span
-			>
+			<CategoryChip id="rel-section-{rel.key}" section={rel.section} class="compact-cat" />
 
 			{#if showVersion && (rel.label ?? rel.tag)}
 				<div class="compact-version-wrap">
@@ -178,7 +176,7 @@
 							{rel.entryName}
 						</a>
 						{#if rel.author}<span class="maker-byline">by <a href="{base}{makerPath(rel.author)}">{rel.author}</a></span>{/if}
-						<span class="chip chip-category">{sectionSingularLabel(rel.section)}</span>
+						<CategoryChip section={rel.section} />
 						{#if rel.html_url && rel.status !== 'removed'}
 							<a
 								class="screen-badge date release-tag-link"
@@ -309,7 +307,7 @@
 		line-height: 1.15;
 	}
 
-	.compact-cat {
+	.compact-grid :global(.compact-cat) {
 		flex-shrink: 0;
 		font-size: 0.68rem;
 		padding: 0.08rem 0.36rem;
@@ -584,7 +582,7 @@
 			line-height: 1.15;
 		}
 
-		.compact-cat {
+		.compact-grid :global(.compact-cat) {
 			grid-column: 3;
 			grid-row: 1;
 			justify-self: end;
@@ -618,7 +616,7 @@
 			grid-row: 1;
 		}
 
-		.no-version .compact-cat {
+		.no-version :global(.compact-cat) {
 			grid-column: 2;
 			grid-row: 2;
 			justify-self: start;

@@ -1,11 +1,11 @@
 <script>
 	import { base } from '$app/paths';
 	import SeoHead from '$lib/SeoHead.svelte';
+	import CategoryChip from '$lib/components/CategoryChip.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 	import {
 		sectionGlow,
 		sectionSingular,
-		sectionSingularLabel,
 		initials
 	} from '$lib/categories.js';
 	import { assetUrl } from '$lib/media.js';
@@ -477,11 +477,7 @@
 									>
 								{/if}
 								<strong class="rank-name">{hub.name}</strong>
-								<span
-									class="chip chip-category rank-chip"
-									style="--pad-glow: {sectionGlow(hub.section)}"
-									>{sectionSingularLabel(hub.section)}</span
-								>
+								<CategoryChip section={hub.section} class="rank-chip" />
 							</div>
 							<span class="screen-badge date rank-badge amber-badge"
 								>{hub.incoming_links} {hub.incoming_links === 1 ? 'link' : 'links'}</span
@@ -569,11 +565,7 @@
 						<li class="ng-row">
 							<div class="ng-left">
 								<a class="ng-name" href="{base}{rec.path}">{rec.name}</a>
-								<span
-									class="chip chip-category rank-chip"
-									style="--pad-glow: {sectionGlow(rec.section)}"
-									>{sectionSingularLabel(rec.section)}</span
-								>
+								<CategoryChip section={rec.section} class="rank-chip" />
 							</div>
 							<div class="ng-meta">
 								<span>
@@ -925,7 +917,8 @@
 		white-space: nowrap;
 	}
 
-	.rank-chip {
+	.rank-left :global(.rank-chip),
+	.ng-left :global(.rank-chip) {
 		font-size: 0.6rem;
 		padding: 0.04rem 0.28rem;
 		border-bottom-width: 2px;
