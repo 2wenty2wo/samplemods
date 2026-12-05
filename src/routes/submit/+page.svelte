@@ -18,9 +18,33 @@
 	const description = `Add or update a catalog project on GitHub. Your change becomes a pull request and you're credited as a contributor once it's merged.`;
 	const newEntryIssueUrl = githubNewEntryIssueUrl();
 	const changeEntryIssueUrl = githubChangeEntryIssueUrl();
+
+	const exampleYaml = `name: My Project
+description: A concise description of what the project does and where it runs.
+repo: owner/repository
+# Or omit repo and set website instead:
+# website: https://example.com/project
+author: owner
+install: sd-card
+runs_on: [device]
+audience: [musician]
+
+# Optional fields makers commonly use:
+# firmware: 1.3.0.12, 1.4.0.8
+# status: beta              # stable | beta | experimental | archived | concept
+# tags: [synth, sequencer]
+# hosts: [melodee-sample]   # required for plugins (host app IDs); omit for knob-fx
+# downloads:                # replaces the auto "Download latest release" button
+#   - label: Download for FW 1.4
+#     url: https://github.com/owner/repository/releases/latest`;
 </script>
 
-<SeoHead title={title} description={description} url={absoluteUrl('/submit/', base)} image={defaultShareImage(base)} />
+<SeoHead
+	{title}
+	{description}
+	url={absoluteUrl('/submit/', base)}
+	image={defaultShareImage(base)}
+/>
 
 <section class="mpc-hero-band" aria-label="Contributing guide">
 	<div class="mpc-hero-inner">
@@ -39,11 +63,52 @@
 </section>
 
 <div class="wrap info-grid">
-	<article class="info-card mpc-panel">
-		<h2>Add a project</h2>
-		<p>Pick the section that fits, then GitHub opens a starter file for you to edit.</p>
+	<div class="choice-row">
+		<article class="choice-card mpc-panel">
+			<p class="choice-kicker">Option 1</p>
+			<h2>Add a new project</h2>
+			<p>
+				List a new MPC Sample mod, app, plugin, Knob FX, game, tool, guide or developer library.
+				Pick a section below to open a pre-filled starter file on GitHub.
+			</p>
+			<div class="card-actions">
+				<a class="hw-action-btn orange" href="#add-project">Pick a section ↓</a>
+			</div>
+		</article>
+
+		<article class="choice-card mpc-panel">
+			<p class="choice-kicker">Option 2</p>
+			<h2>Update your listing</h2>
+			<p>
+				Open your project page and press <strong>Edit on GitHub</strong> at the bottom. You can
+				update descriptions, firmware support, screenshots, or download links in one pull request.
+			</p>
+			<div class="card-actions">
+				<a class="hw-action-btn blue" href="{base}/">Find your project</a>
+				<a class="hw-action-btn grey" href="{base}/makers/">Browse makers</a>
+			</div>
+		</article>
+	</div>
+
+	<article id="add-project" class="info-card mpc-panel">
+		<h2>Pick a section to add a project</h2>
+		<ol class="steps-strip">
+			<li class="step-box">
+				<span class="step-num" aria-hidden="true">1</span>
+				<span>Pick a section — GitHub opens a pre-filled file.</span>
+			</li>
+			<li class="step-box">
+				<span class="step-num" aria-hidden="true">2</span>
+				<span>Change <code>your-id</code> in the file name and fill in the fields.</span>
+			</li>
+			<li class="step-box">
+				<span class="step-num" aria-hidden="true">3</span>
+				<span>Click <strong>Propose changes</strong>, then <strong>Create pull request</strong>.</span>
+			</li>
+		</ol>
+
 		<div class="section-picker">
-			{#each SECTIONS as section}
+			{#each SECTIONS as section (section)}
 				<a
 					class="section-link"
 					href={githubNewEntryUrl(section)}
@@ -58,37 +123,16 @@
 				</a>
 			{/each}
 		</div>
-		<ol class="steps">
-			<li>Pick a section — GitHub opens a pre-filled file.</li>
-			<li>Change <code>your-id</code> in the file name and fill in the fields.</li>
-			<li>Click <strong>Propose changes</strong>, then <strong>Create pull request</strong>.</li>
-		</ol>
-	</article>
-
-	<article class="info-card mpc-panel">
-		<h2>Fix a listing</h2>
-		<p>
-			Use <strong>Edit on GitHub</strong> at the bottom of any
-			<a href="{base}/">project page</a>.
-		</p>
 	</article>
 
 	<details class="info-card mpc-panel details-card">
 		<summary><CaretIcon /><span>What goes in the file?</span></summary>
 		<div class="details-body">
-			<pre class="code-screen"><code>name: My Project
-description: A concise description of what the project does and where it runs.
-repo: owner/repository
-# Or omit repo and set website instead:
-# website: https://example.com/project
-author: owner
-install: sd-card
-runs_on: [device]
-audience: [musician]
-# tags: [example]</code></pre>
+			<pre class="code-screen"><code>{exampleYaml}</code></pre>
 			<p>
-				Screenshots go in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code>; optional
-				<code>logo.*</code> beside the YAML. Keep images under 500&nbsp;KB. Full notes in
+				Screenshots go in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code> (sorted by
+				filename — <code>01-...</code> becomes the card image); optional <code>logo.*</code> beside
+				the YAML. Keep images under 500&nbsp;KB. Full notes in
 				<a
 					href="https://github.com/2wenty2wo/samplemods/blob/main/CONTRIBUTING.md"
 					target="_blank"
@@ -144,47 +188,127 @@ audience: [musician]
 <style>
 	.info-grid {
 		display: grid;
-		gap: 1.35rem;
+		gap: 1.25rem;
 	}
 
-	.info-card {
-		border-top: 4px solid var(--mpc-btn-orange);
-		padding: 1.25rem;
+	.choice-row {
 		display: grid;
-		gap: 0.7rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+		align-items: stretch;
 	}
 
+	.choice-card {
+		padding: 1.25rem 1.35rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+	}
+
+	.choice-kicker {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: var(--mpc-silkscreen-muted);
+	}
+
+	.choice-card h2,
 	.info-card h2 {
 		margin: 0;
 		font-family: var(--font-display);
 		font-weight: 800;
 		font-size: 1.15rem;
+		color: var(--mpc-pad-text);
 	}
 
+	.choice-card p,
 	.info-card p {
 		margin: 0;
 		color: #25272e;
+		line-height: 1.55;
 	}
 
-	.info-card a {
+	.choice-card .card-actions {
+		margin-top: auto;
+		padding-top: 0.45rem;
+	}
+
+	.card-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+	}
+
+	.info-card {
+		padding: 1.25rem 1.35rem;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.info-card a:not(.hw-action-btn):not(.section-link) {
 		color: var(--mpc-silkscreen);
 		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+	}
+
+	.info-card a:not(.hw-action-btn):not(.section-link):hover {
+		color: #000;
+		text-decoration: none;
+	}
+
+	.steps-strip {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.6rem;
+	}
+
+	.step-box {
+		background: var(--mpc-body-light);
+		border: 1px solid rgb(27 28 32 / 0.16);
+		border-radius: 5px;
+		padding: 0.55rem 0.72rem;
+		font-size: 0.82rem;
+		line-height: 1.38;
+		color: #25272e;
+		display: flex;
+		gap: 0.5rem;
+		align-items: baseline;
+	}
+
+	.step-num {
+		font-family: var(--font-mono);
+		font-weight: 800;
+		font-size: 0.72rem;
+		background: var(--mpc-bezel-black);
+		color: var(--mpc-screen-yellow);
+		padding: 0.1rem 0.4rem;
+		border-radius: 3px;
+		flex-shrink: 0;
 	}
 
 	.section-picker {
 		display: grid;
-		gap: 0.55rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.6rem;
 	}
 
 	.section-link {
 		display: grid;
-		gap: 0.15rem;
-		padding: 0.7rem 0.85rem;
+		gap: 0.2rem;
+		padding: 0.78rem 0.95rem;
 		background: var(--mpc-screen-bg);
 		border: 2px solid #252934;
 		border-radius: 6px;
 		text-decoration: none;
 		color: inherit;
+		transition: border-color 120ms ease;
 	}
 
 	.section-link:hover {
@@ -194,7 +318,7 @@ audience: [musician]
 	.section-name {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.4em;
+		gap: 0.42em;
 		font-family: var(--font-display);
 		font-weight: 800;
 		font-size: 0.95rem;
@@ -222,13 +346,14 @@ audience: [musician]
 	.details-card summary {
 		cursor: pointer;
 		list-style: none;
-		padding: 1.25rem;
+		padding: 1.05rem 1.25rem;
 		font-family: var(--font-display);
 		font-weight: 800;
-		font-size: 1.05rem;
+		font-size: 1rem;
 		display: flex;
 		align-items: flex-start;
 		gap: 0.34rem;
+		color: var(--mpc-pad-text);
 	}
 
 	.details-card summary::-webkit-details-marker {
@@ -238,7 +363,7 @@ audience: [musician]
 	.details-card summary :global(.caret-icon) {
 		width: 0.81rem;
 		height: 0.81rem;
-		margin-top: 0.37rem;
+		margin-top: 0.32rem;
 		color: var(--mpc-silkscreen-muted);
 		flex-shrink: 0;
 	}
@@ -272,7 +397,7 @@ audience: [musician]
 	}
 
 	.issue-fallback {
-		margin: 0.25rem 0 0.5rem;
+		margin: 0.15rem 0 0.5rem;
 		font-size: 0.88rem;
 		line-height: 1.5;
 		color: var(--mpc-silkscreen-muted);
@@ -281,5 +406,29 @@ audience: [musician]
 	.issue-fallback a {
 		color: var(--mpc-silkscreen);
 		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+	}
+
+	.issue-fallback a:hover {
+		color: #000;
+		text-decoration: none;
+	}
+
+	@media (max-width: 720px) {
+		.choice-row,
+		.steps-strip,
+		.section-picker {
+			grid-template-columns: 1fr;
+		}
+
+		.choice-card,
+		.info-card {
+			padding: 1rem 1.05rem;
+		}
+
+		.details-card {
+			padding: 0;
+		}
 	}
 </style>
