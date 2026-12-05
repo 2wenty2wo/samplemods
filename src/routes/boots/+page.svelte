@@ -2,6 +2,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { base } from '$app/paths';
 	import CheckIcon from '$lib/CheckIcon.svelte';
+	import CategoryChip from '$lib/components/CategoryChip.svelte';
 	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
@@ -9,9 +10,7 @@
 	import {
 		firmwareFilterGlow,
 		firmwareFromParam,
-		initials,
-		sectionGlow,
-		sectionSingularLabel
+		initials
 	} from '$lib/categories.js';
 	import { filterBootsMatrix } from '$lib/boots-matrix.js';
 	import { assetUrl } from '$lib/media.js';
@@ -216,9 +215,7 @@
 									{@render entryThumb(row, 40)}
 									<span class="entry-text">
 										<span class="entry-name">{row.name}</span>
-										<span class="chip chip-category" style="--pad-glow: {sectionGlow(row.section)}"
-											>{sectionSingularLabel(row.section)}</span
-										>
+										<CategoryChip section={row.section} />
 									</span>
 								</a>
 							</th>
@@ -248,9 +245,7 @@
 					{@render entryThumb(row, 44)}
 					<span class="entry-text">
 						<span class="entry-name">{row.name}</span>
-						<span class="chip chip-category" style="--pad-glow: {sectionGlow(row.section)}"
-							>{sectionSingularLabel(row.section)}</span
-						>
+						<CategoryChip section={row.section} />
 					</span>
 				</a>
 				<div class="mobile-grid mpc-tray">

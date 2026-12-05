@@ -1,6 +1,7 @@
 <script>
 	import { base } from '$app/paths';
 	import CaretIcon from '$lib/CaretIcon.svelte';
+	import SectionIcon from '$lib/SectionIcon.svelte';
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
@@ -49,7 +50,10 @@
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					<span class="section-name">{sectionLabel(section)}</span>
+					<span class="section-name">
+						<SectionIcon {section} />
+						{sectionLabel(section)}
+					</span>
 					<span class="section-hint">{sectionExplainer(section)}</span>
 				</a>
 			{/each}
@@ -188,6 +192,9 @@ audience: [musician]
 	}
 
 	.section-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
 		font-family: var(--font-display);
 		font-weight: 800;
 		font-size: 0.95rem;

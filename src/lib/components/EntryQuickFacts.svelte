@@ -1,5 +1,6 @@
 <script>
 import { base } from '$app/paths';
+	import InstallIcon from '$lib/InstallIcon.svelte';
 	import { entryPath, priceFact, sourceFact } from '$lib/categories.js';
 
 	/** @type {{
@@ -43,7 +44,10 @@ import { base } from '$app/paths';
 
 		{#if install}
 			<dt>Install</dt>
-			<dd>{install}</dd>
+			<dd class="spec-install-dd">
+				<InstallIcon install={mod.install} />
+				{install}
+			</dd>
 		{/if}
 
 		{#if audienceText}
@@ -185,6 +189,12 @@ import { base } from '$app/paths';
 		font-family: var(--font-mono);
 		font-size: 0.92em;
 		color: var(--mpc-screen-text);
+	}
+
+.spec-install-dd {
+		display: flex;
+		align-items: center;
+		gap: 0.35em;
 	}
 
 .spec-fw-dd {
