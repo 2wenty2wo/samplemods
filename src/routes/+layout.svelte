@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { SITE_NAME } from '$lib/site.js';
+	import { SECTIONS, sectionLabel, sectionSingular } from '$lib/categories.js';
 	import catalogMeta from '$lib/catalog-meta.json';
 	import LogoMark from '$lib/LogoMark.svelte';
 	import GithubLogo from '$lib/GithubLogo.svelte';
@@ -111,45 +112,74 @@
 </main>
 
 <footer class="site-footer">
-	<div class="site-footer-inner">
-		<div class="footer-col">
-			<div class="footer-brand">
-				<LogoMark class="footer-mark" />
-				<p class="wordmark footer-wordmark">{SITE_NAME}</p>
+	<div class="footer-top">
+		<div class="site-footer-inner">
+			<div class="footer-row-main">
+				<div class="footer-brand">
+					<LogoMark class="footer-mark" />
+					<p class="wordmark footer-wordmark">{SITE_NAME}</p>
+				</div>
+
+				<nav class="footer-nav" aria-label="Footer">
+					<a href="{base}/">All projects</a>
+					<a href="{base}/releases/">Releases</a>
+					<a href="{base}/makers/">Makers</a>
+					<a href="{base}/boots/">Launchers</a>
+					<a href="{base}/scene/">Scene</a>
+					<a href="{base}/submit/">Submit</a>
+					<a href="{base}/about/">About</a>
+				</nav>
+
+				<div class="footer-actions">
+					<a
+						class="hw-action-btn orange"
+						href="https://github.com/2wenty2wo/samplemods"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<span><StarIcon />Star on GitHub{repoStars ? ` · ${repoStars}` : ''}</span>
+					</a>
+					<a
+						class="hw-action-btn blue"
+						href="https://github.com/2wenty2wo/samplemods/blob/main/CONTRIBUTING.md"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Contribute on GitHub
+					</a>
+				</div>
 			</div>
-			<p class="footer-copy">
+
+			<div class="footer-sections">
+				<span class="footer-sections-label">Browse sections</span>
+				{#each SECTIONS as sec (sec)}
+					<a href="{base}/?section={sectionSingular(sec)}"
+						>{sec === 'dev' ? 'Dev' : sectionLabel(sec)}</a
+					>
+				{/each}
+			</div>
+		</div>
+	</div>
+
+	<div class="footer-bottom">
+		<div class="site-footer-inner footer-bottom-inner">
+			<p class="footer-disclaimer">
 				An independent, community-maintained index of mods, apps, games, tools and
 				guides for the Akai MPC Sample. Not affiliated with or endorsed by Akai Professional /
 				inMusic Brands. Installing mods or firmware is at your
 				<a href="{base}/about/">own risk</a>.
 			</p>
-		</div>
-
-		<div class="footer-col">
-			<p class="footer-heading">Explore &amp; Contribute</p>
-			<div class="footer-actions">
+			<div class="footer-data-links">
+				<a href="{base}/releases.xml">RSS feed</a>
+				<a href="{base}/catalog.json">Public JSON</a>
 				<a
-					class="hw-action-btn orange"
 					href="https://github.com/2wenty2wo/samplemods"
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					<span><StarIcon />Star on GitHub{repoStars ? ` · ${repoStars}` : ''}</span>
-				</a>
-				<a
-					class="hw-action-btn blue"
-					href="https://github.com/2wenty2wo/samplemods/blob/main/CONTRIBUTING.md"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					Contribute on GitHub
+					GitHub
 				</a>
 			</div>
-			<p class="footer-copy">
-				<a href="{base}/submit/">How to submit a project</a> ·
-				<a href="{base}/about/">About this catalog</a> ·
-				<a href="{base}/catalog.json">Public JSON feed</a>
-			</p>
 		</div>
 	</div>
 </footer>
