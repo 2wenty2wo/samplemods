@@ -219,7 +219,6 @@
 	{#if filtered.length === 0}
 		<div class="empty-state mpc-panel">
 			<p class="empty-title">No projects match those filters.</p>
-			<p class="empty-sub">Try clearing your search query or switching back to All sections.</p>
 			<div class="empty-actions">
 				<button type="button" class="hw-btn" onclick={resetFilters}>Reset filters</button>
 				{#if section && query.trim()}
@@ -251,15 +250,9 @@
 	}
 
 .empty-title {
-		margin: 0 0 0.35rem;
+		margin: 0;
 		font-weight: 700;
 		font-size: 1.05rem;
-	}
-
-.empty-sub {
-		margin: 0;
-		font-size: 0.875rem;
-		color: var(--mpc-silkscreen-muted);
 	}
 
 .empty-actions {

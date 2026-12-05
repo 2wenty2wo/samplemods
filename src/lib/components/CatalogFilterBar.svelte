@@ -259,19 +259,9 @@
 	}
 
 .reset-link {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		background: none;
-		border: none;
 		padding: 0;
 		margin: 0;
 		line-height: inherit;
-		font: inherit;
-		font-weight: 700;
-		color: var(--mpc-accent-red);
-		text-decoration: underline;
-		cursor: pointer;
 		opacity: 1;
 		transition: opacity 160ms var(--ease-out);
 	}
