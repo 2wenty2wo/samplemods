@@ -142,6 +142,11 @@ a:hover {
 	text-decoration: none;
 }
 
+input[type='search']::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+	appearance: none;
+}
+
 :focus-visible {
 	outline: 3px solid var(--mpc-focus-ring);
 	outline-offset: 2px;

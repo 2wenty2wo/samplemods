@@ -130,6 +130,12 @@
 		}
 	}
 
+	function resetFilters() {
+		selectSection('');
+		selectFirmware('');
+		onQueryInput('');
+	}
+
 	const filtered = $derived.by(() => {
 		const q = query.trim().toLowerCase();
 		let list = mods.filter((mod) => {
@@ -207,12 +213,21 @@
 		{selectSection}
 		{selectFirmware}
 		{onQueryInput}
+		{resetFilters}
 	/>
 
 	{#if filtered.length === 0}
 		<div class="empty-state mpc-panel">
 			<p class="empty-title">No projects match those filters.</p>
 			<p class="empty-sub">Try clearing your search query or switching back to All sections.</p>
+			<div class="empty-actions">
+				<button type="button" class="hw-btn" onclick={resetFilters}>Reset filters</button>
+				{#if section && query.trim()}
+					<button type="button" class="hw-btn" onclick={() => selectSection('')}>
+						Search all sections
+					</button>
+				{/if}
+			</div>
 		</div>
 	{:else}
 		<ul class="card-grid" use:animateGrid>
@@ -245,6 +260,14 @@
 		margin: 0;
 		font-size: 0.875rem;
 		color: var(--mpc-silkscreen-muted);
+	}
+
+.empty-actions {
+		margin-top: 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
 	}
 
 .card-grid {

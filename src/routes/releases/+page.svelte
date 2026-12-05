@@ -4,7 +4,7 @@
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { sectionLabel } from '$lib/categories.js';
+	import { SECTIONS, sectionLabel } from '$lib/categories.js';
 	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
 	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
 	import RssIcon from '$lib/RssIcon.svelte';
@@ -13,13 +13,15 @@
 	let { data } = $props();
 	const releases = $derived(data.releases ?? []);
 
-	const FILTER_SECTIONS = ['mods', 'apps', 'plugins', 'knob-fx', 'games', 'tools'];
+	const filterSections = $derived(
+		SECTIONS.filter((s) => releases.some((r) => r.section === s))
+	);
 
 	let section = $state('');
 
 	const sectionCounts = $derived(
 		Object.fromEntries(
-			FILTER_SECTIONS.map((s) => [s, releases.filter((r) => r.section === s).length])
+			filterSections.map((s) => [s, releases.filter((r) => r.section === s).length])
 		)
 	);
 
@@ -104,12 +106,12 @@
 		<div class="filter-group">
 			<span class="silk-label">SECTION</span>
 			<SectionFilterButtons
-				sections={FILTER_SECTIONS}
+				sections={filterSections}
 				selected={section}
 				totalCount={releases.length}
 				counts={sectionCounts}
 				onSelect={(next) => (section = next)}
-				layout="wrap"
+				layout="grid"
 			/>
 		</div>
 	</section>
