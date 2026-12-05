@@ -4,8 +4,9 @@
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { sectionGlow, sectionLabel } from '$lib/categories.js';
+	import { sectionLabel } from '$lib/categories.js';
 	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
+	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
 	import RssIcon from '$lib/RssIcon.svelte';
 	import { formatCatalogDate, utcDayKey } from '$lib/format-date.js';
 
@@ -102,28 +103,14 @@
 	<section class="filter-bar mpc-panel" aria-label="Filter releases by section">
 		<div class="filter-group">
 			<span class="silk-label">SECTION</span>
-			<div class="hw-buttons" role="group" aria-label="Section">
-				<button
-					type="button"
-					class="hw-btn"
-					style="--btn-lit: #FF8A1E"
-					aria-pressed={section === ''}
-					onclick={() => (section = '')}
-				>
-					All <span class="btn-count">{releases.length}</span>
-				</button>
-				{#each FILTER_SECTIONS as cat}
-					<button
-						type="button"
-						class="hw-btn"
-						style="--btn-lit: {sectionGlow(cat)}"
-						aria-pressed={section === cat}
-						onclick={() => (section = cat)}
-					>
-						{sectionLabel(cat)} <span class="btn-count">{sectionCounts[cat]}</span>
-					</button>
-				{/each}
-			</div>
+			<SectionFilterButtons
+				sections={FILTER_SECTIONS}
+				selected={section}
+				totalCount={releases.length}
+				counts={sectionCounts}
+				onSelect={(next) => (section = next)}
+				layout="wrap"
+			/>
 		</div>
 	</section>
 
@@ -198,31 +185,6 @@
 		display: grid;
 		gap: 0.45rem;
 		flex: 1 1 100%;
-	}
-
-	.hw-buttons {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
-	}
-
-	.btn-count {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 700;
-		line-height: 1;
-		opacity: 0.82;
-		padding: 0.14rem 0.34rem;
-		border-radius: 3px;
-		background: rgb(0 0 0 / 0.22);
-	}
-
-	.hw-btn[aria-pressed='true'] .btn-count {
-		background: rgb(0 0 0 / 0.16);
-		opacity: 0.95;
 	}
 
 	.results-bar {

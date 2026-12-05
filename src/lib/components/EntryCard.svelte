@@ -2,6 +2,7 @@
 import { base } from '$app/paths';
 	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
+	import SectionIcon from '$lib/SectionIcon.svelte';
 	import {
 		sectionGlow,
 		sectionSingularLabel,
@@ -96,6 +97,7 @@ import { base } from '$app/paths';
 
 	<div class="card-badges">
 		<span id="card-section-{mod.id}" class="chip chip-category">
+			<SectionIcon section={mod.section} />
 			{sectionSingularLabel(mod.section)}
 		</span>
 		{#if install}

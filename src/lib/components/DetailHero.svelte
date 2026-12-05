@@ -5,6 +5,7 @@
 	import { base } from '$app/paths';
 	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
+	import SectionIcon from '$lib/SectionIcon.svelte';
 	import {
 		entryPath,
 		sectionLabel,
@@ -114,6 +115,7 @@
 			<div class="hero-info-col">
 				<div class="hero-badges">
 					<span class="chip chip-category">
+						<SectionIcon section={mod.section} />
 						{sectionSingularLabel(mod.section)}
 					</span>
 					{#if install}
