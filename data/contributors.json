@@ -1,17 +1,23 @@
 {
-  "stars": 14,
+  "stars": 15,
   "contributors": [
     {
       "login": "2wenty2wo",
       "avatar_url": "https://avatars.githubusercontent.com/u/11643336?v=4",
       "html_url": "https://github.com/2wenty2wo",
-      "contributions": 578
+      "contributions": 585
     },
     {
       "login": "hmukhwana",
       "avatar_url": "https://avatars.githubusercontent.com/u/240035121?v=4",
       "html_url": "https://github.com/hmukhwana",
       "contributions": 6
+    },
+    {
+      "login": "OSCILLUNE",
+      "avatar_url": "https://avatars.githubusercontent.com/u/356142162?v=4",
+      "html_url": "https://github.com/OSCILLUNE",
+      "contributions": 2
     },
     {
       "login": "damonflores",
@@ -29,12 +35,6 @@
       "login": "justinknight93",
       "avatar_url": "https://avatars.githubusercontent.com/u/19812682?v=4",
       "html_url": "https://github.com/justinknight93",
-      "contributions": 1
-    },
-    {
-      "login": "OSCILLUNE",
-      "avatar_url": "https://avatars.githubusercontent.com/u/356142162?v=4",
-      "html_url": "https://github.com/OSCILLUNE",
       "contributions": 1
     }
   ]

@@ -21,11 +21,15 @@ The full list of synths and drum machines is [hdslave Synths & Drum Machines](ht
 
 > **Desktop CLAP version (macOS & Windows):** A separate desktop CLAP build with all MPC screens on one interactive panel lives in [**`mac-clap/`**](mac-clap/) (`cd mac-clap && ./install-macos.sh`). The SP-16 build is [below](#freesp16).
 
-Anvil runs on the Akai MPC Sample under [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55). Hosts list it as **hdslave Anvil** (id `com.hdslave.anvil`, version 0.11.2). It follows the front panel and the normalled signal flow of the Moog DFAM and the Behringer Edge: dual VCOs with linear FM, hard sync, white or pink noise, an overdriving mixer, and a 4-pole low-pass or high-pass ladder, without the patch bay. One modulation control is new: **VCO EG > FM 1-2 Amt**.
+Anvil runs on the Akai MPC Sample under [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55). Hosts list it as **hdslave Anvil** (id `com.hdslave.anvil`, version 0.11.3). It follows the front panel and the normalled signal flow of the Moog DFAM and the Behringer Edge: dual VCOs with linear FM, hard sync, white or pink noise, an overdriving mixer, and a 4-pole low-pass or high-pass ladder, without the patch bay. One modulation control is new: **VCO EG > FM 1-2 Amt**.
 
 The screen uses `melodee.screen/1` on Melodee 0.7 and on hdslaveOS built from it. Open Edit on the plug-in track, or choose PANEL on Stage.
 
 The 8-step pitch and velocity sequencer has a variable Length and follows the host's swing. Steps land on the beat while the transport is playing, stop when it stops, and follow a jump in the song. On **hdslaveOS**, Anvil draws its own step bars and velocities on the MPC Sample (see [The screen](#the-screen)).
+
+## Donate
+
+If you'd like to support the work on these plug-ins, you can donate at [ko-fi.com/hdslave](https://ko-fi.com/hdslave).
 
 ## hdslave plug-in license
 
@@ -109,11 +113,13 @@ The object is ARMv7-A, softfp, glibc 2.13, and it needs only `libm` and `libc`. 
 
 The 0.11.2 source build keeps its sequencer awake through rests and scopes chokes to the matching CLAP note address.
 
+The 0.11.4 source build paints the same pixels for about a quarter less work on the unit's processor. A frame of the moving masthead took 12,522,226 guest instructions under qemu-arm as a Cortex-A9 and takes 9,083,168; all 76 paints of the comparison (at rest, playing, turning the selector and dragging) matched pixel for pixel. Its rounding no longer calls the C library, which is soft-float on the unit (about 18,000 `floorf` calls a frame), and each row of the masthead art is stretched across once instead of once for every canvas row beside it. These are counts of instructions in an emulator, not times on a unit. The masthead still moves on every 40 ms frame, at rest as well.
+
 To create a stick ZIP after building, use a local [sp16plugins checkout](https://github.com/hdslave/sp16plugins).
 The ZIP contains `Plugins/Anvil.clap` and `PluginDocs/hdslave Anvil-docs/`.
 
 ```sh
-tools/package-sp16.sh /path/to/sp16plugins build/Anvil-sp16.clap build/hdslave-Anvil-freesp16-0.11.2.zip
+tools/package-sp16.sh /path/to/sp16plugins build/Anvil-sp16.clap build/hdslave-Anvil-freesp16-0.11.4.zip
 ```
 
 The SP-16 editor marks the selected step in violet and the playing step in lime. On STEPS, **SEQ** marks the selected step’s pitch and velocity on knobs 1–2. **PATCH** marks cutoff, resonance, filter decay and amp decay on knobs 3–6 for the whole patch. Drag a parameter card up or right to increase its value, or down or left to decrease it. Touching a card on VCO or SEQ also selects its encoder bank. The six hardware knobs can continue the edit from the displayed values.
@@ -389,7 +395,11 @@ two; a downbeat the loop's end left silent still played, in whole blocks and in 
 change inside a block, the place off its line (up to 0.002 of a quarter either way, also in parts; swing 60's ticks;
 run twice a block; at 127 and 40 BPM: each step once, near its place) and moved back under and over a 64th note,
 Clock Div changed on a downbeat, a button pressed through a flush and one stamped past its
-block; the same output whatever the block size (1, 37,
+block; reports a host refuses (0.11.3; hdslaveOS takes every one and never flushes, a desktop host may refuse when its
+queue is full): a button's release kept and sent again once, as 0 and recordable, without pressing again, a value the
+page set kept and sent again, the latest (the SP-16 page's queued gestures and values sent again in order, as they
+were made), and the plug-in asking to be run again (or flushed, inactive); a button pressed through an inactive flush doing nothing but reporting itself released;
+an inactive flush with no output queue keeping what waits and asking for nothing; the same output whatever the block size (1, 37,
 128, 4096 frames); Trigger, Advance, Run and MIDI notes; Length (a cycle of 3, Advance wrapping in it) and Swing (66 and
 75 %, and a jump between a step's grid line and its late clock); Notes: Steps (notes 36 to 39 and 44, a softer note);
 the pads (with Run on, each of notes 36 to 51 the same, to the bit, as Trigger on its step, with the transport stopped,

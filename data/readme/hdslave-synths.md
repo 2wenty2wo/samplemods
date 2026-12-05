@@ -4,7 +4,7 @@
 
 Ten instruments and one stereo effect for MPC Sample, macOS and Windows. Slink, Reverie, Anvil and Cortex Filter also have editions for the TORAIZ SP-16 running hdslaveOS-SP16 or a compatible freesp16 build.
 
-[Synthesizers](#synthesizers) · [Drums & percussion](#drums--percussion) · [Effects](#effects) · [Installation & source](#installation--source)
+[Synthesizers](#synthesizers) · [Drums & percussion](#drums--percussion) · [Effects](#effects) · [Installation & source](#installation--source) · [Donate](#donate)
 
 | Platform | Downloads and builds |
 | --- | --- |
@@ -223,6 +223,10 @@ The same drum pattern plays in HDSLAVE and MONO. The mixer opens the drum channe
 </details>
 
 Product and platform names are trademarks of their respective owners. These are independent projects with no affiliation to the hardware manufacturers or endorsement from the Melodee project.
+
+## Donate
+
+If you'd like to support the work on these plug-ins, you can donate at [ko-fi.com/hdslave](https://ko-fi.com/hdslave).
 
 ## hdslave plug-in license
 
