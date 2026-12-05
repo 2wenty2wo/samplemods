@@ -1,7 +1,7 @@
 # Icons
 
 `GithubLogo`, `DiscordLogo`, `YoutubeLogo`, `RedditLogo`, `InstagramLogo`,
-`Globe`, `DownloadIcon` and `SectionIcon` (except `knob-fx`, an original Sample Mods drawing based on the MPC Sample K1–K3 knobs) use the fill SVGs from [Phosphor Icons](https://github.com/phosphor-icons/core).
+`Globe`, `DownloadIcon`, `SectionIcon` (except `knob-fx`, an original Sample Mods drawing based on the MPC Sample K1–K3 knobs) and `InstallIcon` (except `sd-card`, an original Sample Mods drawing) use the fill SVGs from [Phosphor Icons](https://github.com/phosphor-icons/core).
 Source paths and Git blob hashes are recorded in each component.
 
 MIT License

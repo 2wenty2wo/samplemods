@@ -6,6 +6,7 @@
 	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import SectionIcon from '$lib/SectionIcon.svelte';
+	import InstallIcon from '$lib/InstallIcon.svelte';
 	import {
 		entryPath,
 		sectionLabel,
@@ -119,7 +120,10 @@
 						{sectionSingularLabel(mod.section)}
 					</span>
 					{#if install}
-						<span class="chip chip-install">{install}</span>
+						<span class="chip chip-install">
+							<InstallIcon install={mod.install} />
+							{install}
+						</span>
 					{/if}
 					{#if priceChip}
 						<span class="chip chip-price">{priceChip}</span>
