@@ -766,6 +766,7 @@ a:hover {
 
 .chip-install {
 	--chip-strip: var(--mpc-btn-blue-light);
+	gap: 0.28em;
 }
 
 .chip-price {
