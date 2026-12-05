@@ -1,6 +1,6 @@
 /**
  * "What boots what" matrix: boot-menu launchers × catalog targets.
- * Firmware badges only where compat.json (or equivalent) scopes them.
+ * Firmware scope comes from compat.json; cells render plain ✓ / — with version tooltips.
  */
 
 import { entryPath } from './categories.js';
@@ -39,41 +39,47 @@ function sortLaunchers(launchers) {
 }
 
 /**
- * @param {{ versions?: string, versions_1_4?: string, status?: string } | null | undefined} row
+ * @param {{ versions?: string, versions_1_4?: string } | null | undefined} row
  * @param {boolean} inCompatFile
  * @param {string[]} firmwareLines
  * @returns {{
- *   works: true,
- *   badges: Array<{ fw: '1.3' | '1.4', version: string }>,
- *   plainVersion: string | null,
- *   plainCheck: boolean
+ *   firmware: Array<'1.3' | '1.4'>,
+ *   titles: Record<string, string>
  * }}
  */
 function buildCell(row, inCompatFile, firmwareLines) {
-	/** @type {Array<{ fw: '1.3' | '1.4', version: string }>} */
-	const badges = [];
+	/** @type {Array<'1.3' | '1.4'>} */
+	const firmware = [];
+	/** @type {Record<string, string>} */
+	const titles = {};
 
 	if (inCompatFile && row) {
 		const lines = firmwareLines.length ? firmwareLines : ['1.3'];
 		const only14 = lines.length === 1 && lines[0] === '1.4';
 		if (only14) {
-			if (hasVersion(row.versions)) badges.push({ fw: '1.4', version: row.versions });
+			if (hasVersion(row.versions)) {
+				firmware.push('1.4');
+				titles['1.4'] = `1.4: ${row.versions}`;
+			}
 		} else {
-			if (hasVersion(row.versions)) badges.push({ fw: '1.3', version: row.versions });
-			if (hasVersion(row.versions_1_4)) badges.push({ fw: '1.4', version: row.versions_1_4 });
-		}
-		if (badges.length) {
-			return { works: true, badges, plainVersion: null, plainCheck: false };
+			if (hasVersion(row.versions)) {
+				firmware.push('1.3');
+				titles['1.3'] = `1.3: ${row.versions}`;
+			}
+			if (hasVersion(row.versions_1_4)) {
+				firmware.push('1.4');
+				titles['1.4'] = `1.4: ${row.versions_1_4}`;
+			}
 		}
 	}
 
-	const plainVersion = hasVersion(row?.versions) ? row.versions : null;
-	return {
-		works: true,
-		badges: [],
-		plainVersion,
-		plainCheck: !plainVersion
-	};
+	titles[''] = firmware.length
+		? firmware.map((fw) => titles[fw]).join(' · ')
+		: hasVersion(row?.versions)
+			? row.versions
+			: 'Boots';
+
+	return { firmware, titles };
 }
 
 /**
@@ -130,7 +136,6 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 
 
 	let linkCount = 0;
-	let scopedCellCount = 0;
 	/** @type {Set<string>} */
 	const rowsWith13 = new Set();
 	/** @type {Set<string>} */
@@ -151,12 +156,7 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 			const row = inCompatFile
 				? compatEntries[target.id]
 				: hasVersion(launcher.compatible_versions?.[target.id])
-					? {
-							versions: launcher.compatible_versions[target.id],
-							status: 'Works',
-							checked_by: '',
-							notes: ''
-						}
+					? { versions: launcher.compatible_versions[target.id] }
 					: null;
 			const cell = buildCell(
 				row,
@@ -164,11 +164,8 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 				Array.isArray(launcher.firmware_lines) ? launcher.firmware_lines : []
 			);
 			cells[launcher.id] = cell;
-			for (const badge of cell.badges) {
-				scopedCellCount += 1;
-				if (badge.fw === '1.3') rowsWith13.add(target.id);
-				if (badge.fw === '1.4') rowsWith14.add(target.id);
-			}
+			if (cell.firmware.includes('1.3')) rowsWith13.add(target.id);
+			if (cell.firmware.includes('1.4')) rowsWith14.add(target.id);
 		}
 		return {
 			id: target.id,
@@ -182,14 +179,14 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 		};
 	});
 
-	/** Launchers that have at least one scoped badge for a firmware line. */
+	/** Launchers that have at least one explicit record for a firmware line. */
 	/** @type {Record<'1.3' | '1.4', Set<string>>} */
 	const launchersWithFw = { '1.3': new Set(), '1.4': new Set() };
 	for (const row of rows) {
 		for (const [launcherId, cell] of Object.entries(row.cells)) {
 			if (!cell) continue;
-			for (const badge of cell.badges) {
-				launchersWithFw[badge.fw].add(launcherId);
+			for (const fw of cell.firmware) {
+				launchersWithFw[fw].add(launcherId);
 			}
 		}
 	}
@@ -201,7 +198,6 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 			entries: rows.length,
 			launchers: columns.length,
 			links: linkCount,
-			scopedCells: scopedCellCount,
 			fw13: rowsWith13.size,
 			fw14: rowsWith14.size
 		},
@@ -224,7 +220,7 @@ export function filterBootsMatrix(matrix, fw) {
 		};
 	}
 	const rows = matrix.rows.filter((row) =>
-		Object.values(row.cells).some((cell) => cell?.badges.some((b) => b.fw === fw))
+		Object.values(row.cells).some((cell) => cell?.firmware.includes(fw))
 	);
 	const active = new Set(matrix.launchersWithFw[fw] ?? []);
 	const dimmedLauncherIds = matrix.columns.map((c) => c.id).filter((id) => !active.has(id));
