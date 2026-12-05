@@ -6,6 +6,7 @@ import {
 	firmwareFilterLabel,
 	firmwareFilterParam,
 	firmwareFromParam,
+	githubBootReportIssueUrl,
 	githubChangeEntryIssueUrl,
 	githubEditEntryUrl,
 	githubNewEntryIssueUrl,
@@ -80,6 +81,14 @@ assert.equal(
 	githubNewEntryIssueUrl(),
 	'https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml'
 );
+
+const bootReportUrl = new URL(githubBootReportIssueUrl('https://samplemods.com/app/dfos/'));
+assert.equal(bootReportUrl.origin + bootReportUrl.pathname, 'https://github.com/2wenty2wo/samplemods/issues/new');
+assert.equal(bootReportUrl.searchParams.get('template'), 'boot-report.yml');
+assert.equal(bootReportUrl.searchParams.get('entry'), 'https://samplemods.com/app/dfos/');
+assert.equal(bootReportUrl.searchParams.has('launcher'), false);
+const encodedReportUrl = new URL(githubBootReportIssueUrl('project & test?'));
+assert.equal(encodedReportUrl.searchParams.get('entry'), 'project & test?');
 
 assert.equal(sectionLabel('mods'), 'Mods');
 assert.equal(sectionLabel('unknown'), 'unknown');
