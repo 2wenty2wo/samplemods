@@ -23,7 +23,8 @@
 	 *   query: string,
 	 *   selectSection: (next: string) => void,
 	 *   selectFirmware: (next: string) => void,
-	 *   onQueryInput?: (next: string) => void
+	 *   onQueryInput?: (next: string) => void,
+	 *   resetFilters?: () => void
 	 * }} */
 	let {
 		section,
@@ -36,7 +37,8 @@
 		query = $bindable(''),
 		selectSection,
 		selectFirmware,
-		onQueryInput
+		onQueryInput,
+		resetFilters
 	} = $props();
 
 	/** @param {string} next */
@@ -122,9 +124,13 @@
 					tabindex={section || firmware || query ? 0 : -1}
 					aria-hidden={!(section || firmware || query) ? 'true' : undefined}
 					onclick={() => {
-						selectSection('');
-						selectFirmware('');
-						setQuery('');
+						if (resetFilters) {
+							resetFilters();
+						} else {
+							selectSection('');
+							selectFirmware('');
+							setQuery('');
+						}
 					}}
 				>
 					Reset filters
@@ -169,7 +175,7 @@
 					type="search"
 					value={query}
 					oninput={(e) => setQuery(e.currentTarget.value)}
-					placeholder="Filter by name, description, tag, maker, or firmware…"
+					placeholder="Filter by name, maker, tag or firmware…"
 					autocomplete="off"
 					autocapitalize="off"
 					spellcheck="false"
@@ -253,19 +259,9 @@
 	}
 
 .reset-link {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		background: none;
-		border: none;
 		padding: 0;
 		margin: 0;
 		line-height: inherit;
-		font: inherit;
-		font-weight: 700;
-		color: var(--mpc-accent-red);
-		text-decoration: underline;
-		cursor: pointer;
 		opacity: 1;
 		transition: opacity 160ms var(--ease-out);
 	}
