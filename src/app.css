@@ -1243,19 +1243,6 @@ a.hw-band-chip:hover {
 	white-space: nowrap;
 }
 
-.error-page {
-	padding: 2.5rem 0 3rem;
-	text-align: center;
-}
-
-.error-code {
-	margin: 0;
-	font-family: var(--font-display);
-	font-size: 3rem;
-	font-weight: 800;
-	color: var(--mpc-screen-magenta);
-}
-
 @media (max-width: 640px) {
 	html {
 		scroll-padding-top: 3.5rem;

@@ -2,25 +2,187 @@
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { SITE_NAME } from '$lib/site.js';
+	import SearchIcon from '$lib/SearchIcon.svelte';
 
-	const title = $derived(
-		page.status === 404 ? 'Page not found' : (page.error?.message ?? 'Something went wrong')
-	);
+	const is404 = $derived(page.status === 404);
 </script>
 
 <svelte:head>
 	<title>{page.status} · {SITE_NAME}</title>
+	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<section class="error-page">
-	<p class="error-code">{page.status}</p>
-	<h1>{title}</h1>
-	<p class="lead">
-		{#if page.status === 404}
-			That page isn’t in the catalog. Head back and try a search.
-		{:else}
-			Something went wrong loading this page.
-		{/if}
-	</p>
-	<p><a class="back" href="{base}/">← All projects</a></p>
+<section class="mpc-hero-band" aria-label={is404 ? 'Page not found' : 'Error'}>
+	<div class="mpc-hero-inner">
+		<div class="mpc-hero-screen">
+			<div class="error-kicker-row">
+				<p class="mpc-hero-kicker">ERROR {page.status}</p>
+				<p class="error-path">{page.url.pathname}</p>
+			</div>
+			{#if is404}
+				<h1 class="mpc-hero-title">Page not found</h1>
+				<p class="mpc-hero-lead">
+					That page isn’t in the catalog. Search for a project below or jump straight to a section.
+				</p>
+			{:else}
+				<h1 class="mpc-hero-title">Something went wrong</h1>
+				<p class="mpc-hero-lead">
+					{page.error?.message ?? 'Something went wrong loading this page.'}
+				</p>
+			{/if}
+		</div>
+	</div>
 </section>
+
+<div class="wrap">
+	<div class="error-deck mpc-panel">
+		{#if is404}
+			<form class="error-search" method="get" action="{base}/">
+				<label class="silk-label" for="error-search">SEARCH CATALOG</label>
+				<div class="error-search-row">
+					<div class="deck-search-wrap">
+						<SearchIcon />
+						<input
+							id="error-search"
+							type="search"
+							name="q"
+							placeholder="Filter by name, maker, tag or firmware…"
+							autocomplete="off"
+							autocapitalize="off"
+							spellcheck="false"
+							enterkeyhint="search"
+						/>
+					</div>
+					<button type="submit" class="hw-action-btn orange">Search catalog</button>
+				</div>
+			</form>
+		{/if}
+
+		<div class="error-browse">
+			{#if is404}
+				<span class="silk-label">OR BROWSE</span>
+			{/if}
+			<div class="error-browse-btns">
+				<a class="hw-action-btn blue" href="{base}/">All projects</a>
+				<a class="hw-btn" href="{base}/releases/">Latest releases</a>
+				<a class="hw-btn" href="{base}/makers/">Makers</a>
+				<a class="hw-btn" href="{base}/boots/">Launchers</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.error-kicker-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.5rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.error-kicker-row :global(.mpc-hero-kicker) {
+		margin: 0;
+	}
+
+	.error-path {
+		margin: 0;
+		display: inline-block;
+		padding: 0.16rem 0.54rem;
+		border-radius: 1px;
+		background: #181818;
+		border: 1px solid #404048;
+		color: #b8b4c8;
+		font-family: var(--font-screen);
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+
+	.error-deck {
+		display: grid;
+		gap: 1rem;
+		padding: 1rem 1.1rem 1.15rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.error-search {
+		display: grid;
+		gap: 0.34rem;
+	}
+
+	.error-search-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: 0.55rem;
+	}
+
+	.deck-search-wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+		flex: 1 1 16rem;
+		min-width: 0;
+	}
+
+	.deck-search-wrap input[type='search'] {
+		width: 100%;
+		min-height: 36px;
+		font-family: var(--font-sans);
+		font-size: 0.86rem;
+		color: var(--mpc-screen-text);
+		background: var(--mpc-screen-bg);
+		border: 2px solid #282b34;
+		border-radius: 5px;
+		padding: 0.42rem 0.75rem 0.42rem 2.05rem;
+		box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.8);
+	}
+
+	.deck-search-wrap input[type='search']::placeholder {
+		color: #848d9f;
+	}
+
+	.deck-search-wrap input[type='search']:focus-visible {
+		border-color: var(--mpc-screen-cyan);
+		outline: 2px solid var(--mpc-focus-ring);
+		outline-offset: 1px;
+		box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.8);
+	}
+
+	.error-search-row :global(.hw-action-btn) {
+		flex: 0 0 auto;
+		align-self: stretch;
+	}
+
+	.error-browse {
+		display: grid;
+		gap: 0.45rem;
+	}
+
+	.error-browse-btns {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	@media (max-width: 480px) {
+		.error-search-row {
+			flex-direction: column;
+		}
+
+		.error-search-row :global(.hw-action-btn) {
+			width: 100%;
+		}
+
+		.error-browse-btns {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.error-browse-btns :global(a) {
+			justify-content: center;
+			text-align: center;
+		}
+	}
+</style>
