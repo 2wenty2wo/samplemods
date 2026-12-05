@@ -1,0 +1,12 @@
+name: ROOT — Mobile Companion for MPC Sample
+description: >-
+  ROOT is a PWA that listens to your sampler through the phone's microphone and shows the key,
+  scale, pitch classes, current chord, chord progression, BPM, onsets and tuning.
+repo: dav-henriques/root
+author: dav-henriques
+website: https://dav-henriques.github.io/root/
+runs_on:
+  - desktop
+install: desktop
+audience:
+  - musician
