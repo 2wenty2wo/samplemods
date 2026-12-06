@@ -1,0 +1,14 @@
+name: DualBank 2
+description: >-
+  Dual analog-style filter bank for Akai MPC standalone, with a sidechain send companion. VST2, MPC
+  OS 3.10.1+.
+repo: GreasyCratez/DualBank
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
