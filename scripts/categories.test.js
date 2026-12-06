@@ -3,6 +3,7 @@ import {
 	audienceLabel,
 	BOOTABLE_SECTIONS,
 	bootReportEligible,
+	buildNewEntryYaml,
 	entryPath,
 	firmwareFilterGlow,
 	firmwareFilterLabel,
@@ -14,9 +15,11 @@ import {
 	githubNewEntryIssueUrl,
 	githubNewEntryUrl,
 	hostnameOf,
+	humanizeRepoName,
 	initials,
 	installLabel,
 	matchesFirmwareFilter,
+	parseGithubRepoUrl,
 	priceBadge,
 	priceFact,
 	runsOnLabel,
@@ -28,6 +31,7 @@ import {
 	sectionSingularLabel,
 	sectionTint,
 	sectionYamlFile,
+	slugifyRepoName,
 	sourceFact,
 	websiteDuplicatesGithubRepo
 } from '../src/lib/categories.js';
@@ -71,6 +75,95 @@ assert.match(newUrl, /filename=your-id%2Fmod\.yaml/);
 assert.match(newUrl, /value=name%3A\+My\+Project/);
 assert.match(githubNewEntryUrl('apps', '  '), /filename=your-id%2Fapp\.yaml/);
 assert.match(githubNewEntryUrl('apps', 'dfos'), /filename=dfos%2Fapp\.yaml/);
+
+// Repo URL parsing and pre-filled YAML generation (inline fixtures only).
+assert.deepEqual(parseGithubRepoUrl('https://github.com/example-maker/echo-box'), {
+	owner: 'example-maker',
+	repo: 'echo-box',
+	id: 'echo-box'
+});
+assert.deepEqual(parseGithubRepoUrl('https://www.github.com/Example/STEP-BOX.git/'), {
+	owner: 'Example',
+	repo: 'STEP-BOX',
+	id: 'step-box'
+});
+assert.deepEqual(parseGithubRepoUrl('https://github.com/example/my_synth/tree/main/src'), {
+	owner: 'example',
+	repo: 'my_synth',
+	id: 'my-synth'
+});
+assert.deepEqual(parseGithubRepoUrl('github.com/example/tape-delay/'), {
+	owner: 'example',
+	repo: 'tape-delay',
+	id: 'tape-delay'
+});
+for (const bad of [
+	'',
+	'not a url',
+	'owner/repo',
+	'https://gitlab.com/example/echo-box',
+	'https://github.com/example',
+	'https://github.com/settings/profile',
+	'https://github.com/example/---'
+]) {
+	assert.equal(parseGithubRepoUrl(bad), null, `invalid URL rejected: ${bad}`);
+}
+
+assert.equal(slugifyRepoName('My_Cool.FX'), 'my-cool-fx');
+assert.equal(humanizeRepoName('echo-box'), 'Echo Box');
+assert.equal(humanizeRepoName('STEP-BOX'), 'STEP BOX');
+
+const knobFxYaml = buildNewEntryYaml({
+	owner: 'example-maker',
+	repo: 'echo-box',
+	section: 'knob-fx'
+});
+assert.match(knobFxYaml, /^name: Echo Box$/m);
+assert.match(knobFxYaml, /^repo: example-maker\/echo-box$/m);
+assert.match(knobFxYaml, /^author: example-maker$/m);
+assert.match(knobFxYaml, /^install: sd-card$/m);
+assert.match(knobFxYaml, /^firmware: 1\.4\.0\+$/m);
+assert.match(knobFxYaml, /^runs_on: \[device\]$/m);
+assert.match(knobFxYaml, /^audience: \[musician\]$/m);
+
+const guideYaml = buildNewEntryYaml({
+	owner: 'example-maker',
+	repo: 'field-manual',
+	section: 'guides'
+});
+assert.match(guideYaml, /^install: none$/m);
+assert.match(guideYaml, /^runs_on: \[docs\]$/m);
+assert.match(guideYaml, /^audience: \[curious\]$/m);
+assert.doesNotMatch(guideYaml, /^firmware:/m);
+
+const devYaml = buildNewEntryYaml({
+	owner: 'example-maker',
+	repo: 'sample-sdk',
+	section: 'dev'
+});
+assert.match(devYaml, /^audience: \[developer\]$/m);
+
+const gamesYaml = buildNewEntryYaml({
+	owner: 'example-maker',
+	repo: 'pad-runner',
+	section: 'games'
+});
+assert.match(gamesYaml, /^audience: \[player, musician\]$/m);
+
+const pluginYaml = buildNewEntryYaml({
+	owner: 'example-maker',
+	repo: 'tiny-synth',
+	section: 'plugins'
+});
+assert.match(pluginYaml, /^# hosts:/m);
+
+const customNewUrl = new URL(githubNewEntryUrl('knob-fx', 'echo-box', knobFxYaml));
+assert.equal(
+	customNewUrl.origin + customNewUrl.pathname,
+	'https://github.com/2wenty2wo/samplemods/new/main/data/knob-fx'
+);
+assert.equal(customNewUrl.searchParams.get('filename'), 'echo-box/knob-fx.yaml');
+assert.equal(customNewUrl.searchParams.get('value'), knobFxYaml);
 
 assert.equal(
 	githubChangeEntryIssueUrl(),

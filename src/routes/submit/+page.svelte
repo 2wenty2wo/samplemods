@@ -1,6 +1,7 @@
 <script>
 	import { base } from '$app/paths';
 	import CaretIcon from '$lib/CaretIcon.svelte';
+	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import SectionIcon from '$lib/SectionIcon.svelte';
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
@@ -9,6 +10,8 @@
 		SECTIONS,
 		sectionLabel,
 		sectionExplainer,
+		parseGithubRepoUrl,
+		buildNewEntryYaml,
 		githubNewEntryUrl,
 		githubNewEntryIssueUrl,
 		githubChangeEntryIssueUrl
@@ -18,6 +21,30 @@
 	const description = `Add or update a catalog project on GitHub. Your change becomes a pull request and you're credited as a contributor once it's merged.`;
 	const newEntryIssueUrl = githubNewEntryIssueUrl();
 	const changeEntryIssueUrl = githubChangeEntryIssueUrl();
+
+	let repoUrlInput = $state('');
+	let selectedSection = $state('mods');
+
+	const parsedRepo = $derived(parseGithubRepoUrl(repoUrlInput));
+	const hasInput = $derived(repoUrlInput.trim().length > 0);
+	const urlInvalid = $derived(hasInput && !parsedRepo);
+	const prefilledUrl = $derived(
+		parsedRepo
+			? githubNewEntryUrl(
+					selectedSection,
+					parsedRepo.id,
+					buildNewEntryYaml({ ...parsedRepo, section: selectedSection })
+				)
+			: ''
+	);
+
+	/** @param {SubmitEvent} event */
+	function handleBuilderSubmit(event) {
+		event.preventDefault();
+		if (prefilledUrl) {
+			window.open(prefilledUrl, '_blank', 'noopener,noreferrer');
+		}
+	}
 
 	const exampleYaml = `name: My Project
 description: A concise description of what the project does and where it runs.
@@ -68,12 +95,65 @@ audience: [musician]
 			<p class="choice-kicker">Option 1</p>
 			<h2>Add a new project</h2>
 			<p>
-				List a new MPC Sample mod, app, plugin, Knob FX, game, tool, guide or developer library.
-				Pick a section below to open a pre-filled starter file on GitHub.
+				Paste a GitHub repo URL and pick a section — we'll pre-fill the file name and starter YAML
+				for you.
 			</p>
-			<div class="card-actions">
-				<a class="hw-action-btn orange" href="#add-project">Pick a section ↓</a>
-			</div>
+
+			<form class="repo-builder" onsubmit={handleBuilderSubmit} novalidate>
+				<div class="builder-field">
+					<label class="builder-label" for="repo-url-input">GitHub repository URL</label>
+					<input
+						id="repo-url-input"
+						class="builder-input"
+						class:is-invalid={urlInvalid}
+						type="url"
+						inputmode="url"
+						autocomplete="off"
+						spellcheck="false"
+						placeholder="https://github.com/owner/repo"
+						bind:value={repoUrlInput}
+						aria-invalid={urlInvalid ? 'true' : undefined}
+						aria-describedby={urlInvalid ? 'repo-url-error' : undefined}
+					/>
+					{#if urlInvalid}
+						<p id="repo-url-error" class="builder-error" role="alert">
+							Enter a GitHub repo URL like <code>https://github.com/owner/repo</code>.
+						</p>
+					{/if}
+				</div>
+
+				<div class="builder-field">
+					<label class="builder-label" for="entry-section-select">Section</label>
+					<select
+						id="entry-section-select"
+						class="builder-select"
+						bind:value={selectedSection}
+						aria-describedby="entry-section-hint"
+					>
+						{#each SECTIONS as section (section)}
+							<option value={section}>{sectionLabel(section)}</option>
+						{/each}
+					</select>
+					<p id="entry-section-hint" class="builder-hint">{sectionExplainer(selectedSection)}</p>
+				</div>
+
+				<div class="card-actions">
+					{#if prefilledUrl}
+						<a
+							class="hw-action-btn orange"
+							href={prefilledUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<span>Open pre-filled file on GitHub&nbsp;<ExternalIcon /></span>
+						</a>
+					{:else}
+						<button type="button" class="hw-action-btn orange" disabled>
+							<span>Open pre-filled file on GitHub&nbsp;<ExternalIcon /></span>
+						</button>
+					{/if}
+				</div>
+			</form>
 		</article>
 
 		<article class="choice-card mpc-panel">
@@ -234,6 +314,78 @@ audience: [musician]
 	.choice-card .card-actions {
 		margin-top: auto;
 		padding-top: 0.45rem;
+	}
+
+	.repo-builder {
+		display: grid;
+		gap: 0.7rem;
+		margin-top: 0.2rem;
+	}
+
+	.builder-field {
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.builder-label {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--mpc-silkscreen-muted);
+	}
+
+	.builder-input,
+	.builder-select {
+		width: 100%;
+		min-height: var(--target-size, 2.75rem);
+		padding: 0.5rem 0.7rem;
+		font-family: var(--font-mono);
+		font-size: 0.84rem;
+		color: var(--mpc-pad-text);
+		background: var(--mpc-body-light);
+		border: 1.5px solid rgb(27 28 32 / 0.24);
+		border-radius: 5px;
+		box-sizing: border-box;
+	}
+
+	.builder-select {
+		font-family: var(--font-sans, inherit);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.builder-input:focus-visible,
+	.builder-select:focus-visible {
+		outline: 2px solid var(--mpc-btn-orange);
+		outline-offset: 1px;
+		border-color: var(--mpc-btn-orange);
+	}
+
+	.builder-input.is-invalid {
+		border-color: #b42318;
+	}
+
+	.choice-card p.builder-error {
+		margin: 0;
+		font-size: 0.8rem;
+		line-height: 1.4;
+		color: #b42318;
+		font-weight: 600;
+	}
+
+	.choice-card p.builder-hint {
+		margin: 0;
+		font-size: 0.8rem;
+		line-height: 1.4;
+		color: var(--mpc-silkscreen-muted);
+	}
+
+	.repo-builder .hw-action-btn:disabled {
+		opacity: 0.48;
+		cursor: not-allowed;
+		pointer-events: none;
 	}
 
 	.card-actions {

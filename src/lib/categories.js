@@ -201,17 +201,139 @@ export function githubEditEntryUrl(entry) {
 	return `https://github.com/${CATALOG_GITHUB_REPO}/edit/main/data/${entry.section}/${entry.id}/${file}`;
 }
 
+const RESERVED_GITHUB_OWNERS = new Set([
+	'about',
+	'apps',
+	'collections',
+	'explore',
+	'features',
+	'issues',
+	'login',
+	'marketplace',
+	'new',
+	'notifications',
+	'orgs',
+	'pricing',
+	'pulls',
+	'settings',
+	'signup',
+	'sponsors',
+	'topics'
+]);
+
+/**
+ * Kebab-case entry ID derived from a repository name (matches scripts/check-star-list.js repoId).
+ * @param {string} repo
+ */
+export function slugifyRepoName(repo) {
+	return String(repo ?? '')
+		.normalize('NFKD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
+}
+
+/**
+ * Humanised display name from a repository name (dashes/underscores become spaces).
+ * @param {string} repo
+ */
+export function humanizeRepoName(repo) {
+	return String(repo ?? '')
+		.replace(/[-_]+/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim()
+		.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+}
+
+/**
+ * Parse `owner/repo` from a GitHub repository URL (supports `.git`, trailing slashes, `/tree/...`).
+ * @param {string | null | undefined} input
+ * @returns {{ owner: string, repo: string, id: string } | null}
+ */
+export function parseGithubRepoUrl(input) {
+	const raw = String(input ?? '').trim();
+	if (!raw) return null;
+	const candidate = /^(?:www\.)?github\.com\//i.test(raw) ? `https://${raw}` : raw;
+	let parsed;
+	try {
+		parsed = new URL(candidate);
+	} catch {
+		return null;
+	}
+	if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password) {
+		return null;
+	}
+	const host = parsed.hostname.toLowerCase();
+	if (host !== 'github.com' && host !== 'www.github.com') return null;
+	const parts = parsed.pathname.split('/').filter(Boolean);
+	if (parts.length < 2) return null;
+	const owner = parts[0];
+	const repo = parts[1].replace(/\.git$/i, '');
+	if (RESERVED_GITHUB_OWNERS.has(owner.toLowerCase())) return null;
+	if (!/^[a-z0-9](?:[a-z0-9-]{0,38})$/i.test(owner)) return null;
+	if (!repo || repo === '.' || repo === '..' || !/^[a-z0-9._-]+$/i.test(repo)) return null;
+	const id = slugifyRepoName(repo);
+	if (!id) return null;
+	return { owner, repo, id };
+}
+
+/** @param {string} value */
+function yamlScalar(value) {
+	if (/[:#[\]{}*&!|>'"%@`?]/.test(value) || /^[- ]| $/.test(value)) {
+		return JSON.stringify(value);
+	}
+	return value;
+}
+
+/**
+ * Build pre-filled starter YAML for a GitHub repository and catalog section.
+ * Mirrors section defaults in scripts/check-star-list.js.
+ * @param {{ owner: string, repo: string, section: string }} opts
+ */
+export function buildNewEntryYaml({ owner, repo, section }) {
+	const name = humanizeRepoName(repo) || repo;
+	const isGuides = section === 'guides';
+	const install = isGuides ? 'none' : 'sd-card';
+	const runsOn = isGuides ? '[docs]' : '[device]';
+	const audience =
+		section === 'dev'
+			? '[developer]'
+			: section === 'games'
+				? '[player, musician]'
+				: isGuides
+					? '[curious]'
+					: '[musician]';
+	const lines = [
+		`name: ${yamlScalar(name)}`,
+		'description: A concise description of what the project does and where it runs.',
+		`repo: ${owner}/${repo}`,
+		`author: ${owner}`,
+		`install: ${install}`
+	];
+	if (section === 'knob-fx') {
+		lines.push('firmware: 1.4.0+');
+	}
+	lines.push(`runs_on: ${runsOn}`, `audience: ${audience}`);
+	if (section === 'plugins') {
+		lines.push('# hosts: [melodee-sample]   # required for plugins');
+	}
+	lines.push('# tags: [example]');
+	return `${lines.join('\n')}\n`;
+}
+
 /**
  * GitHub "Create new file" URL with starter YAML for a catalog section.
  * @param {string} section
  * @param {string} [entryId='your-id']
+ * @param {string} [yaml=STARTER_YAML]
  */
-export function githubNewEntryUrl(section, entryId = 'your-id') {
+export function githubNewEntryUrl(section, entryId = 'your-id', yaml = STARTER_YAML) {
 	const file = sectionYamlFile(section);
 	const id = String(entryId || 'your-id').trim() || 'your-id';
 	const params = new URLSearchParams({
 		filename: `${id}/${file}`,
-		value: STARTER_YAML
+		value: yaml ?? STARTER_YAML
 	});
 	return `https://github.com/${CATALOG_GITHUB_REPO}/new/main/data/${section}?${params}`;
 }
