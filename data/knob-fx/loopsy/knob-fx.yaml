@@ -1,0 +1,17 @@
+name: Loopsy
+description: >-
+  Modifier looper insert effect with up to eight undo/redo layers, tape ageing and two simultaneous modifiers. Runs as a Knob FX on the MPC Sample, with Rec/Dub, Mod A and Stability on the knobs and Play/Stop, Mod B and Repeats on Shift.
+repo: GreasyCratez/Loopsy
+author: GreasyCratez
+status: experimental # README: "Loopsy is not tested on a 64-bit MPC or on the MPC Sample."
+tags:
+  - vst
+  - effect
+  - looper
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Loopsy also runs on the MPC Sample as Knob FX. The MPC Sample needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
