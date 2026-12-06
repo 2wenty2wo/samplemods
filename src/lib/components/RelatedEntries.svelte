@@ -343,7 +343,6 @@
 										<div class="boot-details-body">
 											{#if row?.versions || row?.versions_1_4}
 												<p class="related-meta">
-													{#if row.checked_by?.startsWith('Tested') && !['Not yet', '–'].includes(row.status ?? '')}<CheckIcon />{/if}
 													{#if row.versions && row.versions_1_4}
 														<span class="compat-pair"
 															><span class="compat-fw">FW 1.3</span> {row.versions}</span
