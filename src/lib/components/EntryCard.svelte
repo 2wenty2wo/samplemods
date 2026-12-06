@@ -107,7 +107,7 @@ import { base } from '$app/paths';
 		{#if priceBadge(mod.price)}
 			<span class="chip chip-price">{priceBadge(mod.price)}</span>
 		{/if}
-		{#if mod.status}
+		{#if mod.status && mod.status !== 'experimental'}
 			<span class="badge-status {mod.status}">{mod.status}</span>
 		{/if}
 	</div>
