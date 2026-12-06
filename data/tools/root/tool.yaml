@@ -10,5 +10,5 @@ runs_on:
 install: none
 audience:
   - musician
-status: experimental
+status: experimental # README: "Still to validate on an iPhone + real MPC Sample"
 note: The maker has not yet validated it with an iPhone and a real MPC Sample.
