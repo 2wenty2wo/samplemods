@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makerId, makerPath } from '../src/lib/makers.js';
 import { isBootLauncher } from '../src/lib/boots-matrix.js';
+import { SITE_NAME } from '../src/lib/site.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireBuild = process.argv.includes('--require-build');
@@ -99,37 +100,39 @@ if (requireBuild || hasFreshBuild) {
 		assert.ok(fs.existsSync(path.join(root, 'build', 'maker', makerId(author), 'index.html')), author);
 	}
 	assert.match(home, /property="og:image"\s+content="https:\/\/samplemods\.com\/og-default\.png"/);
-	const detail = fs.readFileSync(path.join(root, 'build', 'mod', 'sampqol-os', 'index.html'), 'utf8');
-	assert.match(detail, /property="og:image"\s+content="https:\/\/samplemods\.com\/[^"]+"/);
-	assert.match(detail, /property="og:title"\s+content="SampQOL OS · Sample Mods"/);
-	for (const id of ['sampqol-os', 'gridzilla']) {
-		const html = fs.readFileSync(path.join(root, 'build', 'mod', id, 'index.html'), 'utf8');
-		const actions = html.match(/<div\b[^>]*class="[^"]*\bhero-actions\b[^"]*"[^>]*>([\s\S]*?)<\/div>/);
-		assert.ok(actions, `${id}: hero-actions container exists`);
-		assert.match(actions[1], /GitHub[\s\S]*Website[\s\S]*Download/, `${id}: hero buttons order GitHub → Website → Download`);
-	}
-	for (const [entryId, shouldShow] of [['sampqol-os', true], ['gridzilla', true], ['sampleboot', false], ['mpselector', false], ['hs-boot', false]]) {
-		const entry = mods.find((mod) => mod.id === entryId);
+	const details = JSON.parse(fs.readFileSync(path.join(root, 'src/lib/server/details.json'), 'utf8'));
+	const byId = new Map(mods.map((entry) => [entry.id, entry]));
+	for (const entry of mods) {
 		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');
-		assert.equal(html.includes('Did it boot? Tell us'), shouldShow, `${entryId}: boot report link visibility`);
-		if (shouldShow) {
-			const launcherBox = html.match(/<section\b[^>]*data-group="boots"[^>]*>([\s\S]*?)<\/section>/);
-			assert.ok(launcherBox, `${entryId}: launcher box exists even before any launcher is recorded`);
-			assert.match(launcherBox[1], /See the full launcher matrix[\s\S]*Did it boot\? Tell us/, `${entryId}: report link follows the matrix link inside the launcher box`);
-			if (entryId === 'gridzilla') {
-				assert.ok(launcherBox[1].includes('No launcher recorded yet.'), 'gridzilla: shows empty-state launcher message');
-			}
-			if (entryId === 'sampqol-os') {
-				assert.match(launcherBox[1], /<details\b[^>]*>[\s\S]*?<summary\b[^>]*>[\s\S]*?Details[\s\S]*?<\/summary>/, 'sampqol-os: renders native <details> toggle for launcher version/notes');
+		assert.match(html, /property="og:image"\s+content="https:\/\/samplemods\.com\/[^"]+"/);
+		const title = `${entry.name} · ${SITE_NAME}`.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+		assert.ok(html.includes(`property="og:title" content="${title}"`), `${entry.id}: title follows the current entry name`);
+		const actions = html.match(/<div\b[^>]*class="[^"]*\bhero-actions\b[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+		assert.ok(actions, `${entry.id}: hero-actions container exists`);
+		if (entry.repo && entry.website && entry.status !== 'removed') {
+			assert.match(actions[1], /GitHub[\s\S]*Website/, `${entry.id}: GitHub precedes Website`);
+			if (actions[1].includes('Download latest release')) {
+				assert.match(actions[1], /Website[\s\S]*Download latest release/, `${entry.id}: Website precedes Download`);
 			}
 		}
-	}
-	const calcHtml = fs.readFileSync(path.join(root, 'build', 'app', 'mpc-calculator', 'index.html'), 'utf8');
-	const calcBox = calcHtml.match(/<section\b[^>]*data-group="boots"[^>]*>([\s\S]*?)<\/section>/);
-	assert.ok(calcBox && !calcBox[1].includes('<details'), 'mpc-calculator: omits <details> toggle when no version/notes exist');
-	for (const entry of mods.filter((mod) => mod.install !== 'sd-card' || isBootLauncher(mod) || ['guides', 'dev'].includes(mod.section))) {
-		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');
-		assert.ok(!html.includes('Did it boot? Tell us'), `${entry.id}: no boot report for non-SD-card, launcher, guide or developer entries`);
+		const shouldShow = entry.install === 'sd-card' && !isBootLauncher(entry) && !['guides', 'dev'].includes(entry.section);
+		assert.equal(html.includes('Did it boot? Tell us'), shouldShow, `${entry.id}: boot report link visibility`);
+		if (shouldShow) {
+			const launcherBox = html.match(/<section\b[^>]*data-group="boots"[^>]*>([\s\S]*?)<\/section>/);
+			assert.ok(launcherBox, `${entry.id}: launcher box exists even before any launcher is recorded`);
+			assert.match(launcherBox[1], /See the full launcher matrix[\s\S]*Did it boot\? Tell us/, `${entry.id}: report link follows the matrix link inside the launcher box`);
+			const launcherIds = (entry.launchers ?? []).filter((id) => isBootLauncher(byId.get(id))
+				&& !(entry.requires ?? []).includes(id) && !(entry.based_on ?? []).includes(id));
+			assert.equal(launcherBox[1].includes('No launcher recorded yet.'), launcherIds.length === 0, `${entry.id}: empty state follows current launchers`);
+			const rowsWithDetails = launcherIds.filter((id) => {
+				const row = details[entry.id].compat_rows?.[id];
+				return row?.versions || row?.versions_1_4 || row?.notes;
+			});
+			assert.equal((launcherBox[1].match(/<details\b/g) ?? []).length, rowsWithDetails.length, `${entry.id}: Details follows current compatibility versions/notes`);
+			if (rowsWithDetails.length) {
+				assert.match(launcherBox[1], /<details\b[^>]*>[\s\S]*?<summary\b[^>]*>[\s\S]*?Details[\s\S]*?<\/summary>/, `${entry.id}: renders native Details toggle`);
+			}
+		}
 	}
 	const sitemap = fs.readFileSync(path.join(root, 'build', 'sitemap.xml'), 'utf8');
 	assert.equal((sitemap.match(/<url>/g) ?? []).length, mods.length + 6 + new Set(mods.map((m) => m.author)).size);

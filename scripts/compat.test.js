@@ -111,9 +111,9 @@ try {
 	assert.equal(data.mpselector.source, 'https://github.com/fomoPhil/mpselector#opened-on-akai-1408');
 	assert.equal(data.mpselector.updated, '2026-11-27');
 	assert.deepEqual(data.mpselector.entries, {
-		'melodee-sample': { versions: '0.8.3', status: 'Works', checked_by: 'Tested', notes: '' },
-		'mpc-simple': { versions: '1.0 Beta 11', status: 'Works', checked_by: 'Tested', notes: '' },
-		'rhythmer-os': { versions: '0.3.0', status: 'Works', checked_by: 'Tested', notes: '' }
+		'melodee-sample': { versions: '0.8.3', status: 'Works', checked_by: '', notes: '' },
+		'mpc-simple': { versions: '1.0 Beta 11', status: 'Works', checked_by: '', notes: '' },
+		'rhythmer-os': { versions: '0.3.0', status: 'Works', checked_by: '', notes: '' }
 	});
 
 	fs.writeFileSync(mpselectorReadme, mpselectorTable('1.5.0.0'));
@@ -161,6 +161,38 @@ try {
 	fs.writeFileSync(mpselectorReadme, mpselectorTable('1.5.0.0'));
 	updateCompat(fixture, entries, new Date('2026-12-01T12:00:00Z'));
 	assert.deepEqual(readCompat(fixture).sampleboot, { ...expectedSampleboot, updated: '2026-12-01' });
+
+	// The expanded MP Selector table must replace the old snapshot in full.
+	// Catalog records are fixed fixtures: this does not pin the live catalog's size.
+	const openedProjects = [
+		['mp-doom', { website: 'https://philwoolley.com/mpdoom/' }, '1.0.4'],
+		['dfos', { website: 'https://getdfos.com/' }, '0.1.105 Beta'],
+		['melodee-sample', { repo: 'keremimo/melodee-sample' }, '0.12.0'],
+		['mpc-simple', { website: 'https://mpcsimple.com/' }, '1.0 Beta 15'],
+		['sampqol-os', { repo: 'snarebes/SampQOL-OS' }, '0.5.1'],
+		['arpeggigator', { repo: 'OSCILLUNE/ArpeggiGator' }, '0.1.2.1'],
+		['minimod', { repo: 'ioma8/mpc-minimod' }, '0.12.0'],
+		['mpc-calculator', { repo: '2wenty2wo/MPC-Calculator' }, '0.1.1-beta'],
+		['rhythmer-os', { website: 'https://jazzyrhythmer.github.io/mpc-sample/' }, '0.3.0'],
+		['hdslaveos', { repo: 'hdslave/hdslaveOS' }, '0.11.0-hdslave.1'],
+		['epicycle', { repo: 'tubedigga/EPICYCLE' }, '0.3.16-pos-clean'],
+		['mpc-600-s', { repo: 'LA-2500/MPC-600-S' }, '2.1'],
+		['mpctracker', { repo: 'jeffwebb-to/mpc-sample-tracker' }, '0.1.1'],
+		['mpc-furnace', { repo: 'garrettjwilke/mpc-furnace' }, '1.0.0'],
+		['beat-train', { repo: 'drose030/beat-train-mpc-sample' }, '1.6'],
+		['mpc-cavestory', { repo: 'garrettjwilke/mpc-cavestory' }, '1.0.0'],
+		['mpc-tic80', { repo: 'garrettjwilke/mpc-tic80' }, '1.0.0'],
+		['mpc-gen1recomp', { repo: 'garrettjwilke/mpc-gen1recomp' }, '1.0.1']
+	];
+	fs.copyFileSync(new URL('./fixtures/mpselector-table.md', import.meta.url), mpselectorReadme);
+	updateCompat(fixture, openedProjects.map(([id, record]) => ({ id, record })), new Date('2026-12-06T00:00:00Z'));
+	const expanded = readCompat(fixture).mpselector;
+	assert.deepEqual(Object.fromEntries(Object.entries(expanded.entries).map(([id, row]) => [id, row.versions])),
+		Object.fromEntries(openedProjects.map(([id, , version]) => [id, version])), 'every row and version in the expanded table is imported');
+	for (const row of Object.values(expanded.entries)) {
+		assert.equal(row.notes, '', 'do not guess per-row notes from shared introductory prose');
+		assert.equal(row.checked_by, '', 'a table without a checker column must not invent one');
+	}
 
 	console.log('Compatibility checks passed: both SampleBoot layouts, MP Selector, no-op writes and snapshot preservation.');
 } finally {

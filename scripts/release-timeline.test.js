@@ -60,11 +60,14 @@ if (process.argv.includes('--require-build')) {
 	const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 	const details = JSON.parse(fs.readFileSync(path.join(root, 'src/lib/server/details.json'), 'utf8'));
 	const catalog = JSON.parse(fs.readFileSync(path.join(root, 'src/lib/data.json'), 'utf8'));
-	for (const id of ['melodee-sample', 'mpc-600-s', 'mpc-simple']) {
-		const route = entryPath(catalog.find((entry) => entry.id === id));
+	for (const entry of catalog) {
+		const { id } = entry;
+		const route = entryPath(entry);
 		const html = fs.readFileSync(path.join(root, 'build', route, 'index.html'), 'utf8');
-		assert.equal((html.match(/data-history-tag=/g) ?? []).length, details[id].release_history.length, `${id}: all compact rows are prerendered`);
-		assert.equal((html.match(/class="release-card[" ]/g) ?? []).length, Math.min(3, details[id].releases.length), `${id}: recent release cards are preserved`);
+		const recentCount = Math.min(3, details[id].releases.length);
+		const historyCount = details[id].release_history.length;
+		assert.equal((html.match(/data-history-tag=/g) ?? []).length, historyCount > recentCount ? historyCount : 0, `${id}: compact history appears when it adds older releases`);
+		assert.equal((html.match(/class="release-card[" ]/g) ?? []).length, recentCount, `${id}: recent release cards are preserved`);
 		assert.doesNotMatch(html, /One mark per release|honest time axis/);
 		assert.doesNotMatch(html, /release-history hydrated/, 'SSR must not activate the client-only cap');
 	}
