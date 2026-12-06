@@ -1379,60 +1379,10 @@ a.hw-band-chip:hover {
 	}
 }
 
-/* Narrow phones up to 440px: fit 5-item sticky header cleanly at 390px without sideways scroll */
+/* ≤440px (incl. 390): two-row header — 6 nav links won't fit one row without overflow */
 @media (max-width: 440px) {
-	.site-topbar-inner {
-		gap: 0.25rem;
-	}
-
-	.brand-lockup {
-		gap: 0.28rem;
-	}
-
-	.brand-lockup .wordmark {
-		font-size: 0.65rem;
-		letter-spacing: 0.02em;
-	}
-
-	.site-nav {
-		gap: 0.14rem;
-	}
-
-	.nav-link {
-		font-size: 0.58rem;
-		padding: 0.2rem 0.14rem;
-		letter-spacing: 0.03em;
-	}
-
-	.nav-github {
-		padding: 0.16rem;
-	}
-
-	.nav-github svg {
-		width: 20px;
-		height: 20px;
-	}
-
-	/* Tall tap targets; no horizontal bleed into neighbours */
-	.nav-link::after {
-		inset: -10px 0;
-	}
-}
-
-@media (max-width: 374px) and (min-width: 360px) {
-	.brand-lockup .wordmark {
-		font-size: 0.6rem;
-		letter-spacing: 0.01em;
-	}
-
-	.site-nav {
-		gap: 2px;
-	}
-}
-
-@media (max-width: 359px) {
 	html {
-		/* Two-row header ~63.3px; match the +5px headroom used above 360 */
+		/* Two-row header; keep anchored targets clear of the sticky bar */
 		scroll-padding-top: 69px;
 	}
 
@@ -1446,6 +1396,12 @@ a.hw-band-chip:hover {
 
 	.brand-lockup {
 		flex: 1 1 100%;
+		gap: 0.28rem;
+	}
+
+	.brand-lockup .wordmark {
+		font-size: 0.65rem;
+		letter-spacing: 0.02em;
 	}
 
 	/* Don't let the logo's enlarged hit area reach into the nav row */
@@ -1458,16 +1414,27 @@ a.hw-band-chip:hover {
 		width: 100%;
 		justify-content: space-evenly;
 		gap: 0;
+		flex-wrap: nowrap;
 	}
 
 	.nav-link {
-		padding: 0.2rem 0.15rem;
-		letter-spacing: 0.04em;
+		font-size: 0.58rem;
+		padding: 0.2rem 0.12rem;
+		letter-spacing: 0.03em;
 	}
 
 	/* Grow tap area down/sideways only — never up into the logo row */
 	.nav-link::after {
 		inset: 0 -4px -10px;
+	}
+
+	.nav-github {
+		padding: 0.16rem;
+	}
+
+	.nav-github svg {
+		width: 20px;
+		height: 20px;
 	}
 
 	.nav-github::after {

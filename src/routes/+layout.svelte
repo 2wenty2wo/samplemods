@@ -81,6 +81,8 @@
 		<nav class="site-nav" aria-label="Primary">
 			<a class="nav-link" href="{base}/releases/" aria-current={navCurrent('/releases')}>Releases</a>
 			<a class="nav-link" href="{base}/scene/" aria-current={navCurrent('/scene')}>Scene</a>
+			<a class="nav-link" href="{base}/makers/" aria-current={navCurrent('/makers')}>Makers</a>
+			<a class="nav-link" href="{base}/boots/" aria-current={navCurrent('/boots')}>Launchers</a>
 			<a class="nav-link" href="{base}/submit/" aria-current={navCurrent('/submit')}>Submit</a>
 			<a class="nav-link" href="{base}/about/" aria-current={navCurrent('/about')}>About</a>
 			<a

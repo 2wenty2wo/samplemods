@@ -44,7 +44,7 @@ import { base } from '$app/paths';
 			<dt>Install</dt>
 			<dd class="spec-install-dd">
 				<InstallIcon install={mod.install} />
-				{install}
+				<a href="#about" title="Setup instructions">{install}</a>
 			</dd>
 		{/if}
 

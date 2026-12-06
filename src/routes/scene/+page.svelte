@@ -418,7 +418,7 @@
 		<section class="scene-panel mpc-panel" aria-labelledby="firmware-heading">
 			<div class="scene-panel-head">
 				<h2 id="firmware-heading" class="scene-panel-title">Declared Firmware Split</h2>
-				<p class="scene-panel-sub">Author declarations, not test pass rates</p>
+				<p class="scene-panel-sub">Maker declarations, not test pass rates</p>
 			</div>
 			<div class="fw-stack" role="img" aria-label="Proportional breakdown of declared firmware support">
 				{#each scene.firmware_split.exclusive as item (item.key)}
