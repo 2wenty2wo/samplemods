@@ -1,14 +1,21 @@
-name: Two-channel multi-effect for Akai MPC standalone
+name: Found & Lost
 description: >-
-  Two-channel multi-effect for Akai MPC standalone: twelve modes, series or parallel, circuit-bent
-  page. VST2, MPC OS 3.10.1+.
+  Two-channel multi-effect with twelve modes across Reverb, Pitch, Warp, Delay, Synth and Bend in
+  series or parallel (Lost + Found-style). Loads on the MPC Sample as Knob FX from the SD card with
+  six knob parameters (Mix, L Modify, R Modify, plus SHIFT for L Time, Blend, R Time).
 repo: GreasyCratez/FoundAndLost
 author: GreasyCratez
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
+status: experimental # tested.json lists MPC Key 61 (3.10.1.12) only; no MPC Sample hardware test recorded.
+note: Not yet tested on MPC Sample hardware (tested on MPC Key 61).
 tags:
-  - mpc-plugin
-  - vst2
+  - multi-fx
+  - reverb
+  - delay
+  - effect
+  - vst
+install: sd-card
+firmware: 1.4.0+ # README: "Found & Lost runs on the MPC Sample as a Knob FX. The MPC Sample needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
