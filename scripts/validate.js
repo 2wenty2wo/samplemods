@@ -7,7 +7,7 @@ import { readEntries } from './catalog.js';
 import { pluginFirmwareError } from './build-data.js';
 import { readCompat } from './compat.js';
 import { watchVersionPattern } from './watch.js';
-import { normalizeVideos } from './youtube.js';
+import { normalizeVideos, normalizeYoutubeWatch } from './youtube.js';
 import { readMakerProfiles } from './makers.js';
 
 // VALIDATE_ROOT lets tests run this real script against a fixture tree (so c8
@@ -124,8 +124,10 @@ for (const { id, section, file, dir, record, media } of entries) {
 			failed = true;
 		}
 	}
-	try { normalizeVideos(record.videos, `${file}`); }
-	catch (error) {
+	try {
+		normalizeVideos(record.videos, `${file}`);
+		if (record.youtube_watch !== undefined) normalizeYoutubeWatch(record.youtube_watch, `${file}`);
+	} catch (error) {
 		console.error(error.message);
 		failed = true;
 	}

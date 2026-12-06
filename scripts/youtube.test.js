@@ -1,5 +1,15 @@
 import assert from 'node:assert/strict';
-import { normalizeVideos, youtubeVideoId } from './youtube.js';
+import {
+	cachedVideos,
+	decodeXmlText,
+	matchingVideos,
+	mergeVideos,
+	normalizeVideos,
+	normalizeWords,
+	normalizeYoutubeWatch,
+	titleMatches,
+	youtubeVideoId
+} from './youtube.js';
 
 const ID = 'dQw4w9WgXcQ';
 
@@ -82,5 +92,83 @@ throwsWith(
 	/videos\[2\] lists the same video as videos\[0\]/
 );
 throwsWith([{ title: 'A', url: ID }, { title: 'B', url: `https://www.youtube.com/shorts/${ID}` }], /videos\[1\] lists the same video/);
+
+// ---- youtube_watch: phrase matching ----
+assert.equal(normalizeWords('  MP   Selector: Day-One, Update!! '), 'mp selector day one update');
+assert.equal(normalizeWords("It's DOOM — ported"), 'it s doom ported');
+assert.ok(titleMatches('MP Selector Day One Update', ['mp selector']), 'case-insensitive phrase');
+assert.ok(titleMatches('mp-selector: day one', ['MP Selector']), 'punctuation and spacing are normalised');
+assert.ok(titleMatches('Finally! The full DOOM game on the MPC Sample!', ['Doom ported', 'DOOM game on']), 'any phrase matches');
+assert.ok(titleMatches('Full walkthrough of Doom ported onto the MPC Sample', ['Doom ported']));
+assert.ok(!titleMatches('MP Selectors are great', ['MP Selector']), 'no partial-word match at the end');
+assert.ok(!titleMatches('Gramp Selector', ['MP Selector']), 'no partial-word match at the start');
+assert.ok(!titleMatches('DOOM sounds sample kit for the MPC', ['Doom ported', 'DOOM game on']), 'unrelated title is excluded');
+assert.ok(!titleMatches('anything', ['!!!']), 'a phrase with no letters or digits never matches');
+assert.ok(!titleMatches('', ['mp selector']));
+
+// ---- youtube_watch: decoding ----
+assert.equal(decodeXmlText('Tom &amp; Jerry&#39;s &quot;MPC&quot; &lt;3 &#x1F3B5;'), 'Tom & Jerry\'s "MPC" <3 \u{1F3B5}');
+assert.equal(decodeXmlText('&amp;lt;b&amp;gt;'), '&lt;b&gt;', 'entities decode once only');
+assert.equal(decodeXmlText('a \n  b\t c'), 'a b c');
+assert.equal(decodeXmlText('Play DOOM on MPC Sample\uFFFC! \u200Bnow'), 'Play DOOM on MPC Sample! now', 'object-replacement and zero-width characters are dropped');
+assert.equal(decodeXmlText('&#0;&#xD800;&#99999999;'), '&#0;&#xD800;&#99999999;', 'invalid code points are left alone');
+
+// ---- youtube_watch: rule validation ----
+const CHANNEL = 'UC3r0pH_hFFBhU8iv73BTQaA';
+assert.deepEqual(
+	normalizeYoutubeWatch({ channel: ` ${CHANNEL} `, keywords: [' MP Selector '] }, 'x'),
+	{ channel: CHANNEL, keywords: ['MP Selector'] }
+);
+const watchThrows = (rule, pattern) =>
+	assert.throws(() => normalizeYoutubeWatch(rule, 'data/tools/x/tool.yaml'), (error) => {
+		assert.match(error.message, /^data\/tools\/x\/tool\.yaml: youtube_watch/);
+		assert.match(error.message, pattern);
+		return true;
+	});
+watchThrows(null, /must have channel and keywords/);
+watchThrows([], /must have channel and keywords/);
+watchThrows({ keywords: ['a'] }, /channel must be a YouTube channel ID/);
+watchThrows({ channel: '@fomoPhil', keywords: ['a'] }, /channel must be a YouTube channel ID/);
+watchThrows({ channel: CHANNEL.slice(1), keywords: ['a'] }, /channel must be a YouTube channel ID/);
+watchThrows({ channel: `${CHANNEL}x`, keywords: ['a'] }, /channel must be a YouTube channel ID/);
+watchThrows({ channel: CHANNEL }, /keywords must list at least one/);
+watchThrows({ channel: CHANNEL, keywords: [] }, /keywords must list at least one/);
+watchThrows({ channel: CHANNEL, keywords: ['ok', '  !! '] }, /keywords\[1\] must contain a letter or number/);
+watchThrows({ channel: CHANNEL, keywords: [42] }, /keywords\[0\] must contain a letter or number/);
+
+// ---- youtube_watch: cache → matches → merge ----
+const cache = {
+	videos: [
+		{ id: 'aaaaaaaaaa1', title: 'MP Selector one', published_at: '2026-11-01T00:00:00.000Z' },
+		{ id: 'bbbbbbbbbb2', title: 'Unrelated upload', published_at: '2026-12-01T00:00:00.000Z' },
+		{ id: 'cccccccccc3', title: 'The MP Selector update', published_at: '2026-12-03T00:00:00.000Z' },
+		{ id: 'bad id', title: 'MP Selector bad id', published_at: '2026-12-04T00:00:00.000Z' },
+		{ id: 'dddddddddd4', title: '   ', published_at: '2026-12-05T00:00:00.000Z' },
+		null
+	]
+};
+assert.deepEqual(cachedVideos(cache).map((v) => v.id), ['aaaaaaaaaa1', 'bbbbbbbbbb2', 'cccccccccc3'], 'malformed cache items are ignored');
+assert.deepEqual(cachedVideos(undefined), []);
+assert.deepEqual(cachedVideos({ videos: 'nope' }), []);
+const matches = matchingVideos({ keywords: ['MP Selector'] }, cache);
+assert.deepEqual(matches, [
+	{ id: 'cccccccccc3', title: 'The MP Selector update' },
+	{ id: 'aaaaaaaaaa1', title: 'MP Selector one' }
+], 'matches are newest first');
+assert.deepEqual(matchingVideos({ keywords: ['nothing'] }, cache), []);
+assert.deepEqual(matchingVideos({ keywords: ['MP Selector'] }, undefined), []);
+assert.deepEqual(
+	mergeVideos(
+		[{ id: 'aaaaaaaaaa1', title: 'Manual title wins' }, { id: 'zzzzzzzzzz9', title: 'Manual only' }],
+		matches
+	),
+	[
+		{ id: 'aaaaaaaaaa1', title: 'Manual title wins' },
+		{ id: 'zzzzzzzzzz9', title: 'Manual only' },
+		{ id: 'cccccccccc3', title: 'The MP Selector update' }
+	],
+	'manual videos keep order and titles; duplicates are dropped; automatic ones follow'
+);
+assert.deepEqual(mergeVideos([], []), []);
 
 console.log('youtube.test.js passed');

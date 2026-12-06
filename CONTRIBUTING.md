@@ -63,6 +63,14 @@ videos:
     url: https://youtu.be/dQw4w9WgXcQ
 ```
 
+To pick up a project's new uploads automatically, add `youtube_watch` with the maker's canonical channel ID (it starts with `UC`; a `@handle` will not work) and one or more title phrases. The 6-hourly refresh job reads the channel's public feed (one request per channel, no API key) and caches it in `data/watch.json`; the build only reads that cache. A video is added when its title contains any phrase as whole words, ignoring case and punctuation (`MP Selector` matches "MP Selector: Day One" but not "MP Selectors"). Matches follow the manual `videos`, newest first; a video already listed under `videos` keeps its title and position. The feed only lists a channel's most recent uploads, so the cache keeps earlier matches as they age out. Editing or removing the rule takes effect on the next build.
+
+```yaml
+youtube_watch:
+  channel: UC3r0pH_hFFBhU8iv73BTQaA
+  keywords: ["MP Selector"]
+```
+
    For repo-less entries, optional `version: "1.2.3"` and `released: "2026-11-07"` provide a hand-maintained latest release linked to `website`. Quote the date and use a real YYYY-MM-DD calendar date. Record a source note when using a product-page update date. GitHub release metadata remains authoritative for entries with `repo`. Optional `watch: https://…` points at an upstream URL the refresh job polls every 6 hours and reports changes in a `release-watch` issue by default. Prefer an RSS/Atom feed or a stable JSON endpoint over a plain HTML page. Add `watch_version` alongside `watch` to propose a PR when its regex, with exactly one capture group, captures a different version in the newest feed item's title or link and the item has a publication date, with captured hyphens converted to spaces.
 
    Optional `watch_pages: [https://example.com/#section-id]` watches partner HTML pages (any entry, with or without `repo`). A URL `#fragment` fingerprints only that element's visible text; without a fragment, the whole page text is used. Markup-only churn is ignored. On text change, a `release-watch` issue includes added/removed lines so maintainers can update fields such as `compatible`.

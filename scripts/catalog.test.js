@@ -320,7 +320,30 @@ try {
 	assert.match(validate().stderr, /videos\[0\] url must be a YouTube/, 'videos must link to YouTube only');
 	write('apps/player/app.yaml', playerRecord + 'videos:\n  - title: One\n    url: https://youtu.be/dQw4w9WgXcQ\n  - title: Same again\n    url: https://www.youtube.com/watch?v=dQw4w9WgXcQ\n');
 	assert.match(validate().stderr, /videos\[1\] lists the same video as videos\[0\]/, 'duplicate videos must fail validation');
-	write('apps/player/app.yaml', playerRecord + 'price: paid\nsource: closed\nauthor_url: https://example.com/author\nversion: "99.0"\nreleased: "2026-02-02"\nvideos:\n  - title: Walkthrough\n    url: https://youtu.be/dQw4w9WgXcQ\n  - title: Live set\n    url: https://www.youtube.com/watch?v=abcdefghijk\n');
+	const ytChannel = 'UC3r0pH_hFFBhU8iv73BTQaA';
+	const playerBase = playerRecord + 'price: paid\nsource: closed\nauthor_url: https://example.com/author\nversion: "99.0"\nreleased: "2026-02-02"\nvideos:\n  - title: Walkthrough\n    url: https://youtu.be/dQw4w9WgXcQ\n  - title: Live set\n    url: https://www.youtube.com/watch?v=abcdefghijk\n';
+	const playerYoutubeRule = `youtube_watch:\n  channel: ${ytChannel}\n  keywords: ["Live set", "autoplay"]\n`;
+	write('apps/player/app.yaml', playerBase + 'youtube_watch:\n  channel: "@handle"\n  keywords: ["Live set"]\n');
+	assert.match(validate().stderr, /youtube_watch/, 'a channel handle is not a channel ID');
+	write('apps/player/app.yaml', playerBase + `youtube_watch:\n  channel: ${ytChannel}\n  keywords: ["!!!"]\n`);
+	assert.match(validate().stderr, /youtube_watch\.keywords\[0\] must contain a letter or number/, 'keywords need real words');
+	write('apps/player/app.yaml', playerBase + `youtube_watch:\n  channel: ${ytChannel}\n`);
+	assert.match(validate().stderr, /youtube_watch/, 'keywords are required');
+	write('apps/player/app.yaml', playerBase + playerYoutubeRule);
+	// Cache as written by scripts/watch.js: build reads it, never the network.
+	write('watch.json', JSON.stringify({
+		[`youtube:${ytChannel}`]: {
+			url: `https://www.youtube.com/feeds/videos.xml?channel_id=${ytChannel}`,
+			checked_at: '2026-12-06T00:00:00.000Z',
+			videos: [
+				{ id: 'eeeeeeeeee5', title: 'The live set returns', published_at: '2026-12-05T00:00:00.000Z' },
+				{ id: 'abcdefghijk', title: 'Live set (cached title)', published_at: '2026-12-04T00:00:00.000Z' },
+				{ id: 'ffffffffff6', title: 'Alive settings tour', published_at: '2026-12-03T00:00:00.000Z' },
+				{ id: 'gggggggggg7', title: 'Autoplay: LIVE-SET remix', published_at: '2026-11-01T00:00:00.000Z' },
+				{ id: 'hhhhhhhhhh8', title: 'Unrelated', published_at: '2026-12-06T00:00:00.000Z' }
+			]
+		}
+	}));
 	write('apps/fork/app.yaml', 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n');
 	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/player': { default_branch: 'develop', readme_path: 'docs/README.md',
 		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' }, releases: [{ tag: 'v1', body: '**New**<iframe>unsafe</iframe>', html_url: 'https://github.com/owner/player/releases/tag/v1' }] } }));
@@ -351,11 +374,44 @@ try {
 	const details = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
 	assert.equal(details.external.release_history.length, 1, 'non-GitHub entries expose cached release history');
 	assert.equal(details.player.release_history[0].tag, 'v1', 'current releases remain available without git history');
-	assert.deepEqual(details.player.videos, [
+	const playerVideos = [
 		{ id: 'dQw4w9WgXcQ', title: 'Walkthrough' },
-		{ id: 'abcdefghijk', title: 'Live set' }
-	], 'optional videos are normalised into the detail data');
+		{ id: 'abcdefghijk', title: 'Live set' },
+		{ id: 'eeeeeeeeee5', title: 'The live set returns' },
+		{ id: 'gggggggggg7', title: 'Autoplay: LIVE-SET remix' }
+	];
+	assert.deepEqual(
+		details.player.videos,
+		playerVideos,
+		'manual videos keep order and titles, a cached duplicate is dropped, whole-word matches follow newest first'
+	);
 	assert.equal('videos' in details.external, false, 'entries without videos carry no video data');
+	// The build only reads data/watch.json: it must work with the network unavailable.
+	const offlineBuild = spawnSync(process.execPath, [
+		'--import', `data:text/javascript,${encodeURIComponent("globalThis.fetch = () => { throw new Error('network is off'); };")}`,
+		path.join(fixture, 'scripts/build-data.js')
+	], { encoding: 'utf8' });
+	assert.equal(offlineBuild.status, 0, offlineBuild.stderr);
+	assert.deepEqual(JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos, playerVideos, 'offline build gives the same videos');
+	// Changing or removing the rule takes effect on the next build, without touching the cache.
+	const cacheBefore = fs.readFileSync(path.join(dataDir, 'watch.json'), 'utf8');
+	write('apps/player/app.yaml', playerBase + `youtube_watch:\n  channel: ${ytChannel}\n  keywords: ["Alive settings"]\n`);
+	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
+	assert.deepEqual(
+		JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos.map((v) => v.id),
+		['dQw4w9WgXcQ', 'abcdefghijk', 'ffffffffff6'],
+		'a changed keyword list re-filters the cache'
+	);
+	write('apps/player/app.yaml', playerBase);
+	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
+	assert.deepEqual(
+		JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos,
+		[{ id: 'dQw4w9WgXcQ', title: 'Walkthrough' }, { id: 'abcdefghijk', title: 'Live set' }],
+		'removing the rule leaves only the manual videos'
+	);
+	assert.equal(fs.readFileSync(path.join(dataDir, 'watch.json'), 'utf8'), cacheBefore, 'builds never write the watch cache');
+	write('apps/player/app.yaml', playerBase + playerYoutubeRule);
+	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
 	assert.match(details.external.readme_html, /<h2>Local About<\/h2>/);
 	assert.match(details.external.readme_html, /https:\/\/example.com\/guide.pdf/);
 	assert.doesNotMatch(details.external.readme_html, /script|iframe|unsafe|Stale GitHub/);
