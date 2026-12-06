@@ -294,7 +294,7 @@
 					{updatedDate}
 					{formatUpdated}
 				/>
-				<RelatedEntries {mod} {byId} {compatibleIds} {launcherIds} {bootReportUrl} compatRows={mod.compat_rows} />
+				<RelatedEntries {mod} {byId} {compatibleIds} {launcherIds} {bootReportUrl} compatRows={mod.compat_rows} compatMeta={data.compatMeta} />
 			</aside>
 		</div>
 	</article>

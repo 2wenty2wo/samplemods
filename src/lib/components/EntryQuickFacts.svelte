@@ -2,6 +2,7 @@
 import { base } from '$app/paths';
 	import InstallIcon from '$lib/InstallIcon.svelte';
 	import { entryPath, priceFact, sourceFact } from '$lib/categories.js';
+	import { formatFirmwareLines } from '$lib/firmware.js';
 
 	/** @type {{
 	 *   mod: any,
@@ -25,12 +26,9 @@ import { base } from '$app/paths';
 		updatedDate,
 		formatUpdated
 	} = $props();
-	const fwClass = $derived(
-		mod.firmware_status === '1.4'
-			? 'fw-1-4'
-			: mod.firmware_status === '1.3'
-				? 'fw-1-3'
-				: ''
+	const fwLinesLabel = $derived(formatFirmwareLines(mod.firmware_lines));
+	const fwExactBuilds = $derived(
+		mod.firmware && mod.firmware.trim() !== fwLinesLabel ? mod.firmware.trim() : ''
 	);
 </script>
 
@@ -75,16 +73,16 @@ import { base } from '$app/paths';
 			</dd>
 		{/if}
 
-		{#if mod.firmware || mod.firmware_status}
+		{#if fwLinesLabel || mod.firmware}
 			<dt>Firmware</dt>
 			<dd class="spec-fw-dd">
-				{#if mod.firmware}
-					<code>{mod.firmware}</code>
-				{/if}
-				{#if mod.firmware_status && mod.firmware_label}
-					<span class="fw-chip {fwClass}">
-						{mod.firmware_label}
-					</span>
+				{#if fwLinesLabel}
+					<span class="fw-lines">{fwLinesLabel}</span>
+					{#if fwExactBuilds}
+						<span class="fw-builds">{fwExactBuilds}</span>
+					{/if}
+				{:else if mod.firmware}
+					<span class="fw-lines">{mod.firmware}</span>
 				{/if}
 			</dd>
 		{/if}
@@ -198,10 +196,19 @@ import { base } from '$app/paths';
 	}
 
 .spec-fw-dd {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.35rem 0.55rem;
+		display: grid;
+		gap: 0.15rem;
+	}
+
+.fw-lines {
+		font-weight: 700;
+		color: var(--mpc-screen-yellow);
+	}
+
+.fw-builds {
+		font-size: 0.72rem;
+		color: var(--mpc-screen-text);
+		opacity: 0.72;
 	}
 
 .release-date {

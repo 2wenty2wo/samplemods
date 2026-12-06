@@ -133,6 +133,10 @@ if (requireBuild || hasFreshBuild) {
 				assert.match(launcherBox[1], /<details\b[^>]*>[\s\S]*?<summary\b[^>]*>[\s\S]*?Details[\s\S]*?<\/summary>/, `${entry.id}: renders native Details toggle`);
 			}
 		}
+		const fwDd = html.match(/<dd\b[^>]*class="[^"]*\bspec-fw-dd\b[^"]*"[^>]*>([\s\S]*?)<\/dd>/);
+		if (fwDd) {
+			assert.ok(!fwDd[1].includes('fw-chip'), `${entry.id}: quick facts FIRMWARE omits duplicate fw-chip`);
+		}
 	}
 	const sitemap = fs.readFileSync(path.join(root, 'build', 'sitemap.xml'), 'utf8');
 	assert.equal((sitemap.match(/<url>/g) ?? []).length, mods.length + 6 + new Set(mods.map((m) => m.author)).size);
