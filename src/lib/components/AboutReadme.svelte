@@ -49,7 +49,7 @@
 	}
 </script>
 
-<section class="detail-section" aria-label="About">
+<section id="about" class="detail-section" aria-label="About">
 	<h2 class="silk-heading">About</h2>
 	{#if mod.readme_html}
 		<div

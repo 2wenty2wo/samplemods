@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { SITE_NAME } from '$lib/site.js';
+	import { SECTIONS, sectionLabel, sectionSingular } from '$lib/categories.js';
 	import SearchIcon from '$lib/SearchIcon.svelte';
 
 	const is404 = $derived(page.status === 404);
@@ -67,6 +68,11 @@
 				<a class="hw-btn" href="{base}/releases/">Latest releases</a>
 				<a class="hw-btn" href="{base}/makers/">Makers</a>
 				<a class="hw-btn" href="{base}/boots/">Launchers</a>
+				{#each SECTIONS as sec (sec)}
+					<a class="hw-btn" href="{base}/?section={sectionSingular(sec)}"
+						>{sec === 'dev' ? 'Dev' : sectionLabel(sec)}</a
+					>
+				{/each}
 			</div>
 		</div>
 	</div>

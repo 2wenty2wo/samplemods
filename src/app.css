@@ -1243,9 +1243,11 @@ a.hw-band-chip:hover {
 	white-space: nowrap;
 }
 
+/* ≤640px: two-row header — wordmark + 7 nav items won't fit one row without overflow */
 @media (max-width: 640px) {
 	html {
-		scroll-padding-top: 3.5rem;
+		/* Two-row header; keep anchored targets clear of the sticky bar */
+		scroll-padding-top: 69px;
 	}
 
 	.wrap,
@@ -1278,14 +1280,16 @@ a.hw-band-chip:hover {
 	}
 
 	.site-topbar-inner {
-		min-height: 48px;
-		padding: 0.4rem 0;
-		gap: 0.4rem;
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: 0.12rem;
+		padding: 0.3rem 0 0.35rem;
+		min-height: 0;
 	}
 
 	.brand-lockup {
-		gap: 0.42rem;
+		flex: 1 1 100%;
+		gap: 0.28rem;
 	}
 
 	.brand-mark,
@@ -1306,6 +1310,13 @@ a.hw-band-chip:hover {
 
 	.brand-lockup .wordmark {
 		top: -0.09em;
+		font-size: 0.65rem;
+		letter-spacing: 0.02em;
+	}
+
+	/* Don't let the logo's enlarged hit area reach into the nav row */
+	.brand-lockup::after {
+		inset: -12px 0 0;
 	}
 
 	.footer-wordmark {
@@ -1354,54 +1365,22 @@ a.hw-band-chip:hover {
 	}
 
 	.site-nav {
-		gap: 0.1rem;
+		flex: 1 1 100%;
+		width: 100%;
+		justify-content: space-evenly;
+		gap: 0;
 		flex-wrap: nowrap;
 	}
 
 	.nav-link {
-		font-size: 0.62rem;
-		padding: 0.2rem 0.22rem;
-		letter-spacing: 0.05em;
-	}
-
-	.nav-github {
-		padding: 0.2rem;
-	}
-
-	.nav-github svg {
-		width: 21px;
-		height: 21px;
-	}
-
-	.hw-btn {
-		padding: 0.38rem 0.65rem;
-		font-size: 0.7rem;
-	}
-}
-
-/* Narrow phones up to 440px: fit 5-item sticky header cleanly at 390px without sideways scroll */
-@media (max-width: 440px) {
-	.site-topbar-inner {
-		gap: 0.25rem;
-	}
-
-	.brand-lockup {
-		gap: 0.28rem;
-	}
-
-	.brand-lockup .wordmark {
-		font-size: 0.65rem;
-		letter-spacing: 0.02em;
-	}
-
-	.site-nav {
-		gap: 0.14rem;
-	}
-
-	.nav-link {
 		font-size: 0.58rem;
-		padding: 0.2rem 0.14rem;
+		padding: 0.2rem 0.12rem;
 		letter-spacing: 0.03em;
+	}
+
+	/* Grow tap area down/sideways only — never up into the logo row */
+	.nav-link::after {
+		inset: 0 -4px -10px;
 	}
 
 	.nav-github {
@@ -1413,61 +1392,9 @@ a.hw-band-chip:hover {
 		height: 20px;
 	}
 
-	/* Tall tap targets; no horizontal bleed into neighbours */
-	.nav-link::after {
-		inset: -10px 0;
-	}
-}
-
-@media (max-width: 374px) and (min-width: 360px) {
-	.brand-lockup .wordmark {
-		font-size: 0.6rem;
-		letter-spacing: 0.01em;
-	}
-
-	.site-nav {
-		gap: 2px;
-	}
-}
-
-@media (max-width: 359px) {
-	html {
-		/* Two-row header ~63.3px; match the +5px headroom used above 360 */
-		scroll-padding-top: 69px;
-	}
-
-	.site-topbar-inner {
-		flex-wrap: wrap;
-		align-items: stretch;
-		gap: 0.12rem;
-		padding: 0.3rem 0 0.35rem;
-		min-height: 0;
-	}
-
-	.brand-lockup {
-		flex: 1 1 100%;
-	}
-
-	/* Don't let the logo's enlarged hit area reach into the nav row */
-	.brand-lockup::after {
-		inset: -12px 0 0;
-	}
-
-	.site-nav {
-		flex: 1 1 100%;
-		width: 100%;
-		justify-content: space-evenly;
-		gap: 0;
-	}
-
-	.nav-link {
-		padding: 0.2rem 0.15rem;
-		letter-spacing: 0.04em;
-	}
-
-	/* Grow tap area down/sideways only — never up into the logo row */
-	.nav-link::after {
-		inset: 0 -4px -10px;
+	.hw-btn {
+		padding: 0.38rem 0.65rem;
+		font-size: 0.7rem;
 	}
 
 	.nav-github::after {
