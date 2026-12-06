@@ -1,14 +1,17 @@
-name: Dual-channel reverb for Akai MPC standalone
+name: Netherworld
 description: >-
-  Dual-channel reverb for Akai MPC standalone: dark tape/shimmer/freeze and hall/plate/spring. VST2,
-  MPC OS 3.10.1+.
+  Dual-channel reverb: a Dark channel (tape, shimmer, freeze) and a World channel (hall, plate, spring), in parallel or in series. Runs as a Knob FX on the MPC Sample, with Mix, Dwell and Decay on the knobs and Dark, Modify and Tone on Shift.
 repo: GreasyCratez/Netherworld
 author: GreasyCratez
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
+status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
 tags:
-  - mpc-plugin
-  - vst2
+  - vst
+  - effect
+  - reverb
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Netherworld is an effect, so it also runs on the MPC Sample as a Knob FX. Firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
