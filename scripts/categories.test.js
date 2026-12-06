@@ -20,6 +20,7 @@ import {
 	installLabel,
 	matchesFirmwareFilter,
 	parseGithubRepoUrl,
+	parseProjectUrl,
 	priceBadge,
 	priceFact,
 	runsOnLabel,
@@ -119,12 +120,72 @@ const knobFxYaml = buildNewEntryYaml({
 	section: 'knob-fx'
 });
 assert.match(knobFxYaml, /^name: Echo Box$/m);
+assert.match(knobFxYaml, /^description: # required: one sentence on what it does$/m);
 assert.match(knobFxYaml, /^repo: example-maker\/echo-box$/m);
 assert.match(knobFxYaml, /^author: example-maker$/m);
 assert.match(knobFxYaml, /^install: sd-card$/m);
 assert.match(knobFxYaml, /^firmware: 1\.4\.0\+$/m);
 assert.match(knobFxYaml, /^runs_on: \[device\]$/m);
 assert.match(knobFxYaml, /^audience: \[musician\]$/m);
+
+// Non-GitHub http(s) project URLs (inline fixtures only).
+assert.deepEqual(parseProjectUrl('https://github.com/example-maker/echo-box'), {
+	kind: 'github',
+	owner: 'example-maker',
+	repo: 'echo-box',
+	id: 'echo-box',
+	name: 'Echo Box'
+});
+assert.deepEqual(parseProjectUrl('https://itch.io/foo'), {
+	kind: 'website',
+	website: 'https://itch.io/foo',
+	id: 'foo',
+	name: 'Foo'
+});
+assert.deepEqual(parseProjectUrl('https://gumroad.com/l/bar'), {
+	kind: 'website',
+	website: 'https://gumroad.com/l/bar',
+	id: 'bar',
+	name: 'Bar'
+});
+assert.deepEqual(parseProjectUrl('https://patreon.com/posts/baz-123'), {
+	kind: 'website',
+	website: 'https://patreon.com/posts/baz-123',
+	id: 'baz',
+	name: 'Baz'
+});
+assert.deepEqual(parseProjectUrl('https://www.example-synth.com/'), {
+	kind: 'website',
+	website: 'https://www.example-synth.com/',
+	id: 'example-synth',
+	name: 'Example Synth'
+});
+assert.deepEqual(parseProjectUrl('https://www.cool-tool.co.uk/index.html'), {
+	kind: 'website',
+	website: 'https://www.cool-tool.co.uk/index.html',
+	id: 'cool-tool',
+	name: 'Cool Tool'
+});
+for (const bad of [
+	'',
+	'not a url',
+	'owner/repo',
+	'ftp://example.com/foo',
+	'https://localhost/foo',
+	'https://github.com/only-owner',
+	'https://github.com/settings/profile'
+]) {
+	assert.equal(parseProjectUrl(bad), null, `invalid project URL rejected: ${bad}`);
+}
+
+const websiteParsed = parseProjectUrl('https://example.itch.io/tape-fx');
+const websiteYaml = buildNewEntryYaml({ ...websiteParsed, section: 'knob-fx' });
+assert.match(websiteYaml, /^name: Tape Fx$/m);
+assert.match(websiteYaml, /^description: # required: one sentence on what it does$/m);
+assert.match(websiteYaml, /^website: https:\/\/example\.itch\.io\/tape-fx$/m);
+assert.doesNotMatch(websiteYaml, /^repo:/m);
+assert.match(websiteYaml, /^author: your-name$/m);
+assert.match(websiteYaml, /^firmware: 1\.4\.0\+$/m);
 
 const guideYaml = buildNewEntryYaml({
 	owner: 'example-maker',

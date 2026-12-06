@@ -278,6 +278,96 @@ export function parseGithubRepoUrl(input) {
 	return { owner, repo, id };
 }
 
+const GENERIC_PATH_SEGMENTS = new Set([
+	'about',
+	'download',
+	'downloads',
+	'en',
+	'home',
+	'index',
+	'latest',
+	'page',
+	'post',
+	'posts',
+	'product',
+	'products',
+	'project',
+	'projects',
+	'release',
+	'releases',
+	'shop',
+	'store',
+	'us'
+]);
+
+/**
+ * Derive a clean project token from a non-GitHub URL's last meaningful path segment,
+ * or fall back to its hostname minus `www.` and TLD.
+ * @param {URL} parsed
+ */
+function inferWebsiteToken(parsed) {
+	const segments = parsed.pathname.split('/').filter(Boolean);
+	for (let i = segments.length - 1; i >= 0; i -= 1) {
+		let seg = segments[i];
+		try {
+			seg = decodeURIComponent(seg);
+		} catch {
+			// keep raw segment if percent-encoding is malformed
+		}
+		seg = seg.replace(/\.(?:html?|php|aspx?)$/i, '').trim();
+		if (!seg || seg.length <= 1 || /^\d+$/.test(seg)) continue;
+		if (GENERIC_PATH_SEGMENTS.has(seg.toLowerCase())) continue;
+		const withoutNumericSuffix = seg.replace(/-\d+$/, '');
+		if (withoutNumericSuffix && /[a-z]/i.test(withoutNumericSuffix)) {
+			seg = withoutNumericSuffix;
+		}
+		if (slugifyRepoName(seg)) return seg;
+	}
+	const host = parsed.hostname
+		.toLowerCase()
+		.replace(/^www\./, '')
+		.replace(/\.(?:co|com|org|net)\.[a-z]{2}$/i, '')
+		.replace(/\.[^.]+$/, '');
+	return host;
+}
+
+/**
+ * Parse either a GitHub repo URL or any other http(s) project URL.
+ * GitHub URLs keep strict `owner/repo` parsing; other http(s) URLs become `website` entries.
+ * @param {string | null | undefined} input
+ * @returns {
+ *   | { kind: 'github', owner: string, repo: string, id: string, name: string }
+ *   | { kind: 'website', website: string, id: string, name: string }
+ *   | null
+ * }
+ */
+export function parseProjectUrl(input) {
+	const raw = String(input ?? '').trim();
+	if (!raw) return null;
+	const candidate = /^(?:www\.)?github\.com\//i.test(raw) ? `https://${raw}` : raw;
+	let parsed;
+	try {
+		parsed = new URL(candidate);
+	} catch {
+		return null;
+	}
+	if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password) {
+		return null;
+	}
+	const host = parsed.hostname.toLowerCase();
+	if (host === 'github.com' || host === 'www.github.com') {
+		const gh = parseGithubRepoUrl(raw);
+		if (!gh) return null;
+		return { kind: 'github', ...gh, name: humanizeRepoName(gh.repo) || gh.repo };
+	}
+	if (!host.includes('.') || host.startsWith('.') || host.endsWith('.')) return null;
+	const token = inferWebsiteToken(parsed);
+	const id = slugifyRepoName(token);
+	if (!id) return null;
+	const name = humanizeRepoName(token.replace(/\./g, ' ')) || id;
+	return { kind: 'website', website: parsed.href, id, name };
+}
+
 /** @param {string} value */
 function yamlScalar(value) {
 	if (/[:#[\]{}*&!|>'"%@`?]/.test(value) || /^[- ]| $/.test(value)) {
@@ -287,12 +377,12 @@ function yamlScalar(value) {
 }
 
 /**
- * Build pre-filled starter YAML for a GitHub repository and catalog section.
+ * Build pre-filled starter YAML for a GitHub repo or external website URL and catalog section.
  * Mirrors section defaults in scripts/check-star-list.js.
- * @param {{ owner: string, repo: string, section: string }} opts
+ * @param {{ owner?: string, repo?: string, website?: string, name?: string, section: string }} opts
  */
-export function buildNewEntryYaml({ owner, repo, section }) {
-	const name = humanizeRepoName(repo) || repo;
+export function buildNewEntryYaml({ owner, repo, website, name: givenName, section }) {
+	const name = givenName || humanizeRepoName(repo ?? '') || repo || 'My Project';
 	const isGuides = section === 'guides';
 	const install = isGuides ? 'none' : 'sd-card';
 	const runsOn = isGuides ? '[docs]' : '[device]';
@@ -306,11 +396,14 @@ export function buildNewEntryYaml({ owner, repo, section }) {
 					: '[musician]';
 	const lines = [
 		`name: ${yamlScalar(name)}`,
-		'description: A concise description of what the project does and where it runs.',
-		`repo: ${owner}/${repo}`,
-		`author: ${owner}`,
-		`install: ${install}`
+		'description: # required: one sentence on what it does'
 	];
+	if (owner && repo) {
+		lines.push(`repo: ${owner}/${repo}`, `author: ${owner}`);
+	} else if (website) {
+		lines.push(`website: ${website}`, 'author: your-name');
+	}
+	lines.push(`install: ${install}`);
 	if (section === 'knob-fx') {
 		lines.push('firmware: 1.4.0+');
 	}

@@ -10,7 +10,7 @@
 		SECTIONS,
 		sectionLabel,
 		sectionExplainer,
-		parseGithubRepoUrl,
+		parseProjectUrl,
 		buildNewEntryYaml,
 		githubNewEntryUrl,
 		githubNewEntryIssueUrl,
@@ -22,18 +22,18 @@
 	const newEntryIssueUrl = githubNewEntryIssueUrl();
 	const changeEntryIssueUrl = githubChangeEntryIssueUrl();
 
-	let repoUrlInput = $state('');
+	let projectUrlInput = $state('');
 	let selectedSection = $state('mods');
 
-	const parsedRepo = $derived(parseGithubRepoUrl(repoUrlInput));
-	const hasInput = $derived(repoUrlInput.trim().length > 0);
-	const urlInvalid = $derived(hasInput && !parsedRepo);
+	const parsedProject = $derived(parseProjectUrl(projectUrlInput));
+	const hasInput = $derived(projectUrlInput.trim().length > 0);
+	const urlInvalid = $derived(hasInput && !parsedProject);
 	const prefilledUrl = $derived(
-		parsedRepo
+		parsedProject
 			? githubNewEntryUrl(
 					selectedSection,
-					parsedRepo.id,
-					buildNewEntryYaml({ ...parsedRepo, section: selectedSection })
+					parsedProject.id,
+					buildNewEntryYaml({ ...parsedProject, section: selectedSection })
 				)
 			: ''
 	);
@@ -95,13 +95,15 @@ audience: [musician]
 			<p class="choice-kicker">Option 1</p>
 			<h2>Add a new project</h2>
 			<p>
-				Paste a GitHub repo URL and pick a section — we'll pre-fill the file name and starter YAML
-				for you.
+				Paste a project URL and pick a section — we'll pre-fill the file name and starter YAML for
+				you.
 			</p>
 
 			<form class="repo-builder" onsubmit={handleBuilderSubmit} novalidate>
 				<div class="builder-field">
-					<label class="builder-label" for="repo-url-input">GitHub repository URL</label>
+					<label class="builder-label" for="repo-url-input"
+						>Project URL (GitHub, itch.io, website…)</label
+					>
 					<input
 						id="repo-url-input"
 						class="builder-input"
@@ -110,14 +112,16 @@ audience: [musician]
 						inputmode="url"
 						autocomplete="off"
 						spellcheck="false"
-						placeholder="https://github.com/owner/repo"
-						bind:value={repoUrlInput}
+						placeholder="https://github.com/owner/repo or https://example.itch.io/project"
+						bind:value={projectUrlInput}
 						aria-invalid={urlInvalid ? 'true' : undefined}
 						aria-describedby={urlInvalid ? 'repo-url-error' : undefined}
 					/>
 					{#if urlInvalid}
 						<p id="repo-url-error" class="builder-error" role="alert">
-							Enter a GitHub repo URL like <code>https://github.com/owner/repo</code>.
+							Enter a valid <code>http(s)</code> URL (e.g.
+							<code>https://github.com/owner/repo</code> or
+							<code>https://example.itch.io/project</code>).
 						</p>
 					{/if}
 				</div>
