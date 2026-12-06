@@ -3,7 +3,6 @@ description: >-
   Four-bank resonant filterbank with eight filters, six routings, per-bank envelope and LFO, and a patch bay. Runs as a Knob FX on the MPC Sample, with Sweep, Reso and Mix on the knobs and Spread, Drive and Routing on Shift.
 repo: GreasyCratez/QuadBank
 author: GreasyCratez
-status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
 tags:
   - vst
   - effect
