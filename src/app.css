@@ -1349,19 +1349,21 @@ a.hw-band-chip:hover {
 		flex-wrap: nowrap;
 	}
 
+	/* Links sit close together: keep a 40px-tall tap area and widen it sideways */
 	.nav-link {
 		font-size: 0.58rem;
 		padding: 0.2rem 0.12rem;
 		letter-spacing: 0.03em;
+		min-block-size: 40px;
 	}
 
-	/* Links sit close together: grow the tap area sideways, not up/down */
 	.nav-link::after {
-		inset: -10px -4px;
+		inset: 0 -4px;
 	}
 
 	.nav-github {
 		padding: 0.16rem;
+		min-block-size: 40px;
 	}
 
 	.nav-github svg {
@@ -1375,8 +1377,8 @@ a.hw-band-chip:hover {
 	}
 }
 
-/* Narrowest phones: shrink the wordmark so brand + nav stay on one row */
-@media (max-width: 340px) {
+/* Narrow phones: shrink the wordmark so brand + nav stay on one row */
+@media (max-width: 360px) {
 	.site-topbar-inner {
 		gap: 0.5rem;
 	}
