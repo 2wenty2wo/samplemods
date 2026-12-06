@@ -3,7 +3,7 @@ description: >-
   Delay effect with three algorithms: modulated delay, pitch-shifted delay, and delay with reverb. Runs as a Knob FX on the MPC Sample.
 repo: GreasyCratez/RainDropletz
 author: GreasyCratez
-status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
+status: experimental # README: "Not tested on a 64-bit MPC or on the MPC Sample."
 tags:
   - vst
   - effect
