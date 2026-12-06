@@ -1,0 +1,17 @@
+name: Murmur FX
+description: >-
+  Live granular effect that keeps the last 10 seconds of input and plays a cloud of grains from it. Runs as a Knob FX on the MPC Sample, with Mix, Size and Density on the knobs and Pitch, Spray and Feedback on Shift.
+repo: GreasyCratez/MurmurFX
+author: GreasyCratez
+status: experimental # README: "It was not tested on an MPC Sample."
+tags:
+  - vst
+  - effect
+  - granular
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Murmur FX also runs on the MPC Sample as Knob FX… Install MPC Sample firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
