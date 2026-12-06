@@ -28,6 +28,7 @@
 	const parsedProject = $derived(parseProjectUrl(projectUrlInput));
 	const hasInput = $derived(projectUrlInput.trim().length > 0);
 	const urlInvalid = $derived(hasInput && !parsedProject);
+	const isWebsiteUrl = $derived(parsedProject?.kind === 'website');
 	const prefilledUrl = $derived(
 		parsedProject
 			? githubNewEntryUrl(
@@ -102,7 +103,7 @@ audience: [musician]
 			<form class="repo-builder" onsubmit={handleBuilderSubmit} novalidate>
 				<div class="builder-field">
 					<label class="builder-label" for="repo-url-input"
-						>Project URL (GitHub, itch.io, website…)</label
+						>GitHub repo URL (or project website)</label
 					>
 					<input
 						id="repo-url-input"
@@ -112,16 +113,25 @@ audience: [musician]
 						inputmode="url"
 						autocomplete="off"
 						spellcheck="false"
-						placeholder="https://github.com/owner/repo or https://example.itch.io/project"
+						placeholder="https://github.com/owner/repo"
 						bind:value={projectUrlInput}
 						aria-invalid={urlInvalid ? 'true' : undefined}
-						aria-describedby={urlInvalid ? 'repo-url-error' : undefined}
+						aria-describedby={urlInvalid
+							? 'repo-url-error'
+							: isWebsiteUrl
+								? 'repo-url-hint'
+								: undefined}
 					/>
 					{#if urlInvalid}
 						<p id="repo-url-error" class="builder-error" role="alert">
 							Enter a valid <code>http(s)</code> URL (e.g.
 							<code>https://github.com/owner/repo</code> or
 							<code>https://example.itch.io/project</code>).
+						</p>
+					{:else if isWebsiteUrl}
+						<p id="repo-url-hint" class="builder-hint">
+							Got a GitHub repo? Paste that instead. Releases, stars and updates then fill in
+							automatically.
 						</p>
 					{/if}
 				</div>

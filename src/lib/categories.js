@@ -401,7 +401,11 @@ export function buildNewEntryYaml({ owner, repo, website, name: givenName, secti
 	if (owner && repo) {
 		lines.push(`repo: ${owner}/${repo}`, `author: ${owner}`);
 	} else if (website) {
-		lines.push(`website: ${website}`, 'author: your-name');
+		lines.push(
+			`website: ${website}`,
+			"# repo: owner/name   # add if there's a GitHub repo",
+			'author: your-name'
+		);
 	}
 	lines.push(`install: ${install}`);
 	if (section === 'knob-fx') {

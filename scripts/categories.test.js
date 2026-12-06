@@ -183,6 +183,7 @@ const websiteYaml = buildNewEntryYaml({ ...websiteParsed, section: 'knob-fx' });
 assert.match(websiteYaml, /^name: Tape Fx$/m);
 assert.match(websiteYaml, /^description: # required: one sentence on what it does$/m);
 assert.match(websiteYaml, /^website: https:\/\/example\.itch\.io\/tape-fx$/m);
+assert.match(websiteYaml, /^# repo: owner\/name\s+# add if there's a GitHub repo$/m);
 assert.doesNotMatch(websiteYaml, /^repo:/m);
 assert.match(websiteYaml, /^author: your-name$/m);
 assert.match(websiteYaml, /^firmware: 1\.4\.0\+$/m);
