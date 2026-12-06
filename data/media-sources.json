@@ -1604,6 +1604,19 @@
       "note": "Captured by Sample Mods from sampleseq3000.com (pads, export, feel controls)"
     }
   ],
+  "sampleterm": [
+    {
+      "file": "screenshots/00-banner.webp",
+      "source": "https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/v0.1.12/docs/assets/sampleterm-banner.webp",
+      "repo": "OSCILLUNE/SampleTERM"
+    },
+    {
+      "file": "screenshots/01-terminal-session.png",
+      "source": "https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/v0.1.12/docs/assets/hero-session.png",
+      "repo": "OSCILLUNE/SampleTERM",
+      "note": "Actual SampleTERM v0.1.12 LCD capture from the MPC Sample QA emulator."
+    }
+  ],
   "sampqol-os": [
     {
       "file": "screenshots/01-splash.webp",
