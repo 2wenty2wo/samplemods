@@ -1,0 +1,17 @@
+name: RainDropletz
+description: >-
+  Delay effect with three algorithms: modulated delay, pitch-shifted delay, and delay with reverb. Runs as a Knob FX on the MPC Sample.
+repo: GreasyCratez/RainDropletz
+author: GreasyCratez
+status: experimental # README: "Not tested on a 64-bit MPC or on the MPC Sample."
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "RainDropletz runs on the MPC Sample as Knob FX. The MPC Sample needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
