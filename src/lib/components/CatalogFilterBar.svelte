@@ -1,5 +1,6 @@
 <script>
 	import SearchIcon from '$lib/SearchIcon.svelte';
+	import CaretIcon from '$lib/CaretIcon.svelte';
 	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
 	import {
@@ -216,6 +217,7 @@
 			aria-controls="more-filters"
 			onclick={() => (moreOpen = !moreOpen)}
 		>
+			<span class="more-caret"><CaretIcon /></span>
 			More filters
 			{#if hiddenCount}
 				<span class="more-count">{hiddenCount}<span class="visually-hidden"> on</span></span>
@@ -607,7 +609,7 @@
 		.filter-bar .deck-top-row :global(.section-filter-group.is-grid .hw-btn) {
 			flex: 0 0 auto;
 			width: auto;
-			min-block-size: 40px;
+			min-block-size: 44px;
 			padding: 0.36rem 0.62rem;
 			font-size: 0.68rem;
 			gap: 0.3rem;
@@ -640,6 +642,23 @@
 			padding: 0.4rem 0.7rem;
 			font-size: 0.68rem;
 			white-space: nowrap;
+		}
+
+		.more-filters-btn[aria-expanded='true'] {
+			transform: translateY(1px);
+			background: linear-gradient(180deg, #4f535d 0%, #5d616c 100%);
+			box-shadow:
+				inset 0 2px 3px rgb(0 0 0 / 0.3),
+				0 1px 0 var(--mpc-silkscreen);
+		}
+
+		.more-caret {
+			display: inline-flex;
+			transition: transform 160ms var(--ease-out);
+		}
+
+		.more-filters-btn[aria-expanded='true'] .more-caret {
+			transform: rotate(90deg);
 		}
 
 		.more-filters {

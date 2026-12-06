@@ -298,6 +298,12 @@ import { base } from '$app/paths';
 		padding-top: 0.35rem;
 	}
 
+	/* A 40px-tall tap area for the maker link without making the row taller. */
+	.is-row .card-author {
+		padding-block: 0.7rem;
+		margin-block: -0.7rem;
+	}
+
 	.is-row .card-screen :global(.splash-topbar),
 	.is-row .card-screen :global(.splash-footer) {
 		display: none;

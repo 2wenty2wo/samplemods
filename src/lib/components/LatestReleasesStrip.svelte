@@ -12,17 +12,16 @@
 	let mobileTab = $state('releases');
 	let hydrated = $state(false);
 
+	// Phone-only tabs; no counts, because phones show three rows of each.
 	const mobileTabOptions = $derived([
 		{
 			value: 'releases',
 			label: 'Latest releases',
-			count: releases.length,
 			lit: 'var(--mpc-btn-orange)'
 		},
 		{
 			value: 'new',
 			label: 'New in catalog',
-			count: newEntries.length,
 			lit: 'var(--mpc-btn-green)'
 		}
 	]);
