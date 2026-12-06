@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { readEntries } from './catalog.js';
-import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, draftEntry, descriptionFromReadme, guessBasedOn, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
+import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, catalogTagVocabulary, draftEntry, descriptionFromReadme, guessBasedOn, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const starListScript = path.join(root, 'scripts', 'check-star-list.js');
@@ -140,12 +140,12 @@ const kitMaker = draftEntry({ full_name: 'WorldLinkStudio/mpcsample', homepage: 
 	description: 'MPC Sample Kit Maker — web and desktop Akai MPC sample pad player.',
 	topics: ['akai', 'drum-kit', 'drum-machine', 'drums', 'electron', 'mpc', 'mpc-sample', 'react', 'vite', 'web-audio']
 }, '# MPC Sample\nElectron React Vite. Direct SD card workflow support.');
-assert.equal(kitMaker.record.name, 'MPC Sample Kit Maker');
+assert.equal(kitMaker.record.name, 'MPC Sample');
 assert.equal(kitMaker.section, 'tools');
 assert.deepEqual(kitMaker.record.runs_on, ['browser', 'desktop']);
 assert.equal(kitMaker.record.install, 'desktop');
 assert.deepEqual(kitMaker.record.audience, ['musician']);
-assert.match(kitMaker.evidence.name, /description/);
+assert.match(kitMaker.evidence.name, /README H1/);
 
 const gridzilla = draftEntry({ full_name: 'ZootedandRebooted/GRIDZILLA',
 	description: 'GRIDZILLA 1.2 for MPC Sample — installation package, user guide and video.', topics: []
@@ -156,9 +156,54 @@ assert.deepEqual(gridzilla.record.runs_on, ['device']);
 
 assert.equal(guessSection('A Rust SDK library', [], 'Build using Windows and Qt').section, 'dev');
 assert.equal(guessName({ full_name: 'owner/slug' }, '# **Friendly Name**').name, 'Friendly Name');
-assert.equal(guessName({ full_name: 'owner/slug', description: 'Beat Lab: MIDI controls' }, '# Different').name, 'Beat Lab');
-assert.equal(guessName({ full_name: 'owner/slug', description: 'Beat Lab - MIDI controls' }).name, 'Beat Lab');
+assert.equal(guessName({ full_name: 'owner/slug', description: 'Two-channel effect: twelve modes' }, '# Cool Effect').name, 'Cool Effect', 'README H1 beats repository description');
+assert.equal(guessName({ full_name: 'owner/beat-lab', description: 'Beat Lab - MIDI controls' }).name, 'Beat Lab', 'falls back to repository name, never description');
 assert.equal(guessName({ full_name: 'owner/slug', description: 'A tool for MIDI: controls' }, '# Better Name').name, 'Better Name');
+
+// Deterministic Knob FX defaults, catalog tag vocabulary filtering (never `ai`), and licence-derived price/source.
+const inlineCatalog = [
+	{ id: 'fx-a', record: { tags: ['vst', 'effect', 'delay', 'ai'] } },
+	{ id: 'fx-b', record: { tags: ['reverb', 'knob-fx'] } }
+];
+const vocab = catalogTagVocabulary(inlineCatalog);
+assert.ok(vocab.has('vst') && vocab.has('delay') && !vocab.has('ai'), 'catalog vocabulary excludes ai');
+
+const knobFxDraft = draftEntry(
+	{
+		full_name: 'example/echo-box',
+		description: 'Stereo delay for standalone hardware: three taps and filter.',
+		topics: ['akai-mpc', 'mpc-plugin', 'vst2', 'ai', 'delay', 'vst'],
+		license: { spdx_id: 'MIT' }
+	},
+	'# Echo Box\nRuns as Knob FX with Custom Plug-In Support. Build on Windows or macOS.',
+	new Set(),
+	inlineCatalog
+);
+assert.equal(knobFxDraft.section, 'knob-fx');
+assert.equal(knobFxDraft.record.name, 'Echo Box');
+assert.equal(knobFxDraft.record.firmware, '1.4.0+');
+assert.deepEqual(knobFxDraft.record.runs_on, ['device']);
+assert.equal(knobFxDraft.record.install, 'sd-card');
+assert.deepEqual(knobFxDraft.record.tags, ['delay', 'vst']);
+assert.equal(knobFxDraft.record.price, 'free');
+assert.equal(knobFxDraft.record.source, 'open');
+const knobFxBody = formatPullRequestBody(knobFxDraft, 'https://example.com/list', { passed: true, output: '' });
+for (const field of ['firmware', 'price', 'source']) assert.ok(knobFxBody.includes(`**${field}**:`), field);
+
+const noLicenseDraft = draftEntry(
+	{
+		full_name: 'example/closed-box',
+		description: 'A Knob FX insert effect.',
+		topics: ['mpc-plugin', 'vst2', 'ai'],
+		license: { spdx_id: 'NOASSERTION' }
+	},
+	'# Closed Box\nCustom Plug-In Support.',
+	new Set(),
+	inlineCatalog
+);
+assert.ok(!Object.hasOwn(noLicenseDraft.record, 'tags'), 'out-of-vocabulary and ai topics are omitted');
+assert.ok(!Object.hasOwn(noLicenseDraft.record, 'price'), 'NOASSERTION licence does not set price');
+assert.ok(!Object.hasOwn(noLicenseDraft.record, 'source'), 'NOASSERTION licence does not set source');
 assert.ok(!guessFields({ topics: ['react', 'vite'] }, '', 'tools').fields.runs_on, 'browser build dependencies need a live homepage');
 const browser = guessFields({ homepage: 'https://example.com', description: 'Browser web MIDI app', topics: ['akai', 'akai-mpc', 'music', 'open-source', 'midi', 'midi'] }, '', 'tools');
 assert.deepEqual(browser.fields.runs_on, ['browser']);

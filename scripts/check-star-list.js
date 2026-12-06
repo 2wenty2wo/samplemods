@@ -171,22 +171,24 @@ function rankBasedOnMatches(catalogEntries, { repoNeedle, labelNeedle }) {
 	return top[0].entry;
 }
 
-/** True when a description prefix is status/emoji fluff rather than a product name. */
-function isStatusPrefix(prefix) {
-	const stripped = prefix.replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D]+/gu, ' ').replace(/\s+/g, ' ').trim();
-	if (!stripped) return true;
-	return /^(?:ready|new|updated|download|downloads?|available|live|hot|wip|beta|alpha|release)(?:\s+(?:to|for|now|soon))?(?:\s+\w+){0,3}$/i.test(stripped);
-}
-
 export function guessName(metadata, readme = '') {
-	const prefix = metadata.description?.replace(/\s+/g, ' ').match(/^(.{1,80}?)(?:\s[—–-]\s|:\s)/)?.[1];
-	if (prefix && !/^(?:a|an|the|this)\b/i.test(prefix) && !isStatusPrefix(prefix)) {
-		return { name: prefix.trim(), reason: 'product prefix in repository description' };
-	}
 	const heading = readme.match(/^#\s+(.+?)(?:\s+#+)?\s*$/m)?.[1]
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>|[*`]/g, '').trim();
 	if (heading) return { name: heading, reason: 'first README H1' };
 	return { name: metadata.full_name.split('/').at(-1).replace(/[._-]+/g, ' ').replace(/\b[a-z]/g, (letter) => letter.toUpperCase()), reason: 'repository name fallback' };
+}
+
+/** Lowercased tag vocabulary already used in the catalog, never including `ai`. */
+export function catalogTagVocabulary(catalogEntries = []) {
+	const vocab = new Set();
+	for (const entry of catalogEntries) {
+		const tags = entry?.record?.tags ?? entry?.tags ?? [];
+		for (const tag of tags) {
+			const clean = String(tag).trim().toLowerCase();
+			if (clean && clean !== 'ai') vocab.add(clean);
+		}
+	}
+	return vocab;
 }
 
 /** owner/repo from a github.com URL, ignoring /releases/... and similar suffixes. */
@@ -213,32 +215,54 @@ export function cataloguedRepoNames(mod) {
 	return names;
 }
 
-export function guessFields(metadata, readme, section) {
+export function guessFields(metadata, readme, section, knownTags = null) {
 	const topics = metadata.topics ?? [];
 	const text = `${metadata.description ?? ''} ${topics.join(' ')}\n${readme}`;
 	const signals = runtimeSignals(metadata.description, topics, readme, metadata.homepage);
 	const fields = {};
 	const evidence = {};
-	const runs = section === 'guides' ? ['docs'] : Object.entries(signals).filter(([, words]) => words.length).map(([platform]) => platform);
-	if (section === 'guides') signals.docs = ['guide/manual/handbook section'];
-	if (runs.length) fields.runs_on = runs;
-	evidence.runs_on = runs.length ? runs.map((platform) => `${platform}: ${signals[platform].join(', ')}`).join('; ') : 'no runtime keywords found';
-	const webInstaller = matches(text, /\bweb[- ]installer\b/gi);
-	const boot = matches(text, /\bboot[- ]thingy\b/gi);
-	const sd = matches(text, /\b(?:sd[- ]cards?|autorun)\b/gi);
-	if (section === 'guides') { fields.install = 'none'; evidence.install = 'docs-only runtime'; }
-	else if (webInstaller.length) { fields.install = 'web-installer'; evidence.install = webInstaller.join(', '); }
-	else if (boot.length) { fields.install = 'boot-thingy'; evidence.install = boot.join(', '); }
-	else if (runs.includes('device') && sd.length) { fields.install = 'sd-card'; evidence.install = sd.join(', '); }
-	else if (runs.includes('desktop') && section !== 'dev') { fields.install = 'desktop'; evidence.install = signals.desktop.join(', '); }
-	else if (runs.length === 1 && runs[0] === 'browser') { fields.install = 'none'; evidence.install = 'browser-only runtime'; }
-	else evidence.install = 'installation route unclear; omitted';
+	if (section === 'knob-fx') {
+		fields.runs_on = ['device'];
+		evidence.runs_on = 'knob-fx runs on MPC Sample';
+		fields.install = 'sd-card';
+		evidence.install = 'knob-fx loads from SD card';
+		fields.firmware = '1.4.0+';
+		evidence.firmware = 'knob-fx requires MPC Sample firmware 1.4.0+';
+	} else {
+		const runs = section === 'guides' ? ['docs'] : Object.entries(signals).filter(([, words]) => words.length).map(([platform]) => platform);
+		if (section === 'guides') signals.docs = ['guide/manual/handbook section'];
+		if (runs.length) fields.runs_on = runs;
+		evidence.runs_on = runs.length ? runs.map((platform) => `${platform}: ${signals[platform].join(', ')}`).join('; ') : 'no runtime keywords found';
+		const webInstaller = matches(text, /\bweb[- ]installer\b/gi);
+		const boot = matches(text, /\bboot[- ]thingy\b/gi);
+		const sd = matches(text, /\b(?:sd[- ]cards?|autorun)\b/gi);
+		if (section === 'guides') { fields.install = 'none'; evidence.install = 'docs-only runtime'; }
+		else if (webInstaller.length) { fields.install = 'web-installer'; evidence.install = webInstaller.join(', '); }
+		else if (boot.length) { fields.install = 'boot-thingy'; evidence.install = boot.join(', '); }
+		else if (runs.includes('device') && sd.length) { fields.install = 'sd-card'; evidence.install = sd.join(', '); }
+		else if (runs.includes('desktop') && section !== 'dev') { fields.install = 'desktop'; evidence.install = signals.desktop.join(', '); }
+		else if (runs.length === 1 && runs[0] === 'browser') { fields.install = 'none'; evidence.install = 'browser-only runtime'; }
+		else evidence.install = 'installation route unclear; omitted';
+	}
 	fields.audience = section === 'dev' ? ['developer'] : section === 'games' ? ['player', 'musician'] : section === 'guides' ? ['curious'] : ['musician'];
 	evidence.audience = `${section} section default`;
+	const spdx = typeof metadata.license?.spdx_id === 'string' ? metadata.license.spdx_id.trim() : '';
+	if (spdx && spdx.toUpperCase() !== 'NOASSERTION') {
+		fields.price = 'free';
+		evidence.price = `open-source licence (${spdx})`;
+		fields.source = 'open';
+		evidence.source = `repository licence: ${spdx}`;
+	}
 	const generic = new Set(['akai', 'akai-mpc', 'mpc', 'mpc-sample', 'music', 'audio', 'opensource', 'open-source', 'music-production', 'ai']);
-	const tags = [...new Set(topics.map((topic) => topic.toLowerCase()))].filter((topic) => !generic.has(topic)).slice(0, 4);
+	const normalizedTopics = [...new Set(topics.map((topic) => String(topic).trim().toLowerCase()).filter(Boolean))];
+	const useVocab = knownTags instanceof Set && knownTags.size > 0;
+	const tags = normalizedTopics
+		.filter((topic) => topic !== 'ai' && !generic.has(topic) && (!useVocab || knownTags.has(topic)))
+		.slice(0, 4);
 	if (tags.length) fields.tags = tags;
-	evidence.tags = tags.length ? `repository topics: ${tags.join(', ')}` : 'no non-generic repository topics; omitted';
+	evidence.tags = tags.length
+		? `${useVocab ? 'repository topics in catalog vocabulary' : 'repository topics'}: ${tags.join(', ')}`
+		: (useVocab ? 'no repository topics in catalog vocabulary; omitted' : 'no non-generic repository topics; omitted');
 	return { fields, evidence };
 }
 
@@ -255,7 +279,8 @@ export function draftEntry(metadata, readme = '', existingIds = new Set(), catal
 		: (fromReadme ?? 'TODO: describe');
 	const record = { name, description, repo: metadata.full_name, author };
 	if (metadata.homepage) record.website = metadata.homepage;
-	const facts = guessFields(metadata, readme, guess.section);
+	const knownTags = catalogEntries.length ? catalogTagVocabulary(catalogEntries) : null;
+	const facts = guessFields(metadata, readme, guess.section, knownTags);
 	Object.assign(record, facts.fields);
 	const basedOn = guessBasedOn(readme, catalogEntries);
 	if (basedOn) record.based_on = basedOn.ids;
@@ -274,7 +299,9 @@ export function draftEntry(metadata, readme = '', existingIds = new Set(), catal
 
 export function formatPullRequestBody(draft, listUrl, validation = null) {
 	const fields = ['section', 'name', 'description', 'install', 'runs_on', 'audience', 'tags'];
-	if (draft.record.based_on) fields.push('based_on');
+	for (const extra of ['firmware', 'price', 'source', 'based_on']) {
+		if (draft.record[extra]) fields.push(extra);
+	}
 	const lines = [`Draft catalog entry for [${draft.record.repo}](https://github.com/${draft.record.repo}), found in the [star list](${listUrl}).`, '',
 		'Each inferred field below is a **GUESS** to check.', '',
 		...fields.map((field) => {
