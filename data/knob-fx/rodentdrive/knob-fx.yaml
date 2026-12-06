@@ -1,14 +1,17 @@
 name: Rodent Drive
 description: >-
-  Op-amp distortion for Akai MPC standalone, modelled stage by stage, with drum-friendly extras.
-  VST2, MPC OS 3.10.1+.
+  Op-amp distortion modelled stage by stage, with switchable clipping diodes and extra controls for beat-making (Mix, Tight, Sub Blend, Gate, Battery). Runs as a Knob FX on the MPC Sample, with Dist, Filter and Volume on the knobs and Mix, Tight and Clip on Shift.
 repo: GreasyCratez/RodentDrive
 author: GreasyCratez
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
+status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
 tags:
-  - mpc-plugin
-  - vst2
+  - vst
+  - effect
+  - distortion
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Rodent Drive is an effect, so it also runs on the MPC Sample as Knob FX. You need firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
