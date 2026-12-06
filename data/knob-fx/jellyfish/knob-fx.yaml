@@ -9,5 +9,5 @@ firmware: 1.4.0+
 install: sd-card
 runs_on: [device]
 audience: [musician]
-status: experimental
+status: experimental # README: "Nothing here has been tried on an MPC or an MPC Sample yet."
 note: Build from source. The maker has not tested Jellyfish on MPC hardware.
