@@ -33,3 +33,9 @@ compatible:
   # "FM-STEP 0.10.1 (experimental) for the Akai MPC Sample on stock firmware 1.3.0.12, booting from HS Boot by Henry Skillz."
   # https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.10.1
   - fm-step
+  # SXL alpha.0.1.0 release notes describe optional HS Boot or Sample Boot setup via https://mpcsxl.com, preserving existing menus.
+  # https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.1.0
+  - sxl
+compatible_versions:
+  # Upstream release notes and readme.txt, see https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.1.0
+  sxl: alpha.0.1.0

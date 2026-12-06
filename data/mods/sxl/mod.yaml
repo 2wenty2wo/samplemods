@@ -1,20 +1,21 @@
 name: MPC SXL
 description: >-
   An early-alpha MPC Sample mod with up to 32 tracks, sequence launching, a Sample Library,
-  NAM amp modelling, CLAP plugins, USB host/audio, a live looper and strum. Install via the
-  on-device web installer after copying autorun to the SD card.
+  NAM amp modelling, CLAP plugins, USB host/audio, a live looper and strum. Install from
+  mpcsxl.com in desktop Chrome or Edge, optionally with a SampleBoot or HS Boot menu.
 author: Jsen Surreal
 author_url: https://www.youtube.com/@jsensurreal1026
 repo: jsensurreal/mpc-sxl-releases
-website: https://www.youtube.com/watch?v=qmQVvTvBr2c
+website: https://mpcsxl.com
 tags:
   - os
   - sequencer
   - usb-host
   - looper
-# Installs to the SD card; the on-device web installer (USB) uploads the .sxl app and content.
+# Installs to the SD card. mpcsxl.com (desktop Chrome or Edge) writes the .sxl app and content, and can add an HS Boot or SampleBoot menu.
 install: sd-card
 # readme.txt: "MPC Sample running supported stock firmware: 1.3.0.12, 1.4.0.7 or 1.4.0.8."
+# Boot menus have separate firmware requirements. The installer does not offer SampleBoot for 1.4.0.7 (alpha.0.1.0 notes).
 firmware: 1.3.0.12, 1.4.0.7, 1.4.0.8
 status: experimental
 runs_on: [device]
