@@ -87,6 +87,11 @@
 			display: none;
 		}
 
+		/* The filter panel right below shows the project count; makers and RSS are in the footer. */
+		.mpc-hero-stats {
+			display: none;
+		}
+
 		.mpc-stat-box dd,
 		.stat-date {
 			font-size: 0.82rem;

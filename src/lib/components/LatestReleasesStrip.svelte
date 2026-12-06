@@ -232,7 +232,8 @@
 			display: none;
 		}
 
-		.strip-count {
+		/* The tab already names the list, and Releases is in the header; the row only pushes projects down. */
+		.strip-panel .hw-band-head {
 			display: none;
 		}
 
