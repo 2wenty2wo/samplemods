@@ -1,20 +1,17 @@
 name: Bathhouse
 description: >-
-  Pitch-shifting stereo bucket-brigade delay whose clock steps repeats through up to three pitches
-  (Thermae-style). Loads on the MPC Sample as Knob FX from the SD card with six knob parameters
-  (Mix, Regen, Int 1, plus SHIFT for LPF, Glide, Int 2).
+  Pitch-shifting stereo bucket-brigade delay whose clock steps repeats through up to three pitches. Runs as a Knob FX on the MPC Sample, with Mix, Regen and Int 1 on the knobs and LPF, Glide and Int 2 on Shift.
 repo: GreasyCratez/Bathhouse
 author: GreasyCratez
 status: experimental # README: "Not tested on a 64-bit MPC or on the MPC Sample."
-note: Not yet tested on MPC Sample hardware (tested on MPC Key 61).
 tags:
-  - delay
-  - pitch
-  - effect
   - vst
+  - effect
+  - delay
+  - knob-fx
 install: sd-card
 firmware: 1.4.0+ # README: "Bathhouse runs on the MPC Sample as Knob FX. 1. Use MPC Sample firmware 1.4.0 or later."
 runs_on: [device]
 audience: [musician]
 price: free
-source: open # MIT
+source: open # MIT licence.
