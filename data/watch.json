@@ -75,9 +75,9 @@
   },
   "page:mpselector:https://philwoolley.com/mpselector/#tested": {
     "url": "https://philwoolley.com/mpselector/#tested",
-    "fingerprint": "e807e5c087b6cd56a006f30aea49d1f68fad7ca413c0b111158439efaaa26492",
-    "text": "Tested firmware.\nEach one was copied in unchanged and opened on an MPC Sample running Akai 1.4.0.8 with MP Selector 1.2.2.\nMP DOOM 1.0.4\nDFOS 0.1.105 Beta\nMelodee 0.8.3\nMPC Simple 1.0 Beta 11\nRhythmer OS 0.3.0\nhdslaveOS 0.8.2-hdslave.3\nEPICYCLE 0.3.6\nMPC 600 S 2.0H\nMPCTRACKER 0.1.0\nMPC Furnace 1.0.0\nBeat-Train 1.6\nMPC Cave Story 1.0.0\nMPC TIC-80 1.0.0\nMPC Gen1Recomp 1.0.1\nDFOS’s own site says it is for Akai 1.3.0.12. MP Selector 1.3.0 lets it start on 1.4.0.8. This was tested on one unit, and its author does not support it there.\nSampQOL OS, GRIDZILLA, Am MOD and other mods that change the Akai app were made for Akai 1.3. Their cover says “Requires Akai firmware 1.3.0.12”. Tape Workshop and the sample-base demos stop on 1.4.0.8 by themselves. The demo shows Phil’s own card.",
-    "checked_at": "2026-12-04T10:45:13.557Z"
+    "fingerprint": "ce1a8cd8b0e481c42d69425949ab2a57626e128f5f8160025fc4c3c27523ece9",
+    "text": "Tested firmware.\nEach one was opened on an MPC Sample running Akai 1.4.0.8 with MP Selector 1.3.1.\nMP DOOM 1.0.4\nDFOS 0.1.105 Beta\nMelodee 0.12.0\nMPC Simple 1.0 Beta 15\nSampQOL OS 0.5.1\nArpeggiGator 0.1.2.1\nMINIMOD 0.12.0\nMPC Calculator 0.1.1-beta\nRhythmer OS 0.3.0\nhdslaveOS 0.11.0-hdslave.1\nEPICYCLE 0.3.16-pos-clean\nMPC 600 S 2.1\nMPCTRACKER 0.1.1\nMPC Furnace 1.0.0\nBeat-Train 1.6\nMPC Cave Story 1.0.0\nMPC TIC-80 1.0.0\nMPC Gen1Recomp 1.0.1\nDFOS’s own site says it is for Akai 1.3.0.12. MP Selector 1.3.1 lets it start on 1.4.0.8. This was tested on one unit, and its author does not support it there.\nMods that hook the Akai 1.4.0.8 app itself (SampQOL OS, ArpeggiGator, MINIMOD) open on MP Selector 1.3.1. Older 1.3-only mods such as GRIDZILLA and Am MOD still show “Requires Akai firmware 1.3.0.12”. Tape Workshop and the sample-base demos stop on 1.4.0.8 by themselves. The demo shows Phil’s own card.",
+    "checked_at": "2026-12-06T06:02:06.988Z"
   },
   "page:sampleboot:https://sampleboot.com/#works-with": {
     "url": "https://sampleboot.com/#works-with",

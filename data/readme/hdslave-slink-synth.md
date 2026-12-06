@@ -17,7 +17,7 @@
   </tr>
 </table>
 
-[See all six SP-16 pages](docs/screen.md#thorn-crown-on-hdslaveos-sp16) · [Watch the SP-16 panel in motion](docs/slink-sp16.webp) · [See the silver MPC panel](docs/screen.md#silver-panel-on-mpc) · [View Blacklight Transfer](docs/slink-mpc-blacklight.png)
+[Annotated interface guide](#annotated-interface) · [See all six SP-16 pages](docs/screen.md#thorn-crown-on-hdslaveos-sp16) · [Watch the SP-16 panel in motion](docs/slink-sp16.webp) · [See the silver MPC panel](docs/screen.md#silver-panel-on-mpc) · [View Blacklight Transfer](docs/slink-mpc-blacklight.png)
 
 ## Donate
 
@@ -31,18 +31,18 @@ You may use these plug-ins to make, perform, record and sell music, including pa
 
 | Platform | Packaged build |
 | --- | --- |
-| MPC Sample with hdslaveOS or Melodee | [Slink 0.9.23 for MPC Sample](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/mpc-v0.9.23/Slink-0.9.23-MPC-Sample.zip) |
-| SP-16 with hdslaveOS-SP16 | [Slink 0.9.23 for hdslaveOS-SP16](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.23/Slink-0.9.23-SP-16.zip) |
-| macOS, Apple Silicon and Intel | [Slink 0.9.24 for macOS, CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.24/Slink-0.9.24-macOS-universal.zip) |
-| Windows x64 | [Slink 0.9.24 for Windows, CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.24/Slink-0.9.24-Windows-x64.zip) |
+| MPC Sample with hdslaveOS or Melodee | [Slink 0.9.25 for MPC Sample](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-MPC-Sample.zip) |
+| SP-16 with hdslaveOS-SP16 | [Slink 0.9.25 for hdslaveOS-SP16](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip) |
+| macOS, Apple Silicon and Intel | [Slink 0.9.25 for macOS, CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-macOS-universal.zip) |
+| Windows x64 | [Slink 0.9.25 for Windows, CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-Windows-x64.zip) |
 
-Release notes: [0.9.24 for macOS and Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.24) · [0.9.23 for MPC Sample](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/mpc-v0.9.23) · [0.9.23 for SP-16](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.23) · SHA-256 checksums: [0.9.24](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.24/SHA256SUMS.txt) · [MPC 0.9.23](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/mpc-v0.9.23/SHA256SUMS.txt) · [SP-16 0.9.23](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.23/SHA256SUMS.txt)
+Release notes: [0.9.25 for MPC Sample, SP-16, macOS and Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.25) · SHA-256 checksums: [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/SHA256SUMS.txt)
 
 Slink 0.9.21 saves edited notes, gates, accents and slides with each seed on every edition. Dial to a fresh seed or press Regen for its generated pattern. Revisit a seed to hear your edits again, including after reopening the project.
 
 On MPC, open **Step Edit** to select and audition steps. On SP-16, tap a step in **Perform** and turn SELECT to change its pitch, or press SELECT on **Pattern** to audition while stopped. On desktop, the Perform pads control cutoff and resonance, or envelope modulation and decay. The pitch and cutoff LFOs each have five waveforms. Desktop 0.9.22 lets a touch screen play two XY pads at once, one finger each. [Desktop controls and installation](mac-clap/README.md)
 
-Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55); it runs in any Linux `arm64` CLAP host. Hosts list this MPC build as **hdslave Slink** (id `com.hdslave.tb-mpc-3-p-0`, version 0.9.23).
+Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55); it runs in any Linux `arm64` CLAP host. Hosts list this MPC build as **hdslave Slink** (id `com.hdslave.tb-mpc-3-p-0`, version 0.9.25).
 
 On hdslaveOS 0.11.0, select **Stage → PANEL** to open Slink’s custom screen. Edit opens the host parameter list. On hdslaveOS 0.7.1, the custom screen also opens directly in Edit. Both use the `melodee.screen/1` extension. An MPC instance that has never received a screen callback uses 413,832 fewer bytes than in 0.5.3. It creates the page on first use.
 
@@ -67,7 +67,15 @@ The drum map and bank rule of 0.9.0 (see [MIDI notes and pads](#midi-notes-and-p
 
 ## Controls
 
-In the order Melodee's Edit page lists them, three to a page.
+### Annotated interface
+
+The desktop CLAP and VST3 panel shows all 36 synth parameters in one window. The control map uses the actual Slink desktop capture (0.9.22), with side labels pointing to the seed and transport controls, step editor and each parameter in Perform, Voice, Glide, LFO, Pattern and Clock. Each bank is enlarged below the full panel for readability.
+
+[![Annotated Slink desktop interface with arrows to each of the 36 synth parameters and step-editing controls](docs/slink-desktop-control-map.webp)](docs/slink-desktop-control-map.webp)
+
+*Click the image for the full-size guide.* The parameter functions carry across editions, but the MPC Sample and SP-16 arrange their controls differently; see [the hardware screen guide](docs/screen.md) for those layouts.
+
+The tables below follow the order Melodee's Edit page lists the controls, three to a page.
 
 ### The voice (the 303's panel)
 
@@ -348,7 +356,7 @@ nothing until it is hit (then a step's pitch, or a pattern made again once when 
 
 ## hdslaveOS-SP16
 
-**Slink 0.9.23** installs at `Plugins/TB-MPC-3-P-0.clap`. Extract the release ZIP at the root of the USB stick, then open **Track Type → Plugin → Select Plugin → hdslave Slink → Open UI**. The ZIP includes the controls and notices in `PluginDocs/hdslave Slink-docs/`. Older projects retain their saved settings and single-seed edits. Projects that predate the LFO shape controls open with sine waves.
+**Slink 0.9.25** installs at `Plugins/TB-MPC-3-P-0.clap`. Extract the release ZIP at the root of the USB stick, then open **Track Type → Plugin → Select Plugin → hdslave Slink → Open UI**. The ZIP includes the controls and notices in `PluginDocs/hdslave Slink-docs/`. Older projects retain their saved settings and single-seed edits. Projects that predate the LFO shape controls open with sine waves.
 
 **Pattern** opens first. Turn SELECT or tap a numbered header to select a step. The first four bottom encoders edit its pitch, gate, accent and slide. Pitch reads as a note and octave. Press SELECT while stopped in Sequence mode to audition it. Drag a pitch mark or note key vertically to change pitch, or paint across a Gate, Accent or Slide row. The first manual edit locks a random pattern to its displayed seed. Pattern and Perform share each seed’s step edits. A fresh seed starts at its generated pitches. Returning to an edited seed restores its notes, including after a project reload. For a long pattern, tap the large step counter to switch halves.
 

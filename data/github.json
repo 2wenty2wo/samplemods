@@ -228,6 +228,23 @@
     "releases": [],
     "archived": false
   },
+  "FocacciaSyin/MpcFingerDrumTrainer": {
+    "full_name": "FocacciaSyin/MpcFingerDrumTrainer",
+    "database_id": 1484786126,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-06T00:48:34Z",
+    "last_commit_at": "2026-12-05T16:13:52Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "MPC Sample finger drumming practice and USB MIDI monitor",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
+    "archived": false
+  },
   "Forge-Audio/mp-forge": {
     "full_name": "Forge-Audio/mp-forge",
     "database_id": 1460189692,
@@ -271,6 +288,336 @@
         "published_at": "2026-11-25T00:04:06Z",
         "html_url": "https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.13",
         "body": "MP Forge makes plugins for your Akai MPC from a description in your own words.\n\n**New to MP Forge?** Start at [Get started](https://forge-audio.github.io/mp-forge/getting-started/).\n\n## Which file to download\n\n| Your computer | File |\n| --- | --- |\n| macOS, on either Apple chip or Intel | `MP.Forge_0.1.13_universal.dmg` |\n| Windows | `MP.Forge_0.1.13_x64-setup.exe` |\n| Linux, most systems | `MP.Forge_0.1.13_amd64.AppImage` |\n| Linux, Debian or Ubuntu | `MP.Forge_0.1.13_amd64.deb` |\n\nThe installers are not signed yet, so macOS and Windows each warn the first time MP Forge is opened. [Get started](https://forge-audio.github.io/mp-forge/getting-started/#the-first-time-you-open-it) says what to do.\n\nThe other files (`latest.json` and `MP.Forge_0.1.13_universal.app.tar.gz`) are what MP Forge updates itself from. You do not need to download them.\n\n**Already on 0.1.9?** MP Forge offers this version by itself when it opens. This is the first update delivered that way. If it does not arrive, download the file for your computer above and install it over the old one.\n\n## New since 0.1.9\n\nEverything here is for apps for the MPC Sample, which stay experimental.\n\n### An app can hear the device and light its level lights\n\n- **Microphone and line in on the device.** An app that listens now hears the MPC Sample's built-in microphone or its line in when it runs on the device. Before, it only heard the computer's microphone while it ran in MP Forge.\n- **The level lights beside the screen.** They show how loud an app is by themselves, and an app can show levels of its own on them instead.\n\nBoth are new and have been tried only a little on a real device.\n\n### Game controllers\n\n- **In MP Forge:** a game controller plugged into your computer plays an app that takes one, on the drawing of the MPC Sample. Ask for a controller when you describe the app. The computer notices a controller once a button on it has been pressed.\n- **On the MPC Sample itself: still being tried, and not known to work yet.** The device has one USB socket, and it puts no power on it, so a controller has to go through a USB hub with its own power. For an app that takes a controller, MP Forge turns the socket round when the app is started from the boot menu with no computer talking to the device, and puts it back when the app is left. Nothing is written to the device's own storage. An app that takes no controller leaves the socket alone.\n\n### Smaller changes\n\n- **The right-click menu leaves out what does not fit an app**, such as listing on Open MPC.\n- **The notes of a run say more.** `last-run.txt` in an app's folder on the card now says what the device's system lists of USB, and how the microphone and the sound card answered.\n- **Built on Akai's newer SDK**, the one that knows the MPC Sample.\n\n**Made an app with an earlier version?** Run the safety check on it once in this version before you send it to the device again.\n\n## Where it stands\n\nMP Forge is tested by hand on a Mac and on Windows. On Linux it is built and tested by automated tests only so far. Apps for the MPC Sample and plugins that go online are experimental, and what is said above about a real MPC Sample was tried on one device with firmware 1.3. It is not affiliated with Akai or inMusic.\n\n**Full changelog**: https://github.com/Forge-Audio/mp-forge/compare/v0.1.9...v0.1.13\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/Bathhouse": {
+    "full_name": "GreasyCratez/Bathhouse",
+    "database_id": 1485002112,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T18:46:31Z",
+    "last_commit_at": "2026-12-05T18:44:18Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Pitch-shifting bucket-brigade delay for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-05T18:46:34Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Bathhouse 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-05T18:46:34Z",
+        "html_url": "https://github.com/GreasyCratez/Bathhouse/releases/tag/v0.1.0",
+        "body": "Bathhouse 0.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/DownBad": {
+    "full_name": "GreasyCratez/DownBad",
+    "database_id": 1484982387,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T18:23:45Z",
+    "last_commit_at": "2026-12-05T17:49:32Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Wet channel plus micro-looper multi-effect for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-05T18:23:48Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "DownBad 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-05T18:23:48Z",
+        "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.1.0",
+        "body": "DownBad 0.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/FoundAndLost": {
+    "full_name": "GreasyCratez/FoundAndLost",
+    "database_id": 1484997472,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T18:41:11Z",
+    "last_commit_at": "2026-12-05T18:38:57Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Two-channel multi-effect for Akai MPC standalone: twelve modes, series or parallel, circuit-bent page. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-05T18:41:14Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Found & Lost 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-05T18:41:14Z",
+        "html_url": "https://github.com/GreasyCratez/FoundAndLost/releases/tag/v0.1.0",
+        "body": "Found & Lost 0.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/GenLoss": {
+    "full_name": "GreasyCratez/GenLoss",
+    "database_id": 1485030325,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T19:19:03Z",
+    "last_commit_at": "2026-12-05T18:46:44Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Tape machine effect for Akai MPC standalone: wow, flutter, saturation, tape failures. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-05T19:19:06Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "GenLoss 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-05T19:19:06Z",
+        "html_url": "https://github.com/GreasyCratez/GenLoss/releases/tag/v0.2.1",
+        "body": "GenLoss 0.2.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/Loopsy": {
+    "full_name": "GreasyCratez/Loopsy",
+    "database_id": 1484951742,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T17:47:15Z",
+    "last_commit_at": "2026-12-05T17:47:01Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Modifier looper for Akai MPC standalone: undo layers, modifiers, tape ageing, circuit-bent page. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-05T17:47:18Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Loopsy 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-05T17:47:18Z",
+        "html_url": "https://github.com/GreasyCratez/Loopsy/releases/tag/v0.1.0",
+        "body": "Loopsy 0.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/MurmurFX": {
+    "full_name": "GreasyCratez/MurmurFX",
+    "database_id": 1484953288,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T17:48:51Z",
+    "last_commit_at": "2026-12-05T17:48:37Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Granular effect for Akai MPC standalone: freeze, clouds, tempo sync. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-05T17:48:54Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Murmur FX 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-05T17:48:54Z",
+        "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.2.0",
+        "body": "Murmur FX 0.2.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/Netherworld": {
+    "full_name": "GreasyCratez/Netherworld",
+    "database_id": 1484950425,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T17:45:53Z",
+    "last_commit_at": "2026-12-05T17:45:39Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Dual-channel reverb for Akai MPC standalone: dark tape/shimmer/freeze and hall/plate/spring. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-05T17:45:57Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Netherworld 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-05T17:45:57Z",
+        "html_url": "https://github.com/GreasyCratez/Netherworld/releases/tag/v0.1.1",
+        "body": "Netherworld 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/QuadBank": {
+    "full_name": "GreasyCratez/QuadBank",
+    "database_id": 1484952300,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T17:47:50Z",
+    "last_commit_at": "2026-12-05T17:47:35Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Four-bank analog-style filter for Akai MPC standalone, with sidechain. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-05T17:47:54Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "QuadBank 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-05T17:47:54Z",
+        "html_url": "https://github.com/GreasyCratez/QuadBank/releases/tag/v0.1.1",
+        "body": "QuadBank 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/RainDropletz": {
+    "full_name": "GreasyCratez/RainDropletz",
+    "database_id": 1484986701,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T18:28:40Z",
+    "last_commit_at": "2026-12-05T17:49:46Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Pitch-shifting delay and reverb for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-05T18:28:44Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "RainDropletz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-05T18:28:44Z",
+        "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.0",
+        "body": "RainDropletz 0.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/RodentDrive": {
+    "full_name": "GreasyCratez/RodentDrive",
+    "database_id": 1484951297,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T17:46:47Z",
+    "last_commit_at": "2026-12-05T17:46:34Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Op-amp distortion for Akai MPC standalone, modelled stage by stage, with drum-friendly extras. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-05T17:46:50Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "name": "Rodent Drive 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-05T17:46:50Z",
+        "html_url": "https://github.com/GreasyCratez/RodentDrive/releases/tag/v1.0.0",
+        "body": "Rodent Drive 1.0.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/TheLostHertz": {
+    "full_name": "GreasyCratez/TheLostHertz",
+    "database_id": 1484947919,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T17:43:11Z",
+    "last_commit_at": "2026-12-05T17:42:53Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Data-loss effect for Akai MPC standalone: spectral loss, packets, Opus codec stage. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-05T17:43:14Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "name": "The Lost Hertz 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-05T17:43:14Z",
+        "html_url": "https://github.com/GreasyCratez/TheLostHertz/releases/tag/v1.0.0",
+        "body": "The Lost Hertz 1.0.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
         "truncated": false
       }
     ],
@@ -485,19 +832,28 @@
     "database_id": 1457053337,
     "stars": 21,
     "forks": 3,
-    "pushed_at": "2026-12-04T23:01:01Z",
-    "last_commit_at": "2026-12-04T23:00:59Z",
+    "pushed_at": "2026-12-06T03:05:56Z",
+    "last_commit_at": "2026-12-06T03:05:34Z",
     "contributors": 1,
-    "open_issues": 19,
+    "open_issues": 17,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.1",
-      "published_at": "2026-12-04T23:01:17Z"
+      "tag": "v2.1A",
+      "published_at": "2026-12-06T03:05:57Z"
     },
     "releases": [
+      {
+        "tag": "v2.1A",
+        "name": "LA Version 2.1A",
+        "prerelease": false,
+        "published_at": "2026-12-06T03:05:57Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.1A",
+        "body": "## LA Version 2.1A\n\n- **Jog wheel, SHIFT + turn:** turning the wheel with SHIFT held moves the cursor through the fields: on to the next, back to the one before. It does what pushing the wheel does, on every page where the push moves the cursor.\n- **Wheel Turn** (Additional Settings 3, under Jog Wheel): **VALUE** (to start): the turn changes the value, SHIFT + turn moves the cursor. **FIELD**: the turn moves the cursor, SHIFT + turn changes the value. Saved with the settings.\n- With VALUE, SHIFT + turn keeps its own job on Sample: and Snd: (only the sounds no pad plays) and in Step Edit (Now a tick at a time).\n- BPM and Start BPM: - and + change by a tenth (before: SHIFT + wheel).\n- Manual updated.\n",
+        "truncated": false
+      },
       {
         "tag": "v2.1",
         "name": "LA Version 2.1",
@@ -514,15 +870,6 @@
         "published_at": "2026-12-03T02:28:38Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0N",
         "body": "## LA Version 2.0N\n\n- **Quick track names.** While renaming a track (cursor on Trk on the main page, SHIFT + B2), the pads type words: 1 Kick, 2 Snare, 3 HiHat, 4 Bass, 5 Piano, 6 Lead, 7 EP, 8 Strings, 9 Perc, 10 Synth, 11 FX, 12 Vocal, 13 Scratch, 14 808, 15 Sample, 16 Drums. The word goes in at the cursor and replaces the rest of the name; the cursor waits one space after it, so a second pad adds a second word (pad 8 then pad 14: \"Strings 808\"). The pads play no sound while the rename box is open. Sequence and program names are typed as before.\n- Manual updated.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v2.0M",
-        "name": "LA Version 2.0M",
-        "prerelease": false,
-        "published_at": "2026-12-01T21:28:50Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.0M",
-        "body": "## LA Version 2.0M\n\n- **Pad timing.** The panel is now read on its own thread the moment a message arrives, and each hit is time-stamped. A hit that came while the screen was busy was played and recorded late; it is now recorded where it was played. Two quick hits on one pad are both played (one could be lost before), and quick button taps are no longer taken for glitches.\n- **Steadier sequencer.** When the screen briefly holds the sequence, the audio waits for it (up to 0.3 ms) instead of playing that block's notes a block late; a late block keeps the later notes in their places.\n- **Erase with several pads.** While playing, hold ERASE and several pads: each pad's notes are erased. With 16 Levels, a pad erases only its own level (it erased all 16).\n- **Clear Sq.** Erase page, B2 <Clear Sq>: the sequence shown becomes exactly a new sequence (events, names, tracks and mixer, time signature, loop; tempo and length from Start BPM and Start Bars). Asks first; SHIFT + − undoes.\n- **MPC 2500 levels.** Projects saved for the MPC 2500 played quieter there: the pad volume went into the MPC's mixer, and the MPC 2500's levels fall off much faster (50 is −20 dB there, −12 dB here). Each pad's volume now goes into its Level, converted to sound as loud, with the mixer at 100. Loading MPC 2500 programs and projects converts the other way.\n- **Log.** mpc-os.log now shows light pad hits under Pad Thresh apart from other noise, how long pad hits waited, sequencer late blocks, USB audio gaps, and whether Input Thru is on.\n- USB audio threads run at real-time priority.\n- Manual updated.\n",
         "truncated": false
       }
     ],
@@ -882,6 +1229,23 @@
     ],
     "archived": false
   },
+  "bartvw/mpcrate": {
+    "full_name": "bartvw/mpcrate",
+    "database_id": 1484857737,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T22:07:35Z",
+    "last_commit_at": "2026-12-05T22:07:33Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "48 kHz USB audio for the MPC Sample",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
+    "archived": false
+  },
   "billbiggah-sudo/top-10-boards-mpc": {
     "full_name": "billbiggah-sudo/top-10-boards-mpc",
     "database_id": 1476124074,
@@ -965,8 +1329,8 @@
     "database_id": 1453118236,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-12-05T20:15:50Z",
-    "last_commit_at": "2026-12-05T20:13:11Z",
+    "pushed_at": "2026-12-05T22:01:35Z",
+    "last_commit_at": "2026-12-05T22:00:37Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -974,15 +1338,24 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.0.31",
-      "published_at": "2026-12-03T18:53:16Z"
+      "tag": "v0.0.32",
+      "published_at": "2026-12-05T22:01:36Z"
     },
     "releases": [
       {
+        "tag": "v0.0.32",
+        "name": "Console for the MPC Sample v0.0.32",
+        "prerelease": false,
+        "published_at": "2026-12-05T22:01:36Z",
+        "html_url": "https://github.com/briwil/console-mpc/releases/tag/v0.0.32",
+        "body": "## 0.0.32\n\n- New drum machines: CYC (16 pads on the Cyc engines: kick, snare, metal, perc, tone, chord, vintage snare, clap, two pads each) and SNAP (16 pads on Peaks' drum voices). Both have picker pictures.\n- New synths: MODAL (modal engine of Mutable Instruments Elements), RESO (resonator engine of Rings) and CHIPFM (Genesis YM2612 and AdLib OPL3 FM, on ymfm). Mutable code is MIT, ymfm is BSD-3 (see THIRD-PARTY-NOTICES).\n- ENDLESS: its settings (rate, direction, swing, style, hold, gate) are per pattern (older projects give every pattern the old settings). RATE steps slowest to fastest. STYLE stops at OFF and STUTTER instead of looping. PLUS / MINUS change the pads' octave (outside note entry). While entering, the wheel moves a cursor along the line and steps go in at it.\n- ENDLESS KNOB FX: holding a pad makes its setting grow at once, as on the other pages; only its six pads light (pads 4 and 8 stay dark).\n- Headphones: after they were unplugged the built-in speaker could stay silent, and plugging them back in could play both. Console now watches the jack: unplugged turns the speaker switch off and on again, plugged in turns the speaker off (log: console/speaker-fix.txt).\n\n",
+        "truncated": false
+      },
+      {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-05 20:15 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-05 22:01 UTC)",
         "prerelease": true,
-        "published_at": "2026-12-05T20:15:51Z",
+        "published_at": "2026-12-05T22:01:27Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
@@ -994,15 +1367,6 @@
         "published_at": "2026-12-03T18:53:16Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/v0.0.31",
         "body": "## 0.0.31\n\n- Home view: the 8 instruments as green blocks (volume fill, playing, mute, STEP / ENDLESS, the picked one framed), instruments 1-4 on top and 5-8 below. Pages slide in.\n- Stage bar along the top: MAKE, MIX and TAPE (the stage lit), then the page's name, the pad mode or a message; on the tape it shows what is recording, bar.beat and LOOP. Console opens straight on its first page (no welcome screen).\n- Page changes play a short cut scene on a map of Console (B1 / B2 / B3 move between MAKE, MIX and TAPE); any control cuts it short. New SETTINGS > NO ANIMATION turns it off (off by default).\n- ENDLESS: an OP-1 Endless-style sequencer for each instrument (synths and drum machines), picked in ARP 2 / PADS. Saved with the project. KNOB FX works on its page.\n- SAMPLE RECORD records onto the tape from any page; SEQ RECORD still records into the pattern.\n- A new song's tape starts with every track stereo, each taking the instrument with the same number (changeable as before).\n- Buttons as printed: ERASE on the tape erases (Shift: cut), PAD FX opens the instrument's insert FX (Shift: PADS), 16 LEVELS = velocity pads (Shift: undo).\n- Fix: saving a new song's tape stopped Console (the stereo tracks had no right side). They get one now, and saving no longer fails on a missing one.\n- Video demo runner (tools/demo) and an After Effects captions script in tools/screenrec-convert.py, for making overview videos from the screen recorder.\n\n",
-        "truncated": false
-      },
-      {
-        "tag": "bridge-latest",
-        "name": "MPC bridge (built 2026-12-05 20:14 UTC, e0d55e3)",
-        "prerelease": true,
-        "published_at": "2026-11-29T00:47:23Z",
-        "html_url": "https://github.com/briwil/console-mpc/releases/tag/bridge-latest",
-        "body": "libjack_mpc.so, bridge_demo, bootmenu and the launcher scripts, built for the MPC Sample (aarch64).",
         "truncated": false
       }
     ],
@@ -1132,6 +1496,23 @@
     "open_issues": 0,
     "license": null,
     "description": "Akai MPC Sample 图文教程（中文，嘻哈风）",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
+    "archived": false
+  },
+  "dav-henriques/root": {
+    "full_name": "dav-henriques/root",
+    "database_id": 1483073825,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-04T07:58:45Z",
+    "last_commit_at": "2026-12-04T07:58:43Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": null,
+    "description": null,
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": null,
@@ -1335,19 +1716,28 @@
     "database_id": 1471286338,
     "stars": 12,
     "forks": 0,
-    "pushed_at": "2026-12-01T16:20:25Z",
-    "last_commit_at": "2026-12-01T16:20:18Z",
+    "pushed_at": "2026-12-05T23:47:20Z",
+    "last_commit_at": "2026-12-05T23:47:15Z",
     "contributors": 1,
-    "open_issues": 12,
+    "open_issues": 0,
     "license": "GPL-2.0",
     "description": "One card, many firmwares. A microSD launcher for the Akai MPC Sample: turn the dial to pick which app or mod runs.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.3.0",
-      "published_at": "2026-12-01T16:20:25Z"
+      "tag": "v1.3.1",
+      "published_at": "2026-12-05T23:47:22Z"
     },
     "releases": [
+      {
+        "tag": "v1.3.1",
+        "name": "MP Selector 1.3.1",
+        "prerelease": false,
+        "published_at": "2026-12-05T23:47:22Z",
+        "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.3.1",
+        "body": "Akai 1.4.0.8 mods now open from Cover Flow.\n\n- **1.4.0.8 Akai-app mods.** Downloads that support Akai 1.4.0.8 — including **SampQOL OS 0.5.1**, **ArpeggiGator 0.1.2.1** and **MINIMOD 0.12.0** — now open from Cover Flow. Older 1.3-only mods still show `Requires Akai firmware 1.3.0.12` and do not run.\n- **Add Firmware updates.** Updated for **MPC Simple 1.0 Beta 15** (new `MPC-Simple/System/` layout, `htdemucs-4s.bin` stem model and `VST2 Plugins` staging) and **Melodee 0.12.0**, and updated firmware detection for **SampQOL OS**, **ArpeggiGator**, **MINIMOD**, **Beat-Train**, **MPC SXL**, and Melodee forks.\n- **Session fixes.** Cleans up leftover bind mounts when stopping the selector, resets `ac50.service` start limits when switching quickly, clears `/run/sample-base` after the Melodee adapter so copy-in `sample-base` apps open right after it, and runs copy-in MPC Simple Beta 15 from its own folder.\n\nWhen opening `ac50.service.d` mods such as ArpeggiGator or MINIMOD, if Akai asks to run the card script again, press the right button, **No**, to stay in the mod.\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `5dd8fa33d1dd9c707acb6b77c055a31e761844866d917a5aeeef96e8dde4a49f`",
+        "truncated": false
+      },
       {
         "tag": "v1.3.0",
         "name": "MP Selector 1.3.0",
@@ -1364,15 +1754,6 @@
         "published_at": "2026-11-27T18:14:50Z",
         "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.2.2",
         "body": "DFOS opens again after its Stock OS button.\n\nWhen you leave DFOS with Stock OS, DFOS stays shut until the MPC restarts. On 1.2.1 Cover Flow then said \"DFOS did not start\". Opening DFOS from Cover Flow now starts it every time.\n\nNothing else changed from 1.2.1: fourteen firmwares open from their own downloads on Akai 1.4.0.8. The list is in the [README](https://github.com/fomoPhil/mpselector#add-firmware).\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `525448091af26667f761d8997480bb6ded06617d6b9adf115e55df3999d20886`\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.2.1",
-        "name": "MP Selector 1.2.1",
-        "prerelease": false,
-        "published_at": "2026-11-27T17:44:02Z",
-        "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.2.1",
-        "body": "DFOS and MP DOOM now open from their own downloads, copied in as they are.\n\n- DFOS 0.1.105 Beta starts on Akai 1.4.0.8. DFOS checks for the Akai 1.3.0.12 app and stops on anything else. MP Selector lets it start, and it ran on one MPC Sample with pads, buttons and sound working. Its author says it is for 1.3.0.12 and does not support it on 1.4.\n- MP DOOM 1.0.4: copy the whole starter download into a folder in `firmware`. No extra file needed.\n\nFourteen firmwares now open this way on Akai 1.4.0.8. The list is in the [README](https://github.com/fomoPhil/mpselector#add-firmware).\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `8e4d1f5e68eed5ab42431b5d1d20496dcf9ca8588f0cb8b459158bb4a5b01a33`\n",
         "truncated": false
       }
     ],
@@ -1535,6 +1916,23 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "gkparishphilp/groundswell-mpc-plugins": {
+    "full_name": "gkparishphilp/groundswell-mpc-plugins",
+    "database_id": 1456080083,
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-12-02T17:55:39Z",
+    "last_commit_at": "2026-12-02T17:55:22Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Open-source instrument and effect plugins for Akai MPC standalone hardware, built with the MPC Plugin SDK",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
     "archived": false
   },
   "gospodindilly-ops/mpc-sample-lab": {
@@ -2039,8 +2437,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T16:59:28Z",
-    "last_commit_at": "2026-12-05T16:54:32Z",
+    "pushed_at": "2026-12-06T00:25:46Z",
+    "last_commit_at": "2026-12-06T00:24:58Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2048,10 +2446,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "sp16-v0.9.23",
-      "published_at": "2026-12-05T16:59:40Z"
+      "tag": "v0.9.25",
+      "published_at": "2026-12-06T02:56:06Z"
     },
     "releases": [
+      {
+        "tag": "v0.9.25",
+        "name": "Slink 0.9.25 for MPC Sample, SP-16, macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-06T02:56:06Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.25",
+        "body": "Slink 0.9.25 is one release for MPC Sample, hdslaveOS-SP16, macOS and Windows. The SP-16 compact header from 0.9.23 is included. The sound is unchanged on the hardware editions: their audio fingerprints match the previous release of each.\n\n### Choose your download\n\n| Edition | Package |\n| --- | --- |\n| MPC Sample with hdslaveOS or Melodee | [MPC Sample CLAP and panel](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-MPC-Sample.zip) |\n| SP-16 with hdslaveOS-SP16 | [SP-16 CLAP and panel](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip) |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-Windows-x64.zip) |\n\n### Compact view on SP-16\n\nTap the smiley to fold the artwork away. The header is one strip: the SLINK wordmark and the seed share a key, the crown fills its plate without stretching, and the step counter, Play, Regen, Edit and a half-size smiley follow. Every page keeps the extra 66 pixels. The lightning stays in the footer.\n\n| Perform | Pattern |\n| --- | --- |\n| ![Compact Perform](https://github.com/hdslave/hdslave-Slink-Synth/raw/v0.9.25/docs/slink-sp16-compact-perform.webp) | ![Compact Pattern](https://github.com/hdslave/hdslave-Slink-Synth/raw/v0.9.25/docs/slink-sp16-compact-pattern.webp) |\n| **Voice** | **Slide** |\n| ![Compact Voice](https://github.com/hdslave/hdslave-Slink-Synth/raw/v0.9.25/docs/slink-sp16-compact-voice.webp) | ![Compact Slide](https://github.com/hdslave/hdslave-Slink-Synth/raw/v0.9.25/docs/slink-sp16-compact-slide.webp) |\n| **LFO** | **Clock** |\n| ![Compact LFO](https://github.com/hdslave/hdslave-Slink-Synth/raw/v0.9.25/docs/slink-sp16-compact-lfo.webp) | ![Compact Clock](https://github.com/hdslave/hdslave-Slink-Synth/raw/v0.9.25/docs/slink-sp16-compact-clock.webp) |\n\n[All six pages at full size](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.25/docs/screen.md#compact-view)\n\n### On each platform\n\n- **SP-16.** The compact header above. Page edits are still saved, and the view is not stored in the project.\n- **MPC Sample.** Same engine as 0.9.23, now reporting 0.9.25. Step Edit, the silver panel and Blacklight Transfer are unchanged.\n- **macOS and Windows.** CLAP and VST3 report 0.9.25. The desktop tests on this Mac passed for the universal build, including VST3 playback, state and the host-value fix. The Windows binaries were cross-built here and were not run in a Windows DAW.\n\n### Verification\n\n- MPC: 1,615,194 host checks passed, and the audio fingerprint matched the previous release (0 changed, 0 new).\n- SP-16: built with the SP-16 toolchain. Glibc symbol versions are within 2.13. Under Cortex-A9 QEMU, 26,404 host checks passed and all 85 audio fingerprints match 0.9.21. The sp16plugins 0.2 checker reported 38 passed, 0 failed, 3 skipped and 2 warnings, the same warnings as 0.9.23. The SP-16 ZIP passed the release-layout check.\n- macOS: the universal CLAP and VST3 passed the build's host, preset, editor and VST3 comparison checks on this Mac.\n- Physical SP-16, physical MPC Sample and a native Windows DAW were not tested.\n\n### Install\n\nKeep the existing plug-in filename when upgrading a hardware project. The SP-16 ZIP extracts at the USB stick root. The MPC archive includes the Melodee plug-in folder and notices. Both desktop archives contain installation instructions.\n\n### Checksums\n\n- `Slink-0.9.25-MPC-Sample.zip`: `0ca38c7961826c39248b54bbf297dfa828c537e77ff602d9921cb2e3534ad8ee`\n- `Slink-0.9.25-SP-16.zip`: `746779f04557e1a0c7ac1ef827b834a5bdeaa392509035e725425f347b28b421`\n- `Slink-0.9.25-macOS-universal.zip`: `e5ce7e4f5bfe540bc7c0cb8b8a9923d3c3f31058b12f923764cf4b513b0e113f`\n- `Slink-0.9.25-Windows-x64.zip`: `a5c666f3480769b979203c4b10d3d545959454944c6470beb09492bc93952323`\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/SHA256SUMS.txt) · [Hardware screen guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.25/docs/screen.md) · [Desktop controls and installation](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.25/mac-clap/README.md) · [Plug-in license](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.25/LICENSE.txt)\n",
+        "truncated": false
+      },
       {
         "tag": "sp16-v0.9.23",
         "name": "Slink 0.9.23 (SP-16)",
@@ -2069,15 +2476,6 @@
         "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.22",
         "body": "Slink 0.9.22 for hdslaveOS-SP16 saves edits made on its screen page with the project, and adds a compact view that gives every page more room. The sound is unchanged: all 85 SP-16 audio fingerprints match 0.9.21. Projects, presets and the plug-in filename carry over.\n\n### Download\n\n| Edition | Package |\n| --- | --- |\n| SP-16 with hdslaveOS-SP16 | [SP-16 CLAP and panel](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.22/Slink-0.9.22-SP-16.zip) |\n\nMPC Sample is at [0.9.23](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/mpc-v0.9.23). macOS and Windows stay at [0.9.24](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.24).\n\n### Changes\n\n- **Page edits are saved.** hdslaveOS-SP16 and freesp16 0.4.1 save a plug-in's own state only when the plug-in marks it as changed. Edits made on Slink's page, such as an XY drag or a Regen tap, did not mark it, so saving the project could keep older settings. Encoder turns were already saved. Now each finished page gesture marks the state once: a drag when it is released, a tap or key press at once. Switching pages and playback mark nothing.\n- **Compact view.** Tap the smiley at the top right to fold the artwork away. The header becomes one 34-pixel strip with the seed, a small playing crown, the step counter, Play, Regen and Edit. Every page gains 66 pixels of height, so the Perform pads, the Voice and LFO graphs and the Pattern pitch rows grow. The lightning stays in the footer. Tap the smiley again to bring the artwork back. The view lasts for each instance while it stays loaded, and projects do not store it. The smiley no longer regenerates the pattern. Use Regen instead.\n- **The host's own value wins.** If the host set a parameter after a page edit to it had been queued, the host could receive the page's older value last. Its copy then stayed on that value while Slink played the host's. A page value the host has since set is no longer reported. Its gesture still opens and closes.\n- **Shared fixes from MPC 0.9.22,** first released for SP-16 here. Once the VCA has closed, a voice resting on an upward TB-3PO slide now rests until the next gate instead of running its envelopes and slide every sample. The LFO clock does less work on ARMv7. When a host's event queue is full, knob, XY and button reports wait for a later callback. A Regen or Seed Back press that reaches an inactive plug-in reports its release. An inactive flush with no output queue no longer requests another flush.\n\n### Verification\n\n- Built from the release commit with the SP-16 toolchain. Its glibc symbol versions are within 2.13, and it needs only libc, libm and the loader.\n- Under Cortex-A9 QEMU, 26,403 host checks passed with 0 failures. All 85 SP-16 audio fingerprints match 0.9.21.\n- The sp16plugins 0.2 checker ran the binary under QEMU with its unit rules: 38 passed, 0 failed, 3 skipped, and 2 advisories. The advisories cover keys 0 and 127, which make no sound, and 55 controls such as Regen and Seed Back that return to their defaults after an edit. The 0.9.21 binary gives the same report. The ZIP passed the checker's release-layout check.\n- Physical SP-16 testing is pending.\n\n### Install\n\nExtract the ZIP at the USB stick root. The plug-in keeps its filename at `Plugins/TB-MPC-3-P-0.clap`, so existing projects find it. Open **Track Type → Plugin → Select Plugin → hdslave Slink → Open UI**. The README, plug-in licence, third-party notices and licences are in `PluginDocs/hdslave Slink-docs/`. They include the MIT notice for the screen interface by Kerem Kiliç of Ellic Studio, the author of Melodee.\n\n### Checksums\n\n- `Slink-0.9.22-SP-16.zip`: `e87383f6e45324a955c1ba73c89181f2771d6afe804971fe12af2b5c810b9c9f`\n- `Plugins/TB-MPC-3-P-0.clap` in the ZIP: `0562edfefc443896e78e496ecb2e979bce5ce9afb825b9c866a352370de09f6e`\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.22/SHA256SUMS.txt) · [Hardware screen guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/sp16-v0.9.22/docs/screen.md) · [Plug-in license](https://github.com/hdslave/hdslave-Slink-Synth/blob/sp16-v0.9.22/LICENSE.txt)\n",
         "truncated": false
-      },
-      {
-        "tag": "mpc-v0.9.23",
-        "name": "Slink 0.9.23 for MPC Sample",
-        "prerelease": false,
-        "published_at": "2026-12-05T13:35:13Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/mpc-v0.9.23",
-        "body": "Slink 0.9.23 for MPC Sample keeps the host's copy of a parameter in step with what Slink plays when a panel edit and a host change to the same parameter arrive together. The sound is unchanged: all 85 audio fingerprints match 0.9.22. Projects, presets and the plug-in filename carry over.\n\n### Download\n\n| Edition | Package |\n| --- | --- |\n| MPC Sample with hdslaveOS or Melodee | [MPC Sample CLAP and panel](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/mpc-v0.9.23/Slink-0.9.23-MPC-Sample.zip) |\n\nSP-16 is at [0.9.22](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.22). macOS and Windows stay at [0.9.24](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.24).\n\n### Changes\n\n- **The host's own value wins.** Slink reports a value set on its panel page at the start of the next block. If the host set the same parameter in that block, or while the report waited after the host refused it, the host received the page's older value last. Its copy then stayed on that value while Slink played the host's. Now a host value for the parameter drops the page's waiting report.\n- **Edits made as a block starts.** A page edit made while Slink was reading the host's values for a block could still be reported at the start of that block. It now waits for the next block and is checked against that block's values.\n\n### Verification\n\n- Built from the release commit in the Melodee build image. 1,615,194 host checks passed with 0 failures. The applet reference passed all 512 checks.\n- The host and reference checks also passed under AddressSanitizer and UndefinedBehaviorSanitizer, and every fingerprint scenario ran clean.\n- All 85 audio fingerprints match 0.9.22.\n- Callgrind counted 20,669 instructions per 128-frame block for the default patch and 57,582 with Twin Peak, full Drive and both LFOs (0.9.22: 20,671 and 57,584).\n- hdslaveOS 0.11.0's CLAP host loaded and played the plug-in in this ZIP, with 164 parameters and a 304-byte state, and reported 0 failures.\n- Not yet run on MPC Sample hardware.\n\n### Install\n\nExtract the ZIP at the card's root. This puts the plug-in at `Melodee/Plugins/hdslave/hdslave TB-MPC-3-P-0.clap`. Keep that filename when upgrading, because projects store it. The README, licence and notices sit beside it. Melodee is by Kerem Kiliç of Ellic Studio.\n\n### Checksums\n\n- `Slink-0.9.23-MPC-Sample.zip`: `7a4eefbfb36eca25248659c5349deff9b3eabbba893aba76889c6eb64ffebd7a`\n- `hdslave TB-MPC-3-P-0.clap` in the ZIP: `f85b96d71acfddc22ab8d140882707196d938b1f3d62556e9c95c673d57a020a`\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/mpc-v0.9.23/SHA256SUMS.txt) · [Hardware screen guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/mpc-v0.9.23/docs/screen.md) · [Plug-in license](https://github.com/hdslave/hdslave-Slink-Synth/blob/mpc-v0.9.23/LICENSE.txt)\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -2087,8 +2485,8 @@
     "database_id": 1466411311,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T16:59:53Z",
-    "last_commit_at": "2026-12-05T16:59:52Z",
+    "pushed_at": "2026-12-06T00:26:01Z",
+    "last_commit_at": "2026-12-06T00:25:59Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2198,7 +2596,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 273,
+    "stars": 274,
     "forks": 66,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
@@ -2306,6 +2704,23 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "ioma8/mpc2stems": {
+    "full_name": "ioma8/mpc2stems",
+    "database_id": 1483409596,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-04T11:51:09Z",
+    "last_commit_at": "2026-12-04T11:51:07Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": null,
+    "description": "Convert Akai MPC Sample projects into per-pad WAV stems and GarageBand projects",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
     "archived": false
   },
   "iwazowsky/mpc-nam-player": {
@@ -3033,7 +3448,7 @@
     "pushed_at": "2026-12-04T08:19:11Z",
     "last_commit_at": "2026-12-04T08:12:45Z",
     "contributors": 6,
-    "open_issues": 37,
+    "open_issues": 42,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -3453,12 +3868,12 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 235,
+    "stars": 236,
     "forks": 128,
-    "pushed_at": "2026-12-05T10:47:29Z",
-    "last_commit_at": "2026-12-05T10:47:28Z",
-    "contributors": 103,
-    "open_issues": 53,
+    "pushed_at": "2026-12-06T04:36:40Z",
+    "last_commit_at": "2026-12-06T04:36:39Z",
+    "contributors": 104,
+    "open_issues": 20,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -3503,8 +3918,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-05T12:44:58Z",
-    "last_commit_at": "2026-12-05T12:44:55Z",
+    "pushed_at": "2026-12-06T05:39:14Z",
+    "last_commit_at": "2026-12-06T05:39:11Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -3579,7 +3994,7 @@
     "pushed_at": "2026-12-03T23:03:16Z",
     "last_commit_at": "2026-12-03T22:59:50Z",
     "contributors": 2,
-    "open_issues": 5,
+    "open_issues": 6,
     "license": null,
     "description": "One card, every OS: a boot selector for the Akai MPC Sample. Pick the stock firmware, Melodee, SampQOL OS or any custom OS with the encoder at power-on.",
     "default_branch": "main",
@@ -3714,13 +4129,30 @@
     ],
     "archived": false
   },
+  "sampledhead-dot/mpc-head": {
+    "full_name": "sampledhead-dot/mpc-head",
+    "database_id": 1485077942,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-05T21:14:46Z",
+    "last_commit_at": "2026-12-05T21:14:44Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "GPL-3.0",
+    "description": "MPC-Head: proyectos de la MPC Sample (Akai .xpj y Melodee) a Ableton Live 12 — Sampled Head",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
+    "archived": false
+  },
   "samplefound/found-os": {
     "full_name": "samplefound/found-os",
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-03T03:38:02Z",
-    "last_commit_at": "2026-12-03T03:37:51Z",
+    "pushed_at": "2026-12-06T03:37:50Z",
+    "last_commit_at": "2026-12-06T03:37:30Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -3812,7 +4244,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 145,
+    "stars": 146,
     "forks": 11,
     "pushed_at": "2026-12-04T19:41:49Z",
     "last_commit_at": "2026-12-04T19:38:08Z",
@@ -3852,6 +4284,45 @@
         "published_at": "2026-11-23T22:28:04Z",
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.2",
         "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It starts from the SD card and does not change the stock firmware. With the SD card in, it starts by itself. Without the SD card, the MPC starts as stock 1.3.0.\n\nTested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## Fixed in 0.4.2\n\n- Notes that you copy to another track play with the same timing. RT Swing (SEQ, K3) is one value for the whole sequence, for all drum tracks. Each track had its own RT Swing, so the copy played with a different swing (GitHub #95).\n- 16 LEVELS in Scale, on a track with its own MIDI channel: the pad pressure (aftertouch) goes out on the note that plays. It went out on the pad's own note, a note that did not play. A synth could then keep a note playing after you let go of the pad.\n- Load Kit loads a drum program (.xpm) that MPC 3.9 or newer saved. It showed \"Only a drum program can load as a kit\", also for a drum program. MPC 3.9 saves a .xpm in a new file format, with its WAV files in a folder next to it: for Boom Kit.xpm, the folder Boom Kit_[ProgramData]. As before, only the samples load.\n\n## Known issues\n\n- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, that pad does not record again until you restart the MPC. Other pads still record. To prevent this, erase the pad on the SAMPLE screen. The next version fixes this.\n- Resample Pad: SHIFT shows Pad FX (B2) and Knob FX (B3) only when that effect is on. With no effect on, SHIFT shows nothing. Turn the effect on first (a Pad FX in Fixed or Latch, or the Knob FX). The next version always shows both.\n- The FADER MIDI CC Number and MIDI CC Channel go back to CC 7 and channel 1 when you restart the MPC. This also occurs when you set them in mpcqol.conf. Set them again after each start.\n- A project with a different time signature per sequence opens with one time signature for all sequences on a stock MPC Sample, and with Time Sig set to All.\n- Without SampQOL OS (also on the MPC Live), the pad mutes of each sequence do not play. The pads have the mutes of the save in all sequences.\n- Mute notes uses the probability of the note: a muted note has probability 0, and unmute sets it to 100 %. The MPC Sample has no probability, so you do not lose anything there. On an MPC with probability (MPC Live, One, X): a muted note shows 0 %, and a note that you mute and unmute on the MPC Sample loses its old probability.\n- Without SampQOL OS (also on the MPC Live), a Chop Mode recording with Note On can stop a slice too early: at the end of the slice before it.\n- MIDI Config: when you change the MIDI Port, only the track that you see changes to the new port. The other tracks still send to the old port until you select them. After a port change, select each track once. The next version changes the port of all tracks.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 305fc0620f38032be76b4346905635f98bfc5c037801329312a54dcf74a288b1\n\n## License\n\nSampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n\n\n\n\n\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "somogyimarketing-ux/mpc-lyrics-viewer": {
+    "full_name": "somogyimarketing-ux/mpc-lyrics-viewer",
+    "database_id": 1479577192,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-04T21:37:00Z",
+    "last_commit_at": "2026-12-04T21:36:41Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Lyrics: shows lyrics, chord charts and notes from .txt files on the Akai MPC touch screen (VST2 effect, MIT)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.0",
+      "published_at": "2026-12-04T21:37:00Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.0",
+        "name": "Lyrics 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-04T21:37:00Z",
+        "html_url": "https://github.com/somogyimarketing-ux/mpc-lyrics-viewer/releases/tag/v1.2.0",
+        "body": "# Lyrics (by GeorgeRain)\n\nShows your lyrics, chord charts and notes on the MPC touch screen while you play.\nPut plain `.txt` files on your drive, pick one, and scroll through it with the data wheel.\nIt is an effect: audio passes through unchanged, so you can put it on any track.\n\nFree, MIT licence. Version 1.2.0.\n\n## Requirements\n- An MPC with MPC OS 3.10.1 or later (tested on an MPC Key 37).\n- Preferences > Enhancements (Beta): turn on **Enable Enhancements** and **External Plugin Support**.\n- Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later), with the three knobs only.\n\n## Where to put your lyrics\n- A folder called `Lyrics` at the top of your drive, next to the `VST2 Plugins` folder, or\n- `Content/Lyrics` inside the plugin folder.\n\nNew files show up by themselves within a few seconds. Up to 1000 files are listed.\n\n## Using it\n**LYRICS page**\n- Turn the data wheel (or Q-Link 13) to scroll.\n- The SCROLL tile shows which lines you are looking at, e.g. `1-32 of 120`.\n\n**FILES page**\n- Tap a file to open it. Q-Link 14 also steps through the files.\n\n**Font sizes** (Q-Link 15): every size shows two columns.\n\n| Font   | Lines on screen |\n|--------|-----------------|\n| Small  | 2 x 16 = 32     |\n| Medium | 2 x 12 = 24     |\n| Large  | 2 x 9 = 18      |\n\nIn Program/Track Q-Link mode, Q-Links 1, 2 and 3 are Scroll, File and Font.\n\nThe open file, font size and scroll position are saved with your project.\n\n## Tips and limits\n- Lines longer than 31 characters wrap onto the next row, so short lines read best.\n- Text is shown as plain ASCII: accents are removed (e.g. \"Arvizturo\" for \"Árvíztűrő\"), curly quotes and\n  dashes become plain ones, and other symbols show as `?`. Files in UTF-8 or Windows-1252 both work.\n- Very long files are cut off after about 500 lines.\n\n## Install\nCopy the `GeorgeRain - VST - Lyrics` folder into the `VST2 Plugins` folder on your MPC's drive, then\nrestart the MPC. It appears as **Lyrics** under External Plugins. See INSTALL.txt for details.\n\n## Changes\n- 1.2.0: up to 1000 files in the list (was 128); the File knob and the FILES page reach every file.\n- 1.1.2: renamed to \"Lyrics\" so the full name shows in the effects rack.\n- 1.1.0: Medium and Large fonts now also show two columns.\n- 1.0.0: first release.\n\n## For developers\nBuilt with the MPC Plugin SDK framework (`framework/`, MIT, Copyright inMusic Brands, Inc.).\nSource: `src/LyricsViewer.cpp`; the touch screen layout is hand-written in `skins/`.\n\n- Build: `.\\build.ps1` (needs [Zig](https://ziglang.org)); output in `build/GeorgeRain - VST - Lyrics/`.\n- Or copy this repo into the SDK's `plugins/` folder and run `python tools/build.py plugins/<folder>`.\n- `test/screen_test.cpp` loads a native Windows build and prints the screen for each font size.\n\n## Licence\nMIT, see `LICENSE`.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.1.2",
+        "name": "Lyrics 1.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-01T16:27:13Z",
+        "html_url": "https://github.com/somogyimarketing-ux/mpc-lyrics-viewer/releases/tag/v1.1.2",
+        "body": "# Lyrics (by GeorgeRain)\n\nShows your lyrics, chord charts and notes on the MPC touch screen while you play.\nPut plain `.txt` files on your drive, pick one, and scroll through it with the data wheel.\nIt is an effect: audio passes through unchanged, so you can put it on any track.\n\nFree, MIT licence. Version 1.1.2.\n\n## Requirements\n- An MPC with MPC OS 3.10.1 or later (tested on an MPC Key 37).\n- Preferences > Enhancements (Beta): turn on **Enable Enhancements** and **External Plugin Support**.\n- Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later), with the three knobs only.\n\n## Where to put your lyrics\n- A folder called `Lyrics` at the top of your drive, next to the `VST2 Plugins` folder, or\n- `Content/Lyrics` inside the plugin folder.\n\nNew files show up by themselves within a few seconds. Up to 128 files are listed.\n\n## Using it\n**LYRICS page**\n- Turn the data wheel (or Q-Link 13) to scroll.\n- The SCROLL tile shows which lines you are looking at, e.g. `1-32 of 120`.\n\n**FILES page**\n- Tap a file to open it. Q-Link 14 also steps through the files.\n\n**Font sizes** (Q-Link 15): every size shows two columns.\n\n| Font   | Lines on screen |\n|--------|-----------------|\n| Small  | 2 x 16 = 32     |\n| Medium | 2 x 12 = 24     |\n| Large  | 2 x 9 = 18      |\n\nIn Program/Track Q-Link mode, Q-Links 1, 2 and 3 are Scroll, File and Font.\n\nThe open file, font size and scroll position are saved with your project.\n\n## Tips and limits\n- Lines longer than 31 characters wrap onto the next row, so short lines read best.\n- Text is shown as plain ASCII: accents are removed (e.g. \"Arvizturo\" for \"Árvíztűrő\"), curly quotes and\n  dashes become plain ones, and other symbols show as `?`. Files in UTF-8 or Windows-1252 both work.\n- Very long files are cut off after about 500 lines.\n\n## Install\nCopy the `GeorgeRain - VST - Lyrics` folder into the `VST2 Plugins` folder on your MPC's drive, then\nrestart the MPC. It appears as **Lyrics** under External Plugins. See INSTALL.txt for details.\n\n## Changes\n- 1.1.2: renamed to \"Lyrics\" so the full name shows in the effects rack.\n- 1.1.0: Medium and Large fonts now also show two columns.\n- 1.0.0: first release.\n\n## For developers\nBuilt with the MPC Plugin SDK framework (`framework/`, MIT, Copyright inMusic Brands, Inc.).\nSource: `src/LyricsViewer.cpp`; the touch screen layout is hand-written in `skins/`.\n\n- Build: `.\\build.ps1` (needs [Zig](https://ziglang.org)); output in `build/GeorgeRain - VST - Lyrics/`.\n- Or copy this repo into the SDK's `plugins/` folder and run `python tools/build.py plugins/<folder>`.\n- `test/screen_test.cpp` loads a native Windows build and prints the screen for each font size.\n\n## Licence\nMIT, see `LICENSE`.\n",
         "truncated": false
       }
     ],

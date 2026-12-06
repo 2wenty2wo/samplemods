@@ -64,90 +64,114 @@
   },
   "mpselector": {
     "source": "https://github.com/fomoPhil/mpselector#opened-on-akai-1408",
-    "updated": "2026-11-28",
+    "updated": "2026-12-06",
     "entries": {
       "mp-doom": {
         "versions": "1.0.4",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "dfos": {
         "versions": "0.1.105 Beta",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "melodee-sample": {
-        "versions": "0.8.3",
+        "versions": "0.12.0",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "mpc-simple": {
-        "versions": "1.0 Beta 11",
+        "versions": "1.0 Beta 15",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
+        "notes": ""
+      },
+      "sampqol-os": {
+        "versions": "0.5.1",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "arpeggigator": {
+        "versions": "0.1.2.1",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "mpc-minimod": {
+        "versions": "0.12.0",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "mpc-calculator": {
+        "versions": "0.1.1-beta",
+        "status": "Works",
+        "checked_by": "",
         "notes": ""
       },
       "rhythmer-os": {
         "versions": "0.3.0",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "hdslaveos": {
-        "versions": "0.8.2-hdslave.3",
+        "versions": "0.11.0-hdslave.1",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "epicycle": {
-        "versions": "0.3.6",
+        "versions": "0.3.16-pos-clean",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "mpc-600-s": {
-        "versions": "2.0H",
+        "versions": "2.1",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "mpc-sample-tracker": {
-        "versions": "0.1.0",
+        "versions": "0.1.1",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "mpc-furnace": {
         "versions": "1.0.0",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "beat-train": {
         "versions": "1.6",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "mpc-cavestory": {
         "versions": "1.0.0",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "mpc-tic80": {
         "versions": "1.0.0",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       },
       "mpc-gen1recomp": {
         "versions": "1.0.1",
         "status": "Works",
-        "checked_by": "Tested",
+        "checked_by": "",
         "notes": ""
       }
     }
