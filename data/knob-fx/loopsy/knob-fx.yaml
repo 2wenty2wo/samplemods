@@ -1,14 +1,19 @@
-name: Modifier looper for Akai MPC standalone
+name: Loopsy
 description: >-
-  Modifier looper for Akai MPC standalone: undo layers, modifiers, tape ageing, circuit-bent page.
-  VST2, MPC OS 3.10.1+.
+  Modifier looper insert effect with up to eight layers, undo/redo, tape ageing and two simultaneous
+  modifiers (Blooper-style). Loads on the MPC Sample as Knob FX from the SD card with six knob
+  parameters (Rec/Dub, Mod A, Stability, plus SHIFT for Play/Stop, Mod B, Repeats).
 repo: GreasyCratez/Loopsy
 author: GreasyCratez
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
+status: experimental # README: "Loopsy is not tested on a 64-bit MPC or on the MPC Sample."
+note: Not yet tested on MPC Sample hardware (tested on MPC Key 61).
 tags:
-  - mpc-plugin
-  - vst2
+  - looper
+  - effect
+  - vst
+install: sd-card
+firmware: 1.4.0+ # README: "Loopsy also runs on the MPC Sample as Knob FX. The MPC Sample needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
