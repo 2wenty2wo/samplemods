@@ -1,0 +1,17 @@
+name: Found & Lost
+description: >-
+  Two-channel multi-effect with twelve modes across Reverb, Pitch, Warp, Delay, Synth and Bend, in series or in parallel. Runs as a Knob FX on the MPC Sample, with Mix, L Modify and R Modify on the knobs and L Time, Blend and R Time on Shift.
+repo: GreasyCratez/FoundAndLost
+author: GreasyCratez
+status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
+tags:
+  - vst
+  - effect
+  - multi-fx
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Found & Lost runs on the MPC Sample as a Knob FX. The MPC Sample needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
