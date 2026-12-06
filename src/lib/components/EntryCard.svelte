@@ -17,9 +17,11 @@ import { base } from '$app/paths';
 	/** @type {{
 	 *   mod: any,
 	 *   pixelatedUrls: Record<string, boolean>,
-	 *   onScreenImageLoad: (e: Event, src: string | null) => void
+	 *   onScreenImageLoad: (e: Event, src: string | null) => void,
+	 *   layout?: 'row' | 'stack'
 	 * }} */
-	let { mod, pixelatedUrls, onScreenImageLoad } = $props();
+	// layout: phones show a row (screen left) unless 'stack'; desktop always stacks.
+	let { mod, pixelatedUrls, onScreenImageLoad, layout = 'row' } = $props();
 
 	/**
 	 * Priority: first screenshot -> logo centred on black -> generated splash fallback.
@@ -56,6 +58,7 @@ import { base } from '$app/paths';
 
 <article
 	class="pad-card"
+	class:is-row={layout === 'row'}
 	style="--pad-glow: {sectionGlow(mod.section)}"
 	aria-labelledby="card-section-{mod.id} card-title-{mod.id}"
 	aria-describedby={hostByline ? `card-plugin-${mod.id}` : undefined}
@@ -98,6 +101,10 @@ import { base } from '$app/paths';
 
 	<div class="card-badges">
 		<CategoryChip id="card-section-{mod.id}" section={mod.section} />
+		{#if mod.firmware_status && mod.firmware_label}
+			<!-- Phone row: firmware moves off the small thumbnail (desktop keeps it on the screen). -->
+			<span class="fw-chip fw-chip-row {fwClass}">{mod.firmware_label}</span>
+		{/if}
 		{#if install}
 			<span class="chip chip-install">
 				<InstallIcon install={mod.install} />
@@ -214,4 +221,117 @@ import { base } from '$app/paths';
 		gap: 0.3rem;
 		flex-shrink: 0;
 	}
+
+.fw-chip-row {
+		display: none;
+	}
+
+/* Phones: a compact row, the MPC screen on the left and the text on the right. */
+@media (max-width: 640px) {
+	.pad-card.is-row {
+		display: grid;
+		grid-template-columns: 6.75rem minmax(0, 1fr);
+		grid-template-areas:
+			'screen badges'
+			'screen body'
+			'screen footer';
+		grid-template-rows: auto 1fr auto;
+		column-gap: 0.75rem;
+		row-gap: 0.3rem;
+		padding: 0.6rem;
+		align-items: start;
+	}
+
+	.is-row .card-screen {
+		grid-area: screen;
+		align-self: center;
+		border-width: 3px;
+	}
+
+	.is-row .card-screen :global(.fw-chip-corner) {
+		display: none;
+	}
+
+	/* On the light pad the chip is a recessed LED window, not a floating label over a screenshot. */
+	.is-row .fw-chip-row {
+		display: inline-flex;
+		align-self: center;
+		backdrop-filter: none;
+		box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
+	}
+
+	.is-row .card-badges {
+		grid-area: badges;
+	}
+
+	/* Install and status stay on the project page; the row keeps section, firmware and price. */
+	.is-row .card-badges :global(.chip-install),
+	.is-row .card-badges :global(.badge-status) {
+		display: none;
+	}
+
+	.is-row .card-body {
+		grid-area: body;
+		gap: 0.15rem;
+		margin-bottom: 0;
+	}
+
+	.is-row .card-title {
+		font-size: 1rem;
+		line-height: 1.2;
+	}
+
+	/* One line with an ellipsis; the full text is on the project page. */
+	.is-row .card-desc {
+		display: block;
+		font-size: 0.8rem;
+		line-height: 1.35;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	.is-row .plugin-support {
+		display: none;
+	}
+
+	.is-row .card-footer {
+		grid-area: footer;
+		padding-top: 0.35rem;
+	}
+
+	/* A 40px-tall tap area for the maker link without making the row taller. */
+	.is-row .card-author {
+		padding-block: 0.7rem;
+		margin-block: -0.7rem;
+	}
+
+	.is-row .card-screen :global(.splash-topbar),
+	.is-row .card-screen :global(.splash-footer) {
+		display: none;
+	}
+
+	.is-row .card-screen :global(.splash-fallback) {
+		padding: 0.3rem;
+		justify-content: center;
+	}
+
+	.is-row .card-screen :global(.splash-title) {
+		font-size: 0.72rem;
+	}
+}
+
+/* Tiny screens: a smaller screenshot leaves the name room for two lines. */
+@media (max-width: 300px) {
+	.pad-card.is-row {
+		grid-template-columns: 5rem minmax(0, 1fr);
+		column-gap: 0.55rem;
+	}
+}
+
+/* Narrowest phones: the date gives way so the maker's name stays readable. */
+@media (max-width: 360px) {
+	.is-row .card-readout :global(.date) {
+		display: none;
+	}
+}
 </style>

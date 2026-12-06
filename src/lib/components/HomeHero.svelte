@@ -71,7 +71,7 @@
 	@media (max-width: 640px) {
 		.hero-band {
 			padding: 0.75rem 0 0.95rem;
-			margin-bottom: 0.9rem;
+			margin-bottom: 0.65rem;
 		}
 
 		.hero-screen {
@@ -82,10 +82,32 @@
 			font-size: 1.4rem;
 		}
 
+		/* The headline already says it; the kicker only pushes the catalog down on phones. */
+		.hero-kicker {
+			display: none;
+		}
+
+		/* The filter panel right below shows the project count; makers and RSS are in the footer. */
+		.mpc-hero-stats {
+			display: none;
+		}
+
 		.mpc-stat-box dd,
 		.stat-date {
 			font-size: 0.82rem;
 			white-space: nowrap;
+		}
+	}
+
+	/* Narrowest phones: the date wraps inside its box instead of running past it. */
+	@media (max-width: 380px) {
+		.mpc-stat-box .stat-date {
+			white-space: normal;
+		}
+
+		/* Two lines instead of three, so the first project row fits a small phone. */
+		.hero-headline {
+			font-size: 1.15rem;
 		}
 	}
 </style>

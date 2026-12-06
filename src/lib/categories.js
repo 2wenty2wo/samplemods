@@ -164,6 +164,21 @@ export function firmwareFromParam(param) {
   return "";
 }
 
+const ACTIVE_SORTS = new Set(["stars", "updated"]);
+
+/**
+ * How many filters behind the phone "More filters" button are on (firmware and sort), 0 to 2.
+ * Unknown values count as off, because the catalog treats them as All / Name.
+ * @param {{ firmware?: string | null, sort?: string | null }} [filters]
+ * @returns {number}
+ */
+export function hiddenFilterCount({ firmware, sort } = {}) {
+  return (
+    (FIRMWARE_FILTERS.includes(/** @type {string} */ (firmware)) ? 1 : 0) +
+    (ACTIVE_SORTS.has(/** @type {string} */ (sort)) ? 1 : 0)
+  );
+}
+
 /** Catalog YAML filename per section (matches scripts/catalog.js). */
 export const SECTION_YAML_FILES = {
   mods: "mod.yaml",

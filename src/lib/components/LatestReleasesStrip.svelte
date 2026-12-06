@@ -12,17 +12,16 @@
 	let mobileTab = $state('releases');
 	let hydrated = $state(false);
 
+	// Phone-only tabs; no counts, because phones show only the newest one or two of each.
 	const mobileTabOptions = $derived([
 		{
 			value: 'releases',
 			label: 'Latest releases',
-			count: releases.length,
 			lit: 'var(--mpc-btn-orange)'
 		},
 		{
 			value: 'new',
 			label: 'New in catalog',
-			count: newEntries.length,
 			lit: 'var(--mpc-btn-green)'
 		}
 	]);
@@ -57,7 +56,7 @@
 						<div class="hw-band-head">
 							<h2 class="silk-heading hw-band-title">Latest releases</h2>
 							<p class="hw-band-sub">
-								{releases.length} newest ·
+								<span class="strip-count">{releases.length} newest ·</span>
 								<a href="{base}/releases/">See all releases →</a>
 								·
 								<a
@@ -90,7 +89,7 @@
 					<div class="hw-band-inner">
 						<div class="hw-band-head">
 							<h2 class="silk-heading hw-band-title">New in the catalog</h2>
-							<p class="hw-band-sub">{newEntries.length} newest</p>
+							<p class="hw-band-sub"><span class="strip-count">{newEntries.length} newest</span></p>
 						</div>
 						<ul class="latest-releases-list mpc-tray mpc-tray-list">
 							{#each newEntries as rel (rel.key)}
@@ -225,6 +224,27 @@
 
 		.strip-panel .hw-band-head {
 			padding-bottom: 0.4rem;
+		}
+	}
+	/* Phones: two rows per strip so the catalog starts sooner; Releases in the header has the rest. */
+	@media (max-width: 640px) {
+		.latest-releases-list > li:nth-child(n + 3) {
+			display: none;
+		}
+
+		/* The tab already names the list, and Releases is in the header; the row only pushes projects down. */
+		.strip-panel .hw-band-head {
+			display: none;
+		}
+
+		.top-strips-wrap {
+			margin-bottom: 0.7rem;
+		}
+	}
+	/* Narrowest phones: one release row; "Releases" in the header has the rest. */
+	@media (max-width: 380px) {
+		.latest-releases-list > li:nth-child(n + 2) {
+			display: none;
 		}
 	}
 </style>

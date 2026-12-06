@@ -14,6 +14,7 @@ import {
   githubEditEntryUrl,
   githubNewEntryIssueUrl,
   githubNewEntryUrl,
+  hiddenFilterCount,
   hostnameOf,
   humanizeRepoName,
   initials,
@@ -420,3 +421,25 @@ assert.match(
   }),
   /^name: "True"$/m,
 );
+
+// hiddenFilterCount: every firmware x sort value the phone "More filters" badge can see,
+// including unknown ones. Invariant: count = (firmware is a real filter) + (sort is not Name).
+{
+  const firmwares = ["", "1.4", "1.3", "none", "9.9", "1.4 ", null, undefined];
+  const sorts = ["name", "stars", "updated", "bogus", "", null, undefined];
+  for (const firmware of firmwares) {
+    for (const sort of sorts) {
+      const count = hiddenFilterCount({ firmware, sort });
+      const expected =
+        (["1.4", "1.3", "none"].includes(firmware) ? 1 : 0) +
+        (["stars", "updated"].includes(sort) ? 1 : 0);
+      assert.equal(count, expected, `firmware=${firmware} sort=${sort}`);
+      assert.ok(Number.isInteger(count) && count >= 0 && count <= 2);
+      assert.equal(count === 0, expected === 0, "badge is off exactly when no hidden filter is on");
+    }
+  }
+  assert.equal(hiddenFilterCount(), 0);
+  assert.equal(hiddenFilterCount({ firmware: "1.4", sort: "name" }), 1);
+  assert.equal(hiddenFilterCount({ firmware: "", sort: "updated" }), 1);
+  assert.equal(hiddenFilterCount({ firmware: "none", sort: "stars" }), 2);
+}
