@@ -276,4 +276,10 @@
 .card-item {
 		display: flex;
 	}
+
+@media (max-width: 640px) {
+	.card-grid {
+		gap: 0.65rem;
+	}
+}
 </style>
