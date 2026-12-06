@@ -29,7 +29,7 @@
 						<dd class="stat-white"><a href="{base}/makers/" aria-label="Browse {totalMakers} makers">{totalMakers}</a></dd>
 					</div>
 					<div class="mpc-stat-box">
-						<dt>LATEST PUSH</dt>
+						<dt>LATEST UPDATE</dt>
 						<dd class="stat-cyan stat-date">{latestUpdateLabel ?? '—'}</dd>
 					</div>
 				</dl>

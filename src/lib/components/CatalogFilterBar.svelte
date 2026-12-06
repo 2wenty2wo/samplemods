@@ -252,7 +252,7 @@
 			<label class="silk-label" for="mod-sort">SORT ORDER</label>
 			<select id="mod-sort" class="hw-select deck-sort-select" bind:value={sort}>
 				<option value="name">Name (A–Z)</option>
-				<option value="stars">Stars (High–Low)</option>
+				<option value="stars">GitHub stars (most first)</option>
 				<option value="updated">Recently updated</option>
 			</select>
 		</div>

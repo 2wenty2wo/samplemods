@@ -64,7 +64,7 @@ import { hostnameOf } from '$lib/categories.js';
 									<span>Release notes</span>
 								</span>
 								{#if rel.truncated}
-									<span class="trunc-badge">Truncated</span>
+									<span class="trunc-badge">Shortened</span>
 								{/if}
 							</summary>
 							<div class="release-notes-box">
@@ -72,7 +72,7 @@ import { hostnameOf } from '$lib/categories.js';
 							</div>
 							{#if rel.truncated && mod.status !== 'removed' && rel.html_url}
 								<p class="release-truncated-note">
-									Truncated,
+									Shortened,
 									<a href={rel.html_url} target="_blank" rel="noopener noreferrer">
 										see full notes on GitHub&nbsp;<ExternalIcon />
 									</a>

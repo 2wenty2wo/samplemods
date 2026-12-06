@@ -311,7 +311,7 @@
 					</svg>
 				</div>
 			{:else}
-				<p class="empty-note">Daily catalog growth is not recorded in this build.</p>
+				<p class="empty-note">Daily catalog growth history is unavailable here.</p>
 			{/if}
 		</section>
 
@@ -386,7 +386,7 @@
 					</svg>
 				</div>
 			{:else}
-				<p class="empty-note">Weekly release history is not recorded in this build.</p>
+				<p class="empty-note">Weekly release history is unavailable here.</p>
 			{/if}
 		</section>
 	</div>
@@ -417,10 +417,10 @@
 
 		<section class="scene-panel mpc-panel" aria-labelledby="firmware-heading">
 			<div class="scene-panel-head">
-				<h2 id="firmware-heading" class="scene-panel-title">Declared Firmware Split</h2>
-				<p class="scene-panel-sub">Maker declarations, not test pass rates</p>
+				<h2 id="firmware-heading" class="scene-panel-title">Recorded firmware support</h2>
+				<p class="scene-panel-sub">Maker and launcher reports, not test pass rates</p>
 			</div>
-			<div class="fw-stack" role="img" aria-label="Proportional breakdown of declared firmware support">
+			<div class="fw-stack" role="img" aria-label="Share of projects by recorded firmware support">
 				{#each scene.firmware_split.exclusive as item (item.key)}
 					{@const meta = fwMeta[item.key] ?? { label: item.key, color: '#7a7d87' }}
 					<div
@@ -442,8 +442,8 @@
 				{/each}
 			</div>
 			<p class="panel-foot">
-				<strong>{fwLine13}</strong> projects declare 1.3 support · <strong>{fwLine14}</strong>
-				declare 1.4 support ({fwBoth} support both).
+				<strong>{fwLine13}</strong> projects listed for 1.3 · <strong>{fwLine14}</strong>
+				listed for 1.4 ({fwBoth} listed for both).
 				<a href="{base}/boots/">See launcher compatibility →</a>
 			</p>
 		</section>
@@ -452,9 +452,9 @@
 	<div class="scene-grid">
 		<section class="scene-panel mpc-panel" aria-labelledby="hubs-heading">
 			<div class="scene-panel-head">
-				<h2 id="hubs-heading" class="scene-panel-title">Top Ecosystem Hubs</h2>
+				<h2 id="hubs-heading" class="scene-panel-title">Most-linked projects</h2>
 				<p class="scene-panel-sub">
-					Typed incoming links ({scene.totals.entry_relationships} total)
+					Links from other projects ({scene.totals.entry_relationships} total)
 				</p>
 			</div>
 			<ul class="rank-list mpc-tray mpc-tray-list">

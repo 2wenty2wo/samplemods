@@ -151,7 +151,7 @@
 			<p class="history-note">
 				Recorded releases for this maker's catalog projects. Shared repositories count once.
 				{#if !data.history.complete}
-					Only current release metadata is available in this build.
+					Only current release details are available here.
 				{/if}
 			</p>
 			<ul id="maker-releases" class="activity-list mpc-tray mpc-tray-list">
