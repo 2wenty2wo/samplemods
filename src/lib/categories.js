@@ -483,12 +483,10 @@ export function githubNewEntryIssueUrl() {
   return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?template=new-entry.yml`;
 }
 
-/** Boot report form with the catalog entry prefilled. */
-export function githubBootReportIssueUrl(entryUrl) {
-  const params = new URLSearchParams({
-    template: "boot-report.yml",
-    entry: entryUrl,
-  });
+/** Boot report form, optionally prefilling the catalog entry. */
+export function githubBootReportIssueUrl(entryUrl = "") {
+  const params = new URLSearchParams({ template: "boot-report.yml" });
+  if (entryUrl) params.set("entry", entryUrl);
   return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
 }
 
