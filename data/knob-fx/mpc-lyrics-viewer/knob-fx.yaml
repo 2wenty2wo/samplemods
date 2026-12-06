@@ -11,3 +11,5 @@ runs_on:
 install: sd-card
 audience:
   - musician
+status: experimental # README: "An MPC with MPC OS 3.10.1 or later (tested on an MPC Key 37)."
+note: The maker reports testing on MPC Key 37; MPC Sample testing is not reported.
