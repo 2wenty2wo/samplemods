@@ -2,6 +2,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { base } from '$app/paths';
 	import CheckIcon from '$lib/CheckIcon.svelte';
+	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
 	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import SeoHead from '$lib/SeoHead.svelte';
@@ -10,6 +11,7 @@
 	import {
 		firmwareFilterGlow,
 		firmwareFromParam,
+		githubBootReportIssueUrl,
 		initials
 	} from '$lib/categories.js';
 	import { filterBootsMatrix } from '$lib/boots-matrix.js';
@@ -43,6 +45,7 @@
 	const title = `What boots what · ${SITE_NAME}`;
 	const description =
 		'Which MPC Sample apps, mods, and games boot from each launcher. Blank means not yet recorded — not incompatible.';
+	const bootReportUrl = githubBootReportIssueUrl();
 
 	afterNavigate(() => {
 		if (typeof window === 'undefined') return;
@@ -162,6 +165,14 @@
 			value={fw}
 			onChange={setFw}
 		/>
+		<a
+			class="hw-btn boot-report-cta"
+			href={bootReportUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			Did it boot? Tell us <ExternalIcon />
+		</a>
 	</section>
 
 	<div class="matrix-desktop mpc-panel" role="region" aria-label="Compatibility matrix">
@@ -272,6 +283,22 @@
 		gap: 0.65rem 1rem;
 		padding: 0.8rem 1rem;
 		margin-bottom: 1.25rem;
+	}
+
+	.boot-report-cta {
+		margin-left: auto;
+		font-size: 0.68rem;
+		padding: 0.38rem 0.7rem;
+		gap: 0.28rem;
+		min-block-size: var(--target-size);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 640px) {
+		.boot-report-cta {
+			margin-left: 0;
+			width: 100%;
+		}
 	}
 
 	.matrix-desktop {

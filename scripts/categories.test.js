@@ -267,6 +267,15 @@ assert.equal(
   "https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml",
 );
 
+assert.equal(
+  githubBootReportIssueUrl(),
+  "https://github.com/2wenty2wo/samplemods/issues/new?template=boot-report.yml",
+);
+assert.equal(
+  githubBootReportIssueUrl(""),
+  "https://github.com/2wenty2wo/samplemods/issues/new?template=boot-report.yml",
+);
+
 const bootReportUrl = new URL(
   githubBootReportIssueUrl("https://samplemods.com/app/dfos/"),
 );
