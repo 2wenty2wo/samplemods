@@ -1,0 +1,13 @@
+name: mpcrate
+description: >-
+  An ALSA plugin that lets a phone or computer use the MPC Sample's USB audio at 48 kHz while
+  the stock app stays at 44.1 kHz. Works with stock firmware or SampQOL.
+repo: bartvw/mpcrate
+author: bartvw
+runs_on:
+  - device
+install: sd-card
+firmware: 1.4.0.8
+audience:
+  - musician
+note: Build from source; installation needs Developer Mode and SSH. Long-duration USB output recording remains untested.
