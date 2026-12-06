@@ -1,0 +1,14 @@
+name: Dual-channel reverb for Akai MPC standalone
+description: >-
+  Dual-channel reverb for Akai MPC standalone: dark tape/shimmer/freeze and hall/plate/spring. VST2,
+  MPC OS 3.10.1+.
+repo: GreasyCratez/Netherworld
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
