@@ -1,0 +1,12 @@
+name: QuadBank
+description: Four-bank analog-style filter for Akai MPC standalone, with sidechain. VST2, MPC OS 3.10.1+.
+repo: GreasyCratez/QuadBank
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
