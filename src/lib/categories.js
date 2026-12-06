@@ -1,150 +1,153 @@
 /** @type {Record<string, string>} */
 export const SECTION_LABELS = {
-	mods: 'Mods',
-	apps: 'Apps',
-	plugins: 'Plugins',
-	'knob-fx': 'Knob FX',
-	games: 'Games',
-	tools: 'Tools',
-	guides: 'Guides',
-	dev: 'Developer'
+  mods: "Mods",
+  apps: "Apps",
+  plugins: "Plugins",
+  "knob-fx": "Knob FX",
+  games: "Games",
+  tools: "Tools",
+  guides: "Guides",
+  dev: "Developer",
 };
 
 /** @type {Record<string, string>} */
 export const SECTION_SINGULAR = {
-	mods: 'mod',
-	apps: 'app',
-	plugins: 'plugin',
-	'knob-fx': 'knob-fx',
-	games: 'game',
-	tools: 'tool',
-	guides: 'guide',
-	dev: 'dev'
+  mods: "mod",
+  apps: "app",
+  plugins: "plugin",
+  "knob-fx": "knob-fx",
+  games: "game",
+  tools: "tool",
+  guides: "guide",
+  dev: "dev",
 };
 
 /** @type {Record<string, string>} */
 export const SECTION_SINGULAR_LABELS = {
-	mods: 'MOD',
-	apps: 'APP',
-	plugins: 'PLUGIN',
-	'knob-fx': 'KNOB FX',
-	games: 'GAME',
-	tools: 'TOOL',
-	guides: 'GUIDE',
-	dev: 'DEV'
+  mods: "MOD",
+  apps: "APP",
+  plugins: "PLUGIN",
+  "knob-fx": "KNOB FX",
+  games: "GAME",
+  tools: "TOOL",
+  guides: "GUIDE",
+  dev: "DEV",
 };
 
 /** @type {Record<string, string>} */
 export const SECTION_EXPLAINERS = {
-	mods: 'Mods add features to the stock MPC Sample firmware, keeping its familiar workflow.',
-	apps: 'Apps run their own workflow and interface on the MPC Sample.',
-	plugins: 'Instruments and effects that load inside a host app such as Melodee or hdslaveOS.',
-	'knob-fx':
-		'Third-party effects that stock firmware 1.4 loads into Knob FX and Input FX, no app needed.',
-	games: 'Games and game runtimes playable directly on the MPC Sample.',
-	tools: 'Launchers, emulators and computer or browser companions for the MPC Sample.',
-	guides: 'Handbooks, hardware references and step-by-step modding instructions.',
-	dev: 'SDKs, libraries and platform source code for building your own MPC Sample projects.'
+  mods: "Mods add features to the stock MPC Sample firmware, keeping its familiar workflow.",
+  apps: "Apps run their own workflow and interface on the MPC Sample.",
+  plugins:
+    "Instruments and effects that load inside a host app such as Melodee or hdslaveOS.",
+  "knob-fx":
+    "Third-party effects that stock firmware 1.4 loads into Knob FX and Input FX, no app needed.",
+  games: "Games and game runtimes playable directly on the MPC Sample.",
+  tools:
+    "Launchers, emulators and computer or browser companions for the MPC Sample.",
+  guides:
+    "Handbooks, hardware references and step-by-step modding instructions.",
+  dev: "SDKs, libraries and platform source code for building your own MPC Sample projects.",
 };
 
 export const SECTION_GLOW = {
-	mods: '#FF4D7D',
-	apps: '#2EE65A',
-	plugins: '#FF9E2C',
-	'knob-fx': '#18E2C4',
-	games: '#C8F526',
-	tools: '#B07CFF',
-	guides: '#E8C811',
-	dev: '#1DA1DB'
+  mods: "#FF4D7D",
+  apps: "#2EE65A",
+  plugins: "#FF9E2C",
+  "knob-fx": "#18E2C4",
+  games: "#C8F526",
+  tools: "#B07CFF",
+  guides: "#E8C811",
+  dev: "#1DA1DB",
 };
 
 export const SECTION_TINTS = {
-	mods: '#E8A0B4',
-	apps: '#A8E8B8',
-	plugins: '#E8C8A0',
-	'knob-fx': '#98E8DC',
-	games: '#D8E8A0',
-	tools: '#C8B0E8',
-	guides: '#E8D888',
-	dev: '#98CEE8'
+  mods: "#E8A0B4",
+  apps: "#A8E8B8",
+  plugins: "#E8C8A0",
+  "knob-fx": "#98E8DC",
+  games: "#D8E8A0",
+  tools: "#C8B0E8",
+  guides: "#E8D888",
+  dev: "#98CEE8",
 };
 
 /** @type {Record<string, string>} */
 export const INSTALL_LABELS = {
-	'sd-card': 'SD card',
-	'boot-thingy': 'Boot Thingy',
-	'web-installer': 'Web installer',
-	ssh: 'SSH',
-	desktop: 'Desktop',
-	'usb-midi': 'USB-MIDI',
-	none: ''
+  "sd-card": "SD card",
+  "boot-thingy": "Boot Thingy",
+  "web-installer": "Web installer",
+  ssh: "SSH",
+  desktop: "Desktop",
+  "usb-midi": "USB-MIDI",
+  none: "",
 };
 
 /** @type {Record<string, string>} */
 export const RUNS_ON_LABELS = {
-	device: 'MPC Sample',
-	desktop: 'Desktop',
-	browser: 'Browser',
-	docs: 'Docs'
+  device: "MPC Sample",
+  desktop: "Desktop",
+  browser: "Browser",
+  docs: "Docs",
 };
 
 /** @type {Record<string, string>} */
 export const AUDIENCE_LABELS = {
-	musician: 'Musicians',
-	player: 'Players',
-	developer: 'Developers',
-	curious: 'Curious'
+  musician: "Musicians",
+  player: "Players",
+  developer: "Developers",
+  curious: "Curious",
 };
 
 export const SECTIONS = Object.keys(SECTION_LABELS);
 
 /** Sections whose projects boot from SD-card launchers (boots-matrix targets). */
-export const BOOTABLE_SECTIONS = ['mods', 'apps', 'games'];
+export const BOOTABLE_SECTIONS = ["mods", "apps", "games"];
 
 /** @type {Record<string, string>} */
 export const FIRMWARE_FILTER_LABELS = {
-	'1.4': '1.4',
-	'1.3': '1.3',
-	none: 'Not stated'
+  1.4: "1.4",
+  1.3: "1.3",
+  none: "Not stated",
 };
 
 /** @type {Record<string, string>} */
 export const FIRMWARE_FILTER_PARAMS = {
-	'1.4': '1-4',
-	'1.3': '1-3',
-	none: 'none'
+  1.4: "1-4",
+  1.3: "1-3",
+  none: "none",
 };
 
-export const FIRMWARE_FILTERS = ['1.4', '1.3', 'none'];
+export const FIRMWARE_FILTERS = ["1.4", "1.3", "none"];
 
 /** @type {Record<string, string>} */
 export const FIRMWARE_FILTER_GLOW = {
-	'1.4': '#2EE65A',
-	'1.3': '#F8B800',
-	none: '#A0A0A0'
+  1.4: "#2EE65A",
+  1.3: "#F8B800",
+  none: "#A0A0A0",
 };
 
 /** @param {string} fw */
 export function firmwareFilterLabel(fw) {
-	return FIRMWARE_FILTER_LABELS[fw] ?? fw;
+  return FIRMWARE_FILTER_LABELS[fw] ?? fw;
 }
 
 /** @param {string} fw */
 export function firmwareFilterParam(fw) {
-	return FIRMWARE_FILTER_PARAMS[fw] ?? fw;
+  return FIRMWARE_FILTER_PARAMS[fw] ?? fw;
 }
 
 /** @param {string} fw */
 export function firmwareFilterGlow(fw) {
-	return FIRMWARE_FILTER_GLOW[fw] ?? '#FF8A1E';
+  return FIRMWARE_FILTER_GLOW[fw] ?? "#FF8A1E";
 }
 
 /** Homepage filter: membership in `firmware_lines`; `none` = no lines. */
 export function matchesFirmwareFilter(mod, firmware) {
-	const lines = Array.isArray(mod?.firmware_lines) ? mod.firmware_lines : [];
-	if (!firmware) return true;
-	if (firmware === 'none') return lines.length === 0;
-	return lines.includes(firmware);
+  const lines = Array.isArray(mod?.firmware_lines) ? mod.firmware_lines : [];
+  if (!firmware) return true;
+  if (firmware === "none") return lines.length === 0;
+  return lines.includes(firmware);
 }
 
 /**
@@ -153,27 +156,27 @@ export function matchesFirmwareFilter(mod, firmware) {
  * @returns {string}
  */
 export function firmwareFromParam(param) {
-	if (!param) return '';
-	const clean = String(param).trim().toLowerCase();
-	if (clean === '1-4' || clean === '1.4') return '1.4';
-	if (clean === '1-3' || clean === '1.3') return '1.3';
-	if (clean === 'none' || clean === 'not-stated') return 'none';
-	return '';
+  if (!param) return "";
+  const clean = String(param).trim().toLowerCase();
+  if (clean === "1-4" || clean === "1.4") return "1.4";
+  if (clean === "1-3" || clean === "1.3") return "1.3";
+  if (clean === "none" || clean === "not-stated") return "none";
+  return "";
 }
 
 /** Catalog YAML filename per section (matches scripts/catalog.js). */
 export const SECTION_YAML_FILES = {
-	mods: 'mod.yaml',
-	apps: 'app.yaml',
-	plugins: 'plugin.yaml',
-	'knob-fx': 'knob-fx.yaml',
-	games: 'game.yaml',
-	tools: 'tool.yaml',
-	guides: 'guide.yaml',
-	dev: 'dev.yaml'
+  mods: "mod.yaml",
+  apps: "app.yaml",
+  plugins: "plugin.yaml",
+  "knob-fx": "knob-fx.yaml",
+  games: "game.yaml",
+  tools: "tool.yaml",
+  guides: "guide.yaml",
+  dev: "dev.yaml",
 };
 
-export const CATALOG_GITHUB_REPO = '2wenty2wo/samplemods';
+export const CATALOG_GITHUB_REPO = "2wenty2wo/samplemods";
 
 const STARTER_YAML = `name: My Project
 description: A concise description of what the project does and where it runs.
@@ -189,7 +192,7 @@ audience: [musician]
 
 /** @param {string} section */
 export function sectionYamlFile(section) {
-	return SECTION_YAML_FILES[section] ?? `${sectionSingular(section)}.yaml`;
+  return SECTION_YAML_FILES[section] ?? `${sectionSingular(section)}.yaml`;
 }
 
 /**
@@ -197,40 +200,296 @@ export function sectionYamlFile(section) {
  * @param {{ id: string, section: string }} entry
  */
 export function githubEditEntryUrl(entry) {
-	const file = sectionYamlFile(entry.section);
-	return `https://github.com/${CATALOG_GITHUB_REPO}/edit/main/data/${entry.section}/${entry.id}/${file}`;
+  const file = sectionYamlFile(entry.section);
+  return `https://github.com/${CATALOG_GITHUB_REPO}/edit/main/data/${entry.section}/${entry.id}/${file}`;
+}
+
+const RESERVED_GITHUB_OWNERS = new Set([
+  "about",
+  "apps",
+  "collections",
+  "explore",
+  "features",
+  "issues",
+  "login",
+  "marketplace",
+  "new",
+  "notifications",
+  "orgs",
+  "pricing",
+  "pulls",
+  "settings",
+  "signup",
+  "sponsors",
+  "topics",
+]);
+
+/**
+ * Kebab-case entry ID derived from a repository name (matches scripts/check-star-list.js repoId).
+ * @param {string} repo
+ */
+export function slugifyRepoName(repo) {
+  return String(repo ?? "")
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/**
+ * Humanised display name from a repository name (dashes/underscores become spaces).
+ * @param {string} repo
+ */
+export function humanizeRepoName(repo) {
+  return String(repo ?? "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+}
+
+/**
+ * Parse `owner/repo` from a GitHub repository URL (supports `.git`, trailing slashes, `/tree/...`).
+ * @param {string | null | undefined} input
+ * @returns {{ owner: string, repo: string, id: string } | null}
+ */
+export function parseGithubRepoUrl(input) {
+  const raw = String(input ?? "").trim();
+  if (!raw) return null;
+  const candidate = /^(?:www\.)?github\.com\//i.test(raw)
+    ? `https://${raw}`
+    : raw;
+  let parsed;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    return null;
+  }
+  if (
+    !["https:", "http:"].includes(parsed.protocol) ||
+    parsed.username ||
+    parsed.password
+  ) {
+    return null;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host !== "github.com" && host !== "www.github.com") return null;
+  const parts = parsed.pathname.split("/").filter(Boolean);
+  if (parts.length < 2) return null;
+  const owner = parts[0];
+  const repo = parts[1].replace(/\.git$/i, "");
+  if (RESERVED_GITHUB_OWNERS.has(owner.toLowerCase())) return null;
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,38})$/i.test(owner)) return null;
+  if (!repo || repo === "." || repo === ".." || !/^[a-z0-9._-]+$/i.test(repo))
+    return null;
+  const id = slugifyRepoName(repo);
+  if (!id) return null;
+  return { owner, repo, id };
+}
+
+const GENERIC_PATH_SEGMENTS = new Set([
+  "about",
+  "download",
+  "downloads",
+  "en",
+  "home",
+  "index",
+  "latest",
+  "page",
+  "post",
+  "posts",
+  "product",
+  "products",
+  "project",
+  "projects",
+  "release",
+  "releases",
+  "shop",
+  "store",
+  "us",
+]);
+
+/**
+ * Derive a clean project token from a non-GitHub URL's last meaningful path segment,
+ * or fall back to its hostname minus `www.` and TLD.
+ * @param {URL} parsed
+ */
+function inferWebsiteToken(parsed) {
+  const segments = parsed.pathname.split("/").filter(Boolean);
+  for (let i = segments.length - 1; i >= 0; i -= 1) {
+    let seg = segments[i];
+    try {
+      seg = decodeURIComponent(seg);
+    } catch {
+      // keep raw segment if percent-encoding is malformed
+    }
+    seg = seg.replace(/\.(?:html?|php|aspx?)$/i, "").trim();
+    if (!seg || seg.length <= 1 || /^\d+$/.test(seg)) continue;
+    if (GENERIC_PATH_SEGMENTS.has(seg.toLowerCase())) continue;
+    const withoutNumericSuffix = seg.replace(/-\d+$/, "");
+    if (withoutNumericSuffix && /[a-z]/i.test(withoutNumericSuffix)) {
+      seg = withoutNumericSuffix;
+    }
+    if (slugifyRepoName(seg)) return seg;
+  }
+  const host = parsed.hostname
+    .toLowerCase()
+    .replace(/^www\./, "")
+    .replace(/\.(?:co|com|org|net)\.[a-z]{2}$/i, "")
+    .replace(/\.[^.]+$/, "");
+  return host;
+}
+
+/**
+ * Parse either a GitHub repo URL or any other http(s) project URL.
+ * GitHub URLs keep strict `owner/repo` parsing; other http(s) URLs become `website` entries.
+ * @param {string | null | undefined} input
+ * @returns {
+ *   | { kind: 'github', owner: string, repo: string, id: string, name: string }
+ *   | { kind: 'website', website: string, id: string, name: string }
+ *   | null
+ * }
+ */
+export function parseProjectUrl(input) {
+  const raw = String(input ?? "").trim();
+  if (!raw) return null;
+  const candidate = /^(?:www\.)?github\.com\//i.test(raw)
+    ? `https://${raw}`
+    : raw;
+  let parsed;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    return null;
+  }
+  if (
+    !["https:", "http:"].includes(parsed.protocol) ||
+    parsed.username ||
+    parsed.password
+  ) {
+    return null;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host === "github.com" || host === "www.github.com") {
+    const gh = parseGithubRepoUrl(raw);
+    if (!gh) return null;
+    return {
+      kind: "github",
+      ...gh,
+      name: humanizeRepoName(gh.repo) || gh.repo,
+    };
+  }
+  if (!host.includes(".") || host.startsWith(".") || host.endsWith("."))
+    return null;
+  const token = inferWebsiteToken(parsed);
+  const id = slugifyRepoName(token);
+  if (!id) return null;
+  const name = humanizeRepoName(token.replace(/\./g, " ")) || id;
+  return { kind: "website", website: parsed.href, id, name };
+}
+
+/** @param {string} value */
+function yamlScalar(value) {
+  // Quote anything YAML could read as a non-string (808, true, null, 1e3) or that has special chars.
+  if (
+    !/^[a-z][\w .-]*$/i.test(value) ||
+    /^(true|false|yes|no|on|off|null)$/i.test(value) ||
+    / $/.test(value)
+  ) {
+    return JSON.stringify(value);
+  }
+  return value;
+}
+
+/**
+ * Build pre-filled starter YAML for a GitHub repo or external website URL and catalog section.
+ * Mirrors section defaults in scripts/check-star-list.js.
+ * @param {{ owner?: string, repo?: string, website?: string, name?: string, section: string }} opts
+ */
+export function buildNewEntryYaml({
+  owner,
+  repo,
+  website,
+  name: givenName,
+  section,
+}) {
+  const name =
+    givenName || humanizeRepoName(repo ?? "") || repo || "My Project";
+  const isGuides = section === "guides";
+  const install = isGuides ? "none" : "sd-card";
+  const runsOn = isGuides ? "[docs]" : "[device]";
+  const audience =
+    section === "dev"
+      ? "[developer]"
+      : section === "games"
+        ? "[player, musician]"
+        : isGuides
+          ? "[curious]"
+          : "[musician]";
+  const lines = [
+    `name: ${yamlScalar(name)}`,
+    "description: # required: one sentence on what it does",
+  ];
+  if (owner && repo) {
+    lines.push(`repo: ${owner}/${repo}`, `author: ${yamlScalar(owner)}`);
+  } else if (website) {
+    lines.push(
+      `website: ${website}`,
+      "# repo: owner/name   # add if there's a GitHub repo",
+      "author: your-name",
+    );
+  }
+  lines.push(`install: ${install}`);
+  if (section === "knob-fx") {
+    lines.push("firmware: 1.4.0+");
+  }
+  lines.push(`runs_on: ${runsOn}`, `audience: ${audience}`);
+  if (section === "plugins") {
+    lines.push("# hosts: [melodee-sample]   # required for plugins");
+  }
+  lines.push("# tags: [example]");
+  return `${lines.join("\n")}\n`;
 }
 
 /**
  * GitHub "Create new file" URL with starter YAML for a catalog section.
  * @param {string} section
  * @param {string} [entryId='your-id']
+ * @param {string} [yaml=STARTER_YAML]
  */
-export function githubNewEntryUrl(section, entryId = 'your-id') {
-	const file = sectionYamlFile(section);
-	const id = String(entryId || 'your-id').trim() || 'your-id';
-	const params = new URLSearchParams({
-		filename: `${id}/${file}`,
-		value: STARTER_YAML
-	});
-	return `https://github.com/${CATALOG_GITHUB_REPO}/new/main/data/${section}?${params}`;
+export function githubNewEntryUrl(
+  section,
+  entryId = "your-id",
+  yaml = STARTER_YAML,
+) {
+  const file = sectionYamlFile(section);
+  const id = String(entryId || "your-id").trim() || "your-id";
+  const params = new URLSearchParams({
+    filename: `${id}/${file}`,
+    value: yaml ?? STARTER_YAML,
+  });
+  return `https://github.com/${CATALOG_GITHUB_REPO}/new/main/data/${section}?${params}`;
 }
 
 /** Issue form for people who cannot open a PR (no GitHub account / prefer a form). */
-export function githubChangeEntryIssueUrl(entryUrl = '') {
-	const params = new URLSearchParams({ template: 'change-entry.yml' });
-	if (entryUrl) params.set('entry', entryUrl);
-	return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
+export function githubChangeEntryIssueUrl(entryUrl = "") {
+  const params = new URLSearchParams({ template: "change-entry.yml" });
+  if (entryUrl) params.set("entry", entryUrl);
+  return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
 }
 
 export function githubNewEntryIssueUrl() {
-	return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?template=new-entry.yml`;
+  return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?template=new-entry.yml`;
 }
 
 /** Boot report form with the catalog entry prefilled. */
 export function githubBootReportIssueUrl(entryUrl) {
-	const params = new URLSearchParams({ template: 'boot-report.yml', entry: entryUrl });
-	return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
+  const params = new URLSearchParams({
+    template: "boot-report.yml",
+    entry: entryUrl,
+  });
+  return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
 }
 
 /**
@@ -239,7 +498,11 @@ export function githubBootReportIssueUrl(entryUrl) {
  * @param {{ install?: string, section?: string } | null | undefined} entry
  */
 export function bootReportEligible(entry) {
-	return Boolean(entry) && entry.install === 'sd-card' && BOOTABLE_SECTIONS.includes(entry.section);
+  return (
+    Boolean(entry) &&
+    entry.install === "sd-card" &&
+    BOOTABLE_SECTIONS.includes(entry.section)
+  );
 }
 
 /**
@@ -248,36 +511,36 @@ export function bootReportEligible(entry) {
  * @param {string | null | undefined} repo nameWithOwner
  */
 export function websiteDuplicatesGithubRepo(website, repo) {
-	if (!website || !repo) return false;
-	try {
-		const { hostname, pathname } = new URL(website);
-		if (!/^(?:www\.)?github\.com$/i.test(hostname)) return false;
-		const [owner, name] = pathname.split('/').filter(Boolean);
-		if (!owner || !name) return false;
-		return `${owner}/${name}`.toLowerCase() === String(repo).toLowerCase();
-	} catch {
-		return false;
-	}
+  if (!website || !repo) return false;
+  try {
+    const { hostname, pathname } = new URL(website);
+    if (!/^(?:www\.)?github\.com$/i.test(hostname)) return false;
+    const [owner, name] = pathname.split("/").filter(Boolean);
+    if (!owner || !name) return false;
+    return `${owner}/${name}`.toLowerCase() === String(repo).toLowerCase();
+  } catch {
+    return false;
+  }
 }
 
 /** @param {string} section */
 export function sectionLabel(section) {
-	return SECTION_LABELS[section] ?? section;
+  return SECTION_LABELS[section] ?? section;
 }
 
 /** @param {string} section */
 export function sectionSingular(section) {
-	return SECTION_SINGULAR[section] ?? section;
+  return SECTION_SINGULAR[section] ?? section;
 }
 
 /** @param {string} section */
 export function sectionSingularLabel(section) {
-	return SECTION_SINGULAR_LABELS[section] ?? String(section).toUpperCase();
+  return SECTION_SINGULAR_LABELS[section] ?? String(section).toUpperCase();
 }
 
 /** @param {string} section */
 export function sectionExplainer(section) {
-	return SECTION_EXPLAINERS[section] ?? '';
+  return SECTION_EXPLAINERS[section] ?? "";
 }
 
 /**
@@ -286,14 +549,14 @@ export function sectionExplainer(section) {
  * @returns {string}
  */
 export function sectionFromParam(param) {
-	if (!param) return '';
-	const clean = String(param).trim().toLowerCase();
-	if (SECTION_LABELS[clean]) return clean;
-	for (const [sec, sing] of Object.entries(SECTION_SINGULAR)) {
-		if (sing === clean) return sec;
-	}
-	if (clean === 'developers' || clean === 'developer') return 'dev';
-	return '';
+  if (!param) return "";
+  const clean = String(param).trim().toLowerCase();
+  if (SECTION_LABELS[clean]) return clean;
+  for (const [sec, sing] of Object.entries(SECTION_SINGULAR)) {
+    if (sing === clean) return sec;
+  }
+  if (clean === "developers" || clean === "developer") return "dev";
+  return "";
 }
 
 /**
@@ -301,17 +564,17 @@ export function sectionFromParam(param) {
  * @param {{ id: string, section: string }} entry
  */
 export function entryPath(entry) {
-	return `/${sectionSingular(entry.section)}/${entry.id}/`;
+  return `/${sectionSingular(entry.section)}/${entry.id}/`;
 }
 
 /** @param {string} section */
 export function sectionGlow(section) {
-	return SECTION_GLOW[section] ?? '#FF9E2C';
+  return SECTION_GLOW[section] ?? "#FF9E2C";
 }
 
 /** @param {string} section */
 export function sectionTint(section) {
-	return SECTION_TINTS[section] ?? '#BEBBB6';
+  return SECTION_TINTS[section] ?? "#BEBBB6";
 }
 
 /**
@@ -319,18 +582,18 @@ export function sectionTint(section) {
  * @returns {string | null}
  */
 export function installLabel(install) {
-	if (!install || install === 'none') return null;
-	return INSTALL_LABELS[install] ?? install;
+  if (!install || install === "none") return null;
+  return INSTALL_LABELS[install] ?? install;
 }
 
 /** @param {string} target */
 export function runsOnLabel(target) {
-	return RUNS_ON_LABELS[target] ?? target;
+  return RUNS_ON_LABELS[target] ?? target;
 }
 
 /** @param {string} aud */
 export function audienceLabel(aud) {
-	return AUDIENCE_LABELS[aud] ?? aud;
+  return AUDIENCE_LABELS[aud] ?? aud;
 }
 
 /**
@@ -339,12 +602,12 @@ export function audienceLabel(aud) {
  * @returns {string | null}
  */
 export function hostnameOf(url) {
-	if (!url) return null;
-	try {
-		return new URL(url).hostname.replace(/^www\./, '');
-	} catch {
-		return null;
-	}
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -353,8 +616,8 @@ export function hostnameOf(url) {
  * @returns {string | null}
  */
 export function priceBadge(price) {
-	if (!price || price === 'free') return null;
-	return '$ Paid';
+  if (!price || price === "free") return null;
+  return "$ Paid";
 }
 
 /**
@@ -363,15 +626,15 @@ export function priceBadge(price) {
  * @param {string | null | undefined} note
  */
 export function priceFact(price, note) {
-	const base =
-		!price || price === 'free'
-			? 'Free'
-			: price === 'paid'
-				? 'Paid'
-				: price === 'pay-what-you-want'
-					? 'Pay what you want'
-					: price;
-	return note ? `${base} · ${note}` : base;
+  const base =
+    !price || price === "free"
+      ? "Free"
+      : price === "paid"
+        ? "Paid"
+        : price === "pay-what-you-want"
+          ? "Pay what you want"
+          : price;
+  return note ? `${base} · ${note}` : base;
 }
 
 /**
@@ -379,7 +642,7 @@ export function priceFact(price, note) {
  * @param {string | null | undefined} source
  */
 export function sourceFact(source) {
-	return source === 'closed' ? 'Closed source' : 'Open source';
+  return source === "closed" ? "Closed source" : "Open source";
 }
 
 /**
@@ -388,16 +651,16 @@ export function sourceFact(source) {
  * @param {string} name
  */
 export function initials(name) {
-	let cleaned = String(name).trim();
-	cleaned = cleaned.replace(/^(mpc\s+sample|mpc|mp)\s+/i, '').trim();
-	if (!cleaned) cleaned = String(name).trim();
+  let cleaned = String(name).trim();
+  cleaned = cleaned.replace(/^(mpc\s+sample|mpc|mp)\s+/i, "").trim();
+  if (!cleaned) cleaned = String(name).trim();
 
-	const parts = cleaned.split(/\s+/).filter(Boolean);
-	if (parts.length >= 2) {
-		return (parts[0][0] + parts[1][0]).toUpperCase();
-	}
-	if (parts.length === 1 && parts[0].length >= 2) {
-		return parts[0].slice(0, 2).toUpperCase();
-	}
-	return (parts[0]?.[0] ?? '?').toUpperCase();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  if (parts.length === 1 && parts[0].length >= 2) {
+    return parts[0].slice(0, 2).toUpperCase();
+  }
+  return (parts[0]?.[0] ?? "?").toUpperCase();
 }

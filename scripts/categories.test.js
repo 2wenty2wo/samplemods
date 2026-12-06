@@ -1,178 +1,413 @@
-import assert from 'node:assert/strict';
+import assert from "node:assert/strict";
 import {
-	audienceLabel,
-	BOOTABLE_SECTIONS,
-	bootReportEligible,
-	entryPath,
-	firmwareFilterGlow,
-	firmwareFilterLabel,
-	firmwareFilterParam,
-	firmwareFromParam,
-	githubBootReportIssueUrl,
-	githubChangeEntryIssueUrl,
-	githubEditEntryUrl,
-	githubNewEntryIssueUrl,
-	githubNewEntryUrl,
-	hostnameOf,
-	initials,
-	installLabel,
-	matchesFirmwareFilter,
-	priceBadge,
-	priceFact,
-	runsOnLabel,
-	sectionExplainer,
-	sectionFromParam,
-	sectionGlow,
-	sectionLabel,
-	sectionSingular,
-	sectionSingularLabel,
-	sectionTint,
-	sectionYamlFile,
-	sourceFact,
-	websiteDuplicatesGithubRepo
-} from '../src/lib/categories.js';
+  audienceLabel,
+  BOOTABLE_SECTIONS,
+  bootReportEligible,
+  buildNewEntryYaml,
+  entryPath,
+  firmwareFilterGlow,
+  firmwareFilterLabel,
+  firmwareFilterParam,
+  firmwareFromParam,
+  githubBootReportIssueUrl,
+  githubChangeEntryIssueUrl,
+  githubEditEntryUrl,
+  githubNewEntryIssueUrl,
+  githubNewEntryUrl,
+  hostnameOf,
+  humanizeRepoName,
+  initials,
+  installLabel,
+  matchesFirmwareFilter,
+  parseGithubRepoUrl,
+  parseProjectUrl,
+  priceBadge,
+  priceFact,
+  runsOnLabel,
+  sectionExplainer,
+  sectionFromParam,
+  sectionGlow,
+  sectionLabel,
+  sectionSingular,
+  sectionSingularLabel,
+  sectionTint,
+  sectionYamlFile,
+  slugifyRepoName,
+  sourceFact,
+  websiteDuplicatesGithubRepo,
+} from "../src/lib/categories.js";
 
-assert.equal(firmwareFilterLabel('1.4'), '1.4');
-assert.equal(firmwareFilterLabel('mystery'), 'mystery');
-assert.equal(firmwareFilterParam('1.4'), '1-4');
-assert.equal(firmwareFilterParam('mystery'), 'mystery');
-assert.equal(firmwareFilterGlow('1.4'), '#2EE65A');
-assert.equal(firmwareFilterGlow('mystery'), '#FF8A1E');
+assert.equal(firmwareFilterLabel("1.4"), "1.4");
+assert.equal(firmwareFilterLabel("mystery"), "mystery");
+assert.equal(firmwareFilterParam("1.4"), "1-4");
+assert.equal(firmwareFilterParam("mystery"), "mystery");
+assert.equal(firmwareFilterGlow("1.4"), "#2EE65A");
+assert.equal(firmwareFilterGlow("mystery"), "#FF8A1E");
 
-assert.equal(matchesFirmwareFilter({ firmware_lines: ['1.4'] }, ''), true);
-assert.equal(matchesFirmwareFilter({ firmware_lines: [] }, 'none'), true);
-assert.equal(matchesFirmwareFilter({ firmware_lines: ['1.4'] }, 'none'), false);
-assert.equal(matchesFirmwareFilter({ firmware_lines: ['1.4'] }, '1.4'), true);
-assert.equal(matchesFirmwareFilter({ firmware_lines: ['1.4'] }, '1.3'), false);
-assert.equal(matchesFirmwareFilter({}, 'none'), true);
-assert.equal(matchesFirmwareFilter(null, '1.4'), false);
+assert.equal(matchesFirmwareFilter({ firmware_lines: ["1.4"] }, ""), true);
+assert.equal(matchesFirmwareFilter({ firmware_lines: [] }, "none"), true);
+assert.equal(matchesFirmwareFilter({ firmware_lines: ["1.4"] }, "none"), false);
+assert.equal(matchesFirmwareFilter({ firmware_lines: ["1.4"] }, "1.4"), true);
+assert.equal(matchesFirmwareFilter({ firmware_lines: ["1.4"] }, "1.3"), false);
+assert.equal(matchesFirmwareFilter({}, "none"), true);
+assert.equal(matchesFirmwareFilter(null, "1.4"), false);
 
-assert.equal(firmwareFromParam(null), '');
-assert.equal(firmwareFromParam(''), '');
-assert.equal(firmwareFromParam('1-4'), '1.4');
-assert.equal(firmwareFromParam('1.4'), '1.4');
-assert.equal(firmwareFromParam('1-3'), '1.3');
-assert.equal(firmwareFromParam(' 1.3 '), '1.3');
-assert.equal(firmwareFromParam('none'), 'none');
-assert.equal(firmwareFromParam('NOT-STATED'), 'none');
-assert.equal(firmwareFromParam('nope'), '');
+assert.equal(firmwareFromParam(null), "");
+assert.equal(firmwareFromParam(""), "");
+assert.equal(firmwareFromParam("1-4"), "1.4");
+assert.equal(firmwareFromParam("1.4"), "1.4");
+assert.equal(firmwareFromParam("1-3"), "1.3");
+assert.equal(firmwareFromParam(" 1.3 "), "1.3");
+assert.equal(firmwareFromParam("none"), "none");
+assert.equal(firmwareFromParam("NOT-STATED"), "none");
+assert.equal(firmwareFromParam("nope"), "");
 
-assert.equal(sectionYamlFile('mods'), 'mod.yaml');
-assert.equal(sectionYamlFile('unknown-sec'), 'unknown-sec.yaml');
+assert.equal(sectionYamlFile("mods"), "mod.yaml");
+assert.equal(sectionYamlFile("unknown-sec"), "unknown-sec.yaml");
 
 assert.equal(
-	githubEditEntryUrl({ id: 'dfos', section: 'apps' }),
-	'https://github.com/2wenty2wo/samplemods/edit/main/data/apps/dfos/app.yaml'
+  githubEditEntryUrl({ id: "dfos", section: "apps" }),
+  "https://github.com/2wenty2wo/samplemods/edit/main/data/apps/dfos/app.yaml",
 );
 
-const newUrl = githubNewEntryUrl('mods');
+const newUrl = githubNewEntryUrl("mods");
 assert.match(newUrl, /\/new\/main\/data\/mods\?/);
 assert.match(newUrl, /filename=your-id%2Fmod\.yaml/);
 assert.match(newUrl, /value=name%3A\+My\+Project/);
-assert.match(githubNewEntryUrl('apps', '  '), /filename=your-id%2Fapp\.yaml/);
-assert.match(githubNewEntryUrl('apps', 'dfos'), /filename=dfos%2Fapp\.yaml/);
+assert.match(githubNewEntryUrl("apps", "  "), /filename=your-id%2Fapp\.yaml/);
+assert.match(githubNewEntryUrl("apps", "dfos"), /filename=dfos%2Fapp\.yaml/);
+
+// Repo URL parsing and pre-filled YAML generation (inline fixtures only).
+assert.deepEqual(
+  parseGithubRepoUrl("https://github.com/example-maker/echo-box"),
+  {
+    owner: "example-maker",
+    repo: "echo-box",
+    id: "echo-box",
+  },
+);
+assert.deepEqual(
+  parseGithubRepoUrl("https://www.github.com/Example/STEP-BOX.git/"),
+  {
+    owner: "Example",
+    repo: "STEP-BOX",
+    id: "step-box",
+  },
+);
+assert.deepEqual(
+  parseGithubRepoUrl("https://github.com/example/my_synth/tree/main/src"),
+  {
+    owner: "example",
+    repo: "my_synth",
+    id: "my-synth",
+  },
+);
+assert.deepEqual(parseGithubRepoUrl("github.com/example/tape-delay/"), {
+  owner: "example",
+  repo: "tape-delay",
+  id: "tape-delay",
+});
+for (const bad of [
+  "",
+  "not a url",
+  "owner/repo",
+  "https://gitlab.com/example/echo-box",
+  "https://github.com/example",
+  "https://github.com/settings/profile",
+  "https://github.com/example/---",
+]) {
+  assert.equal(parseGithubRepoUrl(bad), null, `invalid URL rejected: ${bad}`);
+}
+
+assert.equal(slugifyRepoName("My_Cool.FX"), "my-cool-fx");
+assert.equal(humanizeRepoName("echo-box"), "Echo Box");
+assert.equal(humanizeRepoName("STEP-BOX"), "STEP BOX");
+
+const knobFxYaml = buildNewEntryYaml({
+  owner: "example-maker",
+  repo: "echo-box",
+  section: "knob-fx",
+});
+assert.match(knobFxYaml, /^name: Echo Box$/m);
+assert.match(
+  knobFxYaml,
+  /^description: # required: one sentence on what it does$/m,
+);
+assert.match(knobFxYaml, /^repo: example-maker\/echo-box$/m);
+assert.match(knobFxYaml, /^author: example-maker$/m);
+assert.match(knobFxYaml, /^install: sd-card$/m);
+assert.match(knobFxYaml, /^firmware: 1\.4\.0\+$/m);
+assert.match(knobFxYaml, /^runs_on: \[device\]$/m);
+assert.match(knobFxYaml, /^audience: \[musician\]$/m);
+
+// Non-GitHub http(s) project URLs (inline fixtures only).
+assert.deepEqual(parseProjectUrl("https://github.com/example-maker/echo-box"), {
+  kind: "github",
+  owner: "example-maker",
+  repo: "echo-box",
+  id: "echo-box",
+  name: "Echo Box",
+});
+assert.deepEqual(parseProjectUrl("https://itch.io/foo"), {
+  kind: "website",
+  website: "https://itch.io/foo",
+  id: "foo",
+  name: "Foo",
+});
+assert.deepEqual(parseProjectUrl("https://gumroad.com/l/bar"), {
+  kind: "website",
+  website: "https://gumroad.com/l/bar",
+  id: "bar",
+  name: "Bar",
+});
+assert.deepEqual(parseProjectUrl("https://patreon.com/posts/baz-123"), {
+  kind: "website",
+  website: "https://patreon.com/posts/baz-123",
+  id: "baz",
+  name: "Baz",
+});
+assert.deepEqual(parseProjectUrl("https://www.example-synth.com/"), {
+  kind: "website",
+  website: "https://www.example-synth.com/",
+  id: "example-synth",
+  name: "Example Synth",
+});
+assert.deepEqual(parseProjectUrl("https://www.cool-tool.co.uk/index.html"), {
+  kind: "website",
+  website: "https://www.cool-tool.co.uk/index.html",
+  id: "cool-tool",
+  name: "Cool Tool",
+});
+for (const bad of [
+  "",
+  "not a url",
+  "owner/repo",
+  "ftp://example.com/foo",
+  "https://localhost/foo",
+  "https://github.com/only-owner",
+  "https://github.com/settings/profile",
+]) {
+  assert.equal(
+    parseProjectUrl(bad),
+    null,
+    `invalid project URL rejected: ${bad}`,
+  );
+}
+
+const websiteParsed = parseProjectUrl("https://example.itch.io/tape-fx");
+const websiteYaml = buildNewEntryYaml({ ...websiteParsed, section: "knob-fx" });
+assert.match(websiteYaml, /^name: Tape Fx$/m);
+assert.match(
+  websiteYaml,
+  /^description: # required: one sentence on what it does$/m,
+);
+assert.match(websiteYaml, /^website: https:\/\/example\.itch\.io\/tape-fx$/m);
+assert.match(
+  websiteYaml,
+  /^# repo: owner\/name\s+# add if there's a GitHub repo$/m,
+);
+assert.doesNotMatch(websiteYaml, /^repo:/m);
+assert.match(websiteYaml, /^author: your-name$/m);
+assert.match(websiteYaml, /^firmware: 1\.4\.0\+$/m);
+
+const guideYaml = buildNewEntryYaml({
+  owner: "example-maker",
+  repo: "field-manual",
+  section: "guides",
+});
+assert.match(guideYaml, /^install: none$/m);
+assert.match(guideYaml, /^runs_on: \[docs\]$/m);
+assert.match(guideYaml, /^audience: \[curious\]$/m);
+assert.doesNotMatch(guideYaml, /^firmware:/m);
+
+const devYaml = buildNewEntryYaml({
+  owner: "example-maker",
+  repo: "sample-sdk",
+  section: "dev",
+});
+assert.match(devYaml, /^audience: \[developer\]$/m);
+
+const gamesYaml = buildNewEntryYaml({
+  owner: "example-maker",
+  repo: "pad-runner",
+  section: "games",
+});
+assert.match(gamesYaml, /^audience: \[player, musician\]$/m);
+
+const pluginYaml = buildNewEntryYaml({
+  owner: "example-maker",
+  repo: "tiny-synth",
+  section: "plugins",
+});
+assert.match(pluginYaml, /^# hosts:/m);
+
+const customNewUrl = new URL(
+  githubNewEntryUrl("knob-fx", "echo-box", knobFxYaml),
+);
+assert.equal(
+  customNewUrl.origin + customNewUrl.pathname,
+  "https://github.com/2wenty2wo/samplemods/new/main/data/knob-fx",
+);
+assert.equal(
+  customNewUrl.searchParams.get("filename"),
+  "echo-box/knob-fx.yaml",
+);
+assert.equal(customNewUrl.searchParams.get("value"), knobFxYaml);
 
 assert.equal(
-	githubChangeEntryIssueUrl(),
-	'https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml'
+  githubChangeEntryIssueUrl(),
+  "https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml",
 );
 assert.match(
-	githubChangeEntryIssueUrl('https://samplemods.com/app/dfos/'),
-	/entry=https%3A%2F%2Fsamplemods\.com%2Fapp%2Fdfos%2F/
+  githubChangeEntryIssueUrl("https://samplemods.com/app/dfos/"),
+  /entry=https%3A%2F%2Fsamplemods\.com%2Fapp%2Fdfos%2F/,
 );
 assert.equal(
-	githubNewEntryIssueUrl(),
-	'https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml'
+  githubNewEntryIssueUrl(),
+  "https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml",
 );
 
-const bootReportUrl = new URL(githubBootReportIssueUrl('https://samplemods.com/app/dfos/'));
-assert.equal(bootReportUrl.origin + bootReportUrl.pathname, 'https://github.com/2wenty2wo/samplemods/issues/new');
-assert.equal(bootReportUrl.searchParams.get('template'), 'boot-report.yml');
-assert.equal(bootReportUrl.searchParams.get('entry'), 'https://samplemods.com/app/dfos/');
-assert.equal(bootReportUrl.searchParams.has('launcher'), false);
-const encodedReportUrl = new URL(githubBootReportIssueUrl('project & test?'));
-assert.equal(encodedReportUrl.searchParams.get('entry'), 'project & test?');
+const bootReportUrl = new URL(
+  githubBootReportIssueUrl("https://samplemods.com/app/dfos/"),
+);
+assert.equal(
+  bootReportUrl.origin + bootReportUrl.pathname,
+  "https://github.com/2wenty2wo/samplemods/issues/new",
+);
+assert.equal(bootReportUrl.searchParams.get("template"), "boot-report.yml");
+assert.equal(
+  bootReportUrl.searchParams.get("entry"),
+  "https://samplemods.com/app/dfos/",
+);
+assert.equal(bootReportUrl.searchParams.has("launcher"), false);
+const encodedReportUrl = new URL(githubBootReportIssueUrl("project & test?"));
+assert.equal(encodedReportUrl.searchParams.get("entry"), "project & test?");
 
-assert.deepEqual(BOOTABLE_SECTIONS, ['mods', 'apps', 'games']);
-assert.equal(bootReportEligible({ install: 'sd-card', section: 'apps' }), true);
-assert.equal(bootReportEligible({ install: 'sd-card', section: 'mods' }), true);
-assert.equal(bootReportEligible({ install: 'sd-card', section: 'games' }), true);
-assert.equal(bootReportEligible({ install: 'sd-card', section: 'plugins' }), false);
-assert.equal(bootReportEligible({ install: 'sd-card', section: 'knob-fx' }), false);
-assert.equal(bootReportEligible({ install: 'sd-card', section: 'guides' }), false);
-assert.equal(bootReportEligible({ install: 'sd-card', section: 'dev' }), false);
-assert.equal(bootReportEligible({ install: 'sd-card', section: 'tools' }), false);
-assert.equal(bootReportEligible({ install: 'desktop', section: 'apps' }), false);
+assert.deepEqual(BOOTABLE_SECTIONS, ["mods", "apps", "games"]);
+assert.equal(bootReportEligible({ install: "sd-card", section: "apps" }), true);
+assert.equal(bootReportEligible({ install: "sd-card", section: "mods" }), true);
+assert.equal(
+  bootReportEligible({ install: "sd-card", section: "games" }),
+  true,
+);
+assert.equal(
+  bootReportEligible({ install: "sd-card", section: "plugins" }),
+  false,
+);
+assert.equal(
+  bootReportEligible({ install: "sd-card", section: "knob-fx" }),
+  false,
+);
+assert.equal(
+  bootReportEligible({ install: "sd-card", section: "guides" }),
+  false,
+);
+assert.equal(bootReportEligible({ install: "sd-card", section: "dev" }), false);
+assert.equal(
+  bootReportEligible({ install: "sd-card", section: "tools" }),
+  false,
+);
+assert.equal(
+  bootReportEligible({ install: "desktop", section: "apps" }),
+  false,
+);
 assert.equal(bootReportEligible(null), false);
 
 assert.equal(
-	websiteDuplicatesGithubRepo('https://github.com/Owner/proj/releases/latest', 'Owner/proj'),
-	true
+  websiteDuplicatesGithubRepo(
+    "https://github.com/Owner/proj/releases/latest",
+    "Owner/proj",
+  ),
+  true,
 );
 assert.equal(
-	websiteDuplicatesGithubRepo('https://www.github.com/Owner/proj', 'owner/PROJ'),
-	true
+  websiteDuplicatesGithubRepo(
+    "https://www.github.com/Owner/proj",
+    "owner/PROJ",
+  ),
+  true,
 );
-assert.equal(websiteDuplicatesGithubRepo('https://getdfos.com/', 'Owner/proj'), false);
-assert.equal(websiteDuplicatesGithubRepo('https://github.com/Other/proj', 'Owner/proj'), false);
-assert.equal(websiteDuplicatesGithubRepo(null, 'Owner/proj'), false);
+assert.equal(
+  websiteDuplicatesGithubRepo("https://getdfos.com/", "Owner/proj"),
+  false,
+);
+assert.equal(
+  websiteDuplicatesGithubRepo("https://github.com/Other/proj", "Owner/proj"),
+  false,
+);
+assert.equal(websiteDuplicatesGithubRepo(null, "Owner/proj"), false);
 
-assert.equal(sectionLabel('mods'), 'Mods');
-assert.equal(sectionLabel('unknown'), 'unknown');
-assert.equal(sectionSingular('apps'), 'app');
-assert.equal(sectionSingular('unknown'), 'unknown');
-assert.equal(sectionSingularLabel('guides'), 'GUIDE');
-assert.equal(sectionSingularLabel('weird'), 'WEIRD');
-assert.match(sectionExplainer('plugins'), /Melodee/);
-assert.equal(sectionExplainer('unknown'), '');
-assert.equal(sectionGlow('tools'), '#B07CFF');
-assert.equal(sectionGlow('unknown'), '#FF9E2C');
-assert.equal(sectionTint('dev'), '#98CEE8');
-assert.equal(sectionTint('unknown'), '#BEBBB6');
+assert.equal(sectionLabel("mods"), "Mods");
+assert.equal(sectionLabel("unknown"), "unknown");
+assert.equal(sectionSingular("apps"), "app");
+assert.equal(sectionSingular("unknown"), "unknown");
+assert.equal(sectionSingularLabel("guides"), "GUIDE");
+assert.equal(sectionSingularLabel("weird"), "WEIRD");
+assert.match(sectionExplainer("plugins"), /Melodee/);
+assert.equal(sectionExplainer("unknown"), "");
+assert.equal(sectionGlow("tools"), "#B07CFF");
+assert.equal(sectionGlow("unknown"), "#FF9E2C");
+assert.equal(sectionTint("dev"), "#98CEE8");
+assert.equal(sectionTint("unknown"), "#BEBBB6");
 
-assert.equal(sectionFromParam(null), '');
-assert.equal(sectionFromParam('Mods'), 'mods');
-assert.equal(sectionFromParam('app'), 'apps');
-assert.equal(sectionFromParam('knob-fx'), 'knob-fx');
-assert.equal(sectionFromParam('developers'), 'dev');
-assert.equal(sectionFromParam('developer'), 'dev');
-assert.equal(sectionFromParam('nope'), '');
+assert.equal(sectionFromParam(null), "");
+assert.equal(sectionFromParam("Mods"), "mods");
+assert.equal(sectionFromParam("app"), "apps");
+assert.equal(sectionFromParam("knob-fx"), "knob-fx");
+assert.equal(sectionFromParam("developers"), "dev");
+assert.equal(sectionFromParam("developer"), "dev");
+assert.equal(sectionFromParam("nope"), "");
 
-assert.equal(entryPath({ id: 'mp-doom', section: 'games' }), '/game/mp-doom/');
+assert.equal(entryPath({ id: "mp-doom", section: "games" }), "/game/mp-doom/");
 
 assert.equal(installLabel(null), null);
-assert.equal(installLabel('none'), null);
-assert.equal(installLabel('sd-card'), 'SD card');
-assert.equal(installLabel('custom'), 'custom');
-assert.equal(runsOnLabel('device'), 'MPC Sample');
-assert.equal(runsOnLabel('tablet'), 'tablet');
-assert.equal(audienceLabel('musician'), 'Musicians');
-assert.equal(audienceLabel('alien'), 'alien');
+assert.equal(installLabel("none"), null);
+assert.equal(installLabel("sd-card"), "SD card");
+assert.equal(installLabel("custom"), "custom");
+assert.equal(runsOnLabel("device"), "MPC Sample");
+assert.equal(runsOnLabel("tablet"), "tablet");
+assert.equal(audienceLabel("musician"), "Musicians");
+assert.equal(audienceLabel("alien"), "alien");
 
 assert.equal(hostnameOf(null), null);
-assert.equal(hostnameOf('https://www.example.com/path'), 'example.com');
-assert.equal(hostnameOf('not a url'), null);
+assert.equal(hostnameOf("https://www.example.com/path"), "example.com");
+assert.equal(hostnameOf("not a url"), null);
 
 assert.equal(priceBadge(null), null);
-assert.equal(priceBadge('free'), null);
-assert.equal(priceBadge('paid'), '$ Paid');
-assert.equal(priceFact(null), 'Free');
-assert.equal(priceFact('free'), 'Free');
-assert.equal(priceFact('paid'), 'Paid');
-assert.equal(priceFact('pay-what-you-want'), 'Pay what you want');
-assert.equal(priceFact('custom-tier'), 'custom-tier');
-assert.equal(priceFact('paid', '€9'), 'Paid · €9');
-assert.equal(sourceFact('closed'), 'Closed source');
-assert.equal(sourceFact('open'), 'Open source');
-assert.equal(sourceFact(null), 'Open source');
+assert.equal(priceBadge("free"), null);
+assert.equal(priceBadge("paid"), "$ Paid");
+assert.equal(priceFact(null), "Free");
+assert.equal(priceFact("free"), "Free");
+assert.equal(priceFact("paid"), "Paid");
+assert.equal(priceFact("pay-what-you-want"), "Pay what you want");
+assert.equal(priceFact("custom-tier"), "custom-tier");
+assert.equal(priceFact("paid", "€9"), "Paid · €9");
+assert.equal(sourceFact("closed"), "Closed source");
+assert.equal(sourceFact("open"), "Open source");
+assert.equal(sourceFact(null), "Open source");
 
-assert.equal(initials('MPC Sample DOOM'), 'DO');
-assert.equal(initials('MPC Beat Train'), 'BT');
-assert.equal(initials('SampQOL'), 'SA');
-assert.equal(initials('X'), 'X');
-assert.equal(initials('MPC'), 'MP');
-assert.equal(initials(''), '?');
+assert.equal(initials("MPC Sample DOOM"), "DO");
+assert.equal(initials("MPC Beat Train"), "BT");
+assert.equal(initials("SampQOL"), "SA");
+assert.equal(initials("X"), "X");
+assert.equal(initials("MPC"), "MP");
+assert.equal(initials(""), "?");
 
 console.log(
-	'Categories checks passed: firmware filters, section helpers, GitHub URLs, boot-report eligibility, website dedupe, labels, price/source facts and initials.'
+  "Categories checks passed: firmware filters, section helpers, GitHub URLs, boot-report eligibility, website dedupe, labels, price/source facts and initials.",
+);
+
+// Numeric / boolean-like names and owners stay YAML strings.
+const numericYaml = buildNewEntryYaml({
+  ...parseProjectUrl("https://github.com/123/808"),
+  section: "mods",
+});
+assert.match(numericYaml, /^name: "808"$/m);
+assert.match(numericYaml, /^author: "123"$/m);
+assert.match(
+  buildNewEntryYaml({
+    ...parseProjectUrl("https://github.com/a/true"),
+    section: "mods",
+  }),
+  /^name: "True"$/m,
 );
