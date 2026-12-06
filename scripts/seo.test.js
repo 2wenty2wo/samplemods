@@ -102,6 +102,12 @@ if (requireBuild || hasFreshBuild) {
 	const detail = fs.readFileSync(path.join(root, 'build', 'mod', 'sampqol-os', 'index.html'), 'utf8');
 	assert.match(detail, /property="og:image"\s+content="https:\/\/samplemods\.com\/[^"]+"/);
 	assert.match(detail, /property="og:title"\s+content="SampQOL OS · Sample Mods"/);
+	for (const id of ['sampqol-os', 'gridzilla']) {
+		const html = fs.readFileSync(path.join(root, 'build', 'mod', id, 'index.html'), 'utf8');
+		const actions = html.match(/<div\b[^>]*class="[^"]*\bhero-actions\b[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+		assert.ok(actions, `${id}: hero-actions container exists`);
+		assert.match(actions[1], /GitHub[\s\S]*Website[\s\S]*Download/, `${id}: hero buttons order GitHub → Website → Download`);
+	}
 	for (const [entryId, shouldShow] of [['sampqol-os', true], ['gridzilla', true], ['sampleboot', false], ['mpselector', false], ['hs-boot', false]]) {
 		const entry = mods.find((mod) => mod.id === entryId);
 		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');
