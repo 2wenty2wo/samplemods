@@ -1,5 +1,6 @@
 <script>
 	import { base } from '$app/paths';
+	import CaretIcon from '$lib/CaretIcon.svelte';
 	import CheckIcon from '$lib/CheckIcon.svelte';
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
@@ -274,6 +275,8 @@
 					{#each group.ids as id, index}
 						{@const rel = byId[id]}
 						{@const row = group.withCompat ? compatRows?.[id] : null}
+						{@const isBootsRow = group.key === 'boots'}
+						{@const hasBootDetails = isBootsRow && Boolean(row?.versions || row?.versions_1_4 || row?.notes)}
 						{@const capped = index >= ROW_CAP}
 						<li class="related-row-item" class:is-capped={capped}>
 							{#if rel}
@@ -301,28 +304,67 @@
 									<div class="related-main">
 										<div class="related-title-row">
 											<span class="related-name">{rel.name}</span>
-											<CategoryChip section={rel.section} class="related-chip" />
+											{#if isBootsRow}
+												<span class="boots-check" title="Boots">
+													<CheckIcon /><span class="visually-hidden">Boots</span>
+												</span>
+											{:else}
+												<CategoryChip section={rel.section} class="related-chip" />
+											{/if}
 										</div>
-										{#if row?.versions}
-											<p class="related-meta">
-												{#if row.checked_by.startsWith('Tested') && !['Not yet', '–'].includes(row.status ?? '')}<CheckIcon />{/if}
-												{#if row.versions_1_4}
-													<span class="compat-pair"
-														><span class="compat-fw">FW 1.3</span> {row.versions}</span
-													>
-													<span class="compat-pair"
-														><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span
-													>
-												{:else}
-													{row.versions}
-												{/if}
-											</p>
-										{/if}
-										{#if row?.notes}
-											<p class="related-note">{row.notes}</p>
+										{#if !isBootsRow}
+											{#if row?.versions}
+												<p class="related-meta">
+													{#if row.checked_by.startsWith('Tested') && !['Not yet', '–'].includes(row.status ?? '')}<CheckIcon />{/if}
+													{#if row.versions_1_4}
+														<span class="compat-pair"
+															><span class="compat-fw">FW 1.3</span> {row.versions}</span
+														>
+														<span class="compat-pair"
+															><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span
+														>
+													{:else}
+														{row.versions}
+													{/if}
+												</p>
+											{/if}
+											{#if row?.notes}
+												<p class="related-note">{row.notes}</p>
+											{/if}
 										{/if}
 									</div>
 								</a>
+								{#if hasBootDetails}
+									<details class="boot-details">
+										<summary class="boot-details-summary">
+											<CaretIcon />
+											<span>Details</span>
+										</summary>
+										<div class="boot-details-body">
+											{#if row?.versions || row?.versions_1_4}
+												<p class="related-meta">
+													{#if row.versions && row.versions_1_4}
+														<span class="compat-pair"
+															><span class="compat-fw">FW 1.3</span> {row.versions}</span
+														>
+														<span class="compat-pair"
+															><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span
+														>
+													{:else if row.versions_1_4}
+														<span class="compat-pair"
+															><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span
+														>
+													{:else}
+														{row.versions}
+													{/if}
+												</p>
+											{/if}
+											{#if row?.notes}
+												<p class="related-note">{row.notes}</p>
+											{/if}
+										</div>
+									</details>
+								{/if}
 							{:else}
 								<div class="related-row related-row-missing">
 									<code>{id}</code>
@@ -508,6 +550,76 @@
 		padding: 0.05rem 0.3rem;
 		border-bottom-width: 2px;
 		line-height: 1.15;
+	}
+
+	.boots-check {
+		display: inline-flex;
+		align-items: center;
+		flex-shrink: 0;
+		color: #2a9a3a;
+		font-size: 0.95rem;
+		line-height: 1;
+	}
+
+	.boots-check :global(.check-icon) {
+		margin-right: 0;
+		vertical-align: middle;
+	}
+
+	.boot-details {
+		border-top: 1px solid rgb(27 28 32 / 0.08);
+		background: color-mix(in srgb, var(--mpc-body-mid) 28%, var(--mpc-body-light));
+	}
+
+	.boot-details-summary {
+		list-style: none;
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.3rem 0.6rem;
+		font-family: var(--font-sans);
+		font-size: 0.66rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.07em;
+		color: var(--mpc-silkscreen-muted);
+		cursor: pointer;
+		user-select: none;
+		transition: color 120ms ease, background 120ms ease;
+	}
+
+	.boot-details-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.boot-details-summary :global(.caret-icon) {
+		width: 0.68rem;
+		height: 0.68rem;
+		flex-shrink: 0;
+		transition: transform 160ms var(--ease-out);
+	}
+
+	.boot-details[open] .boot-details-summary :global(.caret-icon) {
+		transform: rotate(90deg);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.boot-details-summary:hover {
+			color: var(--mpc-pad-text);
+			background: rgb(27 28 32 / 0.04);
+		}
+	}
+
+	.boot-details-body {
+		display: grid;
+		gap: 0.2rem;
+		padding: 0.1rem 0.6rem 0.48rem 1.58rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.boot-details-summary :global(.caret-icon) {
+			transition: none;
+		}
 	}
 
 	.related-meta,

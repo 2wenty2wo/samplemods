@@ -113,8 +113,14 @@ if (requireBuild || hasFreshBuild) {
 			if (entryId === 'gridzilla') {
 				assert.ok(launcherBox[1].includes('No launcher recorded yet.'), 'gridzilla: shows empty-state launcher message');
 			}
+			if (entryId === 'sampqol-os') {
+				assert.match(launcherBox[1], /<details\b[^>]*>[\s\S]*?<summary\b[^>]*>[\s\S]*?Details[\s\S]*?<\/summary>/, 'sampqol-os: renders native <details> toggle for launcher version/notes');
+			}
 		}
 	}
+	const calcHtml = fs.readFileSync(path.join(root, 'build', 'app', 'mpc-calculator', 'index.html'), 'utf8');
+	const calcBox = calcHtml.match(/<section\b[^>]*data-group="boots"[^>]*>([\s\S]*?)<\/section>/);
+	assert.ok(calcBox && !calcBox[1].includes('<details'), 'mpc-calculator: omits <details> toggle when no version/notes exist');
 	for (const entry of mods.filter((mod) => mod.install !== 'sd-card' || isBootLauncher(mod) || ['guides', 'dev'].includes(mod.section))) {
 		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');
 		assert.ok(!html.includes('Did it boot? Tell us'), `${entry.id}: no boot report for non-SD-card, launcher, guide or developer entries`);
