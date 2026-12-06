@@ -55,6 +55,16 @@
 
 	/** @type {HTMLDivElement | undefined} */
 	let sectionRow = $state();
+	/** Which end of the phone's sideways section row is showing, so only the hidden side fades. */
+	let rowEdge = $state('start');
+
+	/** @param {Event} e */
+	function onRowScroll(e) {
+		const g = /** @type {HTMLElement} */ (e.target);
+		if (!g.classList?.contains('section-filter-group')) return;
+		const max = g.scrollWidth - g.clientWidth;
+		rowEdge = g.scrollLeft <= 2 ? 'start' : g.scrollLeft >= max - 2 ? 'end' : 'mid';
+	}
 	// Phones scroll the section buttons sideways; keep the chosen one in view (e.g. after ?section=games).
 	$effect(() => {
 		section;
@@ -157,7 +167,7 @@
 			</div>
 		</div>
 
-		<div class="section-row" bind:this={sectionRow}>
+		<div class="section-row" bind:this={sectionRow} data-edge={rowEdge} onscrollcapture={onRowScroll}>
 			<SectionFilterButtons
 				sections={SECTIONS}
 				selected={section}
@@ -600,6 +610,16 @@
 			margin: -3px -3px -7px;
 			-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
 			mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+		}
+
+		.section-row[data-edge='mid'] :global(.section-filter-group.is-grid) {
+			-webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+			mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+		}
+
+		.section-row[data-edge='end'] :global(.section-filter-group.is-grid) {
+			-webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem);
+			mask-image: linear-gradient(to right, transparent, #000 1.5rem);
 		}
 
 		.filter-bar .deck-top-row :global(.section-filter-group.is-grid::-webkit-scrollbar) {
