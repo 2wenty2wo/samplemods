@@ -1,0 +1,17 @@
+name: Rodent Drive
+description: >-
+  Op-amp distortion modelled stage by stage, with switchable clipping diodes and extra controls for beat-making (Mix, Tight, Sub Blend, Gate, Battery). Runs as a Knob FX on the MPC Sample, with Dist, Filter and Volume on the knobs and Mix, Tight and Clip on Shift.
+repo: GreasyCratez/RodentDrive
+author: GreasyCratez
+status: experimental # README: "No test on a 64-bit MPC or on the MPC Sample is recorded."
+tags:
+  - vst
+  - effect
+  - distortion
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Rodent Drive is an effect, so it also runs on the MPC Sample as Knob FX. You need firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
