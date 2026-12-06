@@ -8,10 +8,11 @@ import { readEntries, SECTION_FILES } from './catalog.js';
 import { createCatalogPullRequest, markdownText, repoId } from './check-star-list.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 import {
-	YOUTUBE_CHANNEL_ID,
 	cachedVideos,
 	decodeXmlText,
 	newestFirst,
+	normalizeYoutubeWatch,
+	titleMatches,
 	youtubeFeedUrl,
 	youtubeVideoId,
 	youtubeWatchKey
@@ -211,15 +212,21 @@ export function parseYoutubeFeed(body, contentType, channel) {
 }
 
 /**
- * Cache = everything seen so far: current feed items (their titles win) plus earlier ones that
- * have aged out of the feed's short window. Sorted so an unchanged feed gives identical data.
+ * Cache = only videos whose title matches an active phrase, so unrelated uploads never change
+ * data/watch.json (and never trigger a deploy). Current feed items decide for themselves (a
+ * title that stops matching is removed); earlier matches that aged out of the feed's short
+ * window are kept while they still match. Sorted so an unchanged feed gives identical data.
  * @param {any} previous cached state for the channel
  * @param {Array<{ id: string, title: string, published_at: string | null }>} fetched
+ * @param {string[]} keywords union of the phrases of every project using the channel
  */
-export function mergeYoutubeVideos(previous, fetched) {
-	const byId = new Map(cachedVideos(previous).map((video) => [video.id, video]));
+export function mergeYoutubeVideos(previous, fetched, keywords) {
+	const before = new Map(cachedVideos(previous).map((video) => [video.id, video]));
+	const inFeed = new Set(fetched.map((video) => video.id));
+	const byId = new Map([...before].filter(([id, video]) => !inFeed.has(id) && titleMatches(video.title, keywords)));
 	for (const video of fetched) {
-		byId.set(video.id, { ...video, published_at: video.published_at ?? byId.get(video.id)?.published_at ?? null });
+		if (!titleMatches(video.title, keywords)) continue;
+		byId.set(video.id, { ...video, published_at: video.published_at ?? before.get(video.id)?.published_at ?? null });
 	}
 	return [...byId.values()].sort(newestFirst);
 }
@@ -768,14 +775,18 @@ export async function runWatch(options = {}) {
 	// YouTube channels named by `youtube_watch`: at most one public feed fetch per unique valid
 	// channel, cached under `youtube:<channelId>`. No alerts; a failed or malformed response
 	// keeps the old cache, and an unchanged feed leaves state (and checked_at) untouched.
-	const channels = new Set();
+	/** @type {Map<string, string[]>} channel → union of every project's phrases */
+	const channels = new Map();
 	for (const entry of allEntries) {
-		const channel = entry.record?.youtube_watch?.channel;
-		if (channel === undefined) continue;
-		if (typeof channel === 'string' && YOUTUBE_CHANNEL_ID.test(channel.trim())) channels.add(channel.trim());
-		else console.warn(`${entry.id}: youtube_watch.channel is not a channel ID; skipped`);
+		if (entry.record?.youtube_watch === undefined) continue;
+		try {
+			const rule = normalizeYoutubeWatch(entry.record.youtube_watch, entry.id);
+			channels.set(rule.channel, [...(channels.get(rule.channel) ?? []), ...rule.keywords]);
+		} catch (error) {
+			console.warn(`${error.message}; skipped`);
+		}
 	}
-	for (const channel of channels) {
+	for (const [channel, keywords] of channels) {
 		const key = youtubeWatchKey(channel);
 		const url = youtubeFeedUrl(channel);
 		const previous = state[key] ?? null;
@@ -787,8 +798,11 @@ export async function runWatch(options = {}) {
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
 			const body = await response.text();
 			const fetched = parseYoutubeFeed(body, response.headers.get('content-type') ?? '', channel);
-			const videos = mergeYoutubeVideos(previous, fetched);
-			const unchanged = previous?.url === url && isDeepStrictEqual(previous.videos, videos);
+			const videos = mergeYoutubeVideos(previous, fetched, keywords);
+			// A new channel with no matching video writes nothing, so it cannot cause a deploy.
+			const unchanged = previous
+				? previous.url === url && isDeepStrictEqual(previous.videos, videos)
+				: videos.length === 0;
 			results.push({ id: key, url, kind: 'youtube', videos: videos.length, changed: !unchanged });
 			if (unchanged) {
 				console.log(`${key}: unchanged`);

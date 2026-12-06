@@ -620,22 +620,35 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 		'entries linking outside YouTube are dropped'
 	);
 
-	// Merge keeps aged-out videos and lets the feed's current title win.
+	// Merge caches only active matches: the feed's current title decides for videos still in it,
+	// aged-out matches stay while they match, and everything else is dropped.
 	assert.deepEqual(
 		mergeYoutubeVideos(
-			{ videos: [{ id: v1.id, title: 'Old title', published_at: '2026-12-01T01:00:00.000Z' }] },
-			[{ id: v2.id, title: 'Two', published_at: '2026-12-03T01:00:00.000Z' }, { id: v1.id, title: 'New title', published_at: null }]
+			{ videos: [
+				{ id: v1.id, title: 'Doom old title', published_at: '2026-12-01T01:00:00.000Z' },
+				{ id: 'iiiiiiiiii9', title: 'Doom aged out', published_at: '2026-11-01T00:00:00.000Z' },
+				{ id: 'jjjjjjjjjj0', title: 'No longer eligible', published_at: '2026-11-02T00:00:00.000Z' },
+				{ id: v3.id, title: 'Doom retitled later', published_at: '2026-12-02T00:00:00.000Z' }
+			] },
+			[
+				{ id: v2.id, title: 'Doom two', published_at: '2026-12-03T01:00:00.000Z' },
+				{ id: v1.id, title: 'Doom new title', published_at: null },
+				{ id: v3.id, title: 'Now unrelated', published_at: '2026-12-02T00:00:00.000Z' },
+				{ id: v4.id, title: 'Unrelated upload', published_at: '2026-12-07T01:00:00.000Z' }
+			],
+			['doom']
 		),
 		[
-			{ id: v2.id, title: 'Two', published_at: '2026-12-03T01:00:00.000Z' },
-			{ id: v1.id, title: 'New title', published_at: '2026-12-01T01:00:00.000Z' }
+			{ id: v2.id, title: 'Doom two', published_at: '2026-12-03T01:00:00.000Z' },
+			{ id: v1.id, title: 'Doom new title', published_at: '2026-12-01T01:00:00.000Z' },
+			{ id: 'iiiiiiiiii9', title: 'Doom aged out', published_at: '2026-11-01T00:00:00.000Z' }
 		]
 	);
 
-	const rule = (id, channel = CH_A) => ({ id, section: 'tools', record: { name: id, youtube_watch: { channel, keywords: ['MP Selector'] } } });
+	const rule = (id, channel = CH_A, keywords = ['MP Selector']) => ({ id, section: 'tools', record: { name: id, youtube_watch: { channel, keywords } } });
 	const entries = [
 		rule('shares-a-1'),
-		rule('shares-a-2'),
+		rule('shares-a-2', CH_A, ['Doom ported']),
 		rule('other-channel', CH_B),
 		rule('bad-channel', '@fomoPhil'),
 		{ id: 'no-rule', section: 'tools', record: { name: 'No rule' } }
@@ -665,9 +678,9 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 		assert.deepEqual(first.demo, { url: 'https://a.example/feed', fingerprint: 'x' }, 'other watch state is untouched');
 		assert.equal(first[`youtube:${CH_A}`].url, feedUrl(CH_A));
 		assert.equal(first[`youtube:${CH_A}`].checked_at, 'Y1');
-		assert.deepEqual(first[`youtube:${CH_A}`].videos.map((v) => v.id), ['cccccccccc3', 'bbbbbbbbbb2', 'aaaaaaaaaa1'], 'cached newest first');
-		assert.equal(first[`youtube:${CH_A}`].videos[1].title, 'Tom & Jerry\'s "Doom ported" demo');
-		assert.deepEqual(Object.keys(first).sort(), ['demo', `youtube:${CH_A}`, `youtube:${CH_B}`].sort());
+		assert.deepEqual(first[`youtube:${CH_A}`].videos.map((v) => v.id), ['bbbbbbbbbb2', 'aaaaaaaaaa1'], 'only matches of any project on the channel are cached, newest first (the unrelated upload is not)');
+		assert.equal(first[`youtube:${CH_A}`].videos[0].title, 'Tom & Jerry\'s "Doom ported" demo');
+		assert.deepEqual(Object.keys(first).sort(), ['demo', `youtube:${CH_A}`].sort(), 'a channel with no matching video writes no cache');
 		const baseline = fs.readFileSync(ytState, 'utf8');
 
 		// Unchanged feed: no rewrite, no timestamp churn.
@@ -693,8 +706,20 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 		// A new upload; v1 has aged out of the feed's window but stays cached.
 		await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([v4, v3, v2]) }), token: 't', repository: 'o/r', now: () => 'Y4' });
 		const aged = JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`];
-		assert.deepEqual(aged.videos.map((v) => v.id), ['dddddddddd4', 'cccccccccc3', 'bbbbbbbbbb2', 'aaaaaaaaaa1'], 'aged-out videos persist');
+		assert.deepEqual(aged.videos.map((v) => v.id), ['dddddddddd4', 'bbbbbbbbbb2', 'aaaaaaaaaa1'], 'aged-out matches persist');
 		assert.equal(aged.checked_at, 'Y4');
+
+		// An unrelated upload on its own leaves state byte-identical, so the workflow commits and deploys nothing.
+		const agedBytes = fs.readFileSync(ytState, 'utf8');
+		const v5 = { id: 'eeeeeeeeee5', title: 'Brand new unrelated video', published: '2026-12-08T01:00:00+00:00' };
+		await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([v5, v4, v3, v2]) }), token: 't', repository: 'o/r', now: () => 'Y4b' });
+		assert.equal(fs.readFileSync(ytState, 'utf8'), agedBytes, 'an unrelated upload must not change state');
+
+		// A cached video whose feed title no longer matches is removed.
+		await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([v5, v4, v3, { ...v2, title: 'Tom retitled, off topic' }]) }), token: 't', repository: 'o/r', now: () => 'Y4c' });
+		const retitled = JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`];
+		assert.deepEqual(retitled.videos.map((v) => v.id), ['dddddddddd4', 'aaaaaaaaaa1'], 'a video that stops matching is removed from the cache');
+		assert.equal(retitled.checked_at, 'Y4c');
 
 		// Dry run reports but never writes.
 		const afterAged = fs.readFileSync(ytState, 'utf8');
@@ -704,7 +729,7 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 		// A corrupt cache is replaced by a clean one from the next good response.
 		fs.writeFileSync(ytState, serializeState({ [`youtube:${CH_A}`]: { url: feedUrl(CH_A), videos: [null, { id: 'bad id', title: 'x' }] } }));
 		await runWatch({ entries: [rule('only')], statePath: ytState, fetchImpl: ytFetch(), token: null, repository: null, now: () => 'Y6' });
-		assert.deepEqual(JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`].videos.map((v) => v.id), ['cccccccccc3', 'bbbbbbbbbb2', 'aaaaaaaaaa1']);
+		assert.deepEqual(JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`].videos.map((v) => v.id), ['aaaaaaaaaa1']);
 
 		// No youtube_watch rules anywhere: nothing is fetched and state is left alone.
 		fetched.length = 0;
