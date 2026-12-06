@@ -3,7 +3,7 @@ description: >-
   Data-loss effect with spectral loss, dropped and repeated packets, and a real Opus codec stage, with 13 programs. Runs as a Knob FX on the MPC Sample, with Loss on knob 1 and Speed on Shift.
 repo: GreasyCratez/TheLostHertz
 author: GreasyCratez
-status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
+status: experimental # README: "This was not tested on an MPC Sample."
 tags:
   - vst
   - effect
