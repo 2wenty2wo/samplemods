@@ -288,6 +288,7 @@
 					{latestReleaseUrl}
 					{updatedDate}
 					{formatUpdated}
+					{editOnGithubUrl}
 				/>
 				<RelatedEntries {mod} {byId} {compatibleIds} {launcherIds} {bootReportUrl} compatRows={mod.compat_rows} compatMeta={data.compatMeta} />
 			</aside>
