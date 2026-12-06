@@ -252,8 +252,12 @@ import { base } from '$app/paths';
 		display: none;
 	}
 
+	/* On the light pad the chip is a recessed LED window, not a floating label over a screenshot. */
 	.is-row .fw-chip-row {
 		display: inline-flex;
+		align-self: center;
+		backdrop-filter: none;
+		box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
 	}
 
 	.is-row .card-badges {
