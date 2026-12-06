@@ -171,4 +171,26 @@ assert.deepEqual(
 );
 assert.deepEqual(mergeVideos([], []), []);
 
+// Duplicate IDs never reach the page (it keys its list by video ID).
+const dupCache = {
+	videos: [
+		{ id: 'aaaaaaaaaa1', title: 'MP Selector first listing', published_at: '2026-12-02T00:00:00.000Z' },
+		{ id: 'aaaaaaaaaa1', title: 'MP Selector second listing', published_at: '2026-12-01T00:00:00.000Z' },
+		{ id: 'cccccccccc3', title: 'MP Selector other', published_at: '2026-12-03T00:00:00.000Z' }
+	]
+};
+assert.deepEqual(cachedVideos(dupCache).map((v) => v.id), ['aaaaaaaaaa1', 'cccccccccc3'], 'cache duplicates collapse to the first listing');
+assert.deepEqual(
+	matchingVideos({ keywords: ['MP Selector'] }, dupCache),
+	[{ id: 'cccccccccc3', title: 'MP Selector other' }, { id: 'aaaaaaaaaa1', title: 'MP Selector first listing' }]
+);
+assert.deepEqual(
+	mergeVideos(
+		[{ id: 'zzzzzzzzzz9', title: 'Manual' }],
+		[{ id: 'aaaaaaaaaa1', title: 'A' }, { id: 'aaaaaaaaaa1', title: 'A again' }, { id: 'zzzzzzzzzz9', title: 'Z again' }]
+	),
+	[{ id: 'zzzzzzzzzz9', title: 'Manual' }, { id: 'aaaaaaaaaa1', title: 'A' }],
+	'duplicates inside the automatic list and against manual videos are dropped'
+);
+
 console.log('youtube.test.js passed');

@@ -158,8 +158,10 @@ export function newestFirst(a, b) {
  */
 export function cachedVideos(cache) {
 	if (!Array.isArray(cache?.videos)) return [];
+	const seen = new Set();
 	return cache.videos
 		.filter((v) => v && typeof v.id === 'string' && VIDEO_ID.test(v.id) && typeof v.title === 'string' && v.title.trim())
+		.filter((v) => !seen.has(v.id) && seen.add(v.id)) // first listing wins; IDs are unique downstream
 		.map((v) => ({ id: v.id, title: v.title.trim(), published_at: typeof v.published_at === 'string' ? v.published_at : null }));
 }
 
@@ -179,5 +181,5 @@ export function matchingVideos(rule, cache) {
 /** Manual videos first, in their order and with their titles; automatic ones are appended unless already listed. */
 export function mergeVideos(manual, automatic) {
 	const ids = new Set(manual.map((video) => video.id));
-	return [...manual, ...automatic.filter((video) => !ids.has(video.id))];
+	return [...manual, ...automatic.filter((video) => !ids.has(video.id) && ids.add(video.id))];
 }
