@@ -1,5 +1,6 @@
 <script>
-import { base } from '$app/paths';
+	import { base } from '$app/paths';
+	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import InstallIcon from '$lib/InstallIcon.svelte';
 	import { entryPath, priceFact, sourceFact } from '$lib/categories.js';
 	import { formatFirmwareLines } from '$lib/firmware.js';
@@ -13,7 +14,8 @@ import { base } from '$app/paths';
 	 *   latestRelease: any,
 	 *   latestReleaseUrl: string | null,
 	 *   updatedDate: string | null,
-	 *   formatUpdated: (value: string | number | null | undefined) => string | null
+	 *   formatUpdated: (value: string | number | null | undefined) => string | null,
+	 *   editOnGithubUrl?: string
 	 * }} */
 	let {
 		mod,
@@ -24,7 +26,8 @@ import { base } from '$app/paths';
 		latestRelease,
 		latestReleaseUrl,
 		updatedDate,
-		formatUpdated
+		formatUpdated,
+		editOnGithubUrl = ''
 	} = $props();
 	const fwLinesLabel = $derived(formatFirmwareLines(mod.firmware_lines));
 	const fwExactBuilds = $derived(
@@ -131,6 +134,17 @@ import { base } from '$app/paths';
 			</dd>
 		{/if}
 	</dl>
+	{#if editOnGithubUrl && editOnGithubUrl !== '#'}
+		<a
+			class="quick-facts-edit"
+			href={editOnGithubUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<span>Made this?</span>
+			<span class="quick-facts-edit-cta">Edit this page&nbsp;<ExternalIcon /></span>
+		</a>
+	{/if}
 </section>
 
 <style>
@@ -214,5 +228,40 @@ import { base } from '$app/paths';
 .release-date {
 		color: var(--mpc-screen-text);
 		opacity: 0.75;
+	}
+
+.quick-facts-edit {
+		justify-self: start;
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3em;
+		margin-top: -0.25rem;
+		min-block-size: var(--target-size);
+		font-family: var(--font-sans);
+		font-size: 0.76rem;
+		line-height: 1.35;
+		color: var(--mpc-silkscreen-muted);
+		text-decoration: none;
+		transition: color 120ms ease;
+	}
+
+.quick-facts-edit-cta {
+		font-weight: 700;
+		color: var(--mpc-pad-text);
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+		text-decoration-color: rgb(27 28 32 / 0.35);
+		transition: text-decoration-color 120ms ease;
+	}
+
+.quick-facts-edit:hover,
+.quick-facts-edit:focus-visible {
+		color: var(--mpc-pad-text);
+	}
+
+.quick-facts-edit:hover .quick-facts-edit-cta,
+.quick-facts-edit:focus-visible .quick-facts-edit-cta {
+		text-decoration-color: currentColor;
 	}
 </style>
