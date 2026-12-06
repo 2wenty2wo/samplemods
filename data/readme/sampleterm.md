@@ -1,0 +1,61 @@
+<div align="center">
+
+<img src="docs/assets/sampleterm-banner.webp" alt="SampleTERM by OSCILLUNE — pixel-art terminal and pad sampler" width="520">
+
+# SampleTERM
+
+**A Linux terminal on the AKAI MPC Sample. Type with the pads.**
+
+`BASH AS ROOT` · `PAD KEYBOARD` · `37 COMMAND PRESETS` · `SD EXPORTS`
+
+**Current build: [v0.1.12](https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12)** · **Firmware 1.4.0.8** · Official Developer Mode
+
+[User manual](docs/USER-MANUAL.md) · [Project site](https://oscillune.github.io/SampleTERM/) · [SD-card ZIP](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SampleTERM-v0.1.12.zip)
+
+[Install](#installation) · [Interface](#interface) · [Controls](#controls) · [Download](#download)
+
+</div>
+
+---
+
+## ⚠️ Root access — use at your own risk
+
+SampleTERM opens a real **root shell**. Commands you run can change files on the MPC. Back up your SD card, projects and samples first. The mod itself runs from RAM and writes logs or screenshots to SD only when you request an export. It does not flash firmware.
+
+## What it is
+
+SampleTERM is an unofficial OSCILLUNE mod. Use the pads and DATA encoder to run interactive Bash on the sampler’s own LCD, with no external keyboard required.
+
+## Installation
+
+On **1.4.0.8**, use the official Developer Mode loader and a backed-up SD card. Move the previous active autorun aside before copying the contents of the SampleTERM ZIP. Start with the [installation and rollback instructions](docs/USER-MANUAL.md#install-launch-exit).
+
+Firmware **1.3.0.12** is not supported. The v0.1.12 package passed emulator QA and an owner-reported physical test on 1.4.0.8. Physical USB keyboard operation has not been established.
+
+## Interface
+
+<div align="center">
+
+<img src="docs/assets/hero-session.png" alt="SampleTERM v0.1.12 running a real Bash session on the MPC Sample emulator LCD, showing command output" width="640">
+
+<em>SampleTERM v0.1.12 · actual 320 × 240 QA LCD capture</em>
+
+</div>
+
+## Controls
+
+| Control | What it does |
+|---|---|
+| Pads / PAD BANK | Type letters, numbers and symbols across three banks |
+| SAMPLE / DATA / PLAY | Browse 37 presets, insert without Enter, then run when ready |
+| Fader / K1 / TAP TEMPO | Scroll through output, resize the font and change the screen theme |
+| B1 / B2 / B3 | Help, version info and the power menu |
+| SHIFT+B1 / SHIFT+B2 | Export terminal text or a JPEG to SD on demand |
+
+[Full control map and gallery](docs/USER-MANUAL.md)
+
+## Download
+
+[SD-card ZIP, source archives and SHA-256](docs/DOWNLOADS.md) · [Release notes](https://github.com/OSCILLUNE/SampleTERM/releases)
+
+[Contributor orientation](BOARDING.md) · [GPL-3.0-or-later](LICENSE) · [Third-party notices](docs/THIRD-PARTY.md) · [ArpeggiGator](https://github.com/OSCILLUNE/ArpeggiGator)

@@ -986,6 +986,33 @@
     ],
     "archived": false
   },
+  "OSCILLUNE/SampleTERM": {
+    "full_name": "OSCILLUNE/SampleTERM",
+    "database_id": 1486191679,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-06T20:51:13Z",
+    "last_commit_at": "2026-12-06T20:51:11Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "GPL-3.0",
+    "description": "A Linux terminal for AKAI MPC Sample. Type with the pads.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [
+      {
+        "tag": "v0.1.12",
+        "name": "SampleTERM v0.1.12 — preview",
+        "prerelease": true,
+        "published_at": "2026-12-06T21:37:18Z",
+        "html_url": "https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12",
+        "body": "First GPL-3.0-or-later preview built from independent DRM and MIDI implementations.\n\n**Firmware:** AKAI MPC Sample **1.4.0.8** via official Developer Mode. v0.1.12 passed emulator QA; the owner also reported successful operation on one physical MPC Sample after receiving the exact same SD package. The hardware test was not an exhaustive compatibility check. Firmware 1.3.0.12 did not load in QA and is out of scope.\n\nDownload **SampleTERM-v0.1.12.zip** for the SD card. Verify it against SHA256SUMS. The accompanying archives contain the corresponding SampleTERM source and the exact Debian sources for the included Bash and libtinfo components.\n\nThis opens a real root shell. Back up your card, projects and samples. No firmware or factory content is bundled.",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "Phenix2417/mpc-sample-emulator": {
     "full_name": "Phenix2417/mpc-sample-emulator",
     "database_id": 1464821859,
@@ -1347,8 +1374,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-05T22:01:35Z",
-    "last_commit_at": "2026-12-05T22:00:37Z",
+    "pushed_at": "2026-12-06T22:11:58Z",
+    "last_commit_at": "2026-12-06T22:09:48Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -1361,21 +1388,21 @@
     },
     "releases": [
       {
+        "tag": "card-latest",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-06 22:11 UTC)",
+        "prerelease": true,
+        "published_at": "2026-12-06T22:11:59Z",
+        "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
+        "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
+        "truncated": false
+      },
+      {
         "tag": "v0.0.32",
         "name": "Console for the MPC Sample v0.0.32",
         "prerelease": false,
         "published_at": "2026-12-05T22:01:36Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/v0.0.32",
         "body": "## 0.0.32\n\n- New drum machines: CYC (16 pads on the Cyc engines: kick, snare, metal, perc, tone, chord, vintage snare, clap, two pads each) and SNAP (16 pads on Peaks' drum voices). Both have picker pictures.\n- New synths: MODAL (modal engine of Mutable Instruments Elements), RESO (resonator engine of Rings) and CHIPFM (Genesis YM2612 and AdLib OPL3 FM, on ymfm). Mutable code is MIT, ymfm is BSD-3 (see THIRD-PARTY-NOTICES).\n- ENDLESS: its settings (rate, direction, swing, style, hold, gate) are per pattern (older projects give every pattern the old settings). RATE steps slowest to fastest. STYLE stops at OFF and STUTTER instead of looping. PLUS / MINUS change the pads' octave (outside note entry). While entering, the wheel moves a cursor along the line and steps go in at it.\n- ENDLESS KNOB FX: holding a pad makes its setting grow at once, as on the other pages; only its six pads light (pads 4 and 8 stay dark).\n- Headphones: after they were unplugged the built-in speaker could stay silent, and plugging them back in could play both. Console now watches the jack: unplugged turns the speaker switch off and on again, plugged in turns the speaker off (log: console/speaker-fix.txt).\n\n",
-        "truncated": false
-      },
-      {
-        "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-05 22:01 UTC)",
-        "prerelease": true,
-        "published_at": "2026-12-05T22:01:27Z",
-        "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
-        "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
       },
       {
@@ -3332,7 +3359,7 @@
     "database_id": 1477425527,
     "stars": 18,
     "forks": 0,
-    "pushed_at": "2026-11-30T17:50:18Z",
+    "pushed_at": "2026-12-06T21:18:07Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
     "contributors": 1,
     "open_issues": 18,
@@ -3342,6 +3369,15 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [
+      {
+        "tag": "alpha.0.1.0",
+        "name": "MPC SXL alpha.0.1.0",
+        "prerelease": true,
+        "published_at": "2026-12-06T21:18:07Z",
+        "html_url": "https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.1.0",
+        "body": "# MPC SXL alpha.0.1.0\r\n\r\n## What's new since alpha.0.0.5\r\n\r\n- **Boot-menu support:** optional HS Boot or Sample Boot setup alongside SXL installation, with SXL artwork and menu-specific startup paths.\r\n- **Track workflows:** reusable track templates, Plugin-to-Keygroup sampling conversion, Sequence/Track Edit page grids, and editing/navigation fixes.\r\n- **Live Looper:** Selected Track input, a dedicated input page, direct transport controls, project-track switching, and Immediate / Clock sync idle-start timing.\r\n- **Playing and mixing:** shared melodic Pad Perform layouts with per-track session octave, configurable Full Level/metronome defaults, and Slim Mixer Width.\r\n- **Instrument editing:** named graphical page groups for Bassline, Hype and Odyssey; improved AIR Channel Strip output scaling and fine DATA adjustment.\r\n- **Storage and recovery:** progression scanning/migration under `SXL/Progressions`, improved template replacement, autosave and imported-sample recovery.\r\n- **Content:** seven additional Core Sample Lite presets and eight Sonatina Lite presets. Original presets remain available; Lite versions may sound slightly different. **Hype content is unchanged from alpha.0.0.5 and does not need to be reinstalled.**\r\n\r\n## Install or update\r\n\r\n1. Back up your SD card and connect it to your computer.\r\n2. Open [mpcsxl.com](https://mpcsxl.com) in **desktop Chrome or Edge**.\r\n3. Select the SD card's top-level folder.\r\n4. Choose **Automatic Online Install**, select **alpha.0.1.0**, and choose your app/content resources. Or choose **Local Package Install** and add the downloaded `.sxl` / `.sxlc` files.\r\n5. Click **Install** in Step 4. Wait for verification, then safely eject the card and return it to your MPC Sample.\r\n\r\nTo add a boot menu on a card without one, enable **Install a boot menu** in Step 1 and choose your menu, firmware and version. It is applied together with the app when you click Install.\r\n\r\n## Downloads\r\n\r\n| File | Purpose |\r\n| --- | --- |\r\n| `SXL-main-alpha.0.1.0.sxl` | Main SXL app |\r\n| `SXL-main-core-alpha.0.1.0.sxlc` | Core instruments, plugins, presets and notices |\r\n| `SXL-main-sfz-alpha.0.1.0.sxlc` | Sonatina orchestral instruments |\r\n| `SXL-User-Manual-alpha.0.1.0.pdf` | Updated manual and release notes |\r\n| `readme.txt` | Installation, compatibility and recovery instructions |\r\n| `SXL-alpha.0.1.0-Web-Installer.zip` | Bootstrap for online release installs and the existing device-hosted installer |\r\n\r\nKeep `.sxl` and `.sxlc` files intact. App and content updates can be installed independently. Existing unselected libraries are preserved; reinstall Core/SFZ to obtain the new Lite presets. Website users do not need to manually extract the Web Installer ZIP.\r\n\r\n**Hype content is unchanged from alpha.0.0.5. If you already have it installed, no reinstall is required for alpha.0.1.0.** It remains a separate download from Akai, available through the website. NAM capture/profile files are not bundled.\r\n\r\n## Compatibility and feedback\r\n\r\nSupports MPC Sample stock firmware **1.3.0.12, 1.4.0.7 and 1.4.0.8**. Firmware 1.4 requires Developer Mode autorun and device confirmation. Boot menus have their own firmware requirements; Sample Boot is not offered for 1.4.0.7 by this installer.\r\n\r\nUse **Send support logs** on [mpcsxl.com](https://mpcsxl.com) to report problems and optionally include a project file. Referenced audio samples are not automatically collected.\r\n\r\nSXL is not affiliated with or endorsed by inMusic or Akai Professional. MPC and MPC Sample are trademarks of inMusic Brands.\r\n\r\n<!-- sxl-update: {\"schema\":1,\"product\":\"MPC-SXL\",\"variant\":\"main\",\"release\":2026120693,\"asset\":\"SXL-main-alpha.0.1.0.sxl\",\"sha256\":\"387aeb5506c582863b4e7a64799cd645b392001f5f41fb536d64bb9768bcc3a2\"} -->\r\n",
+        "truncated": false
+      },
       {
         "tag": "alpha.0.0.5",
         "name": "MPC SXL — Alpha v0.0.5",
@@ -3466,7 +3502,7 @@
     "pushed_at": "2026-12-06T12:24:44Z",
     "last_commit_at": "2026-12-06T12:23:37Z",
     "contributors": 6,
-    "open_issues": 28,
+    "open_issues": 30,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -3786,8 +3822,8 @@
     "database_id": 1481570529,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-03T02:56:57Z",
-    "last_commit_at": "2026-12-03T02:56:34Z",
+    "pushed_at": "2026-12-06T21:51:55Z",
+    "last_commit_at": "2026-12-06T21:51:27Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -3795,10 +3831,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "surge-xt-1.3.4",
-      "published_at": "2026-12-03T02:56:57Z"
+      "tag": "surge-xt-1.3.4-2",
+      "published_at": "2026-12-06T21:51:56Z"
     },
     "releases": [
+      {
+        "tag": "surge-xt-1.3.4-2",
+        "name": "Surge XT 1.3.4 (build 2)",
+        "prerelease": false,
+        "published_at": "2026-12-06T21:51:56Z",
+        "html_url": "https://github.com/mikefeedback/mpc-simple-plugins/releases/tag/surge-xt-1.3.4-2",
+        "body": "Surge XT 1.3.4 for MPC Simple, build 2.\n\n**Fixed:** Formula Modulator and wavetable-script patches (Tutorials/Formula Modulator and others) failed or crashed MPC Simple. Surge's Lua engine was built for 64-bit ARM without its byte-order setting; build 2 adds it. Surge's own code is unchanged.\n\n**Install:** unzip, then copy the `MPC-Simple` folder to the top level of the MPC Sample's SD card, replacing `MPC-Simple/Plugins/Surge XT.clap`. See `README.txt` in the zip.\n\n- Source: https://github.com/surge-synthesizer/surge (tag `release_xt_1.3.4`). Build settings: [surge-xt/](https://github.com/mikefeedback/mpc-simple-plugins/tree/main/surge-xt)\n- License: GPL-3.0\n- `Surge XT.clap` MD5 `6d05a3fa8cbfadb4ca12c2cb5bd8383f`\n- Zip SHA-256 `944004d6a0b9330994ef8e1867c4c0550fe5c26d6490ba392e5051a158e9f1c8`\n",
+        "truncated": false
+      },
       {
         "tag": "surge-xt-1.3.4",
         "name": "Surge XT 1.3.4 for MPC Simple",
@@ -3888,10 +3933,10 @@
     "database_id": 1383422545,
     "stars": 237,
     "forks": 129,
-    "pushed_at": "2026-12-06T20:26:44Z",
-    "last_commit_at": "2026-12-06T11:37:48Z",
+    "pushed_at": "2026-12-06T22:09:32Z",
+    "last_commit_at": "2026-12-06T22:09:32Z",
     "contributors": 104,
-    "open_issues": 25,
+    "open_issues": 27,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -3936,8 +3981,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-06T12:33:47Z",
-    "last_commit_at": "2026-12-06T12:33:45Z",
+    "pushed_at": "2026-12-06T22:50:50Z",
+    "last_commit_at": "2026-12-06T22:50:47Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -4009,8 +4054,8 @@
     "database_id": 1459432585,
     "stars": 41,
     "forks": 2,
-    "pushed_at": "2026-12-03T23:03:16Z",
-    "last_commit_at": "2026-12-03T22:59:50Z",
+    "pushed_at": "2026-12-06T21:58:54Z",
+    "last_commit_at": "2026-12-06T21:58:52Z",
     "contributors": 2,
     "open_issues": 6,
     "license": null,
@@ -4169,8 +4214,8 @@
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-06T03:37:50Z",
-    "last_commit_at": "2026-12-06T03:37:30Z",
+    "pushed_at": "2026-12-06T22:08:13Z",
+    "last_commit_at": "2026-12-06T22:08:11Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "AGPL-3.0",

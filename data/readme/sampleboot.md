@@ -102,6 +102,16 @@ itself runs only on 1.3.0.12 for now (Am MOD changes the stock app of
 1.3.0.12). *–*: not checked on that firmware yet.
 *Tested*: on the author's MPC Sample.
 *User report*: a user confirmed it works.
+
+**Not working yet: MPC SXL.** [MPC SXL](https://mpcsxl.com) shows up in the
+menu but doesn't start: it expects to run from the card's own `autorun/`
+folder, and from `autorun/mods/` its start script stops at once, so after a
+minute SampleBoot starts the stock app. `sampleboot.inplace` doesn't help.
+On firmware 1.4, don't install SXL in the card's own `autorun/` folder on a
+card with SampleBoot: every time SXL starts it copies its own start script
+over the `autorun.sh` at the top of the card, which is SampleBoot's, and the
+menu no longer appears. To get the menu back, copy SampleBoot's `autorun.sh`
+to the top of the card again. On firmware 1.3 the MPC doesn't use that file.
 *Author*: the system's author added SampleBoot support and checked it.
 Using another system with SampleBoot? Open an
 [issue](https://github.com/pxcm/SampleBoot/issues) with its name and version,
@@ -295,6 +305,9 @@ and sends nothing anywhere:
   `boot-history.log`, next to it, has the boots before, oldest first.
 - If the MPC hangs, hold POWER until it switches off, remove the card and
   rename its `autorun` folder to `autorun-off`. The MPC then starts as stock.
+- Firmware 1.4: if the menu stopped appearing after you used MPC SXL, copy
+  SampleBoot's `autorun.sh` to the top of the card again (see
+  [Works with](#works-with)).
 - Firmware 1.4: if the MPC doesn't ask to run the card's script, check that
   Developer Mode is on and that `autorun.sh` is at the top of the card, next to
   the `autorun` folder.
