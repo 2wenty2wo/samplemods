@@ -55,7 +55,7 @@ Pull requests must leave bot-owned `data/github.json`, `data/readme/**`, `data/c
 
    Entries may include a hand-written `about.md` beside their YAML. It fills the detail page's About section through the same Markdown sanitizer as GitHub READMEs; relative links and images resolve against `website` (or the repo when present). A local `about.md` overrides the cached GitHub README, which is useful when a repo's README is thin.
 
-Optional `videos` adds YouTube selections under the screenshots, in the order listed. Each item needs a `title` and a `url`, which can be a `youtube.com/watch?v=`, `youtu.be/`, `youtube.com/shorts/` or `/embed/` link, or the bare 11-character video ID. Anything else, including other hosts or the same video listed twice, fails validation. Videos load only after a reader clicks, and each has a "Watch on YouTube" link:
+Optional `videos` adds YouTube selections under the screenshots, in the order listed. Each item needs a `title` and a `url`, which can be a `youtube.com/watch?v=`, `youtu.be/`, `youtube.com/shorts/` or `/embed/` link, or the bare 11-character video ID. Anything else, including other hosts or the same video listed twice, fails validation. The title labels the play button and player for assistive technology. Videos load only after a reader clicks:
 
 ```yaml
 videos:

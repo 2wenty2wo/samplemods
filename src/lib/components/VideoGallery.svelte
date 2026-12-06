@@ -60,16 +60,6 @@
 							</span>
 						</button>
 					{/if}
-					<p class="video-caption">
-						<span class="video-title">{video.title}</span>
-						<a
-							class="video-watch"
-							href="https://www.youtube.com/watch?v={video.id}"
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label="Watch on YouTube: {video.title} (opens in a new tab)"
-						>Watch on YouTube</a>
-					</p>
 				</li>
 			{/each}
 		</ul>
@@ -163,27 +153,6 @@
 		background: rgb(0 0 0 / 0.6);
 		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
 		pointer-events: none;
-	}
-
-.video-caption {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.15rem 0.6rem;
-		margin: 0;
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
-		color: var(--mpc-silkscreen-muted);
-	}
-
-.video-title {
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-
-.video-watch {
-		white-space: nowrap;
 	}
 
 @media (prefers-reduced-motion: reduce) {
