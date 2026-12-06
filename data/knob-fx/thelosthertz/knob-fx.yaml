@@ -1,0 +1,14 @@
+name: Data-loss effect for Akai MPC standalone
+description: >-
+  Data-loss effect for Akai MPC standalone: spectral loss, packets, Opus codec stage. VST2, MPC OS
+  3.10.1+.
+repo: GreasyCratez/TheLostHertz
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
