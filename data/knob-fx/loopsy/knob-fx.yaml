@@ -1,0 +1,14 @@
+name: Modifier looper for Akai MPC standalone
+description: >-
+  Modifier looper for Akai MPC standalone: undo layers, modifiers, tape ageing, circuit-bent page.
+  VST2, MPC OS 3.10.1+.
+repo: GreasyCratez/Loopsy
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
