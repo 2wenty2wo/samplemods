@@ -17,9 +17,11 @@ import { base } from '$app/paths';
 	/** @type {{
 	 *   mod: any,
 	 *   pixelatedUrls: Record<string, boolean>,
-	 *   onScreenImageLoad: (e: Event, src: string | null) => void
+	 *   onScreenImageLoad: (e: Event, src: string | null) => void,
+	 *   layout?: 'row' | 'stack'
 	 * }} */
-	let { mod, pixelatedUrls, onScreenImageLoad } = $props();
+	// layout: phones show a row (screen left) unless 'stack'; desktop always stacks.
+	let { mod, pixelatedUrls, onScreenImageLoad, layout = 'row' } = $props();
 
 	/**
 	 * Priority: first screenshot -> logo centred on black -> generated splash fallback.
@@ -56,6 +58,7 @@ import { base } from '$app/paths';
 
 <article
 	class="pad-card"
+	class:is-row={layout === 'row'}
 	style="--pad-glow: {sectionGlow(mod.section)}"
 	aria-labelledby="card-section-{mod.id} card-title-{mod.id}"
 	aria-describedby={hostByline ? `card-plugin-${mod.id}` : undefined}
@@ -225,7 +228,7 @@ import { base } from '$app/paths';
 
 /* Phones: a compact row, the MPC screen on the left and the text on the right. */
 @media (max-width: 640px) {
-	.pad-card {
+	.pad-card.is-row {
 		display: grid;
 		grid-template-columns: 6.75rem minmax(0, 1fr);
 		grid-template-areas:
@@ -239,72 +242,81 @@ import { base } from '$app/paths';
 		align-items: start;
 	}
 
-	.card-screen {
+	.is-row .card-screen {
 		grid-area: screen;
 		align-self: center;
 		border-width: 3px;
 	}
 
-	.card-screen :global(.fw-chip-corner) {
+	.is-row .card-screen :global(.fw-chip-corner) {
 		display: none;
 	}
 
-	.fw-chip-row {
+	.is-row .fw-chip-row {
 		display: inline-flex;
 	}
 
-	.card-badges {
+	.is-row .card-badges {
 		grid-area: badges;
 		flex-wrap: nowrap;
 		overflow: hidden;
 	}
 
 	/* Install, price and status stay on the project page; the row keeps section + firmware. */
-	.card-badges :global(.chip-install),
-	.card-badges :global(.chip-price),
-	.card-badges :global(.badge-status) {
+	.is-row .card-badges :global(.chip-install),
+	.is-row .card-badges :global(.chip-price),
+	.is-row .card-badges :global(.badge-status) {
 		display: none;
 	}
 
-	.card-body {
+	.is-row .card-body {
 		grid-area: body;
 		gap: 0.15rem;
 		margin-bottom: 0;
 	}
 
-	.card-title {
+	.is-row .card-title {
 		font-size: 1rem;
 		line-height: 1.2;
 	}
 
-	.card-desc {
+	/* One line with an ellipsis; the full text is on the project page. */
+	.is-row .card-desc {
+		display: block;
 		font-size: 0.8rem;
 		line-height: 1.35;
-		-webkit-line-clamp: 1;
-		line-clamp: 1;
+		white-space: nowrap;
+		text-overflow: ellipsis;
 	}
 
-	.plugin-support {
+	.is-row .plugin-support {
 		display: none;
 	}
 
-	.card-footer {
+	.is-row .card-footer {
 		grid-area: footer;
 		padding-top: 0.35rem;
 	}
 
-	.card-screen :global(.splash-topbar),
-	.card-screen :global(.splash-footer) {
+	.is-row .card-screen :global(.splash-topbar),
+	.is-row .card-screen :global(.splash-footer) {
 		display: none;
 	}
 
-	.card-screen :global(.splash-fallback) {
+	.is-row .card-screen :global(.splash-fallback) {
 		padding: 0.3rem;
 		justify-content: center;
 	}
 
-	.card-screen :global(.splash-title) {
+	.is-row .card-screen :global(.splash-title) {
 		font-size: 0.72rem;
+	}
+}
+
+/* Narrowest phones: the date gives way so the maker's name stays readable. */
+@media (max-width: 360px) {
+	.is-row .card-readout :global(.date) {
+		display: none;
 	}
 }
 </style>

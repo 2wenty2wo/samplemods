@@ -9,7 +9,8 @@
 		sectionExplainer,
 		FIRMWARE_FILTERS,
 		firmwareFilterLabel,
-		firmwareFilterGlow
+		firmwareFilterGlow,
+		hiddenFilterCount
 	} from '$lib/categories.js';
 
 	/** @type {{
@@ -46,6 +47,23 @@
 		query = next;
 		onQueryInput?.(next);
 	}
+
+	/** Phones: firmware + sort sit behind "More filters"; desktop always shows them. */
+	let moreOpen = $state(false);
+	const hiddenCount = $derived(hiddenFilterCount({ firmware, sort }));
+
+	/** @type {HTMLDivElement | undefined} */
+	let sectionRow = $state();
+	// Phones scroll the section buttons sideways; keep the chosen one in view (e.g. after ?section=games).
+	$effect(() => {
+		section;
+		const group = sectionRow?.querySelector('.section-filter-group');
+		const btn = group?.querySelector('[aria-pressed="true"]');
+		if (!group || !btn || group.scrollWidth <= group.clientWidth) return;
+		const g = group.getBoundingClientRect();
+		const b = btn.getBoundingClientRect();
+		group.scrollLeft += b.left - g.left - (g.width - b.width) / 2;
+	});
 
 	const currentExplainer = $derived(section ? sectionExplainer(section) : '');
 	const currentExplainerAccent = $derived(section ? sectionGlow(section) : '');
@@ -138,14 +156,16 @@
 			</div>
 		</div>
 
-		<SectionFilterButtons
-			sections={SECTIONS}
-			selected={section}
-			totalCount={totalMods}
-			counts={sectionCounts}
-			onSelect={selectSection}
-			layout="grid"
-		/>
+		<div class="section-row" bind:this={sectionRow}>
+			<SectionFilterButtons
+				sections={SECTIONS}
+				selected={section}
+				totalCount={totalMods}
+				counts={sectionCounts}
+				onSelect={selectSection}
+				layout="grid"
+			/>
+		</div>
 
 		<div
 			class="explainer-wrap"
@@ -165,7 +185,7 @@
 		</div>
 	</div>
 
-	<div class="deck-bottom-row">
+	<div class="deck-bottom-row" class:more-open={moreOpen}>
 		<div class="deck-field search-field">
 			<label class="silk-label" for="mod-search">SEARCH CATALOG</label>
 			<div class="deck-search-wrap">
@@ -189,6 +209,20 @@
 			</div>
 		</div>
 
+		<button
+			type="button"
+			class="hw-btn more-filters-btn"
+			aria-expanded={moreOpen}
+			aria-controls="more-filters"
+			onclick={() => (moreOpen = !moreOpen)}
+		>
+			More filters
+			{#if hiddenCount}
+				<span class="more-count">{hiddenCount}<span class="visually-hidden"> on</span></span>
+			{/if}
+		</button>
+
+		<div class="more-filters" id="more-filters">
 		<div class="deck-field fw-field">
 			<div class="fw-head">
 				<span class="silk-label">FIRMWARE</span>
@@ -209,6 +243,7 @@
 				<option value="stars">Stars (High–Low)</option>
 				<option value="updated">Recently updated</option>
 			</select>
+		</div>
 		</div>
 	</div>
 </search>
@@ -496,7 +531,7 @@
 		.filter-bar {
 			padding: 0.8rem 0.85rem;
 			gap: 0.65rem;
-			margin-bottom: 1.05rem;
+			margin-bottom: 0.75rem;
 		}
 
 		.deck-bottom-row {
@@ -526,6 +561,95 @@
 		.deck-sort-select {
 			width: 100%;
 			min-width: 0;
+		}
+	}
+.section-row,
+.more-filters {
+		display: contents;
+	}
+
+.more-filters-btn {
+		display: none;
+	}
+
+.more-count {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: 1.2rem;
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		font-weight: 700;
+		line-height: 1;
+		padding: 0.13rem 0.3rem;
+		border-radius: 3px;
+		background: var(--mpc-btn-orange);
+		color: #1b1d24;
+	}
+
+/* Phones: one sideways row of sections, search beside "More filters", firmware + sort folded away. */
+@media (max-width: 640px) {
+		.filter-bar .deck-top-row :global(.section-filter-group.is-grid) {
+			display: flex;
+			overflow-x: auto;
+			scrollbar-width: none;
+			gap: 0.35rem;
+			padding: 3px 3px 7px;
+			margin: -3px -3px -7px;
+			-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+			mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+		}
+
+		.filter-bar .deck-top-row :global(.section-filter-group.is-grid::-webkit-scrollbar) {
+			display: none;
+		}
+
+		.filter-bar .deck-top-row :global(.section-filter-group.is-grid .hw-btn) {
+			flex: 0 0 auto;
+			width: auto;
+			min-block-size: 40px;
+			padding: 0.36rem 0.62rem;
+			font-size: 0.68rem;
+			gap: 0.3rem;
+		}
+
+		.deck-bottom-row {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+		}
+
+		.search-field {
+			grid-column: 1;
+		}
+
+		/* The placeholder says what the box does; keep the label for screen readers only. */
+		.search-field .silk-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.more-filters-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			min-block-size: 44px;
+			padding: 0.4rem 0.7rem;
+			font-size: 0.68rem;
+			white-space: nowrap;
+		}
+
+		.more-filters {
+			display: none;
+			grid-column: 1 / -1;
+		}
+
+		.more-open .more-filters {
+			display: grid;
+			gap: 0.55rem;
 		}
 	}
 </style>

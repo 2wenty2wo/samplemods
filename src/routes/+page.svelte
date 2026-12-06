@@ -72,9 +72,13 @@
 		return t > max ? t : max;
 	}, 0);
 
+	/** Phone cards are rows; ?cards=stack shows the old tall card for comparison. */
+	let cardLayout = $state(/** @type {'row' | 'stack'} */ ('row'));
+
 	afterNavigate(async () => {
 		if (typeof window === 'undefined') return;
 		const params = new URLSearchParams(window.location.search);
+		cardLayout = params.get('cards') === 'stack' ? 'stack' : 'row';
 		section = sectionFromParam(params.get('section'));
 		firmware = firmwareFromParam(params.get('fw'));
 		query = params.get('q') ?? '';
@@ -232,7 +236,7 @@
 		<ul class="card-grid" use:animateGrid>
 			{#each filtered as mod (mod.id)}
 				<li class="card-item">
-					<EntryCard {mod} {pixelatedUrls} {onScreenImageLoad} />
+					<EntryCard {mod} {pixelatedUrls} {onScreenImageLoad} layout={cardLayout} />
 				</li>
 			{/each}
 		</ul>

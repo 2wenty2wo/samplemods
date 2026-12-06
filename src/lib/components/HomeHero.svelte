@@ -71,7 +71,7 @@
 	@media (max-width: 640px) {
 		.hero-band {
 			padding: 0.75rem 0 0.95rem;
-			margin-bottom: 0.9rem;
+			margin-bottom: 0.65rem;
 		}
 
 		.hero-screen {
@@ -80,6 +80,11 @@
 
 		.hero-headline {
 			font-size: 1.4rem;
+		}
+
+		/* The headline already says it; the kicker only pushes the catalog down on phones. */
+		.hero-kicker {
+			display: none;
 		}
 
 		.mpc-stat-box dd,
