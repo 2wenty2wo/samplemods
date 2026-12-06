@@ -1,0 +1,13 @@
+name: MPC-Head
+description: >-
+  Open and edit MPC Sample XPJ projects, then export to Ableton Live 12, MIDI or WAV/MP3.
+  Available in a browser and as desktop apps; USB import from Melodee needs the native app.
+repo: sampledhead-dot/mpc-head
+author: sampledhead-dot
+website: https://sampledhead-dot.github.io/mpc-head/
+runs_on: [browser, desktop]
+install: none
+audience:
+  - musician
+status: experimental # HOJA_DE_PROYECTO.md: "no con la MPC real."
+note: Melodee .mldp projects are not supported. The maker tested generated XPJ projects and simulated USB access, not a real MPC.
