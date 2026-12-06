@@ -283,6 +283,7 @@
 
 @media (max-width: 640px) {
 	.card-grid {
+		grid-template-columns: 1fr;
 		gap: 0.65rem;
 	}
 }

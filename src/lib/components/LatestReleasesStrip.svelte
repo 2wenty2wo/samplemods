@@ -226,9 +226,9 @@
 			padding-bottom: 0.4rem;
 		}
 	}
-	/* Phones: three rows per strip so the catalog starts sooner; "See all releases" has the rest. */
+	/* Phones: two rows per strip so the catalog starts sooner; "See all releases" has the rest. */
 	@media (max-width: 640px) {
-		.latest-releases-list > li:nth-child(n + 4) {
+		.latest-releases-list > li:nth-child(n + 3) {
 			display: none;
 		}
 

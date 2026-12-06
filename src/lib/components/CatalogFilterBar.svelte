@@ -218,7 +218,7 @@
 			onclick={() => (moreOpen = !moreOpen)}
 		>
 			<span class="more-caret"><CaretIcon /></span>
-			More filters
+			<span><span class="more-word">More</span> filters</span>
 			{#if hiddenCount}
 				<span class="more-count">{hiddenCount}<span class="visually-hidden"> on</span></span>
 			{/if}
@@ -659,6 +659,7 @@
 
 		.more-filters-btn[aria-expanded='true'] .more-caret {
 			transform: rotate(90deg);
+			color: var(--mpc-btn-orange);
 		}
 
 		.more-filters {
@@ -671,4 +672,11 @@
 			gap: 0.55rem;
 		}
 	}
+
+/* Narrowest phones: "Filters" leaves the search box room for its placeholder. */
+@media (max-width: 360px) {
+	.more-word {
+		display: none;
+	}
+}
 </style>

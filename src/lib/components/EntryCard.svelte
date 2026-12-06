@@ -258,8 +258,6 @@ import { base } from '$app/paths';
 
 	.is-row .card-badges {
 		grid-area: badges;
-		flex-wrap: nowrap;
-		overflow: hidden;
 	}
 
 	/* Install, price and status stay on the project page; the row keeps section + firmware. */

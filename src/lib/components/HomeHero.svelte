@@ -93,4 +93,11 @@
 			white-space: nowrap;
 		}
 	}
+
+	/* Narrowest phones: the date wraps inside its box instead of running past it. */
+	@media (max-width: 360px) {
+		.mpc-stat-box .stat-date {
+			white-space: normal;
+		}
+	}
 </style>

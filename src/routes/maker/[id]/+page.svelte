@@ -352,6 +352,7 @@
 
 		/* Project cards are compact rows on phones (EntryCard), so the gap shrinks with them. */
 		.card-grid {
+			grid-template-columns: 1fr;
 			gap: 0.65rem;
 		}
 	}
