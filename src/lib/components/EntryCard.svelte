@@ -101,8 +101,8 @@ import { base } from '$app/paths';
 
 	<div class="card-badges">
 		<CategoryChip id="card-section-{mod.id}" section={mod.section} />
-		{#if media.src && mod.firmware_status && mod.firmware_label}
-			<!-- Phone row: firmware moves off the small thumbnail (desktop keeps the screen corner chip). -->
+		{#if mod.firmware_status && mod.firmware_label}
+			<!-- Phone row: firmware moves off the small thumbnail (desktop keeps it on the screen). -->
 			<span class="fw-chip fw-chip-row {fwClass}">{mod.firmware_label}</span>
 		{/if}
 		{#if install}
@@ -318,6 +318,14 @@ import { base } from '$app/paths';
 
 	.is-row .card-screen :global(.splash-title) {
 		font-size: 0.72rem;
+	}
+}
+
+/* Tiny screens: a smaller screenshot leaves the name room for two lines. */
+@media (max-width: 300px) {
+	.pad-card.is-row {
+		grid-template-columns: 5rem minmax(0, 1fr);
+		column-gap: 0.55rem;
 	}
 }
 
