@@ -124,9 +124,7 @@ audience: [musician]
 					/>
 					{#if urlInvalid}
 						<p id="repo-url-error" class="builder-error" role="alert">
-							Enter a valid <code>http(s)</code> URL (e.g.
-							<code>https://github.com/owner/repo</code> or
-							<code>https://example.itch.io/project</code>).
+							Enter a valid URL, e.g. <code>https://github.com/owner/repo</code>.
 						</p>
 					{:else if isWebsiteUrl}
 						<p id="repo-url-hint" class="builder-hint">
