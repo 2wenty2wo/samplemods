@@ -191,6 +191,18 @@
 						</a>
 					{/if}
 
+					{#if mod.website && mod.repo && mod.status !== 'removed'}
+						<a
+							class="hw-action-btn grey"
+							href={mod.website}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Globe />
+							<span>Website</span>
+						</a>
+					{/if}
+
 					{#if mod.status !== 'removed' && mod.downloads?.length}
 						{#each mod.downloads as download (download.url)}
 							<a
@@ -212,18 +224,6 @@
 						>
 							<DownloadIcon />
 							<span>Download latest release{latestRelease?.tag ? ` (${latestRelease.label ?? latestRelease.tag})` : ''}</span>
-						</a>
-					{/if}
-
-					{#if mod.website && mod.repo && mod.status !== 'removed'}
-						<a
-							class="hw-action-btn grey"
-							href={mod.website}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<Globe />
-							<span>Website</span>
 						</a>
 					{/if}
 				</div>
