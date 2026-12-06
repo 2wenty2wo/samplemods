@@ -1,12 +1,17 @@
 name: QuadBank
-description: Four-bank analog-style filter for Akai MPC standalone, with sidechain. VST2, MPC OS 3.10.1+.
+description: >-
+  Four-bank resonant filterbank with eight filters, six routings, per-bank envelope and LFO, and a patch bay. Runs as a Knob FX on the MPC Sample, with Sweep, Reso and Mix on the knobs and Spread, Drive and Routing on Shift.
 repo: GreasyCratez/QuadBank
 author: GreasyCratez
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
+status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
 tags:
-  - mpc-plugin
-  - vst2
+  - vst
+  - effect
+  - filter
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "QuadBank also runs on the MPC Sample as a Knob FX. You need firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
