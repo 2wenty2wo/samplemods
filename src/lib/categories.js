@@ -98,6 +98,9 @@ export const AUDIENCE_LABELS = {
 
 export const SECTIONS = Object.keys(SECTION_LABELS);
 
+/** Sections whose projects boot from SD-card launchers (boots-matrix targets). */
+export const BOOTABLE_SECTIONS = ['mods', 'apps', 'games'];
+
 /** @type {Record<string, string>} */
 export const FIRMWARE_FILTER_LABELS = {
 	'1.4': '1.4',
@@ -228,6 +231,33 @@ export function githubNewEntryIssueUrl() {
 export function githubBootReportIssueUrl(entryUrl) {
 	const params = new URLSearchParams({ template: 'boot-report.yml', entry: entryUrl });
 	return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
+}
+
+/**
+ * Empty "Boots from" / Did-it-boot prompt for SD-card projects that can boot from a launcher.
+ * Entries that already have launcher rows still show their box via launcherIds.
+ * @param {{ install?: string, section?: string } | null | undefined} entry
+ */
+export function bootReportEligible(entry) {
+	return Boolean(entry) && entry.install === 'sd-card' && BOOTABLE_SECTIONS.includes(entry.section);
+}
+
+/**
+ * True when website is on the same GitHub repo as `repo` (e.g. …/releases/latest).
+ * @param {string | null | undefined} website
+ * @param {string | null | undefined} repo nameWithOwner
+ */
+export function websiteDuplicatesGithubRepo(website, repo) {
+	if (!website || !repo) return false;
+	try {
+		const { hostname, pathname } = new URL(website);
+		if (!/^(?:www\.)?github\.com$/i.test(hostname)) return false;
+		const [owner, name] = pathname.split('/').filter(Boolean);
+		if (!owner || !name) return false;
+		return `${owner}/${name}`.toLowerCase() === String(repo).toLowerCase();
+	} catch {
+		return false;
+	}
 }
 
 /** @param {string} section */

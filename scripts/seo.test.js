@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makerId, makerPath } from '../src/lib/makers.js';
 import { isBootLauncher } from '../src/lib/boots-matrix.js';
 import { SITE_NAME } from '../src/lib/site.js';
+import { bootReportEligible, websiteDuplicatesGithubRepo } from '../src/lib/categories.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireBuild = process.argv.includes('--require-build');
@@ -109,13 +110,20 @@ if (requireBuild || hasFreshBuild) {
 		assert.ok(html.includes(`property="og:title" content="${title}"`), `${entry.id}: title follows the current entry name`);
 		const actions = html.match(/<div\b[^>]*class="[^"]*\bhero-actions\b[^"]*"[^>]*>([\s\S]*?)<\/div>/);
 		assert.ok(actions, `${entry.id}: hero-actions container exists`);
-		if (entry.repo && entry.website && entry.status !== 'removed') {
+		if (
+			entry.repo &&
+			entry.website &&
+			entry.status !== 'removed' &&
+			!websiteDuplicatesGithubRepo(entry.website, entry.repo)
+		) {
 			assert.match(actions[1], /GitHub[\s\S]*Website/, `${entry.id}: GitHub precedes Website`);
 			if (actions[1].includes('Download latest release')) {
 				assert.match(actions[1], /Website[\s\S]*Download latest release/, `${entry.id}: Website precedes Download`);
 			}
+		} else if (entry.repo && websiteDuplicatesGithubRepo(entry.website, entry.repo)) {
+			assert.equal(actions[1].includes('>Website<') || /<span>Website<\/span>/.test(actions[1]), false, `${entry.id}: hides Website when it duplicates the GitHub repo`);
 		}
-		const shouldShow = entry.install === 'sd-card' && !isBootLauncher(entry) && !['guides', 'dev'].includes(entry.section);
+		const shouldShow = bootReportEligible(entry);
 		assert.equal(html.includes('Did it boot? Tell us'), shouldShow, `${entry.id}: boot report link visibility`);
 		if (shouldShow) {
 			const launcherBox = html.match(/<section\b[^>]*data-group="boots"[^>]*>([\s\S]*?)<\/section>/);

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {
 	audienceLabel,
+	BOOTABLE_SECTIONS,
+	bootReportEligible,
 	entryPath,
 	firmwareFilterGlow,
 	firmwareFilterLabel,
@@ -26,7 +28,8 @@ import {
 	sectionSingularLabel,
 	sectionTint,
 	sectionYamlFile,
-	sourceFact
+	sourceFact,
+	websiteDuplicatesGithubRepo
 } from '../src/lib/categories.js';
 
 assert.equal(firmwareFilterLabel('1.4'), '1.4');
@@ -90,6 +93,30 @@ assert.equal(bootReportUrl.searchParams.has('launcher'), false);
 const encodedReportUrl = new URL(githubBootReportIssueUrl('project & test?'));
 assert.equal(encodedReportUrl.searchParams.get('entry'), 'project & test?');
 
+assert.deepEqual(BOOTABLE_SECTIONS, ['mods', 'apps', 'games']);
+assert.equal(bootReportEligible({ install: 'sd-card', section: 'apps' }), true);
+assert.equal(bootReportEligible({ install: 'sd-card', section: 'mods' }), true);
+assert.equal(bootReportEligible({ install: 'sd-card', section: 'games' }), true);
+assert.equal(bootReportEligible({ install: 'sd-card', section: 'plugins' }), false);
+assert.equal(bootReportEligible({ install: 'sd-card', section: 'knob-fx' }), false);
+assert.equal(bootReportEligible({ install: 'sd-card', section: 'guides' }), false);
+assert.equal(bootReportEligible({ install: 'sd-card', section: 'dev' }), false);
+assert.equal(bootReportEligible({ install: 'sd-card', section: 'tools' }), false);
+assert.equal(bootReportEligible({ install: 'desktop', section: 'apps' }), false);
+assert.equal(bootReportEligible(null), false);
+
+assert.equal(
+	websiteDuplicatesGithubRepo('https://github.com/Owner/proj/releases/latest', 'Owner/proj'),
+	true
+);
+assert.equal(
+	websiteDuplicatesGithubRepo('https://www.github.com/Owner/proj', 'owner/PROJ'),
+	true
+);
+assert.equal(websiteDuplicatesGithubRepo('https://getdfos.com/', 'Owner/proj'), false);
+assert.equal(websiteDuplicatesGithubRepo('https://github.com/Other/proj', 'Owner/proj'), false);
+assert.equal(websiteDuplicatesGithubRepo(null, 'Owner/proj'), false);
+
 assert.equal(sectionLabel('mods'), 'Mods');
 assert.equal(sectionLabel('unknown'), 'unknown');
 assert.equal(sectionSingular('apps'), 'app');
@@ -147,5 +174,5 @@ assert.equal(initials('MPC'), 'MP');
 assert.equal(initials(''), '?');
 
 console.log(
-	'Categories checks passed: firmware filters, section helpers, GitHub URLs, labels, price/source facts and initials.'
+	'Categories checks passed: firmware filters, section helpers, GitHub URLs, boot-report eligibility, website dedupe, labels, price/source facts and initials.'
 );

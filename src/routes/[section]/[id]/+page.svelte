@@ -8,12 +8,14 @@
 		githubEditEntryUrl,
 		githubChangeEntryIssueUrl,
 		githubBootReportIssueUrl,
+		bootReportEligible,
 		installLabel,
 		runsOnLabel,
 		audienceLabel,
 		hostnameOf,
 		priceBadge
 	} from '$lib/categories.js';
+	import { isBootLauncher } from '$lib/boots-matrix.js';
 	import { assetUrl } from '$lib/media.js';
 	import DetailHero from '$lib/components/DetailHero.svelte';
 	import EntryQuickFacts from '$lib/components/EntryQuickFacts.svelte';
@@ -47,9 +49,7 @@
 	);
 	const reportProblemUrl = $derived(githubChangeEntryIssueUrl(detailUrl));
 	const bootReportUrl = $derived(
-		mod.install === 'sd-card' && !isBootLauncher(mod) && !['guides', 'dev'].includes(mod.section)
-			? githubBootReportIssueUrl(detailUrl)
-			: ''
+		bootReportEligible(mod) ? githubBootReportIssueUrl(detailUrl) : ''
 	);
 
 	const runsOnText = $derived(
@@ -74,11 +74,6 @@
 	const isLongReadme = $derived(readmeFold.tail.length > 0);
 	const readmeHeadHtml = $derived(readmeFold.head);
 	const readmeTailHtml = $derived(readmeFold.tail);
-	/** Boot menus only — tools tagged boot-menu (not companions / plug-and-play cards). */
-	function isBootLauncher(entry) {
-		return entry?.section === 'tools' && (entry.tags ?? []).includes('boot-menu');
-	}
-
 	// Skip entries already shown via Requires / Required by / Based on / OSes built on it.
 	const outgoingCompatibleIds = $derived(
 		(mod.compatible ?? []).filter(
