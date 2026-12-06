@@ -1,0 +1,9 @@
+name: 'mpcrate: 48 kHz USB audio for the MPC Sample'
+description: 48 kHz USB audio for the MPC Sample.
+repo: bartvw/mpcrate
+author: bartvw
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
