@@ -1,12 +1,17 @@
 name: RainDropletz
-description: Pitch-shifting delay and reverb for Akai MPC standalone. VST2, MPC OS 3.10.1+.
+description: >-
+  Delay effect with three algorithms: modulated delay, pitch-shifted delay, and delay with reverb. Runs as a Knob FX on the MPC Sample.
 repo: GreasyCratez/RainDropletz
 author: GreasyCratez
-runs_on:
-  - desktop
-install: desktop
-audience:
-  - musician
+status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
 tags:
-  - mpc-plugin
-  - vst2
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "RainDropletz runs on the MPC Sample as Knob FX. The MPC Sample needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
