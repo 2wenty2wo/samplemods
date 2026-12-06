@@ -1,21 +1,17 @@
 name: GenLoss
 description: >-
-  Stereo tape-machine effect with wow, flutter, tape saturation, twelve tape machine models, tape
-  failures, hiss and hum (Generation Loss MKII-style). Loads on the MPC Sample as Knob FX from the
-  SD card with six knob parameters (Wow, Saturate, Volume, plus SHIFT for Flutter, Failure, Model).
+  Stereo tape-machine effect with wow, flutter, tape saturation, twelve tape machine models, tape failures, hiss and hum. Runs as a Knob FX on the MPC Sample, with Wow, Saturate and Volume on the knobs and Flutter, Failure and Model on Shift.
 repo: GreasyCratez/GenLoss
 author: GreasyCratez
 status: experimental # README: "Not tested on a 64-bit MPC or on the MPC Sample."
-note: Not yet tested on MPC Sample hardware (tested on MPC Key 61).
 tags:
-  - tape
-  - lo-fi
-  - saturation
-  - effect
   - vst
+  - effect
+  - tape
+  - knob-fx
 install: sd-card
 firmware: 1.4.0+ # README: "GenLoss runs on the MPC Sample as Knob FX. 1. Use MPC Sample firmware 1.4.0 or later."
 runs_on: [device]
 audience: [musician]
 price: free
-source: open # MIT
+source: open # MIT licence.
