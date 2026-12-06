@@ -104,5 +104,10 @@
 		.mpc-stat-box .stat-date {
 			white-space: normal;
 		}
+
+		/* Two lines instead of three, so the first project row fits a small phone. */
+		.hero-headline {
+			font-size: 1.15rem;
+		}
 	}
 </style>
