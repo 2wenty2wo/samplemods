@@ -11,7 +11,8 @@
 		entryPath,
 		sectionLabel,
 		sectionSingular,
-		sectionSingularLabel
+		sectionSingularLabel,
+		websiteDuplicatesGithubRepo
 	} from '$lib/categories.js';
 
 	/** @type {{
@@ -191,7 +192,7 @@
 						</a>
 					{/if}
 
-					{#if mod.website && mod.repo && mod.status !== 'removed'}
+					{#if mod.website && mod.repo && mod.status !== 'removed' && !websiteDuplicatesGithubRepo(mod.website, mod.repo)}
 						<a
 							class="hw-action-btn grey"
 							href={mod.website}
