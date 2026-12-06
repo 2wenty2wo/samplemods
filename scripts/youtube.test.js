@@ -4,6 +4,7 @@ import {
 	decodeXmlText,
 	matchingVideos,
 	mergeVideos,
+	newestFirst,
 	normalizeVideos,
 	normalizeWords,
 	normalizeYoutubeWatch,
@@ -192,5 +193,20 @@ assert.deepEqual(
 	[{ id: 'zzzzzzzzzz9', title: 'Manual' }, { id: 'aaaaaaaaaa1', title: 'A' }],
 	'duplicates inside the automatic list and against manual videos are dropped'
 );
+
+// Valid publication dates sort ahead of missing or invalid ones, whichever operand comes first.
+{
+	const dated = { id: 'bbbbbbbbbb2', published_at: '2026-12-01T00:00:00.000Z' };
+	const missing = { id: 'aaaaaaaaaa1', published_at: null };
+	const invalid = { id: 'cccccccccc3', published_at: 'not a date' };
+	for (const undated of [missing, invalid]) {
+		assert.equal(newestFirst(dated, undated), -1, 'dated before undated');
+		assert.equal(newestFirst(undated, dated), 1, 'undated after dated');
+		assert.deepEqual([undated, dated].sort(newestFirst), [dated, undated]);
+		assert.deepEqual([dated, undated].sort(newestFirst), [dated, undated]);
+	}
+	// Undated videos fall back to ID order among themselves.
+	assert.deepEqual([invalid, missing].sort(newestFirst), [missing, invalid]);
+}
 
 console.log('youtube.test.js passed');
