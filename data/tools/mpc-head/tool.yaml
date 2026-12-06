@@ -9,5 +9,5 @@ runs_on: [browser, desktop]
 install: none
 audience:
   - musician
-status: experimental
+status: experimental # HOJA_DE_PROYECTO.md: "no con la MPC real."
 note: Melodee .mldp projects are not supported. The maker tested generated XPJ projects and simulated USB access, not a real MPC.
