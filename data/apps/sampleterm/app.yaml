@@ -1,0 +1,21 @@
+name: SampleTERM
+description: >-
+  An on-device Linux terminal for the AKAI MPC Sample with interactive Bash.
+  Type with the pads or DATA encoder, browse command presets, and export session
+  logs and screenshots to SD. Requires firmware 1.4.0.8 and official Developer Mode.
+repo: OSCILLUNE/SampleTERM
+website: https://oscillune.github.io/SampleTERM/
+author: OSCILLUNE
+tags: [terminal, linux, bash]
+install: sd-card
+firmware: 1.4.0.8
+status: beta
+price: free
+source: open
+runs_on: [device]
+audience: [developer, curious]
+videos:
+  - title: SampleTERM walkthrough
+    url: https://youtu.be/n2_qzu91D9s
+  - title: Typing Linux commands on MPC pads
+    url: https://youtube.com/shorts/PHN8SQx8KAM
