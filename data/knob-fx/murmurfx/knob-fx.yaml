@@ -1,12 +1,17 @@
-name: Granular effect for Akai MPC standalone
-description: 'Granular effect for Akai MPC standalone: freeze, clouds, tempo sync. VST2, MPC OS 3.10.1+.'
+name: Murmur FX
+description: >-
+  Live granular effect that keeps the last 10 seconds of input and plays a cloud of grains from it. Runs as a Knob FX on the MPC Sample, with Mix, Size and Density on the knobs and Pitch, Spray and Feedback on Shift.
 repo: GreasyCratez/MurmurFX
 author: GreasyCratez
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
+status: experimental # README tested-on table lists only MPC Key 61 (MPC OS 3.10.1.12); no MPC Sample test recorded.
 tags:
-  - mpc-plugin
-  - vst2
+  - vst
+  - effect
+  - granular
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Murmur FX also runs on the MPC Sample as Knob FX… Install MPC Sample firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
