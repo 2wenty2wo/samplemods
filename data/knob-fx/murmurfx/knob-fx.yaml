@@ -1,0 +1,12 @@
+name: Granular effect for Akai MPC standalone
+description: 'Granular effect for Akai MPC standalone: freeze, clouds, tempo sync. VST2, MPC OS 3.10.1+.'
+repo: GreasyCratez/MurmurFX
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
