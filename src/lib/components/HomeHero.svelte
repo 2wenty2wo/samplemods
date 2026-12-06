@@ -100,7 +100,7 @@
 	}
 
 	/* Narrowest phones: the date wraps inside its box instead of running past it. */
-	@media (max-width: 360px) {
+	@media (max-width: 380px) {
 		.mpc-stat-box .stat-date {
 			white-space: normal;
 		}

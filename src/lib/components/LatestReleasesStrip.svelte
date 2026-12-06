@@ -242,7 +242,7 @@
 		}
 	}
 	/* Narrowest phones: one release row; "Releases" in the header has the rest. */
-	@media (max-width: 360px) {
+	@media (max-width: 380px) {
 		.latest-releases-list > li:nth-child(n + 2) {
 			display: none;
 		}
