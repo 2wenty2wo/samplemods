@@ -12,6 +12,11 @@ import { manualReleases } from './watch.js';
 import { collectReleaseHistory, buildEntryReleaseHistories } from './release-history.js';
 import { buildMakers, readMakerProfiles } from './makers.js';
 import { buildSceneStats, collectCatalogGrowth } from './scene-stats.js';
+import {
+	effectiveFirmwareLines,
+	firmwareMetaFromLines,
+	launcherFirmwareByEntry
+} from '../src/lib/firmware.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -83,7 +88,7 @@ export function parseEntryAddedDates(gitOutput, catalogEntries) {
  * Compute firmware filter lines, chip status, and chip label from the maker's `firmware` field:
  * - `firmware_lines`: every major line listed (`'1.3'` and/or `'1.4'`); empty when neither
  * - `firmware_status`: primary chip tier (`'1.4'` if any 1.4, else `'1.3'`, else null)
- * - `firmware_label`: version lines, with the exact 1.4 build when only one is declared
+ * - `firmware_label`: unified `"FW 1.3 · 1.4"` / `"FW 1.4"` / `"FW 1.3"` format
  * @param {string | null | undefined | { firmware?: string | null }} input
  * @returns {{
  *   firmware_lines: Array<'1.3' | '1.4'>,
@@ -99,36 +104,10 @@ export function computeFirmwareStatus(input) {
 	const has13 = builds.some((b) => b.startsWith('1.3.')) || /\b1\.3(?:\.[0-9x]+|\b)/i.test(fw);
 
 	/** @type {Array<'1.3' | '1.4'>} */
-	const firmware_lines = [];
-	if (has13) firmware_lines.push('1.3');
-	if (has14) firmware_lines.push('1.4');
-
-	if (has14) {
-		// Parentheses qualify the preceding firmware with maker release details.
-		const declarations = fw.replace(/\([^()]*\)/g, ' ');
-		const versions14 = new Set(declarations.match(/(?<![\w.])1\.4(?:\.(?:\d+|x))*(?![\w.])\+?/gi) ?? []);
-		const [version14] = versions14;
-		const label14 = versions14.size === 1 && /^1\.4\.\d+\.\d+$/.test(version14) ? version14 : '1.4';
-		return {
-			firmware_lines,
-			firmware_status: '1.4',
-			firmware_label: has13 ? `FW 1.3 / ${label14}` : `FW ${label14}`
-		};
-	}
-
-	if (has13) {
-		return {
-			firmware_lines,
-			firmware_status: '1.3',
-			firmware_label: 'FW 1.3'
-		};
-	}
-
-	return {
-		firmware_lines,
-		firmware_status: null,
-		firmware_label: null
-	};
+	const lines = [];
+	if (has13) lines.push('1.3');
+	if (has14) lines.push('1.4');
+	return firmwareMetaFromLines(lines);
 }
 
 /** @param {{ section: string, record: { hosts?: string[], firmware?: string }, file: string }} entry */
@@ -393,6 +372,14 @@ for (const mod of mods) {
 	mod.plugins = mods
 		.filter((m) => (m.hosts ?? []).includes(mod.id))
 		.map((m) => m.id);
+}
+
+// Effective firmware lines = maker-stated ∪ launcher-reported (from compat.json).
+const reportedFirmware = launcherFirmwareByEntry(mods, compatFile);
+for (const mod of mods) {
+	const reported = reportedFirmware.get(mod.id);
+	if (!reported?.length) continue;
+	Object.assign(mod, firmwareMetaFromLines(effectiveFirmwareLines(mod.firmware_lines, reported)));
 }
 
 mods.sort((a, b) => String(a.name).localeCompare(String(b.name)));

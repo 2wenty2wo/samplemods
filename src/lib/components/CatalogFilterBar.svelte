@@ -52,7 +52,7 @@
 	const explainerOpen = $derived(Boolean(currentExplainer));
 
 	const firmwareOptions = $derived([
-		{ value: '', label: 'All', count: totalMods, lit: '#FF8A1E' },
+		{ value: '', label: 'All', lit: '#FF8A1E' },
 		...FIRMWARE_FILTERS.map((fw) => ({
 			value: fw,
 			label: firmwareFilterLabel(fw),
@@ -190,7 +190,10 @@
 		</div>
 
 		<div class="deck-field fw-field">
-			<span class="silk-label">FIRMWARE</span>
+			<div class="fw-head">
+				<span class="silk-label">FIRMWARE</span>
+				<span class="fw-hint">Projects can support both</span>
+			</div>
 			<RockerSwitch
 				ariaLabel="Firmware"
 				options={firmwareOptions}
@@ -375,6 +378,20 @@
 		display: grid;
 		gap: 0.34rem;
 		min-width: 0;
+	}
+
+.fw-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+.fw-hint {
+		font-family: var(--font-sans);
+		font-size: 0.68rem;
+		color: var(--mpc-silkscreen-muted);
+		white-space: nowrap;
 	}
 
 .deck-search-wrap {

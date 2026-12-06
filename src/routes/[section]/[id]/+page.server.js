@@ -1,7 +1,11 @@
 import { error } from '@sveltejs/kit';
 import mods from '$lib/data.json';
+import compat from '../../../../data/compat.json';
 import details from '$lib/server/details.json';
 import { SECTION_SINGULAR, sectionSingular, entryPath } from '$lib/categories.js';
+import { launcherCompatMeta } from '$lib/firmware.js';
+
+const COMPAT_LAUNCHER_META = launcherCompatMeta(compat);
 
 const VALID_SINGULARS = new Set(Object.values(SECTION_SINGULAR));
 
@@ -68,7 +72,7 @@ export function load({ params }) {
 			tags: entry.tags ?? [],
 			screenshots: entry.screenshots.slice(0, 1)
 		}));
-		return { mod, mods: related, redirectTo: null, canonicalPath };
+		return { mod, mods: related, compatMeta: COMPAT_LAUNCHER_META, redirectTo: null, canonicalPath };
 	}
 	if (params.section === 'mod' && canonicalSection !== 'mod') {
 		return { id: params.id, redirectTo: canonicalPath };

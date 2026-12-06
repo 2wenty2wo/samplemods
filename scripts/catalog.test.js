@@ -80,30 +80,19 @@ assert.equal(releaseDisplayLabel('GRIDZILLA', null), 'GRIDZILLA');
 	assert.equal(parseEntryAddedDates(shallowLog, mockEntries).size, 0, 'shallow 1-commit checkout leaves added null');
 }
 
-// computeFirmwareStatus: lines for filters; status/label for chips; null when neither 1.3 nor 1.4
+// computeFirmwareStatus: unified "FW 1.3 · 1.4" / "FW 1.4" / "FW 1.3" format; null when neither
 {
 	assert.deepEqual(
 		computeFirmwareStatus('1.3.0.12, 1.4.0.7 (v0.7.0-tapeworkshop-community.196+)'),
-		{ firmware_lines: ['1.3', '1.4'], firmware_status: '1.4', firmware_label: 'FW 1.3 / 1.4.0.7' }
+		{ firmware_lines: ['1.3', '1.4'], firmware_status: '1.4', firmware_label: 'FW 1.3 · 1.4' }
 	);
 	assert.deepEqual(
 		computeFirmwareStatus('1.3.0.12, 1.4.x (v1.1.4+)'),
-		{ firmware_lines: ['1.3', '1.4'], firmware_status: '1.4', firmware_label: 'FW 1.3 / 1.4' }
+		{ firmware_lines: ['1.3', '1.4'], firmware_status: '1.4', firmware_label: 'FW 1.3 · 1.4' }
 	);
-	assert.deepEqual(
-		computeFirmwareStatus('1.4.0.7'),
-		{ firmware_lines: ['1.4'], firmware_status: '1.4', firmware_label: 'FW 1.4.0.7' }
-	);
-	assert.deepEqual(
-		computeFirmwareStatus('1.4.0.8'),
-		{ firmware_lines: ['1.4'], firmware_status: '1.4', firmware_label: 'FW 1.4.0.8' }
-	);
-	assert.equal(computeFirmwareStatus('1.4.0.7, 1.4.0.8').firmware_label, 'FW 1.4');
-	assert.equal(computeFirmwareStatus('1.4.0.7, 1.4.x').firmware_label, 'FW 1.4');
-	assert.equal(computeFirmwareStatus('1.4.0.7 (plugin build 1.4.0.8)').firmware_label, 'FW 1.4.0.7');
-	for (const generic of ['1.4.0+', '1.4.x', '1.4+', '1.4.0', '1.4']) {
+	for (const fw14 of ['1.4.0.7', '1.4.0.8', '1.4.0.7, 1.4.0.8', '1.4.0.7, 1.4.x', '1.4.0.7 (plugin build 1.4.0.8)', '1.4.0+', '1.4.x', '1.4+', '1.4.0', '1.4']) {
 		assert.deepEqual(
-			computeFirmwareStatus(generic),
+			computeFirmwareStatus(fw14),
 			{ firmware_lines: ['1.4'], firmware_status: '1.4', firmware_label: 'FW 1.4' }
 		);
 	}
@@ -212,7 +201,7 @@ try {
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
 	fs.copyFileSync(path.join(root, 'src/lib/release-label.js'), path.join(fixture, 'src/lib/release-label.js'));
-	for (const file of ['makers.js', 'categories.js']) fs.copyFileSync(path.join(root, 'src/lib', file), path.join(fixture, 'src/lib', file));
+	for (const file of ['makers.js', 'categories.js', 'boots-matrix.js', 'firmware.js']) fs.copyFileSync(path.join(root, 'src/lib', file), path.join(fixture, 'src/lib', file));
 	fs.copyFileSync(path.join(root, 'src/lib/latest-releases-strip.js'), path.join(fixture, 'src/lib/latest-releases-strip.js'));
 	fs.mkdirSync(path.join(fixture, 'schema'));
 	fs.copyFileSync(path.join(root, 'schema/mod.yaml'), path.join(fixture, 'schema/mod.yaml'));
@@ -375,10 +364,13 @@ try {
 		assert.doesNotMatch(text, /readme_html|body_html|"releases"|release_history|readme_from_repo/, 'detail content must stay out of the public catalog and homepage import');
 	}
 	fs.copyFileSync(path.join(root, 'src/lib/categories.js'), path.join(fixture, 'src/lib/categories.js'));
+	if (!fs.existsSync(path.join(dataDir, 'compat.json'))) write('compat.json', '{}');
 	const route = fs.readFileSync(path.join(root, 'src/routes/[section]/[id]/+page.server.js'), 'utf8')
 		.replace("'$lib/data.json'", "'../src/lib/data.json' with { type: 'json' }")
+		.replace("'../../../../data/compat.json'", "'../data/compat.json' with { type: 'json' }")
 		.replace("'$lib/server/details.json'", "'../src/lib/server/details.json' with { type: 'json' }")
-		.replace("'$lib/categories.js'", "'../src/lib/categories.js'");
+		.replace("'$lib/categories.js'", "'../src/lib/categories.js'")
+		.replace("'$lib/firmware.js'", "'../src/lib/firmware.js'");
 	fs.writeFileSync(path.join(fixture, 'scripts/detail-route.js'), route);
 	const { load, entries: detailEntries } = await import(pathToFileURL(path.join(fixture, 'scripts/detail-route.js')).href);
 	assert.ok(

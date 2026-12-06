@@ -10,6 +10,7 @@
 		initials
 	} from '$lib/categories.js';
 	import { assetUrl } from '$lib/media.js';
+	import { formatBootDetailsLines } from '$lib/firmware.js';
 
 	/** Show the ECOSYSTEM summary when an entry has at least this many related links. */
 	const ECOSYSTEM_THRESHOLD = 5;
@@ -18,15 +19,18 @@
 
 	/** @typedef {{ checked_by: string, versions: string, notes: string, status?: string, versions_1_4?: string }} CompatRow */
 
+	/** @typedef {{ source?: string, fw14Build?: string | null, only14?: boolean }} CompatMeta */
+
 	/** @type {{
 	 *   mod: any,
 	 *   byId: Record<string, any>,
 	 *   compatibleIds: string[],
 	 *   launcherIds: string[],
 	 *   bootReportUrl?: string,
-	 *   compatRows?: Record<string, CompatRow>
+	 *   compatRows?: Record<string, CompatRow>,
+	 *   compatMeta?: Record<string, CompatMeta>
 	 * }} */
-	let { mod, byId, compatibleIds, launcherIds, bootReportUrl = '', compatRows } = $props();
+	let { mod, byId, compatibleIds, launcherIds, bootReportUrl = '', compatRows, compatMeta = {} } = $props();
 
 	/** @type {Record<string, boolean>} */
 	let expanded = $state({});
@@ -335,32 +339,29 @@
 									</div>
 								</a>
 								{#if hasBootDetails}
+									{@const summaryLines = formatBootDetailsLines(mod.name, rel.name, row, compatMeta?.[rel.id])}
+									{@const sourceUrl = compatMeta?.[rel.id]?.source}
 									<details class="boot-details">
 										<summary class="boot-details-summary">
 											<CaretIcon />
 											<span>Details</span>
 										</summary>
 										<div class="boot-details-body">
-											{#if row?.versions || row?.versions_1_4}
-												<p class="related-meta">
-													{#if row.versions && row.versions_1_4}
-														<span class="compat-pair"
-															><span class="compat-fw">FW 1.3</span> {row.versions}</span
-														>
-														<span class="compat-pair"
-															><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span
-														>
-													{:else if row.versions_1_4}
-														<span class="compat-pair"
-															><span class="compat-fw">FW 1.4</span> {row.versions_1_4}</span
-														>
-													{:else}
-														{row.versions}
-													{/if}
-												</p>
-											{/if}
+											{#each summaryLines as line}
+												<p class="boot-summary-line">{line}</p>
+											{/each}
 											{#if row?.notes}
 												<p class="related-note">{row.notes}</p>
+											{/if}
+											{#if sourceUrl}
+												<a
+													class="boot-source-link"
+													href={sourceUrl}
+													target="_blank"
+													rel="noopener noreferrer"
+												>
+													Launcher notes <ExternalIcon />
+												</a>
 											{/if}
 										</div>
 									</details>
@@ -612,8 +613,36 @@
 
 	.boot-details-body {
 		display: grid;
+		gap: 0.25rem;
+		padding: 0.1rem 0.6rem 0.5rem 1.58rem;
+	}
+
+	.boot-summary-line {
+		margin: 0;
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 600;
+		line-height: 1.35;
+		color: var(--mpc-pad-text);
+	}
+
+	.boot-source-link {
+		justify-self: start;
+		display: inline-flex;
+		align-items: center;
 		gap: 0.2rem;
-		padding: 0.1rem 0.6rem 0.48rem 1.58rem;
+		font-family: var(--font-sans);
+		font-size: 0.68rem;
+		font-weight: 700;
+		color: var(--mpc-silkscreen-muted);
+		text-decoration: none;
+	}
+
+	.boot-source-link:hover,
+	.boot-source-link:focus-visible {
+		color: var(--mpc-pad-text);
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
