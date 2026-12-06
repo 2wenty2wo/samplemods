@@ -1,0 +1,13 @@
+name: Jellyfish
+description: >-
+  Groundswell's modulation effect with two slots for chorus, flanging, phasing, vibrato,
+  tremolo, auto-pan or frequency shifting. The MPC Sample version uses six Knob FX controls.
+repo: gkparishphilp/groundswell-mpc-plugins
+author: gkparishphilp
+website: https://github.com/gkparishphilp/groundswell-mpc-plugins/tree/main/Jellyfish
+firmware: 1.4.0+
+install: sd-card
+runs_on: [device]
+audience: [musician]
+status: experimental
+note: Build from source. The maker has not tested Jellyfish on MPC hardware.
