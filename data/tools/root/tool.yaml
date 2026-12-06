@@ -1,0 +1,14 @@
+name: ROOT
+description: >-
+  A browser companion for the MPC Sample that uses a phone's microphone to estimate key,
+  chords, tempo and tuning. Audio analysis stays on the phone.
+repo: dav-henriques/root
+author: dav-henriques
+website: https://dav-henriques.github.io/root/
+runs_on:
+  - browser
+install: none
+audience:
+  - musician
+status: experimental # README: "Still to validate on an iPhone + real MPC Sample"
+note: The maker has not yet validated it with an iPhone and a real MPC Sample.
