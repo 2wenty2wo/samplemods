@@ -3,6 +3,7 @@ description: >-
   Dual-channel reverb: a Dark channel (tape, shimmer, freeze) and a World channel (hall, plate, spring), in parallel or in series. Runs as a Knob FX on the MPC Sample, with Mix, Dwell and Decay on the knobs and Dark, Modify and Tone on Shift.
 repo: GreasyCratez/Netherworld
 author: GreasyCratez
+status: experimental # README "Tested on" table lists only: "| 0.1.1 | MPC Key 61 | 3.10.1.12 | 2026-12-05 |"; no MPC Sample test recorded.
 tags:
   - vst
   - effect
