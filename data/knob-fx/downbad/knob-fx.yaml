@@ -1,12 +1,21 @@
-name: DownBad for MPC
-description: Wet channel plus micro-looper multi-effect for Akai MPC standalone. VST2, MPC OS 3.10.1+.
+name: DownBad
+description: >-
+  Wet-channel reverb/delay, continuous micro-looper and GLUE saturator insert effect
+  (BAD MOOD-style). Loads on the MPC Sample as Knob FX from the SD card with six knob parameters
+  (Time, Modify, Mix, plus SHIFT for Clock, Glue, Wet Mode).
 repo: GreasyCratez/DownBad
 author: GreasyCratez
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
+status: experimental # README: "It was not tested on a 64-bit MPC or on an MPC Sample."
+note: Not yet tested on MPC Sample hardware (tested on MPC Key 61).
 tags:
-  - mpc-plugin
-  - vst2
+  - reverb
+  - looper
+  - delay
+  - effect
+  - vst
+install: sd-card
+firmware: 1.4.0+ # README: "DownBad also runs on the MPC Sample as Knob FX. It needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
