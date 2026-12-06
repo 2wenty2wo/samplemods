@@ -1,0 +1,14 @@
+name: Rodent Drive
+description: >-
+  Op-amp distortion for Akai MPC standalone, modelled stage by stage, with drum-friendly extras.
+  VST2, MPC OS 3.10.1+.
+repo: GreasyCratez/RodentDrive
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
