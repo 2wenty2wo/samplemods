@@ -1,0 +1,14 @@
+name: Grit
+description: >-
+  Discoloration sampler instrument for Akai MPC standalone, with the Grit In recording insert. VST2,
+  MPC OS 3.10.1+.
+repo: GreasyCratez/Grit
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
