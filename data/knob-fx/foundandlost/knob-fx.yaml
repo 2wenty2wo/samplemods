@@ -1,0 +1,14 @@
+name: Two-channel multi-effect for Akai MPC standalone
+description: >-
+  Two-channel multi-effect for Akai MPC standalone: twelve modes, series or parallel, circuit-bent
+  page. VST2, MPC OS 3.10.1+.
+repo: GreasyCratez/FoundAndLost
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
