@@ -1617,6 +1617,32 @@
       "note": "Actual SampleTERM v0.1.12 LCD capture from the MPC Sample QA emulator."
     }
   ],
+  "samplos": [
+    {
+      "file": "screenshots/01-main.png",
+      "source": "https://raw.githubusercontent.com/AldanisVigo/SamplOS-Releases/8004ea941970488e3769d3040dbff853f4cae0ca/manual-images/main.png",
+      "repo": "AldanisVigo/SamplOS-Releases",
+      "note": "Main screen from the SamplOS illustrated manual (pinned commit 8004ea9); original PNG"
+    },
+    {
+      "file": "screenshots/02-drum-grid.png",
+      "source": "https://raw.githubusercontent.com/AldanisVigo/SamplOS-Releases/8004ea941970488e3769d3040dbff853f4cae0ca/manual-images/drum-grid.png",
+      "repo": "AldanisVigo/SamplOS-Releases",
+      "note": "Drum grid sequencer screen from the SamplOS illustrated manual (pinned commit 8004ea9); original PNG"
+    },
+    {
+      "file": "screenshots/03-arranger.png",
+      "source": "https://raw.githubusercontent.com/AldanisVigo/SamplOS-Releases/8004ea941970488e3769d3040dbff853f4cae0ca/manual-images/arranger.png",
+      "repo": "AldanisVigo/SamplOS-Releases",
+      "note": "Arranger screen from the SamplOS illustrated manual (pinned commit 8004ea9); original PNG"
+    },
+    {
+      "file": "screenshots/04-mixer.png",
+      "source": "https://raw.githubusercontent.com/AldanisVigo/SamplOS-Releases/8004ea941970488e3769d3040dbff853f4cae0ca/manual-images/mixer.png",
+      "repo": "AldanisVigo/SamplOS-Releases",
+      "note": "Mixer screen from the SamplOS illustrated manual (pinned commit 8004ea9); original PNG"
+    }
+  ],
   "sampqol-os": [
     {
       "file": "screenshots/01-splash.webp",
