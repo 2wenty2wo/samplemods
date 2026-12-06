@@ -1,0 +1,11 @@
+name: MPC 手指鼓練習站
+description: >-
+  Browser finger-drumming lessons for the MPC Sample, with pad prompts, timing feedback and
+  a USB MIDI monitor. The lessons and interface are in Traditional Chinese.
+repo: FocacciaSyin/MpcFingerDrumTrainer
+author: FocacciaSyin
+runs_on: [browser]
+install: none
+audience:
+  - musician
+note: USB MIDI input needs Chrome or Edge on the computer connected to the MPC Sample.
