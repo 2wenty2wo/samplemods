@@ -12,3 +12,8 @@ firmware: 1.3.0.12
 website: https://philwoolley.com/mpdoom/
 runs_on: [device]
 audience: [player]
+videos:
+  - title: Finally! The full DOOM game on the MPC Sample!
+    url: https://www.youtube.com/watch?v=2x9qFt9j9TE
+  - title: Full walkthrough of Doom ported onto the MPC Sample
+    url: https://www.youtube.com/watch?v=IMWIjiZBNrA

@@ -7,6 +7,7 @@ import { readEntries } from './catalog.js';
 import { pluginFirmwareError } from './build-data.js';
 import { readCompat } from './compat.js';
 import { watchVersionPattern } from './watch.js';
+import { normalizeVideos } from './youtube.js';
 import { readMakerProfiles } from './makers.js';
 
 // VALIDATE_ROOT lets tests run this real script against a fixture tree (so c8
@@ -122,6 +123,11 @@ for (const { id, section, file, dir, record, media } of entries) {
 			console.error(`${file}: compatible_versions entry id "${versionId}" must be listed in compatible`);
 			failed = true;
 		}
+	}
+	try { normalizeVideos(record.videos, `${file}`); }
+	catch (error) {
+		console.error(error.message);
+		failed = true;
 	}
 	for (const asset of media) {
 		const bytes = fs.statSync(path.join(dir, asset)).size;

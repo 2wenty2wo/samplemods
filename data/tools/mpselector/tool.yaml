@@ -22,3 +22,6 @@ source: open
 # Release notes for MPC Calculator v0.1.0-beta: launches via MP Selector (also stock autorun / SampleBoot).
 compatible:
   - mpc-calculator
+videos:
+  - title: MP Selector Day One Update
+    url: https://www.youtube.com/watch?v=9XfHbTKA4xs

@@ -195,3 +195,25 @@ properties:
         url:
           type: string
           pattern: ^https?://
+  videos:
+    type: array
+    minItems: 1
+    description: >-
+      Optional YouTube selections shown under Screenshots, in the order listed. Each needs a
+      title and a YouTube link (watch, youtu.be, shorts or embed) or the 11-character video ID.
+      The same video cannot be listed twice.
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - title
+        - url
+      properties:
+        title:
+          type: string
+          minLength: 1
+        url:
+          type: string
+          minLength: 1
+          pattern: ^(https://\S+|[A-Za-z0-9_-]{11})$
+          description: Checked further by scripts/youtube.js (YouTube hosts and 11-character ID only)

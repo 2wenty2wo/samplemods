@@ -196,7 +196,7 @@ try {
 	assert.throws(() => readEntries(dataDir), /missing mod.yaml/);
 	fs.renameSync(path.join(dataDir, 'mods/host/app.yaml'), path.join(dataDir, 'mods/host/mod.yaml'));
 	fs.mkdirSync(path.join(fixture, 'scripts'));
-	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js']) {
+	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'youtube.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
@@ -316,7 +316,11 @@ try {
 	write('mods/host/about.md', '# Local host about');
 	write('media-sources.json', JSON.stringify({ external: [{ file: 'screenshots/01-screen.png', source: 'https://maker.example/screen.png' }] }));
 	assert.equal(validate().status, 0, 'local about files and repo-less media sources must validate');
-	write('apps/player/app.yaml', playerRecord + 'price: paid\nsource: closed\nauthor_url: https://example.com/author\nversion: "99.0"\nreleased: "2026-02-02"\n');
+	write('apps/player/app.yaml', playerRecord + 'videos:\n  - title: Off site\n    url: https://vimeo.com/123\n');
+	assert.match(validate().stderr, /videos\[0\] url must be a YouTube/, 'videos must link to YouTube only');
+	write('apps/player/app.yaml', playerRecord + 'videos:\n  - title: One\n    url: https://youtu.be/dQw4w9WgXcQ\n  - title: Same again\n    url: https://www.youtube.com/watch?v=dQw4w9WgXcQ\n');
+	assert.match(validate().stderr, /videos\[1\] lists the same video as videos\[0\]/, 'duplicate videos must fail validation');
+	write('apps/player/app.yaml', playerRecord + 'price: paid\nsource: closed\nauthor_url: https://example.com/author\nversion: "99.0"\nreleased: "2026-02-02"\nvideos:\n  - title: Walkthrough\n    url: https://youtu.be/dQw4w9WgXcQ\n  - title: Live set\n    url: https://www.youtube.com/watch?v=abcdefghijk\n');
 	write('apps/fork/app.yaml', 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n');
 	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/player': { default_branch: 'develop', readme_path: 'docs/README.md',
 		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' }, releases: [{ tag: 'v1', body: '**New**<iframe>unsafe</iframe>', html_url: 'https://github.com/owner/player/releases/tag/v1' }] } }));
@@ -347,6 +351,11 @@ try {
 	const details = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
 	assert.equal(details.external.release_history.length, 1, 'non-GitHub entries expose cached release history');
 	assert.equal(details.player.release_history[0].tag, 'v1', 'current releases remain available without git history');
+	assert.deepEqual(details.player.videos, [
+		{ id: 'dQw4w9WgXcQ', title: 'Walkthrough' },
+		{ id: 'abcdefghijk', title: 'Live set' }
+	], 'optional videos are normalised into the detail data');
+	assert.equal('videos' in details.external, false, 'entries without videos carry no video data');
 	assert.match(details.external.readme_html, /<h2>Local About<\/h2>/);
 	assert.match(details.external.readme_html, /https:\/\/example.com\/guide.pdf/);
 	assert.doesNotMatch(details.external.readme_html, /script|iframe|unsafe|Stale GitHub/);
@@ -399,6 +408,8 @@ try {
 	assert.equal(externalPage.mod.stars, null);
 	assert.equal(externalPage.mod.contributors, null);
 	assert.equal(details.external.readme_html, externalPage.mod.readme_html);
+	const playerPage = load({ params: { section: 'app', id: 'player' } });
+	assert.deepEqual(playerPage.mod.videos, details.player.videos, 'detail page receives the normalised videos');
 	assert.deepEqual(externalPage.mod.releases, details.external.releases);
 	write('watch.json', JSON.stringify({
 		external: {
