@@ -1,12 +1,20 @@
 name: Bathhouse
-description: Pitch-shifting bucket-brigade delay for Akai MPC standalone. VST2, MPC OS 3.10.1+.
+description: >-
+  Pitch-shifting stereo bucket-brigade delay whose clock steps repeats through up to three pitches
+  (Thermae-style). Loads on the MPC Sample as Knob FX from the SD card with six knob parameters
+  (Mix, Regen, Int 1, plus SHIFT for LPF, Glide, Int 2).
 repo: GreasyCratez/Bathhouse
 author: GreasyCratez
-runs_on:
-  - device
-install: sd-card
-audience:
-  - musician
+status: experimental # README: "Not tested on a 64-bit MPC or on the MPC Sample."
+note: Not yet tested on MPC Sample hardware (tested on MPC Key 61).
 tags:
-  - mpc-plugin
-  - vst2
+  - delay
+  - pitch
+  - effect
+  - vst
+install: sd-card
+firmware: 1.4.0+ # README: "Bathhouse runs on the MPC Sample as Knob FX. 1. Use MPC Sample firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
