@@ -6,9 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  issues: write
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: star-list
@@ -26,9 +24,18 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Create bot token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
       - name: Validate draft entries and open pull requests
         # The script runs npm test per candidate; failures still get a draft PR.
         run: node scripts/check-star-list.js
         env:
           STAR_LIST_TOKEN: ${{ secrets.STAR_LIST_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}

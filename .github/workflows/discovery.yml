@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: discovery
@@ -26,9 +25,16 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Create bot token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-issues: write
       - run: node scripts/discover.js
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           DISCOVERY_FEED_URL: ${{ secrets.DISCOVERY_FEED_URL }}
           DISCOVERY_LIST_URL: ${{ secrets.DISCOVERY_LIST_URL }}
