@@ -37,7 +37,7 @@ export const COMPAT_LAUNCHERS = {
 			return {
 				versions: plainText(cells[1].tokens).trim(),
 				status: 'Works',
-				checked_by: 'Tested',
+				checked_by: '',
 				notes: ''
 			};
 		}
