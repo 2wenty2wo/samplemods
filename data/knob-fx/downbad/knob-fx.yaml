@@ -1,0 +1,12 @@
+name: DownBad for MPC
+description: Wet channel plus micro-looper multi-effect for Akai MPC standalone. VST2, MPC OS 3.10.1+.
+repo: GreasyCratez/DownBad
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
