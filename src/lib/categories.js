@@ -224,6 +224,12 @@ export function githubNewEntryIssueUrl() {
 	return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?template=new-entry.yml`;
 }
 
+/** Boot report form with the catalog entry prefilled. */
+export function githubBootReportIssueUrl(entryUrl) {
+	const params = new URLSearchParams({ template: 'boot-report.yml', entry: entryUrl });
+	return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
+}
+
 /** @param {string} section */
 export function sectionLabel(section) {
 	return SECTION_LABELS[section] ?? section;

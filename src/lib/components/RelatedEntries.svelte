@@ -1,6 +1,7 @@
 <script>
 	import { base } from '$app/paths';
 	import CheckIcon from '$lib/CheckIcon.svelte';
+	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
 	import {
 		sectionGlow,
@@ -21,9 +22,10 @@
 	 *   byId: Record<string, any>,
 	 *   compatibleIds: string[],
 	 *   launcherIds: string[],
+	 *   bootReportUrl?: string,
 	 *   compatRows?: Record<string, CompatRow>
 	 * }} */
-	let { mod, byId, compatibleIds, launcherIds, compatRows } = $props();
+	let { mod, byId, compatibleIds, launcherIds, bootReportUrl = '', compatRows } = $props();
 
 	/** @type {Record<string, boolean>} */
 	let expanded = $state({});
@@ -92,10 +94,10 @@
 				withCompat: false
 			});
 		}
-		if (boots.length) {
+		if (boots.length || bootReportUrl) {
 			list.push({
 				key: 'boots',
-				heading: `Boots from (${boots.length})`,
+				heading: boots.length ? `Boots from (${boots.length})` : 'Boots from',
 				showAllLabel: `Show all ${boots.length} launchers`,
 				ids: boots,
 				withCompat: true
@@ -251,17 +253,23 @@
 
 		{#each groups as group (group.key)}
 			{@const open = !hydrated || isExpanded(group.key) || group.ids.length <= ROW_CAP}
+			{@const hasMatrixLink = group.key === 'boots' || (group.key === 'compatible' && modIsBootLauncher)}
 			<section
 				class="detail-section related-group"
 				class:is-expanded={open}
 				data-group={group.key}
 			>
-				<h2 class="silk-heading">{group.heading}</h2>
-				{#if group.key === 'boots' || (group.key === 'compatible' && modIsBootLauncher)}
-					<p class="hw-band-sub">
-						<a href="{base}/boots/">See the full launcher matrix →</a>
-					</p>
-				{/if}
+				<div class="related-group-head">
+					<h2 class="silk-heading">{group.heading}</h2>
+					{#if hasMatrixLink}
+						<a
+							class="related-head-link"
+							href="{base}/boots/"
+							aria-label="See the full launcher matrix"
+						>Full matrix →</a>
+					{/if}
+				</div>
+				{#if group.ids.length}
 				<ul class="related-row-list mpc-tray mpc-tray-list">
 					{#each group.ids as id, index}
 						{@const rel = byId[id]}
@@ -323,6 +331,9 @@
 						</li>
 					{/each}
 				</ul>
+				{:else if group.key === 'boots'}
+					<p class="related-empty mpc-tray">No launcher recorded yet.</p>
+				{/if}
 				{#if hydrated && group.ids.length > ROW_CAP}
 					<button
 						type="button"
@@ -333,6 +344,16 @@
 						{open ? 'Show fewer' : group.showAllLabel}
 						<span class="related-show-caret" aria-hidden="true">{open ? '▴' : '▾'}</span>
 					</button>
+				{/if}
+				{#if group.key === 'boots' && bootReportUrl}
+					<a
+						class="hw-btn related-show-all boot-report-link"
+						href={bootReportUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Did it boot? Tell us <ExternalIcon />
+					</a>
 				{/if}
 			</section>
 		{/each}
@@ -365,6 +386,40 @@
 
 	.related-group {
 		gap: 0.45rem;
+	}
+
+	.related-group-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.related-head-link {
+		font-family: var(--font-sans);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		color: var(--mpc-silkscreen-muted);
+		text-decoration: none;
+		white-space: nowrap;
+		transition: color 120ms ease;
+	}
+
+	.related-head-link:hover,
+	.related-head-link:focus-visible {
+		color: var(--mpc-pad-text);
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+	}
+
+	.related-empty {
+		margin: 0;
+		padding: 0.52rem 0.65rem;
+		font-family: var(--font-sans);
+		font-size: 0.76rem;
+		line-height: 1.35;
+		color: var(--mpc-silkscreen-muted);
 	}
 
 	/* Cap only after JS hydration so no-JS / SSR keeps every row visible. */
