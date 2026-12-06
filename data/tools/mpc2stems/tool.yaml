@@ -1,0 +1,12 @@
+name: mpc2stems
+description: >-
+  A desktop converter for MPC Sample projects that exports per-pad WAV stems and GarageBand
+  projects. Firmware rendering uses a local stock 1.4.0.8 updater with QEMU and OpenSSH.
+repo: ioma8/mpc2stems
+author: ioma8
+runs_on:
+  - desktop
+install: desktop
+firmware: 1.4.0.8
+audience:
+  - musician
