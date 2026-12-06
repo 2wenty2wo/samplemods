@@ -55,6 +55,22 @@ Pull requests must leave bot-owned `data/github.json`, `data/readme/**`, `data/c
 
    Entries may include a hand-written `about.md` beside their YAML. It fills the detail page's About section through the same Markdown sanitizer as GitHub READMEs; relative links and images resolve against `website` (or the repo when present). A local `about.md` overrides the cached GitHub README, which is useful when a repo's README is thin.
 
+Optional `videos` adds YouTube selections under the screenshots, in the order listed. Each item needs a `title` and a `url`, which can be a `youtube.com/watch?v=`, `youtu.be/`, `youtube.com/shorts/` or `/embed/` link, or the bare 11-character video ID. Anything else, including other hosts or the same video listed twice, fails validation. The title labels the play button and player for assistive technology. Videos load only after a reader clicks:
+
+```yaml
+videos:
+  - title: Full walkthrough
+    url: https://youtu.be/dQw4w9WgXcQ
+```
+
+To pick up a project's new uploads automatically, add `youtube_watch` with the maker's canonical channel ID (it starts with `UC`; a `@handle` will not work) and one or more title phrases. The 6-hourly refresh job reads the channel's public feed (one request per channel, no API key) and caches only the videos whose titles match a phrase from any project watching that channel in `data/watch.json`, so unrelated uploads never change that file or trigger a deploy; the build only reads that cache and applies each project's own phrases. A video is added when its title contains any phrase as whole words, ignoring case and punctuation (`MP Selector` matches "MP Selector: Day One" but not "MP Selectors"). Matches follow the manual `videos`, newest first; a video already listed under `videos` keeps its title and position. The feed only lists a channel's most recent uploads, so the cache keeps earlier matches as they age out, and drops a video whose title is edited to no longer match. Editing or removing a rule takes effect on the next build; a newly added phrase finds older videos only while they are still in the feed.
+
+```yaml
+youtube_watch:
+  channel: UC3r0pH_hFFBhU8iv73BTQaA
+  keywords: ["MP Selector"]
+```
+
    For repo-less entries, optional `version: "1.2.3"` and `released: "2026-11-07"` provide a hand-maintained latest release linked to `website`. Quote the date and use a real YYYY-MM-DD calendar date. Record a source note when using a product-page update date. GitHub release metadata remains authoritative for entries with `repo`. Optional `watch: https://…` points at an upstream URL the refresh job polls every 6 hours and reports changes in a `release-watch` issue by default. Prefer an RSS/Atom feed or a stable JSON endpoint over a plain HTML page. Add `watch_version` alongside `watch` to propose a PR when its regex, with exactly one capture group, captures a different version in the newest feed item's title or link and the item has a publication date, with captured hyphens converted to spaces.
 
    Optional `watch_pages: [https://example.com/#section-id]` watches partner HTML pages (any entry, with or without `repo`). A URL `#fragment` fingerprints only that element's visible text; without a fragment, the whole page text is used. Markup-only churn is ignored. On text change, a `release-watch` issue includes added/removed lines so maintainers can update fields such as `compatible`.

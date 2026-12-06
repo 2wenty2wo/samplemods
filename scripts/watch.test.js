@@ -11,6 +11,7 @@ import {
 	extractPageWatchText,
 	fingerprint,
 	manualReleases,
+	mergeYoutubeVideos,
 	pageWatchDisplay,
 	pageWatchFingerprint,
 	pageWatchChangedIssueTitle,
@@ -18,6 +19,7 @@ import {
 	pageWatchMissingIssueTitle,
 	pageWatchStateKey,
 	parseFeedItems,
+	parseYoutubeFeed,
 	runWatch,
 	serializeState,
 	watchVersionPattern
@@ -566,6 +568,182 @@ globalThis.fetch = async (url) => {
 	}
 }
 
+// ---- YouTube channel watch (`youtube_watch`): one public feed fetch per channel, cached in watch.json ----
+{
+	const CH_A = 'UC3r0pH_hFFBhU8iv73BTQaA';
+	const CH_B = 'UCaaaaaaaaaaaaaaaaaaaaaa';
+	const feedUrl = (channel) => `https://www.youtube.com/feeds/videos.xml?channel_id=${channel}`;
+	const ytFeed = (videos, channel = CH_A) => `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=${channel}"/>
+ <id>yt:channel:${channel.slice(2)}</id>
+ <yt:channelId>${channel.slice(2)}</yt:channelId>
+ <title>fomoPhil</title>
+ <published>2020-01-01T00:00:00+00:00</published>
+${videos.map(({ id, title, published, updated }) => ` <entry>
+  <id>yt:video:${id}</id>
+  <yt:videoId>${id}</yt:videoId>
+  <yt:channelId>${channel}</yt:channelId>
+  <title>${title}</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=${id}"/>
+  <published>${published}</published>
+  <updated>${updated ?? published}</updated>
+  <media:group><media:title>${title}</media:title></media:group>
+ </entry>`).join('\n')}
+</feed>`;
+	const v1 = { id: 'aaaaaaaaaa1', title: 'MP Selector Day One Update', published: '2026-12-01T01:00:00+00:00' };
+	const v2 = { id: 'bbbbbbbbbb2', title: 'Tom &amp; Jerry&#39;s &quot;Doom ported&quot; demo', published: '2026-12-03T01:00:00+00:00', updated: '2026-12-09T09:00:00+00:00' };
+	const v3 = { id: 'cccccccccc3', title: 'Unrelated upload', published: '2026-12-05T01:00:00+00:00' };
+	const v4 = { id: 'dddddddddd4', title: 'MP Selector v2', published: '2026-12-07T01:00:00+00:00' };
+
+	// Parser: decoded titles, publication (not update) dates, link-derived IDs, channel check.
+	assert.deepEqual(parseYoutubeFeed(ytFeed([v2, v1]), 'text/xml; charset=UTF-8', CH_A), [
+		{ id: 'bbbbbbbbbb2', title: 'Tom & Jerry\'s "Doom ported" demo', published_at: '2026-12-03T01:00:00.000Z' },
+		{ id: 'aaaaaaaaaa1', title: 'MP Selector Day One Update', published_at: '2026-12-01T01:00:00.000Z' }
+	]);
+	assert.deepEqual(parseYoutubeFeed(ytFeed([]), 'text/xml', CH_A), [], 'a feed with no entries is valid');
+	assert.deepEqual(
+		parseYoutubeFeed(ytFeed([v1]).replace(`<yt:channelId>${CH_A.slice(2)}</yt:channelId>`, `<yt:channelId>${CH_A}</yt:channelId>`), 'text/xml', CH_A).map((v) => v.id),
+		['aaaaaaaaaa1'],
+		'a header carrying the full channel ID is accepted too'
+	);
+	assert.throws(() => parseYoutubeFeed(ytFeed([v1], CH_B), 'text/xml', CH_A), /not the feed for channel/);
+	assert.throws(() => parseYoutubeFeed('<html>blocked</html>', 'text/html', CH_A), /not the feed for channel/);
+	assert.throws(() => parseYoutubeFeed('{"a":1}', 'application/json', CH_A), /not the feed for channel/);
+	assert.throws(
+		() => parseYoutubeFeed(ytFeed([v1]).replace('watch?v=aaaaaaaaaa1', 'watch?v=bad'), 'text/xml', CH_A),
+		/no valid video links/
+	);
+	assert.deepEqual(
+		parseYoutubeFeed(ytFeed([v1, v2]).replace('https://www.youtube.com/watch?v=aaaaaaaaaa1', 'https://evil.example/watch?v=aaaaaaaaaa1'), 'text/xml', CH_A).map((v) => v.id),
+		['bbbbbbbbbb2'],
+		'entries linking outside YouTube are dropped'
+	);
+
+	// Merge caches only active matches: the feed's current title decides for videos still in it,
+	// aged-out matches stay while they match, and everything else is dropped.
+	assert.deepEqual(
+		mergeYoutubeVideos(
+			{ videos: [
+				{ id: v1.id, title: 'Doom old title', published_at: '2026-12-01T01:00:00.000Z' },
+				{ id: 'iiiiiiiiii9', title: 'Doom aged out', published_at: '2026-11-01T00:00:00.000Z' },
+				{ id: 'jjjjjjjjjj0', title: 'No longer eligible', published_at: '2026-11-02T00:00:00.000Z' },
+				{ id: v3.id, title: 'Doom retitled later', published_at: '2026-12-02T00:00:00.000Z' }
+			] },
+			[
+				{ id: v2.id, title: 'Doom two', published_at: '2026-12-03T01:00:00.000Z' },
+				{ id: v1.id, title: 'Doom new title', published_at: null },
+				{ id: v3.id, title: 'Now unrelated', published_at: '2026-12-02T00:00:00.000Z' },
+				{ id: v4.id, title: 'Unrelated upload', published_at: '2026-12-07T01:00:00.000Z' }
+			],
+			['doom']
+		),
+		[
+			{ id: v2.id, title: 'Doom two', published_at: '2026-12-03T01:00:00.000Z' },
+			{ id: v1.id, title: 'Doom new title', published_at: '2026-12-01T01:00:00.000Z' },
+			{ id: 'iiiiiiiiii9', title: 'Doom aged out', published_at: '2026-11-01T00:00:00.000Z' }
+		]
+	);
+
+	const rule = (id, channel = CH_A, keywords = ['MP Selector']) => ({ id, section: 'tools', record: { name: id, youtube_watch: { channel, keywords } } });
+	const entries = [
+		rule('shares-a-1'),
+		rule('shares-a-2', CH_A, ['Doom ported']),
+		rule('other-channel', CH_B),
+		rule('bad-channel', '@fomoPhil'),
+		{ id: 'no-rule', section: 'tools', record: { name: 'No rule' } }
+	];
+	const fetched = [];
+	const feeds = { [feedUrl(CH_A)]: ytFeed([v1, v2, v3]), [feedUrl(CH_B)]: ytFeed([v3], CH_B) };
+	const ytFetch = (override = {}) => async (url) => {
+		fetched.push(url);
+		const body = { ...feeds, ...override }[url];
+		if (body instanceof Response) return body;
+		if (body === undefined) throw new Error(`Unexpected fetch ${url}`);
+		return new Response(body, { headers: { 'content-type': 'text/xml; charset=UTF-8' } });
+	};
+
+	const ytTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'watch-yt-'));
+	const ytState = path.join(ytTmp, 'watch.json');
+	const ytQuiet = { log: console.log, warn: console.warn };
+	const realFetchYt = globalThis.fetch;
+	console.log = console.warn = () => {};
+	// No GitHub API traffic is allowed: YouTube watching never opens issues or pull requests.
+	globalThis.fetch = async (url) => { throw new Error(`Unexpected GitHub request ${url}`); };
+	try {
+		fs.writeFileSync(ytState, serializeState({ demo: { url: 'https://a.example/feed', fingerprint: 'x' } }));
+		await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch(), token: 't', repository: 'o/r', now: () => 'Y1' });
+		assert.deepEqual([...fetched].sort(), [feedUrl(CH_A), feedUrl(CH_B)].sort(), 'one fetch per unique valid channel, none for entries without a rule');
+		const first = JSON.parse(fs.readFileSync(ytState, 'utf8'));
+		assert.deepEqual(first.demo, { url: 'https://a.example/feed', fingerprint: 'x' }, 'other watch state is untouched');
+		assert.equal(first[`youtube:${CH_A}`].url, feedUrl(CH_A));
+		assert.equal(first[`youtube:${CH_A}`].checked_at, 'Y1');
+		assert.deepEqual(first[`youtube:${CH_A}`].videos.map((v) => v.id), ['bbbbbbbbbb2', 'aaaaaaaaaa1'], 'only matches of any project on the channel are cached, newest first (the unrelated upload is not)');
+		assert.equal(first[`youtube:${CH_A}`].videos[0].title, 'Tom & Jerry\'s "Doom ported" demo');
+		assert.deepEqual(Object.keys(first).sort(), ['demo', `youtube:${CH_A}`].sort(), 'a channel with no matching video writes no cache');
+		const baseline = fs.readFileSync(ytState, 'utf8');
+
+		// Unchanged feed: no rewrite, no timestamp churn.
+		fetched.length = 0;
+		await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch(), token: 't', repository: 'o/r', now: () => 'Y2' });
+		assert.equal(fs.readFileSync(ytState, 'utf8'), baseline, 'unchanged feed must not rewrite state');
+		assert.equal(fetched.length, 2, 'still one fetch per channel on a repeat run');
+
+		// Failures keep the cache byte-for-byte: HTTP error, wrong channel, not a feed, unusable entries.
+		for (const [label, response] of [
+			['HTTP 500', new Response('oops', { status: 500 })],
+			['wrong channel', new Response(ytFeed([v4], CH_B), { headers: { 'content-type': 'text/xml' } })],
+			['consent page', new Response('<html><body>Before you continue</body></html>', { headers: { 'content-type': 'text/html' } })],
+			['no valid links', new Response(ytFeed([v4]).replace('watch?v=dddddddddd4', 'watch?v=x'), { headers: { 'content-type': 'text/xml' } })]
+		]) {
+			await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: response }), token: 't', repository: 'o/r', now: () => 'Y3' });
+			assert.equal(fs.readFileSync(ytState, 'utf8'), baseline, `${label} must keep the previous cache`);
+		}
+		const thrown = await runWatch({ entries, statePath: ytState, fetchImpl: async (url) => { if (url === feedUrl(CH_A)) throw new Error('network down'); return new Response(ytFeed([v3], CH_B), { headers: { 'content-type': 'text/xml' } }); }, token: null, repository: null, now: () => 'Y3' });
+		assert.equal(fs.readFileSync(ytState, 'utf8'), baseline, 'a thrown fetch keeps the previous cache');
+		assert.ok(thrown.results.some((r) => r.kind === 'youtube' && /network down/.test(r.error)));
+
+		// A new upload; v1 has aged out of the feed's window but stays cached.
+		await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([v4, v3, v2]) }), token: 't', repository: 'o/r', now: () => 'Y4' });
+		const aged = JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`];
+		assert.deepEqual(aged.videos.map((v) => v.id), ['dddddddddd4', 'bbbbbbbbbb2', 'aaaaaaaaaa1'], 'aged-out matches persist');
+		assert.equal(aged.checked_at, 'Y4');
+
+		// An unrelated upload on its own leaves state byte-identical, so the workflow commits and deploys nothing.
+		const agedBytes = fs.readFileSync(ytState, 'utf8');
+		const v5 = { id: 'eeeeeeeeee5', title: 'Brand new unrelated video', published: '2026-12-08T01:00:00+00:00' };
+		await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([v5, v4, v3, v2]) }), token: 't', repository: 'o/r', now: () => 'Y4b' });
+		assert.equal(fs.readFileSync(ytState, 'utf8'), agedBytes, 'an unrelated upload must not change state');
+
+		// A cached video whose feed title no longer matches is removed.
+		await runWatch({ entries, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([v5, v4, v3, { ...v2, title: 'Tom retitled, off topic' }]) }), token: 't', repository: 'o/r', now: () => 'Y4c' });
+		const retitled = JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`];
+		assert.deepEqual(retitled.videos.map((v) => v.id), ['dddddddddd4', 'aaaaaaaaaa1'], 'a video that stops matching is removed from the cache');
+		assert.equal(retitled.checked_at, 'Y4c');
+
+		// Dry run reports but never writes.
+		const afterAged = fs.readFileSync(ytState, 'utf8');
+		await runWatch({ entries, statePath: ytState, dryRun: true, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([v4, v3, v2, { ...v1, title: 'MP Selector renamed' }]) }), token: null, repository: null, now: () => 'Y5' });
+		assert.equal(fs.readFileSync(ytState, 'utf8'), afterAged, 'dry run must not write state');
+
+		// A corrupt cache is replaced by a clean one from the next good response.
+		fs.writeFileSync(ytState, serializeState({ [`youtube:${CH_A}`]: { url: feedUrl(CH_A), videos: [null, { id: 'bad id', title: 'x' }] } }));
+		await runWatch({ entries: [rule('only')], statePath: ytState, fetchImpl: ytFetch(), token: null, repository: null, now: () => 'Y6' });
+		assert.deepEqual(JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`].videos.map((v) => v.id), ['aaaaaaaaaa1']);
+
+		// No youtube_watch rules anywhere: nothing is fetched and state is left alone.
+		fetched.length = 0;
+		const before = fs.readFileSync(ytState, 'utf8');
+		await runWatch({ entries: [entries[4]], statePath: ytState, fetchImpl: ytFetch(), token: null, repository: null, now: () => 'Y7' });
+		assert.equal(fetched.length, 0);
+		assert.equal(fs.readFileSync(ytState, 'utf8'), before);
+	} finally {
+		globalThis.fetch = realFetchYt;
+		Object.assign(console, ytQuiet);
+		fs.rmSync(ytTmp, { recursive: true, force: true });
+	}
+}
+
 console.log(
-	'Watch checks passed: RSS channel dates ignored, first-item change, JSON, decideWatchUpdate, HTML hash, no-op runs, alert retry, page watch extract/diff, CLI dry-run.'
+	'Watch checks passed: RSS channel dates ignored, first-item change, JSON, decideWatchUpdate, HTML hash, no-op runs, alert retry, page watch extract/diff, YouTube channel cache, CLI dry-run.'
 );

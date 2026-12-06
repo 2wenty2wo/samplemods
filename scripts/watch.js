@@ -7,6 +7,16 @@ import yaml from 'js-yaml';
 import { readEntries, SECTION_FILES } from './catalog.js';
 import { createCatalogPullRequest, markdownText, repoId } from './check-star-list.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
+import {
+	cachedVideos,
+	decodeXmlText,
+	newestFirst,
+	normalizeYoutubeWatch,
+	titleMatches,
+	youtubeFeedUrl,
+	youtubeVideoId,
+	youtubeWatchKey
+} from './youtube.js';
 
 const root = process.env.WATCH_ROOT
 	? path.resolve(process.env.WATCH_ROOT)
@@ -172,6 +182,53 @@ export function serializeState(state) {
 		Object.keys(state).sort().map((key) => [key, state[key]])
 	);
 	return `${JSON.stringify(sorted, null, 2)}\n`;
+}
+
+/**
+ * Videos from a YouTube channel's public Atom feed, via the shared feed parser.
+ * Titles are entity-decoded and IDs come from the validated watch link, never from raw text.
+ * Throws when the body is not this channel's feed, so callers keep their old cache.
+ * @param {string} body
+ * @param {string} contentType
+ * @param {string} channel validated channel ID
+ * @returns {Array<{ id: string, title: string, published_at: string | null }>}
+ */
+export function parseYoutubeFeed(body, contentType, channel) {
+	// The feed header names the channel without its "UC" prefix; entries use the full ID.
+	const header = String(body ?? '').split(/<entry\b/i)[0];
+	if (![channel, channel.slice(2)].some((id) => header.includes(`<yt:channelId>${id}</yt:channelId>`))) {
+		throw new Error(`response is not the feed for channel ${channel}`);
+	}
+	const items = parseFeedItems(body, contentType, Infinity, true);
+	if (!items) throw new Error('response is not an Atom feed');
+	const videos = [];
+	for (const item of items) {
+		const id = youtubeVideoId(item.html_url);
+		const title = decodeXmlText(item.title);
+		if (id && title) videos.push({ id, title, published_at: item.published_at });
+	}
+	if (items.length && !videos.length) throw new Error('feed entries have no valid video links');
+	return videos;
+}
+
+/**
+ * Cache = only videos whose title matches an active phrase, so unrelated uploads never change
+ * data/watch.json (and never trigger a deploy). Current feed items decide for themselves (a
+ * title that stops matching is removed); earlier matches that aged out of the feed's short
+ * window are kept while they still match. Sorted so an unchanged feed gives identical data.
+ * @param {any} previous cached state for the channel
+ * @param {Array<{ id: string, title: string, published_at: string | null }>} fetched
+ * @param {string[]} keywords union of the phrases of every project using the channel
+ */
+export function mergeYoutubeVideos(previous, fetched, keywords) {
+	const before = new Map(cachedVideos(previous).map((video) => [video.id, video]));
+	const inFeed = new Set(fetched.map((video) => video.id));
+	const byId = new Map([...before].filter(([id, video]) => !inFeed.has(id) && titleMatches(video.title, keywords)));
+	for (const video of fetched) {
+		if (!titleMatches(video.title, keywords)) continue;
+		byId.set(video.id, { ...video, published_at: video.published_at ?? before.get(video.id)?.published_at ?? null });
+	}
+	return [...byId.values()].sort(newestFirst);
 }
 
 /** Distinct data/watch.json key so page watches never clash with release `watch:` state. */
@@ -712,6 +769,50 @@ export async function runWatch(options = {}) {
 					stateKey
 				});
 			}
+		}
+	}
+
+	// YouTube channels named by `youtube_watch`: at most one public feed fetch per unique valid
+	// channel, cached under `youtube:<channelId>`. No alerts; a failed or malformed response
+	// keeps the old cache, and an unchanged feed leaves state (and checked_at) untouched.
+	/** @type {Map<string, string[]>} channel → union of every project's phrases */
+	const channels = new Map();
+	for (const entry of allEntries) {
+		if (entry.record?.youtube_watch === undefined) continue;
+		try {
+			const rule = normalizeYoutubeWatch(entry.record.youtube_watch, entry.id);
+			channels.set(rule.channel, [...(channels.get(rule.channel) ?? []), ...rule.keywords]);
+		} catch (error) {
+			console.warn(`${error.message}; skipped`);
+		}
+	}
+	for (const [channel, keywords] of channels) {
+		const key = youtubeWatchKey(channel);
+		const url = youtubeFeedUrl(channel);
+		const previous = state[key] ?? null;
+		try {
+			const response = await fetchImpl(url, {
+				signal: AbortSignal.timeout(FETCH_MS),
+				headers: { 'User-Agent': USER_AGENT, Accept: 'application/atom+xml,application/xml,text/xml,*/*' }
+			});
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const body = await response.text();
+			const fetched = parseYoutubeFeed(body, response.headers.get('content-type') ?? '', channel);
+			const videos = mergeYoutubeVideos(previous, fetched, keywords);
+			// A new channel with no matching video writes nothing, so it cannot cause a deploy.
+			const unchanged = previous
+				? previous.url === url && isDeepStrictEqual(previous.videos, videos)
+				: videos.length === 0;
+			results.push({ id: key, url, kind: 'youtube', videos: videos.length, changed: !unchanged });
+			if (unchanged) {
+				console.log(`${key}: unchanged`);
+				continue;
+			}
+			nextState[key] = { url, videos, checked_at: now() };
+			console.log(`${key}: ${videos.length} videos cached`);
+		} catch (error) {
+			console.warn(`${key}: youtube feed failed (${error.message}); keeping previous cache`);
+			results.push({ id: key, url, error: error.message, kind: 'youtube' });
 		}
 	}
 

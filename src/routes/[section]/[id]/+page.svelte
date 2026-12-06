@@ -21,6 +21,7 @@
 	import EntryQuickFacts from '$lib/components/EntryQuickFacts.svelte';
 	import RelatedEntries from '$lib/components/RelatedEntries.svelte';
 	import ScreenshotGallery from '$lib/components/ScreenshotGallery.svelte';
+	import VideoGallery from '$lib/components/VideoGallery.svelte';
 	import AboutReadme from '$lib/components/AboutReadme.svelte';
 	import ReleasesList from '$lib/components/ReleasesList.svelte';
 	import SuggestEditBar from '$lib/components/SuggestEditBar.svelte';
@@ -32,6 +33,7 @@
 	const byId = $derived(Object.fromEntries((data.mods ?? []).map((m) => [m.id, m])));
 	const logoSrc = $derived(assetUrl(mod.logo));
 	const shots = $derived((mod.screenshots ?? []).map((p) => assetUrl(p)).filter(Boolean));
+	const videos = $derived(mod.videos ?? []);
 	const install = $derived(installLabel(mod.install));
 	const glow = $derived(sectionGlow(mod.section));
 	const priceChip = $derived(priceBadge(mod.price));
@@ -265,6 +267,10 @@
 					{onScreenImageLoad}
 					{openLightbox}
 				/>
+				<!-- Keyed by project so a reused page component never carries "playing" over to another project. -->
+				{#key mod.id}
+					<VideoGallery {mod} {videos} />
+				{/key}
 				<AboutReadme
 					{mod}
 					{isLongReadme}
