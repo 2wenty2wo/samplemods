@@ -36,8 +36,14 @@ compatible:
   # "In SampleBoot, select the new hdslaveOS entry."
   # https://github.com/hdslave/hdslaveOS#install — WIP; no firmware scope inferred.
   - hdslaveos
+  # SXL alpha.0.1.0 release notes describe optional HS Boot or Sample Boot setup via https://mpcsxl.com, preserving existing menus.
+  # https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.1.0
+  # The installer does not offer SampleBoot for firmware 1.4.0.7.
+  - sxl
 compatible_versions:
   # Maker-reported SampleBoot startup fix: https://github.com/briwil/console-mpc/releases/tag/v0.0.27
   console-mpc: 0.0.27 or later
   # Maker-reported, checked on a physical MPC: https://github.com/AlekseyMalykh/am-mod/releases/tag/r30d-beta3
   am-mod: r30d beta3 or later
+  # Upstream release notes and readme.txt, see https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.1.0
+  sxl: alpha.0.1.0
