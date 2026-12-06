@@ -110,6 +110,9 @@ if (requireBuild || hasFreshBuild) {
 			const launcherBox = html.match(/<section\b[^>]*data-group="boots"[^>]*>([\s\S]*?)<\/section>/);
 			assert.ok(launcherBox, `${entryId}: launcher box exists even before any launcher is recorded`);
 			assert.match(launcherBox[1], /See the full launcher matrix[\s\S]*Did it boot\? Tell us/, `${entryId}: report link follows the matrix link inside the launcher box`);
+			if (entryId === 'gridzilla') {
+				assert.ok(launcherBox[1].includes('No launcher recorded yet.'), 'gridzilla: shows empty-state launcher message');
+			}
 		}
 	}
 	for (const entry of mods.filter((mod) => mod.install !== 'sd-card' || isBootLauncher(mod) || ['guides', 'dev'].includes(mod.section))) {
