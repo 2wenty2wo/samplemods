@@ -128,7 +128,7 @@ if (requireBuild || hasFreshBuild) {
 		if (shouldShow) {
 			const launcherBox = html.match(/<section\b[^>]*data-group="boots"[^>]*>([\s\S]*?)<\/section>/);
 			assert.ok(launcherBox, `${entry.id}: launcher box exists even before any launcher is recorded`);
-			assert.match(launcherBox[1], /See the full launcher matrix[\s\S]*Did it boot\? Tell us/, `${entry.id}: report link follows the matrix link inside the launcher box`);
+			assert.match(launcherBox[1], /Compare launchers[\s\S]*Did it boot\? Tell us/, `${entry.id}: report link follows the matrix link inside the launcher box`);
 			const launcherIds = (entry.launchers ?? []).filter((id) => isBootLauncher(byId.get(id))
 				&& !(entry.requires ?? []).includes(id) && !(entry.based_on ?? []).includes(id));
 			assert.equal(launcherBox[1].includes('No launcher recorded yet.'), launcherIds.length === 0, `${entry.id}: empty state follows current launchers`);

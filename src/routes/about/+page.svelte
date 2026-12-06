@@ -30,8 +30,8 @@
 			<p class="mpc-hero-kicker">ABOUT THIS PROJECT</p>
 			<h1 class="mpc-hero-title">About {SITE_NAME}</h1>
 			<p class="mpc-hero-lead">
-				A fast, static, community-curated directory of custom firmware mods, apps, plugins, Knob FX,
-				games, tools and guides for the Akai MPC Sample standalone sampler.
+				A community catalog of custom firmware mods, apps, plugins, Knob FX, games, tools and guides
+				for the Akai MPC Sample.
 			</p>
 		</div>
 	</div>

@@ -228,7 +228,7 @@
 						<span>Release notes</span>
 					</span>
 					{#if rel.truncated}
-						<span class="trunc-badge">Truncated</span>
+						<span class="trunc-badge">Shortened</span>
 					{/if}
 				</summary>
 				<div class="release-notes-box">
@@ -237,7 +237,7 @@
 				{#if rel.truncated || (rel.html_url && rel.status !== 'removed')}
 					<div class="release-notes-footer">
 						{#if rel.truncated}
-							<span class="release-truncated-text">{rel.html_url && rel.status !== 'removed' ? 'Truncated ·' : 'Truncated'}</span>
+							<span class="release-truncated-text">{rel.html_url && rel.status !== 'removed' ? 'Shortened ·' : 'Shortened'}</span>
 						{/if}
 						{#if rel.html_url && rel.status !== 'removed'}
 							<a

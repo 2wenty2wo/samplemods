@@ -153,7 +153,7 @@ export function buildSceneStats(entries, makers, history, { asOf, growth = null,
 			'Non-GitHub release counts and dates are listed separately. An unknown release count is null, not zero. Manual released dates are catalog declarations.',
 			'Weekly buckets start Monday in UTC; the current week is partial. Older releases recovered from snapshots predate catalog observation and are not a complete archive.',
 			'Catalog growth counts first-parent committed YAML files at each day’s end, including removals. It is null when history is unavailable or does not match the current catalog.',
-			'Firmware counts describe maker declarations, not test pass rates. Missing status is unspecified, not stable.',
+			'Firmware counts include maker and launcher reports, not test pass rates. Missing status is unspecified, not stable.',
 			'Hub links count each source/target/relationship once; generated inverse links are not counted again.'
 		]
 	};

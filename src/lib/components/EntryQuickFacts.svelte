@@ -122,7 +122,7 @@
 		{/if}
 
 		{#if mod.open_issues != null && mod.repo && mod.status !== 'removed'}
-			<dt>Open issues &amp; PRs</dt>
+			<dt>Open issues &amp; pull requests</dt>
 			<dd>
 				<a
 					href="https://github.com/{mod.repo}/issues"

@@ -112,7 +112,7 @@
 			list.push({
 				key: 'required_by',
 				heading: `Required by (${requiredBy.length})`,
-				showAllLabel: `Show all ${requiredBy.length} dependents`,
+				showAllLabel: `Show all ${requiredBy.length} projects that need this`,
 				ids: requiredBy,
 				withCompat: false
 			});
@@ -140,7 +140,7 @@
 			list.push({
 				key: 'hosts',
 				heading: `Runs in (${hosts.length})`,
-				showAllLabel: `Show all ${hosts.length} hosts`,
+				showAllLabel: `Show all ${hosts.length} apps it runs in`,
 				ids: hosts,
 				withCompat: false
 			});
@@ -158,7 +158,7 @@
 			list.push({
 				key: 'based_on',
 				heading: `Based on (${basedOn.length})`,
-				showAllLabel: `Show all ${basedOn.length} bases`,
+				showAllLabel: `Show all ${basedOn.length} projects this builds on`,
 				ids: basedOn,
 				withCompat: false
 			});
@@ -248,8 +248,8 @@
 {#if showEcosystem || groups.length}
 	<div class="related-stack mpc-panel" class:hydrated>
 		{#if showEcosystem && ecosystemLine}
-			<section class="detail-section ecosystem-summary" aria-label="Ecosystem">
-				<h2 class="silk-heading">Ecosystem</h2>
+			<section class="detail-section ecosystem-summary" aria-label="Related projects">
+				<h2 class="silk-heading">Related projects</h2>
 				<div class="ecosystem-card">
 					<p class="ecosystem-line">{ecosystemLine}</p>
 				</div>
@@ -270,8 +270,8 @@
 						<a
 							class="related-head-link"
 							href="{base}/boots/"
-							aria-label="See the full launcher matrix"
-						>Full matrix →</a>
+							aria-label="Compare launchers"
+						>Compare launchers →</a>
 					{/if}
 				</div>
 				{#if group.ids.length}

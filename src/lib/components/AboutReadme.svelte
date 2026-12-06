@@ -116,7 +116,7 @@
 		<div class="readme-card readme-empty">
 			{#if mod.repo && mod.status !== 'removed'}
 				<p>
-					No README yet. See the repository on
+					No project notes here yet. See the project on
 					<a href="https://github.com/{mod.repo}" target="_blank" rel="noopener noreferrer">
 						GitHub&nbsp;<ExternalIcon />
 					</a>.
@@ -129,7 +129,7 @@
 					</a>
 				</p>
 			{:else}
-				<p>No README yet.</p>
+				<p>No project notes here yet.</p>
 			{/if}
 		</div>
 	{/if}

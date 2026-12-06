@@ -226,7 +226,7 @@
 			</table>
 		</div>
 		{#if !filtered.rows.length}
-			<p class="empty">No projects have an explicit {fw} compatibility record yet.</p>
+			<p class="empty">No projects recorded as booting on firmware {fw} yet.</p>
 		{/if}
 	</div>
 
@@ -262,7 +262,7 @@
 		{/each}
 	</ul>
 	{#if !filtered.rows.length}
-		<p class="empty mobile-empty">No projects have an explicit {fw} compatibility record yet.</p>
+		<p class="empty mobile-empty">No projects recorded as booting on firmware {fw} yet.</p>
 	{/if}
 </div>
 

@@ -83,8 +83,8 @@ audience: [musician]
 			<p class="mpc-hero-kicker">CONTRIBUTING GUIDE</p>
 			<h1 class="mpc-hero-title">Add or update a project</h1>
 			<p class="mpc-hero-lead">
-				Everything happens on GitHub (free account needed). Your change becomes a pull request, and
-				you're credited as a contributor once it's merged.
+				You need a free GitHub account to submit changes for review. You're credited as a contributor
+				when your changes are accepted.
 			</p>
 		</div>
 	</div>
