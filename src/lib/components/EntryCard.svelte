@@ -264,9 +264,8 @@ import { base } from '$app/paths';
 		grid-area: badges;
 	}
 
-	/* Install, price and status stay on the project page; the row keeps section + firmware. */
+	/* Install and status stay on the project page; the row keeps section, firmware and price. */
 	.is-row .card-badges :global(.chip-install),
-	.is-row .card-badges :global(.chip-price),
 	.is-row .card-badges :global(.badge-status) {
 		display: none;
 	}

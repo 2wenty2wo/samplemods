@@ -12,7 +12,7 @@
 	let mobileTab = $state('releases');
 	let hydrated = $state(false);
 
-	// Phone-only tabs; no counts, because phones show three rows of each.
+	// Phone-only tabs; no counts, because phones show only the newest one or two of each.
 	const mobileTabOptions = $derived([
 		{
 			value: 'releases',
@@ -226,7 +226,7 @@
 			padding-bottom: 0.4rem;
 		}
 	}
-	/* Phones: two rows per strip so the catalog starts sooner; "See all releases" has the rest. */
+	/* Phones: two rows per strip so the catalog starts sooner; Releases in the header has the rest. */
 	@media (max-width: 640px) {
 		.latest-releases-list > li:nth-child(n + 3) {
 			display: none;
