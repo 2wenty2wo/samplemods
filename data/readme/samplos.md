@@ -1,0 +1,1384 @@
+# SamplOS User Manual
+
+SamplOS is a standalone sampling, sequencing, and arranging environment for the Akai MPC Sample. It boots from microSD and runs in RAM.
+
+[Latest GitHub release](https://github.com/AldanisVigo/SamplOS-Releases/releases/latest) · [SamplOS installer](https://mpcpluginlab.com/samplos) · [Plugin SDK ZIP](sdk/samplos-plugin-sdk-1.0%2Be80fbf2e.zip)
+
+## Getting started
+
+### Installation safety and device damage
+SamplOS is designed to install safely on a supported MPC Sample. It loads from the microSD card into RAM without replacing the stock firmware or permanently installing SamplOS in internal storage.
+
+There is still a risk of device damage, including bricking, especially if you use unsupported firmware or follow the installation or operating instructions incorrectly. Back up your projects, check the firmware and card requirements in the release ZIP, and follow the installation and safe-eject steps.
+
+Use SamplOS at your own risk. To the extent permitted by applicable law, the SamplOS developers and distributors assume no responsibility for any bricked or damaged MPC Sample device resulting from the installation or use of the software.
+
+### Choose an install ZIP
+See the [SamplOS download page](https://mpcpluginlab.com/samplos) for available installers. Choose the ZIP for your MPC Sample firmware and follow its README.txt. The [SamplOS plugin catalog](https://mpcpluginlab.com/#samplos-plugins) lists instruments, effects, and sound libraries distributed separately.
+
+### Copy the install to the card
+Use the firmware and card specified in README.txt. Extract the ZIP and copy its autorun folder and any OpenSampl folder to the card root. Merge the OpenSampl folder on an existing card to keep your projects and recordings.
+
+Eject the card from the computer. With the MPC powered off, insert the card and turn it on.
+
+### Main screen
+![The waveform and trim markers sit above the 16 pads. Sequence timing is on the left and CPU and memory are on the right.](manual-images/main.png)
+
+### Read the controls
+B1, B2 and B3 are the three buttons below the screen, from left to right. K1, K2 and K3 are the three knobs. Wheel means turn the encoder. Push means press it down. Hold SHIFT while using the second control in a shortcut.
+
+The strip above the workspace shows the current assignments. The smaller line shows shifted actions. Check it after changing pages or opening a dialog.
+
+### Make a first beat
+Press SAMPLE SELECT. Browse with the wheel, push to open a folder, tap a destination pad and push on a WAV to assign it. Repeat for more pads.
+
+Press SEQ for the grid. Push on empty drum cells to add hits or use SEQ REC and PLAY to record your pads. Press STOP. Open the Arranger with SHIFT + Pad 12 and press B1 to place the current sequence. Press PLAY to hear it.
+
+### Main status
+Press SAMPLE to return to Main. Tap pads to choose and audition sounds. PAD BANK changes the active bank. Main shows the selected waveform, Time Signature, Full Level, Q, TC and the count-in icon.
+
+Q controls whether recording is quantized. TC shows whether a time-correction division is set. Full Level plays live pads at full velocity. CPU and MEM report device usage.
+
+## Hardware shortcuts
+
+### Main shortcuts
+SHIFT + Pad 1 toggles Full Level. SHIFT + Pad 4 toggles Count-in. SHIFT + Pad 5 opens MotherDucky on Main and Sequence Timing in the grid. SHIFT + Pad 8 opens Settings.
+
+SHIFT + Pad 10 toggles Record Quantize. SHIFT + Pad 11 opens Rolling Capture. SHIFT + Pad 12 opens Arranger. SHIFT + Pad 13 commits a trim on Main. SHIFT + Pad 14 toggles TC. SHIFT + Pad 15 opens Stretch. SHIFT + Pad 16 opens Projects.
+
+### Navigation and history
+SAMPLE opens Main. SHIFT + SAMPLE opens the Sample Edit tool grid. SEQ opens the grid. SHIFT + SEQ opens the sequence selector. SHIFT + MUTE in Arranger opens its mixer. SHIFT + PAD FX in Arranger opens Flexer. Hold LOOP to open the Looper.
+
+SHIFT + Minus undoes edits and SHIFT + Plus redoes them. In Manual Chop, the same shortcuts undo and redo marker edits. SHIFT + TAP TEMPO toggles the metronome.
+
+### Sequence transformations
+SHIFT + Pad 2 halves the active sequence and discards events beyond the new end. SHIFT + Pad 3 doubles it and appends a copy. SHIFT + Pad 6 stretches note times and lengths. SHIFT + Pad 7 squeezes them.
+
+Review the result in the grid. Use undo to restore the previous sequence. Loading, saving and changing pages are separate from editing a sequence.
+
+## Samples and browsing
+
+### Sounds browser
+![The browser shows five files. The highlighted WAV is ready to preview or load to the destination pad.](manual-images/browser.png)
+
+### Fill pads from one browser
+Press SAMPLE SELECT or B3 on Main. Turn the wheel to highlight a source, folder or WAV. Push to open the source or folder. B1 moves back, then returns to the previous screen from the root.
+
+Tap a pad to choose its destination, then push on the highlighted WAV or press B3. Tap a loaded pad to hear its assigned sound. Hold SHIFT while tapping to pitch-preview the highlighted file. K1 controls automatic preview and K3 sets preview volume. B2 opens a folder.
+
+### Set a sample's volume from Main
+Tap a pad with a sample, then move the hardware fader. The slider beside the
+waveform shows that pad's level. The midpoint is unity (100%). The new level
+is saved with the pad in the current sequence.
+
+### Capture a sound
+On Main with a Sample Kit, tap a pad and press SAMPLE REC. Push the encoder to start recording. Push it again, press STOP, or press SAMPLE REC to finish. In Assign Recording, all pads start unselected. Tap every pad you want to receive the take. Tap a selected pad again to deselect it, or use PAD BANK to choose destinations in another bank. Press B2 or push the encoder to assign. If a destination already has a sample, confirm overwrite with B2 or press B3 to change the selection. B1 cancels. The take is saved once to the SD card's Recordings folder when you assign it. Main’s pad recorder monitors the selected IN source while armed and recording. Its monitoring ends when you cancel or finish the take.
+
+From other screens outside Arranger, SAMPLE REC opens the sample recorder. Push the encoder to start and again to stop and save the take to the SD card.
+
+In Arranger, an audio-track browser loads an audio clip to the timeline. Elsewhere the sound browser assigns to a pad. A shared SD card must be returned to the MPC before it can load or write files.
+
+### Generate a one-shot
+
+The Full Install ZIP includes the offline generator in OpenSampl/AI. Copy the OpenSampl folder to the card root.
+With transport stopped, tap the destination pad on the main screen, then press
+**SHIFT + KNOB FX**. You can also open **SHIFT + Pad 8 > Generate Sample**.
+Type a short prompt with the phone keypad. Use **K3** to pick
+one, two or four seconds. **B3** toggles project context. Context includes the
+current tempo, a key when the active sequence provides enough pitched notes,
+and the selected Progressions genre when that mode is selected.
+
+Press **B2** or the encoder to generate. Confirm if the destination pad already
+holds a sample. **B1** cancels a running job. When generation finishes, the WAV
+is loaded onto the pad and stored in **Generated Samples** at the SD card root.
+Each WAV gets its own name, so taking another pass keeps the previous file.
+### Powered by Stability AI
+The sample generator runs Stable Audio Open Small offline on the MPC. The Full Install includes its Stability AI Community License and NOTICE. SamplOS selects the included faster A55 runner on supported hardware.
+
+## Sample edit and trim
+
+### Sample Edit tool grid
+![The grid matches the hardware. Trim is Pad 13 and Chop is Pad 14.](manual-images/sample-tools.png)
+
+### Open the tool grid
+Tap the source sample pad on Main, then press SHIFT + SAMPLE. Tap a lit pad to open its tool. The pad number on the tile is the shortcut. The source pad and sample name are shown above the grid.
+
+Press SHIFT + SAMPLE from an editor to reopen the grid. Press SAMPLE without SHIFT to go back to Main. In the original editors, B1 and B2 also move between neighboring tabs.
+
+### Sample Edit pad map
+Top row, Pads 13–16: Trim, Chop, Pad and Tune.
+Next row, Pads 9–12: Envelope, EQ6, Mod and Stretch.
+Next row, Pads 5–8: Loop, Stems, Bit Reduce and Channels.
+Bottom row, Pads 1–4: Articulations, Flatten Pad, SmartKit and Wave Edit.
+
+Turn or push the encoder to select a field. Use the fader or SHIFT + encoder to change its value. Tap the source pad to audition. Save the project to keep your pad edits.
+
+### Trim markers
+![Trim magnifies the waveform around the selected edge. K2 adjusts the zoom.](manual-images/trim.png)
+
+### Set and commit a trim
+On Main, choose a sample pad. K1 moves Start and K2 moves End. Hold SHIFT while turning either knob to nudge its marker by individual sample frames. The frame positions appear under the waveform. SHIFT + SAMPLE, then Pad 13, opens the full Trim editor.
+
+On Main, press SHIFT + Pad 13 to crop the selected pad at those markers. A new WAV goes into OpenSampl/Trimmed on the SD card. The pad switches to it and the markers reset. The original WAV remains available. SHIFT + minus restores the old pad and markers.
+
+### Zoom in Trim
+
+In Trim, turn K2 clockwise to magnify the waveform up to 16× or counterclockwise to return to 1×. Turn the encoder to select Start or End to focus the view on that edge. The Zoom field shows the current magnification.
+
+### Reverse a sample
+Tap a sample pad and press SHIFT + LOOP on Main or in Sample Edit to toggle Reverse. Press the shortcut again to return to forward playback. The setting saves with the pad.
+
+### Fade in and out
+On the Pad tab, turn K1 for Fade In and K2 for Fade Out. The percentages refer to the trimmed sample length. Fades follow the playback direction and save with the pad. SHIFT + Minus undoes the edit and SHIFT + Plus redoes it.
+
+### Bit Reduce
+Tap Pad 7 in the tool grid. Turn the encoder or move the fader to choose 4–16 bits. A lower bit depth gives a rougher sound. Press B3 Apply and play the source pad to hear the result. The edited WAV is saved under OpenSampl/Edited and assigned to that pad.
+
+### Flatten Pad
+
+Stop transport, select the pad, and press SHIFT + SAMPLE to open Sample Edit. Tap Pad 2, then press B1 to flatten or B3 to cancel. Flatten writes a new WAV to the SD card and keeps the same pad and sequence notes. It bakes the current trim, pitch and fine tune, varispeed, reverse and fades. Any edits already written into the source, such as Normalize or a completed time stretch, carry through as audio.
+
+Pad gain, envelope, EQ, modulation, play mode, inserts and routing remain adjustable. Other pads using the source still play the original. Press SHIFT + Minus to restore the previous sample and settings, or SHIFT + Plus to redo the flatten. Save the project to keep the new sample assignment.
+
+### SmartKit
+
+Stop playback, select a source pad, and trim it to the part you want to use. SmartKit uses up to 25 seconds of audio. From Main, press SHIFT + SAMPLE SELECT and then B2 SmartKit. You can also open the Sample Edit tool grid with SHIFT + SAMPLE and tap Pad 3. Press B2 to cycle modes and B3 Analyze to run the installed Stem Runtime.
+
+- **Drums** finds distinct kick, snare, hat and percussion hits.
+- **Bass** suggests one hit per confidently detected pitch, sorted by note.
+- **Melodic** slices phrases from the Other stem, which can contain chords and accompaniment.
+- **Vocals** slices phrases and short vocal hits from the Vocal stem.
+- **Full** combines up to 16 samples from the four stems, giving each available stem a turn.
+- **Chromatic** maps the strongest stable bass note across 16 consecutive semitones starting at its detected pitch. Higher pads play faster and shorter.
+
+Tap the colored pads to audition suggested hits. The grid shows how many hits were found and leaves unused pads empty. Increase sensitivity with the encoder if you need softer hits, then press B2 Regenerate to analyze the cached stems again. Press B1 to cancel, or B3 Create Kit to save the WAVs to the SD card and put the kit in Bank A of a new sequence. Save the project to keep that sequence and its pad assignments.
+
+### Channels
+Tap Pad 8 in the tool grid. Select Sum L + R, Left Only or Right Only, then press B3 Apply. Sum averages left and right for headroom. Each mode plays its result through both speakers or outputs.
+
+### Undo a sample edit
+Press SHIFT + Minus to restore the previous pad settings or WAV. Press SHIFT + Plus to redo the edit. You can undo Bit Reduce, Channels, Normalize, or a rendered Stretch without overwriting the source WAV on the SD card. In Manual Chop, these shortcuts apply to slice edits.
+
+### Mute Targets panel
+![A1 cuts off A2, A3 and A4 when hit. The highlighted tiles are its targets.](manual-images/mute-targets.png)
+
+### Set one-way mute targets
+From the Pad tab, press B3 Mute Targets. Tap each pad the source should cut off when hit. Tap a target again to remove it. Use Pad Bank to select across banks and B1 to return. Hitting a target has no effect on the source unless you assign the reverse relationship too.
+
+### Articulations panel
+![This example uses Hold Stutter at four hits per beat, with a maximum of three hits.](manual-images/articulations.png)
+
+### Retrigger, stutter and velocity repeat
+Tap Pad 1 in the tool grid. Retrigger restarts the sample at the selected beat division. Hold Stutter repeats a short slice while you hold a pad live, up to Max Hits. Velocity Repeat uses the incoming strike strength to choose how many repeats to play. Set Mode, Hits per Beat and Max Hits with the encoder and fader. Choose Off for standard playback.
+
+### Normalize a sample
+Open Sample Edit and select Trim. Press B3 Normalize to open the confirmation. Press B1 to normalize or B3 to cancel. Confirming scales both channels together so the loudest peak reaches -0.1 dBFS. This measures the whole sample and keeps the pad's trim markers and volume settings. SamplOS puts a new WAV in OpenSampl/Normalized on the SD card and switches the selected pad to that copy. The original audio file stays available. Use SHIFT + Minus to restore the previous sample.
+
+### Layer samples with one-way pad links
+Tap the source pad and open Sample Edit. Go to the Pad tab and select Link To. Use the fader to choose a destination across banks A–H, or hold SHIFT and turn the encoder to step through individual pads. Choose Off to clear the link. The source and destination play together at the source hit's velocity, with each pad's own sample settings. Hitting the destination only plays that pad unless you set a link on it too. Links are one hop per hit and are saved with the sequence's Sample Kit. Recorded source hits use the current link on playback.
+
+### Refine the trim inside Sample Edit
+On TRIM, select Start or End. Move the fader to place the boundary, or use SHIFT + encoder for a smaller adjustment. Select Zoom and raise it to inspect an edge. Listen to the start and tail before using the new region as a one-shot or loop.
+
+The markers define the playable region. Use the separate trim command on Main when you want to save that region as a new WAV.
+
+### PAD — Choose how a pad plays
+Select VOICE MODE in the Pad tool and use the fader or SHIFT + encoder to choose **POLY** or **MONO**. Newly assigned samples default to Mono voice mode and retain their original stereo channels. Poly lets hits ring together. Mono cuts the previous hit from that pad, including when 16 Levels changes its pitch or Note Repeat triggers it. This is separate from mute groups, which can cut other pads.
+
+Select PLAY MODE. Move the fader down or hold SHIFT and turn the encoder left for ONE SHOT. A tap plays through the trim region. Use that for drums or effects you want to finish after releasing the pad.
+
+Move the fader up or hold SHIFT and turn right for PAD HOLD. The note follows the pad hold, then releases when you let go. Try it for a sustained sound or a loop you want to play only while held.
+
+### PAD — Set mute groups for chops
+Select MUTE GROUP and choose OFF or a group from 1 to 16. Set the same group on every slice that should cut the others off. For example, put slices on Pads 1–4 in group 1 and leave the kick on OFF. Tap Pad 1 then Pad 2 to hear the first slice stop. The kick can play alongside them.
+
+### TUNE — Pitch, reverse and fine-tune
+Select PITCH, then hold SHIFT and turn the encoder right to raise the sample in semitones or left to lower it. The range is −24 to +24. Set +12 for an octave up, −12 for an octave down, or 0 for the original pitch setting.
+
+Use FINE for smaller changes in cents. For a backward swell, select REVERSE and turn it ON. Pitch changes on a sample also change its playback speed.
+
+### TUNE — Detect key and tempo
+Set the trim markers around the part you want analyzed, then press B3 in TUNE. Read the result in KEY / BPM. A drum break can show a BPM even when its key is unknown. For an untrimmed factory break with a tempo in its filename, SamplOS uses that tempo if the file length fits the beat grid. A question mark means SamplOS couldn't identify that value reliably. Try a longer musical phrase for key or a steady loop for tempo. Use those results to guide your pitch and speed adjustments.
+
+### ENV — Shape the sample volume
+ATTACK is the time to fade in. DECAY is how long the level takes to fall to SUSTAIN. SUSTAIN is a level percentage. RELEASE sets how long the level fades after note-off. The graph shows the envelope as you change the fields.
+
+For a punchy hit, start with a fast attack and shorten decay. For a soft texture, increase attack and release. Use PAD HOLD to hear how release responds when you let go.
+
+### EQ — Shape the pad with EQ6
+The EQ tab shows the six-band EQ6 response and the live spectrum of the selected pad. Play the pad to see the analyzer move. Turn the encoder to move through each band’s Frequency, Gain and Q. The Curve control follows Q on bands 1 and 6. Move the fader or hold SHIFT and turn the encoder to adjust it. The EQ belongs to the pad and runs before Pad Mixer inserts. It saves with the Sample Kit. Projects from earlier builds keep their existing three-band EQ settings.
+
+### MOD — Add pitch movement with the LFO
+LFO RATE sets how many times per second the pitch moves back and forth. DEPTH sets the size of that swing in semitones. Start with a low depth and try a slow rate on a held sample. Raise the rate for a faster vibrato. Set DEPTH to 0 to remove the modulation.
+
+### STRETCH — Match tempo and pitch separately
+Use the encoder to select a field and the fader or SHIFT + encoder to change it. Set From BPM to Auto to detect tempo in the trimmed region, or enter the original BPM. Set To BPM to Project, a BPM you enter, or Keep for pitch-only changes. Set From Key to Auto or enter the original root. Set To Key to Keep, a root you choose, or Scale to use the current 16 Levels root. Transposing shifts the whole sample and keeps its original mode and intervals.
+
+Press SHIFT + B3 to check the detected tempo and key. Press B3 Render to process the sample in the background. The new WAV goes into OpenSampl/Stretched and is assigned to the pad. The original WAV remains available. If detection is inconclusive, enter the source BPM or root manually. The rendered WAV and pad settings save with the kit. Use SHIFT + Minus to restore the previous audio.
+
+SHIFT + B2 switches to Varispeed. Use Speed to change pitch and tempo together, from 0.25x to 4.00x.
+
+### LOOP — Repeat a trimmed region
+Set Start and End in TRIM around the sound or the exact bars you want to repeat. Go to LOOP, select LOOP and set it to ON. You can also press LOOP outside Arranger to open this tab. Tap the pad to check the seam.
+
+If the join clicks or the rhythm slips, adjust Start or End and listen again. Use PAD HOLD for a loop you want to sustain only while holding a pad. Turn LOOP off to restore regular playback.
+
+## Chop and stems
+
+### Chop workspace
+![Regions shows the slice boundaries on a zoomed waveform. Manual and Threshold are available above it.](manual-images/chop.png)
+
+### Switch Chop modes
+On the source pad, press CHOP or choose CHOP in Sample Edit. Manual, Regions and Threshold are listed above the waveform. The highlighted name shows the current mode. Press SHIFT + B2 to cycle Manual, Regions, Threshold, then back to Manual.
+
+### Zoom and fine-tune chop markers
+
+Turn K2 to zoom in Manual or Regions. In Threshold, hold SHIFT and turn K2 to zoom. K2 by itself still sets Sensitivity. The waveform zoom level is shown at the bottom. Tap a slice pad to bring its start to the left side of the zoomed waveform. K1 keeps that start on the left as you move it. K3 brings the end to the right and follows it as you edit. Near the ends of the sample, the viewport stops at the file boundary. In Manual Chop, you can also turn the encoder to pan while zoomed.
+
+With a slice selected, hold SHIFT and turn K1 for its left edge or K3 for its right edge. Each knob step moves the editable boundary by one sample frame. In Regions and Threshold, use Trim to move the outside edges. A change to Threshold Sensitivity recalculates the detected markers.
+
+### Regions — Make equal slices
+Set Start and End around the part you want to slice. In Regions, select Slices and move the fader or hold SHIFT and turn the encoder to choose 2–16 slices. Changing the count lays out evenly spaced boundaries across that region. Choose 16 to split a loop into 16 equal parts.
+
+### Threshold — Slice at transients
+Choose Threshold for drum breaks or other samples with clear attacks. Turn K2 to adjust Sensitivity while watching the suggested slice lines. Raise it to detect softer attacks or lower it to keep the strongest ones. Set Start and End first to keep detection inside the section you want.
+
+### Audition and assign the slices
+In Regions and Threshold, tap a pad to select and hear its matching slice before assigning it. Pads beyond the last slice stay silent.
+
+Before assigning, open Tune and tap the corresponding pad to audition or tune a slice. Pad 1 is Chop 1 in both views. Return to Chop and press B3 to assign the slices with their Tune settings. The source WAV stays on the card.
+
+### Manual chopping
+Press CHOP with the source pad selected. Start with Pad 1. Tap the next empty pad at each boundary while the sample plays. Tap an assigned pad to audition its slice. Use the wheel and fader controls for marker and viewport edits.
+
+SHIFT + minus or plus steps through marker edits. SHIFT + B1 opens the clear confirmation. B3 assigns the result.
+
+### Edit a single chop or pad sample
+
+Assign the chops with B3, return to Main, and tap the pad for the chop you want to edit. For any other sample, select its pad on Main the same way. Press SHIFT + SAMPLE and tap Pad 4 (Wave Edit). Opening Wave Edit stops playback.
+
+Wave Edit starts at that pad’s trim boundaries. K1 and K3 set the edit start and end. K2 zooms around the selection start, and the encoder scrolls. Hold SHIFT and push the encoder to cycle through Silence, Fade In, Fade Out, Reverse, Pitch and Gain. In Pitch or Gain, hold SHIFT and turn the encoder to adjust the amount. Pitch changes up to ±24 semitones without changing the selection length. Gain applies to the selected range.
+
+PLAY auditions the entire source WAV, STOP ends audition, and B2 plays just the current selection before processing. Press B3 to write an edited WAV to the SD card and assign it to that pad. The original WAV and other chop pads stay intact. Press B1 to leave Wave Edit. SHIFT + Minus undoes and SHIFT + Plus redoes a Wave Edit. Either shortcut returns you to Main, where you can keep stepping through edits. Save the project to keep the edited pad.
+
+### Stems destinations
+![The Stems tab lists Vocals, Drums, Bass and Other with destination pads.](manual-images/stems.png)
+
+### Separate and assign stems
+In Sample Edit, choose STEMS. Turn the wheel to focus a stem, push to include or exclude it, and use minus or plus to change its destination. SHIFT + a pad assigns that physical pad in the active bank.
+
+B3 starts separation. Follow the progress message and use B3 again to cancel while working. The finished files go to OpenSampl/Stems. If models are missing, copy OpenSampl/StemRuntime from the Full Install ZIP to that folder on the card.
+
+## Sequences and timing
+
+### Project timing
+On Main, the sequence grid, or the Arranger, hold TAP TEMPO for about a
+second to open Project Timing. Turn the encoder to adjust BPM. Press it to
+select Time Signature, then turn it to choose a meter. Press B2 to apply
+or B1 to cancel. The project meter sets Arranger bars and count-in.
+Individual sequences keep their own time signatures.
+
+### Sequence timing
+![Sequence Timing edits tempo and meter for one sequence. A sequence can follow the project tempo.](manual-images/timing.png)
+
+### Select, create and copy
+Use SHIFT + SEQ to open the sequence selector. Use the wheel or PAD BANK to browse banks and choose a pad slot. A free slot becomes a new sequence. SHIFT + ERASE starts a copy and prompts before replacing an occupied slot.
+
+To delete a sequence, press ERASE in the selector and tap its lit pad. Check the number of linked Arranger clips in the dialog. Press B1 to delete the sequence and all of those clips, or B2 or B3 to cancel. If recording is active, press STOP before confirming. SHIFT + Minus undoes the deletion in the Sequencer or Arranger. SHIFT + Plus redoes it.
+
+Sequence notes, sounds, inserts, tempo and meter belong to that sequence. Choose the right sequence before assigning samples or an instrument.
+
+### Tempo, meter and swing
+With playback stopped, SHIFT + Pad 5 opens MotherDucky on Main and Sequence Timing in the grid. Main opens on Time Signature. The grid opens on Tempo. Push the encoder to switch fields, turn to edit, then press B2 to apply. B3 puts sequence tempo back on Follow Project.
+
+K3 on Main adjusts swing without rewriting notes. TAP TEMPO follows the current playback context. K2 in the sequencer adjusts sequence tempo and K3 sets length.
+
+### Record cleanly
+SEQ REC arms recording. PLAY starts transport and STOP ends the take. Enable Count-in with SHIFT + Pad 4. SHIFT + TAP TEMPO toggles the click.
+
+Use B3 in the grid to pick the time-correction division. SHIFT + B3 or SHIFT + Pad 10 toggles Record Quantize. SHIFT + Pad 14 toggles TC and remembers the last division. Recording with Q off preserves the original timing.
+
+## Drum grid and piano roll
+
+### Drum grid
+![Drum grid rows represent pad lanes. The focused cell shows where the encoder will act.](manual-images/drum-grid.png)
+
+### Move around the grid
+Press SEQ to open the sequencer. SHIFT + B1 switches between Drum Grid (pad lanes) and Piano Roll (pitches). Both views edit the same sequence. Turn the wheel to move the cursor in time. Hold SHIFT and turn to move through rows. The Move and Note Length tools provide dedicated controls for changing selected notes.
+
+B2 cycles time zoom. SHIFT + fader changes time zoom directly. With no notes selected, the fader changes the number of visible rows.
+
+### Enter and label drum hits
+In Drum Grid, push the encoder in an empty cell to add a hit. Push on an existing hit to select it, then push again to deselect it. Hold SHIFT and push to add or remove a hit from the selection. Press ERASE to delete selected hits. Choose a tool such as Copy to enter hits in empty cells.
+
+SHIFT + B2 swaps the visible pad lanes. SHIFT + PAD FX opens the row icon picker. Tap a pad to choose a row, turn the encoder to choose an icon and press B2 or push to apply. B1 cancels.
+
+### Piano roll
+![Piano keys show pitch at left. The active tool and cursor are visible above and inside the grid.](manual-images/piano-roll.png)
+
+### Draw notes and set their length
+In Piano Roll, hold SHIFT and turn K1 until the header says DRAW. SHIFT + Pad 13 also switches between Cut and Draw. Turn the wheel to pick a time and use SHIFT + wheel to pick a pitch. Push the encoder or press B1 in an empty spot to add a note.
+
+To draw a longer note, hold the encoder down while turning it, then release. B2 zooms the grid for finer placement. The note plays the selected pad or the sequence's instrument.
+
+### Select one or several notes
+Choose a tool such as Copy. In either view, place the cursor on a note and push the wheel to select it. Push again to deselect it. Hold SHIFT and push to add or remove notes individually. Press SHIFT + ERASE to clear the selection.
+
+To box-select a phrase, hold the wheel down at one corner and turn to extend the box in time. While holding the wheel down, hold SHIFT and turn to extend across pitches or drum lanes. Release the wheel to keep the selection. Start the gesture with SHIFT held to add the box to an existing selection. In Drum Grid, start from an occupied cell, use SHIFT on an empty cell, or choose Move before starting the box.
+
+### Move or resize selected notes
+Hold SHIFT and turn K1 fully clockwise to choose **Move**. Turn the wheel or press Minus or Plus to move the selection. With Record Quantize enabled and a TC division selected, the first note snaps to that grid and the other notes keep their spacing. With quantize off, a step follows the visible grid. Hold SHIFT while turning the wheel to move by one microtick per detent. K1 also makes fine timing adjustments. B1 clears the selection.
+
+Choose **Note Length** with SHIFT + K1, then hold SHIFT and turn the wheel to resize the selected notes. Press SHIFT + Minus to undo an edit.
+
+### Apply a tool to the selection
+Hold SHIFT and turn K1 until the desired tool appears at the top, then press B1 to apply it. Changing tools keeps the selection. SELECT REGION adds notes that overlap the cursor's small time window on the focused pitch or drum lane. Move the cursor and apply it again to add another group. Do this in Drum Grid to build a selection across lanes.
+
+### Strum a chord up or down
+In Piano Roll, select just the notes of one chord using SHIFT + push on each note or a selection box around the chord. Turn SHIFT + K1 to STRUM UP and press B1. The notes start in low-to-high pitch order, with a small delay between attacks.
+
+For high-to-low attacks, undo with SHIFT + Minus, select STRUM DOWN and press B1. Apply one chord at a time for consistent spacing across a progression.
+
+### Copy and paste a phrase
+Select the notes you want to repeat. Choose COPY and press B1. Move the time cursor to the new start, choose PASTE and press B1. The first copied note lands at the cursor and the other notes keep their spacing and pitches. The pasted notes become the new selection. Use this to repeat a fill or melody within the same sequence.
+
+### Flip time or pitch
+FLIP X mirrors selected notes in time across the selection's span. Use it to reverse the order of a fill. FLIP Y mirrors pitches between the lowest and highest selected notes. Use it in Piano Roll to invert a melody's contour. FLIP XY applies both. Select a phrase, choose the flip you want and press B1.
+
+### Chop a note into repeats
+Select a sustained note, choose CHOP 1/16, CHOP 1/32 or CHOP 1/64 and press B1. Longer notes are divided into retriggers at that division. Use 1/16 for a measured repeat and 1/32 or 1/64 for faster rolls. Notes at or below the chosen length stay as they are.
+
+### Cut a note at one point
+Choose CUT AT PLAYHEAD in either grid. With transport stopped, place the cursor inside the note on the row you want to cut. Press B1 or push the encoder. The note splits into two editable notes at that point. During sequence playback, Cut uses the running playhead. Stop and zoom in with B2 for a more precise cut.
+
+### Select every note in the sequence
+
+In the Drum Grid or Piano Roll, hold **SHIFT** and turn **K1** to choose **Select All**, then press **B1**. This selects every note in the current sequence across all bars and rows, including notes outside the visible grid. Press **ERASE** to delete the selection, or use another tool on it. Press **SHIFT + −** to undo the deletion and **SHIFT + +** to redo it.
+
+To snap existing notes to the grid, select them and press **SHIFT + Pad 14**. Press **B1 Apply** to Time Correct their starts or **B3 Cancel**. If TC is off, the prompt uses the last enabled division. Pitch, velocity and duration stay as recorded. Note Repeat records at its own division and applies real-time swing during playback.
+
+
+### Pan selected notes
+
+Select the notes in Piano Roll or Drum Grid, then use SHIFT + K1 to choose **Pan**. Turn K1 to set an absolute pan or turn the wheel to adjust the selected notes relative to their current positions. The grid shows the selected pan or **Mixed**. For a value you can confirm before applying, press B1 to open the pan dialog, then use B3 to apply or B1 to cancel. The note offset works with the pad and mixer pan settings. New notes can be as short as 1/128. When you open Piano Roll, it jumps to the earliest bar with notes and centers on the pitch range with the most notes in that bar.
+
+### Select a range, shape velocity, or apply legato
+
+Hold **SHIFT** and turn **K1** to choose a tool, then press **B1** to open its controls. Press **B3** to apply or **B1** to cancel.
+
+- **Select Range** uses K1 for the first bar and K2 for the last bar, both inclusive. For single-bar steps, turn the wheel for the first bar or hold SHIFT and turn it for the last bar. Use K3 to switch between all rows and the current pitch or pad row. The selection includes notes that start in the range, even when they extend past it.
+- **Velocity** uses K1 to choose Fixed, Scale, or Ramp. Fixed sets every target note to the K2 velocity. Scale multiplies each velocity by the K2 percentage. Ramp uses K2 for the first velocity and K3 for the last, spread across note start times.
+- **Legato** fits note lengths to the next onset on the same lane. Notes that start together share an end point. The final notes on each lane end at the sequence boundary.
+
+Velocity and Legato affect the selected notes, or the whole sequence when the dialog says **All notes in sequence**. **SHIFT + −** undoes an applied edit.
+
+### Humanize a groove
+In Drum Grid or Piano Roll, select the notes you want to change. Clear the selection to work on the whole active sequence. Hold SHIFT and turn K1 to choose HUMANIZE, then press B1 to open its controls.
+
+K1 sets how far notes may move early or late, up to 20 ms at the sequence tempo. K2 sets velocity variation, up to 24 points. K3 sets note-length variation, up to 35%. Set any control to zero to turn off that variation. Humanize keeps pitches and pad assignments. Simultaneous notes share a timing offset, subject to the sequence boundaries. Timing changes are finer than the grid and independent of record quantize.
+
+Press B3 to apply the changes or B1 to cancel. SHIFT + Minus undoes the whole pass, and SHIFT + Plus redoes it. Save the project to keep the edited notes.
+
+### Randomize or delete selected notes
+RANDOM varies pitch, velocity and timing within the selection. Try it on a copied phrase to make a variation. With TC enabled, the timing changes snap to its division. Press ERASE to delete selected notes in the current Piano Roll or Drum Grid. SHIFT + Minus undoes the deletion, and SHIFT + Plus redoes it. You can also use the DELETE tool with B1. To delete a single hit, select it and press ERASE.
+
+### Nudge, transpose, resize and change velocity
+With notes selected, K1 nudges timing in fine steps. Minus and Plus move selected notes left or right. In the Move tool they follow the selected quantize division when Record Quantize is on. In the Note Length tool, SHIFT + wheel resizes selected notes. The fader adjusts selected-note velocity together while preserving relative differences within the velocity range.
+
+In Piano Roll, K2 transposes the selection and SHIFT + B2 duplicates it one octave up. With no selection, K2 changes sequence tempo. K3 changes sequence length.
+
+### Record, quantize and undo
+New projects start at **130 BPM**, with **TC Off**, **record quantize Off**, and **Swing 50%**. Sequences inherit the project tempo until you assign a sequence tempo. Saved projects restore their own settings.
+
+Press SEQ REC to arm, PLAY to run the sequence and STOP when finished. B3 cycles TC through 1/4, 1/8, 1/16, 1/32, 1/64, 1/128 and Off. SHIFT + B3 toggles record quantize. Choose a division and turn record quantize on to snap incoming hits. Changing the division leaves recorded notes in place.
+
+Use SHIFT + Minus to undo an edit and SHIFT + Plus to redo it. For example, undo a strum to compare it with the original chord.
+
+## 16 Levels and instruments
+
+### 16 Levels
+![Pitch mode presents the pad pitches and shows the active root and octave.](manual-images/levels.png)
+
+### Performance modes
+Select a sound pad, then press SHIFT + 16 LEVELS to enter the performance page. Repeat SHIFT + 16 LEVELS to cycle modes. Unshifted 16 LEVELS exits. In Pitch at octave zero, Pad 4 plays the source at its original pitch. Pads below and above it shift by one semitone per pad. Velocity assigns progressively stronger strikes from Pad 1 to Pad 16. In Pitch and Velocity, One Shot plays the full sample and Pad Hold follows the played pad. Full Level fixes Pitch strike strength at maximum while Velocity mode still uses each pad’s assigned level. Ratchet plays repeats. Scales, Chords, Progressions, Patterns and Arpeggiator offer more playing layouts.
+
+In Scales, K1 sets the key, K2 selects the scale, and K3 shifts the octave. Turn the wheel to step through scales or hold SHIFT and turn it to step through keys. Pad 1 plays the root.
+
+### Note Repeat and triplets
+Tap NOTE REPEAT to latch it. Tap again to turn it off. Hold NOTE REPEAT for momentary use. With Note Repeat active, hold a pad to repeat it. Rolls follow the transport and swing during playback. When recording, individual hits land on the repeat subdivision.
+
+Press SHIFT + NOTE REPEAT to turn on triplet timing at the corresponding rate. B1–B3 select the displayed rates. Turn the wheel to cycle through straight and triplet rates from 1/8 to 1/64. A T next to the rate marks a triplet.
+
+### Ratchet with Note Repeat
+In 16 Levels, cycle to Ratchet and enable Note Repeat. With the transport running, Pad 1 uses the selected repeat rate. Higher pads add faster subdivisions. A pad pressed mid-beat joins the shared grid, and rolls follow swing. Release the pad to stop adding hits. Recorded hits keep the same timing.
+
+### Arpeggiator
+Press SHIFT + 16 LEVELS until **Arpeggiator** appears. Hold several pads to cycle through their scale notes from low to high. K1 sets the root, K2 selects the scale, and K3 sets the octave. Turn the wheel to choose a straight or triplet rate.
+
+Start playback to follow the transport and swing. Arm sequence recording to capture each arpeggio note on the grid. Release the pads to stop adding notes.
+
+### Instrument browser
+![The instrument browser lists the built-in synths. Presets and parameters are inside each instrument.](manual-images/instruments.png)
+
+### Play and set instrument output
+Instrument pads follow the key, scale and octave from 16 Levels > Scales even when that screen is closed. At the default octave, Pad 1 plays the root near middle C. Recording captures the notes you play, so changing the live key or scale afterwards leaves those notes in place.
+
+Move the physical slider on Main or in the instrument editor to adjust the synth output. This changes the saved OUTPUT control for the current sequence and preserves the individual oscillator levels.
+
+### Assign and record a synth
+On Main, the grid or a MIDI Arranger track, press SHIFT + SAMPLE SELECT. Choose Triad-3, Phase FM, Trappezoid, Trappezoid FM, XLand!, Morph, BrassLabMini, Windpipe or Cathedral in the instrument browser. Choose a preset and assign it to the current sequence.
+
+Turn the encoder to move through the editor and use K1, K2 and K3 to change the three controls on screen. B2 opens presets. Use the pads or 16 Levels to play, then record to the grid or Arranger with SEQ REC.
+
+### Save and recall instrument presets
+
+With an instrument editor open, hold SHIFT and press B3 to open User Instrument Presets. Press B2 SAVE AS, enter a name using the pads, and press B3 to save to the SD card. The preset includes the instrument, its edited parameters and the slider output level. Saving a name again creates a numbered copy.
+
+To recall a preset, stop the transport, open User Instrument Presets from any instrument editor, select a name with the encoder, and push the encoder or press B3 LOAD. The preset selects its own instrument. Press B2 from the instrument editor to browse the factory bank. User presets are stored in OpenSampl/Instrument Presets on the SD card. XLand! presets store the factory sound reference and the edited layer controls. Keep the XLand! library on the card to recall those presets.
+
+### Trappezoid
+Trappezoid and Trappezoid FM each have 42 factory presets. Press B2 in the editor to browse them. Try Southside Sub for a sustained bass, Blacktop Bell for a melody, Blue Hour Keys for chords or 808 Wire for a brighter bass that cuts through a mix. Play from the editor or switch to 16 Levels Pitch to perform and record.
+
+Triad-3 and Phase FM each add 24 factory sounds across bass, lead, keys, pluck, bell, pad and motion categories. Both include sounds for trap and hip-hop. Try 808 Concrete, Tape Flute and Dusty Drawbar on Triad-3, or Warehouse 808, Milk Crate EP and Porch Chimes on Phase FM.
+
+### Progressions screen
+![Each slot shows the transposed chord. The top rows hold the matching inversions and dark slots are silent.](manual-images/progressions.png)
+
+### Browse curated progressions
+In Progressions, K2 selects from 16 genres. Turn the encoder or press minus or plus to browse. Hold SHIFT and turn the encoder to skip 16 entries. The header shows the name and position in that genre.
+
+K1 sets the key and K3 sets the octave. Pads 1–8 play the listed chords. Pads 9–16 play inversions. Blank pads are silent. The fader spreads the strum and B1 changes its direction.
+
+## Triad-3
+
+### What Triad-3 can do
+Triad-3 is a polyphonic synth for bass, keys, plucks, leads and pads. Each note blends three oscillators, then passes through a low-pass filter and a volume envelope. Three low-frequency oscillators (LFOs) can add vibrato, filter movement and tremolo.
+
+### Load Triad-3 onto a sequence
+Select the sequence you want to play from Main, the grid or an Arranger MIDI track. Press SHIFT + SAMPLE SELECT, turn the encoder to Triad-3 and push or press B3 (Load). Triad-3 opens with Amber Lead on a new assignment. Reopen Triad-3 on the same sequence to continue editing its current sound.
+
+The synth belongs to the sequence. To switch that sequence back to its sample pads, choose Sample Kit in the instrument browser.
+
+### Find and load a factory sound
+From the editor, press B2 (Presets). Turn the encoder or press minus and plus to browse. Hold SHIFT with minus or plus to jump seven entries. The list shows each sound's category and marks the loaded preset.
+
+Push or press B3 to load the highlighted preset. B1 returns without loading. In the editor, SHIFT + B2 loads the previous preset. Try Deep Current for bass, Glass Keys for keys, Amber Lead for leads and Slow Orbit for evolving pads.
+
+### Play and edit a patch
+Tap or hold pads to audition the current sound. Turn the encoder to move through 12 groups of three parameters. The three cards show what K1, K2 and K3 change. Turning a knob applies the change immediately. The traces at the top show the oscillator waves and levels.
+
+B1 returns to the previous workspace. B3 goes back to the instrument browser. Loading a factory preset replaces the current patch settings, so save edits you want to keep first.
+
+### Shape the three oscillators
+Each oscillator has Wave, Level, Octave, Detune and Width. Choose Sine for a smooth tone, Triangle for a soft edge, Saw for a bright tone or Pulse for a hollow tone. Set Level to zero to mute one oscillator while you shape the others.
+
+Octave shifts an oscillator from two octaves down to two up. Detune makes fine pitch changes in cents. Detune two layers slightly in opposite directions for a thicker sound. Width changes the shape of the Pulse wave.
+
+### Set the volume envelope
+Amp Attack sets how fast a note fades in. Amp Decay sets how fast it drops to the Sustain level. Sustain is the level while the pad stays held. Amp Release sets how long the sound takes to fade after you let go.
+
+For a pluck, use a short attack, short decay, low sustain and short release. For a pad, try a slower attack, higher sustain and longer release.
+
+### Shape the tone with the filter
+Lower Cutoff for a darker tone. Raise Resonance to emphasize frequencies near the cutoff. Env Amount sets how much the filter envelope moves cutoff. The middle is neutral, with positive movement to the right and inverted movement to the left.
+
+Filter Attack, Decay, Sustain and Release shape this movement over the note. For a bright initial snap, lower Cutoff, turn Env Amount above center and use a short filter attack and decay with low filter sustain.
+
+### Add movement with the LFOs
+LFO 1 moves pitch for vibrato. LFO 2 moves cutoff for a filter sweep. LFO 3 moves volume for tremolo. Each has Wave, Rate and Depth. Rate is the movement speed in Hz. Depth controls how far it moves. Raise Depth from zero to hear it.
+
+Try a slow Triangle on LFO 2 with a little depth for a moving pad. Use small LFO 1 depth for subtle vibrato. Use Output to level-match the completed patch.
+
+### Build a bass and a pad
+For a bass, load Deep Current. Keep a low sine as the foundation and raise the second oscillator until the note is clear. Shorten Amp Release if notes run together. Close the filter slightly to soften the top end.
+
+For a pad, load Slow Orbit. Increase Amp Attack and Release, then add a little slow filter modulation. Play a held chord and adjust Cutoff and Output until it blends with the arrangement.
+
+### Play and record with 16 Levels
+Leave the editor with B1. Use SHIFT + 16 LEVELS to open or cycle to Pitch. Use the on-screen root and octave controls, then play notes on the pads. Record into the sequence grid with SEQ REC and PLAY, or select a MIDI track in Arranger and record from the desired position.
+
+STOP finishes the take. The note events stay editable in the piano roll and play back through the sequence's Triad-3 patch. Open the instrument again to change how those notes sound.
+
+### Save your custom sound
+Save the project after editing the patch and recording notes. The project stores the instrument assignment, preset and edited controls for each sequence. To start another sequence with the same setup, copy the sequence and edit the copy. To keep two sounds in a song, use separate sequences with different patches.
+
+## Phase FM
+
+### Load Phase FM and choose a preset
+Select a sequence on Main, in the grid or on a MIDI Arranger track. Press SHIFT + SAMPLE SELECT. Highlight Phase FM, then push or press B3. Tap pads to audition the loaded sound.
+
+Press B2 to browse presets. Turn the wheel and push or press B3 to load. Try Velvet EP for keys, FM Sub for bass, Chrome Bell for chimes, Orbit Pad for a pad or Edge Bass for a brighter bass.
+
+### Navigate the editor
+Turn the encoder to move through the 12 groups of controls. K1, K2 and K3 adjust the three fields on screen. Tap or hold pads as you edit. B1 returns to your workspace. B3 returns to the instrument browser. SHIFT + B2 loads the previous preset directly.
+
+Save the project to keep your edits. Loading another preset replaces the patch on the current sequence.
+
+### Choose the algorithm and carrier
+The Carrier is the audible oscillator. CARRIER LEVEL sets its volume, OCTAVE sets its register, and DETUNE adjusts pitch in cents. MOD A and MOD B change the carrier's tone. Set both Index values to zero to hear the plain sine carrier.
+
+In PARALLEL, both modulators feed the carrier directly. In STACKED, Mod B feeds Mod A, which feeds the carrier. Switch between them while repeating the same note to hear the routing change.
+
+### Set Ratio, Index and Detune
+Each modulator has a RATIO relative to the carrier. A 1:1 ratio gives a useful starting point for a simple tone. Try a fractional ratio for bell-like harmonics. INDEX sets how strongly that modulator shapes the tone. Raise it gradually for more harmonics.
+
+Use MOD A or MOD B DETUNE for a small offset from the chosen ratio. In Stacked mode, bring up Mod A Index before adjusting Mod B.
+
+### Shape the modulation with Env and Feedback
+Each modulator's ENV control sets how much the filter envelope shapes its modulation strength. At zero, that modulator keeps a steady depth. Raise ENV and use a short Filter Decay with low Filter Sustain for a bright attack that settles as the note rings.
+
+FEEDBACK adds edge to a modulator. Raise it in small amounts. VELOCITY DEPTH lets harder pad hits produce stronger modulation than softer hits.
+
+### Adjust amp, filter and LFOs
+Amp Attack, Decay, Sustain and Release shape the note's volume. Cutoff and Resonance shape the low-pass filter. Env Amount controls how much the filter envelope moves cutoff. Filter Attack, Decay, Sustain and Release also shape the modulator response when its ENV is raised.
+
+The three LFOs control pitch, filter cutoff and volume. Use Rate for speed, Depth for amount and Wave for the movement shape. Output sets the patch level.
+
+### Try a bell or bass variation
+For a bell, load Chrome Bell. Lower Amp Sustain, leave some Release, and adjust one modulator's Ratio and Index while repeating a note. If the attack gets harsh, reduce Index or Feedback.
+
+For a bass, load FM Sub. Keep the carrier low, reduce Mod B Index, and bring up Mod A Index until the bass has enough edge to hear alongside drums.
+
+### Play, record and save
+Leave the editor with B1 and use SHIFT + 16 LEVELS to select Pitch. Play the pads, then record with SEQ REC and PLAY in the grid or on a MIDI Arranger track. Press STOP when finished. The notes remain editable, and reopening the editor lets you change the patch they play.
+
+Save the project to store Phase FM and its controls with the sequence.
+
+## Morph wavetable synth
+
+### Load and shape a wavetable sound
+
+Press SHIFT + SAMPLE SELECT on Main, in a sequence grid, or on an Arranger MIDI track. Choose **Morph**, then push the encoder or press B3. Tap the pads to play. Press B2 to browse 200 factory presets. Turn the encoder to highlight a sound or hold SHIFT and press minus or plus to jump seven entries. Push the encoder or press B3 to load. Try Concrete 808 for a low bass, Ice Bell for sparse melodies, Fog Pad for a slow swell, or Carbon Motion for a shifting texture.
+
+Turn the encoder to move through the parameter pages. K1–K3 change the three displayed parameters. The slider controls overall output. Each wavetable oscillator has scan position, level, octave, fine tune, unison voice count, and detune spread. The two waveform displays show the current table positions. Start with one unison voice per oscillator, then add voices and spread for thicker sounds.
+
+Mix the sub oscillator and noise under the tables. Shape the note with the amplitude ADSR and use the resonant low-pass filter and its envelope for brightness and movement. LFO 1 controls pitch, LFO 2 controls filter cutoff, and LFO 3 scans both wavetables. Use mixer inserts for effects. Save your project to retain the sound.
+
+### Shape an 808
+
+Choose a Morph preset ending in 808. Start with Atlanta 808, Atlanta Long 808 for a tail of about 2.5 seconds, or Atlanta Burn 808 for the most saturation. These presets start with a kick-like pitch drop and settle into a tuned sub. The encoder selects three pages. Use Drive, Punch and Level on page one. Set Attack, Length and Release on page two. Use Octave, Fine and Output on page three. Factory 808 presets default to octave −2. Each new 808 note cuts the previous one on the same Arranger track or sequence. Hold a pad to hear the full decay or release it early for a shorter hit.
+
+## BrassLabMini
+
+### Play and shape brass
+
+Press SHIFT + SAMPLE SELECT from Main, a sequence grid or a MIDI Arranger track. Choose BrassLabMini and push the encoder. Press B2 for 12 presets. Try Room Tuba in the lower octaves, Brass Hit for short stabs and Alley Section for chords. Use SEQ REC to record the pads and the slider to set output level.
+
+The encoder switches between two control pages. On page one, K1 Pressure controls intensity and brightness, K2 Humanize adds natural pitch and breath variation, and K3 Air adds breath noise. On page two, K1 Attack sets how quickly the note speaks, K2 Release sets how long it rings after pad-up, and K3 Color adjusts how much upper harmonic content comes through. BrassLabMini supports up to four simultaneous notes during playback.
+
+## Windpipe
+
+### Play and shape a flute
+
+Hold SHIFT and press SAMPLE SELECT on Main, in a sequence grid or on a MIDI Arranger track. Choose Windpipe and push the encoder. Press B2 to choose from 84 presets. Hold SHIFT and press minus or plus to jump seven entries. Try Midnight Bamboo for a breathy trap melody, Alley Piccolo an octave up for a sharp hook, or Short Pocket with short notes for a staccato run. Try Bansuri Low, Shakuhachi Air, Dizi Membrane, Suling Mist, Ney Close and Quena Dawn for flute-inspired synth sounds. The bank also includes Bamboo Pan Flute, Irish Wood Flute, Boxwood Recorder, Tin Whistle Snap, French Flageolet and Sopilka Clear. Try Ghost Piccolo, Broken Membrane or Subway Flutter for more extreme textures. Record with SEQ REC. The slider sets output level.
+
+Turn the encoder to move between the seven control pages. On page one, Air adds breath, Body adds fullness and Edge adds upper harmonics. On page two, Attack sets how quickly a note speaks, Release sets how long it rings and Sustain sets the level while held. On page three, Vibrato sets pitch movement, Vib Rate sets its speed and Scoop bends into the note. Below 0% the note rises into pitch. Above 0% it falls into pitch. On page four, Buzz adds upper partials, Flutter adds a fast pulse and Drone adds an octave below. On page five, LFO Rate sets the cycle speed, LFO Depth sets its intensity and LFO Target routes it to Air, Edge, Pitch or Level. Vibrato remains available while the second LFO runs. Set LFO Depth to zero to turn it off. Page six adds Bloom for brightness that opens over time, Drift for slow breath and pitch variation, and Double for a detuned companion. Page seven has Chiff for a breath transient, Reed for an evolving overtone and Swell for a gradual level rise. Try Afterhours Bamboo for trap, Tape Reed for hip-hop or Silk Duet for R&B.
+
+## Cathedral
+
+### Play and shape bells
+
+Hold SHIFT and press SAMPLE SELECT on Main, in a sequence grid or on a MIDI Arranger track. Choose Cathedral and push the encoder. Press B2 to browse 32 presets. Start with Cathedral Toll for a deep church bell, Silver Handbell for a smaller strike, Tubular Strike for chimes, or Atlanta Glass for a trap melody. The bank also has bronze temple bells, sleigh bells, cowbells and singing bowls.
+
+Turn the encoder to change pages. On page one, Profile chooses the bell body, Bright changes the upper partials, and Ring changes how long the metal resonates. On page two, Mallet changes strike hardness, Strike adds impact noise and Damp shortens the resonance. On page three, Spread changes the tuning of the upper partials, Hum adds the low tone and Shimmer adds movement to the ring. Harder pad strikes bring out more upper harmonics. The slider sets output level. Record with SEQ REC.
+
+## XLand!
+
+### XLand! preset browser
+![XLand! factory presets with Full Strings highlighted.](manual-images/xland-browser.png)
+
+### Load a factory preset
+Extract the XLand! G2 library ZIP to the root of the SamplOS SD card. It creates `OpenSampl/Instruments/XLand` with the instrument maps, audio and factory preset data. Keep that folder on the card when opening projects that use XLand!.
+
+From Main, the sequence grid or a pattern track in the Arranger, hold **SHIFT** and press **Sample Select**. Select **XLand!** and push the encoder. In the preset list, turn the encoder to browse and push it or press **B3** to load. Wait for the four-part screen before playing. **B2** reopens the list. The 290 presets include split-keyboard sounds and layered multisamples such as Low End Theory, Rooftop Ensemble and Ice in the Glass. Presets preload their sample attacks in the background and stream longer tails from the SD card during playback. The instrument balances quiet factory presets automatically. XLand! uses SamplOS playback and mixing, so its effects and tone can differ from the original MPC plug-in.
+
+### XLand! performance screen
+![XLand! with four sample layers on the MPC Sample.](manual-images/xland-performance.png)
+
+### Play and edit the four parts
+Turn the encoder to select part A, B, C or D. **K1** adjusts level, **K2** adjusts pan, and **K3** adjusts tone for that part. The slider controls instrument output. Play from the pads or **16 Levels**, and record into the sequence or Arranger as with other instruments. The preset and part adjustments save with the project.
+
+## Arranger
+
+### Timeline and sections
+![The Arranger shows Intro and Verse 1 above drum and audio clips. The yellow line is the playhead.](manual-images/arranger.png)
+
+### Navigate the song
+Open Arranger with SHIFT + Pad 12. Turn the encoder to move the edit cursor across bars. Hold SHIFT while turning to select another track. The top-right readout shows your bar, track number and type. Push the encoder to select the clip overlapping that bar and track.
+
+### Zoom and follow playback
+Move the fader to change how many tracks are visible at once. Hold SHIFT and move the fader to zoom the timeline horizontally. Use a wide view for the song structure and a close view for edits.
+
+K2 toggles Follow. Follow On scrolls with playback. Turn Follow off to keep the current area visible while you edit. SHIFT + K2 cycles the selected track color.
+
+### Choose a track type
+New project tracks default to **Mix**. A Mix track can hold WAV clips, drum sequences and instrument sequences. To restrict a track, hold SHIFT and push the encoder, then choose Drum, Instrument or Audio. A type change is accepted only if it works with the clips already on the row.
+
+Drum is for pad-based sequences. Instrument is for pitched sequences, such as a Triad-3 bassline. Both use editable MIDI clips. Audio holds WAV clips from the browser, recordings or bounces.
+
+### Reorder tracks
+
+Stop playback, highlight an Arranger track, and hold **SHIFT** while pushing the encoder. Press **B1** to move the track up one row or **B3** to move it down. Repeat as needed. Clips, track type, mixer settings, inserts, routing, sends, and automation move with the track. Push the encoder to leave track setup or press **STOP** to close it. **SHIFT + −** undoes a move.
+
+Mute a track to stop its playback voices and insert processing. A muted track can still provide a detector signal if another effect uses it as a sidechain source. Deleting a clip stops its voices and keeps the sequence available for editing or reuse.
+
+### Understand Automation and Flexer
+Mixer and insert automation appear below the track they control. **IN** and **MSTR** are dedicated mixer automation rows after the regular tracks. Hold SHIFT and turn the encoder past track 32 to reach them. Their controls affect input and master output.
+
+FLEXER is the separate performance lane after the regular tracks. It appears when Flexer has performance data and plays scratch gestures along with the arrangement.
+
+### Place or open a MIDI clip
+Choose a sequence before placing it. On a Mix, Drum or Instrument track, move to the start bar and press B1 (Add). The clip uses the active sequence and starts at the cursor.
+
+If it overlaps a clip on that track, press B3 (Replace) to replace only the covered time. A shorter clip inserted in the middle leaves the original lead-in and tail where they were. B2 (Empty Track) places the new clip at the same time on an empty MIDI-capable track, when available. B1 cancels. Use SHIFT + Minus to undo placement.
+
+Put the cursor over a MIDI clip and push the encoder to select the clip and make its sequence active. Press **SEQ** to edit its notes in the Drum Grid or Piano Roll. Use SHIFT + Pad 12 to return to the arrangement. Selecting an audio clip keeps the current sequence selected.
+
+### Import a WAV at the playhead
+On a Mix or Audio track in Arranger, press **SAMPLE SELECT** to open the sounds browser. Browse to a WAV and push the encoder to place an audio clip at the playhead. When stopped, the edit cursor sets the position. Pad 8 auditions the original pitch and K3 sets preview volume.
+
+**SHIFT + SAMPLE SELECT** opens instruments on a Mix track. When importing from a Drum or Instrument track, the browser chooses an available Mix or Audio row.
+
+### Select audio clips in a crowded bar
+
+Move the cursor to the track and bar you want to edit, then push the encoder to select the first audio clip that touches that bar. Use **B1 PREV** and **B2 NEXT** to step through the clips in time order. The timeline shows the selected clip's position in that list. Push the encoder again to leave audio clip selection, or hold **SHIFT** and push the encoder to grab the selected clip for moving. Trim, copy and delete apply to the highlighted clip.
+
+### Move, nudge, copy and delete clips
+Push over a clip to select it. Press B2 to grab it, then turn the encoder to change bars or hold SHIFT and turn to move to a compatible track. Press B2 or push to drop. Minus and Plus nudge in smaller steps using TC, or 1/16 when TC is off.
+
+To repeat a clip, select it, move the cursor to the destination bar and press B3 (Copy). Press ERASE or SHIFT + B1 to delete the selected clip. SHIFT + Minus and SHIFT + Plus undo and redo edits.
+
+### Trim or fade a clip
+Select a clip. K3 moves its right edge and SHIFT + K3 moves its left edge. Use the clip edges to remove unwanted audio or shorten the playable part of a sequence clip. The source remains available for other edits.
+
+K1 adjusts fade-in and SHIFT + K1 adjusts fade-out. Use short fades on audio edits for cleaner transitions. Check the cut in playback, especially where clips meet.
+
+### Edit part of an audio clip
+
+Stop transport, select an audio clip and hold SHIFT while pressing SAMPLE SELECT. Turn K1 and K3 to set the start and end of the selection. Hold SHIFT while turning either knob for single-frame adjustments. K2 zooms around the selection start and the encoder scrolls the view. If the start is off-screen, zoom brings it back into view. Hold SHIFT and push the encoder to cycle through Silence, Fade In, Fade Out, Reverse and Pitch. With Pitch selected, hold SHIFT and turn the encoder to set −24 to +24 semitones. Pitch keeps the selection the same length. Choose Gain and hold SHIFT while turning the encoder to adjust the whole clip up to +18 dB or down to mute. B2 previews the selection at that gain and B3 applies it without rewriting the WAV. B2 previews the pitched result or auditions the selection for the other tools. B3 writes an edited copy to the SD card and updates the selected clip. B1 returns to Arranger. SHIFT + Minus or Plus returns to Arranger and undoes or redoes the edit.
+
+The edit keeps the same clip position, length, rate and fades. Other clips using the source WAV still play the original. Looped clips can use the Gain tool. Turn clip looping off to use the waveform tools. For long selections, preview a smaller part before applying the edit.
+
+### Stretch or shrink an audio clip
+
+Select an audio clip in the Arranger and press **SHIFT + Pad 15** to enter Stretch mode. Turn **K3** to move the right edge, or hold **SHIFT** while turning **K3** to move the left edge. The opposite edge stays in place. A shorter clip plays faster and higher. A longer clip plays slower and lower. Turn K3 to the center for the original playback speed. Press **SHIFT + Pad 15** again to return to Trim. The original WAV stays intact, and the clip's playback rate is saved with the project.
+
+### Split a clip with Cut
+Press SHIFT + Pad 13 to enter Cut. Select the track, turn the wheel to put the cut cursor inside the clip, then push. The split uses the cursor position. Press SHIFT + Pad 13 again to exit.
+
+Audio halves keep their source WAV. MIDI halves use editable sequences. SamplOS creates those sequences or reuses matching ones. Use SHIFT + Minus to undo a split.
+
+### Loop the arrangement
+Press LOOP to toggle arrangement looping. Press SHIFT + LOOP to edit the range. Turn the wheel to set the highlighted Start or End bar, and press the wheel to switch between them. Both bars are included in playback. Press SHIFT + LOOP again to close the selectors.
+
+PLAY starts at the loop's Start bar when looping is on, or at bar 1 when looping is off. SHIFT + PLAY starts from the edit cursor while stopped. STOP ends playback.
+
+With the Arranger loop on, MIDI recording wraps at End and continues overdubbing the same clip. If you start recording outside the loop, the take starts at the loop’s Start bar. An audio take closes at End so its WAV stays aligned to the timeline, and playback continues looping.
+
+### Duplicate, remove or move song sections
+
+Stop transport in Arranger. Press SHIFT + Pad 5 to open the marker dialog, then SHIFT + B3 to open Arrange Section. Push the encoder or press B2 to select a field and turn the encoder to change it. Set the first and last bars, the destination bar, and the action. The last bar is included in the selection. The destination starts at the current playhead bar and inserts before that bar.
+
+**Duplicate and Insert** copies the selected bars and shifts later material to make room. **Remove Section** removes the selected bars and closes the gap. **Move Section** closes the gap and reinserts the selected material at the destination. Choose a destination outside the selected bars and their ending boundary. When moving later, enter the destination as it appears before the move.
+
+Press B3 to review, then B3 to confirm or B1 to cancel. The operation includes sequence and audio clips, markers, track and insert automation, Flexer and KnobFX. The playback loop is separate. Press SHIFT + Minus to undo or SHIFT + Plus to redo the entire edit.
+
+### Loop one clip
+Select a clip and press SHIFT + B2. Turn the encoder clockwise to enable clip looping or counterclockwise to disable it. Press SHIFT + B2 again to leave clip loop editing. With looping enabled, extend the right edge with K3 to repeat the source within the clip.
+
+### Name song sections
+Cue the start bar and press SHIFT + Pad 5. Type a section name with the pad keyboard and press B2 to save. For example, label bar 1 Intro and bar 9 Verse 1. Reopen the marker at its bar to change its name. B3 opens deletion confirmation for an existing marker.
+
+### Record MIDI directly into Arranger
+Choose a Mix, Drum or Instrument track and cue the take. Select a pad sound or assign an instrument to the active sequence. Press SEQ REC to arm recording and start playback from the cursor if stopped. Play the pads. Use 16 Levels Pitch for a bassline or melody. SHIFT + Pad 4 toggles count-in.
+
+To layer a different instrument, finish the first take, stay in Arranger and press SHIFT + SAMPLE SELECT. Load another instrument or preset, cue the new take and press SEQ REC. SamplOS keeps the first clip's notes and sound and creates a new sequence and clip for the new sound. It uses the selected track if it is empty and accepts MIDI, or chooses another empty MIDI-capable track. Each part has its own mixer channel. If all compatible tracks are occupied, free a track before arming the new take.
+
+The clip can grow across bars as you record. Press STOP to finish. To edit its notes, select the clip and press SHIFT + SEQ.
+
+### Record a new part on the same track
+
+Put the Arranger cursor on an empty square and press SEQ REC. The new clip starts there with a new sequence and an empty note grid. It copies the pad layout, inserts and instrument from the preceding sequence clip on that track. If there is no preceding clip, it uses the next sequence clip on that track or the current sequence on an empty track. If you pick a sequence manually before starting, the new clip copies that sequence’s kit and starts with an empty note grid.
+
+Start on a square occupied by a sequence clip to record into that clip. It extends as you record past its end, up to the Arranger loop end when looping is enabled.
+
+### Overdub with Note Repeat
+To add eighth-note hi-hats to an eight-bar drum take, select its track and cue a point inside the clip. Press SEQ REC, set Note Repeat to 1/8, and hold the hi-hat pad through the bars you want to fill. The hits go into the existing sequence at the playhead, and your kick and snare stay in place. Press STOP to finish.
+
+### Set up direct audio recording
+Open the mixer with SHIFT + MUTE and select IN. Press SHIFT + B2 to open Input Source. Turn the encoder to choose a source, then press B3 or push the encoder to apply. Choose Rear Line 1/L + 2/R (Stereo) to keep both channels separate. For a mono instrument, choose Rear Line 1/L (Mono) or Rear Line 2/R (Mono) to copy that jack to both channels for centered recording and monitoring at neutral pan. Built-in Mic, USB-C from Computer, and USB Audio Interface are also available. K3 also changes the source directly. B3 toggles monitoring. SHIFT + B3 chooses REC WET to print the IN inserts or REC DRY to capture without printing them. Press B1 to return to Arranger.
+
+Choose an Audio track and cue the start bar. If another type is selected, the recorder looks for the first Audio track, then an empty track.
+
+### Capture an audio take on the timeline
+During playback, press SAMPLE REC to start capturing input at the running playhead. Playback continues and the current screen stays open. From STOP, press SAMPLE REC to open Headphones Recommended. Press B1 to open lyrics in Read mode and wait at REC READY. Turn the encoder to cue, or press PLAY to rehearse, then press SAMPLE REC to start the take.
+
+Press STOP or SAMPLE REC to finish. The WAV saves on the SD card and appears as an Audio clip at the take start. See Vocal recording and lyrics for monitoring, lead-in, keypad editing and recording with the lyrics open.
+
+### Record and manage Flexer takes
+From Arranger, press SHIFT + PAD FX. In Flexer, press SEQ REC, hold and release pattern pads, and move the effect fader if desired. Press SEQ REC again or STOP. Each pad hold creates a take on the purple FLEXER lane.
+
+In Flexer's performance view, use Minus and Plus to select a take. Press SHIFT + B1, release SHIFT and press B1 to confirm deletion. B2 or B3 cancels.
+
+### Navigate the FLEXER lane in Arranger
+Return from Flexer with B1. Hold SHIFT and turn the encoder past IN and MSTR to select FLEXER. Turn or use Minus and Plus to browse its takes. ERASE removes the selected take. SHIFT + ERASE opens the prompt to clear all Flexer takes. Hold SHIFT and turn back to return to regular tracks.
+
+See Flexer and rolling capture for source selection, custom scratch patterns and mix controls.
+
+### Record Knob FX
+Press KNOB FX and use SEQ REC to capture a performance on its own Arranger lane. See the Knob FX chapter for assignments, routing and editing takes.
+
+### IN and MSTR on the timeline
+![Input and master automation are under their own mixer rows.](manual-images/arranger-mix-automation.png)
+
+### Record mixer moves
+Open the Arranger Mixer with SHIFT + MUTE. Select a channel, press **SEQ REC**, and move the fader or **K1** for volume, **K2** for pan, **B2** for mute, or **B3** for solo. IN records volume, pan and mute. MSTR records its output volume. Press **STOP** to finish. Starting from the mixer records control moves without creating a MIDI clip.
+
+Return to Arranger with **B1**. Select a bar inside the automation region and push the encoder. When several controls overlap, hold **SHIFT** and press **B2** to cycle regions. Push again to open the editor. Volume and pan interpolate between points. Mute and solo change at the recorded point.
+
+### Capture insert automation
+Open the Arranger Mixer with SHIFT + MUTE and select a track and insert. With the effect editor open, press SEQ REC and move the parameter during playback. STOP ends the take. Back in Arranger, cue the automation region on its source track and push to select it. Push again to open the Automation Editor.
+
+### Mixer automation editor
+![The volume curve with a selected point and fader controls.](manual-images/mixer-automation-editor.png)
+
+### Edit an automation region
+With the region selected in Arranger, K1 moves it and its points. K3 trims its end and SHIFT + K3 trims its start. SHIFT + B1 deletes the selected region.
+
+Inside the editor, use the wheel or K2 to select a point. K1 moves it in time and SHIFT + K1 moves it in finer steps. The fader edits its value and SHIFT + fader makes a fine adjustment.
+
+### Add or replace automation points
+In the Automation Editor, push the encoder to add a point between the selected point and the next one. SHIFT + B3 deletes the selected point. K3 changes zoom. Use SEQ REC and move the fader to replace automation within the region during playback. From stopped, replacement starts at the region’s left edge. For mute or solo, the bottom half of the fader is Off and the top half is On. STOP ends the pass. B1 returns to Arranger.
+
+### Mute, mix, bounce and export
+MUTE toggles the focused track. Muted tracks and clips appear dimmed. SHIFT + MUTE opens the mixer for volume, pan, solo, inserts, routing and sends. In the mixer, SHIFT + B2 on a track opens the Bounce dialog with options to mute or remove the original track.
+
+From Arranger, stop and press SHIFT + B3 to render a stereo WAV and MP3 to Exported on the SD card. STOP cancels a render. Save the project to keep the editable arrangement.
+
+## Song Mode
+
+### Song Mode screen
+![Three Song Mode entries with independent bar ranges and repeats.](manual-images/song-mode.png)
+
+### Build a song from sequences
+From the Arranger, press **SHIFT+SONG** (**SHIFT+Pad 12**) to open Song Mode. Press it again to return to the Arranger. The song list is saved with the project. Press **16 Levels** to play the active sound while the song runs. Press **16 Levels** again to return to your song list.
+
+Press **B1**, turn the wheel to choose a sequence, and press **B2** or push the wheel to insert it after the highlighted row. Each new row starts at bar 1, ends at the sequence's last bar, and plays once. You can add the same sequence several times and set each row independently.
+
+### Set the range and repeats
+
+Turn the wheel to highlight a row. Turn **K1** for the start bar, **K2** for the end bar, and **K3** for the repeat count. The start and end bars are inclusive and refer to the source sequence. For precise adjustments, push the wheel to cycle through Start, End, Reps and row selection. Turn it while a column is highlighted to change that value one step at a time.
+
+Press **PLAY** to play the list from the start at the project tempo. Song Mode highlights the playing row and stops after the last repeat. Press **STOP** to stop early.
+
+### Remove a song entry
+
+Highlight any row and press **ERASE** or **B2**. Press **B2** or push the wheel to confirm, or press **B1** to cancel. Removing a row leaves its source sequence and Arranger clips intact. Use **SHIFT+−** to undo or **SHIFT++** to redo.
+
+### Convert a song
+
+Press **B3** to open the conversion choices. **B2 Sequence** makes a new editable sequence and opens its grid. The source sequences must share the same kit or instrument settings and time signature. **B3 Arranger** appends editable pattern clips on free tracks after the existing timeline. Each repeat becomes its own clip. Both conversions leave the song list available for further edits.
+
+## Knob FX
+
+### Performance controls
+![K1 applies Low-pass to pad A2. K2 and K3 apply Tape Delay and Plate Reverb to Master. The red rings show the live amounts.](manual-images/knob-fx-performance.png)
+
+### Pick an effect and destination
+Press KNOB FX. Move K1, K2 or K3 to focus that knob, or push the encoder to cycle through them. Turn the encoder to choose an effect for the highlighted knob. Each knob has its own effect, destination and amount. Choose Off to disable that knob.
+
+Hold SHIFT and tap a pad to route the highlighted knob to that pad. Use PAD BANK to reach another bank. B3 switches the highlighted knob between Master and the current pad. Turn K1, K2 or K3 to control its assigned effect. At zero, the signal is dry.
+
+### Pad and master routing
+Use a pad destination to filter a drum or color a sample on its way through the mix. Pad Knob FX runs after the pad inserts and before the Arranger track mix. Master affects the summed output after the master inserts and Flexer. You can route more than one knob to the same destination.
+
+### Effects
+Delays include Stereo, Tape and Ping-Pong. Reverbs include Reverb, Room and Plate. For movement, try Ensemble, Multi-Chorus, Chorus, Phaser, Flanger or Tremolo. Low-pass removes highs, and High-pass removes lows.
+
+### Dynamics and color
+Bus Compressor, Limiter, Pumper, Transient Shaper, Noise Gate and Soft Clipper shape dynamics. Pumper creates a tempo-synced ducking effect. Drive, Chewed Drive, Amp Sim and Auto IR add color. Auto IR blends two built-in cabinet responses based on input level.
+
+### Vintage effects
+Tape adds movement and coloration. Vinyl adds surface noise and pops. Bitcrusher reduces resolution. MPC 3000, MPC 60, SP-1200 and SP-1200 Ring are vintage-inspired treatments.
+
+### Record a performance
+In Arranger, cue the bar where you want to begin. Press KNOB FX, then SEQ REC. If stopped, playback starts at the cursor. Move an assigned knob to start a take. Moving a different assigned knob ends that clip and starts another while recording stays armed. Press SEQ REC again to end the take and keep playback going. STOP ends the take and stops transport.
+
+### Recorded takes in Arranger
+![The red Knob FX lane below the drum tracks shows two recorded takes.](manual-images/knob-fx-arranger.png)
+
+### Play back your takes
+Press KNOB FX again to close the panel and hear the recorded takes in the arrangement. Each take keeps the effect and destination used during recording. You can change your live setup for a new take and the earlier take still uses its original settings. Overlapping takes for different knobs can play together.
+
+### Automation curve
+![The editor shows the selected knob's curve. The white dot marks the point you're editing.](manual-images/knob-fx-automation.png)
+
+### Edit automation
+Hold SHIFT and turn the encoder past the last regular track to select the Knob FX lane. Turn the encoder or use Minus and Plus to select a take. Push the encoder to edit it. You can also open the editor with KNOB FX, then B2.
+
+In the editor, use Minus and Plus to select a take. Turn the encoder to step through points. K1 changes the selected point's amount and K2 moves it within the take. Hold SHIFT and turn the encoder to move the entire take. B1 returns to the Arranger lane or the live controls, depending on how you opened the editor.
+
+### Delete, undo and save
+Press ERASE to remove the selected point when the take has another point. To remove the whole take, press SHIFT + B1 on the Arranger lane or B3 in the editor. Release SHIFT, then press B1 to confirm, or B2 or B3 to cancel. SHIFT + Minus undoes an edit and SHIFT + Plus redoes it. Save the project to preserve the assignments and takes.
+
+## Vocal recording and lyrics
+
+### 1. Connect and select the input
+Open Arranger with SHIFT + Pad 12. Press SHIFT + MUTE to open its mixer.
+Turn the encoder to IN. With the IN channel strip visible, turn K3 to select
+Line for the rear audio inputs, Mic for the onboard microphone, or USB for
+a compatible interface on USB-C.
+
+Plug in headphones before monitoring an open mic. For Line or USB, connect
+the microphone through a preamp or interface suited to it.
+
+### The IN channel
+![The IN strip shows the source and whether recording is wet or dry.](manual-images/input.png)
+
+### 2. Monitor and set levels
+On the IN strip, B3 turns monitoring on or off, and B2 toggles IN mute.
+Speak or sing at your loudest expected level. Check the IN meter and listen
+for clipping, noise, or the wrong source. If the source clips, lower the
+level at the connected device first. K1 sets the IN level and K2 sets pan.
+You can record with monitoring off. After STOP, IN effects remain audible only while monitoring is on. Turn B3 monitoring off to silence the live input.
+
+### 3. Choose what goes into the WAV
+With IN selected, use PAD FX to open input inserts. Turn to highlight a slot
+and press the encoder to edit it. Use B1 to return to the insert list, then
+B1 again to return to the IN strip.
+
+On the IN strip, SHIFT + B3 switches REC WET and REC DRY. Wet prints the IN
+inserts into the WAV. Dry leaves them out of the WAV even when you hear the
+processed input through monitoring. Arranger track inserts affect playback.
+
+### 4. Choose the vocal track and start bar
+Press B1 on the mixer to return to Arranger. Hold SHIFT and turn the encoder
+to choose a track. On an empty track, SHIFT + press the encoder, turn to
+Audio, then press to apply. Select that Audio track so the take lands there.
+
+Turn the encoder without SHIFT to cue the start bar. With a non-Audio track
+selected, recording uses the first Audio track or an empty track.
+
+### 5. Open lyrics for a vocal take
+With playback stopped, press SAMPLE REC from Arranger. At Headphones Recommended, press B1 to open
+the lyrics in Read mode and get ready to record. B2 backs out of the prompt.
+
+REC READY means the lyrics are open and the recorder is waiting. Press
+SAMPLE REC again when you want the take to begin. B1 at the warning opens
+the lyrics screen without starting the take.
+
+### Headphones prompt
+![B1 opens lyrics for the take. B2 cancels the prompt.](manual-images/vocal-headphones.png)
+
+### Ready to record
+![REC READY appears beside the current bar. The strip above the words follows the playhead.](manual-images/vocal-ready.png)
+
+### 6. Enter and edit your words
+Use B2 to switch between Read and Edit. You can also open lyrics directly
+from Arranger with SHIFT + Pad 9 to write before setting up a take.
+
+In Edit, tap a blue letter pad repeatedly to cycle letters. Tap another
+key, wait for the character to commit, or press the encoder to commit
+before using the same key again. ERASE deletes the character to the left.
+
+### Lyrics keypad
+![Selected lyrics are highlighted. Pad 16 shows COPY, or PASTE while SHIFT is held.](manual-images/vocal-keys.png)
+
+### Phone keypad layout
+Pads 9, 10 and 11 type punctuation, ABC and DEF. Pads 5, 6 and 7 type GHI,
+JKL and MNO. Pads 1, 2 and 3 type PQRS, TUV and WXYZ.
+
+Pad 4 adds a space. Pad 8 starts a new line. Pad 12 deletes. Pads 13 and 14
+move the text cursor left and right. Pad 15 changes case. Pad 16 copies
+the highlighted text. SHIFT + Pad 16 pastes it at the cursor.
+
+### Select, copy and paste lyrics
+In Edit, turn the encoder to move the text cursor. Hold SHIFT and turn
+to select a block. Release SHIFT and tap Pad 16 to copy the highlighted
+words. Turn the encoder to the insertion point, then press SHIFT + Pad 16
+to paste. You can copy across lines and paste the same block again.
+
+Use B2 to return to Read for playhead cueing. In Read, the encoder cues by
+bars and SHIFT + encoder scrolls the lyrics.
+
+### 7. Rehearse and cue with lyrics open
+Switch back to Read with B2. Turn the encoder to cue the playhead by whole
+bars. Hold SHIFT and turn to scroll the words. Lyrics scroll independently
+of the playhead.
+
+PLAY starts the arrangement from the cue while lyrics are open. STOP ends a
+rehearsal. Cueing is available before or between takes. Watch the bar and
+beat readout and the playhead strip above the words.
+
+### Give yourself a lead-in
+Count-in is for SEQ REC. For a vocal lead-in, cue the bar before your entry
+and press SAMPLE REC to capture that extra bar. Trim the lead-in afterward.
+You can also press PLAY from an earlier bar and press SAMPLE REC when the
+playhead reaches the point where you want the WAV to begin.
+
+### 8. Record, stop and take another pass
+With the lyrics ready, press SAMPLE REC to start both the take and playback
+from the cue. If the arrangement is already playing, the take begins at the
+live playhead. REC shows that capture is active.
+
+Press SAMPLE REC again or STOP to end the take. Wait for SAVING TAKE to
+clear. Cue another bar and press SAMPLE REC to record another pass while
+the lyrics stay open.
+
+### Recording with lyrics
+![The REC indicator confirms capture is active while the lyrics remain visible.](manual-images/vocal-recording.png)
+
+### 9. Find the take and save the project
+Press B1 to return from lyrics to the timeline. The new audio clip is
+selected on the destination track. Play it back and check the beginning
+and end. You can trim or fade the clip from Arranger.
+
+The WAV is stored in SD Card / OpenSampl / Recordings. Save the project via
+SHIFT + Pad 16, then B1, to keep the clip placement and lyrics together.
+Keep the recording WAVs with the project when moving or backing it up.
+
+### If you get no sound or no clip
+In the IN mixer, check K3 source, meter, B2 mute and B3 monitoring. For USB,
+check that the interface is connected and the IN status shows a live input.
+
+If the take fails, confirm the SD card is available to the MPC and has
+free space. Use an Audio track and check for REC before performing. If you
+wanted printed effects, check REC WET and audition the IN inserts first.
+
+## Mixers and routing
+
+### Arranger mixer
+![The arranger mixer has track and bus channels. The action strip follows the selected channel.](manual-images/mixer.png)
+
+### Pad mixer and signal flow
+MUTE outside Arranger opens the mixer for the current sequence. SampleKits and SmartKits use the Pad Mixer. Select a pad to set its volume, pan, inserts and mute/solo. PAD FX opens inserts.
+
+Sample and mixer level controls use a logarithmic taper. On channels with gain above unity, 0 dB is three-quarters up the throw. The top gives about +6 dB, and the bottom silences the channel. Instrument output reaches 0 dB at the top.
+
+With an instrument loaded, MUTE opens a single Instrument Mixer channel. Set channel volume with K1 or the fader. Press B2 or PAD FX to open its eight inserts. This uses the same effect list and editor as the Arranger Mixer. Turn the encoder to select a slot, turn K3 to choose an effect, and push the encoder to open its controls. Use B1 to go back. Insert settings save with the project.
+
+SampleKits and SmartKits run through Pad Mixer FX, then Arranger Track FX, then output. Instruments run through Instrument Mixer FX, then Arranger Track FX, then output.
+
+On an insert, turn the encoder to select a parameter. Hold SHIFT while turning, or move the fader, to edit it. K1 and K2 offer quick Amount and Mix control. In EQ6 they set Frequency and Gain for the selected band. Use SHIFT + K2 for the EQ6 Mix. The Curve control follows Q on bands 1 and 6.
+
+On a Pad Mixer Limiter, set Mix to 100% for a full ceiling on that pad. Lower Ceiling until the reduction readout moves when the pad plays. The Arranger and Master stages can change the level after the pad limiter.
+
+The sound flows from pad inserts and pad mix to Arranger track inserts and mix, then to Master. Each Arranger track has its own settings. Pad settings belong to the source sequence.
+
+### Routing and sends
+![The routing view shows the track output and the four shared-effect send levels.](manual-images/routing.png)
+
+### Track mixer, buses and sends
+In Arranger, press SHIFT + MUTE for the mixer. Use the wheel to select channels. K1 sets volume and K2 sets pan on regular tracks. B2 mutes and B3 solos.
+
+Use SHIFT + B3 on a track to open routing. Choose Master, Sub 1–8, or USB 1–16 as the output. Use the four send levels to feed Return 1–4. Place shared reverb or delay on a return and blend it with the track sends.
+
+### Bounce a track
+Select an Arranger mixer track, stop playback, and press SHIFT + B2. Turn the encoder to move through tracks and push it to add or remove each track from the selection.
+
+- **B2 Bounce & Mute Original** puts the WAV on an Audio track immediately below the source. The original stays editable, with its channel muted and inserts bypassed.
+- **B3 Bounce & Remove Original** replaces the source track in place with an Audio track. It removes the original clips and their track automation after the bounce succeeds. Sequences used elsewhere remain available.
+- **B1 Cancel** closes the dialog. Press STOP to cancel an in-progress bounce.
+
+With multiple tracks selected, SamplOS prints their post-insert mix to one stereo Audio track. The selected tracks must have matching mixer outputs and sends. If the combined signal would clip, SamplOS reduces the whole bounce by the same amount and reports the trim. B2 uses an empty track and keeps the originals muted and editable. B3 replaces the first selected track with the WAV and clears the other selected tracks after the render succeeds. Multi-track bounce uses the full span of the selected tracks so clips outside the loop are included. Use Undo to restore the arrangement.
+
+For a single track, when the Arranger loop is on, the bounce ends at or before the End marker, including effect tails. If you choose Remove Original, any clips beyond the bounce range are removed from the source track too. Use Undo to restore the previous arrangement.
+
+### Leave the mixer or FX window
+
+Press SAMPLE to go to Main or SHIFT + Pad 12 to return to Arranger.
+
+### IN, Master and Flexer
+![The IN channel exposes the input source and provides monitoring and wet or dry recording controls.](manual-images/input.png)
+
+### Special mixer channels
+IN controls live input level, pan, source, monitoring and input inserts. Master sets final output level. FLEXER has its own wet contribution to the master mix.
+
+If the mixer sounds different from Arranger playback, check track mute and solo, pad inserts, insert wet/dry, submix outputs and the return levels before changing samples.
+
+### Send a track to a DAW
+Connect a USB-C data cable. In Arranger Mixer, choose an audio or MIDI track and press SHIFT + B3. Turn the encoder past SUB 8 to USB1–USB16.
+
+DAW inputs 1–2 carry Master. USB1 appears as mono input 3, up through USB16 on input 18. The routing panel displays the mono input number. Host input names can vary by audio driver. Select separate mono inputs in your DAW. Tracks sharing one USB output are summed.
+
+### Monitor USB tracks
+USB sends the track's post-insert mix directly to the DAW. Monitor it through the DAW or switch its Output back to Master for local playback. Return sends still feed the onboard returns.
+
+Live pad playing in Arranger and 16 Levels opened from Arranger follows the selected track's USB output. In Arranger Mixer, pads select tracks, and an external MIDI keyboard can audition the selected Drum, Instrument or Mix track through its USB output. Turn off USB Interface Playback in Settings when sending tracks to a computer. Track mute and solo apply to the USB feeds.
+
+## MotherDucky
+
+### MotherDucky panel
+![MotherDucky during a hit. The gold pad triggers the effect, the red pads are targets, and the meter shows gain reduction.](manual-images/mother-ducky.png)
+
+### Set up a kick trigger
+From Main, hold **SHIFT** and tap **Pad 5**. Tap the pad that should trigger the ducking, such as a kick. Then tap the pads you want to turn down when the kick hits, such as your bass or chords. Tap a target again to remove it. Use **Pad Bank** for targets in other banks. Press **B2** to pick a different trigger.
+
+### Duck Arranger tracks from one trigger
+Open the Arranger Mixer with **SHIFT + MUTE**, then press **SHIFT + Pad 5** to open MotherDucky in Tracks view. Press **B2** to pick a trigger, then tap the pad labeled with the kick track number. Tap each destination track you want the kick to duck. Use **Pad Bank** to switch between tracks 1–16 and 17–32, and tap a destination again to remove it.
+
+Hold **SHIFT** and press **B2** to switch between Pads and Tracks. You can mix pad and track destinations, with one pad or track as the trigger. A track trigger follows the signal feeding that track's inserts, including both sequences and recorded audio. Track destinations are ducked after their inserts and before their output routing and sends.
+
+### Set the depth and timing
+Turn **K1** for depth, **K2** for attack, and **K3** for release. Depth controls how far the target drops. Attack controls how quickly it drops after a trigger. Release controls how quickly it returns. Watch the duck and the gain-reduction meter while the beat plays.
+
+### Add Color or bypass
+Hold **SHIFT** and turn **K3** to add saturation to the targets. At 0% the tone stays clean. Press **B3** to bypass ducking and Color, and **B1** to return. Save the project to keep the trigger, targets and controls.
+
+## Inserts and effects
+
+### Choose and edit inserts
+On the selected track in the mixer, press PAD FX or SHIFT + B1 to open inserts. Turn the wheel to choose a slot. Hold SHIFT while turning to select an effect. Push to open its editor. The knob legend names the selected parameter and any shifted alternatives.
+
+Effects with a rack faceplate open full screen with live displays. Turn the wheel to select a parameter and use the slider to change it. On effects with dedicated encoder controls, K1–K3 also adjust parameters. The knobs, values and animations stay visible while you edit.
+
+High Pass shows the live spectrum and cutoff marker. De-Esser adds a frequency marker and gain-reduction display. On the Arranger and Instrument insert editors, turn K3 to tune its detector. On Pad Inserts, select Frequency with the encoder and use the fader. The Limiter shows gain reduction and displays Ceiling in dB. Bitcrusher shows bit depth and effective sample rate in Hz. Pitch Correct shows the detected note, target note, cents of correction, and input and output levels. Multiband Comp shows input and gain reduction for Low, Low Mid, High Mid and High. The two upper bands compress independently and share the High threshold and ratio controls. The delay reels turn when audio passes and the reflection display shows repeat spacing and feedback. Spring Reverb uses an animated spring tank to show wet signal activity. Reverb uses a room display with animated reflections.
+
+Each Pad and Arranger channel has eight slots. Turn the encoder past slot 4 to show slots 5–8. The red strip at the top follows playback while you work.
+
+### Channel Presets browser
+![The Channel Presets browser lists factory and SD card chains for the selected mixer channel.](manual-images/channel-presets.png)
+
+### Save and recall channel presets
+Select an Arranger Mixer track, IN, submix, return or master. Press SHIFT + SAMPLE SELECT to open Channel Presets. Turn the encoder to browse factory chains or presets saved on the SD card.
+
+Press B3 and name the preset with the pad keypad, then press B3 again to save it in OpenSampl / Mixer Presets. The preset stores all eight insert slots in order, including bypass, mix and parameter values.
+
+Stop playback before recalling. Highlight a preset, push the encoder or press B2, then confirm with B2 to replace the selected channel’s eight slots. Channel faders, routing and automation stay with the project.
+
+### Move, copy, or paste an insert
+Stop the transport and highlight a slot in the insert list. SHIFT + Minus moves it earlier and SHIFT + Plus moves it later. In Arranger Inserts, B2 enters Move mode. Turn the encoder to move the slot. Press B2, B1 or push the encoder to exit Move mode.
+
+In the Arranger insert list, SHIFT + ERASE copies the highlighted insert. Navigate to another channel and highlight a destination slot. SHIFT + encoder push replaces that slot with the copy. The effect and settings travel with it. Reordering moves its automation; copying leaves automation on the original track.
+
+### Insert presets
+In a Pad Insert editor, turn K3 to choose a preset. In Arranger Inserts, open an effect and press SHIFT + B2 to step through presets. For Tape, hold SHIFT and turn K3. The preset name appears at the bottom right of every insert editor, below the controls.
+
+EQ6 includes Vocal Clean, Bass Boost and Air. Compressor includes Vocal, Drum Bus, Bass and Parallel.
+
+### Read the meters while editing
+Use Mix to blend the effect and Bypass to compare it with the dry signal. The animated editor diagrams illustrate the selected effect and the Level bar follows the signal. The red playhead strip stays visible across mixer and insert pages.
+
+### Effect catalog
+Use EQ6, Tilt EQ, Low Pass and High Pass for tone. Use Compressor, Limiter, Gate, De-esser, Multiband and Transient Shaper for dynamics. Drive, Saturation, Bitcrusher and Tape Emulation add color.
+
+Use Reverb for room ambience. For a metallic amp-tank tail, choose Spring Reverb in the Arranger or Instrument Mixer inserts. Adjust Decay, Mix, Tone and Spread with the wheel and slider or the current K1–K3 bank. Delay and Vocal Delay add repeats. Chorus, Flanger, Phaser, Tremolo, Pan and stereo-width tools add movement. Pitch Correct tracks a single pitched voice. The insert editor shows which types are offered for the chosen channel.
+
+### Vocal delay
+Vocal Delay can follow tempo or use a free delay time. Select a straight, triplet or dotted division, or a longer beat setting. Shape repeats with Feedback, Delay Ratio, HPF, Width, Feedback Damp, Resonance and Resonance Frequency.
+
+Control wet/dry with Mix. Use a Return when several tracks should share the effect.
+
+### Noise Suppressor
+Add Noise Suppressor near the start of the Arranger Mixer IN chain, before Pitch Correct, compression, and ambience. Turn K1 (Suppress) up slowly while monitoring the mic. The live reduction meter estimates how much background sound is being reduced. K2 blends the result with the dry signal. SHIFT + B2 cycles Light Room, Vocal Clean, Fan Noise, and Deep Clean.
+
+Start with Vocal Clean and check quiet words and consonants as you adjust. The effect is designed for steady background sound such as fan noise or hiss. It works best when the voice is louder than the room.
+
+### Pitch Correct
+K1 sets the key, K2 sets retune speed, and K3 sets formant. Hold SHIFT and turn K1 for any of the 19 scales from 16 Levels, K2 for mix, or K3 for strength. The meter shows the detected note, the target note, and the correction in cents. SHIFT + B2 cycles presets. Hard Tune uses the fastest retune setting.
+
+To estimate the song key, play the backing track for a few seconds before singing, open the Pitch Correct insert, and press B2 (Listen). It checks up to eight seconds of the recent master mix and sets the key and major or minor scale when it finds a match. If it reports no clear key, play a section with more chords and try again, or choose the key and scale by hand.
+
+Center K3 for Live mode. Moving K3 off center adds formant processing and latency. Give the detector one voice at a time. On IN, B3 toggles monitoring. Hold SHIFT and push the encoder in the IN insert editor to bypass or re-enable the effect. On other Arranger channels, press B3 to bypass or re-enable it. Use REC WET on IN to print the effect into your recording.
+
+### Tape Emulation
+![The Tape Emulation editor shows the animated reels and the character controls.](manual-images/tape.png)
+
+### Tape and automation
+Tape Emulation adds tape color, wobble, flutter and crackle. Its reels animate in the editor. Use its controls to set the amount and wet/dry blend.
+
+For insert automation, select the parameter in its editor. Use the displayed arm and transport controls to capture movement. Then select the resulting automation region under the track to edit its points.
+
+### Open the new mixer effects
+Open the Arranger Mixer with SHIFT + MUTE. Select IN for a live instrument, or choose the track, submix, return or master you want to process. Open its inserts with PAD FX or SHIFT + B1. Select an empty slot, hold SHIFT and turn the encoder to pick an effect, then push to open it.
+
+The top strip shows the current K1–K3 assignments. Turn the encoder to move through parameters and reveal the next bank. Press SHIFT + B2 to cycle factory presets. In the Arranger insert list, use SHIFT + B3 to toggle bypass on the highlighted slot. In an open insert editor, use B3 on a track or bus. On IN, B3 controls monitoring and SHIFT + encoder push toggles bypass. Save the project to keep the settings and automation.
+
+### Amp Sim for live guitar editor
+![Amp Sim shows four cabinet choices and an output meter.](manual-images/amp-sim.png)
+
+### Amp Sim for live guitar
+Choose IN, select the correct input source, and enable input monitoring before opening the insert. On the first bank, use Drive for breakup, Mix for the dry/effected blend, and Cab to choose Tweed 1x12, Silver 2x12, Red Stack 4x12 or Rust 2x10. The red frame follows the selected cabinet.
+
+The second bank has Tone for the cabinet cutoff, Presence for upper-mid definition, and Output for level matching. Try Silver Clean for less breakup or Red Stack for more drive. Choose REC WET from the IN mixer to print the effect into a recording, or REC DRY to keep a dry take.
+
+### Rotary Speaker editor
+![The cabinet's horn and drum rotate inside the artwork while the effect processes.](manual-images/rotary-speaker.png)
+
+### Rotary Speaker
+Speed sets the horn rate in Hz. The drum turns slower and both ease into speed changes. Mix blends with the original signal, and Depth changes the strength of the movement. On the second bank, Width spreads the left and right motion and Balance moves the emphasis between horn and drum.
+
+Try Slow Cab for chords and Fast Cab for an organ lead. Alternate between them or automate Speed to hear the cabinet accelerate and slow down.
+
+### Utility
+Trim changes gain from -24 to +24 dB and Mix blends the original and processed signals. Polarity inverts Left, Right or Both channels. On the second bank, turn Mono to 100% to sum left and right. Mid/Side controls the balance between the center and the stereo difference. Its center position preserves the original balance. Use Unity as a quick reset.
+
+### Expander
+Threshold sets the level below which the signal gets quieter. Increase Ratio to reduce more room sound between notes. Attack sets how fast the signal opens when it gets louder. Release sets how quickly low-level sounds are pushed back down. Start with Gentle for a less obvious effect or Drum Clean for a more defined gate-like response.
+
+### Sidechain Comp editor
+![Sidechain Comp shows the transfer curve and the chosen trigger track.](manual-images/sidechain-comp.png)
+
+### Sidechain Comp
+Put the insert on the channel you want to duck. Set Source to the Arranger track that should trigger it, such as a kick on Track 1. Lower Threshold until the key signal drives the effect, then set Ratio and Mix. Shorten Attack for a faster dip. Lengthen Release for a longer swell. The key can be any of the 32 Arranger tracks.
+
+### Notch, Band Pass and Auto Filter
+Notch removes a narrow band around Frequency. Use Q to narrow the cut and try Low Hum on a problem tone. Band Pass keeps the region around Frequency. Try Telephone for a focused midrange. Auto Filter sweeps a resonant low-pass filter. Set Frequency, Q, LFO Rate, and LFO Depth. Start with Slow Sweep for pads. Use Mix to blend in dry signal.
+
+### Ring Mod
+Frequency sets the carrier in Hz. Mix controls how much metallic sideband sound you hear. Stereo Phase offsets the carrier between channels. Try Low Metal on percussion or Bell on a sustained note.
+
+### Vibrato and Doubler
+Vibrato modulates pitch with Depth and Rate. Set Stereo to spread the movement across the left and right channels. Start at low Depth for a subtle sway.
+
+Doubler creates an extra, slightly delayed copy. Spread changes the delay, Detune sets pitch variation, and Width adjusts the stereo movement. Try Vocal Double and use Mix to keep the original audible.
+
+### Pitch Shifter and Harmonizer
+Pitch Shifter transposes the incoming signal up or down by up to two octaves. Set Semitones, then use Window to trade response time against smoothness. Mix at 100% for the shifted signal alone, or blend it with the dry input.
+
+Harmonizer adds two fixed-interval voices relative to the incoming pitch. Set Voice 1 and Voice 2 in semitones, Blend the voices, and use Width to spread them. Mix controls how much of the original remains. Try Third + Fifth on a single-note line and change the third for the project key.
+
+### Beat Repeat
+Let the effect hear some audio while Hold reads Live. Choose a note Division for the capture length. Switch Hold on to loop the recent audio, then return to Live to release it. Gate shortens the audible portion of each repeat. Use Mix for parallel repeats, or record Hold changes as insert automation in the Arranger.
+
+### Volume Shaper editor
+![Volume Shaper displays the gain curve for the selected rhythm.](manual-images/volume-shaper.png)
+
+### Volume Shaper
+Depth sets how far the level falls. Division follows the project BPM. Curve changes the shape of the recovery and Phase shifts where the dip lands within each cycle. Try Quarter Pump for a steady swell or Eighth Pulse for a faster rhythm.
+
+### Ping-Pong Delay editor
+![The Ping-Pong Delay editor shows alternating echoes.](manual-images/ping-pong-delay.png)
+
+### Ping-Pong Delay
+With Sync on, Time selects a note division. With Sync off, Time is in milliseconds. The first echo starts on the left and feedback alternates between channels. Use Feedback to set the number of echoes, Ratio to offset the right-channel time, and Width for stereo separation. HPF removes low end. Damp darkens later repeats. Reso and Reso Freq add emphasis to the tail.
+
+### Convolution reverb
+Choose Box, Studio, Chamber or Hall for a built-in stereo impulse response. Set Mix for the amount, Predelay to separate the reverb from the attack, Damp to darken the reflections, and Width to change the stereo spread. Use it on a return when several tracks should share the same space. The four built-in responses are available without extra files.
+
+## Flexer and rolling capture
+
+### Flexer
+![Flexer shows the performance patterns, source mode and bypass state.](manual-images/flexer.png)
+
+### Open Flexer and play a pattern
+From Arranger, press SHIFT + PAD FX. Hold a pad to play its pattern and release to stop. PAD BANK cycles through Flexer banks A–H. A–D contain factory patterns. E–H are user banks with empty slots in a new project. The header shows the bank, source, bypass and quantization states.
+
+### Switch between Master and Sample
+MASTER scratches the running mix. Press PLAY to feed the mix, then hold a Flexer pad. Press B3 (Source) on the performance screen to switch to SAMPLE. SAMPLE scratches the sound loaded on the pad you selected before opening Flexer. Press B3 again to switch back to MASTER.
+
+### Select or replace the scratch sample
+Load a WAV onto a pad with SAMPLE SELECT. On Main, tap that loaded pad. Return to Arranger with SHIFT + Pad 12 and reopen Flexer with SHIFT + PAD FX. If Flexer already shows SAMPLE, press B3 once to return to MASTER. Press B3 from MASTER to capture the selected loaded pad as the source.
+
+The header changes to SAMPLE P followed by the source pad number. If it stays on MASTER, check that the selected pad contains audio. The pads inside Flexer choose patterns. To replace the scratch source, select another loaded pad outside Flexer and enter SAMPLE mode again.
+
+### Create a custom pattern
+1. Press PAD BANK until you reach a user bank (E–H). Tap the pad you want to edit.
+2. Press SHIFT + B2 to open the pattern editor. Check the bank and pad shown next to EDIT. Press B2 (Init) to initialize an empty slot. This starts the platter at zero with all fader steps open.
+3. Use the wheel or K1 to select one of the 16 steps. B1 switches between the Platter and Fader lanes. The ring marks the selected step on the active lane.
+
+### Program the platter and fader
+In PLATTER, turn K2 left for reverse, near the middle for near-zero speed, or right for forward. The farther from the middle, the faster the scratch moves. B3 (Clear) sets the selected platter point to exactly zero.
+
+In FADER, K2 left closes the gate and right opens it. B3 closes the selected fader step. The upper graph shows platter motion and the lower graph shows gate cuts. The 16-step pattern spans four beats and repeats while held.
+
+### Try a forward-and-back scratch
+On an initialized pad, set platter steps 1–4 forward, 5–8 reverse, 9–12 forward and 13–16 reverse. On the Fader lane, leave most steps open and clear steps 4, 8, 12 and 16 for cuts. Hold the pad to audition the pattern. Tap a different pad to select and edit that slot.
+
+Press SHIFT + B2 again to return to the performance screen. Edits apply as you make them. Save the project to keep the pattern.
+
+### Copy a pattern to another pad
+On Flexer’s performance screen, tap the source pad and press SHIFT + ERASE. Use PAD BANK to choose the destination bank, then tap the destination pad. Press B1 to confirm the copy and overwrite that pattern slot. Press B3 to cancel. Copying a factory pattern to E–H gives you a starting point for edits.
+
+### Set quantize, bypass and amount
+On the performance screen, push the wheel to toggle Flexer Quantize. While playback runs, QUANT ON queues a held pad for the next beat. Hold through that beat to hear it. QUANT OFF starts the pattern as soon as you press the pad.
+
+B2 toggles bypass. The physical fader sets the live wet/dry amount, including while editing a pattern. For an overall level trim, use the separate FLEXER fader beside IN in Arranger Mixer.
+
+### Record and manage a Flexer take
+Press SEQ REC in Flexer to start recording. Playback starts if stopped. Hold and release pattern pads to create takes on the purple FLEXER lane. Fader moves are recorded as well. Press SEQ REC again to finish or STOP to end playback and recording.
+
+Use minus and plus on Flexer’s performance screen to select a take. Press SHIFT + B1 to open the delete confirmation. Release SHIFT and press B1 to delete, or B2/B3 to cancel. B1 on the performance screen returns to Arranger.
+
+### Save or troubleshoot a scratch performance
+Save the project after editing patterns or recording takes. The project saves patterns, recorded takes, quantization, bypass, wet amount, mixer level and the active scratch source. Keep the selected sample file available when reopening the project.
+
+If you hear no scratch, check ACTIVE and raise the fader and FLEXER mixer level. Try a populated pad, open a Fader step and set a nonzero Platter point. In MASTER, make sure audio is playing. In SAMPLE, check the source shown in the header.
+
+### Rolling capture destinations
+![The confirmed pad destinations are highlighted before existing sounds are replaced.](manual-images/rolling.png)
+
+### Resample the stereo output
+Rolling Capture turns the last 20 seconds of SamplOS output into a sample. Use it to print a synth phrase, a pad performance with effects, a Flexer scratch, or a section of your beat.
+
+Play the part you want, then press SHIFT + Pad 11 as soon as it ends. The shortcut freezes the audio leading up to that press. It includes audible effects and anything else in the stereo mix, so mute unrelated tracks or turn off the metronome first if you want a clean take.
+
+### Save the resample to pads
+Tap one or more pads to select destinations. Use PAD BANK to reach another bank. Press B1 to cancel or B2 to assign. If a destination already has a sound, press B2 again to confirm the overwrite or B3 to return to pad selection.
+
+SamplOS saves a stereo WAV in OpenSampl/Recordings and assigns it to the selected pads. Audition a destination pad and use Sample Edit > Trim to remove any extra audio before or after the phrase.
+
+### Choose the right recording workflow
+Use Rolling Capture for the recent stereo mix and a new pad sample. Use Arranger track bounce to render one track and choose whether to mute or replace the original. Use Sample Record with an audio track selected to record your chosen input into the Arranger.
+
+## Save, open and export
+
+### Project browser
+
+![The project browser lets you preview, save and open projects from the SD card.](manual-images/projects.png)
+
+### Save your work
+Save projects from the Projects screen. Open it with B2 from Main, or SHIFT + Pad 16 from another workspace. In 16 Levels, B1 returns to the previous screen. In Progressions, B1 changes the strum direction and SHIFT + B1 goes back.
+
+SHIFT + Pad 16 opens Projects. B1 returns to the previous screen. B3 saves to the highlighted project, or to the open project when a folder is highlighted. Press B3 again to confirm an overwrite. The progress bar shows the project write and preview render. Wait for the save result before leaving Projects. SHIFT + B3 opens Save As. Enter a name with the pad keyboard and press B3 to save or B1 to go back. SHIFT + B3 displays name presets in the name editor.
+
+Save before returning to stock or shutting down. Keep the sample files and recordings at their project paths so they can be found on reopen.
+
+### Open and preview safely
+Choosing another project or confirming a new project brings up a warning if the current project has unsaved changes. Choose **B1 Save & Continue** to save the current project before switching. If it has no saved file, finish naming and saving it first. Choose **B2 Discard** to switch without saving the current changes, or **B3 Cancel** to keep working in the current project. Opening a saved project also requires confirmation when the current project is clean.
+
+A saved Arranger preview captures up to 30 seconds from the same master mix used for export. Main Volume controls listening level when you audition it. Press STOP during preview rendering to skip that step after the project is saved. Save the project again to refresh an older preview.
+
+Turn the wheel to highlight a project. K1 toggles automatic preview as you browse. Tap a pad to audition the highlighted project. K3 sets preview level in both browsers, and Main Volume controls the listening level. Push or B2 opens the confirmation. Press B2 again to replace the current project or B1 to cancel.
+
+Project files keep the arrangement, samples and markers, instrument settings, mix and effects, lyrics and performance settings. SHIFT + B2 opens the New Project prompt. Press B2 to create an empty project or B1 to go back. After creation, SamplOS returns to Main and shows **New project created**. Press B1 to dismiss the confirmation. A new project starts with empty insert chains on the Pad Mixer, IN, Arranger tracks, submixes, returns and master. Recall a Channel Preset to set up several inserts at once. To delete the highlighted project, press ERASE, then B2 to confirm or B1 to go back.
+
+### Name entry
+![Project names use the phone-style pad keyboard with the controls shown beside the letters.](manual-images/name-project.png)
+
+### Export a finished mix
+Stop on Arranger and press SHIFT + B3. SamplOS renders a stereo WAV and a 320 kbps MP3 to Exported at the SD root. The saved project name becomes the base filename. Exports with the same name get numbered.
+
+STOP cancels export in progress. Play the exported file from the computer to check the mix before publishing.
+
+## Looper
+
+### Record a loop
+Hold LOOP for about a second to open the Looper. Before the first take, use K2 to choose the length in bars and K3 to choose the input. B2 toggles hardware-input monitoring. Press SAMPLE REC to record. If count-in is enabled, play on the first beat after the count. A completed take plays back automatically.
+
+### Play along with the Arranger
+Cue the Arranger cursor where you want the loop to begin. In the Looper, press SHIFT + B2 until **ARRANGER ON** appears, then press SAMPLE REC. The backing and the take start together after the count-in if it is enabled. The take keeps its original Arranger start position for export.
+
+### Resample and overdub instruments
+With an instrument selected, turn K3 to **RESAMPLE ACTIVE INSTRUMENT** before recording. Play the pads and press SAMPLE REC to start the take. The Looper captures the instrument you play before its mixer inserts. The Looper input rack can print effects into the take.
+
+When the take finishes, press B1 to leave the Looper and select another instrument. Hold LOOP to return, then press SAMPLE REC to queue an overdub for the next loop boundary. K1 enables automatic overdub. SHIFT + Minus undoes the last overdub.
+
+### Export a loop
+After recording a complete loop, press STOP, then press SHIFT + B3. Choose **Arranger** to place the WAV on an audio track. When you recorded with Arranger backing, the clip starts at the original take position. The clip contains the Looper recording, and the arrangement remains on its own tracks. The export menu can also save a WAV to the SD card or load a short loop onto a pad.
+
+## Settings and SD Card Access
+
+### Settings
+![Settings groups performance toggles, USB options and this manual.](manual-images/settings.png)
+
+### Text Size
+
+Hold SHIFT and press Pad 8 to open Settings. Scroll to Text Size and press B2 or push the encoder to switch between Standard and Large. Large makes small labels taller and increases contrast in dense readouts. The Arranger keeps the same timeline, track rows and controls. Large is the default. SamplOS saves your choice on the SD card. The on-board manual uses a consistent reading size in both modes. Turn the encoder or press B2 and B3 to move through continuation pages. On an illustrated page, push the encoder to fit the whole image to the screen. Press B1 or push again to return.
+
+### Find the settings
+Press SHIFT + Pad 8. Turn the wheel or use minus and plus to move. B2 or push changes a setting or opens its page. Count-in, metronome, Record Quantize and Full Level update immediately. B1 goes back.
+
+### Open the built-in manual
+Press SHIFT + Pad 8, select **User Manual**, then press B2 or push the wheel. Turn the wheel to choose a chapter and push to open it. Turn the wheel or use B2 and B3 to move between pages. Press B1 to go back.
+
+### Find About and the build version
+Scroll to the bottom of Settings, just past USB Interface Playback. Select About and press B2 or push the encoder to see the SamplOS version, the VigoBeatz logo and the website. Press B1 to return to Settings.
+
+### Power dialog
+![Use B2 to return to stock or B3 to shut down. B1 closes the dialog.](manual-images/power.png)
+
+### Before leaving SamplOS
+Stop recording and playback, save the project, and wait for saving or exporting to finish. If the card is shared with a computer, eject the SD drive on the computer first. On the MPC, press B2 in SD Card Access to return the card.
+
+### Shut down the MPC
+Briefly press the physical Power button, then press B3 Shut Down. Wait for the MPC to turn off before removing the SD card. If you need to save something first, press B1 Cancel to return to SamplOS.
+
+### Return to the stock OS
+Briefly press Power, then press B2 Stock. The MPC returns to Akai's stock app without turning off. You can also open Settings with SHIFT + Pad 8, press B3 Stock, then press B3 Return at the confirmation. B1 cancels.
+
+If the MPC says to return the card or wait for a task, cancel the dialog, finish that step, then try again.
+
+### SD Card Access
+![The card-access screen shows where the SD card is mounted and when it is safe to return it.](manual-images/sd-card.png)
+
+### Share or update the card
+Stop playback and recording. In Settings, choose SD Card Access and press B2 to share. Eject the drive on the computer before pressing B2 to return it to SamplOS.
+
+Disconnect screen viewers first. An SD boot update goes in the autorun folder on the card. After verified copy and safe eject, exit Card Access and reboot to load the update.
+
+## External MIDI and USB audio
+
+### Play an external keyboard
+Connect a class-compliant keyboard to the MPC's USB host connection, or connect the keyboard's MIDI Out to the MPC MIDI In. Select a sequence with a synth or select a sampled pad. Play the keyboard to audition it at the incoming note pitch.
+
+On MIDI channel 10, notes 36–51 trigger pads 1–16 in the active bank when the sequence uses samples. To record, use the sequencer or arm a MIDI track in Arranger and press SEQ REC. Incoming notes follow record quantization.
+
+### Record from a USB audio interface
+Connect a class-compliant USB interface. On the Arranger Mixer IN channel, turn K3 to USB Interface. Enable monitoring if needed, set the input gain at the interface, and record as usual. Wet/Dry controls whether IN inserts are printed to the recording.
+
+### Play the master through the interface
+Open Settings with SHIFT + Pad 8 and enable USB Interface Playback. The setting shows when it is sending the stereo master to the interface. The local output remains available. Turn the setting off to return USB output to its previous route.
+
+## SamplOS Remote
+
+### Connect in Chrome or Edge
+On supported Akai 1.4 firmware, connect the USB-C data cable and choose **USB Network Remote** in SamplOS Settings. Press **B2** to choose **View** or **Control**. Open **http://192.168.155.1:8080** on the connected computer once the address appears in Settings. The viewer streams the original 320 × 240 screen pixels and scales them without smoothing. It offers basic mouse and keyboard control in Control mode. Use **Off** to close the connection.
+
+The instructions below for browser webcam and MIDI access apply to USB Screen Sharing on supported 1.3 firmware.
+
+Connect the computer and MPC with a USB-C data cable. Press SHIFT + Pad 8, select USB Screen Sharing, and use B2 to choose Control for mouse and keyboard or View for video only.
+
+Open mpcpluginlab.com/remote in Chrome or Edge. Remote tries to connect automatically. Allow camera access for the screen and MIDI access for control. Use Connect MPC to retry or reconnect.
+
+### Mouse and control panel
+In Control mode, click supported pads, grid and Arranger cells, browser entries, mixer strips and insert rows. Drag supported faders. Scroll over the display to turn the encoder.
+
+The surrounding controls provide pads, B1–B3, encoder push and rotation, modes, knobs, fader and transport. Click Shift once to hold it and again to release it.
+
+### Computer keyboard
+Keep the browser tab focused. Space plays and Esc stops. Left or Down turns the encoder back. Right or Up turns it forward. Enter pushes it.
+
+F1, F2 and F3 send B1, B2 and B3. Hold Shift for shifted actions. Minus and Equals or Plus send MPC Minus and Plus. Delete or Backspace sends Erase.
+
+### Play pads from the keyboard
+Pad keys from top row to bottom row:
+
+1 2 3 4
+Q W E R
+A S D F
+Z X C V
+
+Click Keyboard shortcuts in Remote for a quick reference. Close that panel before playing.
+
+### Video and control troubleshooting
+If the picture is missing, check your USB data cable, camera permission and sharing mode. Close other apps or tabs using the MPC camera. Choose the MPC display in Screen if a picker appears.
+
+If the picture works but controls do not, select Control on the MPC and allow MIDI access. Then disconnect and reconnect. Disconnect Remote before switching to SD Card Access.
+
+### Record an OBS tutorial
+The Browser Remote screen feed is video only. Capture the browser window to show the display and controls. To show just the MPC screen, use its USB camera as a Video Capture Device in OBS.
+
+Capture audio separately from an available MPC USB audio route or audio interface. Add your narration mic as a separate input. Record a few pad hits first to check picture and sound alignment.
+
+## Troubleshooting
+
+### Missing sound or wrong playback
+Check the selected sequence, pad bank and sample path. Verify pad mute, track mute and solo, track output routing, insert bypass and wet/dry. Check whether Flexer is engaged.
+
+Use the sequencer to edit a source loop and the Arranger to play the song timeline. If an export sounds pitched down, check which pad or preview is playing the exported file.
+
+### Crackles or slow response
+Check CPU and MEM on Main. Bounce heavily processed Arranger tracks to audio when you need more headroom. Reduce unusually long overlapping pad tails with mute groups, shorter samples or gated playback.
+
+Use the IN monitoring toggle to isolate whether clicks come from the live input chain or project playback. Check the source selection and cable before changing inserts.
+
+### Missing files, video or audio
+Return the SD card from Card Access before opening projects, browsing or recording. If a saved sample is missing, check that its source WAV is still at the expected path.
+
+USB video requires View or Control, a data cable and camera access. USB audio is a separate input on the computer. Quit other apps using the MPC webcam if the video is unavailable.
+
+### Report a bug or request a feature
+On mpcpluginlab.com/samplos, open Feedback. Sign in with a verified email and choose Bug report, Feature request or Other feedback.
+
+For bugs, include the SamplOS and MPC firmware versions, steps to reproduce, what you expected and what happened. Your report goes privately to site support. Keep the reference shown after submitting.
