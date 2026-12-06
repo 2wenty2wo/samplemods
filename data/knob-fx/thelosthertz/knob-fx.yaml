@@ -1,0 +1,17 @@
+name: The Lost Hertz
+description: >-
+  Data-loss effect with spectral loss, dropped and repeated packets, and a real Opus codec stage, with 13 programs. Runs as a Knob FX on the MPC Sample, with Loss on knob 1 and Speed on Shift.
+repo: GreasyCratez/TheLostHertz
+author: GreasyCratez
+status: experimental # README: "This was not tested on an MPC Sample."
+tags:
+  - vst
+  - effect
+  - lo-fi
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "The Lost Hertz also runs on the MPC Sample as Knob FX… Use firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
