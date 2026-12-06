@@ -1,0 +1,14 @@
+name: Tape machine effect for Akai MPC standalone
+description: >-
+  Tape machine effect for Akai MPC standalone: wow, flutter, saturation, tape failures. VST2, MPC OS
+  3.10.1+.
+repo: GreasyCratez/GenLoss
+author: GreasyCratez
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
