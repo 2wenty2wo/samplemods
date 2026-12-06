@@ -1,0 +1,12 @@
+name: RainDropletz
+description: Pitch-shifting delay and reverb for Akai MPC standalone. VST2, MPC OS 3.10.1+.
+repo: GreasyCratez/RainDropletz
+author: GreasyCratez
+runs_on:
+  - desktop
+install: desktop
+audience:
+  - musician
+tags:
+  - mpc-plugin
+  - vst2
