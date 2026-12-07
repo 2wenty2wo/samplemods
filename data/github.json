@@ -1113,8 +1113,8 @@
     "database_id": 1456587114,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-07T01:57:23Z",
-    "last_commit_at": "2026-12-07T01:57:22Z",
+    "pushed_at": "2026-12-07T04:02:20Z",
+    "last_commit_at": "2026-12-07T04:02:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1126,6 +1126,15 @@
       "published_at": "2026-11-21T15:39:40Z"
     },
     "releases": [
+      {
+        "tag": "crate-dice/v0.6.4",
+        "name": "Crate Dice 0.6.4",
+        "prerelease": true,
+        "published_at": "2026-12-07T04:01:05Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.4",
+        "body": "Independent distortion types for each drum and the master: **SOFT / HARD / FOLD**.\n\n- MAIN A SOUND: select the pad type above the knobs; A4 remains Pad Dist amount.\n- C MASTER FX: select the independent mix type; C2 remains Distortion amount.\n- SOFT preserves the previous saturation. HARD clips with stronger drive; FOLD folds the waveform. Type changes are smoothed; existing Q-Link assignments are unchanged.\n- Named kit v6 saves pad types. Older kits default to SOFT; master type is retained by host/project state.\n- XPM prints the selected pad distortion type. WAV includes pad and master processing. Room/send/master FX remain excluded from XPM.\n\n**Installation:** MPC OS3.10.1+ with Enable Enhancements and External Plugin Support. Copy the plugin folder into VST2 Plugins. Back up first and merge updates while preserving existing Content/Kits, Content/Exports, library settings and samples. No sample library is bundled.\n\n**Verified:** native/ARM32/ARM64 builds, SDK validation, full automated regressions; host18 PASS /1 known state-normalization WARN /0 FAIL. Actual MPC XL OS3.10.1.12 remote touch tests cover independent modes, kit save/recall and XPM/WAV exports. All480clean runtime files and592staged files match NVMe readback;116existing Content files were preserved.\n\n**Preview limits:** physical Q-Link rotation/held-pad Repeat, native project recall, native re-import of the new XPM, worst-case hardware CPU and latency are not certified. Four interpolated shaping substeps are not a fully filtered oversampler.\n\n[Manual](https://kimswork.app/plugins/crate-dice/manual/) · [Actual MPC screens and product details](https://kimswork.app/plugins/crate-dice/)\n",
+        "truncated": false
+      },
       {
         "tag": "crate-dice/v0.6.3",
         "name": "Crate Dice 0.6.3 — public preview",
@@ -1205,15 +1214,6 @@
         "published_at": "2026-11-23T08:48:33Z",
         "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.9.2",
         "body": "Loop Club by kim is a **16-track audio / synth / drum looper for MPC Sample firmware1.3.0.12**. SD preload mod; not an MPC OS VST or firmware flash.\n\n## Play first, edit in place\n\n- Plain pads perform the selected sound. SHIFT+track pad records with count-in; the same shifted pad or REC finishes at the bar. Another shifted track queues a bar-end handoff.\n- Independent loop lengths, Replace/Overdub, Mute/Chain, global latest-edit Undo/Redo.\n- Audio INPUT / CHROMATIC / CHOP capture, held repeat/release, MIDI and source-preserving chopping, existing WAV import and bounded Warp.\n- Drum XPM → choose bank A–H →16pads, with up to four original zones, velocity/cycle/random, mute/gate and embedded sample recall. Native XPM inserts/envelopes/Warp are not reproduced.\n- SHIFT+LOOP: COPY / DELETE / MOVE, protected empty destinations, delete confirmation and Undo/Redo. Copies preserve full source/sound/kit and phase; moved references follow the loop.\n- **Press an FX pad and its K1/K2/K3 controls appear immediately above the board.** Last-touched effect gets edits; HOLD/LATCH and two simultaneous insert slots remain. Advanced Shape/Sync is optional through DATA.\n- Two oscillators, separate amp/filter ADSRs, six-shape synced LFO, layered drums, master texture, modulation FX and sidechain.\n\n## Compatibility / installation\n\nSave and back up existing SD autorun/projects, power off, and keep the entire autorun folder intact. Preserve user banks/projects outside autorun; never merge old and new boot files. A pre-existing SampleBoot can load it as a mod; otherwise use direct root autorun only after preserving the old folder. No firmware/internal persistent service is modified.\n\n**Project format7** preserves stopped clock and independent loop origins. Formats1–6 open with their legacy zero-origin interpretation; offsets they never stored cannot be recovered. Older Loop Club versions cannot read new saves. Keep prior project backups.\n\nThe ZIP includes original procedural drums and source/SDK/roxmltree notices. It includes **no personal bank, commercial WAV/MIDI, firmware or QA management agent**. Optional banks/programs remain user-supplied.\n\n[Manual](https://kimswork.app/mods/loop-club/manual/) · [Installation](https://github.com/Sunghyun23/kimswork/blob/dcdd75b2432791e047a5424aac224a3164363f87/mpc-software/mpc-sample/mods/public/LoopClub/docs/public-install.txt) · [Verification](https://github.com/Sunghyun23/kimswork/blob/dcdd75b2432791e047a5424aac224a3164363f87/mpc-software/mpc-sample/mods/public/LoopClub/docs/release-0.9.2.md)\n\n## Actual device videos\n\nThe46-second FX video shows the updated0.9.2 UI; the full2:12video includes the earlier0.9.0 song-building segment. These are real MPC Sample screen captures and USB output, controlled through remote/MIDI input, not offline synth rendering or physical-hand camera footage. The user approved publication. The optional Cosmic Vintage kit heard in the videos is **not included in the ZIP or distributed as a source bank**.\n\n## Verification / preview limits\n\n293Debug +293Release tests, strict host/all-target and ARM64/lib Clippy, ARM64 normal/QA/public package. Actual39FX contexts (14track +14performance +11master), HOLD/LATCH/value retention and occupied-slot protection pass. Nonzero-clock distinct loop phases and copy alignment survive actual device save/recall. Earlier full0.9.0 pass covered12real-device groups plus Audio/XPM/edit supplements.\n\nThe **exact library extracted from this public ZIP** was restarted on the Sample, its inline Filter controls were checked, the owner project was reloaded and16tracks compared; runtime/SD/public ZIP hashes agree. Existing20boot files were preserved and20new readbacks verified. The owner's existing opt-in QA environment is retained locally; the public ZIP does not enable it.\n\nThis remains a **public preview**. Physical pad/knob controls, calibrated analog input, power-cycle/recovery and worst-case/long-session CPU acceptance remain incomplete.32Synth/Drum voices and16sampler voices are shared; occasional scheduling-inclusive overruns occur. GRID shows first64events. USB is stereo, not individual drum stems. Warp is bounded granular processing, not commercial transient-aware stretching. Source-bank MIDI pattern import and XPN installers are not implemented.\n\nZIP SHA-256: `750a9e6fb7f7a87aa6fcce7af00b80a22fd496d0dc686ef70ddbe5f3abd0a96c`\n\nLibrary SHA-256: `af8b9896b8755ff8e47559f047ab9352f2cc8be5403d68553b33474ff3b65c12`\n\nSource/SDK code is MIT; optional third-party content keeps its own terms. [Source at release commit](https://github.com/Sunghyun23/kimswork/tree/dcdd75b2432791e047a5424aac224a3164363f87/mpc-software/mpc-sample/mods/public/LoopClub).\n",
-        "truncated": false
-      },
-      {
-        "tag": "loop-club/v0.11.2",
-        "name": "Loop Club 0.11.2 — ERASE/COPY / Public Preview",
-        "prerelease": true,
-        "published_at": "2026-11-23T14:48:53Z",
-        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.11.2",
-        "body": "# Loop Club 0.11.2 — ERASE/COPY\n\nOn the stopped LOOP overview, press the physical ERASE/COPY button for DELETE, or SHIFT+ERASE/COPY for COPY. The LOOP grid stays visible. Deletion requires pressing the same track pad twice; copying selects the source then an empty destination. B1/B2/B3 select Copy/Delete/Move. DATA or SAMPLE exits. Running or recording refuses edit entry. Existing Drum erase behavior remains unchanged.\n\nIncludes the0.11.1 Turntable/Swing/performance improvements. Scratch Pocket is the new52-second actual-device demo linked from the website; it remains attached to0.11.1. Previous0.9.3 full-session and FX videos remain untouched.\n\n347 native Debug tests, eight focused Release edit tests, strict host Clippy, ARM64 QA/public builds and eight package checks pass. Actual MPC Sample1.3.0.12 checks use injected independent button callbacks, controller pads and active DRM captures. The exact ZIP library passed scratch/Swing/edit smoke checks, was installed in RAM and persisted to the recognized Sample SD;20files read back,20previous boot files preserved. Physical finger presses and power-cycle acceptance remain unverified. Prior CPU/USB/voice/Warp limits remain.\n\nSave work before installing/restarting. Back up the entire existing autorun/projects and replace the complete autorun folder; do not merge mixed versions. No firmware is flashed, no private bank or QA agent is included. Format9 reads1–8, but older apps reject9. See validation-0.11.2.json for exact hashes and detailed verification limitations.\n\nZIP SHA-256: `af9805f516317c1a50ad010b4934ea67590001b1d74002ac69c78198adcbb5f4`\n\nLibrary SHA-256: `d6a356c5c08498dcc22930fd614fdff03fe00137cfea25e677527578c159cb7d`\n\n[Source at release commit](https://github.com/Sunghyun23/kimswork/tree/6b1c949b5fae0cf1aa42304c1aaf87cfbb3484f6/mpc-software/mpc-sample/mods/public/LoopClub)\n\n[Scratch Pocket: actual MPC drum loop and scratch demo](https://github.com/Sunghyun23/kimswork/releases/download/loop-club%2Fv0.11.1/loop-club-scratch-pocket-mpc.mp4) · [Full performance retained](https://github.com/Sunghyun23/kimswork/releases/download/loop-club%2Fv0.9.3/loop-club-late-pocket-with-fx-mpc.mp4)\n",
         "truncated": false
       }
     ],
@@ -4194,11 +4194,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 237,
-    "forks": 130,
-    "pushed_at": "2026-12-07T03:35:42Z",
+    "forks": 131,
+    "pushed_at": "2026-12-07T04:07:20Z",
     "last_commit_at": "2026-12-07T03:26:42Z",
     "contributors": 106,
-    "open_issues": 31,
+    "open_issues": 32,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -4243,8 +4243,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-07T03:45:03Z",
-    "last_commit_at": "2026-12-07T03:45:01Z",
+    "pushed_at": "2026-12-07T04:11:48Z",
+    "last_commit_at": "2026-12-07T04:11:45Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
