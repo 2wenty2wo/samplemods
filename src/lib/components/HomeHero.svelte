@@ -22,7 +22,7 @@
 					<dl class="mpc-hero-stats hero-stats" aria-label="Catalog statistics">
 						<div class="mpc-stat-box">
 							<dt>PROJECTS</dt>
-							<dd class="stat-amber">{totalMods}</dd>
+							<dd class="stat-orange">{totalMods}</dd>
 						</div>
 						<div class="mpc-stat-box">
 							<dt>MAKERS</dt>
@@ -75,7 +75,7 @@
 		right: 0;
 		bottom: 0;
 		width: 300px;
-		background: var(--mpc-btn-orange);
+		background: var(--mpc-screen-cyan);
 		border-left: 4px solid #090a0d;
 		border-radius: 0 7px 7px 0;
 		z-index: 1;
@@ -113,7 +113,11 @@
 	}
 
 	.hero-accent {
-		color: var(--mpc-screen-amber);
+		color: var(--mpc-btn-orange);
+	}
+
+	.stat-orange {
+		color: var(--mpc-btn-orange);
 	}
 
 	.hero-stats {
