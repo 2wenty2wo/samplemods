@@ -45,6 +45,7 @@ manual.
 - Sidechain with the Mother Ducker. More insert effects: AIR Compressor,
   AIR Stereo Width, AIR Lo-Fi and AIR Pitch Shifter
 - 16 USB Outputs: each track or submix on its own channel in your DAW
+- Firmware 1.4: USB 48 kHz (Beta), for phones that mix at 48 kHz
 - Export the mixdown and stems
 - Resample one pad, with or without its Pad FX
 
@@ -68,7 +69,8 @@ manual.
 - Keys: play samples chromatically from a MIDI keyboard, with a root note
 - MIDI out for each track, on its own MIDI channel
 - MIDI Learn: an external MIDI controller controls the buttons, pads,
-  knobs and the FADER of the MPC
+  knobs and the FADER of the MPC, and the mixer (volume, pan and solo of
+  each track and submix)
 
 **Workflow**
 - Undo and Redo with a counter ("Undo 2/7")

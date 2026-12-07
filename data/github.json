@@ -50,7 +50,7 @@
   "AldanisVigo/SamplOS-Releases": {
     "full_name": "AldanisVigo/SamplOS-Releases",
     "database_id": 1486300159,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T06:41:57Z",
     "last_commit_at": "2026-12-07T06:41:55Z",
@@ -198,10 +198,10 @@
     "database_id": 1447460297,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T18:17:26Z",
-    "last_commit_at": "2026-12-04T17:30:10Z",
+    "pushed_at": "2026-12-07T23:00:17Z",
+    "last_commit_at": "2026-12-07T22:37:13Z",
     "contributors": 2,
-    "open_issues": 2,
+    "open_issues": 3,
     "license": "GPL-3.0",
     "description": null,
     "default_branch": "main",
@@ -263,8 +263,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T08:19:34Z",
-    "last_commit_at": "2026-12-07T08:19:30Z",
+    "pushed_at": "2026-12-07T17:02:22Z",
+    "last_commit_at": "2026-12-07T17:01:07Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -328,8 +328,8 @@
     "database_id": 1485002112,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:03Z",
-    "last_commit_at": "2026-12-07T05:52:36Z",
+    "pushed_at": "2026-12-07T15:06:02Z",
+    "last_commit_at": "2026-12-07T15:05:16Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -337,10 +337,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-05T18:46:34Z"
+      "tag": "v0.1.1",
+      "published_at": "2026-12-07T15:06:05Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Bathhouse 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:06:05Z",
+        "html_url": "https://github.com/GreasyCratez/Bathhouse/releases/tag/v0.1.1",
+        "body": "Bathhouse 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.0:\r\n\r\n* **0.1.1 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (Bent: Drain Pump LEVEL 74). Runaway is self-oscillating, exempt.\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Bathhouse 0.1.0",
@@ -358,8 +367,8 @@
     "database_id": 1484982387,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:08Z",
-    "last_commit_at": "2026-12-07T05:52:37Z",
+    "pushed_at": "2026-12-07T15:06:07Z",
+    "last_commit_at": "2026-12-07T15:05:18Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -367,10 +376,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-05T18:23:48Z"
+      "tag": "v0.1.2",
+      "published_at": "2026-12-07T15:06:10Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "DownBad 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:06:10Z",
+        "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.1.2",
+        "body": "DownBad 0.1.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.0:\r\n\r\n* **0.1.2** (2026-12-06): Soup fix. The resynthesis half of Soup played 12 fixed pitches, so from about MODIFY 15 up every key sounded the same chord. Each band's oscillator now follows the pitch it hears, so Soup plays the notes you play. Level unchanged (within 0.3 dB); Soup costs about 0.5 % more CPU.\r\n* **0.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (mix law: dry and wet both unity at noon MIX, so default Volume is now 46 instead of 64; with DRY GLUE the Volume knob now also trims the glued output, so Stereo Crusher can be levelled; Volume 64 is unchanged there). Programs Synth Broth, Grumpy Pad, Relay Pile-Up, Bent: Bad Wiring and Stereo Crusher carry their own Volume. Bent: Feedback Fever is a howl program and exempt.\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "DownBad 0.1.0",
@@ -388,8 +406,8 @@
     "database_id": 1484993054,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:10Z",
-    "last_commit_at": "2026-12-07T05:52:37Z",
+    "pushed_at": "2026-12-07T15:07:01Z",
+    "last_commit_at": "2026-12-07T15:05:35Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -397,10 +415,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "dualbank-sc-send-v0.1.2",
-      "published_at": "2026-12-05T18:36:08Z"
+      "tag": "dualbank-2-v0.3.2",
+      "published_at": "2026-12-07T15:07:04Z"
     },
     "releases": [
+      {
+        "tag": "dualbank-2-v0.3.2",
+        "name": "DualBank 2 0.3.2",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:07:04Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.2",
+        "body": "DualBank 2 0.3.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.3.1:\r\n\r\n* **0.3.2 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (Volume set in the loud programs; Funk Follower also had Corr 2 -5 cutting it by ~15 dB, now 0 with Sens up). DualBank SC Send is unchanged (0.1.2).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "dualbank-sc-send-v0.1.2",
         "name": "DualBank SC Send 0.1.2",
@@ -427,8 +454,8 @@
     "database_id": 1484997472,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:12Z",
-    "last_commit_at": "2026-12-07T05:52:38Z",
+    "pushed_at": "2026-12-07T15:06:13Z",
+    "last_commit_at": "2026-12-07T15:05:20Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -436,10 +463,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.1",
-      "published_at": "2026-12-06T14:36:46Z"
+      "tag": "v0.1.2",
+      "published_at": "2026-12-07T15:06:15Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "Found & Lost 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:06:15Z",
+        "html_url": "https://github.com/GreasyCratez/FoundAndLost/releases/tag/v0.1.2",
+        "body": "Found & Lost 0.1.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.1:\r\n\r\n* **0.1.2** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal: the wet sat about 8 dB under the dry, so a linear MIX lost 3-5 dB (fixed +6.8 dB wet makeup; WET VOL still reads relative to it), and GLUE's drive compensation took 2-6 dB off (exponent 0.6 to 0.35; Worn Cassette Glue 70 to 78, Glass Organ / Prism Wash / Worn Cassette / Glued Room got a Wet Vol). Saved projects get louder.\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.1",
         "name": "Found & Lost 0.1.1",
@@ -469,7 +505,7 @@
     "pushed_at": "2026-12-07T05:53:14Z",
     "last_commit_at": "2026-12-07T05:52:38Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Tape machine effect for Akai MPC standalone: wow, flutter, saturation, tape failures. VST2, MPC OS 3.10.1+.",
     "default_branch": "main",
@@ -526,8 +562,8 @@
     "database_id": 1484953288,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:28Z",
-    "last_commit_at": "2026-12-07T05:52:41Z",
+    "pushed_at": "2026-12-07T15:07:37Z",
+    "last_commit_at": "2026-12-07T15:05:48Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -535,10 +571,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.1",
-      "published_at": "2026-12-07T03:22:07Z"
+      "tag": "v0.3.2",
+      "published_at": "2026-12-07T15:07:40Z"
     },
     "releases": [
+      {
+        "tag": "v0.3.2",
+        "name": "Murmur FX 0.3.2",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:07:40Z",
+        "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.2",
+        "body": "Murmur FX 0.3.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.3.1:\r\n\r\n* **0.3.2 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (cause: Level is a square law, so the default 80 % was -3.9 dB; default is now 100 %, 0 dB).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.3.1",
         "name": "Murmur FX 0.3.1",
@@ -565,8 +610,8 @@
     "database_id": 1484950425,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:32Z",
-    "last_commit_at": "2026-12-07T05:52:41Z",
+    "pushed_at": "2026-12-07T15:06:18Z",
+    "last_commit_at": "2026-12-07T15:05:21Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -574,10 +619,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.1",
-      "published_at": "2026-12-05T17:45:57Z"
+      "tag": "v0.1.3",
+      "published_at": "2026-12-07T15:06:21Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Netherworld 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:06:21Z",
+        "html_url": "https://github.com/GreasyCratez/Netherworld/releases/tag/v0.1.3",
+        "body": "Netherworld 0.1.3 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.1:\r\n\r\n* **0.1.3 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (Frozen Nave Level -6 dB, Spring Into Black -3 dB). Bent: Howler is exempt (built to howl).\r\n* **0.1.2** Fix: in SHIM, a sound left running (most clearly at -1 oct with ~500 ms slices) could slowly build into\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.1",
         "name": "Netherworld 0.1.1",
@@ -595,8 +649,8 @@
     "database_id": 1484952300,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:38Z",
-    "last_commit_at": "2026-12-07T05:52:42Z",
+    "pushed_at": "2026-12-07T15:06:45Z",
+    "last_commit_at": "2026-12-07T15:05:30Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -604,10 +658,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.1",
-      "published_at": "2026-12-05T17:47:54Z"
+      "tag": "v0.1.2",
+      "published_at": "2026-12-07T15:06:48Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "QuadBank 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:06:48Z",
+        "html_url": "https://github.com/GreasyCratez/QuadBank/releases/tag/v0.1.2",
+        "body": "QuadBank 0.1.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.1:\r\n\r\n* **0.1.2** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (Volume set in the loud programs).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.1",
         "name": "QuadBank 0.1.1",
@@ -625,8 +688,8 @@
     "database_id": 1484986701,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:40Z",
-    "last_commit_at": "2026-12-07T05:52:43Z",
+    "pushed_at": "2026-12-07T15:06:35Z",
+    "last_commit_at": "2026-12-07T15:05:27Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -634,10 +697,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-05T18:28:44Z"
+      "tag": "v0.1.1",
+      "published_at": "2026-12-07T15:06:38Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "RainDropletz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:06:38Z",
+        "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.1",
+        "body": "RainDropletz 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.0:\r\n\r\n* **0.1.1 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (default LEVEL -1 dB; LEVEL set in Rising Mist, Cathedral Storm, Neon Rainwash, Bent: Flooded Basement, Bent: Broken Umbrella; Endless Cloudburst left as exempt).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "RainDropletz 0.1.0",
@@ -655,8 +727,8 @@
     "database_id": 1484951297,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:48Z",
-    "last_commit_at": "2026-12-07T05:52:44Z",
+    "pushed_at": "2026-12-07T15:07:06Z",
+    "last_commit_at": "2026-12-07T15:05:37Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -664,10 +736,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.1.0",
-      "published_at": "2026-12-06T15:18:49Z"
+      "tag": "v1.1.1",
+      "published_at": "2026-12-07T15:07:08Z"
     },
     "releases": [
+      {
+        "tag": "v1.1.1",
+        "name": "Rodent Drive 1.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:07:08Z",
+        "html_url": "https://github.com/GreasyCratez/RodentDrive/releases/tag/v1.1.1",
+        "body": "Rodent Drive 1.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 1.1.0:\r\n\r\n* **1.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (the clipper output is a fixed height, so default Volume is now -7.5 dB and the programs carry their own Volume).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v1.1.0",
         "name": "Rodent Drive 1.1.0",
@@ -694,8 +775,8 @@
     "database_id": 1484947919,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:53:58Z",
-    "last_commit_at": "2026-12-07T05:52:46Z",
+    "pushed_at": "2026-12-07T15:07:11Z",
+    "last_commit_at": "2026-12-07T15:05:39Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -703,10 +784,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.0.0",
-      "published_at": "2026-12-05T17:43:14Z"
+      "tag": "v1.1.1",
+      "published_at": "2026-12-07T15:07:13Z"
     },
     "releases": [
+      {
+        "tag": "v1.1.1",
+        "name": "The Lost Hertz 1.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-07T15:07:13Z",
+        "html_url": "https://github.com/GreasyCratez/TheLostHertz/releases/tag/v1.1.1",
+        "body": "The Lost Hertz 1.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 1.0.0:\r\n\r\n* **1.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (Output +3 dB on Dial-Up Radio, +5 on Voicemail 2003, -3 to -2 on Bent: Bad Headers).\r\n* **1.1.0** (2026-12-05): the BENT page (F5): eight parameters appended at the end (Bit Flip, Header Hit, Wound,\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v1.0.0",
         "name": "The Lost Hertz 1.0.0",
@@ -878,7 +968,7 @@
   "Holla-Back-Entertainment/hs-mpc-free": {
     "full_name": "Holla-Back-Entertainment/hs-mpc-free",
     "database_id": 1479985597,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-03T13:57:02Z",
     "last_commit_at": "2026-12-03T13:53:51Z",
@@ -931,7 +1021,7 @@
     "pushed_at": "2026-12-06T03:05:56Z",
     "last_commit_at": "2026-12-06T03:05:34Z",
     "contributors": 1,
-    "open_issues": 18,
+    "open_issues": 20,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -1019,10 +1109,10 @@
   "OSCILLUNE/ArpeggiGator": {
     "full_name": "OSCILLUNE/ArpeggiGator",
     "database_id": 1456339402,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-07T07:49:30Z",
-    "last_commit_at": "2026-12-07T07:49:29Z",
+    "pushed_at": "2026-12-07T21:26:42Z",
+    "last_commit_at": "2026-12-07T21:26:41Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -1067,10 +1157,10 @@
   "OSCILLUNE/SampleTERM": {
     "full_name": "OSCILLUNE/SampleTERM",
     "database_id": 1486191679,
-    "stars": 0,
+    "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-06T20:51:13Z",
-    "last_commit_at": "2026-12-06T20:51:11Z",
+    "pushed_at": "2026-12-07T21:28:08Z",
+    "last_commit_at": "2026-12-07T21:28:08Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -1113,8 +1203,8 @@
     "database_id": 1456587114,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-07T05:51:20Z",
-    "last_commit_at": "2026-12-07T05:51:19Z",
+    "pushed_at": "2026-12-07T14:23:10Z",
+    "last_commit_at": "2026-12-07T14:23:01Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1127,12 +1217,21 @@
     },
     "releases": [
       {
+        "tag": "crate-dice/v0.6.6",
+        "name": "Crate Dice 0.6.6",
+        "prerelease": true,
+        "published_at": "2026-12-07T12:39:38Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.6",
+        "body": "Crate Dice 0.6.6 is a public preview fixing the live pattern-control workflow.\n\n- Generation controls prepare settings; press **ROLL PATTERN** to apply them, or use a lane's die for that lane. MIDI/WAV exports use the applied rhythm. Direct step edits remain immediate.\n- Pattern construction, editing/sorting and snapshot allocation run on the worker, outside audio processing. Turning Density no longer continuously rebuilds the playing rhythm.\n- Direct **1 / 2 / 3 / 4** bar buttons replace the generic host menu. Mixed lengths close at their common cycle, up to twelve bars; MIDI export preserves that complete cycle.\n- Preview and Follow preserve the selected knob bank. Pattern touch knobs explicitly gate their own input surfaces.\n- MPC projects retain both the applied pattern and pending generation settings. Existing parameter IDs and the saved four-bar choice remain compatible.\n\nRequires MPC OS 3.10.1+ and External Plugin Support. Bring your own WAV files: no samples are bundled. The main SDK ZIP includes ARM32 and ARM64; the architecture-specific ZIPs are for Open MPC installation and preserve the entire user Content folder on upgrade. Back up personal kits, exports and source configuration before manual replacement.\n\nValidated: full native UBSan regressions, 5,000 knob writes concurrent with audio without generation calls, 100 explicit Rolls, pending/applied recall, three-bar/MIDI tests, 32KiB audio-stack stress, SDK 0 errors/0 warnings and host 18 PASS/1 known state-normalization WARN/0 FAIL. Actual MPC XL OS3.10.1.12 remote touch checks confirmed Density retains old steps until Dice, three-bar selection, no length-browser popup and Preview bank preservation. NVMe installation/readback matched all638 staged files and retained135 existing Content files; SD was untouched.\n\nPhysical Q-Link rotation, worst-case hardware CPU and native full-project recall are not certified. No original hardware fault trace was available; this removes repeated generation from the audio path without claiming a proven crash trace. ASan initialization also fails for an empty program on this Mac; it is not counted as an ASan pass.\n\n[Manual and actual device screenshots](https://kimswork.app/plugins/crate-dice/). The existing [104 BPM HARD study](https://kimswork.app/plugins/crate-dice/#listen) remains an earlier offline audition, not hardware audio or an exact0.6.6 preset demo.\n",
+        "truncated": false
+      },
+      {
         "tag": "crate-dice/v0.6.5",
         "name": "Crate Dice 0.6.5",
         "prerelease": true,
         "published_at": "2026-12-07T05:50:10Z",
         "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.5",
-        "body": "Loops stay out of random kits, while manual selection remains available.\n\n- Detect loop/loops/drumloop/toploop tokens and plurals in file/folder names, existing break/breaks tags, and explicit BPM notation such as120bpm, BPM120 or120 BPM (30–400). Full-path evidence includes source-folder ancestors.\n- Exclude those files from Roll Kit, individual pad Dice, MATCH ROLE and sample stepping.\n- **CHOOSE → ALL WAVS** still shows loops for explicit manual assignment. Role editing/manual selection does not reintroduce loops into the random pool.\n- Preserve existing assignments, locks, sound settings, permanent UID and all2322parameters/Q-Link maps.\n- No duration cutoff: long crashes and textures remain eligible. Untagged loops are not identified acoustically.\n\nNative/ARM32/ARM64 builds, SDK validation and full regressions pass, including1564new loop/browser tests. Host18PASS/1known extra-state-normalizationWARN/0FAIL. Actual MPC XL OS3.10.1.12 touch tests verified manual loop access, locked-loop preservation and one-shot selection after unlocking/Dice. All611staged/480clean runtime files matched internal-NVMe readback;135Content files preserved. SD untouched.\n\nRequires MPC OS3.10.1+ with Enable Enhancements and External Plugin Support. Merge upgrades while preserving existing Content/Kits, Content/Exports, library configuration and personal samples. No sample library is bundled.\n\nPublic preview: physical Q-Link/held Repeat, native project recall, worst-case device CPU and latency remain uncertified.\n\n[Product and real MPC screenshots](https://kimswork.app/plugins/crate-dice/) · [Manual](https://kimswork.app/plugins/crate-dice/manual/)\n",
+        "body": "Loops stay out of random kits, while manual selection remains available.\n\n- Detect loop/loops/drumloop/toploop tokens and plurals in file/folder names, existing break/breaks tags, and explicit BPM notation such as120bpm, BPM120 or120 BPM (30–400). Full-path evidence includes source-folder ancestors.\n- Exclude those files from Roll Kit, individual pad Dice, MATCH ROLE and sample stepping.\n- **CHOOSE → ALL WAVS** still shows loops for explicit manual assignment. Role editing/manual selection does not reintroduce loops into the random pool.\n- Preserve existing assignments, locks, sound settings, permanent UID and all2322parameters/Q-Link maps.\n- No duration cutoff: long crashes and textures remain eligible. Untagged loops are not identified acoustically.\n\nNative/ARM32/ARM64 builds, SDK validation and full regressions pass, including1564new loop/browser tests. Host18PASS/1known extra-state-normalizationWARN/0FAIL. Actual MPC XL OS3.10.1.12 touch tests verified manual loop access, locked-loop preservation and one-shot selection after unlocking/Dice. All611staged/480clean runtime files matched internal-NVMe readback;135Content files preserved. SD untouched.\n\nRequires MPC OS3.10.1+ with Enable Enhancements and External Plugin Support. Merge upgrades while preserving existing Content/Kits, Content/Exports, library configuration and personal samples. No sample library is bundled.\n\nPublic preview: physical Q-Link/held Repeat, native project recall, worst-case device CPU and latency remain uncertified.\n\n[Product and real MPC screenshots](https://kimswork.app/plugins/crate-dice/) · [Manual](https://kimswork.app/plugins/crate-dice/manual/)\n\n\n\n## Audio demo and Open MPC\n\n[Listen to the104BPM HARD study](https://kimswork.app/plugins/crate-dice/#listen) · [Download hard-104.m4a](https://github.com/Sunghyun23/kimswork/releases/download/crate-dice/v0.6.5/hard-104.m4a). This earlier computer-rendered shaping audition is not an MPC recording or an exact0.6.5preset demonstration. Personal samples and stems are not bundled.\n\nSupplemental `crate-dice-0.6.5-mpc-armv7.zip` and `crate-dice-0.6.5-mpc-aarch64.zip` assets are Open MPC catalog-format installers; they preserve the full personal Content tree on upgrade. `OPENMPC-SHA256SUMS` covers them and the demo. The original SDK ZIP and its SHA256SUMS are unchanged.\n\n[Open MPC submission #1435](https://github.com/open-mpc/mpc-vst-plugins/pull/1435); catalog publication awaits maintainer review/merge.\n",
         "truncated": false
       },
       {
@@ -1205,15 +1304,6 @@
         "published_at": "2026-11-24T03:36:55Z",
         "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.13.0",
         "body": "# Loop Club 0.13.0 — public preview\n\nA16-track audio/MIDI looper for MPC Sample firmware1.3.0.12. This is an SD preload mod, not firmware or an MPC OS plugin.\n\n- Turntable PAD1 toggles Grab; PAD2 is a dedicated momentary source CUT. The left fader moves the platter, K3 keeps the mix level. Median-cadence/zero-speed braking reduces endpoint stops and pitch ripple; smoother tracking adds following lag.\n- TAP TEMPO, SHIFT+TAP metronome and SETUP metronome/preroll switches. One-bar count-in has four full monitor-only clicks.\n- Physical ERASE/COPY entry/back, recorded Drum/CHOP note editing and separate generation/record ownership. All-page/browser input conflicts corrected; immediate controls retain queued fallback.\n- Format12 reads1–11 and preserves old scratch trajectories. Keep project backups: older apps reject12. Exact JSON float recall is retained.\n\n405Debug tests,31optimized realtime/motion tests, strict Clippy, ARM64 normal/QA builds and8launcher fixtures pass. Actual Sample active-display/stereo-USB checks and runtime/SD readbacks are recorded in validation-0.13.0.json.32Synth/Drum and16sampler voices are shared limits. Physical controls, analog latency, power-cycle recovery and maximum/long-session CPU are not newly certified. USB remains stereo; GRID shows first64events. Warp/XPM compatibility limits remain in the manual.\n\nThe new92.42second105BPM full take shows kit selection, live USB-MIDI drum recording, four-bar mono bass recording and programmed scratch performance in that order. The earlier24.24second scratch-only take is also attached. Both use the owner’s Cosmic Vintage Drums / Stand2gether E105 kit with straight16th hats, plus the Classic Ahhh practice source credited to Beside/Change The Beat via Studio Scratches. Audio and screen are recorded from the MPC. Fader/CUT gestures are programmed against the audio clock, not a human-hand performance or physical-latency test. The commercial bank and raw source samples are not distributed. Existing performance video URLs/assets remain unchanged.\n\nInstall the complete autorun folder after saving work and backing up existing boot/projects. No firmware, private banks, raw third-party audio, MIDI, QA agent or QA schedule endpoint is included/enabled in the normal package. Original procedural drums remain built in. Project/data folders are separate from autorun. Source is MIT within the project; dependencies keep bundled notices. Individual product-tag links and SHA-256 checksums accompany this release.\n",
-        "truncated": false
-      },
-      {
-        "tag": "loop-club/v0.9.3",
-        "name": "Loop Club 0.9.3 — Public Preview",
-        "prerelease": true,
-        "published_at": "2026-11-23T09:00:23Z",
-        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.9.3",
-        "body": "Loop Club by kim is a **16-track audio / synth / drum looper for MPC Sample firmware1.3.0.12**. SD preload mod; not an MPC OS VST or firmware flash.\n\n## Play first, edit in place\n\n- Plain pads perform the selected sound. SHIFT+track pad records with count-in; the same shifted pad or REC finishes at the bar. Another shifted track queues a bar-end handoff.\n- Independent loop lengths, Replace/Overdub, Mute/Chain, global latest-edit Undo/Redo.\n- Audio INPUT / CHROMATIC / CHOP capture, held repeat/release, MIDI and source-preserving chopping, existing WAV import and bounded Warp.\n- Drum XPM → choose bank A–H →16pads, with up to four original zones, velocity/cycle/random, mute/gate and embedded sample recall. Native XPM inserts/envelopes/Warp are not reproduced.\n- SHIFT+LOOP: COPY / DELETE / MOVE, protected empty destinations, delete confirmation and Undo/Redo. Copies preserve full source/sound/kit and phase; moved references follow the loop.\n- **Press an FX pad and its K1/K2/K3 controls appear immediately below the board.** Last-touched effect gets edits; HOLD/LATCH and two simultaneous insert slots remain. Advanced Shape/Sync is optional through DATA.\n- Two oscillators, separate amp/filter ADSRs, six-shape synced LFO, layered drums, master texture, modulation FX and sidechain.\n\n## Compatibility / installation\n\nSave and back up existing SD autorun/projects, power off, and keep the entire autorun folder intact. Preserve user banks/projects outside autorun; never merge old and new boot files. A pre-existing SampleBoot can load it as a mod; otherwise use direct root autorun only after preserving the old folder. No firmware/internal persistent service is modified.\n\n**Project format7** preserves stopped clock and independent loop origins. Formats1–6 open with their legacy zero-origin interpretation; offsets they never stored cannot be recovered. Older Loop Club versions cannot read new saves. Keep prior project backups.\n\nThe ZIP includes original procedural drums and source/SDK/roxmltree notices. It includes **no personal bank, commercial WAV/MIDI, firmware or QA management agent**. Optional banks/programs remain user-supplied.\n\n[Manual](https://kimswork.app/mods/loop-club/manual/) · [Installation](https://github.com/Sunghyun23/kimswork/blob/249771413d71fb83cbc8ee719ff1328ca8b27b98/mpc-software/mpc-sample/mods/public/LoopClub/docs/public-install.txt) · [Verification](https://github.com/Sunghyun23/kimswork/blob/249771413d71fb83cbc8ee719ff1328ca8b27b98/mpc-software/mpc-sample/mods/public/LoopClub/docs/release-0.9.3.md)\n\n## Actual device videos\n\nThe46-second FX video shows the updated0.9.3 UI; the full2:12video includes the earlier0.9.0 song-building segment. These are real MPC Sample screen captures and USB output, controlled through remote/MIDI input, not offline synth rendering or physical-hand camera footage. The user approved publication. The optional Cosmic Vintage kit heard in the videos is **not included in the ZIP or distributed as a source bank**.\n\n## Verification / preview limits\n\n293Debug +293Release tests, strict host/all-target and ARM64/lib Clippy, ARM64 normal/QA/public package. Actual39FX contexts (14track +14performance +11master), HOLD/LATCH/value retention and occupied-slot protection pass. Nonzero-clock distinct loop phases and copy alignment survive actual device save/recall. Earlier full0.9.0 pass covered12real-device groups plus Audio/XPM/edit supplements.\n\nThe **exact library extracted from this public ZIP** was restarted on the Sample, its inline Filter controls were checked, the owner project was reloaded and16tracks compared; runtime/SD/public ZIP hashes agree. Existing20boot files were preserved and20new readbacks verified. The owner's existing opt-in QA environment is retained locally; the public ZIP does not enable it.\n\nThis remains a **public preview**. Physical pad/knob controls, calibrated analog input, power-cycle/recovery and worst-case/long-session CPU acceptance remain incomplete.32Synth/Drum voices and16sampler voices are shared; occasional scheduling-inclusive overruns occur. GRID shows first64events. USB is stereo, not individual drum stems. Warp is bounded granular processing, not commercial transient-aware stretching. Source-bank MIDI pattern import and XPN installers are not implemented.\n\nZIP SHA-256: `75205fc1fc9f5e5fc39360d59d48830c5a892181cf5fcd7f552b7c0ce64f3514`\n\nLibrary SHA-256: `2649e947f9688a2ff947d97076e9c3264080222314840415c0a15513262fb6fb`\n\nSource/SDK code is MIT; optional third-party content keeps its own terms. [Source at release commit](https://github.com/Sunghyun23/kimswork/tree/249771413d71fb83cbc8ee719ff1328ca8b27b98/mpc-software/mpc-sample/mods/public/LoopClub).\n",
         "truncated": false
       }
     ],
@@ -1619,8 +1709,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-07T03:41:53Z",
-    "last_commit_at": "2026-12-07T03:40:25Z",
+    "pushed_at": "2026-12-07T14:45:15Z",
+    "last_commit_at": "2026-12-07T14:45:13Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -1910,8 +2000,8 @@
     "database_id": 1290369582,
     "stars": 8,
     "forks": 0,
-    "pushed_at": "2026-12-07T02:46:41Z",
-    "last_commit_at": "2026-11-30T21:22:13Z",
+    "pushed_at": "2026-12-07T21:51:26Z",
+    "last_commit_at": "2026-12-07T21:51:26Z",
     "contributors": 3,
     "open_issues": 4,
     "license": "MIT",
@@ -1919,10 +2009,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.24",
-      "published_at": "2026-11-30T21:14:46Z"
+      "tag": "v0.1.25",
+      "published_at": "2026-12-07T21:43:51Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.25",
+        "name": "Le Resampler v0.1.25",
+        "prerelease": false,
+        "published_at": "2026-12-07T21:43:51Z",
+        "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.25",
+        "body": "## Le Resampler v0.1.25\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
+        "truncated": false
+      },
       {
         "tag": "v0.1.24",
         "name": "Le Resampler v0.1.24",
@@ -1939,15 +2038,6 @@
         "published_at": "2026-11-23T20:08:41Z",
         "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.23",
         "body": "## Le Resampler v0.1.23\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.22",
-        "name": "Le Resampler v0.1.22",
-        "prerelease": false,
-        "published_at": "2026-11-16T18:23:11Z",
-        "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.22",
-        "body": "## Le Resampler v0.1.22\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
         "truncated": false
       }
     ],
@@ -2004,7 +2094,7 @@
   "fomoPhil/mpselector": {
     "full_name": "fomoPhil/mpselector",
     "database_id": 1471286338,
-    "stars": 12,
+    "stars": 13,
     "forks": 0,
     "pushed_at": "2026-12-05T23:47:20Z",
     "last_commit_at": "2026-12-05T23:47:15Z",
@@ -2247,8 +2337,8 @@
     "database_id": 1466209951,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T13:34:39Z",
-    "last_commit_at": "2026-12-05T13:29:21Z",
+    "pushed_at": "2026-12-07T17:33:06Z",
+    "last_commit_at": "2026-12-07T17:32:18Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2295,8 +2385,8 @@
     "database_id": 1466400987,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T13:40:31Z",
-    "last_commit_at": "2026-12-05T13:28:24Z",
+    "pushed_at": "2026-12-07T21:33:00Z",
+    "last_commit_at": "2026-12-07T21:32:29Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2343,8 +2433,8 @@
     "database_id": 1466360060,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T01:09:07Z",
-    "last_commit_at": "2026-12-05T01:08:32Z",
+    "pushed_at": "2026-12-07T17:33:06Z",
+    "last_commit_at": "2026-12-07T17:32:18Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2391,8 +2481,8 @@
     "database_id": 1466415567,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T03:55:13Z",
-    "last_commit_at": "2026-12-05T03:27:47Z",
+    "pushed_at": "2026-12-07T17:33:06Z",
+    "last_commit_at": "2026-12-07T17:32:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2439,8 +2529,8 @@
     "database_id": 1466352734,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T03:56:21Z",
-    "last_commit_at": "2026-12-05T03:54:52Z",
+    "pushed_at": "2026-12-07T17:33:08Z",
+    "last_commit_at": "2026-12-07T17:32:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2487,8 +2577,8 @@
     "database_id": 1467016881,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T03:55:17Z",
-    "last_commit_at": "2026-12-05T03:52:44Z",
+    "pushed_at": "2026-12-07T17:33:08Z",
+    "last_commit_at": "2026-12-07T17:32:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2535,8 +2625,8 @@
     "database_id": 1466350415,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T03:55:10Z",
-    "last_commit_at": "2026-12-05T03:48:48Z",
+    "pushed_at": "2026-12-07T17:33:09Z",
+    "last_commit_at": "2026-12-07T17:32:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2583,8 +2673,8 @@
     "database_id": 1467071759,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T01:09:18Z",
-    "last_commit_at": "2026-12-05T01:08:35Z",
+    "pushed_at": "2026-12-07T17:33:10Z",
+    "last_commit_at": "2026-12-07T17:32:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2631,8 +2721,8 @@
     "database_id": 1466351821,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T03:58:04Z",
-    "last_commit_at": "2026-12-05T03:56:10Z",
+    "pushed_at": "2026-12-07T17:33:11Z",
+    "last_commit_at": "2026-12-07T17:32:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2679,8 +2769,8 @@
     "database_id": 1467117816,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-05T13:37:10Z",
-    "last_commit_at": "2026-12-05T01:08:36Z",
+    "pushed_at": "2026-12-07T17:33:11Z",
+    "last_commit_at": "2026-12-07T17:32:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2727,8 +2817,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-06T14:26:00Z",
-    "last_commit_at": "2026-12-06T14:25:53Z",
+    "pushed_at": "2026-12-07T17:35:11Z",
+    "last_commit_at": "2026-12-07T17:35:00Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2775,8 +2865,8 @@
     "database_id": 1466411311,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-06T00:26:01Z",
-    "last_commit_at": "2026-12-06T00:25:59Z",
+    "pushed_at": "2026-12-07T17:35:37Z",
+    "last_commit_at": "2026-12-07T17:35:26Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2887,7 +2977,7 @@
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
     "stars": 278,
-    "forks": 67,
+    "forks": 68,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
@@ -3607,7 +3697,7 @@
     "pushed_at": "2026-12-06T21:18:07Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
     "contributors": 1,
-    "open_issues": 18,
+    "open_issues": 19,
     "license": null,
     "description": "MPC SXL Releases",
     "default_branch": "main",
@@ -3759,12 +3849,12 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 101,
+    "stars": 102,
     "forks": 19,
     "pushed_at": "2026-12-06T12:24:44Z",
     "last_commit_at": "2026-12-06T12:23:37Z",
     "contributors": 6,
-    "open_issues": 35,
+    "open_issues": 39,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -4031,12 +4121,12 @@
   "mattaereal/awesome-mpc-sample": {
     "full_name": "mattaereal/awesome-mpc-sample",
     "database_id": 1472559972,
-    "stars": 2,
+    "stars": 4,
     "forks": 1,
-    "pushed_at": "2026-11-26T02:12:51Z",
-    "last_commit_at": "2026-11-26T02:12:51Z",
+    "pushed_at": "2026-12-07T21:58:15Z",
+    "last_commit_at": "2026-12-07T20:55:21Z",
     "contributors": 1,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": null,
     "description": "An awesome-inspired repo for the MPC Sample from Akai",
     "default_branch": "main",
@@ -4193,12 +4283,12 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 237,
+    "stars": 238,
     "forks": 132,
-    "pushed_at": "2026-12-07T05:26:59Z",
-    "last_commit_at": "2026-12-07T05:26:59Z",
-    "contributors": 106,
-    "open_issues": 33,
+    "pushed_at": "2026-12-07T23:18:46Z",
+    "last_commit_at": "2026-12-07T22:58:52Z",
+    "contributors": 110,
+    "open_issues": 22,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -4243,8 +4333,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-07T04:11:48Z",
-    "last_commit_at": "2026-12-07T04:11:45Z",
+    "pushed_at": "2026-12-07T14:04:28Z",
+    "last_commit_at": "2026-12-07T14:04:25Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -4315,11 +4405,11 @@
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
     "stars": 43,
-    "forks": 2,
-    "pushed_at": "2026-12-06T21:58:54Z",
-    "last_commit_at": "2026-12-06T21:58:52Z",
+    "forks": 3,
+    "pushed_at": "2026-12-07T10:51:11Z",
+    "last_commit_at": "2026-12-07T10:51:08Z",
     "contributors": 2,
-    "open_issues": 6,
+    "open_issues": 5,
     "license": null,
     "description": "One card, every OS: a boot selector for the Akai MPC Sample. Pick the stock firmware, Melodee, SampQOL OS or any custom OS with the encoder at power-on.",
     "default_branch": "main",
@@ -4476,8 +4566,8 @@
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-07T02:00:26Z",
-    "last_commit_at": "2026-12-07T01:59:05Z",
+    "pushed_at": "2026-12-07T19:08:58Z",
+    "last_commit_at": "2026-12-07T19:08:56Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -4569,28 +4659,37 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 147,
+    "stars": 148,
     "forks": 11,
-    "pushed_at": "2026-12-04T19:41:49Z",
-    "last_commit_at": "2026-12-04T19:38:08Z",
+    "pushed_at": "2026-12-07T22:55:26Z",
+    "last_commit_at": "2026-12-07T22:55:25Z",
     "contributors": 1,
-    "open_issues": 36,
+    "open_issues": 37,
     "license": null,
-    "description": "SampQOL OS: a free SD-card mod for the Akai MPC Sample (firmware 1.3.0)",
+    "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.5.1",
-      "published_at": "2026-12-04T19:41:49Z"
+      "tag": "v0.5.2",
+      "published_at": "2026-12-07T22:51:06Z"
     },
     "releases": [
+      {
+        "tag": "v0.5.2",
+        "name": "SampQOL 0.5.2 (beta)",
+        "prerelease": false,
+        "published_at": "2026-12-07T22:51:06Z",
+        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.2",
+        "body": "SampQOL is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.2\n\n- Settings > USB 48 kHz (Beta): the USB audio runs at 48 kHz. Phones that work at 48 kHz (for example the Google Pixel 8a) then send USB audio with no clicks. The USB input gets 1 ms more latency. Firmware 1.4.0.8 only.\n- Chop Mode: when the sequence plays a slice, its pad lights up white, as the normal pads do. In stock, the slice pads do not light up.\n- SampQOL writes each click or dropout (a short audio overload) to the file spikes.log in autorun/logs on the SD card. Send this file with a report of clicks.\n- Pad View, Steps on: step 1 can be on the top left pad (pad 13), so you read the steps as a page. Set this in Settings > Step Edit Step 1. The default stays Bottom Left (Pad 1).\n- MIDI Learn: new commands for the mixer. A MIDI fader or knob can set Track Volume and Pan 1-16, Submix Volume and Pan 1-8, or Master Volume, also for a track that is not selected. A MIDI button can solo Track 1-16 or Submix 1-8. One UNDO sets back one move, also of more faders together. While you record, the moves become automation.\n- Firmware 1.4: the Song rows show the sequence name (\"A01 Intro\"), as on firmware 1.3.0.\n\n## Changed in 0.5.2\n\n- Auto Save waits for a pause. Stock saves the project every 10 seconds while you work, and then the screen and the pads stop for a short time (longer with many tracks). SampQOL saves when you did nothing for 3 seconds. When you play without a pause, it saves at least once a minute.\n- Pad View and Track View: a note belongs to its nearest step. Up to half a step early or late, it stays on that step. The length of the note no longer counts. Now the lit pads (Steps), the cursor, a selection, Copy and ERASE always agree. A lit pad always plays its note, also after live recording. The screen still shows each note at its real time.\n- Pad View: at the last pad of a bank, SHIFT + ENCODER goes on to pad 1 of the next bank (A16 to B01, H16 to A01), as in MPC OS 3.9.1. To go back to pad 1 of the same bank, as before, set Settings > Pad View Scroll to Current Bank.\n- Pad View Spread (the notes of a chopped pad on rows by slice or Tune): the Tune rows show the highest value at the top, as on the pads.\n- Explode works only with the sequence stopped. While the sequence plays, the MPC shows \"Press STOP first\".\n\n## Fixed in 0.5.2\n\n- Export with stems: the export no longer stops at 0 % (issue #129). In 0.5.1, a file after the first could stay at 0 %, and then the power key did not work. Now the MPC waits a short time (about 0.3 s) between two files.\n- Firmware 1.4: a track mute while you record (REC + PLAY) no longer restarts the MPC. In 0.5.0 and 0.5.1, a mute or unmute in Track Mute mode or in the Ch. Mixer with Mute Type Audio made the MPC restart.\n- Firmware 1.4: Song mode no longer restarts the MPC when the song rows change. In 0.5.0 and 0.5.1, this happened sometimes, mostly after Insert, B2 (Remove), UNDO or REDO.\n- Explode of a track with many pad effects uses much less memory (about 1/4). Explode does not start when the new tracks would fill the memory. In 0.5.1, Explode could fill the memory: on firmware 1.3.0 the MPC restarted, on firmware 1.4 Explode stopped (\"Not enough memory\") and UNDO after it restarted the MPC.\n- Firmware 1.3.0: Delete Track and Explode work after every start. In 0.5.1, the MPC could restart (rarely) when they deleted a track.\n- Firmware 1.4: the first FX Select or Insert FX list after a start opens at once. In 0.5.1, the screen could stop for up to a minute while SampQOL looked for plugins in the wrong folder.\n- 16 Levels Scale: when the Chord stops (Chord Off, Scale off or 16 LEVELS off), a pad that the Chord set to Poly goes back to Mono. A pad that you set to Poly yourself stays Poly. In 0.5.1, the pad stayed in Poly: notes rang on, used more voices and more CPU.\n- MIDI out: STOP ends every 16 Levels note that a Glob. track sent. In 0.5.1, such a note could stay on in the external synth after STOP.\n- MIDI out: two tracks on the same MIDI channel can play the same note. Each note-on now gives a new attack, and the note always ends. In 0.5.1, one note could stay on in the external synth.\n- Pad View and Track View: a note that starts on an earlier page and continues into the page shows from the left edge, with a notch. In 0.5.1, at a fine zoom, such a note could show on no page.\n- COPY to another track: the display now shows the copy for the same pad as the source pad, for example \"Copy from A01 to Track 02 A01\". In 0.5.1, the display did not change for that pad, but the copy was made.\n\n## Fixed in 0.5.2 (stock problems)\n\n- Firmware 1.4: Load Project keeps the sequence names that you gave (\"Intro\", \"Verse\"). Stock 1.4 renames every used sequence to \"Seq A01\" etc. at a load. A sequence with a default name gets the stock name, as before.\n\n## Known issues\n\n- The EQ knobs do not record automation.\n- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type SP1200 Ring, on the effect page of the insert, not in Knob FX. The other types play 100 % wet, as in stock.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\n1. Check the MPC. Start the MPC **without** the SampQOL card. Push **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must show **v1.3.0** or **v1.4.0**. With **v1.4.0**, the firmware must be 1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai. (When SampQOL runs, it shows the SampQOL version there.)\n2. Download **SampQOL-OS-v0.5.2.zip** below and unzip it.\n3. Copy the file **autorun.sh** and the folder **autorun** to the root of an exFAT microSD card. Copy both on all firmware.\n\nFirmware 1.4 (v1.4.0):\n\n4. Start the MPC without the card. Push **SHIFT** + **PAD 8**, then **B2** (Settings). In **DEV ENHANCEMENTS (BETA)**, set **Dev Enhancements (Beta)** to On, then **Developer Mode** to On. Push **OK** at each warning. **Warning:** Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See [\"Is it safe?\"](https://snarebes.github.io/SampQOL-OS/#is-it-safe) in the manual.\n5. Turn off the MPC with the power button and push **Yes**. The MPC keeps Developer Mode only after this power off.\n6. Put the card in the MPC. Turn on the MPC.\n7. The MPC asks \"Autorun script ... Do you want to run it now?\". Push **Yes** at once: the question shows for about 1 second only. Missed it? Wait until the project is loaded. Then take the card out and put it back in: the MPC asks again.\n\nFirmware 1.3.0 (v1.3.0):\n\n4. Turn off the MPC. Put the card in the MPC. Turn on the MPC.\n5. SampQOL starts by itself. You do not push a button.\n\nUpdate from an earlier version: delete the file **autorun.sh** and the folder **autorun** from the card, then copy the new ones. Your settings stay: mpcqol.conf is on the top level of the card, not in the folder autorun.\n\nGo back to stock: turn on the MPC without the card. On firmware 1.4, you can also push **No** at the question. To use the card on stock, rename the file **autorun.sh** (for example to **autorun-off.sh**). Before you stop using SampQOL, save your project: stock does not open the last SampQOL project by itself.\n\nIf the MPC hangs at start-up: hold the power button until the MPC goes off, then remove the card. See Troubleshooting in Manual.html.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 4e5b5ee86871e354c2f91c7a5e5510d0656a0c2b04c9e48bd0c6960226a16bc0\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.5.1",
         "name": "SampQOL 0.5.1 (beta)",
         "prerelease": false,
         "published_at": "2026-12-04T19:41:49Z",
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.1",
-        "body": "SampQOL is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.1\n\n- Firmware 1.4: a message tells you when a VST2 plugin is in the wrong folder on the SD card (for example one folder too deep). The MPC does not load such a plugin, and stock shows no message.\n\n## Fixed in 0.5.1\n\n- Firmware 1.3.0: a change of the MIDI Port in MIDI Config applies to all tracks at once, as on firmware 1.4. Before, only the current track changed.\n- Firmware 1.4: when the VST2 plugin of the Knob FX is gone (SD card out, plugin removed), the Knob FX is LP Filter, as in stock. It changed to the next plugin in the list.\n\n## Fixed in 0.5.1 (stock problems)\n\n- 16 LEVELS Tune and Scale: when a recorded note overlaps the next note of the same pad, the next note plays to its end. Stock stopped it at the end of the first note (Mono pads).\n\n## Known issues\n\n- The EQ page does not record automation: the MPC records no EQ knob moves.\n- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type SP1200 Ring, on the effect page of the insert, not in Knob FX. The other types play 100 % wet, as in stock.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\n1. Check the MPC. Start the MPC **without** the SampQOL card. Push **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must show **v1.3.0** or **v1.4.0**. With **v1.4.0**, the firmware must be 1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai. (When SampQOL runs, it shows the SampQOL version there.)\n2. Download **SampQOL-OS-v0.5.1.zip** below and unzip it.\n3. Copy the file **autorun.sh** and the folder **autorun** to the root of an exFAT microSD card. Copy both on all firmware.\n\nFirmware 1.4 (v1.4.0):\n\n4. Start the MPC without the card. Push **SHIFT** + **PAD 8**, then **B2** (Settings). In **DEV ENHANCEMENTS (BETA)**, set **Dev Enhancements (Beta)** to On, then **Developer Mode** to On. Push **OK** at each warning. **Warning:** Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See [\"Is it safe?\"](https://snarebes.github.io/SampQOL-OS/#is-it-safe) in the manual.\n5. Turn off the MPC with the power button and push **Yes**. The MPC keeps Developer Mode only after this power off.\n6. Put the card in the MPC. Turn on the MPC.\n7. The MPC asks \"Autorun script ... Do you want to run it now?\". Push **Yes** at once: the question shows for about 1 second only. Missed it? Wait until the project is loaded. Then take the card out and put it back in: the MPC asks again.\n\nFirmware 1.3.0 (v1.3.0):\n\n4. Turn off the MPC. Put the card in the MPC. Turn on the MPC.\n5. SampQOL starts by itself. You do not push a button.\n\nUpdate from an earlier version: delete the file **autorun.sh** and the folder **autorun** from the card, then copy the new ones. Your settings stay: mpcqol.conf is on the top level of the card, not in the folder autorun.\n\nGo back to stock: turn on the MPC without the card. On firmware 1.4, you can also push **No** at the question. To use the card on stock, rename the file **autorun.sh** (for example to **autorun-off.sh**). Before you stop using SampQOL, save your project: stock does not open the last SampQOL project by itself.\n\nIf the MPC hangs at start-up: hold the power button until the MPC goes off, then remove the card. See Troubleshooting in Manual.html.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 32445832c68f5bae6cce2f27f0098928e5bfee27a335f3e6114a09f561fb80ff\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n",
+        "body": "SampQOL is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.1\n\n- Firmware 1.4: a message tells you when a VST2 plugin is in the wrong folder on the SD card (for example one folder too deep). The MPC does not load such a plugin, and stock shows no message.\n\n## Fixed in 0.5.1\n\n- Firmware 1.3.0: a change of the MIDI Port in MIDI Config applies to all tracks at once, as on firmware 1.4. Before, only the current track changed.\n- Firmware 1.4: when the VST2 plugin of the Knob FX is gone (SD card out, plugin removed), the Knob FX is LP Filter, as in stock. It changed to the next plugin in the list.\n\n## Fixed in 0.5.1 (stock problems)\n\n- 16 LEVELS Tune and Scale: when a recorded note overlaps the next note of the same pad, the next note plays to its end. Stock stopped it at the end of the first note (Mono pads).\n\n## Known issues\n\n- Firmware 1.4: the MPC can restart when you mute or unmute a track while you record (REC + PLAY), in Track Mute mode (hold MUTE) or with B3 (Mute) in the Ch. Mixer. Until the fix: set Settings > Mute Type to Event, or set the mutes before you record. Fixed in the next version.\n- Firmware 1.4: after a start, the first FX Select or Insert FX list can stop the screen for up to a minute. SampQOL reads the folders of the SD card to find plugins in the wrong folder. Wait: the screen continues and the list opens. Fixed in the next version.\n- Firmware 1.4: in Song mode, the MPC can restart after B2 (Remove) and UNDO. Fixed in the next version.\n- Firmware 1.4: a sequence name (\"Intro\", \"Verse\") is lost when you load the project: stock 1.4 changes it to \"Seq A01\" etc. The name is in the saved project. Fixed in the next version.\n- Pad View, Steps on: a note a few ticks before a grid line (for example after live recording) lights the pad of the step before it, mostly after a FADER zoom. The screen shows the note on the right step. Fixed in the next version.\n- The EQ page does not record automation: the MPC records no EQ knob moves.\n- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type SP1200 Ring, on the effect page of the insert, not in Knob FX. The other types play 100 % wet, as in stock.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 32445832c68f5bae6cce2f27f0098928e5bfee27a335f3e6114a09f561fb80ff\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n\n",
         "truncated": false
       },
       {
@@ -4601,15 +4700,6 @@
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.0",
         "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL OS: push Yes for SampQOL OS, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.0\n\n- Pad View: CHOP shows the notes of the selected pad on rows by slice or Tune value (Spread). The Pad View edits (Steps taps, selection, Copy, Paste, Duplicate, Cut, K1-K3, Humanize, MUTE, ERASE) work on each value row.\n- MIDI Learn: a knob, fader, button or key of an external MIDI controller controls an MPC button, pad, K1-K3 or the FADER. The MPC keeps the mappings after a restart. Settings > MIDI Learn shows the mappings: delete them or set a button to Hold or Tap. A MIDI control can also run a command: Play/Stop, Next Seq, Prev Seq or Mute Track 1-16.\n- COPY (SHIFT + ERASE) can also copy the notes and pad automation of the pad, in all sequences, also to another track. While you hold COPY, turn K3 (Events) to Yes. Swap with Events Yes also swaps the notes. The start value of Events is in Settings (Copy Pad Events): No, Yes or Last Used.\n- The AIR Compressor and Bus Compressor effect pages show the gain reduction, as the Mother Ducker does.\n- Default Attack: set the Amp Env Attack (0 to 127) of each new sample on a pad in Settings, for example 0 for drum hits. Default Stock.\n- 16 LEVELS: when the sequence plays, the pads light up white, as the normal pads do. Stock keeps the 16 Levels pads dark.\n- PAD BANK held: the pads show which banks have samples. A bank with samples is red, an empty bank is dim red. The current bank stays white. In Chop Mode the same for slices, on the SEQ screen for sequences.\n- Sort the list of SAMPLE SELECT and Load Project by name, date (newest first) or file type, with SHIFT + B1. Folders are always at the top. Each screen keeps its own sort.\n- When the memory (RAM) gets full, the MPC removes the oldest undo steps one by one. You keep your last steps. Stock removes all steps at once. When the internal storage gets full, the MPC removes the oldest half of the undo steps.\n- Pad Double Hit Guard: for a pad that sometimes plays two times. A second press of the same pad inside 15, 30 or 45 ms plays nothing. Set it in Settings. Default Off.\n- Settings > Hold Mute for Track Mute = Off: MUTE stays in pad Mute mode when you hold it. PAD BANK + MUTE still opens Track Mute (GitHub #107).\n- Metronome sound: SHIFT + TAP TEMPO shows a popup with the metronome mode. Turn K1 to select the click sound (8 stock sounds, for example Clap or Cowbell) and K3 to set the volume. Stock has no sound selection on the MPC Sample.\n\n## Firmware 1.4 (1.4.0.8)\n\n- Install: copy the file autorun.sh and the folder autorun to the card, as on firmware 1.3.0. Then turn on Developer Mode one time (SHIFT + PAD 8, B2 Settings, DEV ENHANCEMENTS (BETA)). See the MANUAL, Install. Warning: Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See the MANUAL, \"Is it safe?\".\n- To start stock with the card in, push No at the start question, or rename the file autorun.sh (this also works on firmware 1.3.0).\n- After Yes, the display shows the SAMPQOL logo until SampQOL OS is ready.\n- VST2 effect plugins (stock Custom Plug-In Support) show in FX Select, in the KNOB FX hold list and in the Insert FX list (group Plugins). You can also use a plugin as an insert effect on a pad, track, submix or the master. The knobs show the names of the plugin settings. The lists show 64 effects at most.\n- MIDI Config: a change of the MIDI Port applies to all tracks at once.\n- SampQOL OS keeps these functions as on firmware 1.3.0, where stock 1.4 is different:\n  - 16 LEVELS Tune always plays chromatic, as on 1.3.0. The stock 16 Level scale of firmware 1.4 does not work with SampQOL OS: use 16 LEVELS Scale.\n  - Sample Record with K2 Seq and To Seq off adds no note to the sequence. Stock firmware 1.4 adds a note at the sequence start.\n- Sample Select: set the preview volume with the stock SHIFT + K3 (Preview Vol). K3 without SHIFT does nothing there. On firmware 1.3.0 (no stock Preview Vol), K3 sets the preview volume, as before.\n\n## Changed in 0.5.0\n\n- SHIFT + PAD 6 opens MIDI Learn. To get the stock Half Speed back, set Shift+Pad 6 to Stock in Settings (Shortcuts).\n- Pad View and Track View: the zoom is on the FADER only. FADER menu, Overrides page: the line Fader Zoom is now Zoom Direction. Horizontal (was Bars): the FADER zooms the bars (Pad View Steps: the Grid) and SHIFT + FADER the rows. Vertical (was Rows): the other way round. A new user gets Horizontal. Your own setting does not change. Up zooms in, for the bars and for the rows.\n- Pad View and Track View: SHIFT + K3 transposes the selected notes (the 16 Levels Tune of each note; in Spread: one row up or down).\n- SampQOL OS keeps your last project in its own folder. This is so that stock on firmware 1.4 does not show \"Unsupported number of Tracks\" at start-up. Stock without SampQOL OS (no card, or No on firmware 1.4) opens an empty project; your project comes back at the next start of SampQOL OS. Before you stop using SampQOL OS, save your project.\n- Less CPU: Submix 2 to 8 use no CPU until you use them (route a pad or track to them, or change one of their settings). When a sequence plays, this saves about 2.5 % of one CPU core. The sound does not change.\n- CPU/RAM Monitor, Warn Only: the bar shows an audio dropout (XRUN) only when you can hear it, for 3 seconds. The bar for a high audio load or RAM use goes away after 5 calm seconds (was 10). On firmware 1.4 the bar does not show for RAM use: the stock \"Low Memory\" message warns for that.\n- Insert FX list: when you load an effect, UNDO and REDO show the effect name and the slot (for example \"Color Comp.\" and \"Slot 1 T01\"), not \"Assign Insert\".\n- Firmware 1.4: Vintage Emulator has a Mix knob (K2) for all types: MPC3000, MPC60, SP1200 and SP1200 Ring. Turn it down to blend the dry sound back in. It works in Knob FX and as an insert, and the project saves it. Firmware 1.3.0: only SP1200 Ring has the Mix knob, on the effect page of the insert (see KNOWN ISSUES).\n- The key of a pad follows its Tune. The Tune page (SHIFT + K2) and the Tuner Key page show the key that the pad plays: the key of the sample plus the Semi and Fine Tune of the pad. Example: a sample in A min with Semi +3 shows C min. The sample keeps its own key in the project and the WAV file.\n- MIDI out: a track with the MIDI channel Glob. (the default) sends the 16 LEVELS Scale and Tune notes that you hear, with all chord tones and the Arp.\n- Stems Separation: each stem pad starts as a copy of the source pad, with its Tune, Warp, envelope, filter, pan and the other pad settings. Mute Grp is Off, so the stems do not cut each other. When the source pad has insert FX, you choose: No FX or Copy FX (each stem pad gets the FX).\n- Export: when a file cannot be saved, the error tells you if the SD card has a fault (\"Try another SD card\") or was removed. The MPC shows this only when it is sure that the card is the cause.\n\n## Fixed in 0.5.0\n\n- Pad View: Paste on another track works at the same step and pad row as the copy. Before, when that track had notes there, Paste did nothing.\n- Export: the mixdown and the stems have sound after you used the Song screen. In 0.4.2, the first export after a visit to a Song screen with steps gave a file of silence.\n- Pad View and Track View: K1 (Nudge) moves a note on the first step of a page back, also after a paste. The view follows the note. Before, such a note moved only forward.\n- Pad View and Track View, while the sequence plays with Follow Playhead: when the view shows another page than the cursor, the first knob turn now shows the page of the cursor and edits nothing. Before, the knobs changed a note that you could not see, and K2 / K3 started from the wrong length and velocity.\n- Pad View: when you zoom in on the bars, the cursor stays on its place. Before, a cursor in the second half of the sequence could jump back to the end of the first half.\n- New track (PAD BANK + turn): the audio no longer stops for a short time. Before, each new track repainted all pad lights 128 times, and the CPU/RAM Monitor could show the orange XRUN bar.\n- Pad Color (Do It! on a pad) and the stock All Pads Color: the audio no longer stops for a short time, also not at Undo. Before, the pad lights were repainted up to 130 times in one go.\n- Dup. Track with events: a note that you add in Step Edit on the copy stays. In 0.4.2, notes added right after the Dup. Track (or after its Redo) were lost until you selected another track and back.\n- Dup. Track with events: REDO brings back the note edits on the copy. After UNDO past the Dup. Track and REDO, the copy lost all later note edits (velocity, tune, Time Correct); the source track kept them.\n- Resample Pad: SHIFT always shows Pad FX (B2) and Knob FX (B3), also when the effect is off. In 0.4.2, SHIFT showed them only with the effect on.\n- 16 USB Outputs On: the input monitor (AUDIO IN) plays on USB 1-2. Before, you heard the input only on the main outputs, not over USB.\n- Sample Select: a kit with an MP3, FLAC, AIFF or OGG preview file in [Previews] plays it. Before, only a WAV preview played.\n- Auto Key: Redo of a new sample (Sample Select, Sample Record, Resample) brings its key back. Before, the sample came back with key Off.\n- A MIDI keyboard plays the current track after a project loads. A project saved without an armed track stayed silent for external notes until you selected another track.\n- ERASE + pad asks first for a pad with notes or automation, also after an update from a version before 0.4.0. The old setting Off erased the pad at once. The update sets Pads With Events one time.\n- Stems Separation: each stem gets the tempo of the source sample. Each stem had its own guessed tempo, so with Warp the stems played at different speeds.\n- The FADER MIDI CC Number and MIDI CC Channel stay as you set them after a restart. In 0.4.0 to 0.4.2 they went back to CC 7 and channel 1 at each start.\n- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, the pad records again. In 0.4.0 to 0.4.2 that pad did not record until you restarted the MPC.\n- View Follow Playhead: the Pad View and the Track View go to the next page at the moment the playhead gets there. Before, the old page stayed on the screen for a short time without the playhead line.\n- A rare crash when you turn off the MPC is gone.\n\n## Fixed in 0.5.0 (stock problems)\n\n- A rare crash at a project load, SEQ COPY or Undo of Clear Seq is gone. Stock read the time signature of the sequence on the audio thread while the MPC changed it.\n- 16 LEVELS Tune and Scale with Note On: when you release a pad, the note of the next pad that you hold keeps its length in a recording, as you hear it, also with a Chord and fast pad changes. Stock ended that note too, so it recorded much shorter than you played it.\n- SEQ COPY: after Undo and Redo of a copy, the copy keeps the edits that you made on it later. After Undo of a copy, Undo also works again for the edits that you made on the target before the copy. Stock lost these edits on Redo, and their Undo did nothing.\n- Clear Seq and Song \"Convert to Sequence\": the same fix as for SEQ COPY. After Undo and Redo, the sequence keeps the edits and recordings that you made on it later. After Undo of a Clear Seq, Undo also works again for the edits that you made before the clear.\n\n## Known issues",
         "truncated": true
-      },
-      {
-        "tag": "v0.4.2",
-        "name": "SampQOL OS 0.4.2 (beta)",
-        "prerelease": false,
-        "published_at": "2026-11-23T22:28:04Z",
-        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.4.2",
-        "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It starts from the SD card and does not change the stock firmware. With the SD card in, it starts by itself. Without the SD card, the MPC starts as stock 1.3.0.\n\nTested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## Fixed in 0.4.2\n\n- Notes that you copy to another track play with the same timing. RT Swing (SEQ, K3) is one value for the whole sequence, for all drum tracks. Each track had its own RT Swing, so the copy played with a different swing (GitHub #95).\n- 16 LEVELS in Scale, on a track with its own MIDI channel: the pad pressure (aftertouch) goes out on the note that plays. It went out on the pad's own note, a note that did not play. A synth could then keep a note playing after you let go of the pad.\n- Load Kit loads a drum program (.xpm) that MPC 3.9 or newer saved. It showed \"Only a drum program can load as a kit\", also for a drum program. MPC 3.9 saves a .xpm in a new file format, with its WAV files in a folder next to it: for Boom Kit.xpm, the folder Boom Kit_[ProgramData]. As before, only the samples load.\n\n## Known issues\n\n- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, that pad does not record again until you restart the MPC. Other pads still record. To prevent this, erase the pad on the SAMPLE screen. The next version fixes this.\n- Resample Pad: SHIFT shows Pad FX (B2) and Knob FX (B3) only when that effect is on. With no effect on, SHIFT shows nothing. Turn the effect on first (a Pad FX in Fixed or Latch, or the Knob FX). The next version always shows both.\n- The FADER MIDI CC Number and MIDI CC Channel go back to CC 7 and channel 1 when you restart the MPC. This also occurs when you set them in mpcqol.conf. Set them again after each start.\n- A project with a different time signature per sequence opens with one time signature for all sequences on a stock MPC Sample, and with Time Sig set to All.\n- Without SampQOL OS (also on the MPC Live), the pad mutes of each sequence do not play. The pads have the mutes of the save in all sequences.\n- Mute notes uses the probability of the note: a muted note has probability 0, and unmute sets it to 100 %. The MPC Sample has no probability, so you do not lose anything there. On an MPC with probability (MPC Live, One, X): a muted note shows 0 %, and a note that you mute and unmute on the MPC Sample loses its old probability.\n- Without SampQOL OS (also on the MPC Live), a Chop Mode recording with Note On can stop a slice too early: at the end of the slice before it.\n- MIDI Config: when you change the MIDI Port, only the track that you see changes to the new port. The other tracks still send to the old port until you select them. After a port change, select each track once. The next version changes the port of all tracks.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 305fc0620f38032be76b4346905635f98bfc5c037801329312a54dcf74a288b1\n\n## License\n\nSampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n\n\n\n\n\n",
-        "truncated": false
       }
     ],
     "archived": false

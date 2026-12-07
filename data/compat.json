@@ -1,7 +1,7 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-12-04",
+    "updated": "2026-12-07",
     "entries": {
       "sampqol-os": {
         "versions": "0.1.4.7 – 0.5.0",
@@ -52,6 +52,12 @@
         "checked_by": "Tested; 1.4: user report",
         "notes": "Keep its Rhythmer and Samples folders at the card root",
         "versions_1_4": "0.3.0"
+      },
+      "sxl": {
+        "versions": "alpha.0.1.0",
+        "status": "Works",
+        "checked_by": "Tested",
+        "notes": "Install it with the SampleBoot option of its installer, or see MPC SXL"
       }
     },
     "stock": {

@@ -1,5 +1,7 @@
 <div align="center">
 
+<a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
+
 <img src="docs/assets/sampleterm-banner.webp" alt="SampleTERM by OSCILLUNE — pixel-art terminal and pad sampler" width="520">
 
 # SampleTERM
@@ -54,8 +56,32 @@ Firmware **1.3.0.12** is not supported. The v0.1.12 package passed emulator QA a
 
 [Full control map and gallery](docs/USER-MANUAL.md)
 
+<!-- YT-WIDGET:START -->
+## Latest videos
+
+[OSCILLUNE on YouTube](https://www.youtube.com/@oscillune)
+
+<table><tr>
+<td align="center"><a href="https://www.youtube.com/watch?v=PHN8SQx8KAM"><img src="https://i.ytimg.com/vi/PHN8SQx8KAM/hqdefault.jpg" alt="" width="180"><br><sub>I Typed Linux Commands on Drum Pads | SampleTERM MOD for AKAI MPC Sample</sub></a></td>
+<td align="center"><a href="https://www.youtube.com/watch?v=n2_qzu91D9s"><img src="https://i.ytimg.com/vi/n2_qzu91D9s/hqdefault.jpg" alt="" width="180"><br><sub>AKAI MPC Sample MOD: Linux Terminal with Root Access | SampleTERM</sub></a></td>
+<td align="center"><a href="https://www.youtube.com/watch?v=T52krsVKHVw"><img src="https://i.ytimg.com/vi/T52krsVKHVw/hqdefault.jpg" alt="" width="180"><br><sub>T-Rex Chases ArpeggiGator! | AKAI MPC Sample Mod for Firmware 1.3 &amp; 1.4</sub></a></td>
+</tr></table>
+<!-- YT-WIDGET:END -->
+
+## Also by OSCILLUNE: ArpeggiGator
+
+<div align="center">
+
+<a href="https://github.com/OSCILLUNE/ArpeggiGator#readme"><img src="docs/assets/arpeggigator-banner.webp" width="360" alt="ArpeggiGator by OSCILLUNE"></a>
+
+Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.
+
+[ArpeggiGator README ↗](https://github.com/OSCILLUNE/ArpeggiGator#readme) · [Project site and manual ↗](https://oscillune.github.io/ArpeggiGator/)
+
+</div>
+
 ## Download
 
 [SD-card ZIP, source archives and SHA-256](docs/DOWNLOADS.md) · [Release notes](https://github.com/OSCILLUNE/SampleTERM/releases)
 
-[Contributor orientation](BOARDING.md) · [GPL-3.0-or-later](LICENSE) · [Third-party notices](docs/THIRD-PARTY.md) · [ArpeggiGator](https://github.com/OSCILLUNE/ArpeggiGator)
+[Contributor orientation](BOARDING.md) · [GPL-3.0-or-later](LICENSE) · [Third-party notices](docs/THIRD-PARTY.md)

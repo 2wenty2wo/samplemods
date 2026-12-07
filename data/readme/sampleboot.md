@@ -96,6 +96,7 @@ starts from `autorun` should work. These are the ones known to work so far.
 | DFOS | V.0.1.105 – V.0.2.0 | – | Tested | | – |
 | ODDFORM | 1.2.0 beta | – | User report | | – |
 | Rhythmer OS | 0.2.0 – 0.3.0 | 0.3.0 | Tested; 1.4: user report | Keep its `Rhythmer` and `Samples` folders at the card root | [jazzyrhythmer.github.io/mpc-sample](https://jazzyrhythmer.github.io/mpc-sample/) |
+| MPC SXL | alpha.0.1.0 | – | Tested | Install it with the SampleBoot option of its installer, or see [MPC SXL](#mpc-sxl) | [mpcsxl.com](https://mpcsxl.com) |
 
 The firmware columns show the versions known to work. *Not yet*: the system
 itself runs only on 1.3.0.12 for now (Am MOD changes the stock app of
@@ -103,19 +104,29 @@ itself runs only on 1.3.0.12 for now (Am MOD changes the stock app of
 *Tested*: on the author's MPC Sample.
 *User report*: a user confirmed it works.
 
-**Not working yet: MPC SXL.** [MPC SXL](https://mpcsxl.com) shows up in the
-menu but doesn't start: it expects to run from the card's own `autorun/`
-folder, and from `autorun/mods/` its start script stops at once, so after a
-minute SampleBoot starts the stock app. `sampleboot.inplace` doesn't help.
-On firmware 1.4, don't install SXL in the card's own `autorun/` folder on a
-card with SampleBoot: every time SXL starts it copies its own start script
-over the `autorun.sh` at the top of the card, which is SampleBoot's, and the
-menu no longer appears. To get the menu back, copy SampleBoot's `autorun.sh`
-to the top of the card again. On firmware 1.3 the MPC doesn't use that file.
 *Author*: the system's author added SampleBoot support and checked it.
 Using another system with SampleBoot? Open an
 [issue](https://github.com/pxcm/SampleBoot/issues) with its name and version,
 and it goes on the list.
+
+### MPC SXL
+
+MPC SXL starts from SampleBoot since alpha.0.1.0. Its installer on
+[mpcsxl.com](https://mpcsxl.com) has a **SampleBoot** option that sets it up
+in `autorun/mods/SXL/` (and installs SampleBoot too, on a card that doesn't
+have it yet). To set it up by hand:
+
+1. Copy the contents of SXL's `autorun` folder into `autorun/mods/<name>/`,
+   not the `autorun` folder itself: SXL doesn't start from
+   `autorun/mods/<name>/autorun/`.
+2. Copy SXL's `SXL/State/current.json` to `autorun/mods/<name>/State/`.
+   Without it SXL shows its installer screen instead of starting.
+
+On firmware 1.4, don't install SXL in the card's own `autorun/` folder on a
+card with SampleBoot: from there, every time SXL starts it copies its own
+start script over the `autorun.sh` at the top of the card, which is
+SampleBoot's, and the menu no longer appears. To get the menu back, copy
+SampleBoot's `autorun.sh` to the top of the card again.
 
 ## Requirements
 
@@ -307,7 +318,7 @@ and sends nothing anywhere:
   rename its `autorun` folder to `autorun-off`. The MPC then starts as stock.
 - Firmware 1.4: if the menu stopped appearing after you used MPC SXL, copy
   SampleBoot's `autorun.sh` to the top of the card again (see
-  [Works with](#works-with)).
+  [MPC SXL](#mpc-sxl)).
 - Firmware 1.4: if the MPC doesn't ask to run the card's script, check that
   Developer Mode is on and that `autorun.sh` is at the top of the card, next to
   the `autorun` folder.

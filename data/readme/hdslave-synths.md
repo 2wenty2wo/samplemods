@@ -4,13 +4,31 @@
 
 Ten instruments and one stereo effect for MPC Sample, macOS and Windows. Slink, Reverie, Anvil and Cortex Filter also have editions for the TORAIZ SP-16 running hdslaveOS-SP16 or a compatible freesp16 build.
 
-[Synthesizers](#synthesizers) · [Drums & percussion](#drums--percussion) · [Effects](#effects) · [Installation & source](#installation--source) · [Donate](#donate)
+[Control guides](#annotated-control-guides) · [Synthesizers](#synthesizers) · [Drums & percussion](#drums--percussion) · [Effects](#effects) · [Installation & source](#installation--source) · [Donate](#donate)
 
 | Platform | Downloads and builds |
 | --- | --- |
-| **MPC Sample** | [Slink 0.9.23](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/mpc-v0.9.23/Slink-0.9.23-MPC-Sample.zip) · [All eleven plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Slink-0.9.21.zip) or [hdslaveOS with the plug-ins included](https://github.com/hdslave/hdslaveOS/releases/latest) |
-| **SP-16** | [Slink 0.9.22](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.22/Slink-0.9.22-SP-16.zip) · [Reverie 0.4.4-sp16.24](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.24) · [Anvil 0.11.4](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.4) · [Cortex Filter 0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.9) |
-| **macOS & Windows** | [Build all eleven desktop plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md). Download Slink 0.9.21 for [macOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-macOS-universal.zip) or [Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.21/Slink-0.9.21-Windows-x64.zip) in CLAP and VST3 or [Reverie 0.3.11 in CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8). |
+| **MPC Sample** | [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-MPC-Sample.zip) · [All eleven plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Slink-0.9.21.zip) or [hdslaveOS with the plug-ins included](https://github.com/hdslave/hdslaveOS/releases/latest) |
+| **SP-16** | [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip) · [Reverie 0.4.4-sp16.24](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.24) · [Anvil 0.11.4](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.4) · [Cortex Filter 0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.9) |
+| **macOS & Windows** | [Build all eleven desktop plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md). Download Slink 0.9.25 for [macOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-macOS-universal.zip) or [Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-Windows-x64.zip) in CLAP and VST3 or [Reverie 0.3.14 in CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.14). |
+
+## Annotated control guides
+
+Select a version to see its interface, labeled controls and parameter assignments.
+
+| Plug-in | MPC Sample | SP-16 | macOS & Windows |
+| --- | --- | --- | --- |
+| Slink | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16-control-map.webp) | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-desktop-control-map.webp) |
+| Reverie | [0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.4.4-sp16.24](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/sp16/README.md) | [0.3.14](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/desktop/README.md) |
+| Psychic | [0.3.1](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
+| Machine | [0.2.1](https://github.com/hdslave/hdslave-Machine/blob/main/docs/control-guides/mpc/README.md) | — | — |
+| Nexus | [0.1.9](https://github.com/hdslave/hdslave-Nexus-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
+| Necronomicon | [0.3.1](https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
+| Anvil | [0.11.4](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.11.4](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/sp16/README.md) | — |
+| Foundry | [0.7.0](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/docs/control-guides/mpc/README.md) | — | — |
+| MoonBass | [0.2.1](https://github.com/hdslave/hdslave-MoonBass-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
+| Mystik | [0.4.1](https://github.com/hdslave/hdslave-Mystik-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
+| Cortex Filter | [0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/mpc/README.md) | [0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/sp16/README.md) | — |
 
 Select an interface to open its full-size recording.
 
@@ -22,16 +40,16 @@ Slink makes acid bass lines with the TB-3PO pattern generator. Dial in a seed, d
 
 <p>
   <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/screen.md#thorn-crown-on-hdslaveos-sp16">Perform and Pattern controls</a><br>
-  <a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/slink-sp16-thorn.webp" width="780" alt="Slink playing a 16-step acid line on SP-16"></a>
+  <a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16-control-map.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/slink-sp16-compact-perform.webp" width="780" alt="Slink 0.9.25 compact Perform page on SP-16"></a>
 </p>
 
 <table align="left">
   <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-screen.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/slink-screen.webp" alt="Slink on MPC Sample. Silver Press Plate cycling through the bass controls and sequencer"></a></td></tr>
+  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/control-guides/mpc/pages.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/control-guides/mpc/pages.webp" alt="Slink on MPC Sample. Press Plate playing through the six 0.9.25 pages, including separate cutoff and pitch LFO waveforms"></a></td></tr>
 </table>
 <table align="left">
   <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-desktop-0.9.11.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/desktop-loop.webp" alt="Slink on macOS and Windows. Thorn Crown editor with a 16-step score above the six control groups"></a></td></tr>
+  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/mac-clap/assets/thorn-crown-desktop.png"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/slink-desktop-panel.webp" alt="Slink on macOS and Windows. Thorn Crown editor with a 16-step score above the six control groups"></a></td></tr>
 </table>
 <br clear="all">
 
