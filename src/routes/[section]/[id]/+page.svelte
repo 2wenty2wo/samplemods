@@ -1,5 +1,6 @@
 <script>
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage, entryShareImage } from '$lib/seo.js';
@@ -25,6 +26,7 @@
 	import AboutReadme from '$lib/components/AboutReadme.svelte';
 	import ReleasesList from '$lib/components/ReleasesList.svelte';
 	import SuggestEditBar from '$lib/components/SuggestEditBar.svelte';
+	import Comments from '$lib/components/Comments.svelte';
 	import EntryLightbox from '$lib/components/EntryLightbox.svelte';
 	import { formatCatalogDate } from '$lib/format-date.js';
 
@@ -319,6 +321,11 @@
 				/>
 				<RelatedEntries {mod} {byId} {compatibleIds} {launcherIds} {bootReportUrl} compatRows={mod.compat_rows} compatMeta={data.compatMeta} />
 			</aside>
+
+			<Comments
+				pathname={page.url.pathname}
+				repo={mod.repo && mod.status !== 'removed' ? mod.repo : null}
+			/>
 		</div>
 	</article>
 
@@ -380,6 +387,10 @@
 		min-width: 0;
 	}
 
+.detail-grid > :global(.comments-panel) {
+		grid-column: 1 / -1;
+	}
+
 @media (max-width: 960px) {
 .detail-grid {
 			grid-template-columns: 1fr;
@@ -394,6 +405,11 @@
 .detail-side-col {
 			grid-column: 1;
 			grid-row: 2;
+		}
+
+.detail-grid > :global(.comments-panel) {
+			grid-column: 1;
+			grid-row: 3;
 		}
 	}
 </style>

@@ -1,5 +1,6 @@
 <script>
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 	import { sectionLabel, initials } from '$lib/categories.js';
@@ -8,6 +9,7 @@
 	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
 	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
 	import MakerLinks from '$lib/components/MakerLinks.svelte';
+	import Comments from '$lib/components/Comments.svelte';
 
 	let { data } = $props();
 	const maker = $derived(data.maker);
@@ -176,6 +178,8 @@
 			{/if}
 		</section>
 	{/if}
+
+	<Comments pathname={page.url.pathname} />
 </div>
 
 <style>

@@ -1,9 +1,11 @@
 <script>
 	import { afterNavigate } from '$app/navigation';
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	import CheckIcon from '$lib/CheckIcon.svelte';
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
+	import Comments from '$lib/components/Comments.svelte';
 	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
@@ -260,6 +262,8 @@
 	{#if !filtered.rows.length}
 		<p class="empty mobile-empty">No projects recorded as booting on firmware {fw} yet.</p>
 	{/if}
+
+	<Comments pathname={page.url.pathname} />
 </div>
 
 <style>
@@ -270,6 +274,10 @@
 
 	.boots-wrap {
 		padding-bottom: 3rem;
+	}
+
+	.boots-wrap :global(.comments-panel) {
+		margin-top: 1.75rem;
 	}
 
 	.filter-bar {

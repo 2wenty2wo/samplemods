@@ -1,0 +1,102 @@
+/* Sample Mods custom Giscus theme (MPC Sample warm light chassis palette). */
+main {
+	--color-prettylights-syntax-comment: #545760;
+	--color-prettylights-syntax-constant: #005f87;
+	--color-prettylights-syntax-entity: #6639ba;
+	--color-prettylights-syntax-storage-modifier-import: #1b1c20;
+	--color-prettylights-syntax-entity-tag: #116329;
+	--color-prettylights-syntax-keyword: #a6192e;
+	--color-prettylights-syntax-string: #0a3069;
+	--color-prettylights-syntax-variable: #953800;
+	--color-prettylights-syntax-brackethighlighter-unmatched: #a6192e;
+	--color-prettylights-syntax-invalid-illegal-text: #f6f2f1;
+	--color-prettylights-syntax-invalid-illegal-bg: #a6192e;
+	--color-prettylights-syntax-carriage-return-text: #f6f2f1;
+	--color-prettylights-syntax-carriage-return-bg: #a6192e;
+	--color-prettylights-syntax-string-regexp: #116329;
+	--color-prettylights-syntax-markup-list: #3b2300;
+	--color-prettylights-syntax-markup-heading: #005f87;
+	--color-prettylights-syntax-markup-italic: #1b1c20;
+	--color-prettylights-syntax-markup-bold: #1b1c20;
+	--color-prettylights-syntax-markup-deleted-text: #a6192e;
+	--color-prettylights-syntax-markup-deleted-bg: #f9dfe3;
+	--color-prettylights-syntax-markup-inserted-text: #116329;
+	--color-prettylights-syntax-markup-inserted-bg: #d4f0dc;
+	--color-prettylights-syntax-markup-changed-text: #953800;
+	--color-prettylights-syntax-markup-changed-bg: #fbe2c4;
+	--color-prettylights-syntax-markup-ignored-text: #d0ccc9;
+	--color-prettylights-syntax-markup-ignored-bg: #005f87;
+	--color-prettylights-syntax-meta-diff-range: #6639ba;
+	--color-prettylights-syntax-brackethighlighter-angle: #545760;
+	--color-prettylights-syntax-sublimelinter-gutter-mark: #6f727d;
+	--color-prettylights-syntax-constant-other-reference-link: #005f87;
+
+	--color-btn-text: #1b1c20;
+	--color-btn-bg: #f2f0ec;
+	--color-btn-border: #282b344d;
+	--color-btn-shadow: 0 1px 0 #1b1c201a;
+	--color-btn-inset-shadow: inset 0 1px 0 #ffffff80;
+	--color-btn-hover-bg: #e6e3df;
+	--color-btn-hover-border: #282b3480;
+	--color-btn-active-bg: #d0ccc9;
+	--color-btn-active-border: #282b3499;
+	--color-btn-selected-bg: #dad6d2;
+
+	--color-btn-primary-text: #ffffff;
+	--color-btn-primary-bg: #0076a6;
+	--color-btn-primary-border: #1b1c2040;
+	--color-btn-primary-shadow: 0 1px 0 #1b1c2026;
+	--color-btn-primary-inset-shadow: inset 0 1px 0 #ffffff26;
+	--color-btn-primary-hover-bg: #00638c;
+	--color-btn-primary-hover-border: #1b1c2059;
+	--color-btn-primary-selected-bg: #00567a;
+	--color-btn-primary-selected-shadow: inset 0 1px 0 #00233340;
+	--color-btn-primary-disabled-text: #ffffffcc;
+	--color-btn-primary-disabled-bg: #0076a680;
+	--color-btn-primary-disabled-border: #1b1c2026;
+
+	--color-action-list-item-default-hover-bg: #1b1c2014;
+	--color-segmented-control-bg: #d0ccc9;
+	--color-segmented-control-button-bg: #f2f0ec;
+	--color-segmented-control-button-selected-border: #282b3480;
+
+	--color-fg-default: #1b1c20;
+	--color-fg-muted: #3d404a;
+	--color-fg-subtle: #545760;
+
+	--color-canvas-default: #e6e3df;
+	--color-canvas-overlay: #f2f0ec;
+	--color-canvas-inset: #f2f0ec;
+	--color-canvas-subtle: #d0ccc9;
+
+	--color-border-default: #282b3440;
+	--color-border-muted: #1b1c2024;
+	--color-neutral-muted: #1b1c201a;
+
+	--color-accent-fg: #005f87;
+	--color-accent-emphasis: #0076a6;
+	--color-accent-muted: #008cc166;
+	--color-accent-subtle: #008cc11f;
+
+	--color-success-fg: #116329;
+	--color-attention-fg: #8a5300;
+	--color-attention-muted: #ff8a1e66;
+	--color-attention-subtle: #ff8a1e1f;
+	--color-danger-fg: #a6192e;
+	--color-danger-muted: #a6192e66;
+	--color-danger-subtle: #f9dfe3;
+
+	--color-primer-shadow-inset: inset 0 1px 0 #1b1c2014;
+	--color-scale-gray-1: #d0ccc9;
+	--color-scale-blue-1: #bfe6f7;
+	--color-social-reaction-bg-hover: var(--color-scale-gray-1);
+	--color-social-reaction-bg-reacted-hover: var(--color-scale-blue-1);
+}
+
+main .pagination-loader-container {
+	background-image: url(https://github.com/images/modules/pulls/progressive-disclosure-line.svg);
+}
+
+main .gsc-loading-image {
+	background-image: url(https://github.githubassets.com/images/mona-loading-default.gif);
+}
