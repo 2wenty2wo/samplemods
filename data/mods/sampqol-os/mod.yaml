@@ -16,3 +16,6 @@ tags:
 runs_on: [device]
 audience: [musician]
 source: closed # No source code published yet; releases and docs only.
+youtube_watch:
+  channel: UC0TcmBvRSdLMAKG7TfFeSAQ
+  keywords: ["sampQOL"]
