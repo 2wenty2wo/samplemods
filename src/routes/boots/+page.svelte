@@ -137,7 +137,7 @@
 					<h1 class="mpc-hero-title">What boots what</h1>
 					<p class="mpc-hero-lead">{description}</p>
 				</div>
-				<dl class="mpc-hero-stats" aria-label="Matrix totals">
+				<dl class="mpc-hero-stats boots-stats" aria-label="Matrix totals">
 					<div class="mpc-stat-box">
 						<dt>Projects</dt>
 						<dd class="stat-amber">{matrix.stats.entries}</dd>
@@ -145,10 +145,6 @@
 					<div class="mpc-stat-box">
 						<dt>Launchers</dt>
 						<dd class="stat-white">{matrix.stats.launchers}</dd>
-					</div>
-					<div class="mpc-stat-box">
-						<dt>Links</dt>
-						<dd class="stat-cyan">{matrix.stats.links}</dd>
 					</div>
 				</dl>
 			</div>
@@ -295,6 +291,10 @@
 	}
 
 	@media (max-width: 640px) {
+		.boots-stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.boot-report-cta {
 			margin-left: 0;
 			width: 100%;
