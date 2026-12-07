@@ -102,10 +102,12 @@
 
 	let readmeExpanded = $state(false);
 
-	// Reset readmeExpanded when navigating between entries
+	// Reset transient UI state when navigating between entries
 	$effect(() => {
 		mod.id;
 		readmeExpanded = false;
+		if (lightbox?.open) lightbox.close();
+		lightboxVideo = null;
 	});
 
 	const heroMedia = $derived.by(() => {
@@ -123,6 +125,9 @@
 	let lightbox = $state();
 	let lightboxSrc = $state(/** @type {string | null} */ (null));
 	let lightboxAlt = $state('');
+	let lightboxVideo = $state(/** @type {{ id: string, title: string } | null} */ (null));
+	/** @type {HTMLElement | null} */
+	let lightboxTrigger = null;
 
 	$effect(() => {
 		if (data.redirectTo && typeof window !== 'undefined') {
@@ -146,13 +151,32 @@
 
 	/** @param {string} src @param {string} alt */
 	function openLightbox(src, alt) {
+		lightboxTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+		lightboxVideo = null;
 		lightboxSrc = src;
 		lightboxAlt = alt;
 		lightbox?.showModal();
 	}
 
+	/** @param {{ id: string, title: string }} video @param {HTMLElement | null} [trigger] */
+	function openVideoLightbox(video, trigger = null) {
+		lightboxTrigger =
+			trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+		lightboxSrc = null;
+		lightboxAlt = video.title;
+		lightboxVideo = { id: video.id, title: video.title };
+		lightbox?.showModal();
+	}
+
 	function closeLightbox() {
+		lightboxVideo = null;
 		lightbox?.close();
+	}
+
+	function onLightboxClose() {
+		const target = lightboxTrigger;
+		lightboxTrigger = null;
+		if (target?.isConnected) target.focus();
 	}
 
 	/**
@@ -267,10 +291,7 @@
 					{onScreenImageLoad}
 					{openLightbox}
 				/>
-				<!-- Keyed by project so a reused page component never carries "playing" over to another project. -->
-				{#key mod.id}
-					<VideoGallery {mod} {videos} />
-				{/key}
+				<VideoGallery {videos} {openVideoLightbox} />
 				<AboutReadme
 					{mod}
 					{isLongReadme}
@@ -304,9 +325,11 @@
 	<EntryLightbox
 		bind:lightbox
 		bind:lightboxSrc
+		bind:lightboxVideo
 		{lightboxAlt}
 		{pixelatedUrls}
 		{closeLightbox}
+		{onLightboxClose}
 	/>
 {/if}
 

@@ -1,23 +1,9 @@
 <script>
 	/** @type {{
-	 *   mod: any,
-	 *   videos: Array<{ id: string, title: string }>
+	 *   videos: Array<{ id: string, title: string }>,
+	 *   openVideoLightbox: (video: { id: string, title: string }, trigger?: HTMLElement | null) => void
 	 * }} */
-	let { mod, videos } = $props();
-
-	/** Video IDs the reader has chosen to play. Nothing loads or autoplays before a click. */
-	/** @type {Record<string, boolean>} */
-	let playing = $state({});
-
-	/** @param {string} id */
-	function play(id) {
-		playing[id] = true;
-	}
-
-	/** Keep keyboard focus on the player once the thumbnail button is replaced. @param {HTMLIFrameElement} node */
-	function focusOnMount(node) {
-		node.focus();
-	}
+	let { videos, openVideoLightbox } = $props();
 </script>
 
 {#if videos.length}
@@ -29,37 +15,24 @@
 		<ul class="video-grid">
 			{#each videos as video (video.id)}
 				<li class="video-item">
-					{#if playing[video.id]}
-						<div class="bezel-screen video-frame video-player">
-							<iframe
-								use:focusOnMount
-								src="https://www.youtube-nocookie.com/embed/{video.id}?autoplay=1&rel=0"
-								title="{video.title} (YouTube video for {mod.name})"
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-								allowfullscreen
-								referrerpolicy="strict-origin-when-cross-origin"
-							></iframe>
-						</div>
-					{:else}
-						<button
-							type="button"
-							class="bezel-screen video-frame video-thumb-btn"
-							aria-label="Play video: {video.title}"
-							onclick={() => play(video.id)}
-						>
-							<img
-								class="screen-img"
-								src="https://i.ytimg.com/vi/{video.id}/hqdefault.jpg"
-								alt=""
-								loading="lazy"
-								decoding="async"
-								referrerpolicy="strict-origin-when-cross-origin"
-							/>
-							<span class="play-badge" aria-hidden="true">
-								<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
-							</span>
-						</button>
-					{/if}
+					<button
+						type="button"
+						class="bezel-screen video-frame video-thumb-btn"
+						aria-label="Play video: {video.title}"
+						onclick={(e) => openVideoLightbox(video, e.currentTarget)}
+					>
+						<img
+							class="screen-img"
+							src="https://i.ytimg.com/vi/{video.id}/hqdefault.jpg"
+							alt=""
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="strict-origin-when-cross-origin"
+						/>
+						<span class="play-badge" aria-hidden="true">
+							<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+						</span>
+					</button>
 				</li>
 			{/each}
 		</ul>
@@ -80,7 +53,6 @@
 		margin: 0;
 		padding: 0;
 		display: grid;
-		/* 216px column = 208px inside the bezel, above YouTube's 200×200 minimum player size. */
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 216px), 1fr));
 		gap: 0.85rem;
 	}
@@ -96,19 +68,6 @@
 		aspect-ratio: 16 / 9;
 		width: 100%;
 		margin: 0;
-	}
-
-.video-player {
-		min-width: 208px;
-		min-height: 208px;
-	}
-
-.video-frame iframe {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		border: 0;
 	}
 
 .video-thumb-btn {
