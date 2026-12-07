@@ -197,5 +197,46 @@
       }
     ],
     "checked_at": "2026-12-07T03:52:44.357Z"
+  },
+  "youtube:UCuJ9BbutHrMuYXZr_j-nDhw": {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuJ9BbutHrMuYXZr_j-nDhw",
+    "videos": [
+      {
+        "id": "2u5eSYKZqvY",
+        "title": "Melodee Mini Devlog: New way to install Melodee Sample + Small beat jam",
+        "published_at": "2026-11-29T16:25:01.000Z"
+      },
+      {
+        "id": "pdYVA4HvDCo",
+        "title": "Melodee 0.10.0 for the MPC Sample: Time Correct groove, Song loop and copy, hi-hat CC layers",
+        "published_at": "2026-11-28T07:13:58.000Z"
+      },
+      {
+        "id": "L-QcWD1LXXk",
+        "title": "Melodee 0.9.0 for the MPC Sample: mixer, track speed and direction, step sounds, slice reverse",
+        "published_at": "2026-11-27T08:46:34.000Z"
+      },
+      {
+        "id": "zISiNsuV8c4",
+        "title": "Melodee 0.7.0 for the MPC Sample: The Changelog",
+        "published_at": "2026-11-23T08:33:06.000Z"
+      },
+      {
+        "id": "CdP7m-A_a3k",
+        "title": "Melodee 0.2.0 for the MPC Sample: Chop, Freeze, CLAP and LV2, a web page and screen mirror",
+        "published_at": "2026-11-14T11:43:27.000Z"
+      },
+      {
+        "id": "yLSpQg37Xu4",
+        "title": "New MPC Sample app Melodee, little teaser! #synth #synthesizer #electronicmusic #music",
+        "published_at": "2026-11-13T15:31:45.000Z"
+      },
+      {
+        "id": "z-iufwscSiQ",
+        "title": "Melodee for the MPC Sample: 16-tracks & multisample kits, plug-ins and 4-track looper (Not a mod!)",
+        "published_at": "2026-11-12T14:24:10.000Z"
+      }
+    ],
+    "checked_at": "2026-12-07T04:44:02.691Z"
   }
 }
