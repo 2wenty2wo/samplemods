@@ -1,0 +1,18 @@
+name: Chuleta Beat
+description: >-
+  Interactive Spanish-language shortcut cheat sheet covering the Akai MPC Sample (stock firmware and
+  Melodee) alongside the SP-404MKII, Ableton Move, BOSS VE-22 and Sonicake Pocket Master.
+repo: sampledhead-dot/Chuleta-beat
+author: sampledhead-dot
+# Site: "atajos de la SP-404MKII, la MPC Sample, el Move, la BOSS VE-22 y el Sonicake Pocket Master en castellano."
+# Based on cntrvsy/sp404mk2cheatsheet (site footer credits sp404mk2cheatsheet by frstudios, MIT); not an existing catalog entry, so based_on is omitted.
+website: https://sampledhead-dot.github.io/Chuleta-beat/
+tags:
+  - shortcuts
+  - reference
+  - beginner
+install: none
+runs_on: [browser, docs]
+audience: [musician, curious]
+price: free
+source: open

@@ -1,0 +1,22 @@
+name: Z-Series FX
+description: >-
+  Two Zoom-style multi-effect plugins (Z-Rack and Z-FX-Nano) covering 450+ pedals, amps, cab IRs and
+  factory chains. Both run on the MPC Sample as Knob FX with three main knobs and three Shift
+  controls.
+repo: TeddyK76/Z-Series-FX-Open
+author: TeddyK76
+tags:
+  - vst
+  - effects
+  - multi-fx
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "Both run on the MPC Sample too, as Knob FX" — Knob FX needs 1.4.0+; maker names no exact build.
+runs_on: [device]
+audience: [musician]
+status: experimental # Releases z-rack-v4.7.0 & z-fx-nano-v1.5.0: "Tested offline (MPC Plugin Builder SDK host simulator and validator); not yet tested on hardware."
+price: free
+source: open # GPL-3.0-or-later licence.
+downloads:
+  - label: Download
+    url: https://github.com/TeddyK76/Z-Series-FX-Open/releases

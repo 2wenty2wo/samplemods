@@ -1,0 +1,17 @@
+name: music-dev-base (MPC Sample)
+description: >-
+  MPC Sample technical reference profile inside music-dev-base, summarizing custom OS projects,
+  plug-in hosting, project formats and licensing notes.
+repo: serebracode/music-dev-base
+author: serebracode
+# README.en.md: "This is a separate MPC Sample profile, not MPC One G2."
+website: https://github.com/serebracode/music-dev-base/blob/main/docs/devices/mpc-sample/README.en.md
+tags:
+  - reference
+  - development
+  - firmware
+install: none
+runs_on: [docs]
+audience: [developer, curious]
+price: free
+source: open

@@ -1,0 +1,21 @@
+name: Peacock Effects
+description: >-
+  Collection of eighteen Peacock audio effects (reverb, delay, tape, granular, modulation, filter,
+  distortion and texture) mapped to six Knob FX controls on the MPC Sample. Covers the effects only,
+  not the ten Peacock synths; build from source.
+repo: kandl/peacock
+author: kandl
+# README: "Every effect also runs on the MPC Sample, on its three knobs plus three more"
+website: https://github.com/kandl/peacock#in-every-plugin
+tags:
+  - vst
+  - effects
+  - multi-fx
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "MPC Sample: effects only, firmware 1.4.0 or later, with MIDI Config -> Dev Enhancements (Beta) -> Custom Plug-In Support turned on."
+runs_on: [device]
+audience: [musician]
+status: experimental # No published GitHub releases and no maker-recorded MPC Sample hardware test in README.
+price: free
+source: open # MIT licence.

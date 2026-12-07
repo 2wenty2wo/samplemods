@@ -31,6 +31,29 @@ export function formatFirmwareLines(lines) {
 }
 
 /**
+ * Format Quick Facts FIRMWARE primary + optional secondary build readout.
+ * When there is one effective line and `firmware` is just that line's generic
+ * shorthand (e.g. "1.4", "1.4+", "1.4.0", "1.4.0+", "1.4.x"), show it once as
+ * the primary readout instead of repeating "1.4" above "1.4.0+".
+ * @param {string[] | null | undefined} lines
+ * @param {string | null | undefined} firmware
+ * @returns {{ primary: string, detail: string }}
+ */
+export function formatQuickFactsFirmware(lines, firmware) {
+	const effective = effectiveFirmwareLines(lines);
+	const raw = (firmware ?? '').trim();
+	const summary = effective.join(' · ');
+	if (!summary) return { primary: raw, detail: '' };
+	if (effective.length === 1 && raw) {
+		const escaped = effective[0].replace('.', '\\.');
+		if (new RegExp(`^${escaped}(?:\\.0|\\.[xX])?\\+?$`).test(raw)) {
+			return { primary: raw, detail: '' };
+		}
+	}
+	return { primary: summary, detail: raw && raw !== summary ? raw : '' };
+}
+
+/**
  * Derive unified firmware metadata from effective lines.
  * @param {string[] | null | undefined} lines
  * @returns {{
