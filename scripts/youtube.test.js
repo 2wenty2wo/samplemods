@@ -106,6 +106,11 @@ assert.ok(!titleMatches('Gramp Selector', ['MP Selector']), 'no partial-word mat
 assert.ok(!titleMatches('DOOM sounds sample kit for the MPC', ['Doom ported', 'DOOM game on']), 'unrelated title is excluded');
 assert.ok(!titleMatches('anything', ['!!!']), 'a phrase with no letters or digits never matches');
 assert.ok(!titleMatches('', ['mp selector']));
+assert.ok(titleMatches('Desk: new PULSE demo', ['Pulse', 'Desk'], 'all'), 'all phrases may appear in any order');
+assert.ok(!titleMatches('Pulse workflow', ['Pulse', 'Desk'], 'all'), 'all matching rejects a missing word');
+assert.ok(!titleMatches('Pulse Desktops', ['Pulse', 'Desk'], 'all'), 'all matching keeps whole-word boundaries');
+assert.ok(titleMatches('Pulse workflow', ['Pulse', 'Desk']), 'omitted mode still accepts any phrase');
+assert.ok(!titleMatches('Anything', [], 'all'), 'empty rules never match');
 
 // ---- youtube_watch: decoding ----
 assert.equal(decodeXmlText('Tom &amp; Jerry&#39;s &quot;MPC&quot; &lt;3 &#x1F3B5;'), 'Tom & Jerry\'s "MPC" <3 \u{1F3B5}');
@@ -136,6 +141,13 @@ watchThrows({ channel: CHANNEL }, /keywords must list at least one/);
 watchThrows({ channel: CHANNEL, keywords: [] }, /keywords must list at least one/);
 watchThrows({ channel: CHANNEL, keywords: ['ok', '  !! '] }, /keywords\[1\] must contain a letter or number/);
 watchThrows({ channel: CHANNEL, keywords: [42] }, /keywords\[0\] must contain a letter or number/);
+assert.deepEqual(
+	normalizeYoutubeWatch({ channel: CHANNEL, keywords: ['Pulse', 'Desk'], match: 'all' }, 'x'),
+	{ channel: CHANNEL, keywords: ['Pulse', 'Desk'], match: 'all' }
+);
+for (const match of ['any', 'ALL', 'some', '', null, false]) {
+	watchThrows({ channel: CHANNEL, keywords: ['Pulse'], match }, /match must be "all" when provided/);
+}
 
 // ---- youtube_watch: cache → matches → merge ----
 const cache = {

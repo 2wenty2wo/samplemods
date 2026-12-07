@@ -203,8 +203,9 @@ properties:
       - keywords
     description: >-
       Adds this project's matching YouTube uploads to its Videos section automatically. The
-      scheduled watch job reads the channel's public feed; titles containing any keyword phrase
-      (whole words, ignoring case and punctuation) are appended after the manual `videos`.
+      scheduled watch job reads the channel's public feed. Titles match any keyword phrase by
+      default, or every phrase with match: all (whole words, ignoring case and punctuation).
+      Matches and manual videos share newest-first order by cached publication date.
     properties:
       channel:
         type: string
@@ -217,11 +218,16 @@ properties:
         items:
           type: string
           minLength: 1
+      match:
+        type: string
+        enum: [all]
+        description: Require every keyword phrase in any order; omit to match any phrase
   videos:
     type: array
     minItems: 1
     description: >-
-      Optional YouTube selections shown under Screenshots, in the order listed. Each needs a
+      Optional YouTube selections shown under Screenshots, newest first when dates are known.
+      Undated selections follow in listed order. Each needs a
       title and a YouTube link (watch, youtu.be, shorts or embed) or the 11-character video ID.
       The same video cannot be listed twice.
     items:

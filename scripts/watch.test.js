@@ -641,7 +641,7 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 				{ id: v3.id, title: 'Now unrelated', published_at: '2026-12-02T00:00:00.000Z' },
 				{ id: v4.id, title: 'Unrelated upload', published_at: '2026-12-07T01:00:00.000Z' }
 			],
-			['doom']
+			[{ keywords: ['doom'] }]
 		),
 		[
 			{ id: v2.id, title: 'Doom two', published_at: '2026-12-03T01:00:00.000Z' },
@@ -650,7 +650,39 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 		]
 	);
 
-	const rule = (id, channel = CH_A, keywords = ['MP Selector']) => ({ id, section: 'tools', record: { name: id, youtube_watch: { channel, keywords } } });
+	// Rules stay separate per project: "any" needs one phrase, "all" needs every one of its own, and
+	// phrases are never pooled across projects ("Pulse" alone must not pass because another rule has it).
+	{
+		const rules = [{ keywords: ['Cloud Desk'] }, { keywords: ['Pulse', 'Ported'], match: 'all' }];
+		const pub = (day) => `2026-12-${day}T00:00:00.000Z`;
+		assert.deepEqual(
+			mergeYoutubeVideos(
+				{ videos: [
+					{ id: 'hhhhhhhhhh1', title: 'Pulse ported long ago', published_at: pub('01') },
+					{ id: 'hhhhhhhhhh2', title: 'Only Pulse long ago', published_at: pub('02') },
+					{ id: 'hhhhhhhhhh3', title: 'Cloud Desk long ago', published_at: pub('03') },
+					{ id: 'hhhhhhhhhh4', title: 'Pulse ported but retitled', published_at: pub('04') }
+				] },
+				[
+					{ id: 'ffffffffff1', title: 'Cloud Desk news', published_at: pub('11') },
+					{ id: 'ffffffffff2', title: 'PULSE, finally ported!', published_at: pub('12') },
+					{ id: 'ffffffffff3', title: 'Pulse gameplay only', published_at: pub('13') },
+					{ id: 'ffffffffff4', title: 'Ported to somewhere else', published_at: pub('14') },
+					{ id: 'hhhhhhhhhh4', title: 'Pulse retitled', published_at: pub('04') }
+				],
+				rules
+			).map((video) => video.id),
+			['ffffffffff2', 'ffffffffff1', 'hhhhhhhhhh3', 'hhhhhhhhhh1'],
+			'an all rule needs every phrase; aged-out matches of either rule stay; one phrase of an all rule and a retitled video do not pass'
+		);
+		assert.deepEqual(
+			mergeYoutubeVideos(null, [{ id: 'ffffffffff3', title: 'Pulse gameplay only', published_at: pub('13') }], rules),
+			[],
+			'phrases of an all rule are not pooled into the any rule'
+		);
+	}
+
+	const rule = (id, channel = CH_A, keywords = ['MP Selector'], match) => ({ id, section: 'tools', record: { name: id, youtube_watch: { channel, keywords, ...(match ? { match } : {}) } } });
 	const entries = [
 		rule('shares-a-1'),
 		rule('shares-a-2', CH_A, ['Doom ported']),
@@ -736,7 +768,39 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 		await runWatch({ entries: [rule('only')], statePath: ytState, fetchImpl: ytFetch(), token: null, repository: null, now: () => 'Y6' });
 		assert.deepEqual(JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`].videos.map((v) => v.id), ['aaaaaaaaaa1']);
 
+		const before0 = fs.readFileSync(ytState, 'utf8');
+		// Mixed any/all rules on one channel: one fetch, a title is cached when ANY rule passes.
+		const w = (n, title, day) => ({ id: `mmmmmmmmmm${n}`, title, published: `2026-12-${day}T01:00:00+00:00` });
+		const w1 = w(1, 'Cloud Desk news', '01');
+		const w2 = w(2, 'Pulse ported demo', '02');
+		const w3 = w(3, 'Pulse gameplay only', '03');
+		const w4 = w(4, 'Ported to somewhere else', '04');
+		const w5 = w(5, 'PULSE, finally ported!', '05');
+		const mixed = [rule('any-project', CH_A, ['Cloud Desk']), rule('all-project', CH_A, ['Pulse', 'Ported'], 'all')];
+		const cachedIds = () => JSON.parse(fs.readFileSync(ytState, 'utf8'))[`youtube:${CH_A}`]?.videos.map((v) => v.id);
+		fs.writeFileSync(ytState, serializeState({}));
+		fetched.length = 0;
+		await runWatch({ entries: mixed, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([w1, w2, w3, w4, w5]) }), token: null, repository: null, now: () => 'M1' });
+		assert.deepEqual(fetched, [feedUrl(CH_A)], 'still one fetch for the channel');
+		assert.deepEqual(cachedIds(), [w5.id, w2.id, w1.id], 'any-rule and all-rule matches are cached; one phrase of the all rule is not enough');
+		const mixedBytes = fs.readFileSync(ytState, 'utf8');
+
+		// Matches that aged out of the feed window are kept while a rule still passes them; unrelated uploads change nothing.
+		await runWatch({ entries: mixed, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([w3, w4]) }), token: null, repository: null, now: () => 'M2' });
+		assert.equal(fs.readFileSync(ytState, 'utf8'), mixedBytes, 'an unchanged cache is not rewritten');
+
+		// Dropping the all rule drops its historical matches, but the any rule's stay.
+		await runWatch({ entries: [mixed[0]], statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([w3, w4]) }), token: null, repository: null, now: () => 'M3' });
+		assert.deepEqual(cachedIds(), [w1.id], 'history no longer matched by any remaining rule is dropped');
+
+		// An all rule alone keeps its own aged-out matches and ignores the any rule's.
+		fs.writeFileSync(ytState, serializeState({}));
+		await runWatch({ entries: mixed, statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([w1, w2, w5]) }), token: null, repository: null, now: () => 'M4' });
+		await runWatch({ entries: [mixed[1]], statePath: ytState, fetchImpl: ytFetch({ [feedUrl(CH_A)]: ytFeed([w3]) }), token: null, repository: null, now: () => 'M5' });
+		assert.deepEqual(cachedIds(), [w5.id, w2.id], 'an all-only channel keeps its aged-out matches and drops the any rule\'s');
+
 		// No youtube_watch rules anywhere: nothing is fetched and state is left alone.
+		fs.writeFileSync(ytState, before0);
 		fetched.length = 0;
 		const before = fs.readFileSync(ytState, 'utf8');
 		await runWatch({ entries: [entries[4]], statePath: ytState, fetchImpl: ytFetch(), token: null, repository: null, now: () => 'Y7' });
