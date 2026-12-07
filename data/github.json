@@ -383,6 +383,45 @@
     ],
     "archived": false
   },
+  "GreasyCratez/DualBank": {
+    "full_name": "GreasyCratez/DualBank",
+    "database_id": 1484993054,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-06T23:27:36Z",
+    "last_commit_at": "2026-12-06T23:27:34Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Dual analog-style filter bank for Akai MPC standalone, with a sidechain send companion. VST2, MPC OS 3.10.1+.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "dualbank-sc-send-v0.1.2",
+      "published_at": "2026-12-05T18:36:08Z"
+    },
+    "releases": [
+      {
+        "tag": "dualbank-sc-send-v0.1.2",
+        "name": "DualBank SC Send 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-05T18:36:08Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-sc-send-v0.1.2",
+        "body": "DualBank SC Send 0.1.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      },
+      {
+        "tag": "dualbank-2-v0.3.1",
+        "name": "DualBank 2 0.3.1",
+        "prerelease": false,
+        "published_at": "2026-12-05T18:36:00Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.1",
+        "body": "DualBank 2 0.3.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/FoundAndLost": {
     "full_name": "GreasyCratez/FoundAndLost",
     "database_id": 1484997472,
@@ -3199,10 +3238,10 @@
     "database_id": 1481550216,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-06T20:27:38Z",
+    "pushed_at": "2026-12-06T23:51:06Z",
     "last_commit_at": "2026-12-06T20:21:04Z",
     "contributors": 2,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "Apache-2.0",
     "description": "MPC Guitar OSS Pedal Plugin",
     "default_branch": "main",
@@ -3471,7 +3510,7 @@
   "keremimo/melodee-module-sdk": {
     "full_name": "keremimo/melodee-module-sdk",
     "database_id": 1469153231,
-    "stars": 3,
+    "stars": 4,
     "forks": 0,
     "pushed_at": "2026-11-27T09:50:35Z",
     "last_commit_at": "2026-11-27T06:23:06Z",
@@ -3532,7 +3571,7 @@
     "pushed_at": "2026-12-06T12:24:44Z",
     "last_commit_at": "2026-12-06T12:23:37Z",
     "contributors": 6,
-    "open_issues": 30,
+    "open_issues": 33,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -4082,7 +4121,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 41,
+    "stars": 42,
     "forks": 2,
     "pushed_at": "2026-12-06T21:58:54Z",
     "last_commit_at": "2026-12-06T21:58:52Z",
