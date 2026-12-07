@@ -2288,5 +2288,19 @@
       "repo": "kandl/peacock",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), built from public source commit aae61da05a799bd7bae443ac48d50a5a5dde1ef5 using the upstream ARM64 build process."
     }
+  ],
+  "multitrack": [
+    {
+      "file": "screenshots/01-parameters.webp",
+      "source": "https://github.com/ballantine70/multitrack/tree/bcf104ae17171cf7fabc0ec2bffed0b2e5e55917",
+      "repo": "ballantine70/multitrack",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12), using the hdslaveOS 5853b9a CLAP host and Multi-Trak built from public source commit bcf104ae17171cf7fabc0ec2bffed0b2e5e55917. UI capture with null audio output; audio behavior not tested."
+    },
+    {
+      "file": "screenshots/02-programme-chorus.webp",
+      "source": "https://github.com/ballantine70/multitrack/tree/bcf104ae17171cf7fabc0ec2bffed0b2e5e55917",
+      "repo": "ballantine70/multitrack",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12), using the hdslaveOS 5853b9a CLAP host and Multi-Trak built from public source commit bcf104ae17171cf7fabc0ec2bffed0b2e5e55917. UI capture with null audio output; audio behavior not tested."
+    }
   ]
 }
