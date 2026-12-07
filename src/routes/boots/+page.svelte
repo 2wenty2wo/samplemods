@@ -127,28 +127,41 @@
 
 <SeoHead {title} {description} url={absoluteUrl('/boots/', base)} image={defaultShareImage(base)} />
 
-<section class="mpc-hero-band" aria-label="Launcher compatibility overview">
+<section class="mpc-hero-band boots-hero-band" aria-label="Launcher compatibility overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
 			<a href="{base}/">← All projects</a>
 		</div>
-		<div class="mpc-hero-screen">
-			<div class="mpc-hero-top">
+		<div class="mpc-hero-screen boots-hero-screen">
+			<div class="boots-accent-stripe" aria-hidden="true"></div>
+			<div class="boots-hero-layout">
 				<div class="hero-copy">
 					<p class="mpc-hero-kicker">LAUNCHER COMPATIBILITY</p>
 					<h1 class="mpc-hero-title">What boots what</h1>
 					<p class="mpc-hero-lead">{description}</p>
+					<dl class="mpc-hero-stats boots-stats" aria-label="Matrix totals">
+						<div class="mpc-stat-box">
+							<dt>Projects</dt>
+							<dd class="stat-amber">{matrix.stats.entries}</dd>
+						</div>
+						<div class="mpc-stat-box">
+							<dt>Launchers</dt>
+							<dd class="stat-white">{matrix.stats.launchers}</dd>
+						</div>
+					</dl>
 				</div>
-				<dl class="mpc-hero-stats boots-stats" aria-label="Matrix totals">
-					<div class="mpc-stat-box">
-						<dt>Projects</dt>
-						<dd class="stat-amber">{matrix.stats.entries}</dd>
-					</div>
-					<div class="mpc-stat-box">
-						<dt>Launchers</dt>
-						<dd class="stat-white">{matrix.stats.launchers}</dd>
-					</div>
-				</dl>
+
+				<div class="boots-mascot-slot" aria-hidden="true">
+					<img
+						class="boots-mascot-img"
+						src="{base}/mascots/sdcard.svg"
+						alt=""
+						width="1476"
+						height="885"
+						aria-hidden="true"
+						decoding="async"
+					/>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -267,9 +280,91 @@
 </div>
 
 <style>
+	.boots-hero-band {
+		position: relative;
+		z-index: 2;
+		padding-bottom: 1.85rem;
+		margin-bottom: 1.85rem;
+		overflow-x: clip;
+	}
+
+	.boots-hero-screen {
+		position: relative;
+		overflow: visible;
+		padding: 1.45rem 1.55rem;
+	}
+
+	.boots-accent-stripe {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: 245px;
+		background: var(--mpc-btn-orange);
+		border-left: 4px solid #090a0d;
+		border-radius: 0 7px 7px 0;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.boots-hero-layout {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 330px;
+		align-items: center;
+		gap: 1.25rem 2rem;
+	}
+
 	.hero-copy {
-		flex: 1 1 16rem;
 		min-width: 0;
+		display: grid;
+		gap: 0.2rem;
+		justify-items: start;
+	}
+
+	.boots-stats {
+		margin-top: 0.7rem;
+	}
+
+	.boots-mascot-slot {
+		position: relative;
+		height: 170px;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.boots-mascot-img {
+		position: absolute;
+		right: -28px;
+		top: -44px;
+		height: 256px;
+		width: auto;
+		max-width: none;
+		display: block;
+		filter:
+			drop-shadow(3px 0 0 #f6f4f0)
+			drop-shadow(-3px 0 0 #f6f4f0)
+			drop-shadow(0 3px 0 #f6f4f0)
+			drop-shadow(0 -3px 0 #f6f4f0)
+			drop-shadow(8px 8px 0 #090a0d);
+	}
+
+	@media (max-width: 960px) {
+		.boots-accent-stripe {
+			width: 200px;
+		}
+
+		.boots-hero-layout {
+			grid-template-columns: minmax(0, 1fr) 260px;
+			gap: 1rem 1.4rem;
+		}
+
+		.boots-mascot-img {
+			right: -14px;
+			top: -22px;
+			height: 194px;
+		}
 	}
 
 	.boots-wrap {
@@ -299,6 +394,48 @@
 	}
 
 	@media (max-width: 640px) {
+		.boots-hero-band {
+			padding-bottom: 1.15rem;
+			margin-bottom: 1.15rem;
+		}
+
+		.boots-hero-screen {
+			padding: 0.95rem 1rem;
+		}
+
+		.boots-accent-stripe {
+			width: 112px;
+			bottom: auto;
+			height: 76px;
+			border-radius: 0 7px 0 6px;
+			border-bottom: 3px solid #090a0d;
+		}
+
+		.boots-hero-layout {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.boots-mascot-slot {
+			position: absolute;
+			top: -18px;
+			right: -4px;
+			width: 122px;
+			height: 82px;
+		}
+
+		.boots-mascot-img {
+			right: -2px;
+			top: -4px;
+			height: 78px;
+			filter:
+				drop-shadow(2px 0 0 #f6f4f0)
+				drop-shadow(-2px 0 0 #f6f4f0)
+				drop-shadow(0 2px 0 #f6f4f0)
+				drop-shadow(0 -2px 0 #f6f4f0)
+				drop-shadow(4px 4px 0 #090a0d);
+		}
+
 		.boots-stats {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
