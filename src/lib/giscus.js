@@ -7,9 +7,9 @@ import { SITE_ORIGIN } from './site.js';
  */
 export const GISCUS = {
 	repo: '2wenty2wo/samplemods',
-	repoId: '',
-	category: 'Comments',
-	categoryId: '',
+	repoId: 'R_kgDOVuHMpg',
+	category: 'Announcements',
+	categoryId: 'DIC_kwDOVuHMps4DM3jP',
 	mapping: 'pathname',
 	strict: '0',
 	reactionsEnabled: '1',
