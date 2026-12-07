@@ -12,13 +12,14 @@
 
 	let { data } = $props();
 	let query = $state('');
-	/** @type {'projects' | 'stars' | 'releases'} */
+	/** @type {'projects' | 'stars' | 'releases' | 'name'} */
 	let sortBy = $state('projects');
 
 	const sortOptions = [
 		{ value: 'projects', label: 'Projects', lit: 'var(--mpc-btn-orange)' },
 		{ value: 'stars', label: 'Stars', lit: 'var(--mpc-screen-magenta)' },
-		{ value: 'releases', label: 'Releases', lit: 'var(--mpc-screen-cyan)' }
+		{ value: 'releases', label: 'Releases', lit: 'var(--mpc-screen-cyan)' },
+		{ value: 'name', label: 'Name', lit: 'var(--mpc-screen-yellow)' }
 	];
 
 	const totalProjects = $derived(data.makers.reduce((sum, maker) => sum + maker.entry_count, 0));
@@ -27,6 +28,7 @@
 	 *  @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} b */
 	function compareMakers(a, b) {
 		let primary = 0;
+		if (sortBy === 'name') return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
 		if (sortBy === 'stars') primary = (b.stars ?? 0) - (a.stars ?? 0);
 		else if (sortBy === 'releases') primary = (b.release_count ?? 0) - (a.release_count ?? 0);
 		else primary = b.entry_count - a.entry_count;
@@ -66,7 +68,7 @@
 						The people and teams behind the catalog.
 					</p>
 				</div>
-				<dl class="mpc-hero-stats" aria-label="Maker directory statistics">
+				<dl class="mpc-hero-stats makers-stats" aria-label="Maker directory statistics">
 					<div class="mpc-stat-box">
 						<dt>MAKERS</dt>
 						<dd class="stat-amber">{data.makers.length}</dd>
@@ -467,6 +469,10 @@
 	}
 
 	@media (max-width: 640px) {
+		.makers-stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.search-wrap {
 			max-width: none;
 		}
