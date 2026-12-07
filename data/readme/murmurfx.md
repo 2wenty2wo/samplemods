@@ -101,8 +101,10 @@ the copies identical.
 ## Contact
 
 Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
-Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
-[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:
+[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:
+[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf),
+or post it in #show-and-tell on [Discord](https://greasy.wtf/discord).
 All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Licence
@@ -115,6 +117,7 @@ All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Changes
 
+- 0.3.2 (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (cause: Level is a square law, so the default 80 % was -3.9 dB; default is now 100 %, 0 dB).
 - 0.3.1: the ribbon under the strip and the Steer / Bow switch are gone (they did not work on the MPC). Their
   parameters stay, hidden, not automatable and ignored, so saved projects load; a project saved in Bow mode plays
   normally. The strip and the cloud pad are taller. Programs: Bow Scratch > Scratch, Ribbon Pitch > Strip Pitch (the

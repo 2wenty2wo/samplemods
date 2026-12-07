@@ -141,8 +141,10 @@ Then run `python tools/build_all.py` (Python with Pillow).
 ## Contact
 
 Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
-Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
-[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:
+[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:
+[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf),
+or post it in #show-and-tell on [Discord](https://greasy.wtf/discord).
 All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Licence
@@ -152,4 +154,6 @@ License, [tools/fonts/](tools/fonts/)). Built with the Akai MPC Plugin SDK.
 
 ## Changes
 
+* **0.1.2** (2026-12-06): Soup fix. The resynthesis half of Soup played 12 fixed pitches, so from about MODIFY 15 up every key sounded the same chord. Each band's oscillator now follows the pitch it hears, so Soup plays the notes you play. Level unchanged (within 0.3 dB); Soup costs about 0.5 % more CPU.
+* **0.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (mix law: dry and wet both unity at noon MIX, so default Volume is now 46 instead of 64; with DRY GLUE the Volume knob now also trims the glued output, so Stereo Crusher can be levelled; Volume 64 is unchanged there). Programs Synth Broth, Grumpy Pad, Relay Pile-Up, Bent: Bad Wiring and Stereo Crusher carry their own Volume. Bent: Feedback Fever is a howl program and exempt.
 * **0.1.0** First release.

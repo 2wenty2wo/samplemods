@@ -359,6 +359,8 @@ To snap existing notes to the grid, select them and press **SHIFT + Pad 14**. Pr
 
 
 ### Pan selected notes
+![The Piano Roll Pan tool shows the selected notes and their pan value.](manual-images/grid-note-pan.png)
+
 
 Select the notes in Piano Roll or Drum Grid, then use SHIFT + K1 to choose **Pan**. Turn K1 to set an absolute pan or turn the wheel to adjust the selected notes relative to their current positions. The grid shows the selected pan or **Mixed**. For a value you can confirm before applying, press B1 to open the pan dialog, then use B3 to apply or B1 to cancel. The note offset works with the pad and mixer pan settings. New notes can be as short as 1/128. When you open Piano Roll, it jumps to the earliest bar with notes and centers on the pitch range with the most notes in that bar.
 
@@ -405,20 +407,26 @@ Select a sound pad, then press SHIFT + 16 LEVELS to enter the performance page. 
 In Scales, K1 sets the key, K2 selects the scale, and K3 shifts the octave. Turn the wheel to step through scales or hold SHIFT and turn it to step through keys. Pad 1 plays the root.
 
 ### Note Repeat and triplets
+![With triplet Note Repeat active, the Main screen labels B1–B3 with triplet divisions.](manual-images/note-repeat-triplets.png)
+
 Tap NOTE REPEAT to latch it. Tap again to turn it off. Hold NOTE REPEAT for momentary use. With Note Repeat active, hold a pad to repeat it. Rolls follow the transport and swing during playback. When recording, individual hits land on the repeat subdivision.
 
 Press SHIFT + NOTE REPEAT to turn on triplet timing at the corresponding rate. B1–B3 select the displayed rates. Turn the wheel to cycle through straight and triplet rates from 1/8 to 1/64. A T next to the rate marks a triplet.
 
 ### Ratchet with Note Repeat
+![The Ratchet screen shows the selected triplet division and the number of hits assigned to each pad.](manual-images/ratchet.png)
+
 In 16 Levels, cycle to Ratchet and enable Note Repeat. With the transport running, Pad 1 uses the selected repeat rate. Higher pads add faster subdivisions. A pad pressed mid-beat joins the shared grid, and rolls follow swing. Release the pad to stop adding hits. Recorded hits keep the same timing.
 
 ### Arpeggiator
+![The Arpeggiator shows its root, scale, octave, and selected triplet division.](manual-images/arpeggiator.png)
+
 Press SHIFT + 16 LEVELS until **Arpeggiator** appears. Hold several pads to cycle through their scale notes from low to high. K1 sets the root, K2 selects the scale, and K3 sets the octave. Turn the wheel to choose a straight or triplet rate.
 
 Start playback to follow the transport and swing. Arm sequence recording to capture each arpeggio note on the grid. Release the pads to stop adding notes.
 
 ### Instrument browser
-![The instrument browser lists the built-in synths. Presets and parameters are inside each instrument.](manual-images/instruments.png)
+![The Instruments browser shows Sample Kit, Triad-3, and Phase FM, with descriptions and the controls for loading a selection.](manual-images/instrument-browser.png)
 
 ### Play and set instrument output
 Instrument pads follow the key, scale and octave from 16 Levels > Scales even when that screen is closed. At the default octave, Pad 1 plays the root near middle C. Recording captures the notes you play, so changing the live key or scale afterwards leaves those notes in place.
@@ -1260,6 +1268,8 @@ Hold LOOP for about a second to open the Looper. Before the first take, use K2 t
 Cue the Arranger cursor where you want the loop to begin. In the Looper, press SHIFT + B2 until **ARRANGER ON** appears, then press SAMPLE REC. The backing and the take start together after the count-in if it is enabled. The take keeps its original Arranger start position for export.
 
 ### Resample and overdub instruments
+![The Looper is ready to record the active instrument while monitoring the Arranger.](manual-images/looper.png)
+
 With an instrument selected, turn K3 to **RESAMPLE ACTIVE INSTRUMENT** before recording. Play the pads and press SAMPLE REC to start the take. The Looper captures the instrument you play before its mixer inserts. The Looper input rack can print effects into the take.
 
 When the take finishes, press B1 to leave the Looper and select another instrument. Hold LOOP to return, then press SAMPLE REC to queue an overdub for the next loop boundary. K1 enables automatic overdub. SHIFT + Minus undoes the last overdub.

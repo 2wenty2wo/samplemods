@@ -97,8 +97,10 @@ The release steps are in [docs/RELEASING.md](docs/RELEASING.md).
 ## Contact
 
 Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
-Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
-[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:
+[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:
+[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf),
+or post it in #show-and-tell on [Discord](https://greasy.wtf/discord).
 All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Licence
@@ -113,6 +115,7 @@ both under the SIL Open Font License 1.1. The skin is drawn from code by `tools/
 
 ## Changes
 
+- **1.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (the clipper output is a fixed height, so default Volume is now -7.5 dB and the programs carry their own Volume).
 - **1.1.0** New skin in the GreasyCratez pedal format: the pedal drawn upright (DISTORTION, FILTER, VOLUME across the
   top, the TIGHT / MIX / SUB BLEND mods under them, the footswitch at the bottom) beside the board inside it (diode
   socket, chip socket, GATE and BATTERY trimmers). Q-Links in vertical columns. Parameters, programs and saved

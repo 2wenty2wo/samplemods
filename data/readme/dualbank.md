@@ -114,8 +114,10 @@ Pillow). Release steps: [docs/RELEASING.md](docs/RELEASING.md).
 ## Contact
 
 Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
-Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
-[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:
+[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:
+[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf),
+or post it in #show-and-tell on [Discord](https://greasy.wtf/discord).
 All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Licence and credits
@@ -130,6 +132,7 @@ Built with Akai's MPC Plugin SDK.
 | Version | Date | Change |
 |---|---|---|
 | 0.3.1 (SC Send 0.1.2) | 2026-12-05 | Knobs drawn in the shape and colours of the hardware. Screen only. |
+| 0.3.2 | 2026-12-06 | Level-matched: switching it on no longer jumps in volume against the dry signal (Volume set in the loud programs; Funk Follower also had Corr 2 -5 cutting it by ~15 dB, now 0 with Sens up) |
 | 0.3.0 (SC Send 0.1.1) | 2026-12-05 | New rack-panel skin (4 function keys). MPC Sample Knob FX mapping. |
 | 0.2.0 | 2026-12-04 | BENT page: 8 parameters and 6 programs added at the end. |
 | 0.1.0 | 2026-11-19 | First version. |

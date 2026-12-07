@@ -100,8 +100,9 @@ From [tested.json](tested.json):
 | Version | Device | MPC OS | Date |
 |---|---|---|---|
 | 0.1.1 | MPC Key 61 | 3.10.1.12 | 2026-12-05 |
+| 0.1.2 | MPC Key 61 | 3.10.1.12 | 2026-12-06 |
 
-The release files contain the same plugin files as the tested 0.1.1 build.
+The release files contain the same plugin files as the tested 0.1.2 build.
 
 ## Build from source
 
@@ -113,8 +114,10 @@ The release steps are in [docs/RELEASING.md](docs/RELEASING.md).
 ## Contact
 
 Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
-Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
-[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:
+[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:
+[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf),
+or post it in #show-and-tell on [Discord](https://greasy.wtf/discord).
 All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Licence
@@ -129,5 +132,9 @@ MIT, Copyright (c) 2026 GreasyCratez ([LICENSE](LICENSE)).
 
 ## Changes
 
+* **0.1.3 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (Frozen Nave Level -6 dB, Spring Into Black -3 dB). Bent: Howler is exempt (built to howl).
+* **0.1.2** Fix: in SHIM, a sound left running (most clearly at -1 oct with ~500 ms slices) could slowly build into
+  loud feedback on the left channel. DC was piling up in the loop's regeneration; it is now blocked, and a safety
+  governor backs the regeneration off if the loop ever runs near full scale. SHIM otherwise sounds as before.
 * **0.1.1** The PEDAL page Q-Links are now four columns, one for each strip of the pedal.
 * **0.1.0** First version.
