@@ -434,7 +434,7 @@
 	}
 
 	.release-entry-link:hover {
-		color: var(--mpc-accent-red);
+		color: var(--mpc-link);
 		text-decoration: underline;
 	}
 
@@ -458,7 +458,7 @@
 		font-family: var(--font-mono);
 		font-size: 0.74rem;
 		font-weight: 700;
-		color: var(--mpc-accent-red);
+		color: var(--mpc-link);
 		white-space: nowrap;
 	}
 

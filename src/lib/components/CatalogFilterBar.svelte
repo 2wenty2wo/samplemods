@@ -238,7 +238,6 @@
 		<div class="deck-field fw-field">
 			<div class="fw-head">
 				<span class="silk-label">FIRMWARE</span>
-				<span class="fw-hint">Projects can support both</span>
 			</div>
 			<RockerSwitch
 				ariaLabel="Firmware"

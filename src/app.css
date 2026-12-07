@@ -20,6 +20,7 @@
 	/* Hardware Button & Screen Accents */
 	--mpc-wordmark-red: #e6243c;
 	--mpc-accent-red: #a6192e;
+	--mpc-link: #00699a; /* light boxes; dark screens use --mpc-screen-cyan (#38b6e8) */
 	--mpc-btn-orange: #ff8a1e;
 	--mpc-btn-blue: #008cc1;
 	--mpc-btn-blue-light: #1da1db;
@@ -133,7 +134,7 @@ body {
 }
 
 a {
-	color: var(--mpc-accent-red);
+	color: var(--mpc-link);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.16em;
 }
@@ -1068,7 +1069,7 @@ input[type='search']::-webkit-search-cancel-button {
 
 .hw-band-sub a {
 	font-weight: 700;
-	color: var(--mpc-accent-red);
+	color: var(--mpc-link);
 }
 
 .hw-band-chip {

@@ -143,7 +143,7 @@ import { hostnameOf } from '$lib/categories.js';
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
 		font-weight: 700;
-		color: var(--mpc-accent-red);
+		color: var(--mpc-link);
 	}
 
 .release-summary {

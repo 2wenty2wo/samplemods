@@ -80,7 +80,7 @@
 	}
 
 	.comments-hint a:hover {
-		color: var(--mpc-accent-red);
+		color: var(--mpc-link);
 	}
 
 	.giscus-mount {
