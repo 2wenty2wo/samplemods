@@ -79,7 +79,11 @@ audience: [musician]
 		<div class="hero-crumb">
 			<a href="{base}/">← All projects</a>
 		</div>
-		<div class="mpc-hero-screen">
+		<div class="mpc-hero-screen submit-screen">
+			<div class="submit-rays" aria-hidden="true"></div>
+			<div class="submit-mascot-slot" aria-hidden="true">
+				<img class="submit-mascot-img" src="{base}/mascots/submit.svg" alt="" width="1428" height="1081" />
+			</div>
 			<p class="mpc-hero-kicker">CONTRIBUTING GUIDE</p>
 			<h1 class="mpc-hero-title">Add or update a project</h1>
 			<p class="mpc-hero-lead">
@@ -278,6 +282,74 @@ audience: [musician]
 </div>
 
 <style>
+	/* Same hero style as home/404: rays from the mascot, paper plane breaking out of the top. */
+	.submit-screen {
+		position: relative;
+		padding-right: 330px;
+	}
+
+	.submit-screen > :not(.submit-rays, .submit-mascot-slot) {
+		position: relative;
+		z-index: 2;
+	}
+
+	.submit-rays {
+		position: absolute;
+		inset: 0;
+		background: repeating-conic-gradient(from 0deg at calc(100% - 170px) 60%, #000 0deg 8deg, #17191f 8deg 16deg);
+		border-radius: 7px;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.submit-mascot-slot {
+		position: absolute;
+		z-index: 1;
+		right: 20px;
+		top: -58px;
+		bottom: 0;
+		width: 300px;
+		pointer-events: none;
+	}
+
+	.submit-mascot-img {
+		position: absolute;
+		right: 0;
+		bottom: 8px;
+		height: 210px;
+		width: auto;
+		max-width: none;
+		filter: drop-shadow(1.5px 0 0 #f6f4f0) drop-shadow(-1.5px 0 0 #f6f4f0) drop-shadow(0 1.5px 0 #f6f4f0)
+			drop-shadow(0 -1.5px 0 #f6f4f0) drop-shadow(10px 10px 0 #090a0d);
+	}
+
+	@media (max-width: 640px) {
+		.submit-screen {
+			padding-right: 150px;
+		}
+
+		.submit-rays {
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 78px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+		}
+
+		/* Phones: sit him inside the box, vertically centred. */
+		.submit-mascot-slot {
+			right: 8px;
+			top: 0;
+			width: 140px;
+		}
+
+		.submit-mascot-img {
+			top: 50%;
+			bottom: auto;
+			transform: translateY(-50%);
+			height: auto;
+			width: 140px;
+			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
+				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
+		}
+	}
+
 	.info-grid {
 		display: grid;
 		gap: 1.25rem;
