@@ -104,9 +104,9 @@
 
 	.hero-mascot-img {
 		position: absolute;
-		right: -24px;
-		top: -74px;
-		height: 334px;
+		right: 20px;
+		top: -30px;
+		height: 236px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -129,9 +129,9 @@
 		}
 
 		.hero-mascot-img {
-			right: -16px;
-			top: -66px;
-			height: 300px;
+			right: 12px;
+			top: -26px;
+			height: 208px;
 		}
 	}
 
@@ -178,9 +178,9 @@
 		}
 
 		.hero-mascot-img {
-			right: -6px;
-			top: -12px;
-			height: 146px;
+			right: 0px;
+			top: -4px;
+			height: 124px;
 			filter:
 				drop-shadow(2px 0 0 #f6f4f0)
 				drop-shadow(-2px 0 0 #f6f4f0)
