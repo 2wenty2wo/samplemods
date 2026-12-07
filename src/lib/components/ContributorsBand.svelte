@@ -19,6 +19,7 @@
 </script>
 
 <section class="hw-band contributors-band" aria-label="Contributors">
+	<img class="contributors-mascot" src="/mascots/heart.svg" alt="" width="1063" height="1198" />
 	<div class="hw-band-inner">
 		<div class="hw-band-head">
 			<h2 class="silk-heading hw-band-title">Contributors</h2>
@@ -59,8 +60,26 @@
 
 <style>
 	.contributors-band {
-		margin-top: -1.25rem;
+		position: relative;
+		margin-top: 4.5rem;
 		margin-bottom: 2.75rem;
+	}
+
+	.contributors-band .hw-band-inner {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Peeks over the band from behind it. */
+	.contributors-mascot {
+		position: absolute;
+		z-index: 0;
+		right: 70px;
+		bottom: calc(100% - 62px);
+		height: 175px;
+		width: auto;
+		max-width: none;
+		pointer-events: none;
 	}
 
 	.contributor-list {
@@ -88,7 +107,7 @@
 
 	@media (max-width: 640px) {
 		.contributors-band {
-			margin-top: -1.25rem;
+			margin-top: 4.5rem;
 			margin-bottom: 2rem;
 		}
 	}
