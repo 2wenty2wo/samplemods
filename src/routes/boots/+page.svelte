@@ -283,8 +283,8 @@
 	.boots-hero-band {
 		position: relative;
 		z-index: 2;
-		padding-bottom: 1.85rem;
-		margin-bottom: 1.85rem;
+		padding-bottom: 1.65rem;
+		margin-bottom: 1.55rem;
 		overflow-x: clip;
 	}
 
@@ -299,8 +299,8 @@
 		top: 0;
 		right: 0;
 		bottom: 0;
-		width: 245px;
-		background: var(--mpc-btn-orange);
+		width: 272px;
+		background: var(--mpc-screen-cyan);
 		border-left: 4px solid #090a0d;
 		border-radius: 0 7px 7px 0;
 		z-index: 1;
@@ -311,7 +311,7 @@
 		position: relative;
 		z-index: 2;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 330px;
+		grid-template-columns: minmax(0, 1fr) 300px;
 		align-items: center;
 		gap: 1.25rem 2rem;
 	}
@@ -329,16 +329,16 @@
 
 	.boots-mascot-slot {
 		position: relative;
-		height: 170px;
+		height: 168px;
 		pointer-events: none;
 		user-select: none;
 	}
 
 	.boots-mascot-img {
 		position: absolute;
-		right: -28px;
-		top: -44px;
-		height: 256px;
+		right: 2px;
+		top: -12px;
+		height: 186px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -350,20 +350,24 @@
 			drop-shadow(8px 8px 0 #090a0d);
 	}
 
-	@media (max-width: 960px) {
+	@media (max-width: 1080px) {
 		.boots-accent-stripe {
-			width: 200px;
+			width: 236px;
 		}
 
 		.boots-hero-layout {
-			grid-template-columns: minmax(0, 1fr) 260px;
+			grid-template-columns: minmax(0, 1fr) 256px;
 			gap: 1rem 1.4rem;
 		}
 
+		.boots-mascot-slot {
+			height: 152px;
+		}
+
 		.boots-mascot-img {
-			right: -14px;
-			top: -22px;
-			height: 194px;
+			right: 2px;
+			top: -8px;
+			height: 164px;
 		}
 	}
 
@@ -404,7 +408,7 @@
 		}
 
 		.boots-accent-stripe {
-			width: 112px;
+			width: 110px;
 			bottom: auto;
 			height: 76px;
 			border-radius: 0 7px 0 6px;
@@ -416,18 +420,29 @@
 			gap: 0;
 		}
 
+		.hero-copy .mpc-hero-kicker {
+			font-size: 0.64rem;
+			margin-bottom: 0.35rem;
+		}
+
+		.hero-copy .mpc-hero-title {
+			font-size: 1.35rem;
+			padding-right: 118px;
+			margin-bottom: 0.5rem;
+		}
+
 		.boots-mascot-slot {
 			position: absolute;
-			top: -18px;
-			right: -4px;
-			width: 122px;
-			height: 82px;
+			top: -12px;
+			right: -8px;
+			width: 116px;
+			height: 72px;
 		}
 
 		.boots-mascot-img {
-			right: -2px;
-			top: -4px;
-			height: 78px;
+			right: 2px;
+			top: 0;
+			height: 68px;
 			filter:
 				drop-shadow(2px 0 0 #f6f4f0)
 				drop-shadow(-2px 0 0 #f6f4f0)
@@ -443,6 +458,12 @@
 		.boot-report-cta {
 			margin-left: 0;
 			width: 100%;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.hero-copy .mpc-hero-title {
+			font-size: 1.22rem;
 		}
 	}
 
