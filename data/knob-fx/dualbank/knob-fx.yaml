@@ -1,0 +1,22 @@
+name: DualBank 2
+description: >-
+  Dual resonant filter bank in the style of Filterbank 2, with two 12 dB filters, drive, ADSR,
+  envelope follower, LFO, FM and AM. Runs as a Knob FX on the MPC Sample, with Freq 1, Reso 1 and
+  Mix on the knobs and Input, Par>Ser and Freq 2 on Shift. The maker lists MPC Sample support but
+  has not tested the Sample or its sidechain, so use the internal sources there.
+repo: GreasyCratez/DualBank
+# The repo's latest GitHub release is the separate DualBank SC Send companion (dualbank-sc-send-v*).
+release_prefix: dualbank-2-v
+author: GreasyCratez
+status: experimental # README "Tested on" table lists only MPC Key 61 (3.10.1.12); "Not tested: the 64-bit MPCs, the MPC Sample". https://github.com/GreasyCratez/DualBank#tested-on
+tags:
+  - vst
+  - effect
+  - filter
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # README: "DualBank 2 runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)." https://github.com/GreasyCratez/DualBank#mpc-sample-knob-fx
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
