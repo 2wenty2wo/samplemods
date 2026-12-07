@@ -333,6 +333,10 @@ try {
 	assert.match(validate().stderr, /youtube_watch\.keywords\[0\] must contain a letter or number/, 'keywords need real words');
 	write('apps/player/app.yaml', playerBase + `youtube_watch:\n  channel: ${ytChannel}\n`);
 	assert.match(validate().stderr, /youtube_watch/, 'keywords are required');
+	write('apps/player/app.yaml', playerBase + playerYoutubeRule + '  match: some\n');
+	assert.match(validate().stderr, /youtube_watch\/match must be equal to one of the allowed values/, 'invalid match values fail catalog validation');
+	write('apps/player/app.yaml', playerBase + playerYoutubeRule + '  match: all\n');
+	assert.equal(validate().status, 0, 'all-match rules pass schema and helper validation');
 	write('apps/player/app.yaml', playerBase + playerYoutubeRule);
 	// Cache as written by scripts/watch.js: build reads it, never the network.
 	write('watch.json', JSON.stringify({
@@ -403,6 +407,13 @@ try {
 	assert.deepEqual(JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos, playerVideos, 'offline build gives the same videos');
 	// Changing or removing the rule takes effect on the next build, without touching the cache.
 	const cacheBefore = fs.readFileSync(path.join(dataDir, 'watch.json'), 'utf8');
+	write('apps/player/app.yaml', playerBase + playerYoutubeRule + '  match: all\n');
+	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
+	assert.deepEqual(
+		JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos.map((v) => v.id),
+		['abcdefghijk', 'dQw4w9WgXcQ', 'gggggggggg7', 'zzzzzzzzzz9', 'iiiiiiiiii1'],
+		'all-match keeps the title with both phrases, excludes the one missing a phrase, and preserves manual selections'
+	);
 	write('apps/player/app.yaml', playerBase + `youtube_watch:\n  channel: ${ytChannel}\n  keywords: ["Alive settings"]\n`);
 	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
 	assert.deepEqual(

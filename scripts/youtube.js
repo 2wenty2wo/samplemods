@@ -65,10 +65,10 @@ export function normalizeVideos(videos, label) {
 	});
 }
 
-// ---- Automatic videos: `youtube_watch: { channel, keywords }` ----------------------------
+// ---- Automatic videos: `youtube_watch: { channel, keywords, match? }` ----------------------------
 // scripts/watch.js caches a channel's public Atom feed in data/watch.json under
-// `youtube:<channelId>`; the build only reads that cache and keeps titles that contain any
-// keyword phrase as whole words.
+// `youtube:<channelId>`; the build only reads that cache and applies each project's whole-word
+// keyword rule (any phrase by default, every phrase with `match: all`).
 
 export const YOUTUBE_CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
 
@@ -91,13 +91,14 @@ export function normalizeWords(text) {
 		.trim();
 }
 
-/** True when any phrase appears in the title as whole words. @param {string} title @param {string[]} keywords */
-export function titleMatches(title, keywords) {
+/** True when the requested phrases appear as whole words. @param {string} title @param {string[]} keywords @param {'all'} [match] */
+export function titleMatches(title, keywords, match) {
 	const haystack = ` ${normalizeWords(title)} `;
-	return keywords.some((keyword) => {
+	const contains = (keyword) => {
 		const needle = normalizeWords(keyword);
 		return needle !== '' && haystack.includes(` ${needle} `);
-	});
+	};
+	return keywords.length > 0 && (match === 'all' ? keywords.every(contains) : keywords.some(contains));
 }
 
 /** Decodes XML text entities once, then collapses whitespace. @param {unknown} text */
@@ -120,7 +121,7 @@ export function decodeXmlText(text) {
  * Validates one entry's `youtube_watch` rule. Throws with the entry label on the first problem.
  * @param {unknown} rule
  * @param {string} label entry id or file, for error messages
- * @returns {{ channel: string, keywords: string[] }}
+ * @returns {{ channel: string, keywords: string[], match?: 'all' }}
  */
 export function normalizeYoutubeWatch(rule, label) {
 	const where = `${label}: youtube_watch`;
@@ -134,13 +135,16 @@ export function normalizeYoutubeWatch(rule, label) {
 	if (!Array.isArray(rule.keywords) || !rule.keywords.length) {
 		throw new Error(`${where}.keywords must list at least one title phrase`);
 	}
+	if (rule.match !== undefined && rule.match !== 'all') {
+		throw new Error(`${where}.match must be "all" when provided`);
+	}
 	const keywords = rule.keywords.map((keyword, index) => {
 		if (typeof keyword !== 'string' || !normalizeWords(keyword)) {
 			throw new Error(`${where}.keywords[${index}] must contain a letter or number`);
 		}
 		return keyword.trim();
 	});
-	return { channel, keywords };
+	return { channel, keywords, ...(rule.match === 'all' ? { match: 'all' } : {}) };
 }
 
 /** Newest first, ties by ID, so cache order never churns. */
@@ -170,13 +174,13 @@ export function cachedVideos(cache) {
 
 /**
  * Cached videos whose title matches the rule, newest first.
- * @param {{ keywords: string[] }} rule
+ * @param {{ keywords: string[], match?: 'all' }} rule
  * @param {any} cache
  * @returns {Array<{ id: string, title: string }>}
  */
 export function matchingVideos(rule, cache) {
 	return cachedVideos(cache)
-		.filter((video) => titleMatches(video.title, rule.keywords))
+		.filter((video) => titleMatches(video.title, rule.keywords, rule.match))
 		.sort(newestFirst)
 		.map(({ id, title }) => ({ id, title }));
 }

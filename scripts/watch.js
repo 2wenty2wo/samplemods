@@ -214,20 +214,23 @@ export function parseYoutubeFeed(body, contentType, channel) {
 }
 
 /**
- * Cache = only videos whose title matches an active phrase, so unrelated uploads never change
- * data/watch.json (and never trigger a deploy). Current feed items decide for themselves (a
- * title that stops matching is removed); earlier matches that aged out of the feed's short
- * window are kept while they still match. Sorted so an unchanged feed gives identical data.
+ * Cache = only videos whose title passes at least one project's rule, so unrelated uploads never
+ * change data/watch.json (and never trigger a deploy). Rules stay separate: an `any` rule needs
+ * one of its phrases, an `all` rule needs every one of its own phrases, and phrases are never
+ * pooled across projects. Current feed items decide for themselves (a title that stops
+ * matching is removed); earlier matches that aged out of the feed's short window are kept
+ * while they still match. Sorted so an unchanged feed gives identical data.
  * @param {any} previous cached state for the channel
  * @param {Array<{ id: string, title: string, published_at: string | null }>} fetched
- * @param {string[]} keywords union of the phrases of every project using the channel
+ * @param {Array<{ keywords: string[], match?: 'all' }>} rules one per project using the channel
  */
-export function mergeYoutubeVideos(previous, fetched, keywords) {
+export function mergeYoutubeVideos(previous, fetched, rules) {
+	const matches = (title) => rules.some((rule) => titleMatches(title, rule.keywords, rule.match));
 	const before = new Map(cachedVideos(previous).map((video) => [video.id, video]));
 	const inFeed = new Set(fetched.map((video) => video.id));
-	const byId = new Map([...before].filter(([id, video]) => !inFeed.has(id) && titleMatches(video.title, keywords)));
+	const byId = new Map([...before].filter(([id, video]) => !inFeed.has(id) && matches(video.title)));
 	for (const video of fetched) {
-		if (!titleMatches(video.title, keywords)) continue;
+		if (!matches(video.title)) continue;
 		byId.set(video.id, { ...video, published_at: video.published_at ?? before.get(video.id)?.published_at ?? null });
 	}
 	return [...byId.values()].sort(newestFirst);
@@ -894,18 +897,18 @@ export async function runWatch(options = {}) {
 	// YouTube channels named by `youtube_watch`: at most one public feed fetch per unique valid
 	// channel, cached under `youtube:<channelId>`. No alerts; a failed or malformed response
 	// keeps the old cache, and an unchanged feed leaves state (and checked_at) untouched.
-	/** @type {Map<string, string[]>} channel → union of every project's phrases */
+	/** @type {Map<string, Array<{ keywords: string[], match?: 'all' }>>} channel → one rule per project */
 	const channels = new Map();
 	for (const entry of allEntries) {
 		if (entry.record?.youtube_watch === undefined) continue;
 		try {
 			const rule = normalizeYoutubeWatch(entry.record.youtube_watch, entry.id);
-			channels.set(rule.channel, [...(channels.get(rule.channel) ?? []), ...rule.keywords]);
+			channels.set(rule.channel, [...(channels.get(rule.channel) ?? []), { keywords: rule.keywords, match: rule.match }]);
 		} catch (error) {
 			console.warn(`${error.message}; skipped`);
 		}
 	}
-	for (const [channel, keywords] of channels) {
+	for (const [channel, rules] of channels) {
 		const key = youtubeWatchKey(channel);
 		const url = youtubeFeedUrl(channel);
 		const previous = state[key] ?? null;
@@ -917,7 +920,7 @@ export async function runWatch(options = {}) {
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
 			const body = await response.text();
 			const fetched = parseYoutubeFeed(body, response.headers.get('content-type') ?? '', channel);
-			const videos = mergeYoutubeVideos(previous, fetched, keywords);
+			const videos = mergeYoutubeVideos(previous, fetched, rules);
 			// A new channel with no matching video writes nothing, so it cannot cause a deploy.
 			const unchanged = previous
 				? previous.url === url && isDeepStrictEqual(previous.videos, videos)
