@@ -42,8 +42,8 @@
 	.hero-screen {
 		position: relative;
 		overflow: visible;
-		padding: 1.5rem 1.8rem;
-		min-height: 180px;
+		padding: 1.3rem 1.8rem;
+		min-height: 160px;
 		display: flex;
 		align-items: center;
 	}
@@ -54,8 +54,8 @@
 		right: 0;
 		bottom: 0;
 		left: 0;
-		/* Cartoon title-card rays, centred behind the mascot. */
-		background: repeating-conic-gradient(from 0deg at calc(100% - 160px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+		/* Cartoon title-card rays, fanning up from behind the mascot. */
+		background: repeating-conic-gradient(from 0deg at calc(100% - 165px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
 		border-radius: 7px;
 		z-index: 1;
 		pointer-events: none;
@@ -95,18 +95,24 @@
 		color: var(--mpc-btn-orange);
 	}
 
+	/* The mascot peeks up from behind the bottom edge and breaks out of the top:
+	   this window clips him at the hero's bottom but reaches above its top. */
 	.hero-mascot-slot {
-		position: relative;
-		height: 140px;
+		position: absolute;
+		right: 20px;
+		top: -48px;
+		bottom: -1.3rem;
+		width: 320px;
+		overflow: hidden;
 		pointer-events: none;
 		user-select: none;
 	}
 
 	.hero-mascot-img {
 		position: absolute;
-		right: 20px;
-		top: -30px;
-		height: 236px;
+		right: 30px;
+		top: 0;
+		height: 310px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -120,7 +126,7 @@
 
 	@media (max-width: 1120px) {
 		.hero-accent-stripe {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 140px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 140px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
 		}
 
 		.hero-layout {
@@ -128,10 +134,13 @@
 			gap: 1.25rem;
 		}
 
+		.hero-mascot-slot {
+			width: 280px;
+		}
+
 		.hero-mascot-img {
-			right: 12px;
-			top: -26px;
-			height: 208px;
+			right: 20px;
+			height: 280px;
 		}
 	}
 
@@ -152,7 +161,7 @@
 		}
 
 		.hero-accent-stripe {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 60px) 45%, #000 0deg 9deg, #17191f 9deg 18deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 65px) 100%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
 		.hero-layout {
@@ -166,21 +175,20 @@
 
 		.hero-headline {
 			font-size: 1.3rem;
-			padding-right: 120px;
+			padding-right: 136px;
 		}
 
 		.hero-mascot-slot {
-			position: absolute;
-			top: -12px;
-			right: -2px;
-			width: 122px;
-			height: 118px;
+			top: -36px;
+			right: 0;
+			bottom: -0.95rem;
+			width: 170px;
 		}
 
 		.hero-mascot-img {
-			right: 0px;
-			top: -4px;
-			height: 124px;
+			right: 2px;
+			top: 2px;
+			height: 150px;
 			filter:
 				drop-shadow(1px 0 0 #f6f4f0)
 				drop-shadow(-1px 0 0 #f6f4f0)
