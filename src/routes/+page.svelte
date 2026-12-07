@@ -74,11 +74,23 @@
 
 	/** Phone cards are rows; ?cards=stack shows the old tall card for comparison. */
 	let cardLayout = $state(/** @type {'row' | 'stack'} */ ('row'));
+	/** Exploration mockup: ?mascot=1..5 (0 = none). Defaults to our pick (5). */
+	let mascot = $state(/** @type {'0' | '1' | '2' | '3' | '4' | '5'} */ ('5'));
 
 	afterNavigate(async () => {
 		if (typeof window === 'undefined') return;
 		const params = new URLSearchParams(window.location.search);
 		cardLayout = params.get('cards') === 'stack' ? 'stack' : 'row';
+		const rawMascot = params.get('mascot');
+		mascot =
+			rawMascot === '0' ||
+			rawMascot === '1' ||
+			rawMascot === '2' ||
+			rawMascot === '3' ||
+			rawMascot === '4' ||
+			rawMascot === '5'
+				? rawMascot
+				: '5';
 		section = sectionFromParam(params.get('section'));
 		firmware = firmwareFromParam(params.get('fw'));
 		query = params.get('q') ?? '';
@@ -200,6 +212,7 @@
 	{totalMods}
 	{totalMakers}
 	latestUpdateLabel={formatUpdated(latestUpdateTimestamp)}
+	{mascot}
 />
 
 <LatestReleasesStrip releases={latestReleases} {newEntries} />
