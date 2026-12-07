@@ -462,8 +462,21 @@
 	}
 
 	@media (max-width: 380px) {
+		.hero-copy .mpc-hero-kicker {
+			max-width: calc(100% - 118px);
+			font-size: 0.56rem;
+			padding-inline: 0.4rem;
+		}
+
 		.hero-copy .mpc-hero-title {
-			font-size: 1.22rem;
+			font-size: 1.18rem;
+			margin-bottom: 0.78rem;
+		}
+
+		.boots-mascot-img {
+			right: 0;
+			top: 3px;
+			height: 62px;
 		}
 	}
 
