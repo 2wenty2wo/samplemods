@@ -53,7 +53,7 @@
 		top: 0;
 		right: 0;
 		bottom: 0;
-		width: 300px;
+		width: 250px;
 		background: var(--mpc-screen-cyan);
 		border-left: 4px solid #090a0d;
 		border-radius: 0 7px 7px 0;
@@ -120,7 +120,7 @@
 
 	@media (max-width: 1120px) {
 		.hero-accent-stripe {
-			width: 250px;
+			width: 212px;
 		}
 
 		.hero-layout {
@@ -152,7 +152,7 @@
 		}
 
 		.hero-accent-stripe {
-			width: 118px;
+			width: 84px;
 		}
 
 		.hero-layout {
