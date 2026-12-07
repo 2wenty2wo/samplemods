@@ -102,7 +102,7 @@
 		right: 20px;
 		top: -48px;
 		bottom: -1.3rem;
-		width: 320px;
+		width: 380px;
 		overflow: hidden;
 		pointer-events: none;
 		user-select: none;
@@ -112,7 +112,7 @@
 		position: absolute;
 		right: 30px;
 		top: 0;
-		height: 310px;
+		height: 340px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -135,12 +135,12 @@
 		}
 
 		.hero-mascot-slot {
-			width: 280px;
+			width: 350px;
 		}
 
 		.hero-mascot-img {
 			right: 20px;
-			height: 280px;
+			height: 310px;
 		}
 	}
 
