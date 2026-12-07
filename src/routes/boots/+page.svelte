@@ -139,16 +139,6 @@
 					<p class="mpc-hero-kicker">LAUNCHER COMPATIBILITY</p>
 					<h1 class="mpc-hero-title">What boots what</h1>
 					<p class="mpc-hero-lead">{description}</p>
-					<dl class="mpc-hero-stats boots-stats" aria-label="Matrix totals">
-						<div class="mpc-stat-box">
-							<dt>Projects</dt>
-							<dd class="stat-amber">{matrix.stats.entries}</dd>
-						</div>
-						<div class="mpc-stat-box">
-							<dt>Launchers</dt>
-							<dd class="stat-white">{matrix.stats.launchers}</dd>
-						</div>
-					</dl>
 				</div>
 
 				<div class="boots-mascot-slot" aria-hidden="true">
@@ -300,8 +290,8 @@
 		right: 0;
 		bottom: 0;
 		left: 0;
-		/* Same cartoon title-card rays as the home hero, centred behind the mascot. */
-		background: repeating-conic-gradient(from 0deg at calc(100% - 185px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+		/* Same cartoon title-card rays as the home hero, fanning up from behind the mascot. */
+		background: repeating-conic-gradient(from 0deg at calc(100% - 200px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
 		border-radius: 7px;
 		z-index: 1;
 		pointer-events: none;
@@ -323,22 +313,24 @@
 		justify-items: start;
 	}
 
-	.boots-stats {
-		margin-top: 0.7rem;
-	}
-
+	/* Like the home hero: the mascot peeks up from behind the bottom edge and
+	   his waving hand breaks out of the top. This window does the clipping. */
 	.boots-mascot-slot {
-		position: relative;
-		height: 168px;
+		position: absolute;
+		right: 0;
+		top: -46px;
+		bottom: -1.45rem;
+		width: 500px;
+		overflow: hidden;
 		pointer-events: none;
 		user-select: none;
 	}
 
 	.boots-mascot-img {
 		position: absolute;
-		right: 2px;
-		top: -12px;
-		height: 186px;
+		right: 16px;
+		top: 0;
+		height: 280px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -360,8 +352,15 @@
 			gap: 1rem 1.4rem;
 		}
 
+		/* Too narrow to peek without crowding the text: sit him inside the box. */
 		.boots-mascot-slot {
+			position: relative;
+			top: auto;
+			bottom: auto;
+			right: auto;
+			width: auto;
 			height: 152px;
+			overflow: visible;
 		}
 
 		.boots-mascot-img {
@@ -445,10 +444,6 @@
 				drop-shadow(0 1px 0 #f6f4f0)
 				drop-shadow(0 -1px 0 #f6f4f0)
 				drop-shadow(4px 4px 0 #090a0d);
-		}
-
-		.boots-stats {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
 		.boot-report-cta {
