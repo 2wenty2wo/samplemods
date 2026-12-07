@@ -74,8 +74,9 @@
 
 	/** Phone cards are rows; ?cards=stack shows the old tall card for comparison. */
 	let cardLayout = $state(/** @type {'row' | 'stack'} */ ('row'));
-	/** Exploration mockup: ?mascot=1..6 (0 = today's hero). */
+	/** Exploration mockup: ?mascot=1..6 (0 = today's hero), plus &bg=a..e for #4 (default orange). */
 	let mascot = $state(/** @type {'0' | '1' | '2' | '3' | '4' | '5' | '6'} */ ('4'));
+	let mascotBg = $state(/** @type {'orange' | 'a' | 'b' | 'c' | 'd' | 'e'} */ ('orange'));
 
 	afterNavigate(async () => {
 		if (typeof window === 'undefined') return;
@@ -92,6 +93,11 @@
 			rawMascot === '6'
 				? rawMascot
 				: '4';
+		const rawBg = params.get('bg');
+		mascotBg =
+			rawBg === 'a' || rawBg === 'b' || rawBg === 'c' || rawBg === 'd' || rawBg === 'e'
+				? rawBg
+				: 'orange';
 		section = sectionFromParam(params.get('section'));
 		firmware = firmwareFromParam(params.get('fw'));
 		query = params.get('q') ?? '';
@@ -214,6 +220,7 @@
 	{totalMakers}
 	latestUpdateLabel={formatUpdated(latestUpdateTimestamp)}
 	{mascot}
+	{mascotBg}
 />
 
 <LatestReleasesStrip releases={latestReleases} {newEntries} />

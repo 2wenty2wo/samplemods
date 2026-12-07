@@ -4,9 +4,10 @@
 	 *   totalMods: number,
 	 *   totalMakers: number,
 	 *   latestUpdateLabel: string | null,
-	 *   mascot?: '0' | '1' | '2' | '3' | '4' | '5' | '6'
+	 *   mascot?: '0' | '1' | '2' | '3' | '4' | '5' | '6',
+	 *   mascotBg?: 'orange' | 'a' | 'b' | 'c' | 'd' | 'e'
 	 * }} */
-	let { totalMods, totalMakers, latestUpdateLabel, mascot = '4' } = $props();
+	let { totalMods, totalMakers, latestUpdateLabel, mascot = '4', mascotBg = 'orange' } = $props();
 
 	/** Interactive pose state for Variant 5 (?mascot=5). */
 	const POSES = /** @type {const} */ ([
@@ -36,6 +37,7 @@
 <section
 	class="mpc-hero-band hero-band"
 	data-mascot={mascot}
+	data-mascot-bg={mascot === '4' ? mascotBg : undefined}
 	aria-label="Catalog overview"
 >
 	<div class="mpc-hero-inner">
@@ -115,7 +117,28 @@
 		{:else if mascot === '4'}
 			<!-- Variant 4 (GIANT): The mascot IS the hero — huge running V-sign mascot bursting top, right & down into the page -->
 			<div class="mpc-hero-screen hero-screen v4-screen">
-				<div class="v4-amber-stripe" aria-hidden="true"></div>
+				{#if mascotBg === 'orange' || mascotBg === 'e'}
+					<div class="v4-amber-stripe v4-bg-{mascotBg}" aria-hidden="true"></div>
+				{:else if mascotBg === 'b'}
+					<div class="v4-bg-layer v4-bg-dots" aria-hidden="true">
+						<svg class="v4-pattern-svg" width="100%" height="100%" aria-hidden="true">
+							<defs>
+								<pattern id="v4-speaker-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+									<circle cx="6" cy="6" r="2.3" fill="#404048" />
+								</pattern>
+							</defs>
+							<rect width="100%" height="100%" fill="url(#v4-speaker-dots)" />
+						</svg>
+					</div>
+				{:else if mascotBg === 'c'}
+					<div class="v4-bg-layer v4-bg-pads" aria-hidden="true">
+						{#each Array(16) as _, idx (idx)}
+							<span class="v4-pad-cell"></span>
+						{/each}
+					</div>
+				{:else if mascotBg === 'd'}
+					<div class="v4-bg-layer v4-bg-frame" aria-hidden="true"></div>
+				{/if}
 				<div class="v4-layout">
 					<div class="v4-copy">
 						<p class="mpc-hero-kicker hero-kicker">COMMUNITY CATALOG FOR THE AKAI MPC SAMPLE</p>
@@ -567,6 +590,76 @@
 		pointer-events: none;
 	}
 
+	/* &bg=e: Warm MPC chassis grey (#e6e3df) right bay with crisp amber hairline divider */
+	.v4-amber-stripe.v4-bg-e {
+		background: #e6e3df;
+		border-left: 4px solid var(--mpc-btn-orange);
+		box-shadow: inset 0 0 0 10px #e6e3df, inset 0 0 0 12px #c6c1b9;
+	}
+
+	/* Shared right-zone background stage for &bg=b, c, d (pure flat site colours, zero gradients/glows) */
+	.v4-bg-layer {
+		position: absolute;
+		top: 14px;
+		right: 16px;
+		bottom: 14px;
+		width: 280px;
+		z-index: 1;
+		pointer-events: none;
+		border-radius: 5px;
+	}
+
+	/* &bg=b: MPC speaker-grille halftone dot pattern (inline SVG circles, zero CSS gradients) */
+	.v4-bg-dots {
+		overflow: hidden;
+		border: 1px solid #2b2e38;
+	}
+
+	.v4-pattern-svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	/* &bg=c: 4x4 MPC pad-grid outline (line-only, existing site grey) */
+	.v4-bg-pads {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-rows: repeat(4, minmax(0, 1fr));
+		gap: 8px;
+		padding: 6px;
+	}
+
+	.v4-pad-cell {
+		border: 1.5px solid #404048;
+		border-radius: 4px;
+	}
+
+	/* &bg=d: Thin outline frame only (no fill) that the giant mascot still breaks right out of */
+	.v4-bg-frame {
+		border: 2px solid var(--mpc-btn-orange);
+		box-shadow: 6px 6px 0 #262932;
+	}
+
+	/* On pure black (&bg=a..d), use dark slate #343844 hard offset shadow so it reads cleanly on #000 and #e6e3df */
+	.hero-band[data-mascot='4']:is([data-mascot-bg='a'], [data-mascot-bg='b'], [data-mascot-bg='c'], [data-mascot-bg='d']) .v4-giant-img {
+		filter:
+			drop-shadow(3px 0 0 #f6f4f0)
+			drop-shadow(-3px 0 0 #f6f4f0)
+			drop-shadow(0 3px 0 #f6f4f0)
+			drop-shadow(0 -3px 0 #f6f4f0)
+			drop-shadow(10px 10px 0 #343844);
+	}
+
+	.hero-band[data-mascot='4'][data-mascot-bg='e'] .v4-giant-img {
+		filter:
+			drop-shadow(3px 0 0 #f6f4f0)
+			drop-shadow(-3px 0 0 #f6f4f0)
+			drop-shadow(0 3px 0 #f6f4f0)
+			drop-shadow(0 -3px 0 #f6f4f0)
+			drop-shadow(10px 10px 0 rgb(9 10 13 / 0.34));
+	}
+
 	.v4-layout {
 		position: relative;
 		z-index: 2;
@@ -969,6 +1062,10 @@
 			width: 250px;
 		}
 
+		.v4-bg-layer {
+			width: 234px;
+		}
+
 		.v4-layout {
 			grid-template-columns: minmax(0, 1fr) 295px;
 			gap: 1.25rem;
@@ -1159,6 +1256,49 @@
 			bottom: 70px;
 			border-radius: 0 7px 0 6px;
 			border-bottom: 3px solid #090a0d;
+		}
+
+		.v4-amber-stripe.v4-bg-e {
+			box-shadow: inset 0 0 0 6px #e6e3df, inset 0 0 0 7px #c6c1b9;
+		}
+
+		.v4-bg-layer {
+			top: 8px;
+			right: 8px;
+			bottom: 74px;
+			width: 112px;
+		}
+
+		.v4-bg-pads {
+			gap: 4px;
+			padding: 4px;
+		}
+
+		.v4-pad-cell {
+			border-width: 1px;
+			border-radius: 2px;
+		}
+
+		.v4-bg-frame {
+			box-shadow: 4px 4px 0 #262932;
+		}
+
+		.hero-band[data-mascot='4']:is([data-mascot-bg='a'], [data-mascot-bg='b'], [data-mascot-bg='c'], [data-mascot-bg='d']) .v4-giant-img {
+			filter:
+				drop-shadow(2px 0 0 #f6f4f0)
+				drop-shadow(-2px 0 0 #f6f4f0)
+				drop-shadow(0 2px 0 #f6f4f0)
+				drop-shadow(0 -2px 0 #f6f4f0)
+				drop-shadow(5px 5px 0 #343844);
+		}
+
+		.hero-band[data-mascot='4'][data-mascot-bg='e'] .v4-giant-img {
+			filter:
+				drop-shadow(2px 0 0 #f6f4f0)
+				drop-shadow(-2px 0 0 #f6f4f0)
+				drop-shadow(0 2px 0 #f6f4f0)
+				drop-shadow(0 -2px 0 #f6f4f0)
+				drop-shadow(5px 5px 0 rgb(9 10 13 / 0.34));
 		}
 
 		.v4-layout {
