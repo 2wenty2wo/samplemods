@@ -53,10 +53,10 @@
 		top: 0;
 		right: 0;
 		bottom: 0;
-		width: 300px;
-		background: var(--mpc-screen-cyan);
-		border-left: 4px solid #090a0d;
-		border-radius: 0 7px 7px 0;
+		left: 0;
+		/* Cartoon title-card rays, centred behind the mascot. */
+		background: repeating-conic-gradient(from 0deg at calc(100% - 160px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+		border-radius: 7px;
 		z-index: 1;
 		pointer-events: none;
 	}
@@ -111,16 +111,16 @@
 		max-width: none;
 		display: block;
 		filter:
-			drop-shadow(3px 0 0 #f6f4f0)
-			drop-shadow(-3px 0 0 #f6f4f0)
-			drop-shadow(0 3px 0 #f6f4f0)
-			drop-shadow(0 -3px 0 #f6f4f0)
+			drop-shadow(1.5px 0 0 #f6f4f0)
+			drop-shadow(-1.5px 0 0 #f6f4f0)
+			drop-shadow(0 1.5px 0 #f6f4f0)
+			drop-shadow(0 -1.5px 0 #f6f4f0)
 			drop-shadow(10px 10px 0 #090a0d);
 	}
 
 	@media (max-width: 1120px) {
 		.hero-accent-stripe {
-			width: 250px;
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 140px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
 		}
 
 		.hero-layout {
@@ -152,7 +152,7 @@
 		}
 
 		.hero-accent-stripe {
-			width: 118px;
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 60px) 45%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
 		.hero-layout {
@@ -182,10 +182,10 @@
 			top: -4px;
 			height: 124px;
 			filter:
-				drop-shadow(2px 0 0 #f6f4f0)
-				drop-shadow(-2px 0 0 #f6f4f0)
-				drop-shadow(0 2px 0 #f6f4f0)
-				drop-shadow(0 -2px 0 #f6f4f0)
+				drop-shadow(1px 0 0 #f6f4f0)
+				drop-shadow(-1px 0 0 #f6f4f0)
+				drop-shadow(0 1px 0 #f6f4f0)
+				drop-shadow(0 -1px 0 #f6f4f0)
 				drop-shadow(5px 5px 0 #090a0d);
 		}
 	}
