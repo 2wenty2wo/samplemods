@@ -14,3 +14,6 @@ firmware: 1.3.0.12
 website: https://github.com/AlekseyMalykh/am-mod/releases/latest
 runs_on: [device]
 audience: [musician]
+youtube_watch:
+  channel: UCSMl4d2sT1vxCc6sCldOxxw
+  keywords: ["AM Mod"]

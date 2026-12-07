@@ -325,7 +325,7 @@ try {
 	write('apps/player/app.yaml', playerRecord + 'videos:\n  - title: One\n    url: https://youtu.be/dQw4w9WgXcQ\n  - title: Same again\n    url: https://www.youtube.com/watch?v=dQw4w9WgXcQ\n');
 	assert.match(validate().stderr, /videos\[1\] lists the same video as videos\[0\]/, 'duplicate videos must fail validation');
 	const ytChannel = 'UC3r0pH_hFFBhU8iv73BTQaA';
-	const playerBase = playerRecord + 'price: paid\nsource: closed\nauthor_url: https://example.com/author\nversion: "99.0"\nreleased: "2026-02-02"\nvideos:\n  - title: Walkthrough\n    url: https://youtu.be/dQw4w9WgXcQ\n  - title: Live set\n    url: https://www.youtube.com/watch?v=abcdefghijk\n';
+	const playerBase = playerRecord + 'price: paid\nsource: closed\nauthor_url: https://example.com/author\nversion: "99.0"\nreleased: "2026-02-02"\nvideos:\n  - title: Walkthrough\n    url: https://youtu.be/dQw4w9WgXcQ\n  - title: Live set\n    url: https://www.youtube.com/watch?v=abcdefghijk\n  - title: Undated first\n    url: https://youtu.be/zzzzzzzzzz9\n  - title: Undated second\n    url: https://youtu.be/iiiiiiiiii1\n';
 	const playerYoutubeRule = `youtube_watch:\n  channel: ${ytChannel}\n  keywords: ["Live set", "autoplay"]\n`;
 	write('apps/player/app.yaml', playerBase + 'youtube_watch:\n  channel: "@handle"\n  keywords: ["Live set"]\n');
 	assert.match(validate().stderr, /youtube_watch/, 'a channel handle is not a channel ID');
@@ -336,6 +336,8 @@ try {
 	write('apps/player/app.yaml', playerBase + playerYoutubeRule);
 	// Cache as written by scripts/watch.js: build reads it, never the network.
 	write('watch.json', JSON.stringify({
+		'youtube-video:dQw4w9WgXcQ': { published_at: '2026-12-02T00:00:00.000Z' },
+		'youtube-video:zzzzzzzzzz9': { published_at: 'invalid date' },
 		[`youtube:${ytChannel}`]: {
 			url: `https://www.youtube.com/feeds/videos.xml?channel_id=${ytChannel}`,
 			checked_at: '2026-12-06T00:00:00.000Z',
@@ -379,15 +381,17 @@ try {
 	assert.equal(details.external.release_history.length, 1, 'non-GitHub entries expose cached release history');
 	assert.equal(details.player.release_history[0].tag, 'v1', 'current releases remain available without git history');
 	const playerVideos = [
-		{ id: 'dQw4w9WgXcQ', title: 'Walkthrough' },
-		{ id: 'abcdefghijk', title: 'Live set' },
 		{ id: 'eeeeeeeeee5', title: 'The live set returns' },
-		{ id: 'gggggggggg7', title: 'Autoplay: LIVE-SET remix' }
+		{ id: 'abcdefghijk', title: 'Live set' },
+		{ id: 'dQw4w9WgXcQ', title: 'Walkthrough' },
+		{ id: 'gggggggggg7', title: 'Autoplay: LIVE-SET remix' },
+		{ id: 'zzzzzzzzzz9', title: 'Undated first' },
+		{ id: 'iiiiiiiiii1', title: 'Undated second' }
 	];
 	assert.deepEqual(
 		details.player.videos,
 		playerVideos,
-		'manual videos keep order and titles, a cached duplicate is dropped, whole-word matches follow newest first'
+		'manual and matched videos share newest-first order; manual titles win and undated videos retain YAML order'
 	);
 	assert.equal('videos' in details.external, false, 'entries without videos carry no video data');
 	// The build only reads data/watch.json: it must work with the network unavailable.
@@ -403,15 +407,18 @@ try {
 	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
 	assert.deepEqual(
 		JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos.map((v) => v.id),
-		['dQw4w9WgXcQ', 'abcdefghijk', 'ffffffffff6'],
+		['abcdefghijk', 'ffffffffff6', 'dQw4w9WgXcQ', 'zzzzzzzzzz9', 'iiiiiiiiii1'],
 		'a changed keyword list re-filters the cache'
 	);
 	write('apps/player/app.yaml', playerBase);
 	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
 	assert.deepEqual(
 		JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos,
-		[{ id: 'dQw4w9WgXcQ', title: 'Walkthrough' }, { id: 'abcdefghijk', title: 'Live set' }],
-		'removing the rule leaves only the manual videos'
+		[
+			{ id: 'abcdefghijk', title: 'Live set' }, { id: 'dQw4w9WgXcQ', title: 'Walkthrough' },
+			{ id: 'zzzzzzzzzz9', title: 'Undated first' }, { id: 'iiiiiiiiii1', title: 'Undated second' }
+		],
+		'removing the rule leaves manual videos sorted by their cached dates'
 	);
 	assert.equal(fs.readFileSync(path.join(dataDir, 'watch.json'), 'utf8'), cacheBefore, 'builds never write the watch cache');
 	write('apps/player/app.yaml', playerBase + playerYoutubeRule);
