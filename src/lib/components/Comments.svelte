@@ -35,17 +35,17 @@
 
 {#if attrs}
 	<section class="mpc-panel comments-panel" aria-labelledby="comments-heading">
-		<div class="comments-head">
-			<h2 id="comments-heading" class="silk-heading comments-title">Comments</h2>
+		<div class="hw-band-head">
+			<h2 id="comments-heading" class="silk-heading hw-band-title">Comments</h2>
 		</div>
 		<p class="comments-hint">
 			{#if repo}
-				Bugs in this mod belong on
+				Bugs in this project belong on
 				<a href="https://github.com/{repo}/issues" target="_blank" rel="noopener noreferrer">
 					{repo} issues&nbsp;<ExternalIcon />
 				</a>. Use comments below for tips, questions and discussion.
 			{:else}
-				Bugs in a mod belong on that mod's own repo. Use comments below for tips, questions and discussion.
+				Bugs in a project belong on that project's own repo. Use comments below for tips, questions and discussion.
 			{/if}
 		</p>
 		{#key pathname}
@@ -56,24 +56,10 @@
 
 <style>
 	.comments-panel {
-		padding: 1.05rem 1.2rem;
+		padding: 0.95rem 1.15rem;
 		display: grid;
 		gap: 0.75rem;
 		min-width: 0;
-	}
-
-	.comments-head {
-		padding-bottom: 0.5rem;
-		border-bottom: 1px solid rgb(27 28 32 / 0.14);
-	}
-
-	.comments-title {
-		margin: 0;
-		font-size: 0.8rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.09em;
-		color: var(--mpc-silkscreen-muted);
 	}
 
 	.comments-hint {
