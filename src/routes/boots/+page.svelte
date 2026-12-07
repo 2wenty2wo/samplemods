@@ -263,7 +263,7 @@
 		<p class="empty mobile-empty">No projects recorded as booting on firmware {fw} yet.</p>
 	{/if}
 
-	<Comments pathname={page.url.pathname} />
+	<Comments pathname={page.url.pathname} hint="Share boot tips, launcher setups and questions." />
 </div>
 
 <style>

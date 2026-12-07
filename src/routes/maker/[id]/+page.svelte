@@ -9,7 +9,6 @@
 	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
 	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
 	import MakerLinks from '$lib/components/MakerLinks.svelte';
-	import Comments from '$lib/components/Comments.svelte';
 
 	let { data } = $props();
 	const maker = $derived(data.maker);
@@ -179,7 +178,6 @@
 		</section>
 	{/if}
 
-	<Comments pathname={page.url.pathname} />
 </div>
 
 <style>

@@ -5,9 +5,10 @@
 	/** @type {{
 	 *   pathname: string,
 	 *   repo?: string | null,
+	 *   hint?: string | null,
 	 *   config?: typeof GISCUS
 	 * }} */
-	let { pathname, repo = null, config = GISCUS } = $props();
+	let { pathname, repo = null, hint = null, config = GISCUS } = $props();
 
 	const attrs = $derived(giscusScriptAttributes(config));
 
@@ -39,7 +40,9 @@
 			<h2 id="comments-heading" class="silk-heading hw-band-title">Comments</h2>
 		</div>
 		<p class="comments-hint">
-			{#if repo}
+			{#if hint}
+				{hint}
+			{:else if repo}
 				Bugs in this project belong on
 				<a href="https://github.com/{repo}/issues" target="_blank" rel="noopener noreferrer">
 					{repo} issues&nbsp;<ExternalIcon />

@@ -70,6 +70,12 @@ try {
 	assert.match(withoutRepo.body, /<h2[^>]*hw-band-title[^>]*>Comments<\/h2>/);
 	assert.match(withoutRepo.body, /Bugs in a project belong on that project's own repo\./);
 	assert.doesNotMatch(withoutRepo.body, /\/issues/);
+
+	const withHint = render(Comments, {
+		props: { pathname: '/maker/x/', hint: 'Ask the maker a question.', config: activeConfig }
+	});
+	assert.match(withHint.body, /Ask the maker a question\./);
+	assert.doesNotMatch(withHint.body, /Bugs in/, 'a custom hint replaces the bug-report hint');
 } finally {
 	fs.rmSync(tmp, { recursive: true, force: true });
 }
