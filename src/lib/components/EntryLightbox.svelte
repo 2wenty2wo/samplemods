@@ -3,15 +3,19 @@
 	 *   lightbox: HTMLDialogElement | undefined,
 	 *   lightboxSrc: string | null,
 	 *   lightboxAlt: string,
+	 *   lightboxVideo?: { id: string, title: string } | null,
 	 *   pixelatedUrls: Record<string, boolean>,
-	 *   closeLightbox: () => void
+	 *   closeLightbox: () => void,
+	 *   onLightboxClose?: () => void
 	 * }} */
 	let {
 		lightbox = $bindable(),
 		lightboxSrc = $bindable(null),
 		lightboxAlt,
+		lightboxVideo = $bindable(null),
 		pixelatedUrls,
-		closeLightbox
+		closeLightbox,
+		onLightboxClose
 	} = $props();
 
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -21,6 +25,7 @@
 		clearTimeout(clearTimer);
 		if (!lightbox?.open) {
 			lightboxSrc = null;
+			lightboxVideo = null;
 		}
 	}
 </script>
@@ -28,13 +33,16 @@
 <dialog
 	bind:this={lightbox}
 	class="lightbox"
-	aria-label={lightboxAlt || 'Screenshot preview'}
+	aria-label={lightboxVideo ? lightboxVideo.title : lightboxAlt || 'Screenshot preview'}
 	closedby="any"
 	onclick={(e) => {
 		/* Fallback light-dismiss for browsers without closedby support */
 		if (e.target === lightbox) closeLightbox();
 	}}
 	onclose={() => {
+		/* Remove video iframe immediately on close so playback and audio stop right away. */
+		lightboxVideo = null;
+		onLightboxClose?.();
 		clearTimeout(clearTimer);
 		clearTimer = setTimeout(clearIfClosed, 220);
 	}}
@@ -44,7 +52,17 @@
 		}
 	}}
 >
-	{#if lightboxSrc}
+	{#if lightboxVideo}
+		<div class="bezel-screen lightbox-screen lightbox-video">
+			<iframe
+				src="https://www.youtube-nocookie.com/embed/{lightboxVideo.id}?autoplay=1&rel=0"
+				title={lightboxVideo.title}
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+				allowfullscreen
+				referrerpolicy="strict-origin-when-cross-origin"
+			></iframe>
+		</div>
+	{:else if lightboxSrc}
 		<div class="bezel-screen lightbox-screen">
 			<img
 				class="screen-img"
@@ -128,6 +146,19 @@
 
 .lightbox-screen {
 		margin-bottom: 0.85rem;
+	}
+
+.lightbox-video {
+		aspect-ratio: 16 / 9;
+		width: 100%;
+	}
+
+.lightbox-video iframe {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
 	}
 
 .lightbox-actions {
