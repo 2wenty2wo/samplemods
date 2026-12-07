@@ -179,7 +179,7 @@
 		</section>
 	{/if}
 
-	<Comments pathname={page.url.pathname} />
+	<Comments pathname={page.url.pathname} hint="Ask the maker a question, say thanks or share what you made with their projects." />
 </div>
 
 <style>
