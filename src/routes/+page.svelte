@@ -22,7 +22,6 @@
 	import CatalogFilterBar from '$lib/components/CatalogFilterBar.svelte';
 	import EntryCard from '$lib/components/EntryCard.svelte';
 	import ContributorsBand from '$lib/components/ContributorsBand.svelte';
-	import { formatCatalogDate } from '$lib/format-date.js';
 
 	let { data } = $props();
 	const latestReleases = $derived(data?.latestReleases ?? []);
@@ -66,11 +65,6 @@
 			mods.filter((m) => matchesFirmwareFilter(m, fw)).length
 		])
 	);
-	const totalMakers = new Set(mods.map((m) => m.author)).size;
-	const latestUpdateTimestamp = mods.reduce((max, m) => {
-		const t = m.pushed_at ? Date.parse(m.pushed_at) : 0;
-		return t > max ? t : max;
-	}, 0);
 
 	/** Phone cards are rows; ?cards=stack shows the old tall card for comparison. */
 	let cardLayout = $state(/** @type {'row' | 'stack'} */ ('row'));
@@ -174,11 +168,6 @@
 		return list;
 	});
 
-	/** @param {string | number | null | undefined} value */
-	function formatUpdated(value) {
-		return formatCatalogDate(value);
-	}
-
 	/** @param {Event} e @param {string | null} src */
 	function onScreenImageLoad(e, src) {
 		if (!src) return;
@@ -196,11 +185,7 @@
 	image={defaultShareImage(base)}
 />
 
-<HomeHero
-	{totalMods}
-	{totalMakers}
-	latestUpdateLabel={formatUpdated(latestUpdateTimestamp)}
-/>
+<HomeHero />
 
 <LatestReleasesStrip releases={latestReleases} {newEntries} />
 
