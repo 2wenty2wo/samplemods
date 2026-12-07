@@ -19,8 +19,8 @@
 						class="hero-mascot-img"
 						src="{base}/mascots/wink.svg"
 						alt=""
-						width="1156"
-						height="1225"
+						width="1160"
+						height="1229"
 						aria-hidden="true"
 						decoding="async"
 					/>
@@ -34,7 +34,7 @@
 	.hero-band {
 		position: relative;
 		z-index: 2;
-		padding: 3.1rem 0 1.65rem;
+		padding: 2.2rem 0;
 		margin-bottom: 2.75rem;
 		overflow-x: clip;
 	}
@@ -137,7 +137,7 @@
 
 	@media (max-width: 640px) {
 		.hero-band {
-			padding: 2.1rem 0 1rem;
+			padding: 1.4rem 0;
 			margin-bottom: 1.05rem;
 		}
 
