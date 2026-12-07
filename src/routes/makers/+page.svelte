@@ -22,7 +22,6 @@
 	];
 
 	const totalProjects = $derived(data.makers.reduce((sum, maker) => sum + maker.entry_count, 0));
-	const multiProjectCount = $derived(data.makers.filter((maker) => maker.entry_count > 1).length);
 
 	/** @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} a
 	 *  @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} b */
@@ -75,10 +74,6 @@
 					<div class="mpc-stat-box">
 						<dt>PROJECTS</dt>
 						<dd class="stat-white">{totalProjects}</dd>
-					</div>
-					<div class="mpc-stat-box">
-						<dt>MULTI-PROJECT</dt>
-						<dd class="stat-cyan">{multiProjectCount}</dd>
 					</div>
 				</dl>
 			</div>
