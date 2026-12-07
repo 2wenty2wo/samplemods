@@ -20,7 +20,7 @@
 </script>
 
 <section class="hw-band contributors-band" aria-label="Contributors">
-	<img class="contributors-mascot" src="{base}/mascots/heart.svg" alt="" width="1063" height="1198" />
+	<img class="contributors-mascot" src="{base}/mascots/heart.svg" alt="" width="1047" height="1199" />
 	<div class="hw-band-inner">
 		<div class="hw-band-head">
 			<h2 class="silk-heading hw-band-title">Contributors</h2>
