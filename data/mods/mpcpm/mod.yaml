@@ -1,0 +1,12 @@
+name: mpcpm
+description: MPC Package Manager for the Akai MPC Sample.
+repo: vesahc/mpcpm
+author: vesahc
+runs_on:
+  - desktop
+  - device
+install: sd-card
+audience:
+  - musician
+price: free
+source: open
