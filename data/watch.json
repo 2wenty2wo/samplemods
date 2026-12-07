@@ -85,6 +85,21 @@
     "text": "04 / Works with PAGE 04/08\nSystems that work with it.\nSampleBoot runs each system's own autorun folder, unchanged. Any OS that starts from autorun should work; these are the ones known to work so far, tested on the author's MPC, reported by users, or supported by their own authors. SampleBoot includes none of them: download each one from its author.\nSystem Firmware 1.3.0.12 Firmware 1.4.0.8 Checked by Notes From\n■ Stock firmware ✓ ✓ Tested; 1.4: user report On 1.4, checked in the Virtual MPC Sample emulator and on a real MPC Akai Professional\n■ SampQOL OS 0.1.4.7 – 0.5.0 – Tested 0.5.0: copy its release folder as it is (SampleBoot 1.0.6 or later). 16 USB outputs: SampleBoot 1.0.1 or later beatops.io/sampqol\n■ Melodee 0.1.0 – 0.11.0 0.10.4 Tested; 1.4: user report Update it by replacing its folder github.com/keremimo/melodee-sample\n■ MPC Simple 1.0 Beta 1 – Beta 14 – Tested mpcsimple.com\n■ MPCTRACKER 0.1.0 – 0.1.1 – Tested 0.1.0 needs an empty sampleboot.inplace file in its folder (SampleBoot 1.0.2 or later); 0.1.1 doesn't jeffwebb-to/mpc-sample-tracker\n■ MPC 600 S v1.7b – v2.0N – Tested Needs an empty sampleboot.inplace file in its folder (SampleBoot 1.0.2 or later) LA-2500/MPC-600-S\n■ Am MOD r30d-beta3 – r32c Not yet Tested Needs SampleBoot 1.0.3 or later AlekseyMalykh/am-mod\n■ DFOS V.0.1.105 – V.0.2.0 – Tested –\n■ ODDFORM 1.2.0 beta – User report –\n■ Rhythmer OS 0.2.0 – 0.3.0 0.3.0 Tested; 1.4: user report Keep its Rhythmer and Samples folders at the card root jazzyrhythmer.github.io/mpc-sample\nThe firmware columns show the versions known to work. Not yet : the system itself runs only on 1.3.0.12 for now. – : not checked on that firmware yet.\nNot working yet: MPC SXL. MPC SXL shows up in the menu but doesn't start: it expects to run from the card's own autorun/ folder, so after a minute SampleBoot starts the stock app. On firmware 1.4, don't install SXL in the card's own autorun/ folder on a card with SampleBoot: every time it starts it replaces the autorun.sh at the top of the card, which is SampleBoot's, and the menu no longer appears. To get it back, copy SampleBoot's autorun.sh to the top of the card again.\nUsing another system with SampleBoot? Tell us in an issue on GitHub or on r/mpcsample, with its name and version, and it goes on the list.",
     "checked_at": "2026-12-06T23:01:32.358Z"
   },
+  "youtube-video:2x9qFt9j9TE": {
+    "url": "https://www.youtube.com/watch?v=2x9qFt9j9TE",
+    "published_at": "2026-11-08T18:30:05.000Z",
+    "checked_at": "2026-12-07T03:52:44.504Z"
+  },
+  "youtube-video:9XfHbTKA4xs": {
+    "url": "https://www.youtube.com/watch?v=9XfHbTKA4xs",
+    "published_at": "2026-11-25T22:40:18.000Z",
+    "checked_at": "2026-12-07T03:52:44.504Z"
+  },
+  "youtube-video:IMWIjiZBNrA": {
+    "url": "https://www.youtube.com/watch?v=IMWIjiZBNrA",
+    "published_at": "2026-11-11T03:33:10.000Z",
+    "checked_at": "2026-12-07T03:52:44.504Z"
+  },
   "youtube:UC3r0pH_hFFBhU8iv73BTQaA": {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3r0pH_hFFBhU8iv73BTQaA",
     "videos": [
@@ -115,5 +130,36 @@
       }
     ],
     "checked_at": "2026-12-06T20:40:41.927Z"
+  },
+  "youtube:UCSMl4d2sT1vxCc6sCldOxxw": {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSMl4d2sT1vxCc6sCldOxxw",
+    "videos": [
+      {
+        "id": "UlmFtZq57BI",
+        "title": "🎛️🔥 New Am MOD Release for the Akai MPC Sample!",
+        "published_at": "2026-11-30T19:10:57.000Z"
+      },
+      {
+        "id": "XD6FvjXvik8",
+        "title": "🎸 Experimenting with recording guitar through Am MOD on the Akai MPC Sample!",
+        "published_at": "2026-11-27T23:30:57.000Z"
+      },
+      {
+        "id": "YLD2fXu4bH0",
+        "title": "One Beat a Day Challenge! 🎛️🔥 Am MOD | Akai MPC Sample ✌️",
+        "published_at": "2026-11-23T14:28:59.000Z"
+      },
+      {
+        "id": "9icnUz4Pm5U",
+        "title": "Am MOD keeps evolving! 🎛️🔥",
+        "published_at": "2026-11-23T02:40:42.000Z"
+      },
+      {
+        "id": "ex8CjPLyFOs",
+        "title": "Akai MPC Sample: микшер, сайдчейн, стемы и Piano Roll | AM Mod — часть 2",
+        "published_at": "2026-11-19T21:32:58.000Z"
+      }
+    ],
+    "checked_at": "2026-12-07T03:52:44.357Z"
   }
 }
