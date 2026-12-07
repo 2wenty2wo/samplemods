@@ -9,9 +9,10 @@ import { GISCUS, giscusScriptAttributes, isGiscusConfigured } from '../src/lib/g
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// 1. Default config stays dormant until Discussions + Giscus App IDs are added.
-assert.equal(isGiscusConfigured(), false, 'default config has no IDs yet');
-assert.equal(giscusScriptAttributes(), null);
+// 1. Without IDs the config stays dormant.
+const emptyConfig = { ...GISCUS, repoId: '', categoryId: '' };
+assert.equal(isGiscusConfigured(emptyConfig), false, 'config without IDs is dormant');
+assert.equal(giscusScriptAttributes(emptyConfig), null);
 assert.equal(giscusScriptAttributes({ ...GISCUS, repoId: 'R_123', categoryId: '   ' }), null);
 assert.equal(giscusScriptAttributes({ ...GISCUS, repoId: '', categoryId: 'DIC_123' }), null);
 
@@ -53,7 +54,7 @@ try {
 
 	const stripComments = (html) => html.replace(/<!--[\s\S]*?-->/g, '').trim();
 
-	const dormant = render(Comments, { props: { pathname: '/app/sampleterm/', repo: 'OSCILLUNE/SampleTERM' } });
+	const dormant = render(Comments, { props: { pathname: '/app/sampleterm/', repo: 'OSCILLUNE/SampleTERM', config: emptyConfig } });
 	assert.equal(stripComments(dormant.body), '', 'Comments renders nothing while IDs are empty');
 
 	const withRepo = render(Comments, {
