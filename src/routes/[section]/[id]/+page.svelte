@@ -304,10 +304,6 @@
 				/>
 				<ReleasesList {mod} {releases} {formatUpdated} />
 				<SuggestEditBar {editOnGithubUrl} {reportProblemUrl} />
-				<Comments
-					pathname={page.url.pathname}
-					repo={mod.repo && mod.status !== 'removed' ? mod.repo : null}
-				/>
 			</div>
 
 			<aside class="detail-side-col" aria-label="Quick facts and related projects">
@@ -325,6 +321,11 @@
 				/>
 				<RelatedEntries {mod} {byId} {compatibleIds} {launcherIds} {bootReportUrl} compatRows={mod.compat_rows} compatMeta={data.compatMeta} />
 			</aside>
+
+			<Comments
+				pathname={page.url.pathname}
+				repo={mod.repo && mod.status !== 'removed' ? mod.repo : null}
+			/>
 		</div>
 	</article>
 
@@ -378,17 +379,16 @@
 		min-width: 0;
 	}
 
-.detail-main-col :global(.comments-panel) {
-		width: 100%;
-		max-width: 72ch;
-	}
-
 .detail-side-col {
 		grid-column: 2;
 		grid-row: 1;
 		display: grid;
 		gap: 1.65rem;
 		min-width: 0;
+	}
+
+.detail-grid > :global(.comments-panel) {
+		grid-column: 1 / -1;
 	}
 
 @media (max-width: 960px) {
@@ -402,13 +402,14 @@
 			grid-row: 1;
 		}
 
-.detail-main-col :global(.comments-panel) {
-			max-width: 100%;
-		}
-
 .detail-side-col {
 			grid-column: 1;
 			grid-row: 2;
+		}
+
+.detail-grid > :global(.comments-panel) {
+			grid-column: 1;
+			grid-row: 3;
 		}
 	}
 </style>
