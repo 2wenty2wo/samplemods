@@ -4,57 +4,50 @@
 	 *   totalMods: number,
 	 *   totalMakers: number,
 	 *   latestUpdateLabel: string | null,
-	 *   mascot?: '0' | '1' | '2' | '3' | '4' | '5'
+	 *   mascot?: '0' | '1' | '2' | '3' | '4' | '5' | '6'
 	 * }} */
-	let { totalMods, totalMakers, latestUpdateLabel, mascot = '5' } = $props();
+	let { totalMods, totalMakers, latestUpdateLabel, mascot = '2' } = $props();
 </script>
 
 <section
 	class="mpc-hero-band hero-band"
 	data-mascot={mascot}
-	style="--mascot-url: url('{base}/mascots/whistle.svg')"
 	aria-label="Catalog overview"
 >
 	<div class="mpc-hero-inner">
 		<div class="mpc-hero-screen hero-screen">
-			{#if mascot === '1' || mascot === '2' || mascot === '5'}
-				<span class="hero-mascot hero-mascot-bg" aria-hidden="true"></span>
+			{#if mascot !== '0'}
+				<img
+					class="hero-mascot"
+					src="{base}/mascots/whistle.svg"
+					alt=""
+					aria-hidden="true"
+					decoding="async"
+				/>
 			{/if}
 
 			<div class="mpc-hero-top">
 				<div class="hero-title-group">
-					{#if mascot === '4'}
-						<span class="hero-mascot hero-mascot-inline" aria-hidden="true"></span>
-					{/if}
-					<div class="hero-title-copy">
-						<p class="mpc-hero-kicker hero-kicker">COMMUNITY CATALOG FOR THE AKAI MPC SAMPLE</p>
-						<h1 class="mpc-hero-title hero-headline">
-							Custom firmware, synths, games &amp; tools for the <span class="hero-accent">Akai MPC Sample</span>.
-						</h1>
-					</div>
+					<p class="mpc-hero-kicker hero-kicker">COMMUNITY CATALOG FOR THE AKAI MPC SAMPLE</p>
+					<h1 class="mpc-hero-title hero-headline">
+						Custom firmware, synths, games &amp; tools for the <span class="hero-accent">Akai MPC Sample</span>.
+					</h1>
 				</div>
 
-				<div class="hero-stats-wrap">
-					{#if mascot === '3'}
-						<span class="hero-mascot-peek-clip" aria-hidden="true">
-							<span class="hero-mascot hero-mascot-peek"></span>
-						</span>
-					{/if}
-					<dl class="mpc-hero-stats" aria-label="Catalog statistics">
-						<div class="mpc-stat-box">
-							<dt>PROJECTS</dt>
-							<dd class="stat-amber">{totalMods}</dd>
-						</div>
-						<div class="mpc-stat-box">
-							<dt>MAKERS</dt>
-							<dd class="stat-white"><a href="{base}/makers/" aria-label="Browse {totalMakers} makers">{totalMakers}</a></dd>
-						</div>
-						<div class="mpc-stat-box">
-							<dt>LATEST UPDATE</dt>
-							<dd class="stat-cyan stat-date">{latestUpdateLabel ?? '—'}</dd>
-						</div>
-					</dl>
-				</div>
+				<dl class="mpc-hero-stats" aria-label="Catalog statistics">
+					<div class="mpc-stat-box">
+						<dt>PROJECTS</dt>
+						<dd class="stat-amber">{totalMods}</dd>
+					</div>
+					<div class="mpc-stat-box">
+						<dt>MAKERS</dt>
+						<dd class="stat-white"><a href="{base}/makers/" aria-label="Browse {totalMakers} makers">{totalMakers}</a></dd>
+					</div>
+					<div class="mpc-stat-box">
+						<dt>LATEST UPDATE</dt>
+						<dd class="stat-cyan stat-date">{latestUpdateLabel ?? '—'}</dd>
+					</div>
+				</dl>
 			</div>
 		</div>
 	</div>
@@ -69,6 +62,13 @@
 	.hero-screen {
 		position: relative;
 		overflow: hidden;
+	}
+
+	/* Soft backlit screen aura behind the mascot zone so black cartoon limbs and motion bursts separate cleanly from #000. */
+	.hero-band:not([data-mascot='0']) .hero-screen {
+		background:
+			radial-gradient(ellipse 340px 210px at 90% 56%, rgb(56 182 232 / 0.14), rgb(246 244 240 / 0.06) 44%, transparent 74%),
+			#000;
 	}
 
 	.mpc-hero-top {
@@ -96,154 +96,148 @@
 		color: var(--mpc-screen-amber);
 	}
 
-	.hero-stats-wrap {
-		position: relative;
-	}
-
 	.stat-date {
 		font-size: 0.92rem;
 	}
 
-	/* Shared single-colour vector mask so CSS can recolour static/mascots/whistle.svg cleanly. */
+	/* True-colour 2-layer mascot SVG (off-white paper + near-black ink, never inverted). */
 	.hero-mascot {
+		position: absolute;
+		z-index: 1;
 		display: block;
+		width: auto;
+		max-width: none;
 		pointer-events: none;
 		user-select: none;
-		aspect-ratio: 1065 / 1188;
-		background-color: currentColor;
-		-webkit-mask-image: var(--mascot-url);
-		mask-image: var(--mascot-url);
-		-webkit-mask-repeat: no-repeat;
-		mask-repeat: no-repeat;
-		-webkit-mask-position: center;
-		mask-position: center;
-		-webkit-mask-size: contain;
-		mask-size: contain;
+		filter:
+			drop-shadow(0 0 1.2px rgb(246 244 240 / 0.45))
+			drop-shadow(0 4px 14px rgb(0 0 0 / 0.6));
 	}
 
-	/* Option 1: Big tone-on-tone silkscreen watermark behind the stats on the right. */
-	.hero-band[data-mascot='1'] .hero-mascot-bg {
-		position: absolute;
-		right: 1.35rem;
+	/* 1: Full body standing cleanly beside the stats. */
+	.hero-band[data-mascot='1'] .hero-mascot {
+		right: 1rem;
 		top: 50%;
-		z-index: 1;
-		height: 222px;
-		color: #e6ecf5;
-		opacity: 0.16;
-		transform: translateY(-41%) rotate(-4deg);
+		height: 148px;
+		transform: translateY(-50%);
 	}
 
-	.hero-band[data-mascot='1'] .mpc-stat-box {
-		background: rgb(22 22 26 / 0.92);
+	.hero-band[data-mascot='1'] .mpc-hero-stats {
+		margin-right: 146px;
 	}
 
-	/* Option 2: Mascot casually walking in from the right edge, framed/cropped by the bezel. */
-	.hero-band[data-mascot='2'] .hero-mascot-bg {
-		position: absolute;
-		right: -20px;
-		bottom: -28px;
-		z-index: 1;
-		height: 186px;
-		color: #dce3ee;
-		opacity: 0.4;
-		transform: rotate(-3deg);
+	/* 2: Medium shot — upper torso/face/knobs cropped cleanly by the bottom edge. */
+	.hero-band[data-mascot='2'] .hero-mascot {
+		right: 0.65rem;
+		top: 8px;
+		height: 236px;
 	}
 
-	.hero-band[data-mascot='2'] .hero-stats-wrap {
-		margin-right: 128px;
+	.hero-band[data-mascot='2'] .hero-title-group {
+		max-width: 550px;
 	}
 
-	/* Option 3: Peeking cheerfully up from behind the top edge of the stats bar. */
-	.hero-band[data-mascot='3'] .hero-stats-wrap {
-		position: relative;
+	.hero-band[data-mascot='2'] .mpc-hero-stats {
+		margin-right: 214px;
+	}
+
+	/* 3: Close-up — big whistling screen-face + raised glove bleeding off the right/bottom edges. */
+	.hero-band[data-mascot='3'] .hero-mascot {
+		right: -28px;
+		top: -16px;
+		height: 336px;
+		transform: rotate(2deg);
+	}
+
+	.hero-band[data-mascot='3'] .hero-title-group {
+		max-width: 520px;
 	}
 
 	.hero-band[data-mascot='3'] .mpc-hero-stats {
-		position: relative;
-		z-index: 2;
+		margin-right: 268px;
 	}
 
-	.hero-band[data-mascot='3'] .hero-mascot-peek-clip {
-		position: absolute;
-		right: 12px;
-		bottom: calc(100% - 2px);
-		z-index: 1;
-		width: 122px;
-		height: 68px;
-		overflow: hidden;
-		pointer-events: none;
+	/* 4: Extreme close-up — oversized face filling the right side behind the stats (stats stay crisp & readable). */
+	.hero-band[data-mascot='4'] .hero-mascot {
+		right: -28px;
+		top: -46px;
+		height: 520px;
+		opacity: 0.34;
+		transform: rotate(3deg);
+		filter: drop-shadow(0 0 1px rgb(246 244 240 / 0.25));
 	}
 
-	.hero-band[data-mascot='3'] .hero-mascot-peek {
-		width: 112px;
-		color: #e8edf5;
-		opacity: 0.86;
-		transform: translate(4px, 3px) rotate(3deg);
+	.hero-band[data-mascot='4'] .mpc-stat-box {
+		background: rgb(14 15 19 / 0.94);
+		border-color: #4f5360;
+		box-shadow: 0 2px 10px rgb(0 0 0 / 0.72);
 	}
 
-	/* Option 4: Crisp solid mascot lockup right beside the headline. */
-	.hero-band[data-mascot='4'] .hero-title-group {
-		display: flex;
-		align-items: center;
-		gap: 1.15rem;
-		max-width: 740px;
+	/* 5: Peeking up from the bottom edge — whistling head, raised hand & burst lines popping up. */
+	.hero-band[data-mascot='5'] .hero-mascot {
+		right: 0.75rem;
+		bottom: -162px;
+		height: 292px;
+		transform: rotate(4deg);
 	}
 
-	.hero-band[data-mascot='4'] .hero-mascot-inline {
-		flex: 0 0 auto;
-		width: 96px;
-		color: #eef2f8;
-		opacity: 0.95;
+	.hero-band[data-mascot='5'] .hero-title-group {
+		max-width: 545px;
 	}
 
-	/* Option 5: Accent-coloured LCD line art (screen cyan) with subtle idle bob. */
-	.hero-band[data-mascot='5'] .hero-mascot-bg {
-		position: absolute;
-		right: 1rem;
-		top: 50%;
-		z-index: 1;
-		height: 144px;
-		color: var(--mpc-screen-cyan);
-		opacity: 0.85;
-		filter: drop-shadow(0 0 8px rgb(56 182 232 / 0.25));
-		transform: translateY(-50%);
-		animation: mascot-bob 4.4s ease-in-out infinite;
+	.hero-band[data-mascot='5'] .mpc-hero-stats {
+		margin-right: 228px;
 	}
 
-	.hero-band[data-mascot='5'] .hero-stats-wrap {
-		margin-right: 148px;
+	/* 6: Tilted / dynamic — rotated, casually walking in from the right edge with subtle idle sway. */
+	.hero-band[data-mascot='6'] .hero-mascot {
+		right: -16px;
+		bottom: -38px;
+		height: 204px;
+		transform: rotate(-11deg);
+		animation: mascot-strut 4.4s ease-in-out infinite;
 	}
 
-	@keyframes mascot-bob {
+	.hero-band[data-mascot='6'] .hero-title-group {
+		max-width: 580px;
+	}
+
+	.hero-band[data-mascot='6'] .mpc-hero-stats {
+		margin-right: 162px;
+	}
+
+	@keyframes mascot-strut {
 		0%,
 		100% {
-			transform: translateY(-50%) rotate(0deg);
+			transform: translateY(0) rotate(-11deg);
 		}
 		50% {
-			transform: translateY(calc(-50% - 5px)) rotate(1.5deg);
+			transform: translateY(-4px) rotate(-9.5deg);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero-band[data-mascot='5'] .hero-mascot-bg {
+		.hero-band[data-mascot='6'] .hero-mascot {
 			animation: none;
 		}
 	}
 
-	/* Medium widths: keep stats flush right and lower right-side mascot opacity so stats never wrap awkwardly. */
-	@media (max-width: 1120px) {
-		.hero-band[data-mascot='2'] .hero-stats-wrap,
-		.hero-band[data-mascot='5'] .hero-stats-wrap {
+	/* Mid-width viewports: keep stats flush right and dim mascot slightly so nothing overlaps or wraps awkwardly. */
+	@media (max-width: 1150px) {
+		.hero-band .hero-title-group {
+			max-width: 600px;
+		}
+
+		.hero-band .mpc-hero-stats {
 			margin-right: 0;
 		}
 
-		.hero-band[data-mascot='2'] .hero-mascot-bg {
-			opacity: 0.14;
+		.hero-band:not([data-mascot='4']) .hero-mascot {
+			opacity: 0.24;
 		}
 
-		.hero-band[data-mascot='5'] .hero-mascot-bg {
-			opacity: 0.18;
-			filter: none;
+		.hero-band .mpc-stat-box {
+			background: rgb(18 18 22 / 0.93);
 		}
 	}
 
@@ -277,31 +271,42 @@
 			white-space: nowrap;
 		}
 
-		/* Mobile: keep the hero compact and headline 100% crisp. */
-		.hero-band[data-mascot='1'] .hero-mascot-bg {
-			right: -4px;
-			height: 112px;
-			opacity: 0.1;
+		/* Mobile: keep the phone hero tight and headline 100% readable. */
+		.hero-band[data-mascot='1'] .hero-title-group {
+			padding-right: 68px;
 		}
 
-		.hero-band[data-mascot='2'] .hero-mascot-bg,
-		.hero-band[data-mascot='3'] .hero-mascot-peek-clip {
+		.hero-band[data-mascot='1'] .hero-mascot {
+			right: 0.55rem;
+			top: 50%;
+			height: 68px;
+			opacity: 1;
+			transform: translateY(-50%);
+		}
+
+		.hero-band[data-mascot='2'] .hero-mascot,
+		.hero-band[data-mascot='3'] .hero-mascot,
+		.hero-band[data-mascot='6'] .hero-mascot {
 			display: none;
 		}
 
-		.hero-band[data-mascot='4'] .hero-title-group {
-			gap: 0.75rem;
+		.hero-band[data-mascot='4'] .hero-mascot {
+			right: -36px;
+			top: -22px;
+			height: 230px;
+			opacity: 0.16;
 		}
 
-		.hero-band[data-mascot='4'] .hero-mascot-inline {
-			width: 52px;
+		.hero-band[data-mascot='5'] .hero-title-group {
+			padding-right: 110px;
 		}
 
-		.hero-band[data-mascot='5'] .hero-mascot-bg {
-			right: -4px;
-			height: 94px;
-			opacity: 0.14;
-			filter: none;
+		.hero-band[data-mascot='5'] .hero-mascot {
+			right: 0.15rem;
+			bottom: -56px;
+			height: 116px;
+			opacity: 0.96;
+			transform: rotate(3deg);
 		}
 	}
 
@@ -316,8 +321,20 @@
 			font-size: 1.15rem;
 		}
 
-		.hero-band[data-mascot='4'] .hero-mascot-inline {
-			width: 44px;
+		.hero-band[data-mascot='1'] .hero-title-group {
+			padding-right: 54px;
+		}
+
+		.hero-band[data-mascot='1'] .hero-mascot {
+			height: 54px;
+		}
+
+		.hero-band[data-mascot='5'] .hero-title-group {
+			padding-right: 0;
+		}
+
+		.hero-band[data-mascot='5'] .hero-mascot {
+			display: none;
 		}
 	}
 </style>

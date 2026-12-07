@@ -74,8 +74,8 @@
 
 	/** Phone cards are rows; ?cards=stack shows the old tall card for comparison. */
 	let cardLayout = $state(/** @type {'row' | 'stack'} */ ('row'));
-	/** Exploration mockup: ?mascot=1..5 (0 = none). Defaults to our pick (5). */
-	let mascot = $state(/** @type {'0' | '1' | '2' | '3' | '4' | '5'} */ ('5'));
+	/** Exploration mockup: ?mascot=1..6 (0 = none). */
+	let mascot = $state(/** @type {'0' | '1' | '2' | '3' | '4' | '5' | '6'} */ ('2'));
 
 	afterNavigate(async () => {
 		if (typeof window === 'undefined') return;
@@ -88,9 +88,10 @@
 			rawMascot === '2' ||
 			rawMascot === '3' ||
 			rawMascot === '4' ||
-			rawMascot === '5'
+			rawMascot === '5' ||
+			rawMascot === '6'
 				? rawMascot
-				: '5';
+				: '2';
 		section = sectionFromParam(params.get('section'));
 		firmware = firmwareFromParam(params.get('fw'));
 		query = params.get('q') ?? '';
