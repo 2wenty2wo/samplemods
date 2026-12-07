@@ -178,6 +178,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "dualbank": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.1",
+      "repo": "GreasyCratez/DualBank",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with DualBank 2 0.3.1 (official mpc-aarch64 release asset); lossless WebP, native 320x240"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.1",
+      "repo": "GreasyCratez/DualBank",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with DualBank 2 0.3.1 (official mpc-aarch64 release asset), SHIFT held; lossless WebP, native 320x240"
+    }
+  ],
   "draw-handler": [
     {
       "file": "screenshots/01-stompbox-page.gif",
