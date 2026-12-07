@@ -20,7 +20,7 @@
 	/* Hardware Button & Screen Accents */
 	--mpc-wordmark-red: #e6243c;
 	--mpc-accent-red: #a6192e;
-	--mpc-link: #00699a; /* light boxes; dark screens use --mpc-screen-cyan (#38b6e8) */
+	--mpc-link: #005a87; /* light boxes; dark screens use --mpc-screen-cyan (#38b6e8) */
 	--mpc-btn-orange: #ff8a1e;
 	--mpc-btn-blue: #008cc1;
 	--mpc-btn-blue-light: #1da1db;
