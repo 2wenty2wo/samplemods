@@ -20,6 +20,10 @@ assert.equal(deriveVersionFromTitle('/releases/CustomBuild.zip'), 'CustomBuild')
 assert.equal(releaseDisplayLabel('v1.2.9', 'GRIDZILLA 1.2.9'), 'v1.2.9');
 assert.equal(releaseDisplayLabel('maiaos', 'MaiaOS - Beta V2'), 'MaiaOS - Beta V2');
 assert.equal(releaseDisplayLabel('GRIDZILLA', null), 'GRIDZILLA');
+assert.equal(releaseDisplayLabel('card-latest', 'Demo: SD card zip (built 2026-12-07 02:08 UTC)'), 'card-latest');
+assert.equal(releaseDisplayLabel('nightly', 'Demo rolling build'), 'nightly');
+assert.equal(releaseDisplayLabel('stable', 'Demo 1.2.3'), 'Demo 1.2.3');
+assert.equal(releaseDisplayLabel(null, null), '');
 
 // selectNewestCatalogEntries: newest-first order + limit + null added handling; may overlap Latest releases
 {

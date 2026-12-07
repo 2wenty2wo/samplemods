@@ -70,7 +70,7 @@
 						<ul class="latest-releases-list mpc-tray mpc-tray-list">
 							{#each releases as rel (rel.key)}
 								<li>
-									<ReleaseRow {rel} compact={true} />
+									<ReleaseRow {rel} compact={true} showPrerelease={false} />
 								</li>
 							{/each}
 						</ul>

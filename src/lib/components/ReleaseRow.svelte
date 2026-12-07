@@ -37,9 +37,10 @@
 	 *   },
 	 *   compact?: boolean,
 	 *   showVersion?: boolean,
+	 *   showPrerelease?: boolean,
 	 *   hrefHash?: string
 	 * }} */
-	let { rel, compact = false, showVersion = true, hrefHash = '#releases' } = $props();
+	let { rel, compact = false, showVersion = true, showPrerelease = true, hrefHash = '#releases' } = $props();
 
 	const thumbSrc = $derived(assetUrl(rel.thumb?.src));
 	const glow = $derived(sectionGlow(rel.section));
@@ -120,7 +121,7 @@
 			{#if showVersion && (rel.label ?? rel.tag)}
 				<div class="compact-version-wrap">
 					<span class="screen-badge date compact-tag" title={rel.label ?? rel.tag}>{rel.label ?? rel.tag}</span>
-					{#if rel.prerelease}
+					{#if showPrerelease && rel.prerelease}
 						<span class="badge-status beta compact-prerelease">Pre-release</span>
 					{/if}
 				</div>
@@ -298,8 +299,9 @@
 	}
 
 	.compact-name {
+		flex-shrink: 0;
 		min-width: 0;
-		max-width: 34ch;
+		max-width: min(34ch, 40%);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -324,7 +326,7 @@
 
 	.compact-tag {
 		display: inline-block;
-		/* Full tag when the row has room; only ellipsis when the row itself runs out of space. */
+		/* Project names keep their space; long tags ellipsize in the space left over. */
 		max-width: 100%;
 		overflow: hidden;
 		text-overflow: ellipsis;

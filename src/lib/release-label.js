@@ -1,6 +1,6 @@
 /**
  * Display label for a release: keep tags that already look like versions;
- * otherwise prefer the release title/name when present.
+ * otherwise use a versioned title/name or the rolling tag.
  *
  * @param {string | null | undefined} tag
  * @param {string | null | undefined} name
@@ -10,6 +10,6 @@ export function releaseDisplayLabel(tag, name) {
 	const t = String(tag ?? '').trim();
 	const n = String(name ?? '').trim();
 	if (/\d/.test(t)) return t || n;
-	if (n) return n;
-	return t;
+	if (/\bv\d+\b|\b\d+\.\d+\b/i.test(n)) return n;
+	return t || n;
 }
