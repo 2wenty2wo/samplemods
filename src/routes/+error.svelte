@@ -13,9 +13,13 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<section class="mpc-hero-band" aria-label={is404 ? 'Page not found' : 'Error'}>
+<section class="mpc-hero-band error-hero-band" aria-label={is404 ? 'Page not found' : 'Error'}>
 	<div class="mpc-hero-inner">
-		<div class="mpc-hero-screen">
+		<div class="mpc-hero-screen error-screen">
+			<div class="error-rays" aria-hidden="true"></div>
+			<div class="error-mascot-slot" aria-hidden="true">
+				<img class="error-mascot-img" src="{base}/mascots/shrug.svg" alt="" width="1212" height="1207" />
+			</div>
 			<div class="error-kicker-row">
 				<p class="mpc-hero-kicker">ERROR {page.status}</p>
 				<p class="error-path">{page.url.pathname}</p>
@@ -79,6 +83,85 @@
 </div>
 
 <style>
+	/* Same peek as the home hero: rays behind, shrugging mascot breaking out of the top. */
+	.error-hero-band {
+		padding-top: 4rem;
+		overflow-x: clip;
+	}
+
+	.error-screen {
+		position: relative;
+		padding-right: 330px;
+	}
+
+	.error-screen > :not(.error-rays, .error-mascot-slot) {
+		position: relative;
+		z-index: 2;
+	}
+
+	.error-rays {
+		position: absolute;
+		inset: 0;
+		background: repeating-conic-gradient(from 0deg at calc(100% - 170px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
+		border-radius: 7px;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.error-mascot-slot {
+		position: absolute;
+		z-index: 1;
+		right: 20px;
+		top: -58px;
+		bottom: 0;
+		width: 320px;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.error-mascot-img {
+		position: absolute;
+		right: 12px;
+		top: 0;
+		height: 300px;
+		width: auto;
+		max-width: none;
+		filter: drop-shadow(1.5px 0 0 #f6f4f0) drop-shadow(-1.5px 0 0 #f6f4f0) drop-shadow(0 1.5px 0 #f6f4f0)
+			drop-shadow(0 -1.5px 0 #f6f4f0) drop-shadow(10px 10px 0 #090a0d);
+	}
+
+	@media (max-width: 640px) {
+		.error-hero-band {
+			padding-top: 1.05rem;
+		}
+
+		.error-screen {
+			padding-right: 150px;
+		}
+
+		/* Rays fan out from the mascot's middle. */
+		.error-rays {
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 78px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+		}
+
+		/* Plenty of height on phones: sit him inside the box, vertically centred. */
+		.error-mascot-slot {
+			right: 8px;
+			top: 0;
+			width: 140px;
+			overflow: visible;
+		}
+
+		.error-mascot-img {
+			right: 0;
+			top: 50%;
+			transform: translateY(-50%);
+			height: 140px;
+			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
+				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
+		}
+	}
+
 	.error-kicker-row {
 		display: flex;
 		flex-wrap: wrap;

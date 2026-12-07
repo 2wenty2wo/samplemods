@@ -161,7 +161,7 @@
 		}
 
 		.hero-accent-stripe {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 65px) 100%, #000 0deg 9deg, #17191f 9deg 18deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 87px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
 		.hero-layout {
