@@ -2,7 +2,7 @@ name: SampleTERM
 description: >-
   An on-device Linux terminal for the AKAI MPC Sample with interactive Bash.
   Type with the pads or DATA encoder, browse command presets, and export session
-  logs and screenshots to SD. Requires firmware 1.4.0.8 and official Developer Mode.
+  logs and screenshots to SD.
 repo: OSCILLUNE/SampleTERM
 website: https://oscillune.github.io/SampleTERM/
 author: OSCILLUNE
