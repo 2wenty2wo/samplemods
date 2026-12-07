@@ -285,7 +285,7 @@ audience: [musician]
 	/* Same hero style as home/404: rays from the mascot, paper plane breaking out of the top. */
 	.submit-screen {
 		position: relative;
-		padding-right: 330px;
+		padding-right: 400px;
 	}
 
 	.submit-screen > :not(.submit-rays, .submit-mascot-slot) {
@@ -296,7 +296,7 @@ audience: [musician]
 	.submit-rays {
 		position: absolute;
 		inset: 0;
-		background: repeating-conic-gradient(from 0deg at calc(100% - 170px) 60%, #000 0deg 8deg, #17191f 8deg 16deg);
+		background: repeating-conic-gradient(from 0deg at calc(100% - 200px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
 		border-radius: 7px;
 		z-index: 1;
 		pointer-events: none;
@@ -305,22 +305,49 @@ audience: [musician]
 	.submit-mascot-slot {
 		position: absolute;
 		z-index: 1;
-		right: 20px;
-		top: -58px;
+		right: 10px;
+		top: -34px;
 		bottom: 0;
-		width: 300px;
+		width: 410px;
+		overflow: hidden;
 		pointer-events: none;
 	}
 
 	.submit-mascot-img {
 		position: absolute;
-		right: 0;
-		bottom: 8px;
-		height: 210px;
+		right: 10px;
+		top: 0;
+		height: 290px;
 		width: auto;
 		max-width: none;
 		filter: drop-shadow(1.5px 0 0 #f6f4f0) drop-shadow(-1.5px 0 0 #f6f4f0) drop-shadow(0 1.5px 0 #f6f4f0)
 			drop-shadow(0 -1.5px 0 #f6f4f0) drop-shadow(10px 10px 0 #090a0d);
+	}
+
+	/* Narrower: the box gets taller, so sit him inside it, vertically centred. */
+	@media (max-width: 900px) {
+		.submit-screen {
+			padding-right: 210px;
+		}
+
+		.submit-rays {
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 103px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+		}
+
+		.submit-mascot-slot {
+			right: 8px;
+			top: 0;
+			width: 190px;
+			overflow: visible;
+		}
+
+		.submit-mascot-img {
+			right: 0;
+			top: 50%;
+			transform: translateY(-50%);
+			height: auto;
+			width: 190px;
+		}
 	}
 
 	@media (max-width: 640px) {
@@ -332,18 +359,11 @@ audience: [musician]
 			background-image: repeating-conic-gradient(from 0deg at calc(100% - 78px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
-		/* Phones: sit him inside the box, vertically centred. */
 		.submit-mascot-slot {
-			right: 8px;
-			top: 0;
 			width: 140px;
 		}
 
 		.submit-mascot-img {
-			top: 50%;
-			bottom: auto;
-			transform: translateY(-50%);
-			height: auto;
 			width: 140px;
 			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
 				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
