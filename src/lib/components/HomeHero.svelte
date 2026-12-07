@@ -53,7 +53,7 @@
 		top: 0;
 		right: 0;
 		bottom: 0;
-		width: 250px;
+		width: 300px;
 		background: var(--mpc-screen-cyan);
 		border-left: 4px solid #090a0d;
 		border-radius: 0 7px 7px 0;
@@ -105,8 +105,8 @@
 	.hero-mascot-img {
 		position: absolute;
 		right: -24px;
-		top: -62px;
-		height: 290px;
+		top: -74px;
+		height: 334px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -120,7 +120,7 @@
 
 	@media (max-width: 1120px) {
 		.hero-accent-stripe {
-			width: 212px;
+			width: 250px;
 		}
 
 		.hero-layout {
@@ -130,8 +130,8 @@
 
 		.hero-mascot-img {
 			right: -16px;
-			top: -56px;
-			height: 260px;
+			top: -66px;
+			height: 300px;
 		}
 	}
 
@@ -152,7 +152,7 @@
 		}
 
 		.hero-accent-stripe {
-			width: 84px;
+			width: 118px;
 		}
 
 		.hero-layout {
@@ -179,7 +179,7 @@
 
 		.hero-mascot-img {
 			right: -6px;
-			top: -28px;
+			top: -12px;
 			height: 146px;
 			filter:
 				drop-shadow(2px 0 0 #f6f4f0)
