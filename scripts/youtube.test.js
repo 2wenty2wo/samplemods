@@ -172,6 +172,36 @@ assert.deepEqual(
 );
 assert.deepEqual(mergeVideos([], []), []);
 
+// Manual and automatic videos share dates; missing/invalid dates and equal dates keep input order.
+{
+	const manual = [
+		{ id: 'zzzzzzzzzz9', title: 'Undated first' },
+		{ id: 'aaaaaaaaaa1', title: 'Manual title wins' },
+		{ id: 'yyyyyyyyyy8', title: 'Undated second' },
+		{ id: 'xxxxxxxxxx7', title: 'Manual dated' }
+	];
+	const state = {
+		[`youtube:${CHANNEL}`]: cache,
+		'youtube-video:zzzzzzzzzz9': { published_at: 42 },
+		'youtube-video:xxxxxxxxxx7': { published_at: '2026-12-02T00:00:00Z' },
+		'youtube-video:yyyyyyyyyy8': { published_at: 'not a date' },
+		'youtube-video:aaaaaaaaaa1': { published_at: '2026-12-09' }
+	};
+	assert.deepEqual(mergeVideos(manual, matches, state), [
+		{ id: 'cccccccccc3', title: 'The MP Selector update' },
+		{ id: 'xxxxxxxxxx7', title: 'Manual dated' },
+		{ id: 'aaaaaaaaaa1', title: 'Manual title wins' },
+		{ id: 'zzzzzzzzzz9', title: 'Undated first' },
+		{ id: 'yyyyyyyyyy8', title: 'Undated second' }
+	]);
+	const equalDates = {
+		'youtube-video:zzzzzzzzzz9': { published_at: '2026-12-02T00:00:00Z' },
+		'youtube-video:aaaaaaaaaa1': { published_at: '2026-12-02T00:00:00Z' }
+	};
+	assert.deepEqual(mergeVideos(manual.slice(0, 2), [], equalDates), manual.slice(0, 2));
+	assert.deepEqual(manual.map((v) => v.id), ['zzzzzzzzzz9', 'aaaaaaaaaa1', 'yyyyyyyyyy8', 'xxxxxxxxxx7'], 'inputs are not reordered');
+}
+
 // Duplicate IDs never reach the page (it keys its list by video ID).
 const dupCache = {
 	videos: [

@@ -5,6 +5,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
+	channelVideoDates,
+	collectManualVideos,
 	decideWatchUpdate,
 	diffPageWatchLines,
 	extractElementById,
@@ -20,9 +22,12 @@ import {
 	pageWatchStateKey,
 	parseFeedItems,
 	parseYoutubeFeed,
+	parseYoutubeVideoDate,
+	resolveVideoDate,
 	runWatch,
 	serializeState,
-	watchVersionPattern
+	watchVersionPattern,
+	youtubeVideoPageUrl
 } from './watch.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -744,6 +749,134 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 	}
 }
 
+// ---- Manual video dates (`videos:`): cached under `youtube-video:<id>`, no repeated HTTP ----
+{
+	const A = 'aaaaaaaaaa1';
+	const B = 'bbbbbbbbbb2';
+	const C = 'cccccccccc3';
+	const D = 'dddddddddd4';
+	const pageUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
+	const micro = (id, date) => `<html><head><meta itemprop="videoId" content="${id}"><meta itemprop="datePublished" content="${date}"></head></html>`;
+	const playerJson = (id, field, date) => `<html><link rel="canonical" href="${pageUrl(id)}"><script>var d={"microformat":{"${field}":"${date}"}};</script></html>`;
+
+	// Parser: structured dates only, for this video only.
+	assert.equal(parseYoutubeVideoDate(micro(A, '2026-11-30T08:15:00-08:00'), A), '2026-11-30T16:15:00.000Z');
+	assert.equal(parseYoutubeVideoDate(micro(A, '2026-11-30'), A), '2026-11-30T00:00:00.000Z', 'a date-only value is kept as that day');
+	assert.equal(parseYoutubeVideoDate(`<html><meta content='2026-10-02T01:02:03-07:00' itemprop='datePublished'><meta content="${A}" itemprop="videoId"></html>`, A), '2026-10-02T08:02:03.000Z', 'attribute order and quote style do not matter');
+	assert.equal(parseYoutubeVideoDate(`<html><link href="${pageUrl(A)}" rel="canonical"><meta itemprop="datePublished" content="2026-10-03T00:00:00Z"></html>`, A), '2026-10-03T00:00:00.000Z', 'the canonical link identifies the page');
+	assert.equal(parseYoutubeVideoDate(`<html><meta property="og:url" content="${pageUrl(A)}"><meta itemprop="datePublished" content="2026-10-04"></html>`, A), '2026-10-04T00:00:00.000Z', 'og:url identifies the page');
+	assert.throws(() => parseYoutubeVideoDate(playerJson(A, 'publishDate', '2026-10-02T01:02:03-07:00'), A), /no publication date/, 'player JSON dates are not used');
+	assert.throws(() => parseYoutubeVideoDate(playerJson(A, 'uploadDate', '2026-10-03'), A), /no publication date/, 'upload dates are not used');
+	assert.throws(() => parseYoutubeVideoDate(`<html><meta itemprop="datePublished" content="2026-10-02"><script>"videoId":"${A}"</script></html>`, A), /not the watch page/, 'a videoId inside script data does not identify the page');
+	assert.throws(() => parseYoutubeVideoDate(micro(A, '1700000000'), A), /no publication date/, 'numeric strings are not dates');
+	assert.throws(() => parseYoutubeVideoDate(micro(A, 'November 30, 2026'), A), /no publication date/, 'only ISO-shaped values are accepted');
+	assert.throws(() => parseYoutubeVideoDate(micro(B, '2026-11-30'), A), /not the watch page/, 'another video page is rejected');
+	assert.throws(() => parseYoutubeVideoDate('<html><body>Before you continue to YouTube</body></html>', A), /not the watch page/);
+	assert.throws(() => parseYoutubeVideoDate(micro(A, 'last Tuesday'), A), /no publication date/);
+	assert.throws(() => parseYoutubeVideoDate(`<html><meta itemprop="videoId" content="${A}"><h1>Posted 3 days ago</h1></html>`, A), /no publication date/, 'prose is never read');
+
+	// Collection: normalised, deduped across entries and link styles, bad lists skipped.
+	const withVideos = (id, videos) => ({ id, section: 'tools', record: { name: id, videos } });
+	const manual = [
+		withVideos('one', [{ title: 'A', url: pageUrl(A) }, { title: 'B', url: `https://youtu.be/${B}` }]),
+		withVideos('two', [{ title: 'A again', url: `https://www.youtube.com/embed/${A}` }, { title: 'C', url: pageUrl(C) }]),
+		withVideos('broken', [{ title: 'no link' }]),
+		{ id: 'none', section: 'tools', record: { name: 'None' } }
+	];
+	const realWarn = console.warn;
+	const warned = [];
+	console.warn = (message) => warned.push(String(message));
+	let collected;
+	try { collected = collectManualVideos(manual); } finally { console.warn = realWarn; }
+	assert.deepEqual([...collected], [[A, pageUrl(A)], [B, pageUrl(B)], [C, pageUrl(C)]], 'one canonical URL per distinct video, first listing wins');
+	assert.ok(warned.some((message) => /broken: videos\[0\]/.test(message)), 'a bad list is reported and skipped');
+	assert.equal(youtubeVideoPageUrl(A), pageUrl(A));
+
+	// Channel cache dates: valid ones only, first wins.
+	assert.deepEqual([...channelVideoDates({
+		'youtube:UC3r0pH_hFFBhU8iv73BTQaA': { videos: [{ id: A, title: 'x', published_at: '2026-12-01T01:00:00.000Z' }, { id: B, title: 'y', published_at: null }, { id: C, title: 'z', published_at: 'soon' }] },
+		'youtube:UCaaaaaaaaaaaaaaaaaaaaaa': { videos: [{ id: A, title: 'x', published_at: '2020-01-01T00:00:00.000Z' }] },
+		'youtube-video:ignored1': { url: 'u', published_at: '2026-01-01T00:00:00.000Z' }
+	})], [[A, '2026-12-01T01:00:00.000Z']]);
+
+	// resolveVideoDate: reuse > channel > one fetch; failures throw.
+	const never = async () => { throw new Error('unexpected fetch'); };
+	assert.equal(await resolveVideoDate({ id: A, url: pageUrl(A), previous: { url: pageUrl(A), published_at: '2026-01-01T00:00:00.000Z', checked_at: 'k' }, channelDate: '2026-02-02T00:00:00.000Z', fetchImpl: never, checkedAt: 'n' }), null, 'a dated cache is left alone');
+	assert.deepEqual(await resolveVideoDate({ id: A, url: pageUrl(A), previous: null, channelDate: '2026-02-02T00:00:00.000Z', fetchImpl: never, checkedAt: 'n' }), { url: pageUrl(A), published_at: '2026-02-02T00:00:00.000Z', checked_at: 'n' }, 'the channel date is used before any fetch');
+	await assert.rejects(resolveVideoDate({ id: A, url: pageUrl(A), previous: null, channelDate: undefined, fetchImpl: async () => new Response('no', { status: 429 }), checkedAt: 'n' }), /HTTP 429/);
+
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'watch-vd-'));
+	const statePath = path.join(tmp, 'watch.json');
+	const fetched = [];
+	const pages = { [pageUrl(B)]: micro(B, '2026-11-20T10:00:00Z'), [pageUrl(D)]: micro(D, '2026-11-25T10:00:00Z') };
+	const pageFetch = (override = {}) => async (url) => {
+		fetched.push(url);
+		const body = { ...pages, ...override }[url];
+		if (body instanceof Response) return body;
+		if (body === undefined) throw new Error(`Unexpected fetch ${url}`);
+		return new Response(body, { headers: { 'content-type': 'text/html' } });
+	};
+	const entries = [...manual, withVideos('three', [{ title: 'D', url: pageUrl(D) }, { title: 'B twice', url: `https://www.youtube.com/shorts/${B}` }])];
+	const quiet = { log: console.log, warn: console.warn };
+	const realFetch = globalThis.fetch;
+	console.log = console.warn = () => {};
+	globalThis.fetch = async (url) => { throw new Error(`Unexpected GitHub request ${url}`); };
+	try {
+		// A is dated by a cached channel feed; B and D need a page; C's page fails on the first run.
+		const channelCache = { url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC3r0pH_hFFBhU8iv73BTQaA', videos: [{ id: A, title: 'MP Selector one', published_at: '2026-12-01T01:00:00.000Z' }], checked_at: 'c0' };
+		fs.writeFileSync(statePath, serializeState({ demo: { url: 'https://a.example/feed', fingerprint: 'x' }, 'youtube:UC3r0pH_hFFBhU8iv73BTQaA': channelCache, [`youtube-video:${C}`]: { url: pageUrl(C), published_at: 'not a date', checked_at: 'old' } }));
+		const failing = pageFetch({ [pageUrl(C)]: new Response('boom', { status: 500 }) });
+		const first = await runWatch({ entries, statePath, fetchImpl: failing, token: 't', repository: 'o/r', now: () => 'V1' });
+		assert.deepEqual([...fetched].sort(), [pageUrl(B), pageUrl(C), pageUrl(D)].sort(), 'no fetch for the channel-dated video; one per other distinct video (B and D are listed twice)');
+		const s1 = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+		assert.deepEqual(s1[`youtube-video:${A}`], { url: pageUrl(A), published_at: '2026-12-01T01:00:00.000Z', checked_at: 'V1' });
+		assert.deepEqual(s1[`youtube-video:${B}`], { url: pageUrl(B), published_at: '2026-11-20T10:00:00.000Z', checked_at: 'V1' });
+		assert.deepEqual(s1[`youtube-video:${D}`], { url: pageUrl(D), published_at: '2026-11-25T10:00:00.000Z', checked_at: 'V1' });
+		assert.deepEqual(s1[`youtube-video:${C}`], { url: pageUrl(C), published_at: 'not a date', checked_at: 'old' }, 'a failed fetch keeps the previous entry untouched and does not block the others');
+		assert.deepEqual(s1.demo, { url: 'https://a.example/feed', fingerprint: 'x' }, 'other state is untouched');
+		assert.deepEqual(s1['youtube:UC3r0pH_hFFBhU8iv73BTQaA'], channelCache, 'the channel cache is only read');
+		assert.ok(first.results.some((r) => r.kind === 'youtube-video' && r.id === `youtube-video:${C}` && /HTTP 500/.test(r.error)));
+		const baseline = fs.readFileSync(statePath, 'utf8');
+
+		// Dated entries are never fetched again and state is byte-identical; only the failed one retries.
+		fetched.length = 0;
+		await runWatch({ entries, statePath, fetchImpl: failing, token: 't', repository: 'o/r', now: () => 'V2' });
+		assert.deepEqual(fetched, [pageUrl(C)], 'only the undated video is retried');
+		assert.equal(fs.readFileSync(statePath, 'utf8'), baseline, 'no churn when nothing new was learned');
+
+		// Bad responses keep the cache: consent page, wrong video, no date.
+		for (const [label, body] of [
+			['consent page', '<html><body>Before you continue</body></html>'],
+			['another video', micro(D, '2026-11-25')],
+			['no date', `<html><meta itemprop="videoId" content="${C}"></html>`]
+		]) {
+			await runWatch({ entries, statePath, fetchImpl: pageFetch({ [pageUrl(C)]: body }), token: 't', repository: 'o/r', now: () => 'V3' });
+			assert.equal(fs.readFileSync(statePath, 'utf8'), baseline, `${label} must keep the previous cache`);
+		}
+		await runWatch({ entries, statePath, fetchImpl: async (url) => { throw new Error('network down'); }, token: null, repository: null, now: () => 'V3' });
+		assert.equal(fs.readFileSync(statePath, 'utf8'), baseline, 'a thrown fetch keeps the previous cache');
+
+		// Dry run fetches but never writes.
+		await runWatch({ entries, statePath, dryRun: true, fetchImpl: pageFetch({ [pageUrl(C)]: micro(C, '2026-11-01') }), token: null, repository: null, now: () => 'V4' });
+		assert.equal(fs.readFileSync(statePath, 'utf8'), baseline, 'dry run must not write state');
+
+		// The retry finally works: C is dated, replacing the unusable entry.
+		await runWatch({ entries, statePath, fetchImpl: pageFetch({ [pageUrl(C)]: micro(C, '2026-11-01') }), token: 't', repository: 'o/r', now: () => 'V5' });
+		assert.deepEqual(JSON.parse(fs.readFileSync(statePath, 'utf8'))[`youtube-video:${C}`], { url: pageUrl(C), published_at: '2026-11-01T00:00:00.000Z', checked_at: 'V5' });
+
+		// No `videos:` anywhere: nothing is fetched and state is left alone.
+		fetched.length = 0;
+		const before = fs.readFileSync(statePath, 'utf8');
+		await runWatch({ entries: [manual[3]], statePath, fetchImpl: pageFetch(), token: null, repository: null, now: () => 'V6' });
+		assert.equal(fetched.length, 0);
+		assert.equal(fs.readFileSync(statePath, 'utf8'), before);
+	} finally {
+		globalThis.fetch = realFetch;
+		Object.assign(console, quiet);
+		fs.rmSync(tmp, { recursive: true, force: true });
+	}
+}
+
 console.log(
-	'Watch checks passed: RSS channel dates ignored, first-item change, JSON, decideWatchUpdate, HTML hash, no-op runs, alert retry, page watch extract/diff, YouTube channel cache, CLI dry-run.'
+	'Watch checks passed: RSS channel dates ignored, first-item change, JSON, decideWatchUpdate, HTML hash, no-op runs, alert retry, page watch extract/diff, YouTube channel cache, manual video dates, CLI dry-run.'
 );

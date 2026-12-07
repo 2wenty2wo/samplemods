@@ -11,10 +11,12 @@ import {
 	cachedVideos,
 	decodeXmlText,
 	newestFirst,
+	normalizeVideos,
 	normalizeYoutubeWatch,
 	titleMatches,
 	youtubeFeedUrl,
 	youtubeVideoId,
+	youtubeVideoWatchKey,
 	youtubeWatchKey
 } from './youtube.js';
 
@@ -229,6 +231,123 @@ export function mergeYoutubeVideos(previous, fetched, keywords) {
 		byId.set(video.id, { ...video, published_at: video.published_at ?? before.get(video.id)?.published_at ?? null });
 	}
 	return [...byId.values()].sort(newestFirst);
+}
+
+// ---- Manual videos: publication dates -------------------------------------------------------
+// `videos:` lists give titles and links only. The bot caches each video's public publication
+// date under `youtube-video:<id>` = { url, published_at, checked_at } so the build can order
+// them. Dates come from the channel cache first, else one public watch-page fetch (its
+// datePublished microdata); nothing is inferred from titles or descriptions.
+
+/** @param {unknown} value @returns {boolean} true for a string Date can parse */
+function validDate(value) {
+	return typeof value === 'string' && value.trim() !== '' && Number.isFinite(Date.parse(value));
+}
+
+/** @param {string} id validated 11-character video ID */
+export const youtubeVideoPageUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
+
+/**
+ * Every distinct valid manually listed video across entries, first listing wins.
+ * Bad `videos` fields are skipped with a warning (the build reports them).
+ * @param {ReturnType<typeof readEntries>} entries
+ * @returns {Map<string, string>} video ID → canonical watch URL
+ */
+export function collectManualVideos(entries) {
+	/** @type {Map<string, string>} */
+	const ids = new Map();
+	for (const entry of entries) {
+		let videos;
+		try {
+			videos = normalizeVideos(entry.record?.videos, entry.id);
+		} catch (error) {
+			console.warn(`${error.message}; skipped`);
+			continue;
+		}
+		for (const { id } of videos) if (!ids.has(id)) ids.set(id, youtubeVideoPageUrl(id));
+	}
+	return ids;
+}
+
+/**
+ * Publication dates already known from cached channel feeds (`youtube:<channel>` entries).
+ * @param {Record<string, any>} state
+ * @returns {Map<string, string>} video ID → ISO date
+ */
+export function channelVideoDates(state) {
+	/** @type {Map<string, string>} */
+	const dates = new Map();
+	for (const [key, cache] of Object.entries(state)) {
+		if (!key.startsWith('youtube:')) continue;
+		for (const video of cachedVideos(cache)) {
+			if (validDate(video.published_at) && !dates.has(video.id)) {
+				dates.set(video.id, new Date(video.published_at).toISOString());
+			}
+		}
+	}
+	return dates;
+}
+
+/** @param {string} tag one `<meta ...>` tag @returns {Record<string, string>} its attributes, any order, either quote */
+function metaAttributes(tag) {
+	/** @type {Record<string, string>} */
+	const attributes = {};
+	for (const [, name, double, single] of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+		attributes[name.toLowerCase()] ??= double ?? single;
+	}
+	return attributes;
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/;
+
+/**
+ * Publication date from a public watch page: the `<meta itemprop="datePublished">` tag only
+ * (no player JSON, no upload date). Throws unless the page is this video (its `videoId`
+ * microdata, canonical link or `og:url`) and the value is an ISO-shaped date, so callers keep
+ * their old cache and the video stays undated until a later run.
+ * @param {string} html
+ * @param {string} id validated video ID
+ * @returns {string} ISO date
+ */
+export function parseYoutubeVideoDate(html, id) {
+	const body = String(html ?? '');
+	let published = null;
+	let isThisVideo = false;
+	for (const [tag] of body.matchAll(/<meta\b[^>]*>/gi)) {
+		const { itemprop, content, property } = metaAttributes(tag);
+		if (itemprop === 'datePublished') published ??= content ?? '';
+		else if (itemprop === 'videoId' && content === id) isThisVideo = true;
+		else if (property === 'og:url' && youtubeVideoId(content) === id) isThisVideo = true;
+	}
+	for (const [tag] of body.matchAll(/<link\b[^>]*>/gi)) {
+		const { rel, href } = metaAttributes(tag);
+		if (rel === 'canonical' && youtubeVideoId(href) === id) isThisVideo = true;
+	}
+	if (!isThisVideo) throw new Error(`response is not the watch page for video ${id}`);
+	const value = published?.trim() ?? '';
+	if (!ISO_DATE.test(value) || !Number.isFinite(Date.parse(value))) {
+		throw new Error(`no publication date on the watch page for video ${id}`);
+	}
+	return new Date(value).toISOString();
+}
+
+/**
+ * Next cache entry for one manual video, or null to leave state alone. A dated cache is reused
+ * as is (no HTTP, no timestamp churn); otherwise the channel cache supplies the date; otherwise
+ * one public watch-page fetch does. A failed fetch throws, so the caller keeps the old cache.
+ * @param {{ id: string, url: string, previous: any, channelDate: string | undefined, fetchImpl: typeof fetch, checkedAt: string }} args
+ * @returns {Promise<{ url: string, published_at: string, checked_at: string } | null>}
+ */
+export async function resolveVideoDate({ id, url, previous, channelDate, fetchImpl, checkedAt }) {
+	if (validDate(previous?.published_at) && previous.url === url) return null;
+	if (channelDate) return { url, published_at: channelDate, checked_at: checkedAt };
+	const response = await fetchImpl(url, {
+		signal: AbortSignal.timeout(FETCH_MS),
+		headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9' }
+	});
+	if (!response.ok) throw new Error(`HTTP ${response.status}`);
+	const published_at = parseYoutubeVideoDate(await response.text(), id);
+	return { url, published_at, checked_at: checkedAt };
 }
 
 /** Distinct data/watch.json key so page watches never clash with release `watch:` state. */
@@ -813,6 +932,30 @@ export async function runWatch(options = {}) {
 		} catch (error) {
 			console.warn(`${key}: youtube feed failed (${error.message}); keeping previous cache`);
 			results.push({ id: key, url, error: error.message, kind: 'youtube' });
+		}
+	}
+
+	// Manual `videos:` publication dates: one cache entry per distinct video, shared across entries.
+	// Channel dates (just refreshed above) are used before any page fetch; a dated cache is never
+	// refetched; a failure keeps the previous cache and never blocks the other videos.
+	const channelDates = channelVideoDates(nextState);
+	for (const [id, url] of collectManualVideos(allEntries)) {
+		const key = youtubeVideoWatchKey(id);
+		const previous = state[key] ?? null;
+		try {
+			const next = await resolveVideoDate({
+				id, url, previous, channelDate: channelDates.get(id), fetchImpl, checkedAt: now()
+			});
+			results.push({ id: key, url, kind: 'youtube-video', changed: next !== null });
+			if (!next) {
+				console.log(`${key}: unchanged`);
+				continue;
+			}
+			nextState[key] = next;
+			console.log(`${key}: published ${next.published_at}`);
+		} catch (error) {
+			console.warn(`${key}: video date failed (${error.message}); keeping previous cache`);
+			results.push({ id: key, url, error: error.message, kind: 'youtube-video' });
 		}
 	}
 

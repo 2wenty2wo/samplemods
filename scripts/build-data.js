@@ -255,13 +255,14 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		: ghReleases;
 	const shownReleases = matchingReleases.slice(0, 3);
 	const newestMatching = matchingReleases[0] ?? null;
-	// Manual videos keep their order and titles; automatic matches from the cached channel feed
-	// follow, newest first. The build never fetches: it only reads data/watch.json.
+	// Manual titles win duplicates; all videos share one newest-first order from cached dates.
+	// Undated videos stay last in input order. The build only reads data/watch.json, never fetches.
 	const manualVideos = normalizeVideos(raw.videos, id);
 	const watchRule = raw.youtube_watch === undefined ? null : normalizeYoutubeWatch(raw.youtube_watch, id);
-	const videos = watchRule
-		? mergeVideos(manualVideos, matchingVideos(watchRule, watchState[youtubeWatchKey(watchRule.channel)]))
-		: manualVideos;
+	const automaticVideos = watchRule
+		? matchingVideos(watchRule, watchState[youtubeWatchKey(watchRule.channel)])
+		: [];
+	const videos = mergeVideos(manualVideos, automaticVideos, watchState);
 	details[id] = {
 		readme_html: fs.existsSync(readmePath) ? renderMarkdown(fs.readFileSync(readmePath, 'utf8'), markdownOptions) : '',
 		readme_from_repo: readmePath === mirroredReadmePath,

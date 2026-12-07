@@ -75,6 +75,9 @@ export const YOUTUBE_CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
 /** @param {string} channel validated channel ID */
 export const youtubeWatchKey = (channel) => `youtube:${channel}`;
 
+/** @param {string} id validated video ID */
+export const youtubeVideoWatchKey = (id) => `youtube-video:${id}`;
+
 /** @param {string} channel validated channel ID */
 export const youtubeFeedUrl = (channel) =>
 	`https://www.youtube.com/feeds/videos.xml?channel_id=${channel}`;
@@ -178,8 +181,29 @@ export function matchingVideos(rule, cache) {
 		.map(({ id, title }) => ({ id, title }));
 }
 
-/** Manual videos first, in their order and with their titles; automatic ones are appended unless already listed. */
-export function mergeVideos(manual, automatic) {
+/** Combine unique videos, keeping manual titles, then sort by cached dates. Undated ties keep input order. */
+export function mergeVideos(manual, automatic, cache = {}) {
 	const ids = new Set(manual.map((video) => video.id));
-	return [...manual, ...automatic.filter((video) => !ids.has(video.id) && ids.add(video.id))];
+	const videos = [...manual, ...automatic.filter((video) => !ids.has(video.id) && ids.add(video.id))];
+	if (videos.length < 2) return videos;
+	const dates = new Map();
+	// Channel timestamps can include a time that the individual video's metadata omits.
+	for (const [key, value] of Object.entries(cache)) {
+		if (!key.startsWith('youtube:')) continue;
+		for (const video of cachedVideos(value)) {
+			const time = Date.parse(video.published_at ?? '');
+			if (Number.isFinite(time)) dates.set(video.id, time);
+		}
+	}
+	for (const video of videos) {
+		if (dates.has(video.id)) continue;
+		const date = cache[youtubeVideoWatchKey(video.id)]?.published_at;
+		const time = typeof date === 'string' ? Date.parse(date) : NaN;
+		if (Number.isFinite(time)) dates.set(video.id, time);
+	}
+	return videos.sort((a, b) => {
+		const ta = dates.get(a.id) ?? -Infinity;
+		const tb = dates.get(b.id) ?? -Infinity;
+		return ta === tb ? 0 : tb - ta;
+	});
 }
