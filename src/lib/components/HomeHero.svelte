@@ -1,11 +1,5 @@
 <script>
 	import { base } from '$app/paths';
-	/** @type {{
-	 *   totalMods: number,
-	 *   totalMakers: number,
-	 *   latestUpdateLabel: string | null
-	 * }} */
-	let { totalMods, totalMakers, latestUpdateLabel } = $props();
 </script>
 
 <section class="mpc-hero-band hero-band" aria-label="Catalog overview">
@@ -18,21 +12,6 @@
 					<h1 class="mpc-hero-title hero-headline">
 						Custom firmware, synths, games &amp; tools for the <span class="hero-accent">Akai MPC Sample</span>.
 					</h1>
-
-					<dl class="mpc-hero-stats hero-stats" aria-label="Catalog statistics">
-						<div class="mpc-stat-box">
-							<dt>PROJECTS</dt>
-							<dd class="stat-amber">{totalMods}</dd>
-						</div>
-						<div class="mpc-stat-box">
-							<dt>MAKERS</dt>
-							<dd class="stat-white"><a href="{base}/makers/" aria-label="Browse {totalMakers} makers">{totalMakers}</a></dd>
-						</div>
-						<div class="mpc-stat-box">
-							<dt>LATEST UPDATE</dt>
-							<dd class="stat-cyan stat-date">{latestUpdateLabel ?? '—'}</dd>
-						</div>
-					</dl>
 				</div>
 
 				<div class="hero-mascot-slot" aria-hidden="true">
@@ -63,8 +42,8 @@
 	.hero-screen {
 		position: relative;
 		overflow: visible;
-		padding: 1.85rem 1.8rem;
-		min-height: 264px;
+		padding: 1.5rem 1.8rem;
+		min-height: 180px;
 		display: flex;
 		align-items: center;
 	}
@@ -75,7 +54,7 @@
 		right: 0;
 		bottom: 0;
 		width: 300px;
-		background: var(--mpc-btn-orange);
+		background: var(--mpc-screen-cyan);
 		border-left: 4px solid #090a0d;
 		border-radius: 0 7px 7px 0;
 		z-index: 1;
@@ -113,30 +92,21 @@
 	}
 
 	.hero-accent {
-		color: var(--mpc-screen-amber);
-	}
-
-	.hero-stats {
-		margin-top: 0.25rem;
-		gap: 0.6rem;
-	}
-
-	.stat-date {
-		font-size: 0.92rem;
+		color: var(--mpc-btn-orange);
 	}
 
 	.hero-mascot-slot {
 		position: relative;
-		height: 224px;
+		height: 140px;
 		pointer-events: none;
 		user-select: none;
 	}
 
 	.hero-mascot-img {
 		position: absolute;
-		right: -34px;
-		top: -64px;
-		height: 406px;
+		right: 20px;
+		top: -30px;
+		height: 236px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -159,9 +129,9 @@
 		}
 
 		.hero-mascot-img {
-			right: -20px;
-			top: -54px;
-			height: 356px;
+			right: 12px;
+			top: -26px;
+			height: 208px;
 		}
 	}
 
@@ -183,9 +153,6 @@
 
 		.hero-accent-stripe {
 			width: 118px;
-			bottom: 70px;
-			border-radius: 0 7px 0 6px;
-			border-bottom: 3px solid #090a0d;
 		}
 
 		.hero-layout {
@@ -202,29 +169,6 @@
 			padding-right: 120px;
 		}
 
-		.hero-stats {
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			width: 100%;
-			margin-top: 0;
-			gap: 0.4rem;
-		}
-
-		.mpc-stat-box {
-			min-width: 0;
-			padding: 0.36rem 0.48rem;
-		}
-
-		.mpc-stat-box dt {
-			font-size: 0.62rem;
-		}
-
-		.mpc-stat-box dd,
-		.stat-date {
-			font-size: 0.82rem;
-			white-space: nowrap;
-		}
-
 		.hero-mascot-slot {
 			position: absolute;
 			top: -12px;
@@ -234,9 +178,9 @@
 		}
 
 		.hero-mascot-img {
-			right: -6px;
-			top: -28px;
-			height: 146px;
+			right: 0px;
+			top: -4px;
+			height: 124px;
 			filter:
 				drop-shadow(2px 0 0 #f6f4f0)
 				drop-shadow(-2px 0 0 #f6f4f0)
@@ -246,12 +190,7 @@
 		}
 	}
 
-	/* Narrowest phones: the date wraps inside its box instead of running past it. */
 	@media (max-width: 380px) {
-		.mpc-stat-box .stat-date {
-			white-space: normal;
-		}
-
 		.hero-headline {
 			font-size: 1.12rem;
 		}
