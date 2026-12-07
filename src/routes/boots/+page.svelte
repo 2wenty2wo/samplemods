@@ -318,7 +318,7 @@
 	.boots-mascot-slot {
 		position: absolute;
 		right: 0;
-		top: -46px;
+		top: -64px;
 		bottom: -1.45rem;
 		width: 500px;
 		overflow: hidden;
@@ -328,9 +328,9 @@
 
 	.boots-mascot-img {
 		position: absolute;
-		right: 16px;
+		right: 24px;
 		top: 0;
-		height: 280px;
+		height: 232px;
 		width: auto;
 		max-width: none;
 		display: block;
