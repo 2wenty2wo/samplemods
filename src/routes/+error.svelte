@@ -132,25 +132,30 @@
 
 	@media (max-width: 640px) {
 		.error-hero-band {
-			padding-top: 2.6rem;
+			padding-top: 1.05rem;
 		}
 
 		.error-screen {
-			padding-right: 130px;
+			padding-right: 150px;
 		}
 
+		/* Rays fan out from the mascot's middle. */
 		.error-rays {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 62px) 100%, #000 0deg 9deg, #17191f 9deg 18deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 78px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
+		/* Plenty of height on phones: sit him inside the box, vertically centred. */
 		.error-mascot-slot {
-			right: 0;
-			top: -30px;
-			width: 135px;
+			right: 8px;
+			top: 0;
+			width: 140px;
+			overflow: visible;
 		}
 
 		.error-mascot-img {
-			right: 4px;
+			right: 0;
+			top: 50%;
+			transform: translateY(-50%);
 			height: 140px;
 			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
 				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
