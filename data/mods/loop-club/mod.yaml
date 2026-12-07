@@ -1,0 +1,24 @@
+name: Loop Club
+description: >-
+  A 16-track audio and MIDI looper mod for the MPC Sample (1.3.0.12) loaded from the SD card.
+  Includes bar-aligned loops, a two-oscillator synth, procedural drums, pad mixers, sidechain and
+  4x4 FX pad boards.
+repo: Sunghyun23/kimswork
+# Monorepo ships multiple MPC OS plugins alongside Loop Club; scope releases to loop-club/* tags.
+release_prefix: loop-club/
+author: kim
+author_url: https://kimswork.app/
+website: https://kimswork.app/mods/loop-club/manual/
+tags:
+  - looper
+  - sampler
+  - drums
+  - synth
+  - effects
+install: sd-card
+firmware: 1.3.0.12 # LoopClub/README.md: "Public preview 0.14.5 targets firmware 1.3.0.12."
+runs_on: [device]
+audience: [musician]
+status: beta # LoopClub/docs/release-0.14.5.md: public preview verified installed on MPC Sample 1.3.0.12 (DRM display + USB audio); physical controls and power-cycle recovery remain unverified.
+price: free
+source: open # MIT licence in mpc-software/mpc-sample/mods/public/LoopClub/LICENSE.

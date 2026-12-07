@@ -2214,5 +2214,93 @@
       "repo": "somogyimarketing-ux/mpc-lyrics-viewer",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
+  ],
+  "z-series-fx": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/TeddyK76/Z-Series-FX-Open/releases/tag/z-rack-v4.7.0",
+      "repo": "TeddyK76/Z-Series-FX-Open",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/TeddyK76/Z-Series-FX-Open/releases/tag/z-rack-v4.7.0",
+      "repo": "TeddyK76/Z-Series-FX-Open",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/03-z-fx-nano.webp",
+      "source": "https://github.com/TeddyK76/Z-Series-FX-Open/releases/tag/z-fx-nano-v1.5.0",
+      "repo": "TeddyK76/Z-Series-FX-Open",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/04-z-fx-nano-shift.webp",
+      "source": "https://github.com/TeddyK76/Z-Series-FX-Open/releases/tag/z-fx-nano-v1.5.0",
+      "repo": "TeddyK76/Z-Series-FX-Open",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "loop-club": [
+    {
+      "file": "screenshots/01-loop.webp",
+      "source": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.14.5",
+      "repo": "Sunghyun23/kimswork",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    },
+    {
+      "file": "screenshots/02-sound.webp",
+      "source": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.14.5",
+      "repo": "Sunghyun23/kimswork",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    }
+  ],
+  "fm1exxlsample": [
+    {
+      "file": "screenshots/01-engine-list.webp",
+      "source": "https://github.com/sunskiefer/FM1EXXLSAMPLE/releases/tag/v0.0.4-test",
+      "repo": "sunskiefer/FM1EXXLSAMPLE",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12); the list shows the bundled engines."
+    }
+  ],
+  "peacock": [
+    {
+      "file": "screenshots/01-halo.webp",
+      "source": "https://github.com/kandl/peacock/tree/aae61da05a799bd7bae443ac48d50a5a5dde1ef5",
+      "repo": "kandl/peacock",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), built from public source commit aae61da05a799bd7bae443ac48d50a5a5dde1ef5 using the upstream ARM64 build process."
+    },
+    {
+      "file": "screenshots/02-halo-shift.webp",
+      "source": "https://github.com/kandl/peacock/tree/aae61da05a799bd7bae443ac48d50a5a5dde1ef5",
+      "repo": "kandl/peacock",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), built from public source commit aae61da05a799bd7bae443ac48d50a5a5dde1ef5 using the upstream ARM64 build process."
+    },
+    {
+      "file": "screenshots/03-iris.webp",
+      "source": "https://github.com/kandl/peacock/tree/aae61da05a799bd7bae443ac48d50a5a5dde1ef5",
+      "repo": "kandl/peacock",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), built from public source commit aae61da05a799bd7bae443ac48d50a5a5dde1ef5 using the upstream ARM64 build process."
+    },
+    {
+      "file": "screenshots/04-iris-shift.webp",
+      "source": "https://github.com/kandl/peacock/tree/aae61da05a799bd7bae443ac48d50a5a5dde1ef5",
+      "repo": "kandl/peacock",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), built from public source commit aae61da05a799bd7bae443ac48d50a5a5dde1ef5 using the upstream ARM64 build process."
+    }
+  ],
+  "multitrack": [
+    {
+      "file": "screenshots/01-parameters.webp",
+      "source": "https://github.com/ballantine70/multitrack/tree/bcf104ae17171cf7fabc0ec2bffed0b2e5e55917",
+      "repo": "ballantine70/multitrack",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12), using the hdslaveOS 5853b9a CLAP host and Multi-Trak built from public source commit bcf104ae17171cf7fabc0ec2bffed0b2e5e55917. UI capture with null audio output; audio behavior not tested."
+    },
+    {
+      "file": "screenshots/02-programme-chorus.webp",
+      "source": "https://github.com/ballantine70/multitrack/tree/bcf104ae17171cf7fabc0ec2bffed0b2e5e55917",
+      "repo": "ballantine70/multitrack",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12), using the hdslaveOS 5853b9a CLAP host and Multi-Trak built from public source commit bcf104ae17171cf7fabc0ec2bffed0b2e5e55917. UI capture with null audio output; audio behavior not tested."
+    }
   ]
 }

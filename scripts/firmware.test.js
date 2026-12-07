@@ -7,6 +7,7 @@ import {
 	firmwareMetaFromLines,
 	formatBootDetailsLines,
 	formatFirmwareLines,
+	formatQuickFactsFirmware,
 	launcherCompatMeta,
 	launcherFirmwareByEntry
 } from '../src/lib/firmware.js';
@@ -22,6 +23,21 @@ assert.equal(formatFirmwareLines(['1.4', '1.3']), '1.3 · 1.4');
 assert.equal(formatFirmwareLines(['1.3']), '1.3');
 assert.equal(formatFirmwareLines(['1.4']), '1.4');
 assert.equal(formatFirmwareLines([]), '');
+
+// Quick Facts firmware avoids repeating "1.4" above generic "1.4.0+" / "1.4+" / "1.4.x" shorthands,
+// while keeping exact 4-part builds and multi-line effective readouts.
+assert.deepEqual(formatQuickFactsFirmware(['1.4'], '1.4.0+'), { primary: '1.4.0+', detail: '' });
+assert.deepEqual(formatQuickFactsFirmware(['1.4'], '1.4+'), { primary: '1.4+', detail: '' });
+assert.deepEqual(formatQuickFactsFirmware(['1.4'], '1.4.x'), { primary: '1.4.x', detail: '' });
+assert.deepEqual(formatQuickFactsFirmware(['1.4'], '1.4'), { primary: '1.4', detail: '' });
+assert.deepEqual(formatQuickFactsFirmware(['1.3'], '1.3.0'), { primary: '1.3.0', detail: '' });
+assert.deepEqual(formatQuickFactsFirmware(['1.4'], '1.4.0.8'), { primary: '1.4', detail: '1.4.0.8' });
+assert.deepEqual(formatQuickFactsFirmware(['1.3'], '1.3.0.12'), { primary: '1.3', detail: '1.3.0.12' });
+assert.deepEqual(formatQuickFactsFirmware(['1.3', '1.4'], '1.3.0.12'), { primary: '1.3 · 1.4', detail: '1.3.0.12' });
+assert.deepEqual(formatQuickFactsFirmware(['1.3', '1.4'], '1.4.0+'), { primary: '1.3 · 1.4', detail: '1.4.0+' });
+assert.deepEqual(formatQuickFactsFirmware(['1.4'], ''), { primary: '1.4', detail: '' });
+assert.deepEqual(formatQuickFactsFirmware([], '1.2'), { primary: '1.2', detail: '' });
+assert.deepEqual(formatQuickFactsFirmware([], ''), { primary: '', detail: '' });
 
 assert.deepEqual(firmwareMetaFromLines(['1.3', '1.4']), {
 	firmware_lines: ['1.3', '1.4'],

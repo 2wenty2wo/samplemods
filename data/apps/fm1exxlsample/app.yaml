@@ -1,0 +1,20 @@
+name: FM1EXXLSAMPLE
+description: >-
+  Custom SD-card firmware for the MPC Sample (1.3.0.12) that runs 190 open-source M-VAVE FM-1 synth
+  engines from a cover or list launcher. Maps pads, knobs, encoder and fader to each engine without
+  flashing the device.
+repo: sunskiefer/FM1EXXLSAMPLE
+author: sunskiefer
+# Built from sunskiefer/FM1EXXL (which comes from slimtome-svg/efm-rack); neither is an existing catalog entry, so based_on is omitted.
+tags:
+  - os
+  - synth
+  - fm
+  - launcher
+install: sd-card
+firmware: 1.3.0.12 # README: "FM1EXXLSAMPLE is a firmware for the Akai MPC Sample (stock firmware 1.3.0.12, started from the SD card)." and "MPC Sample firmware 1.4 is not supported yet."
+runs_on: [device]
+audience: [musician, curious]
+status: experimental # README: "Status: 0.0.4-test, not yet run on a real MPC Sample. Tested under QEMU (64-bit ARM) inside the MPC Sample 1.3.0.12 firmware's own files."
+price: free
+source: open # GPL-3.0-or-later licence (bundled FM-1 engines keep their own licences).

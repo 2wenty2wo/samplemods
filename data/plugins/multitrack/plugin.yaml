@@ -1,0 +1,21 @@
+name: Multi-Trak
+description: >-
+  Six-voice Sequential Circuits Multi-Trak synth engine (100 programmes and stereo chorus) wrapped as
+  a CLAP plug-in for Melodee on the MPC Sample. Build from source; its own screen page is not yet
+  implemented.
+repo: ballantine70/multitrack
+author: ballantine70
+# README: "## CLAP plug-in (Melodee on the MPC Sample)"
+website: https://github.com/ballantine70/multitrack/blob/main/README.md#clap-plug-in-melodee-on-the-mpc-sample
+hosts:
+  - melodee-sample
+tags:
+  - clap
+  - synth
+  - plugins
+install: sd-card
+runs_on: [device]
+audience: [musician]
+status: experimental # README: "Not tested on the MPC." (No published GitHub releases.)
+price: free
+source: open # GPL-3.0 licence.

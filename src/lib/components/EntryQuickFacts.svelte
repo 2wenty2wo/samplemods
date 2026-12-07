@@ -3,7 +3,7 @@
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import InstallIcon from '$lib/InstallIcon.svelte';
 	import { entryPath, priceFact, sourceFact } from '$lib/categories.js';
-	import { formatFirmwareLines } from '$lib/firmware.js';
+	import { formatQuickFactsFirmware } from '$lib/firmware.js';
 
 	/** @type {{
 	 *   mod: any,
@@ -29,10 +29,7 @@
 		formatUpdated,
 		editOnGithubUrl = ''
 	} = $props();
-	const fwLinesLabel = $derived(formatFirmwareLines(mod.firmware_lines));
-	const fwExactBuilds = $derived(
-		mod.firmware && mod.firmware.trim() !== fwLinesLabel ? mod.firmware.trim() : ''
-	);
+	const fwDisplay = $derived(formatQuickFactsFirmware(mod.firmware_lines, mod.firmware));
 </script>
 
 <section class="detail-section quick-facts-section" aria-label="Quick facts">
@@ -76,16 +73,12 @@
 			</dd>
 		{/if}
 
-		{#if fwLinesLabel || mod.firmware}
+		{#if fwDisplay.primary}
 			<dt>Firmware</dt>
 			<dd class="spec-fw-dd">
-				{#if fwLinesLabel}
-					<span class="fw-lines">{fwLinesLabel}</span>
-					{#if fwExactBuilds}
-						<span class="fw-builds">{fwExactBuilds}</span>
-					{/if}
-				{:else if mod.firmware}
-					<span class="fw-lines">{mod.firmware}</span>
+				<span class="fw-lines">{fwDisplay.primary}</span>
+				{#if fwDisplay.detail}
+					<span class="fw-builds">{fwDisplay.detail}</span>
 				{/if}
 			</dd>
 		{/if}
