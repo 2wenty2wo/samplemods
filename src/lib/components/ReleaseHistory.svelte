@@ -64,7 +64,7 @@
 </div>
 
 <style>
-	.release-history { display: grid; gap: 0.85rem; max-width: 72ch; min-width: 0; margin-top: 0.55rem; padding: 1rem 1.15rem; border-left: 4px solid var(--pad-glow, var(--mpc-btn-orange)); }
+	.release-history { display: grid; gap: 0.85rem; width: 100%; min-width: 0; margin-top: 0.55rem; padding: 1rem 1.15rem; border-left: 4px solid var(--pad-glow, var(--mpc-btn-orange)); }
 	.history-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem 0.75rem; }
 	h3 { margin: 0; font: 800 1rem var(--font-display); }
 	.history-toggle { font-size: 0.72rem; padding: 0.42rem 0.7rem; }

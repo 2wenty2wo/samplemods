@@ -148,7 +148,6 @@
 			inset 0 1px 0 rgb(255 255 255 / 0.55),
 			0 2px 0 #1b1d24;
 		overflow: hidden;
-		max-width: 72ch;
 		width: 100%;
 	}
 

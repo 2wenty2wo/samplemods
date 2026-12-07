@@ -22,6 +22,7 @@
 	});
 
 	const split = $derived(partitionMediaTiles(videos, expanded));
+	const mediaCols = $derived(Math.min(split.visible.length + (split.collapsed ? 1 : 0), 3));
 
 	async function expand() {
 		const firstRevealed = split.visible.length;
@@ -60,6 +61,7 @@
 			id="videos-grid"
 			bind:this={gridEl}
 			class="video-grid"
+			style="--media-cols: {mediaCols}"
 			use:autoAnimate={{ duration: 200, easing: 'ease-out' }}
 		>
 			{#each split.visible as video (video.id)}
@@ -154,7 +156,7 @@
 		margin: 0;
 		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(var(--media-cols, 3), minmax(0, 1fr));
 		gap: 0.55rem;
 	}
 

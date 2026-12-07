@@ -25,7 +25,6 @@
 	import VideoGallery from '$lib/components/VideoGallery.svelte';
 	import AboutReadme from '$lib/components/AboutReadme.svelte';
 	import ReleasesList from '$lib/components/ReleasesList.svelte';
-	import SuggestEditBar from '$lib/components/SuggestEditBar.svelte';
 	import Comments from '$lib/components/Comments.svelte';
 	import EntryLightbox from '$lib/components/EntryLightbox.svelte';
 	import { formatCatalogDate } from '$lib/format-date.js';
@@ -305,7 +304,6 @@
 					bind:readmeExpanded
 				/>
 				<ReleasesList {mod} {releases} {formatUpdated} />
-				<SuggestEditBar {editOnGithubUrl} {reportProblemUrl} />
 			</div>
 
 			<aside class="detail-side-col" aria-label="Quick facts, media and related projects">
@@ -320,6 +318,7 @@
 					{updatedDate}
 					{formatUpdated}
 					{editOnGithubUrl}
+					{reportProblemUrl}
 				/>
 				<ScreenshotGallery
 					{mod}
@@ -401,7 +400,6 @@
 		grid-column: 1;
 		grid-row: 2;
 		width: 100%;
-		max-width: 72ch;
 	}
 
 @media (max-width: 960px) {
@@ -411,20 +409,39 @@
 			gap: 1.65rem;
 		}
 
-.detail-main-col {
-			grid-column: 1;
-			grid-row: 1;
+.detail-main-col,
+.detail-side-col {
+			display: contents;
 		}
 
-.detail-side-col {
-			grid-column: 1;
-			grid-row: 2;
+.detail-grid :global(.quick-facts-section) {
+			order: 1;
+		}
+
+.detail-grid :global(.media-section) {
+			order: 2;
+		}
+
+.detail-grid :global(.video-section) {
+			order: 3;
+		}
+
+.detail-grid :global(#about) {
+			order: 4;
+		}
+
+.detail-grid :global(#releases) {
+			order: 5;
+		}
+
+.detail-grid :global(.related-stack) {
+			order: 6;
 		}
 
 .detail-grid > :global(.comments-panel) {
-			grid-column: 1;
-			grid-row: 3;
-			max-width: 100%;
+			grid-column: auto;
+			grid-row: auto;
+			order: 7;
 		}
 	}
 </style>
