@@ -69,7 +69,7 @@ assert.deepEqual(
 	'preferred launchers first, then unlisted by name, archived last'
 );
 assert.equal(fx.stats.entries, 4);
-assert.equal(fx.stats.links, 6);
+assert.equal(fx.stats.launchers, 6);
 assert.equal(fx.stats.fw13, 2);
 assert.equal(fx.stats.fw14, 1);
 
@@ -119,19 +119,16 @@ assert.ok(matrix.columns.length > 0, 'at least one boot launcher exists');
 assert.equal(matrix.stats.launchers, matrix.columns.length);
 assert.equal(matrix.stats.entries, matrix.rows.length);
 
-let nonNullCells = 0;
 for (const row of matrix.rows) {
 	for (const col of matrix.columns) {
 		const cell = row.cells[col.id];
 		const listed = (byId[col.id].compatible ?? []).includes(row.id);
 		assert.equal(Boolean(cell), listed, `cell (${row.id}, ${col.id}) must match launcher.compatible`);
 		if (cell) {
-			nonNullCells += 1;
 			assert.ok(cell.titles[''], `non-null cell (${row.id}, ${col.id}) has default tooltip`);
 		}
 	}
 }
-assert.equal(matrix.stats.links, nonNullCells);
 
 const all = filterBootsMatrix(matrix, '');
 assert.equal(all.rows.length, matrix.rows.length);

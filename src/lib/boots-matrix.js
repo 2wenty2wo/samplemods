@@ -135,7 +135,6 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 	});
 
 
-	let linkCount = 0;
 	/** @type {Set<string>} */
 	const rowsWith13 = new Set();
 	/** @type {Set<string>} */
@@ -150,7 +149,6 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 				cells[launcher.id] = null;
 				continue;
 			}
-			linkCount += 1;
 			const compatEntries = compatFile?.[launcher.id]?.entries ?? {};
 			const inCompatFile = Object.hasOwn(compatEntries, target.id);
 			const row = inCompatFile
@@ -197,7 +195,6 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 		stats: {
 			entries: rows.length,
 			launchers: columns.length,
-			links: linkCount,
 			fw13: rowsWith13.size,
 			fw14: rowsWith14.size
 		},
