@@ -40,7 +40,7 @@
 						class="hero-mascot-img"
 						src="{base}/mascots/wink.svg"
 						alt=""
-						width="1157"
+						width="1156"
 						height="1225"
 						aria-hidden="true"
 						decoding="async"
