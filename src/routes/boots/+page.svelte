@@ -299,10 +299,10 @@
 		top: 0;
 		right: 0;
 		bottom: 0;
-		width: 272px;
-		background: var(--mpc-screen-cyan);
-		border-left: 4px solid #090a0d;
-		border-radius: 0 7px 7px 0;
+		left: 0;
+		/* Same cartoon title-card rays as the home hero, centred behind the mascot. */
+		background: repeating-conic-gradient(from 0deg at calc(100% - 185px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+		border-radius: 7px;
 		z-index: 1;
 		pointer-events: none;
 	}
@@ -343,16 +343,16 @@
 		max-width: none;
 		display: block;
 		filter:
-			drop-shadow(3px 0 0 #f6f4f0)
-			drop-shadow(-3px 0 0 #f6f4f0)
-			drop-shadow(0 3px 0 #f6f4f0)
-			drop-shadow(0 -3px 0 #f6f4f0)
+			drop-shadow(1.5px 0 0 #f6f4f0)
+			drop-shadow(-1.5px 0 0 #f6f4f0)
+			drop-shadow(0 1.5px 0 #f6f4f0)
+			drop-shadow(0 -1.5px 0 #f6f4f0)
 			drop-shadow(8px 8px 0 #090a0d);
 	}
 
 	@media (max-width: 1080px) {
 		.boots-accent-stripe {
-			width: 236px;
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 160px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
 		}
 
 		.boots-hero-layout {
@@ -408,11 +408,7 @@
 		}
 
 		.boots-accent-stripe {
-			width: 110px;
-			bottom: auto;
-			height: 76px;
-			border-radius: 0 7px 0 6px;
-			border-bottom: 3px solid #090a0d;
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 60px) 18%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
 		.boots-hero-layout {
@@ -444,10 +440,10 @@
 			top: 0;
 			height: 68px;
 			filter:
-				drop-shadow(2px 0 0 #f6f4f0)
-				drop-shadow(-2px 0 0 #f6f4f0)
-				drop-shadow(0 2px 0 #f6f4f0)
-				drop-shadow(0 -2px 0 #f6f4f0)
+				drop-shadow(1px 0 0 #f6f4f0)
+				drop-shadow(-1px 0 0 #f6f4f0)
+				drop-shadow(0 1px 0 #f6f4f0)
+				drop-shadow(0 -1px 0 #f6f4f0)
 				drop-shadow(4px 4px 0 #090a0d);
 		}
 
