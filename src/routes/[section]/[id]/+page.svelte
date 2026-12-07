@@ -1,5 +1,6 @@
 <script>
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage, entryShareImage } from '$lib/seo.js';
@@ -25,6 +26,7 @@
 	import AboutReadme from '$lib/components/AboutReadme.svelte';
 	import ReleasesList from '$lib/components/ReleasesList.svelte';
 	import SuggestEditBar from '$lib/components/SuggestEditBar.svelte';
+	import Comments from '$lib/components/Comments.svelte';
 	import EntryLightbox from '$lib/components/EntryLightbox.svelte';
 	import { formatCatalogDate } from '$lib/format-date.js';
 
@@ -302,6 +304,10 @@
 				/>
 				<ReleasesList {mod} {releases} {formatUpdated} />
 				<SuggestEditBar {editOnGithubUrl} {reportProblemUrl} />
+				<Comments
+					pathname={page.url.pathname}
+					repo={mod.repo && mod.status !== 'removed' ? mod.repo : null}
+				/>
 			</div>
 
 			<aside class="detail-side-col" aria-label="Quick facts and related projects">
@@ -372,6 +378,11 @@
 		min-width: 0;
 	}
 
+.detail-main-col :global(.comments-panel) {
+		width: 100%;
+		max-width: 72ch;
+	}
+
 .detail-side-col {
 		grid-column: 2;
 		grid-row: 1;
@@ -389,6 +400,10 @@
 .detail-main-col {
 			grid-column: 1;
 			grid-row: 1;
+		}
+
+.detail-main-col :global(.comments-panel) {
+			max-width: 100%;
 		}
 
 .detail-side-col {

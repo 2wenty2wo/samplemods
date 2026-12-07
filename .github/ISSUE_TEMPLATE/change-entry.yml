@@ -3,6 +3,10 @@ description: Ask for a correction, image update, or removal of an existing catal
 title: "Listing change: "
 labels: ["listing-change"]
 body:
+  - type: markdown
+    attributes:
+      value: >-
+        **Bugs or support for a mod?** Go to that mod's own repo or the comments on its Sample Mods page, not here.
   - type: input
     id: entry
     attributes:

@@ -3,6 +3,10 @@ description: Suggest a project for the catalog, and we'll add it for you.
 title: "New entry: "
 labels: ["new-entry"]
 body:
+  - type: markdown
+    attributes:
+      value: >-
+        **Bugs or support for a mod?** Go to that mod's own repo or the comments on its Sample Mods page, not here.
   - type: input
     id: name
     attributes:

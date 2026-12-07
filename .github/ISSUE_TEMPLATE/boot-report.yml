@@ -6,6 +6,8 @@ body:
   - type: markdown
     attributes:
       value: >-
+        **Bugs or support for a mod?** Go to that mod's own repo or the comments on its Sample Mods page, not here.
+
         Know GitHub? Add the project id under `compatible:` in the launcher's file and open a PR:
         [SampleBoot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/sampleboot/tool.yaml),
         [MP Selector](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/mpselector/tool.yaml),
