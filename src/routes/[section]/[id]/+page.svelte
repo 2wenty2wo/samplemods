@@ -25,7 +25,6 @@
 	import VideoGallery from '$lib/components/VideoGallery.svelte';
 	import AboutReadme from '$lib/components/AboutReadme.svelte';
 	import ReleasesList from '$lib/components/ReleasesList.svelte';
-	import SuggestEditBar from '$lib/components/SuggestEditBar.svelte';
 	import Comments from '$lib/components/Comments.svelte';
 	import EntryLightbox from '$lib/components/EntryLightbox.svelte';
 	import { formatCatalogDate } from '$lib/format-date.js';
@@ -40,7 +39,6 @@
 	const glow = $derived(sectionGlow(mod.section));
 	const priceChip = $derived(priceBadge(mod.price));
 	const siteHost = $derived(hostnameOf(mod.website));
-	const imageCreditHost = $derived(siteHost ?? hostnameOf(mod.author_url));
 	const shareImage = $derived(
 		data.redirectTo ? defaultShareImage(base) : entryShareImage(mod, base)
 	);
@@ -109,7 +107,8 @@
 		mod.id;
 		readmeExpanded = false;
 		if (lightbox?.open) lightbox.close();
-		lightboxVideo = null;
+		lightboxItems = [];
+		lightboxIndex = 0;
 	});
 
 	const heroMedia = $derived.by(() => {
@@ -125,9 +124,9 @@
 
 	/** @type {HTMLDialogElement | undefined} */
 	let lightbox = $state();
-	let lightboxSrc = $state(/** @type {string | null} */ (null));
-	let lightboxAlt = $state('');
-	let lightboxVideo = $state(/** @type {{ id: string, title: string } | null} */ (null));
+	/** @type {Array<{ kind: 'image', src: string, alt: string } | { kind: 'video', id: string, title: string }>} */
+	let lightboxItems = $state([]);
+	let lightboxIndex = $state(0);
 	/** @type {HTMLElement | null} */
 	let lightboxTrigger = null;
 
@@ -151,12 +150,22 @@
 		}
 	}
 
-	/** @param {string} src @param {string} alt */
-	function openLightbox(src, alt) {
-		lightboxTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-		lightboxVideo = null;
-		lightboxSrc = src;
-		lightboxAlt = alt;
+	/** @param {string} src @param {string} alt @param {HTMLElement | null} [trigger] */
+	function openLightbox(src, alt, trigger = null) {
+		lightboxTrigger =
+			trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+		const shotIndex = shots.indexOf(src);
+		if (shotIndex !== -1) {
+			lightboxItems = shots.map((shotSrc, i) => ({
+				kind: 'image',
+				src: shotSrc,
+				alt: i === 0 ? `${mod.name} preview` : `${mod.name} screenshot ${i}`
+			}));
+			lightboxIndex = shotIndex;
+		} else {
+			lightboxItems = [{ kind: 'image', src, alt }];
+			lightboxIndex = 0;
+		}
 		lightbox?.showModal();
 	}
 
@@ -164,14 +173,17 @@
 	function openVideoLightbox(video, trigger = null) {
 		lightboxTrigger =
 			trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-		lightboxSrc = null;
-		lightboxAlt = video.title;
-		lightboxVideo = { id: video.id, title: video.title };
+		const videoIndex = videos.findIndex((v) => v.id === video.id);
+		lightboxItems = videos.map((v) => ({ kind: 'video', id: v.id, title: v.title }));
+		lightboxIndex = videoIndex >= 0 ? videoIndex : 0;
 		lightbox?.showModal();
 	}
 
 	function closeLightbox() {
-		lightboxVideo = null;
+		if (lightboxItems[lightboxIndex]?.kind === 'video') {
+			lightboxItems = [];
+			lightboxIndex = 0;
+		}
 		lightbox?.close();
 	}
 
@@ -281,19 +293,8 @@
 		/>
 
 		<div class="wrap detail-grid">
-			<!-- DOM: main before side so Tab reaches content first; CSS grid keeps side on the right / above on small screens -->
+			<!-- DOM: main before side so Tab reaches content first; CSS grid keeps side on the right / below main on small screens -->
 			<div class="detail-main-col">
-				<ScreenshotGallery
-					{mod}
-					{shots}
-					{galleryShots}
-					{logoSrc}
-					{imageCreditHost}
-					{pixelatedUrls}
-					{onScreenImageLoad}
-					{openLightbox}
-				/>
-				<VideoGallery {videos} {openVideoLightbox} />
 				<AboutReadme
 					{mod}
 					{isLongReadme}
@@ -303,10 +304,9 @@
 					bind:readmeExpanded
 				/>
 				<ReleasesList {mod} {releases} {formatUpdated} />
-				<SuggestEditBar {editOnGithubUrl} {reportProblemUrl} />
 			</div>
 
-			<aside class="detail-side-col" aria-label="Quick facts and related projects">
+			<aside class="detail-side-col" aria-label="Quick facts, media and related projects">
 				<EntryQuickFacts
 					{mod}
 					{byId}
@@ -318,7 +318,16 @@
 					{updatedDate}
 					{formatUpdated}
 					{editOnGithubUrl}
+					{reportProblemUrl}
 				/>
+				<ScreenshotGallery
+					{mod}
+					{galleryShots}
+					{pixelatedUrls}
+					{onScreenImageLoad}
+					{openLightbox}
+				/>
+				<VideoGallery resetKey={mod.id} {videos} {openVideoLightbox} />
 				<RelatedEntries {mod} {byId} {compatibleIds} {launcherIds} {bootReportUrl} compatRows={mod.compat_rows} compatMeta={data.compatMeta} />
 			</aside>
 
@@ -331,9 +340,8 @@
 
 	<EntryLightbox
 		bind:lightbox
-		bind:lightboxSrc
-		bind:lightboxVideo
-		{lightboxAlt}
+		bind:items={lightboxItems}
+		bind:index={lightboxIndex}
 		{pixelatedUrls}
 		{closeLightbox}
 		{onLightboxClose}
@@ -367,6 +375,7 @@
 .detail-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 74ch) minmax(300px, 1fr);
+		grid-template-rows: auto 1fr;
 		gap: 2.25rem;
 		align-items: start;
 	}
@@ -381,35 +390,58 @@
 
 .detail-side-col {
 		grid-column: 2;
-		grid-row: 1;
+		grid-row: 1 / span 2;
 		display: grid;
 		gap: 1.65rem;
 		min-width: 0;
 	}
 
 .detail-grid > :global(.comments-panel) {
-		grid-column: 1 / -1;
+		grid-column: 1;
+		grid-row: 2;
+		width: 100%;
 	}
 
 @media (max-width: 960px) {
 .detail-grid {
 			grid-template-columns: 1fr;
+			grid-template-rows: auto;
 			gap: 1.65rem;
 		}
 
-.detail-main-col {
-			grid-column: 1;
-			grid-row: 1;
+.detail-main-col,
+.detail-side-col {
+			display: contents;
 		}
 
-.detail-side-col {
-			grid-column: 1;
-			grid-row: 2;
+.detail-grid :global(.quick-facts-section) {
+			order: 1;
+		}
+
+.detail-grid :global(.media-section) {
+			order: 2;
+		}
+
+.detail-grid :global(.video-section) {
+			order: 3;
+		}
+
+.detail-grid :global(#about) {
+			order: 4;
+		}
+
+.detail-grid :global(#releases) {
+			order: 5;
+		}
+
+.detail-grid :global(.related-stack) {
+			order: 6;
 		}
 
 .detail-grid > :global(.comments-panel) {
-			grid-column: 1;
-			grid-row: 3;
+			grid-column: auto;
+			grid-row: auto;
+			order: 7;
 		}
 	}
 </style>

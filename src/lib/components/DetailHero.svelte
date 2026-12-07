@@ -44,13 +44,6 @@
 	const hostByline = $derived(
 		Array.isArray(mod.host_names) && mod.host_names.length ? mod.host_names.join(' / ') : ''
 	);
-	const fwClass = $derived(
-		mod.firmware_status === '1.4'
-			? 'fw-1-4'
-			: mod.firmware_status === '1.3'
-				? 'fw-1-3'
-				: ''
-	);
 </script>
 
 <section class="detail-hero-band">
@@ -99,9 +92,6 @@
 						<div class="splash-fallback" aria-hidden="true">
 							<div class="splash-topbar">
 								<span class="splash-cat">{sectionSingularLabel(mod.section)}</span>
-								{#if mod.firmware_status && mod.firmware_label}
-									<span class="fw-chip {fwClass}">{mod.firmware_label}</span>
-								{/if}
 							</div>
 							<p class="splash-title">{mod.name}</p>
 							<div class="splash-footer">

@@ -15,7 +15,8 @@
 	 *   latestReleaseUrl: string | null,
 	 *   updatedDate: string | null,
 	 *   formatUpdated: (value: string | number | null | undefined) => string | null,
-	 *   editOnGithubUrl?: string
+	 *   editOnGithubUrl?: string,
+	 *   reportProblemUrl?: string
 	 * }} */
 	let {
 		mod,
@@ -27,7 +28,8 @@
 		latestReleaseUrl,
 		updatedDate,
 		formatUpdated,
-		editOnGithubUrl = ''
+		editOnGithubUrl = '',
+		reportProblemUrl = ''
 	} = $props();
 	const fwDisplay = $derived(formatQuickFactsFirmware(mod.firmware_lines, mod.firmware));
 </script>
@@ -127,16 +129,32 @@
 			</dd>
 		{/if}
 	</dl>
-	{#if editOnGithubUrl && editOnGithubUrl !== '#'}
-		<a
-			class="quick-facts-edit"
-			href={editOnGithubUrl}
-			target="_blank"
-			rel="noopener noreferrer"
-		>
-			<span>Made this?</span>
-			<span class="quick-facts-edit-cta">Edit this page&nbsp;<ExternalIcon /></span>
-		</a>
+	{#if (editOnGithubUrl && editOnGithubUrl !== '#') || reportProblemUrl}
+		<div class="quick-facts-footer">
+			{#if editOnGithubUrl && editOnGithubUrl !== '#'}
+				<a
+					class="quick-facts-edit"
+					href={editOnGithubUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<span class="quick-facts-edit-cta">Edit this page&nbsp;<ExternalIcon /></span>
+				</a>
+			{/if}
+			{#if reportProblemUrl}
+				{#if editOnGithubUrl && editOnGithubUrl !== '#'}
+					<span class="quick-facts-sep" aria-hidden="true">·</span>
+				{/if}
+				<a
+					class="quick-facts-edit"
+					href={reportProblemUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<span class="quick-facts-edit-cta">Report a problem&nbsp;<ExternalIcon /></span>
+				</a>
+			{/if}
+		</div>
 	{/if}
 </section>
 
@@ -223,13 +241,26 @@
 		opacity: 0.75;
 	}
 
+.quick-facts-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.45rem;
+		margin-top: -0.25rem;
+	}
+
+.quick-facts-sep {
+		color: var(--mpc-silkscreen-muted);
+		font-size: 0.76rem;
+		opacity: 0.6;
+	}
+
 .quick-facts-edit {
 		justify-self: start;
 		display: inline-flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.3em;
-		margin-top: -0.25rem;
 		min-block-size: var(--target-size);
 		font-family: var(--font-sans);
 		font-size: 0.76rem;

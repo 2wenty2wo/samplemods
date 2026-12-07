@@ -60,14 +60,15 @@ try {
 	const withRepo = render(Comments, {
 		props: { pathname: '/app/sampleterm/', repo: 'OSCILLUNE/SampleTERM', config: activeConfig }
 	});
-	assert.match(withRepo.body, /<h2[^>]*>Comments<\/h2>/);
+	assert.match(withRepo.body, /<h2[^>]*hw-band-title[^>]*>Comments<\/h2>/);
+	assert.match(withRepo.body, /Bugs in this project belong on/);
 	assert.match(withRepo.body, /https:\/\/github\.com\/OSCILLUNE\/SampleTERM\/issues/);
 
 	const withoutRepo = render(Comments, {
 		props: { pathname: '/boots/', config: activeConfig }
 	});
-	assert.match(withoutRepo.body, /<h2[^>]*>Comments<\/h2>/);
-	assert.match(withoutRepo.body, /that mod's own repo/);
+	assert.match(withoutRepo.body, /<h2[^>]*hw-band-title[^>]*>Comments<\/h2>/);
+	assert.match(withoutRepo.body, /Bugs in a project belong on that project's own repo\./);
 	assert.doesNotMatch(withoutRepo.body, /\/issues/);
 } finally {
 	fs.rmSync(tmp, { recursive: true, force: true });

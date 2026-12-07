@@ -57,7 +57,7 @@ import { hostnameOf } from '$lib/categories.js';
 					</div>
 
 					{#if rel.body_html?.trim()}
-						<details class="release-details" open={i === 0}>
+						<details class="release-details">
 							<summary class="release-summary">
 								<span class="release-summary-label">
 									<CaretIcon />
@@ -98,7 +98,6 @@ import { hostnameOf } from '$lib/categories.js';
 		padding: 0;
 		display: grid;
 		gap: 1rem;
-		max-width: 72ch;
 	}
 
 .release-card {
