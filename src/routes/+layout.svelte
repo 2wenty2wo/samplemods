@@ -43,6 +43,24 @@
 		return current === target ? 'page' : undefined;
 	}
 
+	const navLinks = [
+		['/', 'Catalog'],
+		['/releases/', 'Releases'],
+		['/makers/', 'Makers'],
+		['/boots/', 'Launchers'],
+		['/scene/', 'Scene'],
+		['/submit/', 'Submit'],
+		['/about/', 'About']
+	];
+
+	let menuOpen = $state(false);
+
+	// Close the phone menu after every navigation.
+	$effect(() => {
+		page.url.pathname;
+		menuOpen = false;
+	});
+
 	/** @param {number} n */
 	function formatCompactStars(n) {
 		if (n >= 1000) {
@@ -56,6 +74,8 @@
 			? formatCompactStars(catalogMeta.stars)
 			: null;
 </script>
+
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)} />
 
 <svelte:head>
 	{#each fontPreloads as href}
@@ -79,9 +99,11 @@
 		</a>
 
 		<nav class="site-nav" aria-label="Primary">
-			<a class="nav-link" href="{base}/releases/" aria-current={navCurrent('/releases')}>Releases</a>
-			<a class="nav-link" href="{base}/submit/" aria-current={navCurrent('/submit')}>Submit</a>
-			<a class="nav-link" href="{base}/about/" aria-current={navCurrent('/about')}>About</a>
+			<ul id="primary-menu" class="nav-links" class:open={menuOpen}>
+				{#each navLinks as [path, label] (path)}
+					<li><a class="nav-link" href="{base}{path}" aria-current={navCurrent(path)}>{label}</a></li>
+				{/each}
+			</ul>
 			<a
 				class="nav-github"
 				href="https://github.com/2wenty2wo/samplemods"
@@ -92,6 +114,16 @@
 			>
 				<GithubLogo />
 			</a>
+			<button
+				class="nav-toggle"
+				type="button"
+				aria-expanded={menuOpen}
+				aria-controls="primary-menu"
+				onclick={() => (menuOpen = !menuOpen)}
+			>
+				<span class="nav-toggle-bars" aria-hidden="true"></span>
+				<span class="visually-hidden">{menuOpen ? 'Close menu' : 'Menu'}</span>
+			</button>
 		</nav>
 	</div>
 </header>
