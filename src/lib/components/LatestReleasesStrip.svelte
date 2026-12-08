@@ -94,7 +94,7 @@
 						<ul class="latest-releases-list mpc-tray mpc-tray-list">
 							{#each newEntries as rel (rel.key)}
 								<li>
-									<ReleaseRow {rel} compact={true} showVersion={false} hrefHash="" />
+									<ReleaseRow {rel} compact={true} showVersion={false} />
 								</li>
 							{/each}
 						</ul>
