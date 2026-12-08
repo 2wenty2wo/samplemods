@@ -1,0 +1,11 @@
+name: mpcpm
+description: Desktop package manager that tracks, installs and updates what is on your MPC Sample card.
+repo: vesahc/mpcpm
+author: vesahc
+runs_on:
+  - desktop
+install: none
+audience:
+  - musician
+price: free
+source: open
