@@ -654,8 +654,6 @@
 
 	.scene-stats {
 		margin: 0;
-		padding-top: 0.55rem;
-		border-top: 1px solid rgb(255 255 255 / 0.12);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
