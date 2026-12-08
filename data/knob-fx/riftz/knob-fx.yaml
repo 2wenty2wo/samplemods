@@ -1,0 +1,17 @@
+name: Riftz
+description: >-
+  Time-hole effect: a 2 second capture read back by eight grains, with freeze, reverse and feedback. Runs as a Knob FX on the MPC Sample, with Halo, Destroy and Mix on the knobs and Size, Nutrient and Tube X on Shift.
+repo: GreasyCratez/Riftz
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - granular
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

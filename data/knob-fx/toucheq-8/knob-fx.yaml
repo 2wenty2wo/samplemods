@@ -1,0 +1,17 @@
+name: TouchEQ 8
+description: >-
+  8-band parametric EQ with a touch graph and spectrum analyser on the other MPCs. Runs as a Knob FX on the MPC Sample, with Low, Mid and High gain on the knobs and Mid Freq, Mid Q and Scale on Shift. On the MPC Sample it works as a three-band tone control.
+repo: GreasyCratez/TouchEQ-8
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - eq
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

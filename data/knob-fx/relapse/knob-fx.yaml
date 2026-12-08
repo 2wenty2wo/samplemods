@@ -1,0 +1,17 @@
+name: Relapse
+description: >-
+  Bucket-brigade delay with 1, 2 or 4 chips, regen and modulation. Runs as a Knob FX on the MPC Sample, with Time, Regen and Mix on the knobs and Tone, Depth and Rate on Shift.
+repo: GreasyCratez/Relapse
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
