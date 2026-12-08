@@ -320,8 +320,7 @@ audience: [musician]
 		height: 290px;
 		width: auto;
 		max-width: none;
-		filter: drop-shadow(1.5px 0 0 #f6f4f0) drop-shadow(-1.5px 0 0 #f6f4f0) drop-shadow(0 1.5px 0 #f6f4f0)
-			drop-shadow(0 -1.5px 0 #f6f4f0) drop-shadow(10px 10px 0 #090a0d);
+		filter: drop-shadow(10px 10px 0 #090a0d);
 	}
 
 	/* Narrower: the box gets taller, so sit him inside it, vertically centred. */
@@ -365,8 +364,7 @@ audience: [musician]
 
 		.submit-mascot-img {
 			width: 140px;
-			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
-				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
+			filter: drop-shadow(5px 5px 0 #090a0d);
 		}
 	}
 
