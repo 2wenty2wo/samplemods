@@ -649,6 +649,20 @@ try {
 		'website: https://sampleboot.com/', 'compatible: [host, player]',
 		'compatible_versions: { host: 0.0.27 or later, player: 2.0 or later }', ''
 	].join('\n');
+	for (const field of ['compatible_firmware', 'no_boot']) {
+		for (const [compatible, target, lines, message] of [
+			['host, missing', 'missing', '[1.3]', /unknown entry id "missing"/],
+			['host', 'player', '[1.4]', /must be listed in compatible/],
+			['host', 'host', '[1.5]', /1\.3.*1\.4/]
+		]) {
+			write('tools/other-boot/tool.yaml', `name: Other Boot\ndescription: Launcher\nauthor: tester\nwebsite: https://example.com/\ncompatible: [${compatible}]\n${field}:\n  ${target}: ${lines}\n`);
+			assert.notEqual(validate().status, 0, `${field}: invalid firmware reports fail validation`);
+			const invalidBuild = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
+			assert.notEqual(invalidBuild.status, 0, `${field}: direct builds reject invalid firmware reports`);
+			assert.match(invalidBuild.stderr, message);
+		}
+	}
+	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Launcher\nauthor: tester\nwebsite: https://example.com/\ncompatible: [host, player]\ncompatible_firmware: { host: [1.3, "1.4"] }\nno_boot: { player: [1.4] }\n');
 	write('tools/sampleboot/tool.yaml', manualLauncher.replace('[host, player]', '[host]'));
 	assert.match(validate().stderr, /compatible_versions.*player.*compatible/);
 	write('tools/sampleboot/tool.yaml', manualLauncher);
@@ -664,6 +678,9 @@ try {
 	assert.equal(manualValidation.status, 0, manualValidation.stderr);
 	result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);
+	const firmwareLauncher = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/data.json'), 'utf8')).find((entry) => entry.id === 'other-boot');
+	assert.deepEqual(firmwareLauncher.compatible_firmware, { host: ['1.3', '1.4'] }, 'numeric and quoted firmware lines normalize to strings');
+	assert.deepEqual(firmwareLauncher.no_boot, { player: ['1.4'] }, 'failed boot reports reach the public catalog');
 	assert.deepEqual(JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/catalog-meta.json'), 'utf8')), { stars: 12 });
 	const manualDetails = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'), 'utf8'));
 	const manualRow = { versions: '0.0.27 or later', checked_by: '', notes: '' };

@@ -15,6 +15,7 @@ Rather not edit a file? [Suggest a project](https://github.com/2wenty2wo/samplem
 
 Know GitHub? Add the project id under `compatible:` in the launcher's file and open a PR: [SampleBoot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/sampleboot/tool.yaml), [MP Selector](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/mpselector/tool.yaml), [HS Boot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/hs-boot/tool.yaml).
 For a successful boot, add one line such as `  - your-project-id`; Shaun reviews and merges the PR.
+Record its firmware in `compatible_firmware:`, or a failed boot in `no_boot:`, as `your-project-id: [1.3]` or `[1.3, 1.4]`, with a source quote/link or boot-report number in a comment above. The id must also be in `compatible:`; omit untested lines. Quoted firmware lines work too, and builds normalize them to strings. Keep existing upstream matrix records in `compat.json` bot-managed.
 Prefer a form? Use **Did it boot? Tell us** in the entry's launcher box; failed or unclear results belong in the report too.
 Change source YAML only; never edit `compat.json` or other generated files.
 
