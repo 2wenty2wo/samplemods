@@ -3,14 +3,18 @@
 	import CaretIcon from '$lib/CaretIcon.svelte';
 	import CheckIcon from '$lib/CheckIcon.svelte';
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
+	import BootFirmwareStatus from '$lib/components/BootFirmwareStatus.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
+	import { bootFirmwareState } from '$lib/boots-matrix.js';
 	import {
 		sectionGlow,
 		entryPath,
+		githubBootReportIssueUrl,
 		initials
 	} from '$lib/categories.js';
 	import { assetUrl } from '$lib/media.js';
-	import { formatBootDetailsLines } from '$lib/firmware.js';
+	import { absoluteUrl } from '$lib/seo.js';
+	import { effectiveFirmwareLines, formatBootDetailsLines } from '$lib/firmware.js';
 
 	/** Show the ECOSYSTEM summary when an entry has at least this many related links. */
 	const ECOSYSTEM_THRESHOLD = 5;
@@ -49,6 +53,41 @@
 	const modIsBootLauncher = $derived(
 		mod?.section === 'tools' && (mod.tags ?? []).includes('boot-menu')
 	);
+	const entryUrl = $derived(
+		mod?.id && mod?.section ? absoluteUrl(entryPath(mod), base) : ''
+	);
+
+	/** @param {string | null | undefined} value */
+	function hasBootVersion(value) {
+		return typeof value === 'string' && !/^(?:[-–—]|not yet)?$/i.test(value.trim());
+	}
+
+	/**
+	 * Honest tooltip for a per-firmware launcher chip; never invents positive claims for unknown.
+	 * @param {any} launcher
+	 * @param {'1.3' | '1.4'} line
+	 * @param {'ok' | 'fail' | 'unknown' | 'none'} state
+	 * @param {CompatRow | null | undefined} importedRow
+	 */
+	function bootChipTitle(launcher, line, state, importedRow) {
+		if (state === 'fail') return `Didn't boot on ${line}`;
+		if (state === 'unknown') return `Not confirmed on ${line} — report boot result`;
+		if (state === 'none') return `Not listed on ${line}`;
+		const lines = effectiveFirmwareLines(launcher?.firmware_lines);
+		const only14 =
+			Boolean(compatMeta?.[launcher?.id]?.only14) ||
+			(lines.length === 1 && lines[0] === '1.4');
+		if (line === '1.4' && only14 && hasBootVersion(importedRow?.versions)) {
+			return `Boots on 1.4 (${importedRow.versions})`;
+		}
+		if (line === '1.4' && hasBootVersion(importedRow?.versions_1_4)) {
+			return `Boots on 1.4 (${importedRow.versions_1_4})`;
+		}
+		if (line === '1.3' && !only14 && hasBootVersion(importedRow?.versions)) {
+			return `Boots on 1.3 (${importedRow.versions})`;
+		}
+		return `Boots on ${line}`;
+	}
 
 	/** @param {{ logo?: string | null, screenshots?: string[] }} entry */
 	function rowMedia(entry) {
@@ -280,43 +319,80 @@
 						{@const rel = byId[id]}
 						{@const row = group.withCompat ? compatRows?.[id] : null}
 						{@const isBootsRow = group.key === 'boots'}
-						{@const hasBootDetails = isBootsRow && Boolean(row?.versions || row?.versions_1_4 || row?.notes)}
+						{@const importedRow = isBootsRow ? (rel?.imported_compat_row ?? null) : null}
+						{@const noBootLines = isBootsRow ? (rel?.no_boot?.[mod.id] ?? []) : []}
+						{@const hasBootDetails =
+							isBootsRow && Boolean(row?.versions || row?.versions_1_4 || row?.notes || noBootLines.length)}
 						{@const capped = index >= ROW_CAP}
 						<li class="related-row-item" class:is-capped={capped}>
 							{#if rel}
 								{@const media = rowMedia(rel)}
-								<a
-									class="related-row"
-									href="{base}{entryPath(rel)}"
-									style="--pad-glow: {sectionGlow(rel.section)}"
-								>
-									<div class="related-thumb" aria-hidden="true">
-										{#if media.src}
-											<img
-												class="screen-img"
-												class:is-logo={media.kind === 'logo'}
-												src={media.src}
-												alt=""
-												loading="lazy"
-												width="36"
-												height="27"
-											/>
-										{:else}
-											<span class="related-initials">{initials(rel.name)}</span>
+								{#if isBootsRow}
+									{@const fwLines = effectiveFirmwareLines(rel.firmware_lines)}
+									<div
+										class="related-row related-row-boots"
+										style="--pad-glow: {sectionGlow(rel.section)}"
+									>
+										<a class="related-row-link" href="{base}{entryPath(rel)}">
+											<div class="related-thumb" aria-hidden="true">
+												{#if media.src}
+													<img
+														class="screen-img"
+														class:is-logo={media.kind === 'logo'}
+														src={media.src}
+														alt=""
+														loading="lazy"
+														width="36"
+														height="27"
+													/>
+												{:else}
+													<span class="related-initials">{initials(rel.name)}</span>
+												{/if}
+											</div>
+											<span class="related-name">{rel.name}</span>
+										</a>
+										{#if fwLines.length}
+											<span class="fw-chips">
+												{#each fwLines as line (line)}
+													{@const st = bootFirmwareState(rel, mod.id, line, importedRow)}
+													<BootFirmwareStatus
+														state={st}
+														firmware={line}
+														title={bootChipTitle(rel, line, st, importedRow)}
+														reportUrl={st === 'unknown'
+															? githubBootReportIssueUrl(entryUrl, rel.name, line)
+															: ''}
+													/>
+												{/each}
+											</span>
 										{/if}
 									</div>
-									<div class="related-main">
-										<div class="related-title-row">
-											<span class="related-name">{rel.name}</span>
-											{#if isBootsRow}
-												<span class="boots-check" title="Boots">
-													<CheckIcon /><span class="visually-hidden">Boots</span>
-												</span>
+								{:else}
+									<a
+										class="related-row"
+										href="{base}{entryPath(rel)}"
+										style="--pad-glow: {sectionGlow(rel.section)}"
+									>
+										<div class="related-thumb" aria-hidden="true">
+											{#if media.src}
+												<img
+													class="screen-img"
+													class:is-logo={media.kind === 'logo'}
+													src={media.src}
+													alt=""
+													loading="lazy"
+													width="36"
+													height="27"
+												/>
 											{:else}
-												<CategoryChip section={rel.section} class="related-chip" />
+												<span class="related-initials">{initials(rel.name)}</span>
 											{/if}
 										</div>
-										{#if !isBootsRow}
+										<div class="related-main">
+											<div class="related-title-row">
+												<span class="related-name">{rel.name}</span>
+												<CategoryChip section={rel.section} class="related-chip" />
+											</div>
 											{#if row?.versions}
 												<p class="related-meta">
 													{#if row.checked_by.startsWith('Tested') && !['Not yet', '–'].includes(row.status ?? '')}<CheckIcon />{/if}
@@ -335,12 +411,21 @@
 											{#if row?.notes}
 												<p class="related-note">{row.notes}</p>
 											{/if}
-										{/if}
-									</div>
-								</a>
+										</div>
+									</a>
+								{/if}
 								{#if hasBootDetails}
-									{@const summaryLines = formatBootDetailsLines(mod.name, rel.name, row, compatMeta?.[rel.id])}
-									{@const sourceUrl = compatMeta?.[rel.id]?.source}
+									{@const okLines = effectiveFirmwareLines(rel.firmware_lines).filter(
+										(line) => bootFirmwareState(rel, mod.id, line, importedRow) === 'ok'
+									)}
+									{@const summaryLines = formatBootDetailsLines(
+										mod.name,
+										rel.name,
+										row,
+										{ ...compatMeta?.[rel.id], only14: rel.firmware_lines?.length === 1 && rel.firmware_lines[0] === '1.4' },
+										{ noBootLines, imported: Boolean(importedRow), okLines }
+									)}
+									{@const sourceUrl = importedRow ? compatMeta?.[rel.id]?.source : ''}
 									<details class="boot-details">
 										<summary class="boot-details-summary">
 											<CaretIcon />
@@ -484,10 +569,31 @@
 		font-size: 0.8rem;
 	}
 
+	.related-row-boots {
+		gap: 0.45rem;
+	}
+
+	.related-row-link {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		text-decoration: none;
+		color: inherit;
+	}
+
 	@media (hover: hover) and (pointer: fine) {
-		a.related-row:hover {
+		a.related-row:hover,
+		.related-row-boots:has(.related-row-link:hover) {
 			background: rgb(27 28 32 / 0.04);
 		}
+	}
+
+	.related-row-link:focus-visible {
+		outline: 2px solid var(--mpc-btn-orange);
+		outline-offset: 2px;
+		border-radius: 3px;
 	}
 
 	.related-thumb {
@@ -553,18 +659,11 @@
 		line-height: 1.15;
 	}
 
-	.boots-check {
+	.fw-chips {
 		display: inline-flex;
 		align-items: center;
+		gap: 0.3rem;
 		flex-shrink: 0;
-		color: #2a9a3a;
-		font-size: 0.95rem;
-		line-height: 1;
-	}
-
-	.boots-check :global(.check-icon) {
-		margin-right: 0;
-		vertical-align: middle;
 	}
 
 	.boot-details {

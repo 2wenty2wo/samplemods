@@ -134,7 +134,7 @@ if (requireBuild || hasFreshBuild) {
 			assert.equal(launcherBox[1].includes('No launcher recorded yet.'), launcherIds.length === 0, `${entry.id}: empty state follows current launchers`);
 			const rowsWithDetails = launcherIds.filter((id) => {
 				const row = details[entry.id].compat_rows?.[id];
-				return row?.versions || row?.versions_1_4 || row?.notes;
+				return row?.versions || row?.versions_1_4 || row?.notes || byId.get(id)?.no_boot?.[entry.id]?.length;
 			});
 			assert.equal((launcherBox[1].match(/<details\b/g) ?? []).length, rowsWithDetails.length, `${entry.id}: Details follows current compatibility versions/notes`);
 			if (rowsWithDetails.length) {

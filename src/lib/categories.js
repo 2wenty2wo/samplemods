@@ -499,9 +499,11 @@ export function githubNewEntryIssueUrl() {
 }
 
 /** Boot report form, optionally prefilling the catalog entry. */
-export function githubBootReportIssueUrl(entryUrl = "") {
+export function githubBootReportIssueUrl(entryUrl = "", launcher = "", firmware = "") {
   const params = new URLSearchParams({ template: "boot-report.yml" });
   if (entryUrl) params.set("entry", entryUrl);
+  if (launcher) params.set("launcher", launcher);
+  if (firmware) params.set("firmware", firmware);
   return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
 }
 

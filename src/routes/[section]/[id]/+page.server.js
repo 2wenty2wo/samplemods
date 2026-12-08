@@ -63,15 +63,35 @@ export function load({ params }) {
 			...(mod.hosts ?? []),
 			...(mod.plugins ?? [])
 		]);
-		const related = mods.filter((entry) => relatedIds.has(entry.id)).map((entry) => ({
-			id: entry.id,
-			section: entry.section,
-			name: entry.name,
-			status: entry.status,
-			logo: entry.logo,
-			tags: entry.tags ?? [],
-			screenshots: entry.screenshots.slice(0, 1)
-		}));
+		const related = mods.filter((entry) => relatedIds.has(entry.id)).map((entry) => {
+			const baseEntry = {
+				id: entry.id,
+				section: entry.section,
+				name: entry.name,
+				status: entry.status,
+				logo: entry.logo,
+				tags: entry.tags ?? [],
+				screenshots: entry.screenshots.slice(0, 1)
+			};
+			if (entry.section === 'tools' && (entry.tags ?? []).includes('boot-menu')) {
+				const compatEntries = compat[entry.id]?.entries ?? {};
+				return {
+					...baseEntry,
+					firmware_lines: entry.firmware_lines ?? [],
+					compatible: (entry.compatible ?? []).includes(mod.id) ? [mod.id] : [],
+					...(entry.compatible_firmware?.[mod.id]
+						? { compatible_firmware: { [mod.id]: entry.compatible_firmware[mod.id] } }
+						: {}),
+					...(entry.no_boot?.[mod.id]
+						? { no_boot: { [mod.id]: entry.no_boot[mod.id] } }
+						: {}),
+					...(Object.hasOwn(compatEntries, mod.id)
+						? { imported_compat_row: compatEntries[mod.id] }
+						: {})
+				};
+			}
+			return baseEntry;
+		});
 		return { mod, mods: related, compatMeta: COMPAT_LAUNCHER_META, redirectTo: null, canonicalPath };
 	}
 	if (params.section === 'mod' && canonicalSection !== 'mod') {

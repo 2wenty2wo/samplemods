@@ -2,7 +2,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
-	import CheckIcon from '$lib/CheckIcon.svelte';
+	import BootFirmwareStatus from '$lib/components/BootFirmwareStatus.svelte';
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
 	import Comments from '$lib/components/Comments.svelte';
@@ -26,7 +26,6 @@
 	let fw = $state('');
 
 	const filtered = $derived(filterBootsMatrix(matrix, fw));
-	const dimmed = $derived(new Set(filtered.dimmedLauncherIds));
 
 	const fwOptions = $derived([
 		{ value: '', label: 'All', count: matrix.stats.entries, lit: 'var(--mpc-btn-orange)' },
@@ -46,7 +45,7 @@
 
 	const title = `What boots what · ${SITE_NAME}`;
 	const description =
-		'Which MPC Sample apps, mods, and games boot from each launcher. Blank means not yet recorded — not incompatible.';
+		'Which MPC Sample apps, mods, and games boot from each launcher on firmware 1.3 and 1.4.';
 	const bootReportUrl = githubBootReportIssueUrl();
 
 	afterNavigate(() => {
@@ -71,14 +70,6 @@
 		return { kind: 'splash', src: null };
 	}
 
-	/**
-	 * @param {typeof matrix.rows[number]['cells'][string]} cell
-	 * @param {string} activeFw
-	 */
-	function cellBoots(cell, activeFw) {
-		if (!cell) return false;
-		return !activeFw || cell.firmware.includes(activeFw);
-	}
 </script>
 
 {#snippet entryThumb(entry, w)}
@@ -115,14 +106,14 @@
 	</span>
 {/snippet}
 
-{#snippet cellBody(cell)}
-	{#if cell && cellBoots(cell, fw)}
-		<span class="cell-ok" title={cell.titles[fw] ?? 'Boots'}>
-			<CheckIcon /><span class="visually-hidden">Boots</span>
-		</span>
-	{:else}
-		<span class="cell-blank" aria-label="Not recorded">—</span>
-	{/if}
+{#snippet cellBody(row, col, line, chip = false)}
+	{@const cell = row.cells[col.id]}
+	<BootFirmwareStatus
+		state={cell?.states[line] ?? 'none'}
+		firmware={chip ? line : undefined}
+		title={cell?.titles[line] ?? `Not listed on ${line}`}
+		reportUrl={githubBootReportIssueUrl(absoluteUrl(row.path, base), col.name, line)}
+	/>
 {/snippet}
 
 <SeoHead {title} {description} url={absoluteUrl('/boots/', base)} image={defaultShareImage(base)} />
@@ -176,27 +167,45 @@
 		</a>
 	</section>
 
+	<div class="matrix-legend" aria-label="Compatibility key">
+		<span><BootFirmwareStatus state="ok" /> Boots</span>
+		<span><BootFirmwareStatus state="fail" /> Didn't boot</span>
+		<span><BootFirmwareStatus state="unknown" /> Not confirmed</span>
+		<span><BootFirmwareStatus state="none" /> Not listed</span>
+	</div>
+
 	<div class="matrix-desktop mpc-panel" role="region" aria-label="Compatibility matrix">
 		<div class="matrix-scroll mpc-tray">
 			<table class="boots-table">
+				<colgroup span="1"></colgroup>
+				{#each filtered.columns as col (col.id)}
+					<colgroup span={col.firmware_lines.length}></colgroup>
+				{/each}
 				<thead>
 					<tr>
-						<th scope="col" class="col-entry">Project · {filtered.rows.length}</th>
-						{#each matrix.columns as col (col.id)}
+						<th scope="col" rowspan="2" class="col-entry">Project · {filtered.rows.length}</th>
+						{#each filtered.columns as col (col.id)}
 							<th
-								scope="col"
+								scope="colgroup"
+								colspan={col.firmware_lines.length}
 								class="col-launcher"
 								class:is-archived={col.archived}
-								class:is-dimmed={dimmed.has(col.id)}
 							>
 								<a href="{base}{col.path}" class="launcher-head">
 									{@render launcherThumb(col)}
 									<span class="launcher-name">{col.name}</span>
-									{#if col.firmware_label}
-										<span class="launcher-fw">{col.firmware_label}</span>
+									{#if col.archived}
+										<span class="launcher-fw">Archived</span>
 									{/if}
 								</a>
 							</th>
+						{/each}
+					</tr>
+					<tr>
+						{#each filtered.columns as col (col.id)}
+							{#each col.firmware_lines as line, index (line)}
+								<th scope="col" class="col-fw" class:launcher-start={index === 0}>FW {line}</th>
+							{/each}
 						{/each}
 					</tr>
 				</thead>
@@ -212,14 +221,12 @@
 									</span>
 								</a>
 							</th>
-							{#each matrix.columns as col (col.id)}
-								<td
-									class="cell"
-									class:is-archived={col.archived}
-									class:is-dimmed={dimmed.has(col.id)}
-								>
-									{@render cellBody(row.cells[col.id])}
-								</td>
+							{#each filtered.columns as col (col.id)}
+								{#each col.firmware_lines as line, index (line)}
+									<td class="cell" class:launcher-start={index === 0} class:is-archived={col.archived}>
+										{@render cellBody(row, col, line)}
+									</td>
+								{/each}
 							{/each}
 						</tr>
 					{/each}
@@ -227,7 +234,7 @@
 			</table>
 		</div>
 		{#if !filtered.rows.length}
-			<p class="empty">No projects recorded as booting on firmware {fw} yet.</p>
+			<p class="empty">No projects listed for launchers on firmware {fw} yet.</p>
 		{/if}
 	</div>
 
@@ -242,28 +249,27 @@
 					</span>
 				</a>
 				<div class="mobile-grid mpc-tray">
-					{#each matrix.columns as col (col.id)}
-						<a
-							href="{base}{col.path}"
-							class="mobile-cell"
-							class:is-hit={cellBoots(row.cells[col.id], fw)}
-							class:is-dimmed={dimmed.has(col.id)}
-						>
-							<span class="mobile-launcher">
+					{#each filtered.columns as col (col.id)}
+						<div class="mobile-cell">
+							<a href="{base}{col.path}" class="mobile-launcher">
 								{col.name}
 								{#if col.archived}
 									<span class="badge-status archived">Archived</span>
 								{/if}
-							</span>
-							{@render cellBody(row.cells[col.id])}
-						</a>
+							</a>
+							<div class="mobile-firmware">
+								{#each col.firmware_lines as line (line)}
+									{@render cellBody(row, col, line, true)}
+								{/each}
+							</div>
+						</div>
 					{/each}
 				</div>
 			</li>
 		{/each}
 	</ul>
 	{#if !filtered.rows.length}
-		<p class="empty mobile-empty">No projects recorded as booting on firmware {fw} yet.</p>
+		<p class="empty mobile-empty">No projects listed for launchers on firmware {fw} yet.</p>
 	{/if}
 
 	<Comments pathname={page.url.pathname} hint="Share boot tips, launcher setups and questions." />
@@ -471,6 +477,19 @@
 		}
 	}
 
+	.matrix-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.2rem;
+		margin: 0 0 0.8rem;
+		font-size: 0.78rem;
+		color: var(--mpc-silkscreen-muted);
+	}
+	.matrix-legend > span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+	}
 	.matrix-desktop {
 		padding: 0.7rem;
 	}
@@ -485,7 +504,6 @@
 	.boots-table th,
 	.boots-table td {
 		border-bottom: 1px solid rgb(27 28 32 / 0.12);
-		border-right: 1px solid rgb(27 28 32 / 0.12);
 		padding: 0.55rem 0.6rem;
 		vertical-align: middle;
 	}
@@ -518,13 +536,19 @@
 	.col-launcher {
 		min-width: 7.5rem;
 		text-align: center;
+		border-left: 1px solid rgb(27 28 32 / 0.2);
+	}
+	.boots-table .col-fw {
+		text-align: center;
+		font-size: 0.7rem;
+		white-space: nowrap;
+	}
+	.boots-table .launcher-start {
+		border-left: 1px solid rgb(27 28 32 / 0.2);
 	}
 	.col-launcher.is-archived,
 	.cell.is-archived {
 		background: color-mix(in srgb, var(--mpc-body-recess) 22%, transparent);
-	}
-	.is-dimmed {
-		opacity: 0.38;
 	}
 
 	.launcher-head {
@@ -584,22 +608,7 @@
 
 	.cell {
 		text-align: center;
-	}
-	.cell-ok {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		color: #2a9a3a;
-		font-size: 1rem;
-		line-height: 1;
-	}
-	.cell-ok :global(.check-icon) {
-		margin-right: 0;
-		vertical-align: middle;
-	}
-	.cell-blank {
-		color: #9a958e;
-		font-weight: 600;
+		min-width: 4rem;
 	}
 	.empty {
 		margin: 1rem;
@@ -621,15 +630,13 @@
 	}
 	.mobile-grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1px;
 		background: rgb(27 28 32 / 0.14);
 	}
 	.mobile-cell {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		justify-content: center;
+		justify-content: space-between;
 		gap: 0.35rem;
 		min-height: 3.1rem;
 		padding: 0.5rem 0.45rem;
@@ -639,20 +646,28 @@
 		color: inherit;
 		font-size: 0.72rem;
 	}
-	.mobile-cell.is-hit {
-		background: color-mix(in srgb, var(--mpc-body-light) 82%, var(--mpc-screen-white));
+	.mobile-firmware {
+		display: flex;
+		gap: 0.4rem;
+		flex-shrink: 0;
 	}
 	.mobile-launcher {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 		gap: 0.25rem;
-		font-size: 0.62rem;
+		min-height: 2.75rem;
+		font-size: 0.72rem;
 		font-weight: 800;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: var(--mpc-silkscreen-muted);
+		text-align: left;
+		text-decoration: none;
+	}
+	.mobile-launcher:hover {
+		text-decoration: underline;
 	}
 	.mobile-empty {
 		display: none;
