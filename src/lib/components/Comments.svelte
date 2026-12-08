@@ -46,9 +46,9 @@
 				Bugs in this project belong on
 				<a href="https://github.com/{repo}/issues" target="_blank" rel="noopener noreferrer">
 					{repo} issues&nbsp;<ExternalIcon />
-				</a>. Use comments below for tips, questions and discussion.
+				</a>.<br />Use comments below for tips, questions and discussion.
 			{:else}
-				Bugs in a project belong on that project's own repo. Use comments below for tips, questions and discussion.
+				Bugs in a project belong on that project's own repo.<br />Use comments below for tips, questions and discussion.
 			{/if}
 		</p>
 		{#key pathname}
