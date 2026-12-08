@@ -238,7 +238,6 @@
 		<div class="deck-field fw-field">
 			<div class="fw-head">
 				<span class="silk-label">FIRMWARE</span>
-				<span class="fw-hint">Projects can support both</span>
 			</div>
 			<RockerSwitch
 				ariaLabel="Firmware"
@@ -432,13 +431,6 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 0.5rem;
-	}
-
-.fw-hint {
-		font-family: var(--font-sans);
-		font-size: 0.68rem;
-		color: var(--mpc-silkscreen-muted);
-		white-space: nowrap;
 	}
 
 .deck-search-wrap {
