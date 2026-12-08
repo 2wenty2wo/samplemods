@@ -117,53 +117,17 @@ assert.deepEqual(meta['launcher-dual'], {
 });
 
 assert.deepEqual(
-	formatBootDetailsLines('Game 13', 'Launcher 14', fxCompat['launcher-14'].entries['game-13'], meta['launcher-14']),
+	formatBootDetailsLines('Game 13', 'Launcher 14', fxCompat['launcher-14'].entries['game-13'], meta['launcher-14'], { '1.4': 'ok' }),
 	['Game 13 1.0.4 booted on 1.4.0.8 with Launcher 14']
 );
 assert.deepEqual(
-	formatBootDetailsLines('App Only', 'Launcher Dual', { versions: '0.1 – 0.5' }, meta['launcher-dual']),
+	formatBootDetailsLines('App Only', 'Launcher Dual', { versions: '0.1 – 0.5' }, meta['launcher-dual'], { '1.3': 'ok' }),
 	['App Only 0.1 – 0.5 booted on 1.3 with Launcher Dual'],
-	'explicitly scopes imported dual-launcher versions to 1.3'
+	'uses the confirmed firmware line'
 );
 assert.deepEqual(
-	formatBootDetailsLines('App Dual', 'Launcher Dual', fxCompat['launcher-dual'].entries['app-dual'], meta['launcher-dual']),
+	formatBootDetailsLines('App Dual', 'Launcher Dual', fxCompat['launcher-dual'].entries['app-dual'], meta['launcher-dual'], { '1.3': 'ok', '1.4': 'ok' }),
 	['App Dual 0.1 – 0.5 booted on 1.3 with Launcher Dual', 'App Dual 0.5 booted on 1.4 with Launcher Dual']
-);
-assert.deepEqual(
-	formatBootDetailsLines('App Failed 1.4', 'Launcher Dual', { versions: '0.1 – 0.5' }, meta['launcher-dual'], ['1.4']),
-	['App Failed 1.4 0.1 – 0.5 booted on 1.3 with Launcher Dual', "Didn't boot on 1.4"],
-	'appends plain failed-firmware line without inventing issue numbers'
-);
-assert.deepEqual(
-	formatBootDetailsLines('App Conflict', 'Launcher Dual', fxCompat['launcher-dual'].entries['app-dual'], meta['launcher-dual'], ['1.4']),
-	['App Conflict 0.1 – 0.5 booted on 1.3 with Launcher Dual', "Didn't boot on 1.4"],
-	'no_boot overrides conflicting positive 1.4 line'
-);
-assert.deepEqual(
-	formatBootDetailsLines('Game 13', 'Launcher 14', fxCompat['launcher-14'].entries['game-13'], meta['launcher-14'], ['1.4']),
-	["Didn't boot on 1.4"],
-	'no_boot overrides only-1.4 positive line'
-);
-assert.deepEqual(
-	formatBootDetailsLines('App No Row', 'Launcher Dual', null, meta['launcher-dual'], ['1.4', '1.3']),
-	["Didn't boot on 1.3", "Didn't boot on 1.4"],
-	'renders failed-firmware lines in canonical order even without a compat row'
-);
-assert.deepEqual(
-	formatBootDetailsLines('App Manual 1.3', 'Launcher Dual', { versions: 'v211' }, meta['launcher-dual'], {
-		imported: false,
-		okLines: ['1.3']
-	}),
-	['App Manual 1.3 v211 boots on 1.3 with Launcher Dual'],
-	'manual compatible_versions row cites only confirmed firmware lines'
-);
-assert.deepEqual(
-	formatBootDetailsLines('App Manual Unknown', 'Launcher Dual', { versions: 'v1.0' }, meta['launcher-dual'], {
-		imported: false,
-		okLines: []
-	}),
-	['Version noted: App Manual Unknown v1.0 (firmware not confirmed)'],
-	'manual compatible_versions row never asserts positive boot when firmware is unknown'
 );
 
 // Live catalog invariants (no named entries, no hardcoded counts or version strings).

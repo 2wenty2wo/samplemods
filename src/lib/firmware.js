@@ -116,52 +116,25 @@ export function launcherCompatMeta(compatFile = {}) {
 }
 
 /**
- * Format plain, honest summary lines for an entry page's launcher Details disclosure.
- * States project name + version first; includes a firmware build only when data gives it.
- * Imported dual-launcher rows explicitly scope `row.versions` to 1.3; manual
- * `compatible_versions` rows (`imported: false`) only cite confirmed `okLines` and never
- * assert success for unknown firmware. Failed firmware lines (`noBootLines`) override
- * conflicting positive lines and append plain "Didn't boot on <fw>" without issue numbers.
- * @param {string} projectName
- * @param {string} launcherName
- * @param {{ versions?: string, versions_1_4?: string } | null | undefined} row
- * @param {{ source?: string, fw14Build?: string | null, only14?: boolean } | null | undefined} meta
- * @param {string[] | { noBootLines?: string[] | null, imported?: boolean, okLines?: string[] | null } | null | undefined} [extra]
- * @returns {string[]}
+ * Format Details from the shared boot states; do not infer firmware from version labels.
+ * Imported rows keep their firmware-specific versions; manual labels cite only confirmed lines.
  */
-export function formatBootDetailsLines(projectName, launcherName, row, meta, extra = []) {
-	const opts = Array.isArray(extra) ? { noBootLines: extra } : (extra ?? {});
-	const failed = effectiveFirmwareLines(opts.noBootLines);
-	const failedSet = new Set(failed);
-	const isImported = opts.imported !== undefined ? Boolean(opts.imported) : Boolean(meta?.source);
-	const confirmedOk = effectiveFirmwareLines(opts.okLines).filter((fw) => !failedSet.has(fw));
-	/** @type {string[]} */
+export function formatBootDetailsLines(projectName, launcherName, row, meta, states, imported = true) {
+	const ok = Object.keys(states).filter((fw) => states[fw] === 'ok');
 	const lines = [];
-	if (row) {
-		if (meta?.only14 && row.versions && isImported) {
-			if (!failedSet.has('1.4')) {
-				const onFw = meta.fw14Build ? ` on ${meta.fw14Build}` : ' on 1.4';
-				lines.push(`${projectName} ${row.versions} booted${onFw} with ${launcherName}`);
-			}
-		} else if (isImported) {
-			if (row.versions && !failedSet.has('1.3')) {
-				lines.push(`${projectName} ${row.versions} booted on 1.3 with ${launcherName}`);
-			}
-			if (row.versions_1_4 && !failedSet.has('1.4')) {
-				lines.push(`${projectName} ${row.versions_1_4} booted on 1.4 with ${launcherName}`);
-			}
-		} else if (row.versions) {
-			if (confirmedOk.length) {
-				lines.push(
-					`${projectName} ${row.versions} boots on ${confirmedOk.join(' · ')} with ${launcherName}`
-				);
-			} else {
-				lines.push(`Version noted: ${projectName} ${row.versions} (firmware not confirmed)`);
-			}
+	if (imported) {
+		for (const fw of ok) {
+			const version = fw === '1.3' || meta?.only14 ? row?.versions : row?.versions_1_4;
+			const build = fw === '1.4' ? meta?.fw14Build || fw : fw;
+			lines.push(`${projectName}${version ? ` ${version}` : ''} booted on ${build} with ${launcherName}`);
 		}
+	} else if (row?.versions) {
+		lines.push(ok.length
+			? `${projectName} ${row.versions} boots on ${ok.join(' · ')} with ${launcherName}`
+			: `Version noted: ${projectName} ${row.versions} (firmware not confirmed)`);
 	}
-	for (const fw of failed) {
-		lines.push(`Didn't boot on ${fw}`);
+	for (const fw of Object.keys(states)) {
+		if (states[fw] === 'fail') lines.push(`Didn't boot on ${fw}`);
 	}
 	return lines;
 }

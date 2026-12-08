@@ -292,12 +292,6 @@ assert.equal(
 assert.equal(bootReportUrl.searchParams.has("launcher"), false);
 const encodedReportUrl = new URL(githubBootReportIssueUrl("project & test?"));
 assert.equal(encodedReportUrl.searchParams.get("entry"), "project & test?");
-const scopedReportUrl = new URL(
-  githubBootReportIssueUrl("https://samplemods.com/app/example/", "SampleBoot", "1.4"),
-);
-assert.equal(scopedReportUrl.searchParams.get("launcher"), "SampleBoot");
-assert.equal(scopedReportUrl.searchParams.get("firmware"), "1.4");
-assert.equal(bootReportUrl.searchParams.has("firmware"), false);
 
 assert.deepEqual(BOOTABLE_SECTIONS, ["mods", "apps", "games"]);
 assert.equal(bootReportEligible({ install: "sd-card", section: "apps" }), true);
