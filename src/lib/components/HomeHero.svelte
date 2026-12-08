@@ -112,7 +112,7 @@
 		position: absolute;
 		right: 30px;
 		top: 0;
-		height: 340px;
+		height: 321px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -171,7 +171,7 @@
 
 		.hero-headline {
 			font-size: 1.3rem;
-			padding-right: 136px;
+			padding-right: 128px;
 		}
 
 		.hero-mascot-slot {
@@ -184,7 +184,7 @@
 		.hero-mascot-img {
 			right: 2px;
 			top: 2px;
-			height: 150px;
+			height: 119px;
 			filter:
 				drop-shadow(5px 5px 0 #090a0d);
 		}

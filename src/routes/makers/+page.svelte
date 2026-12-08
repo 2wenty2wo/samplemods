@@ -211,7 +211,7 @@
 		position: absolute;
 		right: 22px;
 		top: 0;
-		height: 270px;
+		height: 309px;
 		width: auto;
 		max-width: none;
 		filter: drop-shadow(10px 10px 0 #090a0d);
@@ -220,18 +220,18 @@
 	/* Narrower: fit him inside the box, centred. */
 	@media (max-width: 900px) {
 		.makers-screen {
-			padding-right: 175px;
+			padding-right: 150px;
 		}
 
 		.makers-rays {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 83px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 71px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
 		}
 
 		.makers-mascot-slot {
 			right: 8px;
 			top: 10px;
 			bottom: 10px;
-			width: 150px;
+			width: 125px;
 			overflow: visible;
 		}
 
@@ -245,15 +245,15 @@
 
 	@media (max-width: 720px) {
 		.makers-screen {
-			padding-right: 135px;
+			padding-right: 115px;
 		}
 
 		.makers-rays {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 68px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 58px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
 		.makers-mascot-slot {
-			width: 120px;
+			width: 100px;
 		}
 
 		.makers-mascot-img {

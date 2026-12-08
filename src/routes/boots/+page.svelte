@@ -336,7 +336,7 @@
 		position: absolute;
 		right: 24px;
 		top: 0;
-		height: 232px;
+		height: 215px;
 		width: auto;
 		max-width: none;
 		display: block;
@@ -424,7 +424,7 @@
 
 		.hero-copy .mpc-hero-title {
 			font-size: 1.35rem;
-			padding-right: 118px;
+			padding-right: 135px;
 			margin-bottom: 0.5rem;
 		}
 
@@ -432,14 +432,14 @@
 			position: absolute;
 			top: -12px;
 			right: -8px;
-			width: 116px;
-			height: 72px;
+			width: 134px;
+			height: 84px;
 		}
 
 		.boots-mascot-img {
 			right: 2px;
 			top: 0;
-			height: 68px;
+			height: 80px;
 			filter:
 				drop-shadow(4px 4px 0 #090a0d);
 		}
@@ -452,7 +452,7 @@
 
 	@media (max-width: 380px) {
 		.hero-copy .mpc-hero-kicker {
-			max-width: calc(100% - 118px);
+			max-width: calc(100% - 135px);
 			font-size: 0.56rem;
 			padding-inline: 0.4rem;
 		}
@@ -465,7 +465,7 @@
 		.boots-mascot-img {
 			right: 0;
 			top: 3px;
-			height: 62px;
+			height: 74px;
 		}
 	}
 

@@ -157,7 +157,7 @@
 		position: absolute;
 		right: 14px;
 		top: 0;
-		height: 290px;
+		height: 294px;
 		width: auto;
 		max-width: none;
 		filter: drop-shadow(10px 10px 0 #090a0d);
@@ -165,18 +165,18 @@
 
 	@media (max-width: 720px) {
 		.about-screen {
-			padding-right: 145px;
+			padding-right: 122px;
 		}
 
 		.about-rays {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 73px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 62px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
 		/* Phones: the box gets taller, so sit him inside it, vertically centred. */
 		.about-mascot-slot {
 			right: 8px;
 			top: 0;
-			width: 130px;
+			width: 107px;
 			overflow: visible;
 		}
 
@@ -185,7 +185,7 @@
 			top: 50%;
 			transform: translateY(-50%);
 			height: auto;
-			width: 130px;
+			width: 107px;
 			filter: drop-shadow(5px 5px 0 #090a0d);
 		}
 	}

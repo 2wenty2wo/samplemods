@@ -192,7 +192,7 @@
 		position: absolute;
 		right: 14px;
 		top: 0;
-		height: 285px;
+		height: 297px;
 		width: auto;
 		max-width: none;
 		filter: drop-shadow(10px 10px 0 #090a0d);
@@ -226,19 +226,19 @@
 
 	@media (max-width: 640px) {
 		.release-screen {
-			padding-right: 160px;
+			padding-right: 177px;
 		}
 
 		.release-rays {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 83px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 92px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
 		.release-mascot-slot {
-			width: 150px;
+			width: 167px;
 		}
 
 		.release-mascot-img {
-			width: 150px;
+			width: 167px;
 			filter: drop-shadow(5px 5px 0 #090a0d);
 		}
 	}
