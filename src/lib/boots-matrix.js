@@ -53,15 +53,23 @@ function only14Launcher(launcher) {
 /**
  * Per-firmware boot state for one launcher × target pair.
  * Precedence: no_boot → fail; imported compat versions → ok; compatible_firmware → ok;
- * listed in compatible → unknown; else none. `compatible_versions` is not consulted.
+ * then target firmware_lines gate unknown vs none; else unknown.
+ * `compatible_versions` is not consulted. Recorded ok/fail beat the target-lines gate.
  *
  * @param {Record<string, any> | null | undefined} launcher
  * @param {string} targetId
  * @param {'1.3' | '1.4' | string} firmware
  * @param {{ versions?: string, versions_1_4?: string } | null | undefined} [importedRow]
+ * @param {string[] | null | undefined} [targetFirmwareLines]
  * @returns {'ok' | 'fail' | 'unknown' | 'none'}
  */
-export function bootFirmwareState(launcher, targetId, firmware, importedRow = null) {
+export function bootFirmwareState(
+	launcher,
+	targetId,
+	firmware,
+	importedRow = null,
+	targetFirmwareLines = []
+) {
 	const fw = String(firmware);
 	if (!(launcher?.compatible ?? []).includes(targetId)) return 'none';
 	const lines = launcherLines(launcher);
@@ -83,6 +91,11 @@ export function bootFirmwareState(launcher, targetId, firmware, importedRow = nu
 	const positives = launcher?.compatible_firmware?.[targetId];
 	if (Array.isArray(positives) && positives.map(String).includes(fw)) return 'ok';
 
+	const targetLines = Array.isArray(targetFirmwareLines)
+		? targetFirmwareLines.map(String)
+		: [];
+	if (targetLines.length && !targetLines.includes(fw)) return 'none';
+
 	return 'unknown';
 }
 
@@ -90,8 +103,9 @@ export function bootFirmwareState(launcher, targetId, firmware, importedRow = nu
  * @param {Record<string, any>} launcher
  * @param {string} targetId
  * @param {{ versions?: string, versions_1_4?: string } | null | undefined} importedRow
+ * @param {string[] | null | undefined} [targetFirmwareLines]
  */
-function buildCell(launcher, targetId, importedRow) {
+function buildCell(launcher, targetId, importedRow, targetFirmwareLines = []) {
 	const applicable = launcherLines(launcher);
 	const only14 = only14Launcher(launcher);
 
@@ -103,7 +117,7 @@ function buildCell(launcher, targetId, importedRow) {
 	const firmware = [];
 
 	for (const fw of applicable) {
-		const state = bootFirmwareState(launcher, targetId, fw, importedRow);
+		const state = bootFirmwareState(launcher, targetId, fw, importedRow, targetFirmwareLines);
 		states[fw] = state;
 		if (state === 'none') continue;
 		if (state === 'fail') {
@@ -211,7 +225,7 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 			}
 			const compatEntries = compatFile?.[launcher.id]?.entries ?? {};
 			const importedRow = Object.hasOwn(compatEntries, target.id) ? compatEntries[target.id] : null;
-			const cell = buildCell(launcher, target.id, importedRow);
+			const cell = buildCell(launcher, target.id, importedRow, target.firmware_lines ?? []);
 			cells[launcher.id] = cell;
 			if (isListedState(cell.states['1.3'])) rowsWith13.add(target.id);
 			if (isListedState(cell.states['1.4'])) rowsWith14.add(target.id);

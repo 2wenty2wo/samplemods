@@ -354,7 +354,7 @@
 										{#if fwLines.length}
 											<span class="fw-chips">
 												{#each fwLines as line (line)}
-													{@const st = bootFirmwareState(rel, mod.id, line, importedRow)}
+													{@const st = bootFirmwareState(rel, mod.id, line, importedRow, mod.firmware_lines)}
 													<BootFirmwareStatus
 														state={st}
 														firmware={line}
@@ -416,7 +416,7 @@
 								{/if}
 								{#if hasBootDetails}
 									{@const okLines = effectiveFirmwareLines(rel.firmware_lines).filter(
-										(line) => bootFirmwareState(rel, mod.id, line, importedRow) === 'ok'
+										(line) => bootFirmwareState(rel, mod.id, line, importedRow, mod.firmware_lines) === 'ok'
 									)}
 									{@const summaryLines = formatBootDetailsLines(
 										mod.name,

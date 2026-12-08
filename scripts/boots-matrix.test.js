@@ -127,6 +127,33 @@ assert.equal(
 	'compatible_versions alone never becomes ok'
 );
 
+const bareDual = { ...dual, compatible_firmware: undefined, no_boot: undefined };
+assert.equal(
+	bootFirmwareState(bareDual, 'target', '1.4', null, ['1.3']),
+	'none',
+	'excluded target firmware line returns none'
+);
+assert.equal(
+	bootFirmwareState(bareDual, 'target', '1.3', null, ['1.3']),
+	'unknown',
+	'matching target firmware line stays unknown'
+);
+assert.equal(
+	bootFirmwareState(bareDual, 'target', '1.3', null, []),
+	'unknown',
+	'empty target firmware_lines keeps unknown'
+);
+assert.equal(
+	bootFirmwareState(dual, 'target', '1.3', null, ['1.4']),
+	'ok',
+	'recorded positive overrides target firmware exclusion'
+);
+assert.equal(
+	bootFirmwareState(dual, 'target', '1.4', null, ['1.3']),
+	'fail',
+	'recorded failure overrides target firmware exclusion'
+);
+
 // Inline fixture: exact logic checks independent of catalog data edits.
 const fixtureMods = [
 	{ id: 'zulu-boot', name: 'Zulu', section: 'tools', tags: ['boot-menu'], compatible: [] },
