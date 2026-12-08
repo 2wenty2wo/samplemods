@@ -263,8 +263,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-08T06:08:05Z",
-    "last_commit_at": "2026-12-08T06:08:02Z",
+    "pushed_at": "2026-12-08T14:05:30Z",
+    "last_commit_at": "2026-12-08T14:05:26Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -280,8 +280,8 @@
     "database_id": 1460189692,
     "stars": 10,
     "forks": 2,
-    "pushed_at": "2026-12-03T02:21:13Z",
-    "last_commit_at": "2026-12-03T02:20:56Z",
+    "pushed_at": "2026-12-08T16:14:13Z",
+    "last_commit_at": "2026-12-08T16:14:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -289,10 +289,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.15",
-      "published_at": "2026-12-01T06:52:31Z"
+      "tag": "v0.1.16",
+      "published_at": "2026-12-08T15:13:19Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.16",
+        "name": "MP Forge 0.1.16",
+        "prerelease": false,
+        "published_at": "2026-12-08T15:13:19Z",
+        "html_url": "https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.16",
+        "body": "MP Forge makes plugins for your Akai MPC from a description in your own words.\n\n**New to MP Forge?** Start at [Get started](https://forge-audio.github.io/mp-forge/getting-started/).\n\n## Which file to download\n\n| Your computer | File |\n| --- | --- |\n| macOS, on either Apple chip or Intel | `MP.Forge_0.1.16_universal.dmg` |\n| Windows | `MP.Forge_0.1.16_x64-setup.exe` |\n| Linux, most systems | `MP.Forge_0.1.16_amd64.AppImage` |\n| Linux, Debian or Ubuntu | `MP.Forge_0.1.16_amd64.deb` |\n\nThe installers are not signed yet, so macOS and Windows each warn the first time MP Forge is opened. [Get started](https://forge-audio.github.io/mp-forge/getting-started/#the-first-time-you-open-it) says what to do.\n\nThe other files (`latest.json` and `MP.Forge_0.1.16_universal.app.tar.gz`) are what MP Forge updates itself from. You do not need to download them.\n\n**Already on 0.1.9 or later?** MP Forge offers this version by itself when it opens. If it does not arrive, download the file for your computer above and install it over the old one.\n\n## New since 0.1.15\n\n### MP Forge sets up Claude Code for you\n\nUntil now you installed Claude Code yourself, with a command in a terminal, before MP Forge could use it. Now one sheet does it, **SET UP CLAUDE CODE**, with two buttons.\n\n- **INSTALL** downloads Claude Code from Anthropic, about 400 MB, with a bar that shows how far it is and a STOP button. MP Forge checks that what arrived is Anthropic's, and then Claude Code installs itself. No terminal, no administrator rights, and on Windows no Git for Windows.\n- **SIGN IN** opens Claude Code's own sign-in in a window of its own and in your browser. MP Forge waits and ticks the line when you are done. It never sees your password.\n- **The sheet opens where you need it:** from the model menu, from **Settings → AI accounts**, and when you press **BUILD IT** while Claude Code is not ready. What you typed stays in its box.\n- **A Claude Code you installed yourself is found**, whether with Anthropic's installer, npm or WinGet, with no restart of MP Forge. One that is too old shows **UPDATE**.\n\nClaude Code comes only from Anthropic, only when you press the button, and MP Forge never changes it. [Set up Claude Code](https://forge-audio.github.io/mp-forge/choosing-an-ai/#set-up-claude-code) has more.\n\n### Use your ChatGPT plan without typing a command\n\nThe **ChatGPT (Codex sign-in)** sheet used to tell you to install Codex and type a command in a terminal.\n\n- **Codex is not on your computer:** the sheet says you do not need it and offers **CONTINUE WITH CHATGPT** right there. That uses your ChatGPT plan with nothing to install. It needs a paid plan, Plus or Pro.\n- **Codex is there but signed out:** **SIGN IN** opens Codex's own sign-in in a window of its own, and the sheet closes by itself when you are done.\n- **A Codex installed with OpenAI's own installer on Windows is found.**\n\nMP Forge does not install Codex.\n\n### Smaller changes\n\n- **Claude Code has a row of its own under Settings → AI accounts**, and is no longer in the BUILD TOOLS list.\n- **Errors that told you to run a command now point at the sheet** that does it for you.\n\n## Where it stands\n\nMP Forge is tested by hand on a Mac and on Windows. On Linux it is built and tested by automated tests only so far. Apps for the MPC Sample, Knob FX and plugins that go online are experimental. Apps were tried on one device with firmware 1.3; Knob FX needs firmware 1.4.0 and has not been tried on a device.\n\nSetting up Claude Code and the Codex sign-in are new. They pass automated tests on all three systems, but the install and the sign-in windows have not yet been tried from start to finish on a musician's computer. If something goes wrong, [Troubleshooting](https://forge-audio.github.io/mp-forge/troubleshooting/#claude-code-could-not-be-downloaded) says what to do, and installing Claude Code yourself still works.\n\nMP Forge is not affiliated with Akai or inMusic.\n\n**Full changelog**: https://github.com/Forge-Audio/mp-forge/compare/v0.1.15...v0.1.16\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.15",
         "name": "MP Forge 0.1.15",
@@ -310,15 +319,6 @@
         "html_url": "https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.14",
         "body": "MP Forge makes plugins for your Akai MPC from a description in your own words.\n\n**New to MP Forge?** Start at [Get started](https://forge-audio.github.io/mp-forge/getting-started/).\n\n## Which file to download\n\n| Your computer | File |\n| --- | --- |\n| macOS, on either Apple chip or Intel | `MP.Forge_0.1.14_universal.dmg` |\n| Windows | `MP.Forge_0.1.14_x64-setup.exe` |\n| Linux, most systems | `MP.Forge_0.1.14_amd64.AppImage` |\n| Linux, Debian or Ubuntu | `MP.Forge_0.1.14_amd64.deb` |\n\nThe installers are not signed yet, so macOS and Windows each warn the first time MP Forge is opened. [Get started](https://forge-audio.github.io/mp-forge/getting-started/#the-first-time-you-open-it) says what to do.\n\nThe other files (`latest.json` and `MP.Forge_0.1.14_universal.app.tar.gz`) are what MP Forge updates itself from. You do not need to download them.\n\n**Already on 0.1.9 or later?** MP Forge offers this version by itself when it opens. If it does not arrive, download the file for your computer above and install it over the old one.\n\n## New since 0.1.13\n\n### Your effects on the MPC Sample, as Knob FX (experimental)\n\nAkai's firmware 1.4.0 for the MPC Sample loads effects made with its SDK. The device shows none of an effect's pages: you play it with the three knobs, and three more controls with SHIFT held.\n\n- **Every effect gets its six knobs.** MP Forge's AI chooses them, and you can change which control sits on which knob, and its label, under **Six knobs for MPC Sample…** in an effect's menu.\n- **Try it on the drawing of the MPC Sample.** A new button in an effect's heading shows it on the drawn device. Press play and drag the knobs; SHIFT swaps to the other three. The screen there is MP Forge's own stand-in, not Akai's.\n- **Export to MPC Sample…** copies the effect into `VST2 Plugins` on a card you choose, after the safety check. It replaces only an older copy of the same effect and touches nothing else on the card.\n- **Make one from the start.** The new-plugin form offers **MPC SAMPLE KNOB FX**, so the effect is designed around its six knobs first.\n\nOn the device this needs firmware 1.4.0 or later, and Custom Plug-In Support switched on under MIDI Config → Dev Enhancements (Beta). An MPC Sample loads effects only, so an instrument does not go there.\n\n**This has not been tried on a real MPC Sample yet.** It follows what Akai has written about Knob FX.\n\n### Game controllers are taken out\n\n0.1.10 to 0.1.13 let an app for the MPC Sample take a game controller, and said that on the device itself it was still being tried. It cannot work there: the MPC Sample's one USB socket gives no power, so a controller plugged into it never switches on. Akai's published source for firmware 1.3 and 1.4 says the same.\n\nA controller that only played an app in MP Forge's window, and never on the device the app is made for, is not worth offering. So it is gone from both, and MP Forge no longer turns the device's USB socket round.\n\n**Made an app that uses a game controller?** It will not build in this version until that part is taken out. Ask MP Forge to take the game controller out of the app, and to put what it did on the pads, the knobs or a MIDI keyboard.\n\n### Smaller changes\n\n- **New effects build reliably.** Akai's starter wrote knob numbers for the MPC Sample into every new effect, which could point at the wrong controls, or stop the build of an effect with fewer than three. MP Forge now keeps the knobs by the names of the controls instead.\n- **The notes of a run are shorter.** `last-run.txt` no longer lists what the device's system says of USB.\n\n**Made an app for the MPC Sample with an earlier version?** Run the safety check on it once in this version before you send it to the device again.\n\n## Where it stands\n\nMP Forge is tested by hand on a Mac and on Windows. On Linux it is built and tested by automated tests only so far. Apps for the MPC Sample, Knob FX and plugins that go online are experimental. Apps were tried on one device with firmware 1.3; Knob FX needs firmware 1.4.0 and has not been tried on a device. It is not affiliated with Akai or inMusic.\n\n**Full changelog**: https://github.com/Forge-Audio/mp-forge/compare/v0.1.13...v0.1.14\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.13",
-        "name": "MP Forge 0.1.13",
-        "prerelease": false,
-        "published_at": "2026-11-25T00:04:06Z",
-        "html_url": "https://github.com/Forge-Audio/mp-forge/releases/tag/v0.1.13",
-        "body": "MP Forge makes plugins for your Akai MPC from a description in your own words.\n\n**New to MP Forge?** Start at [Get started](https://forge-audio.github.io/mp-forge/getting-started/).\n\n## Which file to download\n\n| Your computer | File |\n| --- | --- |\n| macOS, on either Apple chip or Intel | `MP.Forge_0.1.13_universal.dmg` |\n| Windows | `MP.Forge_0.1.13_x64-setup.exe` |\n| Linux, most systems | `MP.Forge_0.1.13_amd64.AppImage` |\n| Linux, Debian or Ubuntu | `MP.Forge_0.1.13_amd64.deb` |\n\nThe installers are not signed yet, so macOS and Windows each warn the first time MP Forge is opened. [Get started](https://forge-audio.github.io/mp-forge/getting-started/#the-first-time-you-open-it) says what to do.\n\nThe other files (`latest.json` and `MP.Forge_0.1.13_universal.app.tar.gz`) are what MP Forge updates itself from. You do not need to download them.\n\n**Already on 0.1.9?** MP Forge offers this version by itself when it opens. This is the first update delivered that way. If it does not arrive, download the file for your computer above and install it over the old one.\n\n## New since 0.1.9\n\nEverything here is for apps for the MPC Sample, which stay experimental.\n\n### An app can hear the device and light its level lights\n\n- **Microphone and line in on the device.** An app that listens now hears the MPC Sample's built-in microphone or its line in when it runs on the device. Before, it only heard the computer's microphone while it ran in MP Forge.\n- **The level lights beside the screen.** They show how loud an app is by themselves, and an app can show levels of its own on them instead.\n\nBoth are new and have been tried only a little on a real device.\n\n### Game controllers\n\n- **In MP Forge:** a game controller plugged into your computer plays an app that takes one, on the drawing of the MPC Sample. Ask for a controller when you describe the app. The computer notices a controller once a button on it has been pressed.\n- **On the MPC Sample itself: still being tried, and not known to work yet.** The device has one USB socket, and it puts no power on it, so a controller has to go through a USB hub with its own power. For an app that takes a controller, MP Forge turns the socket round when the app is started from the boot menu with no computer talking to the device, and puts it back when the app is left. Nothing is written to the device's own storage. An app that takes no controller leaves the socket alone.\n\n### Smaller changes\n\n- **The right-click menu leaves out what does not fit an app**, such as listing on Open MPC.\n- **The notes of a run say more.** `last-run.txt` in an app's folder on the card now says what the device's system lists of USB, and how the microphone and the sound card answered.\n- **Built on Akai's newer SDK**, the one that knows the MPC Sample.\n\n**Made an app with an earlier version?** Run the safety check on it once in this version before you send it to the device again.\n\n## Where it stands\n\nMP Forge is tested by hand on a Mac and on Windows. On Linux it is built and tested by automated tests only so far. Apps for the MPC Sample and plugins that go online are experimental, and what is said above about a real MPC Sample was tried on one device with firmware 1.3. It is not affiliated with Akai or inMusic.\n\n**Full changelog**: https://github.com/Forge-Audio/mp-forge/compare/v0.1.9...v0.1.13\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -326,7 +326,7 @@
   "GreasyCratez/Bathhouse": {
     "full_name": "GreasyCratez/Bathhouse",
     "database_id": 1485002112,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:02Z",
     "last_commit_at": "2026-12-07T15:05:16Z",
@@ -539,7 +539,7 @@
   "GreasyCratez/Loopsy": {
     "full_name": "GreasyCratez/Loopsy",
     "database_id": 1484951742,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T05:53:24Z",
     "last_commit_at": "2026-12-07T05:52:40Z",
@@ -823,19 +823,28 @@
     "database_id": 1452320825,
     "stars": 7,
     "forks": 2,
-    "pushed_at": "2026-12-06T14:24:54Z",
-    "last_commit_at": "2026-12-06T14:24:54Z",
+    "pushed_at": "2026-12-08T14:58:25Z",
+    "last_commit_at": "2026-12-08T14:57:02Z",
     "contributors": 2,
     "open_issues": 2,
     "license": "MIT",
-    "description": "Nine insert effects and workflow tools for the Akai MPC Sample. Check device, firmware and download status at henryskillz.com/dsb. Unofficial.",
+    "description": "Free HS effects pack (nine insert effects + tools) for SampQOL OS on the Akai MPC Sample. D.S.B itself, the MPC Sample workstation, is coming soon: join the testers at hsdsb.app. Unofficial.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.8.0",
-      "published_at": "2026-11-17T20:36:54Z"
+      "tag": "v0.9.0",
+      "published_at": "2026-12-08T14:58:26Z"
     },
     "releases": [
+      {
+        "tag": "v0.9.0",
+        "name": "v0.9.0: D.S.B moves to hsdsb.app",
+        "prerelease": false,
+        "published_at": "2026-12-08T14:58:26Z",
+        "html_url": "https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/v0.9.0",
+        "body": "**D.S.B is moving to its own home: [hsdsb.app](https://hsdsb.app).** D.S.B turns the Akai MPC Sample into a workstation for sequencing, editing samples and mixing through HS effects, running from an SD card. It is coming soon. Join the tester list at [hsdsb.app](https://hsdsb.app).\n\nThis repo stays the free HS effects pack for SampQOL OS.\n\n**What changed since v0.8.0**\n- Four effects now run on neutral, openly derived curves: Bus Compressor, Para EQ, Drive Sat and Channel Strip. They sound different from v0.8.0. Saved projects and presets still load.\n- The README points to D.S.B at hsdsb.app.\n\n**Downloads are paused.** No installer is attached to this release. Current device, firmware and download status is on [henryskillz.com/dsb](https://www.henryskillz.com/dsb#compatibility).\n\nUnofficial. Not made, endorsed or supported by Akai Professional, inMusic or the SampQOL author.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.9.0-rc1",
         "name": "v0.9.0-rc1: neutral curves (release candidate)",
@@ -915,15 +924,6 @@
         "published_at": "2026-11-14T15:25:46Z",
         "html_url": "https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/v0.7.0",
         "body": "**Install:** open the [installer page](https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/install/), or download `henryskillz-mpc-sample-installer.html` below and open it offline. You need SampQOL OS 0.2.0 from Snare Bes's official page first.\n\n**Hardware tested.** Every item on the v0.7 checklist passed on a real MPC Sample on 15 Nov 2026, including a power-off cold boot.\n\n**Fixed in v0.7.0**\n- **No more flicker:** HS effect editors and the graphic Ch. Mixer / Pad Mixer stay steady while a pad or sequence plays.\n- **HS Heat** loads near unity instead of about +6 dB hot.\n- **HS Bus Compressor** plays the ratio its label shows.\n- **MOD:** the target knob turns with the modulated value.\n- **EQ grid** shows on the pad EQ page.\n- **Crush presets** saved before the rename are moved across.\n- **Browser tag:** short one-shots now show their note.\n\n**New in v0.7.0**\n- **KICK** and **BASSLINE** track chains (HS Tube Strip).\n\nProjects saved on v0.6.x open as before.\n\n**Not on SampQOL?** The HS Tools card for stock firmware 1.3.0 is unchanged; get `henryskillz-mpc-sample-hs-tools.zip` from [v0.6.1](https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/v0.6.1).\n\nCheck your download against `SHA256SUMS.txt`.",
-        "truncated": false
-      },
-      {
-        "tag": "v0.6.1",
-        "name": "v0.6.1",
-        "prerelease": false,
-        "published_at": "2026-11-14T06:45:21Z",
-        "html_url": "https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/v0.6.1",
-        "body": "**Install:** open the [installer page](https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/install/), or download `henryskillz-mpc-sample-installer.html` below and open it offline. You need SampQOL OS 0.2.0 from Snare Bes's official page first.\n\n**Fixed in v0.6.1**\n- **Effect names in the insert list:** HS effects now show as HS Heat, HS Bus Compressor and so on, not `hs_heat`, `hs_bus_comp`.\n- **HS Bass Focus page title:** shows HS Bass Focus, with knobs labelled Crossover, Bass and Mono Bass.\n\nProjects saved on v0.6.0 open as before. Hardware tested: the HS Tools card booted on a real MPC Sample (firmware 1.3.0.12) on 15 Nov 2026, with the SEQ desk, meters, browser tags and Stems all working.\n\n**Not on SampQOL?** `henryskillz-mpc-sample-hs-tools.zip` is a card for stock firmware 1.3.0 with on-device stems, browser key and BPM tags, and the SEQ desk with LUFS meters. Unzip it to an exFAT SD card and power on.\n\nCheck your download against `SHA256SUMS.txt`.\n\n",
         "truncated": false
       }
     ],
@@ -1030,7 +1030,7 @@
     "pushed_at": "2026-12-06T03:05:56Z",
     "last_commit_at": "2026-12-06T03:05:34Z",
     "contributors": 1,
-    "open_issues": 24,
+    "open_issues": 25,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -1120,8 +1120,8 @@
     "database_id": 1456339402,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-07T21:26:42Z",
-    "last_commit_at": "2026-12-07T21:26:41Z",
+    "pushed_at": "2026-12-08T10:01:59Z",
+    "last_commit_at": "2026-12-08T10:01:58Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -1139,7 +1139,7 @@
         "prerelease": false,
         "published_at": "2026-12-04T18:16:25Z",
         "html_url": "https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.2.1",
-        "body": "## ArpeggiGator v0.1.2.1 (Latest / Default)\n\n**NEW! Now works on BOTH AKAI MPC Sample firmware 1.4 (1.4.0.8) and 1.3 (1.3.0.12) in one universal package!**\n\n- Single universal `native-audio` build (`arpeggigator-v0.1.2.1.zip` + `arpeggigator-v0.1.2.1-lab.so`) with runtime firmware detection (`1.4.0.8` + `1.3.0.12`).\n- Dual-entry 8-file SD package: `autorun/` (`1.3.0.12`) + root `autorun.sh` (`1.4.0.8` Developer Mode), `autorun/pads-off.sh` + `/run/systemd/system/ac50.service.d/zz-arpeggigator-pads-off.conf` (`ExecStopPost=-/run/arpeggigator-pads-off.sh`). All writes stay strictly under volatile `/run`.\n- `SHIFT + B2` displays `v0.1.2.1`; `SHIFT + B3` displays `FW 1.3.0.12` or `FW 1.4.0.8`.\n- Includes `WouldBlock` non-blocking input (`with_mod_input`, event `value != 0` filter), 25 ms frame pacing, diagnostic ticks moved outside `on_paint`, `btn_to=0`, and clean 16 Levels / Trim native pad LED restoration.\n- Verified: `205/205` unit tests (`cargo test --all-targets --locked`), `114+1` SDK tests, `20/20` package verifier checks, QA emulators (`1.3.0.12` & `1.4.0.8`), and physical MPC Sample hardware.\n\n### Installation\n1. Back up your entire original SD card and all projects (`MPC-Sample/` preserved). Remove any previous `autorun/` folder or root `autorun.sh`.\n2. Extract **all** entries of `arpeggigator-v0.1.2.1.zip` directly to the **root of the SD card**. Do **not** put `arpeggigator-v0.1.2.1-lab.so` onto the SD card.\n3. **Firmware 1.4.0.8:** **MIDI Config** (`SHIFT + PAD 8`) → **Dev Enhancements (Beta)** → **Developer Mode = ON** → **full reboot** → accept `autorun.sh` (`Yes`).\n4. **Firmware 1.3.0.12:** loads automatically from `autorun/` on boot.\n\n### Checksums (SHA-256)\n- `arpeggigator-v0.1.2.1.zip` (`356,598` B): `8dc93dbb8f487ce78c47e887f5c94a6d733781a03bd53927da1bc063201e31cc`\n- `arpeggigator-v0.1.2.1-lab.so` (`677,512` B, emulator / QA-DEV only): `772910c98267d16c10a94602107585fdda245e8d6cd677e31788f59c21fd69cc`\n\nLicense: GPL-3.0 (`GPL-3.0-only`). Support / contact: `ArpeggiGator@proton.me`.\n",
+        "body": "## ArpeggiGator v0.1.2.1 (Latest / Default)\n\n**NEW! Now works on BOTH AKAI MPC Sample firmware 1.4 (1.4.0.8) and 1.3 (1.3.0.12) in one universal package!**\n\n- Single universal `native-audio` build (`arpeggigator-v0.1.2.1.zip` + `arpeggigator-v0.1.2.1-lab.so`) with runtime firmware detection (`1.4.0.8` + `1.3.0.12`).\n- Dual-entry 8-file SD package: `autorun/` (`1.3.0.12`) + root `autorun.sh` (`1.4.0.8` Developer Mode), `autorun/pads-off.sh` + `/run/systemd/system/ac50.service.d/zz-arpeggigator-pads-off.conf` (`ExecStopPost=-/run/arpeggigator-pads-off.sh`). All writes stay strictly under volatile `/run`.\n- `SHIFT + B2` displays `v0.1.2.1`; `SHIFT + B3` displays `FW 1.3.0.12` or `FW 1.4.0.8`.\n- Includes `WouldBlock` non-blocking input (`with_mod_input`, event `value != 0` filter), 25 ms frame pacing, diagnostic ticks moved outside `on_paint`, `btn_to=0`, and clean 16 Levels / Trim native pad LED restoration.\n- Verified: `205/205` unit tests (`cargo test --all-targets --locked`), `114+1` SDK tests, `20/20` package verifier checks, QA emulators (`1.3.0.12` & `1.4.0.8`), and physical MPC Sample hardware.\n\n<!-- OSCILLUNE release links -->\n[![OSCILLUNE Home](https://img.shields.io/badge/OSCILLUNE%20Home-51417F?style=flat-square)](https://oscillune.github.io/) [![ArpeggiGator Home](https://img.shields.io/badge/ArpeggiGator%20Home-62468B?style=flat-square)](https://oscillune.github.io/ArpeggiGator/) [![SampleTERM Home](https://img.shields.io/badge/SampleTERM%20Home-146864?style=flat-square)](https://oscillune.github.io/SampleTERM/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-93413C?style=flat-square)](https://ko-fi.com/arpeggigator) [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-77385F?style=flat-square)](https://github.com/sponsors/OSCILLUNE)\n<!-- /OSCILLUNE release links -->\n\n### Installation\n1. Back up your entire original SD card and all projects (`MPC-Sample/` preserved). Remove any previous `autorun/` folder or root `autorun.sh`.\n2. Extract **all** entries of `arpeggigator-v0.1.2.1.zip` directly to the **root of the SD card**. Do **not** put `arpeggigator-v0.1.2.1-lab.so` onto the SD card.\n3. **Firmware 1.4.0.8:** **MIDI Config** (`SHIFT + PAD 8`) → **Dev Enhancements (Beta)** → **Developer Mode = ON** → **full reboot** → accept `autorun.sh` (`Yes`).\n4. **Firmware 1.3.0.12:** loads automatically from `autorun/` on boot.\n\n### Checksums (SHA-256)\n- `arpeggigator-v0.1.2.1.zip` (`356,598` B): `8dc93dbb8f487ce78c47e887f5c94a6d733781a03bd53927da1bc063201e31cc`\n- `arpeggigator-v0.1.2.1-lab.so` (`677,512` B, emulator / QA-DEV only): `772910c98267d16c10a94602107585fdda245e8d6cd677e31788f59c21fd69cc`\n\nLicense: GPL-3.0 (`GPL-3.0-only`). Support / contact: `ArpeggiGator@proton.me`.\n",
         "truncated": false
       },
       {
@@ -1168,23 +1168,26 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-07T21:28:08Z",
-    "last_commit_at": "2026-12-07T21:28:08Z",
+    "pushed_at": "2026-12-08T10:02:01Z",
+    "last_commit_at": "2026-12-08T10:02:01Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
     "description": "A Linux terminal for AKAI MPC Sample. Type with the pads.",
     "default_branch": "main",
     "readme_path": "README.md",
-    "latest_release": null,
+    "latest_release": {
+      "tag": "v0.1.12",
+      "published_at": "2026-12-06T21:37:18Z"
+    },
     "releases": [
       {
         "tag": "v0.1.12",
-        "name": "SampleTERM v0.1.12 — preview",
-        "prerelease": true,
+        "name": "SampleTERM v0.1.12 — Beta",
+        "prerelease": false,
         "published_at": "2026-12-06T21:37:18Z",
         "html_url": "https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12",
-        "body": "First GPL-3.0-or-later preview built from independent DRM and MIDI implementations.\n\n**Firmware:** AKAI MPC Sample **1.4.0.8** via official Developer Mode. v0.1.12 passed emulator QA; the owner also reported successful operation on one physical MPC Sample after receiving the exact same SD package. The hardware test was not an exhaustive compatibility check. Firmware 1.3.0.12 did not load in QA and is out of scope.\n\nDownload **SampleTERM-v0.1.12.zip** for the SD card. Verify it against SHA256SUMS. The accompanying archives contain the corresponding SampleTERM source and the exact Debian sources for the included Bash and libtinfo components.\n\nThis opens a real root shell. Back up your card, projects and samples. No firmware or factory content is bundled.",
+        "body": "First GPL-3.0-or-later beta built from independent DRM and MIDI implementations.\n\n**Firmware:** AKAI MPC Sample **1.4.0.8** via official Developer Mode. v0.1.12 passed emulator QA; the owner also reported successful operation on one physical MPC Sample after receiving the exact same SD package. The hardware test was not an exhaustive compatibility check. Firmware 1.3.0.12 did not load in QA and is out of scope.\n\n<!-- OSCILLUNE release links -->\n[![OSCILLUNE Home](https://img.shields.io/badge/OSCILLUNE%20Home-51417F?style=flat-square)](https://oscillune.github.io/) [![ArpeggiGator Home](https://img.shields.io/badge/ArpeggiGator%20Home-62468B?style=flat-square)](https://oscillune.github.io/ArpeggiGator/) [![SampleTERM Home](https://img.shields.io/badge/SampleTERM%20Home-146864?style=flat-square)](https://oscillune.github.io/SampleTERM/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-93413C?style=flat-square)](https://ko-fi.com/arpeggigator) [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-77385F?style=flat-square)](https://github.com/sponsors/OSCILLUNE)\n<!-- /OSCILLUNE release links -->\n\nDownload **SampleTERM-v0.1.12.zip** for the SD card. Verify it against SHA256SUMS. The accompanying archives contain the corresponding SampleTERM source and the exact Debian sources for the included Bash and libtinfo components.\n\nThis opens a real root shell. Back up your card, projects and samples. No firmware or factory content is bundled.",
         "truncated": false
       }
     ],
@@ -1212,8 +1215,8 @@
     "database_id": 1456587114,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-08T08:57:55Z",
-    "last_commit_at": "2026-12-08T08:57:54Z",
+    "pushed_at": "2026-12-08T15:53:11Z",
+    "last_commit_at": "2026-12-08T15:53:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -1225,6 +1228,42 @@
       "published_at": "2026-11-21T15:39:40Z"
     },
     "releases": [
+      {
+        "tag": "crate-dice/v0.9.1",
+        "name": "Crate Dice 0.9.1",
+        "prerelease": true,
+        "published_at": "2026-12-08T15:48:10Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.9.1",
+        "body": "Choose a filename and destination before saving a groove. Crate Dice0.9.1 also exports an editable native MPC project containing the kit, samples and current pattern.\n\n- **WAV PATTERN + FX / MIDI PATTERN:** file-name keyboard and OUTPUT FOLDER selection before SAVE. Cancel keeps the form/name; existing exports receive unique names.\n- **MPC PROJECT - KIT + PATTERN:** one XPJ and its matching data folder, plus XPM and MIDI. Open it as a native Drum track without Crate Dice.\n- Follow Host defaults ON and Preview OFF for new instances; saved explicit settings remain intact.\n- Long one-shots are no longer rejected solely for exceeding16seconds. File and decoded-kit memory limits remain.\n- Complete skin-image generation is checked before packaging. Existing UID and2472parameter prefix remain; three export/form parameters append.\n\n## Installation\nRequires MPC OS3.10.1+ and Preferences → Enhancements (Beta) → Enable Enhancements / External Plugin Support. Use the normal `-mpc.zip` for both CPU architectures, or the per-CPU Open MPC installer. Preserve the existing Content folder when upgrading. Catalog installers preserve all Content.\n\n## Verified\nNative/ARM32/ARM64 builds and SDK validation pass. Full UBSan regressions include1337workspace,1415startup,20WAV,14project and5long-sample checks. Metadata-only host:18PASS/1known no-sampleWARN/0FAIL; worker-enabled state/live regression passes, with generic host random-snapshot limits documented in source validation.\n\nActual MPC XL OS3.10.1.12: native XPJ opens/plays with61matched notes and14sample dependencies; named WAV/MIDI saved to the selected folder, folder-cancel and fresh Follow Host verified.762installed files and252priorContent files byte-match readback. NoSD access. Screenshots are direct MPC captures.\n\n## Limits\nPublic preview. Physical Q-Link rotation, held-pad Repeat and worst-case hardwareCPU are not newly certified. Native project/XPM print pad Decay/Normalize/Filter/Distortion at full velocity; Level/Pan/Tune/choke remain native. Master FX, Room sends and BREAK tail-cut automation require full-FX WAV. Repeat/generator controls are not native note events. The actual49second owner sample was not separately exported on device; procedural49second regression passes.\n\nNo sample library, personal kits or test exports are bundled. User samples retain their own licenses.\n\n[Manual](https://kimswork.app/plugins/crate-dice/manual/)\n",
+        "truncated": false
+      },
+      {
+        "tag": "crate-dice/v0.9.0",
+        "name": "Crate Dice 0.9.0 — live groove editing and individual Dice",
+        "prerelease": true,
+        "published_at": "2026-12-08T13:50:51Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.9.0",
+        "body": "# Crate Dice 0.9.0 — public preview\n\nGenerator controls now apply live. Editing one drum preserves other drums and seeds; shared Swing, Accent and Humanize still affect the groove. BREAK and END FILL retain their current seeds. Rapid changes are coalesced on a worker at up to20 updates per second, keeping generation off the audio thread.\n\nIndividual GROOVE Dice now changes actual note placement, including fixed snares and full hat grids. Snare retains its2/4 backbeat while varying a quiet ghost; auxiliary drums vary gaps or in-cell placement. Samples, generator controls and other lanes remain intact. OFF staysOFF and locks block randomization. Global ROLL PATTERN remains a separate operation for a new unlocked groove.\n\nExisting2,456 parameter IDs remain stable;16 saved contour flags append (2,472 total). Old projects retain their audible snapshot with matching controls. Export and save flush queued changes. The0.8.1 BREAK/END FILL navigation fix is retained.\n\n## Verification\n\n- Full native UBSan regression;237 live/Dice isolation, seed, lock and recall checks;5,000 rapid edits with concurrent audio;58 navigation checks;32KiB render-stack stress.\n- Native,ARM32 andARM64 builds; SDK0errors/0warnings. Host simulation18PASS,1 understood silence warning without personal sample content,0FAIL.\n- MPC XL OS3.10.1.12:695 installed files hash-matched;198 existing Content files preserved; noSD access or app restart. Original state restored via nativeUser preset.\n- Actual exported MIDI verifies live hat density edits without Dice, two successive Sparse Snare Dice changes with2/4 preserved, and separate Kick/Hat Dice changes. Other lane events remain identical in each comparison.\n- Physical Q-Link rotation, worst-case hardwareCPU, quantitative deviceFPS and whole-project recall are not newly certified. This remains a public preview.\n\n## Install\n\nRequires MPC OS3.10.1+ and Enable Enhancements / External Plugin Support. The standard MPC ZIP contains both architectures. Open MPC portable ZIPs are architecture-specific; both preserve `user_data: [\"Content\"]`. No personal samples, MIDI, kits or sound banks are bundled. Existing sample libraries remain user-provided.\n\n## SHA-256\n- `crate-dice-0.9.0-mpc.zip`: `0b168e3d8892c32edaeb14f953f42b6e670878e926d9c96e6b0b6ecc0f73b53a`\n- `crate-dice-0.9.0-mpc-aarch64.zip`: `405ec9b59b1a373da2b2bffa83e859f989533b426bc899aaca8ed71382ebc945`\n- `crate-dice-0.9.0-mpc-armv7.zip`: `dcbdcde175eee6459530125d41f712ef478322cf36f12592700945d8f4b3e059`\n",
+        "truncated": false
+      },
+      {
+        "tag": "crate-dice/v0.8.1",
+        "name": "Crate Dice 0.8.1",
+        "prerelease": true,
+        "published_at": "2026-12-08T12:27:09Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.8.1",
+        "body": "# Crate Dice 0.8.1\n\n## Fix\n\nMIDI notes select and play their drum without closing BREAK or END FILL. A host sequence returning to its first note no longer forces the GROOVE overview. Loop position, stop and reset retain the current editing context; explicit navigation changes it. New instance/preset loading still starts on MAIN. No parameter IDs, samples or DSP settings change.\n\n## Verification\n\nThe pre-fix failure was reproduced with loop-start MIDI. The fix passes 58 MIDI/loop/stop/reset/navigation checks, 151 pending/applied/concurrent-knob assertions and host simulation (18 PASS / 1 understood kit-state normalization WARN / 0 FAIL). Native/ARM32/ARM64 builds and SDK validation pass. MPC XL OS3.10.1.12 NVMe installation has 691 matching file hashes with194existingContentfiles preserved. No SD access or application restart; current native preset saved/restored asWrapqa.xpl.\n\nPhysical MIDI sequence-loop injection on hardware, physicalQ-Link rotation and worst-case hardwareCPU are not newly certified. Native MIDI regressions and device visual playback checks are distinguished in validation.json. Public preview.\n\n## Install\n\nRequires MPC OS3.10.1+ with Enable Enhancements and External Plugin Support. Merge the standard SDK folder into VST2 Plugins while preserving existing Content. Reload the plugin or restart after saving. Both catalog CPU installers preserve Content through user_data. No sample library or personal kits are bundled.\n\n[Manual](https://kimswork.app/plugins/crate-dice/manual/) | [Screenshots](https://kimswork.app/plugins/crate-dice/)\n\n## SHA-256\n\n- `crate-dice-0.8.1-mpc.zip`: `7bf768b499050b46d61bba65f4bf0444bd42fbc58c9c10d6695740a18d530670`\n- `crate-dice-0.8.1-mpc-aarch64.zip`: `b50ca40c5f070a2a9c7ee81c2b16b01d911ac72dab3730d69e6852f7a451b80a`\n- `crate-dice-0.8.1-mpc-armv7.zip`: `e6dda8bdb240d58d69eed374e8429b6fb36dbe710c813d1ba7b13b9ec5422a25`\n",
+        "truncated": false
+      },
+      {
+        "tag": "crate-dice/v0.8.0",
+        "name": "Crate Dice 0.8.0",
+        "prerelease": true,
+        "published_at": "2026-12-08T11:45:20Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.8.0",
+        "body": "# Crate Dice 0.8.0\n\nA generator-focused drum workflow: select any of 16 drums, set the rhythm and roll.\n\n## Changes\n\n- Replaces the PATTERN step editor with a single GROOVE overview. Individual rhythm Dice/locks, generator controls, END FILL, BREAK, MIDI and full-FX WAV export remain.\n- Q-Link groups: A Rule/Division/Density/Length; B Swing/Accent/Humanize/Roll Amount; C BPM/Select Pad/Enabled/Mode; D BREAK Phrase/Gap/Count/Placement.\n- The longest active phrase determines the cycle. Three- and four-bar parts now close at four bars, not twelve; shorter lanes repeat locally.\n- Removes redundant full-parameter dirty scans during unchanged host UI reads. Native 245,600-read benchmark: 377.357 ms -> 0.433 ms; this is not a device FPS measurement.\n- Retains existing parameter IDs and saved manual-note/BREAK data for old projects; new controls append. Generator changes still wait for Dice.\n\n## Install and data preservation\n\nRequires MPC OS 3.10.1+, Enable Enhancements and External Plugin Support. For the standard SDK ZIP, merge `kim - VST - Crate Dice` into a drive's `VST2 Plugins`, preserving existing `Content` (kits, exports, sources and personal samples). Unload/reload the instance or restart after saving your project.\n\nThe armv7/aarch64 catalog installers both preserve `Content` via `user_data`. No sample library or private QA kits are bundled. Sound kits use LOAD KIT/SAVE KIT; the MPC PRESET header contains Startup Kit.\n\n## Validation\n\nNative/ARM32/ARM64 builds; SDK 0 errors/0 warnings; full UBSan regression suite; host simulation 18 PASS/1 understood state-normalization WARN/0 FAIL. Actual MPC XL OS 3.10.1.12: MAIN/GROOVE, selection, control groups, END FILL/BREAK views, native preset recall and MIDI export. Final NVMe installation: 691 exact file hashes, 194 existing Content files retained; no SD access. Physical Q-Link rotation, full-project recall, worst-case hardware CPU and quantitative device FPS improvement remain uncertified. Other models not device-tested. Public preview.\n\n[Manual](https://kimswork.app/plugins/crate-dice/manual/) | [Actual screenshots](https://kimswork.app/plugins/crate-dice/)\n\n## SHA-256\n\n- `crate-dice-0.8.0-mpc.zip`: `182458f29ec018e619d051cfab9e5d86a0cf2ba94972c3eedb22da2da123378d`\n- `crate-dice-0.8.0-mpc-aarch64.zip`: `ddc1564d66136600c4a633ae99f8b93b8819e794a8a3c09fab38df58465fa345`\n- `crate-dice-0.8.0-mpc-armv7.zip`: `ec2221eaabcebf5fc6d0045f766835d86830ec0ff8f1093818a39351cb1298ca`\n",
+        "truncated": false
+      },
       {
         "tag": "crate-dice/v0.7.1",
         "name": "Crate Dice 0.7.1 — END FILL",
@@ -1277,42 +1316,6 @@
         "published_at": "2026-12-07T01:56:00Z",
         "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.3",
         "body": "# Crate Dice 0.6.3 — public preview\n\nShape individual drums, finish the mix and export the sound you built.\n\n- MAIN A: **Level / Tune / Decay / Pad Dist**. Independent distortion for all 16 pads.\n- Per-pad non-destructive Normalize, Pan, low-pass Filter and Room Send.\n- Master Compress, Distortion, Dust, Room reverb, Clipper and Output.\n- Export menu on MAIN/PATTERN: processed XPM kit, MIDI rhythm or full-FX pattern WAV.\n- XPM prints Decay/Normalize/Filter/pad Distortion; native Level/Pan/Tune/choke remain editable. Room Send and master FX require WAV export. Printed FX capture full-velocity timbre; later native tuning/velocity act afterward.\n- WAV prints one full active 1/2/4-bar cycle plus a bounded tail as stereo 44.1 kHz PCM24.\n- Humanized notes retain logical step addresses for display/erasure, and the cursor uses an audio-derived bar/step snapshot.\n- Fixed PATTERN export dialogs being covered by MAIN. Individual sound/rhythm Dice and independent locks remain.\n\nRequires MPC OS3.10.1+ with Enable Enhancements and External Plugin Support. Both ARM32/ARM64 binaries are included. Permanent UID/parameter order preserved; kits v1–4 remain readable. Back up and preserve the installed Content folder, personal kits, exports and library configuration when upgrading.\n\nNative suite, both ARM builds and SDK validation passed. Host simulator:18 PASS/1 known extra-state normalization WARN/0 FAIL. Actual MPC XL OS3.10.1.12 touch checks cover pad/master FX, processed XPM, full-FX WAV, step alignment and modal export flows. Actual dry/wet XPM dependency comparisons passed; 13 unchanged drums were byte-identical and the processed kick matched reference within2.38419e−7.\n\nPhysical Q-Link rotation, held Repeat, native project recall, native re-import/performance of the new XPM and worst-case device CPU are not certified. Other models are untested. This remains a public preview. No sample library, private kit, QA log or device credential is bundled.\n\n[Manual](https://kimswork.app/plugins/crate-dice/manual/) · [Source](https://github.com/Sunghyun23/kimswork/tree/crate-dice/v0.6.3/mpc-software/plugins/public/CrateDice)\n",
-        "truncated": false
-      },
-      {
-        "tag": "crate-dice/v0.5.8",
-        "name": "Crate Dice 0.5.8 — individual Dice and touch sequencing",
-        "prerelease": true,
-        "published_at": "2026-12-06T15:36:06Z",
-        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.5.8",
-        "body": "# Crate Dice 0.5.8\n\nFolder-based drum kits plus a touch pattern sequencer for MPC standalone. This is a public preview; bring your own WAV files.\n\n## New since 0.3.0\n\n- Individual sample Dice beside each MAIN pad lock; roll one sound without changing its rhythm or other pads.\n- Individual PATTERN Dice regenerates one lane’s complete1/2/4-bar phrase. It clears that lane’s manual edits but preserves Enabled, Division, Density, Roll Amount and Length. Locked Dice are disabled.\n- Four pages of four editable lanes across all16pads, with independent1/2/4-bar lengths and separate rhythm locks.\n- Touch/Q-Link step velocity, nudge, chance and ratchets; bar copy/paste/clear; standard MIDI export.\n- Global Roll Pattern retains kick/snare anchors, a timekeeper and sparse accents. Auxiliary division/density/roll amount remain manually controlled; captured windows preserve locked lanes.\n- MIDI-driven pad/lane selection and hit feedback. Host-idle notifications repair stale selection displays; repeated/same-page hits avoid full refreshes.\n- Silent loading: duplicate host initialization no longer assigns or auditions a first kick.\n- Preallocated pattern scratch fixes a reproduced limited-stack render failure. The original hardware Internal Error had no available crash trace, so its exact cause is not claimed.\n- Portable-kit loading preserves your registered randomization library. C Major maps A1 from MIDI24. UP FOLDER returns to the parent directory.\n\n## Installation and upgrade\n\nMPC standalone OS3.10.1+ and Preferences → Enhancements (Beta) → Enable Enhancements + External Plugin Support are required. Extract the ZIP and copy `kim - VST - Crate Dice` into a drive’s `VST2 Plugins` folder. Unload/reload the plugin or restart MPC, then choose kim → Crate Dice.\n\nBack up before upgrading. Merge program files and preserve your existing Content/Kits, Content/Exports, source configuration and personal dependencies. Do not delete the populated folder. UID K5br and all prior parameter IDs are retained. Both ARM32/ARM64 binaries are included.\n\nNo sample library, personal kit, export or QA trace is bundled. Actual screenshots show personal test samples, which are not included. Sample exports retain their original licensing restrictions.\n\n## Verification\n\n- Native/ARM32/ARM64 builds; SDK validator:0errors/0warnings.\n- Host simulator:18PASS/1WARN/0FAIL. The known warning is extra-kit re-save normalization; all2212parameters restore.\n- Core/sampler/workspace, repeat/audio, generated-pattern, MIDI, manual step, low-stack, silent-startup and idle-only UI regressions pass.\n- Actual MPC XL OS3.10.1.12 remote touch checks: isolated sound/rhythm Dice, independent locks, disabled Dice, all four lane pages and unrelated-state preservation.\n- Installed NVMe readback:504files exactly match SHA-256;69personal Content files preserved. SD untouched.\n- Owner confirmed physical-pad selection. Earlier actual kit/XPM workflow and native exported sample resolution checked.\n\nPhysical Q-Link rotation, held-pad Repeat, native MPC project recall, worst-case hardware CPU and physical exported-XPM performance remain uncertified. Other models are untested. No hardware latency measurement is claimed.\n\n## Links\n\n- [Product and actual screens](https://kimswork.app/plugins/crate-dice/)\n- [Detailed manual](https://kimswork.app/plugins/crate-dice/manual/)\n- [Source](https://github.com/Sunghyun23/kimswork/tree/crate-dice/v0.5.8/mpc-software/plugins/public/CrateDice)\n\nZIP SHA-256: `fa7bd044463d149ce2aa6a05e0fd9526ffa8c64374b266805bb07829a7296279`\n",
-        "truncated": false
-      },
-      {
-        "tag": "crate-dice/v0.3.0",
-        "name": "Crate Dice 0.3.0",
-        "prerelease": true,
-        "published_at": "2026-12-06T10:38:07Z",
-        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.3.0",
-        "body": "# Crate Dice 0.3.0 — public preview\n\nBuild playable 16-pad drum kits from your own WAV folders on MPC standalone. Add multiple sources, lock individual samples, roll the rest, refine each pad and export a portable native MPC drum program.\n\n- Recursive folder indexing and filename/path-based drum classification.\n- Large independent locks, sample arrows and left sample/role/source browsers.\n- Q-Link A: Sample, Level, Tune, Decay. Q-Link B: Repeat Rate, Swing, Accent, Humanize.\n- Note Repeat with 15 straight, dotted and triplet divisions following host tempo.\n- Named reference or portable `.cdkit` saving, loading and non-overwriting XPM + WAV export.\n- Clean navy/cyan interface with actual MPC screenshots and a detailed English manual.\n\nReal MPC QA found and repaired child knobs that moved without updating their parameter, unused list controls and exported sample paths that native MPC did not resolve. Exported WAVs now sit beside the XPM; the native MPC browser resolved all 14 assigned samples in the acceptance kit.\n\n## Compatibility and installation\n\nRequires MPC standalone OS 3.10.1 or later with Enable Enhancements and External Plugin Support. Unzip the package and copy `kim - VST - Crate Dice` to a drive's `VST2 Plugins` directory, restart the MPC application, and choose **kim → Crate Dice** on a Plugin track. Both ARM32 and ARM64 binaries are included.\n\nBefore upgrading, back up and preserve your existing `Content/Kits`, `Content/Exports` and personal configuration. Merge new program files rather than deleting your saved kits. The download has no sample library: the personal sounds shown in screenshots are not bundled.\n\n## Verification\n\nActual MPC XL OS 3.10.1.12 remote checks cover folder indexing, assignment/role/source selection, locks and Roll Kit, all seven touchscreen knobs, Repeat settings, portable save/load after restart and native XPM sample resolution. An actual device audition recording contains kick/snare/hat audio. All 338 installed runtime files match the clean build by SHA-256.\n\nNative, ARM32 and ARM64 builds and SDK validation pass (zero errors/warnings). Host simulation: 19 PASS / 0 WARN / 0 FAIL. UBSan: 27 core, 775 sampler, 15 workspace and 112 Repeat checks, plus 316,293 sample assertions over nine Repeat audio cases. Website build and 538 local references pass; browser width checks cover PC, mobile and fold sizes.\n\nPhysical Q-Link rotation, physical held-pad Repeat, native MPC project recall, physical performance of the exported program and worst-case device CPU remain unverified. This release is a public preview. The MPC header PRESET has Startup Kit only; named kits use the plugin's Load/Save. Repeat produces audio, not generated MIDI output. XPM import into Crate Dice is not supported.\n\n[Product and actual device screenshots](https://kimswork.app/plugins/crate-dice/) · [User manual](https://kimswork.app/plugins/crate-dice/manual/)\n\nMIT project code; SDK MIT and Space Grotesk SIL OFL notices are included. Source sample licenses remain with their owners. The ZIP checksum is attached in SHA256SUMS.txt.\n",
-        "truncated": false
-      },
-      {
-        "tag": "loop-club/v0.14.5",
-        "name": "Loop Club 0.14.5 — Source-loading maintenance",
-        "prerelease": true,
-        "published_at": "2026-11-24T22:31:59Z",
-        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.14.5",
-        "body": "# Loop Club 0.14.5 — source-loading maintenance\n\nPublic preview for MPC Sample firmware1.3.0.12. An SD preload mod, not flashed firmware or an MPC OS plugin.\n\n- Empty Turntable sources initialize through the background file worker. A configured user default WAV takes priority, without replacing audio already stored in a project.\n- User content lives outside autorun and remains in place during app upgrades. Invalid configured WAV files report an error; prior source audio remains protected.\n- Existing recording alignment, two-stage STOP, chord voice leading, MIDI timing and project-format12 compatibility are retained. The app still reads formats1–11; older versions cannot read new format12 saves.\n\n459 native tests, strict Clippy, ARM64 build and8 launcher checks passed. The exact ZIP library was installed on MPC Sample and its USB output checked: finite audio peak0.26518, no USB status flags.20SD boot files read back,20previous files preserved. Remote queued controls and actual DRM/USB are verified separately from physical fingers, analog latency, power-cycle recovery and maximum/long-session CPU.\n\nSave work and back up autorun and projects before upgrading. Replace the complete autorun directory; preserve LoopClub/Projects, optional banks and configured user files. USB is stereo, not individual stems.32shared Synth/Drum voices and16sampler voices remain bounded. Existing videos and earlier release assets are unchanged. Application source/SDK are MIT; bundled audio has separate provenance/status documented in SCRATCH-SOURCE-NOTICE.txt and assets/scratch/source.json, and is not covered by that MIT grant. An original-rightsholder redistribution grant has not been independently verified.\n\n[Manual](https://kimswork.app/mods/loop-club/manual/)\n",
-        "truncated": false
-      },
-      {
-        "tag": "loop-club/v0.14.4",
-        "name": "Loop Club 0.14.4 — Aligned recording and top-note voicing",
-        "prerelease": true,
-        "published_at": "2026-11-24T15:04:59Z",
-        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.14.4",
-        "body": "# Loop Club 0.14.4 — aligned recording and smoother chords\n\nPublic preview for MPC Sample firmware1.3.0.12. SD preload mod; not flashed firmware or an MPC OS plugin.\n\n- Additional recording waits for the first beat of the longest currently playing loop, without a second preroll. From stopped transport, completed loops wait through count-in and launch together with capture. Independent loop lengths stay unchanged.\n- Optional TOP NOTE chord voice leading prioritizes minimal highest-note movement. PLAY SETTINGS → CHORD: SHIFT+B3 cycles VOICE OFF / SMOOTH / TOP NOTE. Existing SMOOTH defaults and recorded MIDI remain intact.\n- Recording STOP1 commits the last musical bar while other loops continue; the next STOP stops and rewinds. Empty takes preserve the old clip. MIDI timing stays intact; Audio trims trailing silent bars using a fixed -60dBFS threshold. Very quiet wanted tails below that threshold do not extend the take.\n- Drum REPLACE suppresses the old sequence and keeps only new hits. OVERDUB retains prior material. SHIFT+pad records only; explicit DRUM PLAY B2 generates a pattern, SHIFT+B2 undoes it. Later-bar drum events display/edit correctly.\n- Empty Turntable sources can load an original procedural AHH. Deep views provide BACK; successful New/Open/Save/Save a Copy return to LOOP. One-bar stopped preroll has four clicks.\n\n455 native tests,39 focused optimized tests, strict Clippy, normal/QA ARM64 builds and8 launcher checks passed. Actual isolated USB MIDI/audio and active-DRM checks verify recording alignment, STOP, original scratch playback, navigation, optional chord voicing and save/restart recall. The exact public ZIP is integrity checked; its library was rebuilt from the verified source. A new unsaved owner project prevented restarting into that exact packaged image, so its separate device smoke remains unperformed. The installed0.14.4 feature image was USB-smoked and persisted with20file readbacks/20priorfiles preserved.\n\nFormat12 reads1–11; older versions cannot read newly saved format12 projects. Physical-finger controls, calibrated analog latency, power-cycle recovery and maximum/long-session CPU remain separate. Earlier scheduler-inclusive deadline crossings remain a limit, not unlimited CPU headroom. USB is stereo, not individual stems.32shared Synth/Drum voices and16sampler voices remain bounded.\n\nSave work and back up autorun/projects before installation. Replace the complete autorun directory; keep LoopClub/Projects and optional packs. No personal bank, commercial sample/MIDI, firmware or QA management agent is in this ZIP. Built-in sounds are original. Existing videos and prior release assets are unchanged. MIT source/dependency notices bundled. [Manual](https://kimswork.app/mods/loop-club/manual/).\n",
         "truncated": false
       }
     ],
@@ -2778,8 +2781,8 @@
     "database_id": 1467117816,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-08T05:42:54Z",
-    "last_commit_at": "2026-12-08T03:00:16Z",
+    "pushed_at": "2026-12-08T13:41:32Z",
+    "last_commit_at": "2026-12-08T13:41:27Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2985,8 +2988,8 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 278,
-    "forks": 68,
+    "stars": 279,
+    "forks": 69,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
@@ -3706,7 +3709,7 @@
     "pushed_at": "2026-12-06T21:18:07Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
     "contributors": 1,
-    "open_issues": 19,
+    "open_issues": 20,
     "license": null,
     "description": "MPC SXL Releases",
     "default_branch": "main",
@@ -3858,12 +3861,12 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 102,
+    "stars": 103,
     "forks": 19,
     "pushed_at": "2026-12-06T12:24:44Z",
     "last_commit_at": "2026-12-06T12:23:37Z",
     "contributors": 6,
-    "open_issues": 39,
+    "open_issues": 41,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -4306,11 +4309,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 238,
-    "forks": 132,
-    "pushed_at": "2026-12-08T04:29:45Z",
-    "last_commit_at": "2026-12-08T04:29:44Z",
+    "forks": 133,
+    "pushed_at": "2026-12-08T11:59:10Z",
+    "last_commit_at": "2026-12-08T11:59:10Z",
     "contributors": 110,
-    "open_issues": 24,
+    "open_issues": 23,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -4355,8 +4358,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 1,
-    "pushed_at": "2026-12-08T04:59:16Z",
-    "last_commit_at": "2026-12-08T04:59:13Z",
+    "pushed_at": "2026-12-08T14:56:25Z",
+    "last_commit_at": "2026-12-08T14:56:22Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -4426,7 +4429,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 44,
+    "stars": 45,
     "forks": 3,
     "pushed_at": "2026-12-07T10:51:11Z",
     "last_commit_at": "2026-12-07T10:51:08Z",
@@ -4571,8 +4574,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-05T21:14:46Z",
-    "last_commit_at": "2026-12-05T21:14:44Z",
+    "pushed_at": "2026-12-08T15:53:06Z",
+    "last_commit_at": "2026-12-08T15:53:04Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -4681,7 +4684,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 148,
+    "stars": 150,
     "forks": 11,
     "pushed_at": "2026-12-07T22:55:26Z",
     "last_commit_at": "2026-12-07T22:55:25Z",
@@ -4773,7 +4776,7 @@
     "pushed_at": "2026-12-06T22:22:56Z",
     "last_commit_at": "2026-12-06T22:19:41Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "GPL-3.0",
     "description": "FM-1 firmwares to run as firmwares for the PC SAMPLE. FM1 has a VCV Rack 2 emulator that is open source i ported it for the MPC OS & now SAMPLE..",
     "default_branch": "main",
@@ -4888,44 +4891,44 @@
     "database_id": 1485758855,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-08T00:59:40Z",
-    "last_commit_at": "2026-12-08T00:59:08Z",
-    "contributors": 2,
-    "open_issues": 8,
+    "pushed_at": "2026-12-08T18:29:38Z",
+    "last_commit_at": "2026-12-08T18:25:38Z",
+    "contributors": 1,
+    "open_issues": 11,
     "license": "MIT",
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.4.0",
-      "published_at": "2026-12-08T01:00:32Z"
+      "tag": "v0.4.3",
+      "published_at": "2026-12-08T18:27:00Z"
     },
     "releases": [
       {
-        "tag": "v0.4.0",
-        "name": "0.4.0",
+        "tag": "v0.4.3",
+        "name": "0.4.3",
         "prerelease": false,
-        "published_at": "2026-12-08T01:00:32Z",
-        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.0",
-        "body": "A card built by hand was invisible: `mpcpm` read its own records and nothing else, so\na SampleBoot card with eight systems on it reported as empty and every one of them\nwas offered for install on top of itself. This release reads the card, gives the page\nand the terminal one place each to work in, and takes the network off the paint path.\n\n### Added\n\n- **Recognition.** `card status` and `check` read what the launcher wrote: the marker,\n  `autorun/sampleboot/firmware.txt` (the firmware the device reported, as a shasum\n  line) and each entry's `sampleboot.txt`, whose first line is `<name> <version>`.\n  Where that line has no version the folder name usually does; where neither does, the\n  version is unknown rather than guessed. Names match a recipe's new `names:` field,\n  so `SampQOL OS` is recognised from a menu that calls it `SampQOL 0.3.0`, and a\n  folder matching no recipe is reported unrecognised instead of guessed.\n- **`mpcpm adopt <ids>`** records what a launcher already put there, and **`forget`**\n  drops that record without touching a file. Both are on the page. A launcher can be\n  adopted too: its own folder and the entry beside it, never the menu directory, which\n  is other packages' folders.\n- **Per-row actions in the Catalogue**: Install, Update, Adopt, or a state badge,\n  depending on what the row can actually do. Two filters come with them: `installable`\n  and `hide installed`.\n- **A `found` state**, which is not actionable: install cannot write over a package\n  that is already on the card.\n- **`docs/recipes.md`**, where the recipe format, the archive shapes and the evidence\n  rules now live, so the README can be short.\n\n### Changed\n\n- **The Card tab is the card; the Catalogue is where installing happens.** It listed\n  what is on the card and what could be put on it, which on a 1.3.0.12 card put seven\n  1.4-only builds next to systems that were running. The card tab now carries no\n  Install control and no catalogue controls at all.\n- **A page load never waits on the network.** Releases, watched pages and Akai's\n  firmware list come from disk; the lookups go out together on the first request with\n  a 2.5 s budget, and a row with nothing cached says `not read yet` while the page\n  retries by itself. `check` still waits, because a terminal can afford the truth.\n- **The firmware selector works on a card that was never initialised**, which was the\n  one control that made a card managed and refused on exactly those cards.\n- `Row.hint` carries a command for the terminal; `/api/state` does not send it, so a\n  row no longer tells you to run what its button does.\n- A row's status pill stays on one line (`needs 1.4.0.8`, not `update needs 1.4.0.8`)\n  and the column is sized for the longest of them.\n- **Park** and **Forget** are different objects, and a row that offers both says so\n  beneath it: Park hides it from SampleBoot's menu, Forget stops tracking it.\n- Sorting: `recently pushed` is gone. Of 42 card rows with both dates, 26 have release\n  and push on the same day and `newest release` already falls back to the push.\n- The page uses the window: a 900 px column became 1560 px with side padding.\n- Safety wording is one sentence in all four places: back up your card before any\n  operation in this app.\n\n### Fixed\n\n- A package on the card was labelled `not compatible` with its own presence, because\n  the gate judges the newest release. A found row now states the claim instead, and an\n  installed one reads `update needs 1.4.0.8`.\n- A tombstone offered Reinstall for a reinstall that would be refused: the obstacle is\n  a path claim (boot slot, card root), so the row names it and the button is not drawn.\n- Remove was offered for packages mpcpm has no record of, and Adopt for drafts and\n  launchers that cannot be adopted.\n- Updating an adopted package wrote the new folder beside the hand-named old one\n  (`SampQOL OS` next to `SampQOL-0.3.0`), so the menu showed the package twice. The old\n  folder is retired into the card's trash, where `trash` lists it and `restore` puts it\n  back, and the record carries what was retired.\n- `newer` was computed only for recorded packages, and computing it asked GitHub once\n  per catalogue row. It compares against a recognised version and reads the cache.\n- `Card.state()` was parsed on every access, about a thousand times per page load, and\n  two writers inside one mtime tick could serve a stale read.\n- A removal record plus a folder still on disk flipped back to `found`; the record\n  keeps the row and names the leftover.\n- A package on the card whose newest release is refused by the firmware said \"built\n  for 1.4.0.8; 1.6D is on the card anyway\", which reads as \"your 1.6D does not work\n  here\". It says `1.6D → 2.1A` and \"2.1A needs 1.4.0.8; your 1.6D stays\", so an\n  update that exists is not hidden by one this card cannot take.\n- The trash says which kind of thing is in it: what Remove took off, with Restore, and\n  the folder an update retired, labelled `old copy` with no Restore, since putting it\n  back beside the new one is the duplicate the update just removed. A retired folder\n  no longer hides the package from the card list, which it did: Melodee vanished from\n  the list and appeared only in the trash after an update.\n- An install job's result appears on the row it changed (`✓ 0.13.1 - 58 files`),\n  at the bottom of the row with the progress line it replaces, not only in the\n  transcript under the list, where a row that goes back to looking idle reads as\n  \"nothing happened\".\n- Two actions on a row sit side by side always. Which rows wrapped came down to how\n  wide their two labels happened to be, so half of them stacked and half did not.\n- An adopted record claimed what its recipe *would* install rather than where the\n  package is, so MPC 600 S claimed the card root and the boot slot while sitting in\n  `autorun/mods/`, and the page reported it fighting SampleBoot over a slot neither\n  was in. Claims are read from where the package actually is.\n- A clash was printed on every actionable row, because the check audits the whole\n  card and the row took the first line it saw. A row now says only about a clash it\n  is part of, and keeps its own state in the sentence.\n\n---\n\n**Upgrade notes.** Nothing on a card changes unless you act. `verified` still means the install steps were checked, not that a package is safe, and the first thing to do before any operation is to back the card up.\n\nFull notes: [CHANGELOG.md](https://github.com/vesahc/mpcpm/blob/v0.4.0/CHANGELOG.md)",
+        "published_at": "2026-12-08T18:27:00Z",
+        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.3",
+        "body": "Load time was the theme, and the answer turned out not to be a faster walk but not\ndoing one: the card's own reading is now kept on the card and painted from there, with\na fresh scan behind the page and an action updating only the entries it touched. The\nsame queue cleared two smaller truths: a carried app is something mpcpm knows about, so\n`hide installed` drops it, and the firmware line now links to the page that actually\noffers the download. The page also prints what a state request cost, which is how the\nnext round of tuning stops being guesswork.\n\n### Added\n\n- **mpcpm says when a newer mpcpm exists.** `check` ends with a line naming the newer\n  release, and the page's header says `0.5.0 is out` next to the version it is\n  running, linking to the releases page. The page reads that from the release cache,\n  so it never waits on the network for it.\n- **The stock firmware line links to Akai.** `newer available` is now a link with an\n  arrow, opening Akai's firmware downloads for the MPC Sample. The version beside it is\n  read from mpcfirmware.com, which is machine-readable; Akai's page is rendered in\n  JavaScript, so it cannot be read here but it is the page that offers the download. The\n  URL is sent with the version, so the link and the claim cannot drift.\n- **The page paints the card it last read and rescans behind itself.** A scan walks\n  the card: 609 filesystem calls on a 121-package card here, and each of those is a\n  wake-up behind USB or a volume that has gone to sleep. The reading is kept at\n  `.mpcpm/scan.json` on the card, beside its state file, so a start draws the last\n  known card from one file read and takes a new one in the background. It travels\n  with the card, an install or a remove drops what it invalidated and reconciles the\n  rest in a thread, and **Rescan card** still walks the card on demand. When the\n  reading is over two minutes old the footer says so, with its age.\n\n### Changed\n\n- **The page logs what a state request cost.** `state loaded in 210 ms (server 96 ms,\n  card read just now)`, on the first paint, on **Rescan** and on anything slower than\n  half a second. `PREFETCH_BUDGET` and the scan timings can be tuned from those\n  numbers instead of by feel.\n- **The catalogue credits Sample Mods.** `mpcpm import` clones their catalogue, which\n  is CC BY 4.0: every imported draft carries `catalog: ... CC BY 4.0` in its file, and\n  the README, the licence section, `docs/recipes.md` and the page's import hint say\n  where the data comes from.\n- **Importing skips this tool itself.** samplemods.com lists mpcpm now, and an import\n  would otherwise write a draft recipe for it whose asset pattern matches nothing the\n  repo publishes.\n\n---\n\n`pip install mpcpm-0.4.3-py3-none-any.whl` from this page, then `mpcpm card init --card /Volumes/<card>`.\nBack up the card before any operation in this app.\n",
         "truncated": false
       },
       {
-        "tag": "v0.3.0",
-        "name": "0.3.0",
+        "tag": "v0.4.2",
+        "name": "0.4.2: the card view speaks in stock lines, and carried apps are card content",
         "prerelease": false,
-        "published_at": "2026-12-07T18:53:33Z",
-        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.3.0",
-        "body": "MP Selector is the launcher to install on a 1.4.0.8 card, and nine packages that had never been tried on that firmware were tried on a real unit.\n\n**Seven of nine run.** ArpeggiGator, MINIMOD, SampQOL OS, MPCTRACKER, MPC 600 S, MPC Furnace and MPC TIC-80 were each opened from Cover Flow and run. Cave Story opens and stops for want of its game data; Gen1Recomp opens into its ROM picker with no ROMs. Both are recorded in `docs/known-issues.md`.\n\n**Five new recipes** for the copy-in class, plus MPCTRACKER widened to 1.4.0.8 on the strength of that boot rather than someone else's table.\n\n**Three ways a card could contradict itself, fixed:** installing left the removal tombstone behind so one package showed as installed and in the trash at once; the CLI did not clear a parked flag on install; and every state request walked the trash folders to size them, which cost 31,828 ms on a card with 394 MB in the trash. The same card now draws in 113 ms.\n\n**Removal is recipe data now**, with `uninstall: paths:` and `uninstall: device:`, and `remove` will not take a file another installed package owns. `mpcpm purge <id>` does the same walk for a card with no record.\n\n**A refund on a lie:** `sync --only <id>` used to install a build the firmware gate had refused. It now refuses until you add `--force-firmware`, and records the override on the card when you do.\n\nFull notes: https://github.com/vesahc/mpcpm/blob/v0.3.0/CHANGELOG.md",
+        "published_at": "2026-12-08T16:01:49Z",
+        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.2",
+        "body": "A card records the point build it is on (`1.4.0.8`), but the thing that decides what\nruns is the stock line (`1.4.x`): MP Selector's API moves between lines, and Akai\nships patches inside one. The selector, the rows and the gate all speak in lines now,\nand a card inside the line a recipe names is allowed whichever side of the author's\nbuild it sits on. Carrier apps came along for the ride: a carried computer installer\nis card content, so it is listed on the Card tab, opened, updated and removed like\none.\n\n### Added\n\n- **`mpcpm --version`**, and the page's header says which build is serving it\n  (`mpcpm v0.4.2`, linked to the repo). A checkout and a wheel look identical\n  otherwise, and a bug report needs the version.\n- **A carried computer app is a row on the Card tab.** Its installer lives in\n  `_mpcpm/tools` on the card, so it travels with it: the block shows the app's own\n  description, its version, **Show folder** to open where it is, and **Remove** to\n  take the whole folder into the trash, with Restore putting it back.\n- **A carried app says when the project has published since**: the row reads\n  `carried 0.12.0 → 0.13.1` and offers to carry the newer build in place.\n\n### Changed\n\n- **The firmware selector lists stock lines, not point builds.** `1.4.x` and `1.3.x`\n  are the choices; the build a card is on is stated beside them and recorded when a\n  line is picked. Two point builds were two entries for one decision, and a third\n  build of a line would have been a third entry that changed nothing.\n- **The gate judges a card's line, not its point build.** A card inside the family a\n  recipe was written for is allowed whichever side of the named build it sits on;\n  only another line is refused. Akai ships patches inside a line without moving MP\n  Selector's API, and `1.3.0.12` is the only 1.3 build anyone is on, so a refusal\n  there would be a claim nobody has evidence for. The cost is stated where the rule\n  lives (`docs/recipes.md`, \"Why the gate reads a line, not a build\"): a genuine\n  incompatibility inside a line is not caught by the gate, and narrowing a recipe is\n  the only thing that refuses a family member today. A recipe still states the exact\n  build its author tested, and a firmware entry's `min:` still applies.\n- **Rows name firmware by line** (`targets 1.3.x`, `needs 1.4.x`), so a row and the\n  selector no longer describe the same requirement two ways.\n- **The Card view says what a thing is**, not only what state it is in: each row\n  carries the recipe's one-line summary above its state line.\n- **The stock-firmware and sort selects right-align their values**, the sort list's\n  longest label is `by type` rather than a sentence, and \"all firmware\" is `all fw`.\n  A select is as wide as its widest option, which is most of why those controls looked\n  oversized.\n- **`installable` is gone.** With a per-row action on everything and carried apps on\n  the Card tab, the tick asked a question the list already answered, and combined with\n  \"runs on a computer\" it emptied the list.\n\n### Fixed\n\n- **Opening a carried installer from the Catalogue unpacks it in place**, and the\n  Card tab's action now opens the folder instead, which is what \"where is the thing I\n  carried\" means. The Catalogue's button says Run installer.\n- **A carry reports on its own row**: `carrying…` while it downloads, and the failure\n  stays there rather than only in the transcript. A tool listed with a link and no\n  release shows `no download` instead of a button that could only fail.\n- **A computer app is no longer judged by the card's firmware.** A desktop tool was\n  filtered out, or dimmed, by a stock version that says nothing about whether it runs\n  on this computer.\n- **The installed wheel declares its UI.** `mpcpm/ui` was reaching the archive through\n  a `package-data` glob rather than being named, which setuptools warns about on every\n  install.",
         "truncated": false
       },
       {
-        "tag": "v0.2.0",
-        "name": "mpcpm 0.2.0",
+        "tag": "v0.4.1",
+        "name": "0.4.1",
         "prerelease": false,
-        "published_at": "2026-12-06T22:36:53Z",
-        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.2.0",
-        "body": "Install into a fresh environment:\n\n```sh\npip install mpcpm-0.2.0-py3-none-any.whl\n```\n\n## What changed in 0.2.0\n\nThe card view became a set of subcategories, and moving a card between stock\nfirmwares became a two-step you can look at before doing.\n\n### Added\n\n- **`mpcpm park` / `mpcpm unpark`** — hide a system the card's firmware cannot\n  run without deleting it. Renames `autorun/mods/<name>` to `_<name>` (which\n  SampleBoot skips), records the original name in `.mpcpm`, and restores it\n  exactly. Refuses on a launcher, a root-installed system, a card with no boot\n  menu, or a menu that has no hidden-folder convention instead of inventing one.\n  `--for <firmware>` is a target, so both directions work.\n- **Read-only firmware preview** — `mpcpm check --firmware X` and\n  `mpcpm plan --firmware X` answer the gate for a firmware the card is not on,\n  and write nothing. A downgrade is a look before a flash.\n- **Checksum provenance** — the install record now says where the hash came\n  from: `upstream` (the release publishes one), `none` (it does not, and the\n  bytes were accepted without one), or `unrecorded` for anything older. `check`\n  prints `· no published checksum`, the row carries a `no sha256` tag, and\n  `plan` says `sha256 unpinned` before installing.\n- **`mpcpm report <id>`** — a paste-ready evidence block (release, asset,\n  published checksum, firmware gate, claims) plus the blanks only someone\n  holding the machine can fill. The page has the same thing behind **Submit**,\n  which opens the issue form rather than writing to the repo.\n- **`tested:` in a recipe** — third-party evidence with who said it, on what\n  firmware, and a source link, kept deliberately apart from `status: verified`.\n- **`mpcpm classify`** — names a release archive's shape (`autorun-fragment`,\n  `autorun-root`, `app-dir`, `mpselector-firmware`) from its central directory\n  over range requests, so nothing is downloaded. `--apply` writes `layout:` and\n  a `proposed:` block, never a status.\n- **`registry/layouts.json`** — a tracked inventory of that classification,\n  backfilled by an hourly workflow that opens a PR. It never touches\n  `status: verified` and never writes to a card.\n- **Catalogue import from the page** — a background job with live counts, which\n  by construction never overwrites install steps, a layout, a proposal or a\n  verified status.\n- **Security gates** — `pip-audit` on push, PR and weekly, CodeQL static\n  analysis, and every Action pinned by commit SHA.\n\n### Changed\n\n- The **Card tab is four subcategories**: *On this card*, *Not on this card —\n  available to install*, *Parked*, and *Trash*. Installed and merely-installable\n  packages used to sit in one flat list, which read as \"everything here is on my\n  card\".\n- **A wrong-firmware build is a warning, not a failure.** Only a boot menu that\n  cannot start is critical (dimmed row plus banner). Everything else gets a\n  warning line on its own row, a `not compatible` pill, and its own **Park**\n  button. A page-level `Park N` is for a batch of two or more.\n- **Parked builds keep tracking their release.** One that publishes a version\n  for the card's firmware becomes **Update & unpark**; one that does not says so\n  and waits. Unpark is offered only when the card's firmware can run the build.\n- **Updating a parked build unparks the folder first**, then installs, and\n  re-parks it if the install fails — otherwise the card would keep the hidden\n  copy and gain a live one beside it.\n- **Trash rows carry Restore** in the page. Emptying the trash stays on the\n  command line; it is the only irreversible step.\n- The stock line names the published series once — `Akai's newest build 1.4.0 ·\n  your card 1.4.0.8 · current` — with the caveat in a title, instead of\n  explaining itself twice per load.\n\n### Fixed\n\n- **The card view could draw nothing at all.** Two identifiers were used but\n  never declared: one blanked the first paint inside the state fetch, the other\n  threw in the row loop, so the page had to be nudged to *Catalogue* before any\n  row appeared. The script is now linted for undeclared names and rendered under\n  a headless DOM as part of checking a change.\n- **Reinstall did nothing.** `State` is a `str`-mixin enum, and `row.state is\n  not resolve.REMOVED` is always true for a member versus a module-level string.\n- **Banners never hid.** `.banner { display:flex }` beat the user-agent `[hidden]`\n  rule, so `el.hidden = true` was a no-op; `[hidden] { display:none !important }`\n  fixed every one of them at once.\n- **Clearing a banner froze the page.** `banner.textContent = \"\"` deleted the\n  title, the paragraph and the buttons, and the next render threw on a null.\n- **Catalogue rows followed the firmware selector**, and the tab counts now come\n  from the same filtered list, so the selector no longer looks inert.\n- **A `github.com` substring is not a host.** A catalogue entry's `repo` is\n  derived by parsing the URL and requiring `github.com` as the *host*, so\n  `https://evil.example/github.com/o/r` cannot be attributed to `o/r` and drag\n  its release, star and checksum lookups along with it.\n- **MPCTRACKER's 1.4.0.8 claim is withdrawn** — upstream is a 1.3.0.12 build by\n  its own README, and a menu's compatibility table is evidence, not verification.\n- The lockfile's and the card state's `generator` now carry the real version\n  instead of a hardcoded `0.1.0`.\n\n### Notes\n\n- Card state, backups and trash live in `<card>/.mpcpm/`. Nothing is ever\n  deleted by an ordinary action.\n- Firmware is declared, not detected: the card carries no version stamp.\n\nWheel sha256: `e9ef9aa0f0e3d17d88489776905316e37a93782987a47c3df9ebecdd5ebbff86`\n",
+        "published_at": "2026-12-08T11:33:10Z",
+        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.1",
+        "body": "The trash could be filled from the page but not emptied. An old copy left by an update\nhad no action at all, and a removal had only Restore, so clearing anything meant the\nterminal. Each row now deletes itself and says what it is about to lose. Behind that,\ntwo things that made a failed delete look like a page bug: a handler's exception became\na 500 with the reason discarded, and a folder that refused to go was cleared from the\nrecord anyway, leaving files on the card that no view listed.\n\n### Added\n\n- **Delete on a trash row**, on both kinds. It names the size first and acts on that row\n  alone. The route takes one folder, never a list, so `empty-trash --all` stays the only\n  bulk irreversible step and `/api/empty-trash` still does not exist.\n- **`mpcpm empty-trash <folder>`** deletes one row from the terminal, by the path\n  `mpcpm trash` prints. A package can sit in the trash twice, as a removal and as the\n  copy an update retired, so an id that names both is answered with both rather than\n  guessed at.\n\n### Fixed\n\n- **A folder the card will not give up keeps its row.** `rmtree(ignore_errors=True)`\n  reports nothing, and an exFAT card on a Mac can refuse one file while every other one\n  goes. The delete now counts what survived, keeps the record and the row, and says how\n  many files are still there; `empty-trash` reports the same instead of calling it\n  purged.\n- **A handler that throws prints its traceback.** It used to become a 500 body with the\n  reason discarded; the terminal is the only place a traceback can land.\n- **A deleted old copy stops being listed on the install record**, which carried its own\n  copy of the retired entry and kept pointing at a folder nobody could see.\n- **A click that never reaches the server says so.** `TypeError: Failed to fetch` was\n  logged bare; it now reads as a dead server, says nothing was deleted, and the row's\n  button reads `Deleting…` while the request is in flight.\n\n### Changed\n\n- `install.trashed()` gives a removal row `kind: removed`, the same field the retired\n  folders already carried, instead of leaving it to every reader to invent.\n- Trash sizes on the page read in kB and B: a launcher's entry file is 2 kB, and\n  `0.0 MB` on a delete confirmation reads as nothing at all.\n- The README says what the four row verbs do, Remove, Park, Forget and Delete, and which\n  one of them is the destructive one.\n\n---\n\n`mpcpm-0.4.1-py3-none-any.whl` below, 13 verified recipes, no drafts.\n\n```\npip install mpcpm-0.4.1-py3-none-any.whl\n```\n\nBack up your card before any operation in this app. `verified` is about install steps, not\nabout whether a package is safe.\n",
         "truncated": false
       }
     ],

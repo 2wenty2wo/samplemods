@@ -8,7 +8,7 @@ catalogue in one list where every row carries the state it has on *your* card:
 installed, current, update available, held because your stock firmware refuses
 it, parked. Installing is how it acts on what it finds.
 
-Version **0.4.0**. What changed: [CHANGELOG.md](CHANGELOG.md).
+Version **0.4.3**. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 > **Back up your card before any operation in this app.** mpcpm writes files to the
 > card, and some packages it installs add a boot script the MPC runs at power-on, so
@@ -24,7 +24,7 @@ Version **0.4.0**. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ```sh
 python -m venv .venv && . .venv/bin/activate
-pip install mpcpm-0.4.0-py3-none-any.whl      # from the releases page
+pip install mpcpm-0.4.3-py3-none-any.whl      # from the releases page
 ```
 
 From a clone of this repo, `pip install -e .` does the same.
@@ -85,13 +85,29 @@ The **Card** tab is this card and nothing else: three subcategories, in order.
    no Reinstall at all where the claim it needs is taken (the boot slot, the card
    root), because a button that cannot work is worse than no button.
 3. **Parked** and **Trash** are listed underneath: parked builds keep tracking
-   their release, and trash rows carry Restore. Emptying the trash stays on the
-   command line, because it is the only irreversible step.
+   their release, and trash rows carry Restore, plus a Delete that removes that one
+   row for good. Clearing the whole trash stays on the command line, because that is
+   the only bulk irreversible step.
 
 Nothing installable is listed here, and asking what could be added is the
-Catalogue's job, where `installable` answers it in one tick. A card with nothing on
+Catalogue's job, where the per-row button is the answer: Install, Update, Adopt, or
+Carry for something that runs on the computer rather than the card. A card with nothing on
 it yet gets one banner saying to start with a boot menu, with a button into that
 filtered view.
+
+Four words turn up on a row, and they are not four degrees of the same thing: two
+move files, one renames a folder, one only edits a record, and one destroys.
+
+| Verb | On which row | What it does to the card | Way back |
+|---|---|---|---|
+| **Remove** | an installed one, whose files mpcpm wrote | moves them into `.mpcpm/trash/<stamp>-<id>/` and keeps the record that puts them back, so the row becomes a trash row | `restore <id>` |
+| **Park** | a system this firmware refuses, SampleBoot only | renames `autorun/mods/<Name>` to `_<Name>`, so the menu skips it. Nothing is deleted and no file is moved | `unpark` |
+| **Forget** | an adopted one, whose files mpcpm never wrote | drops mpcpm's record of it. The files stay exactly where they are | `adopt` again |
+| **Delete** | a trash row, either kind | deletes that one trash folder for good. A removal keeps its record, so the package still reads as removed rather than becoming installable again | none; `empty-trash --all` is the bulk form |
+
+Park is about the boot menu rather than the files, and Forget is about the record;
+Delete is the only one of the four that destroys anything. `remove --forget` drops a
+removal record without restoring it, which is Forget's half for a tombstone.
 
 The firmware selector filters both tabs, and `all firmware` shows what needs a
 different stock version instead of hiding it. A build the firmware refuses gets a
@@ -103,9 +119,8 @@ The **Catalogue** tab is everything the registry knows, with a per-row action th
 fits the row: **Install** for something verified that is not on the card, **Update**
 when there is a record and a newer release this card can take, **Adopt** for
 something found on the card with no record, and a state badge otherwise. **Carry**
-and **Open** cover the things that do not go on a card. `installable` keeps only what
-could be put on this card right now, `hide installed` drops what mpcpm has a record
-of, and the community import runs as a background job
+and **Show folder** cover the things that do not go on a card. `hide installed`
+drops what mpcpm has a record of, and the community import runs as a background job
 with live counts. **Check app updates** sweeps the tool repos in parallel. Beside the
 firmware dropdown, a small picker and **Submit** open the right GitHub form: hardware
 evidence (with the paste-ready block from `mpcpm report`), a package request, or an
@@ -127,6 +142,7 @@ rather than holding the first paint behind a connect timeout.
 ## Command line
 
 ```sh
+mpcpm --version                                                # what you are running
 mpcpm card init --card /Volumes/SAMPLER64 --firmware 1.4.0.8   # once per card
 mpcpm import                                                   # the rest of the catalogue
 mpcpm check                                                    # what is there, what could be
@@ -143,7 +159,8 @@ mpcpm adopt sampqol,melodee                                    # record what a m
 mpcpm forget sampqol                                           # drop that record, leave the files
 mpcpm trash                                                    # what is sitting in the trash
 mpcpm restore mpctracker                                       # put it back
-mpcpm empty-trash --older-than 30                              # or --all, to delete for good
+mpcpm empty-trash .mpcpm/trash/20261208-101500-thing           # delete one row for good
+mpcpm empty-trash --older-than 30                              # or --all, to clear it
 mpcpm park --for 1.3.0.12                                      # hide systems that firmware cannot run
 mpcpm unpark                                                   # put them back on the menu
 mpcpm lock                                                     # mpcpm.lock.json
@@ -165,8 +182,8 @@ Nothing is deleted. Replaced files are copied to
 
 **Removing is reversible, and it needs a record.** `remove` moves the package's
 files into a dated trash folder and keeps the record that puts them back, so
-`restore <id>` is the undo and `empty-trash --older-than 30` is the only permanent
-step. A record can go out of date: GRIDZILLA's 1.4 build keeps writing inside
+`restore <id>` is the undo, `empty-trash <folder>` deletes one row for good, and
+`empty-trash --all` is the only bulk permanent step. A record can go out of date: GRIDZILLA's 1.4 build keeps writing inside
 `WaveGrid/` after the install, and a launcher installed later takes the `autorun.sh`
 that record still names. So `remove` takes the recorded files plus a recipe's
 `uninstall: paths:`, refuses any file another installed package lists, and prints
@@ -251,6 +268,11 @@ Thirteen recipes are verified by hand and committed. The rest is generated:
 `mpcpm import` clones the [samplemods.com](https://samplemods.com/) catalogue and
 adds the runmpc listing, writing about 130 drafts into gitignored directories, so a
 fresh clone has thirteen packages rather than a catalogue, and the page says so.
+
+That catalogue data belongs to [Sample Mods](https://samplemods.com/), is licensed
+[CC BY 4.0](https://samplemods.com/license), and every draft carries its source in a
+`catalog:` field. The tool itself is [listed there](https://samplemods.com/tool/mpcpm/),
+which is a nice mirror: the catalogue it reads lists it.
 
 Drafts are listed for reference and cannot be installed until someone inspects a
 release and writes the steps:
@@ -369,13 +391,19 @@ collide.
 python -m pytest tests -q
 ```
 
-125 tests, no network: archive layout parsing (including archives with no directory
+168 tests, no network: archive layout parsing (including archives with no directory
 entries), hosted remaps and generated name files, the firmware gate including
 per-release floors, user-data preservation, symlink refusal, conflict detection,
 version ordering, catalogue import, purge of files no record accounts for,
 recognition of a card built by hand (firmware stamp, menu labels, adoption, the
 undo, and what a remove after adoption may take), and the tombstone that stops
 offering a reinstall its boot slot will not allow.
+
+A separate CI job reads the author email of every new commit, because that is what
+GitHub credits a commit to: a noreply address whose account id is not this account's
+puts a stranger's name on the work while every other check stays green. It only
+fails addresses claiming this account (`…+vesahc@…`) with a foreign id, so a
+contributor's own address passes.
 
 ## Safety and disclaimer
 
@@ -428,6 +456,11 @@ That covers this code only. The launchers, OSes and plugins the recipes point at
 are other people's work under their own terms: mpcpm references their releases and
 checks published hashes, it does not bundle or relicense them. Installing something
 through it is a download from the author's own page, on the author's terms.
+
+The imported catalogue is [Sample Mods](https://samplemods.com/) data, CC BY 4.0.
+It is cloned at runtime into a gitignored directory and never bundled in a release,
+but the drafts it produces are derived from it, and the credit stays where the data
+came from.
 
 Not affiliated with, or endorsed by, Akai Professional or inMusic Brands. MPC and
 Akai are trademarks of their respective owners; the name describes what this tool
