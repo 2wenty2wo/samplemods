@@ -1526,3 +1526,13 @@ a.hw-band-chip:hover {
 		transform: none;
 	}
 }
+
+/* iOS Safari zooms the page when a focused field's text is under 16px.
+ * Touch screens get 16px field text so tapping a search box doesn't zoom. */
+@media (pointer: coarse) {
+	input:not([type='checkbox'], [type='radio'], [type='range']),
+	select,
+	textarea {
+		font-size: max(16px, 1em) !important;
+	}
+}

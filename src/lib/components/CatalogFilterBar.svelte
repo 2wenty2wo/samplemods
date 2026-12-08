@@ -654,10 +654,16 @@
 			white-space: nowrap;
 		}
 
+		/* Search box and "More filters" share one 44px height. */
+		.deck-search-wrap input[type='search'] {
+			block-size: 44px;
+		}
+
 		.more-filters-btn {
 			display: inline-flex;
 			align-items: center;
 			gap: 0.4rem;
+			block-size: 44px;
 			min-block-size: 44px;
 			padding: 0.4rem 0.7rem;
 			font-size: 0.68rem;
