@@ -800,6 +800,36 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Puddlez": {
+    "full_name": "GreasyCratez/Puddlez",
+    "database_id": 1488763827,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-08T17:22:34Z",
+    "last_commit_at": "2026-12-08T17:22:31Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Random-modulation vibrato and chorus with a low-pass gate that opens with your playing.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-08T16:54:20Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Puddlez 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-08T16:54:20Z",
+        "html_url": "https://github.com/GreasyCratez/Puddlez/releases/tag/v0.1.1",
+        "body": "First release. A random-modulation vibrato / chorus with a low-pass gate for Akai MPC standalones: a short delay line pushed around by random, non-periodic voltages (Rate, Damp, Depth), a recovery filter that opens with your playing (LPG), Mix and Volume, plus MPC tempo sync, input jumpers, stereo width and a BENT page of circuit bends. 18 programs.\n\n- `Puddlez-0.1.1-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Puddlez-0.1.1-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Puddlez-0.1.1-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Depth, Rate, Mix; SHIFT: Damp, LPG, Delay.\n\nTested on the MPC Key 61, MPC OS 3.10.1.12.",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/QuadBank": {
     "full_name": "GreasyCratez/QuadBank",
     "database_id": 1484952300,
@@ -1038,6 +1068,36 @@
         "published_at": "2026-12-07T03:05:01Z",
         "html_url": "https://github.com/GreasyCratez/Skullcrushz/releases/tag/v0.3.0",
         "body": "First public release. Three-flavour distortion: Club soft clip, Blade hard clip or Hammer wavefolder, 2x oversampled. Tested on the MPC Key 61 (MPC OS 3.10.1.12). Install: copy the folder from the -mpc-sdk.zip into VST2 Plugins on an MPC drive (MPC OS 3.10.1 or later, Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support), or use the OpenMPC Plugin Manager once the catalog lists it. Effects also run on the MPC Sample as Knob FX (firmware 1.4.0 or later).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/Springz": {
+    "full_name": "GreasyCratez/Springz",
+    "database_id": 1488799052,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-08T17:24:44Z",
+    "last_commit_at": "2026-12-08T17:24:18Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Physically modelled spring reverb: eight tanks, dwell and tone, shake to crash the springs, modulation, and a circuit-bent page of spring abuse.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.4.0",
+      "published_at": "2026-12-08T17:24:47Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.4.0",
+        "name": "Springz 1.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-08T17:24:47Z",
+        "html_url": "https://github.com/GreasyCratez/Springz/releases/tag/v1.4.0",
+        "body": "Springz is a physically modelled spring reverb for Akai MPC standalones: eight tanks, dwell and tone, shake to crash the springs, filter, LFO, envelope and a mod matrix, plus a BENT page of physical spring abuse. Formerly Spring Tank (same plugin id: Spring Tank projects open in Springz).\n\n**What's new in 1.4.0**\n- The first three tanks have names: **Classic**, **Dense** and **Open** (were Type 4 / 8 / 9; same tanks).\n- BENT: **Scrape** replaces Trem. A screwdriver dragged along the coils on the off-beat of every Pulse step: the spring \"zap\", up and down strokes in turn. The amp tremolo lives on as the MATRIX page's AMP mod.\n- \"Bent: Surf Trem\" is now \"Bent: Surf Zap\"; new program \"Bent: Dub Zapper\" (46 programs).\n\n**Install**\n- 32-bit MPCs (MPC X, Live, One, Key 61, Force): `Springz-1.4.0-mpc-armv7.zip`. 64-bit MPCs (Live II, One+, Key 37, Live III, XL): `Springz-1.4.0-mpc-aarch64.zip`. Or `-mpc-sdk.zip`, one folder for every model.\n- If you have the old `GreasyCratez - VST - Spring Tank` folder, delete it first.\n- Copy the `GreasyCratez - VST - Springz` folder into `VST2 Plugins` on a drive. Needs MPC OS 3.10.1 or later, with Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support on.\n- MPC Sample: runs as a Knob FX (firmware 1.4.0+, MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support): Decay, Tension, Mix; SHIFT: Dwell, Shake, Tank.\n\nTested on an MPC Key 61 (MPC OS 3.10.1.12). MIT licence.\n",
         "truncated": false
       }
     ],
