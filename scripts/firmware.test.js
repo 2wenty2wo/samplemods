@@ -117,17 +117,17 @@ assert.deepEqual(meta['launcher-dual'], {
 });
 
 assert.deepEqual(
-	formatBootDetailsLines('Game 13', 'Launcher 14', fxCompat['launcher-14'].entries['game-13'], meta['launcher-14']),
+	formatBootDetailsLines('Game 13', 'Launcher 14', fxCompat['launcher-14'].entries['game-13'], meta['launcher-14'], { '1.4': 'ok' }),
 	['Game 13 1.0.4 booted on 1.4.0.8 with Launcher 14']
 );
 assert.deepEqual(
-	formatBootDetailsLines('App Only', 'Launcher Dual', { versions: '0.1 – 0.5' }, meta['launcher-dual']),
-	['App Only 0.1 – 0.5 boots with Launcher Dual'],
-	'never invents a firmware build when data does not give one'
+	formatBootDetailsLines('App Only', 'Launcher Dual', { versions: '0.1 – 0.5' }, meta['launcher-dual'], { '1.3': 'ok' }),
+	['App Only 0.1 – 0.5 booted on 1.3 with Launcher Dual'],
+	'uses the confirmed firmware line'
 );
 assert.deepEqual(
-	formatBootDetailsLines('App Dual', 'Launcher Dual', fxCompat['launcher-dual'].entries['app-dual'], meta['launcher-dual']),
-	['App Dual 0.1 – 0.5 boots with Launcher Dual', 'App Dual 0.5 booted on 1.4 with Launcher Dual']
+	formatBootDetailsLines('App Dual', 'Launcher Dual', fxCompat['launcher-dual'].entries['app-dual'], meta['launcher-dual'], { '1.3': 'ok', '1.4': 'ok' }),
+	['App Dual 0.1 – 0.5 booted on 1.3 with Launcher Dual', 'App Dual 0.5 booted on 1.4 with Launcher Dual']
 );
 
 // Live catalog invariants (no named entries, no hardcoded counts or version strings).

@@ -1,6 +1,7 @@
 /**
  * "What boots what" matrix: boot-menu launchers × catalog targets.
- * Firmware scope comes from compat.json; cells render plain ✓ / — with version tooltips.
+ * Per-firmware cell state comes from no_boot / compat.json / compatible_firmware /
+ * compatible membership. `.firmware` stays positive-only for firmware.js.
  */
 
 import { entryPath } from './categories.js';
@@ -39,47 +40,30 @@ function sortLaunchers(launchers) {
 }
 
 /**
- * @param {{ versions?: string, versions_1_4?: string } | null | undefined} row
- * @param {boolean} inCompatFile
- * @param {string[]} firmwareLines
- * @returns {{
- *   firmware: Array<'1.3' | '1.4'>,
- *   titles: Record<string, string>
- * }}
+ * One boot result per launcher, project and firmware. Failure wins; a version label
+ * alone is never firmware evidence. Inputs use normalized catalog firmware strings.
  */
-function buildCell(row, inCompatFile, firmwareLines) {
-	/** @type {Array<'1.3' | '1.4'>} */
-	const firmware = [];
-	/** @type {Record<string, string>} */
+export function bootFirmwareState(launcher, targetId, fw, importedRow = null, targetLines = []) {
+	const lines = launcher.firmware_lines ?? [];
+	if (!(launcher.compatible ?? []).includes(targetId) || !lines.includes(fw)) return 'none';
+	if (launcher.no_boot?.[targetId]?.includes(fw)) return 'fail';
+	const version = fw === '1.3' || lines.length === 1 ? importedRow?.versions : importedRow?.versions_1_4;
+	if (hasVersion(version) || launcher.compatible_firmware?.[targetId]?.includes(fw)) return 'ok';
+	return targetLines.length && !targetLines.includes(fw) ? 'none' : 'unknown';
+}
+
+function buildCell(launcher, target, importedRow) {
+	const states = {};
 	const titles = {};
-
-	if (inCompatFile && row) {
-		const lines = firmwareLines.length ? firmwareLines : ['1.3'];
-		const only14 = lines.length === 1 && lines[0] === '1.4';
-		if (only14) {
-			if (hasVersion(row.versions)) {
-				firmware.push('1.4');
-				titles['1.4'] = `1.4: ${row.versions}`;
-			}
-		} else {
-			if (hasVersion(row.versions)) {
-				firmware.push('1.3');
-				titles['1.3'] = `1.3: ${row.versions}`;
-			}
-			if (hasVersion(row.versions_1_4)) {
-				firmware.push('1.4');
-				titles['1.4'] = `1.4: ${row.versions_1_4}`;
-			}
-		}
+	for (const fw of launcher.firmware_lines ?? []) {
+		const state = bootFirmwareState(launcher, target.id, fw, importedRow, target.firmware_lines);
+		const version = fw === '1.3' || launcher.firmware_lines.length === 1
+			? importedRow?.versions : importedRow?.versions_1_4;
+		const label = { ok: 'Boots', fail: "Didn't boot", unknown: 'Not confirmed', none: 'Not listed' }[state];
+		states[fw] = state;
+		titles[fw] = state === 'ok' && hasVersion(version) ? `Boots on ${fw} (${version})` : `${label} on ${fw}`;
 	}
-
-	titles[''] = firmware.length
-		? firmware.map((fw) => titles[fw]).join(' · ')
-		: hasVersion(row?.versions)
-			? row.versions
-			: 'Boots';
-
-	return { firmware, titles };
+	return { states, titles, firmware: Object.keys(states).filter((fw) => states[fw] === 'ok') };
 }
 
 /**
@@ -110,12 +94,12 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 	 *   status: string | null,
 	 *   archived: boolean,
 	 *   firmware_lines: string[],
-	 *   firmware_label: string | null,
 	 *   logo: string | null,
 	 *   screenshot: string | null
 	 * }>} */
 	const columns = launchers.map((launcher) => {
 		const archived = Boolean(launcher.archived) || launcher.status === 'removed';
+		const firmware_lines = launcher.firmware_lines ?? [];
 		return {
 			id: launcher.id,
 			name: launcher.name,
@@ -123,17 +107,11 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 			path: entryPath(launcher),
 			status: launcher.status ?? null,
 			archived,
-			firmware_lines: Array.isArray(launcher.firmware_lines) ? launcher.firmware_lines : [],
-			firmware_label: archived
-				? 'Archived'
-				: Array.isArray(launcher.firmware_lines) && launcher.firmware_lines.length
-					? launcher.firmware_lines.join(' · ')
-					: null,
+			firmware_lines,
 			logo: launcher.logo ?? null,
 			screenshot: launcher.screenshots?.[0] ?? null
 		};
 	});
-
 
 	/** @type {Set<string>} */
 	const rowsWith13 = new Set();
@@ -150,20 +128,11 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 				continue;
 			}
 			const compatEntries = compatFile?.[launcher.id]?.entries ?? {};
-			const inCompatFile = Object.hasOwn(compatEntries, target.id);
-			const row = inCompatFile
-				? compatEntries[target.id]
-				: hasVersion(launcher.compatible_versions?.[target.id])
-					? { versions: launcher.compatible_versions[target.id] }
-					: null;
-			const cell = buildCell(
-				row,
-				inCompatFile,
-				Array.isArray(launcher.firmware_lines) ? launcher.firmware_lines : []
-			);
+			const importedRow = Object.hasOwn(compatEntries, target.id) ? compatEntries[target.id] : null;
+			const cell = buildCell(launcher, target, importedRow);
 			cells[launcher.id] = cell;
-			if (cell.firmware.includes('1.3')) rowsWith13.add(target.id);
-			if (cell.firmware.includes('1.4')) rowsWith14.add(target.id);
+			if (cell.states['1.3'] && cell.states['1.3'] !== 'none') rowsWith13.add(target.id);
+			if (cell.states['1.4'] && cell.states['1.4'] !== 'none') rowsWith14.add(target.id);
 		}
 		return {
 			id: target.id,
@@ -177,49 +146,25 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 		};
 	});
 
-	/** Launchers that have at least one explicit record for a firmware line. */
-	/** @type {Record<'1.3' | '1.4', Set<string>>} */
-	const launchersWithFw = { '1.3': new Set(), '1.4': new Set() };
-	for (const row of rows) {
-		for (const [launcherId, cell] of Object.entries(row.cells)) {
-			if (!cell) continue;
-			for (const fw of cell.firmware) {
-				launchersWithFw[fw].add(launcherId);
-			}
-		}
-	}
-
+	const matrix = { columns, rows };
 	return {
-		columns,
-		rows,
+		...matrix,
 		stats: {
-			entries: rows.length,
-			launchers: columns.length,
+			entries: filterBootsMatrix(matrix, '').rows.length,
+			launchers: columns.filter((col) => col.firmware_lines.length).length,
 			fw13: rowsWith13.size,
 			fw14: rowsWith14.size
-		},
-		launchersWithFw: {
-			'1.3': [...launchersWithFw['1.3']],
-			'1.4': [...launchersWithFw['1.4']]
 		}
 	};
 }
 
-/**
- * @param {ReturnType<typeof buildBootsMatrix>} matrix
- * @param {string} fw  '' | '1.3' | '1.4'
- */
+/** Hide other firmware columns, keeping confirmed and unconfirmed applicable pairs. */
 export function filterBootsMatrix(matrix, fw) {
-	if (!fw) {
-		return {
-			rows: matrix.rows,
-			dimmedLauncherIds: /** @type {string[]} */ ([])
-		};
-	}
-	const rows = matrix.rows.filter((row) =>
-		Object.values(row.cells).some((cell) => cell?.firmware.includes(fw))
-	);
-	const active = new Set(matrix.launchersWithFw[fw] ?? []);
-	const dimmedLauncherIds = matrix.columns.map((c) => c.id).filter((id) => !active.has(id));
-	return { rows, dimmedLauncherIds };
+	const columns = matrix.columns
+		.map((col) => ({ ...col, firmware_lines: col.firmware_lines.filter((line) => !fw || line === fw) }))
+		.filter((col) => col.firmware_lines.length);
+	const rows = matrix.rows.filter((row) => columns.some((col) =>
+		col.firmware_lines.some((line) => (row.cells[col.id]?.states[line] ?? 'none') !== 'none')
+	));
+	return { rows, columns };
 }

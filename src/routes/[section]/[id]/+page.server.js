@@ -70,7 +70,14 @@ export function load({ params }) {
 			status: entry.status,
 			logo: entry.logo,
 			tags: entry.tags ?? [],
-			screenshots: entry.screenshots.slice(0, 1)
+			screenshots: entry.screenshots.slice(0, 1),
+			...(entry.section === 'tools' && (entry.tags ?? []).includes('boot-menu') ? {
+				firmware_lines: entry.firmware_lines,
+				compatible: entry.compatible,
+				compatible_firmware: entry.compatible_firmware,
+				no_boot: entry.no_boot,
+				imported_compat_row: compat[entry.id]?.entries?.[mod.id]
+			} : {})
 		}));
 		return { mod, mods: related, compatMeta: COMPAT_LAUNCHER_META, redirectTo: null, canonicalPath };
 	}
