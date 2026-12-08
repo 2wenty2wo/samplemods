@@ -156,6 +156,10 @@
 			<a href="{base}/">← All projects</a>
 		</div>
 		<div class="mpc-hero-screen scene-screen">
+			<div class="scene-rays" aria-hidden="true"></div>
+			<div class="scene-mascot-slot" aria-hidden="true">
+				<img class="scene-mascot-img" src="{base}/mascots/rapper.svg" alt="" width="1122" height="1270" />
+			</div>
 			<div class="mpc-hero-top">
 				<div>
 					<p class="mpc-hero-kicker">MPC SAMPLE SCENE · AS OF {asOfLabel.toUpperCase()}</p>
@@ -594,6 +598,73 @@
 	.scene-screen {
 		display: grid;
 		gap: 1.05rem;
+		position: relative;
+		padding-right: 320px;
+	}
+
+	/* Same hero style as about/submit: hand breaks out of the top, body runs under the box bottom. */
+	.scene-screen > :not(.scene-rays, .scene-mascot-slot) {
+		position: relative;
+		z-index: 2;
+	}
+
+	.scene-rays {
+		position: absolute;
+		inset: 0;
+		background: repeating-conic-gradient(from 0deg at calc(100% - 160px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
+		border-radius: 7px;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.scene-mascot-slot {
+		position: absolute;
+		z-index: 1;
+		right: 10px;
+		top: -40px;
+		bottom: 0;
+		width: 310px;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.scene-mascot-img {
+		position: absolute;
+		right: 20px;
+		top: 0;
+		height: 330px;
+		width: auto;
+		max-width: none;
+		filter: drop-shadow(1.5px 0 0 #f6f4f0) drop-shadow(-1.5px 0 0 #f6f4f0) drop-shadow(0 1.5px 0 #f6f4f0)
+			drop-shadow(0 -1.5px 0 #f6f4f0) drop-shadow(10px 10px 0 #090a0d);
+	}
+
+	@media (max-width: 900px) {
+		.scene-screen {
+			padding-right: 145px;
+		}
+
+		.scene-rays {
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 73px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+		}
+
+		/* Narrow: the box gets taller, so sit him inside it, vertically centred. */
+		.scene-mascot-slot {
+			right: 8px;
+			top: 0;
+			width: 130px;
+			overflow: visible;
+		}
+
+		.scene-mascot-img {
+			right: 0;
+			top: 50%;
+			transform: translateY(-50%);
+			height: auto;
+			width: 130px;
+			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
+				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
+		}
 	}
 
 	.scene-kpi-row {
