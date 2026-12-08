@@ -499,11 +499,13 @@ export function githubNewEntryIssueUrl() {
 }
 
 /** Boot report form, optionally prefilling the catalog entry. */
-export function githubBootReportIssueUrl(entryUrl = "", launcher = "", firmware = "") {
+export function githubBootReportIssueUrl(entryUrl = "", launcher = "", firmware = "", name = "") {
   const params = new URLSearchParams({ template: "boot-report.yml" });
   if (entryUrl) params.set("entry", entryUrl);
   if (launcher) params.set("launcher", launcher);
   if (firmware) params.set("firmware", firmware);
+  const title = [name, [launcher, firmware].filter(Boolean).join(" ")].filter(Boolean).join(" - ");
+  if (title) params.set("title", `Boot report: ${title}`);
   return `https://github.com/${CATALOG_GITHUB_REPO}/issues/new?${params}`;
 }
 
