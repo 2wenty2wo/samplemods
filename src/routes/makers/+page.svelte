@@ -202,7 +202,7 @@
 		right: 10px;
 		top: -40px;
 		bottom: 0;
-		width: 270px;
+		width: 300px;
 		overflow: hidden;
 		pointer-events: none;
 	}
