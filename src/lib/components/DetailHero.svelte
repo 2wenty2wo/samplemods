@@ -51,7 +51,7 @@
 		<nav class="breadcrumbs" aria-label="Breadcrumb">
 			<ol>
 				<li>
-					<a class="crumb-link" href="{base}/">All</a>
+					<a class="crumb-link" href="{base}/">Catalog</a>
 				</li>
 				<li>
 					<a class="crumb-link" href="{base}/?section={sectionSingular(mod.section)}">

@@ -152,7 +152,7 @@
 <section class="mpc-hero-band" aria-label="State of the scene overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← All projects</a>
+			<a href="{base}/">← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen scene-screen">
 			<div class="scene-rays" aria-hidden="true"></div>

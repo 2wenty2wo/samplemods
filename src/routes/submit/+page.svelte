@@ -77,7 +77,7 @@ audience: [musician]
 <section class="mpc-hero-band" aria-label="Contributing guide">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← All projects</a>
+			<a href="{base}/">← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen submit-screen">
 			<div class="submit-rays" aria-hidden="true"></div>

@@ -56,7 +56,7 @@
 <section class="mpc-hero-band" aria-label="Makers overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← All projects</a>
+			<a href="{base}/">← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen makers-screen">
 			<div class="makers-rays" aria-hidden="true"></div>

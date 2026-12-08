@@ -110,7 +110,7 @@
 				</div>
 
 				<nav class="footer-nav" aria-label="Footer">
-					<a href="{base}/">All projects</a>
+					<a href="{base}/">Catalog</a>
 					<a href="{base}/releases/">Releases</a>
 					<a href="{base}/makers/">Makers</a>
 					<a href="{base}/boots/">Launchers</a>
