@@ -6,6 +6,7 @@ import { readEntries } from './catalog.js';
 import { readCompat } from './compat.js';
 import { computeFirmwareStatus, normalizeCompatibleFirmware } from './build-data.js';
 import { request, optionalRequest, markdownText } from './check-star-list.js';
+import { bootFirmwareState } from '../src/lib/boots-matrix.js';
 
 const LAUNCHERS = new Map([['SampleBoot', 'sampleboot'], ['MP Selector', 'mpselector'], ['HS Boot', 'hs-boot']]);
 const FIELDS = ['Entry', 'Launcher', 'Firmware', 'Entry version', 'Launcher version', 'Result', 'Notes'];
@@ -42,18 +43,23 @@ export function parseBootReport(body, entries) {
 }
 
 // Only the catalog's block maps and one-line firmware lists are edited; other styles need review.
-export function editBootReport(text, report, number, importedPair = false) {
+export function editBootReport(text, report, number, importedRow = null) {
 	const record = yaml.load(text);
 	const { id, firmware, result } = report;
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || !['1.3', '1.4'].includes(firmware)
 		|| !['Booted', "Didn't boot"].includes(result) || !Number.isSafeInteger(number) || number < 1) throw new Error('Invalid boot report.');
 	const field = result === 'Booted' ? 'compatible_firmware' : 'no_boot';
-	const opposite = field === 'no_boot' ? 'compatible_firmware' : 'no_boot';
-	if (record[opposite]?.[id]?.map(String).includes(firmware)) {
+	// Keep imported success separate from no_boot so a failure cannot hide a conflict.
+	const importedBoot = bootFirmwareState({
+		compatible: [id], firmware_lines: computeFirmwareStatus(record.firmware).firmware_lines
+	}, id, firmware, importedRow) === 'ok';
+	const booted = record.compatible_firmware?.[id]?.map(String).includes(firmware) || importedBoot;
+	const failed = record.no_boot?.[id]?.map(String).includes(firmware);
+	if (result === 'Booted' ? failed : booted) {
 		return { review: true, message: `This conflicts with an existing report for firmware ${firmware}. A maintainer needs to review both reports; no YAML was changed.` };
 	}
-	if (record[field]?.[id]?.map(String).includes(firmware)) return { message: 'This result is already recorded. No PR is needed.' };
-	if (result === "Didn't boot" && !record.compatible?.includes(id) && !importedPair) {
+	if (result === 'Booted' ? booted : failed) return { message: 'This result is already recorded. No PR is needed.' };
+	if (result === "Didn't boot" && !record.compatible?.includes(id) && !importedRow) {
 		return { message: 'This project is not listed for that launcher, so the chart already shows no support. Nothing needs changing.' };
 	}
 	const expected = structuredClone(record);
@@ -125,7 +131,7 @@ export async function syncBootReport(token, repository, number, entries, { api =
 	if (file.encoding !== 'base64') throw new Error('Expected base64 launcher YAML.');
 	let edited;
 	try {
-		edited = editBootReport(Buffer.from(file.content, 'base64').toString('utf8'), report, number, Object.hasOwn(compat[report.launcherId]?.entries ?? {}, report.id));
+		edited = editBootReport(Buffer.from(file.content, 'base64').toString('utf8'), report, number, compat[report.launcherId]?.entries?.[report.id]);
 		if (edited.text) normalizeCompatibleFirmware({ id: report.launcherId, record: yaml.load(edited.text), file: filePath }, new Set(entries.map((entry) => entry.id)));
 	} catch (error) { return reply(error.message, true); }
 	if (!edited.text) return reply(edited.message, edited.review);

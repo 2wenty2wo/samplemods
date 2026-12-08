@@ -37,7 +37,7 @@ const failed = editBootReport(source, failure, 10).text;
 assert.deepEqual(yaml.load(failed).no_boot, { player: [1.4] });
 assert.match(editBootReport(failed, failure, 10).message, /already recorded/);
 assert.match(editBootReport('name: Launcher\n', failure, 10).message, /not listed/);
-const importedFailure = editBootReport('name: Launcher\n', failure, 10, true).text;
+const importedFailure = editBootReport('name: Launcher\n', failure, 10, {}).text;
 assert.deepEqual(yaml.load(importedFailure), { name: 'Launcher', compatible: ['player'], no_boot: { player: [1.4] } });
 const inserted = editBootReport('name: Launcher\r\n# final comment', report, 10).text;
 assert.ok(!/(?<!\r)\n/.test(inserted), 'CRLF preserved');
@@ -64,7 +64,7 @@ function fixture({ issueBody = body(), text = source, pulls = [], branch = false
 			throw Object.assign(new Error('Not found'), { status: 404 });
 		}
 		if (method === 'GET' && url.endsWith('/git/ref/heads/main')) return { object: { sha: 'main-sha' } };
-		if (method === 'GET' && url.includes('/contents/data/tools/sampleboot/tool.yaml?ref=main-sha')) return { encoding: 'base64', content: Buffer.from(text).toString('base64') };
+		if (method === 'GET' && /\/contents\/data\/tools\/(?:sampleboot|mpselector)\/tool\.yaml\?ref=main-sha$/.test(url)) return { encoding: 'base64', content: Buffer.from(text).toString('base64') };
 		if (method === 'GET' && url.endsWith('/git/commits/main-sha')) return { tree: { sha: 'main-tree' } };
 		if (method === 'GET' && url.endsWith('/labels/needs-review')) return { name: 'needs-review' };
 		if (method === 'POST' && url.endsWith('/issues/10/comments')) { comments.push({ id: 1, body: data.body, user: { type: 'Bot' } }); return {}; }
@@ -117,6 +117,29 @@ await conflict.run();
 assert.ok(conflict.calls.some((call) => call.method === 'POST' && call.data?.labels?.includes('needs-review')));
 const imported = fixture({ text: 'name: Launcher\n', issueBody: body({ Result: "Didn't boot" }), compat: { sampleboot: { entries: { player: {} } } } });
 assert.match(await imported.run(), /PR opened/);
+for (const [Launcher, launcherId, firmware, Firmware, row] of [
+	['MP Selector', 'mpselector', '1.4.0.8', '1.4', { versions: '1.0' }],
+	['SampleBoot', 'sampleboot', '1.3.0.12, 1.4.0.8', '1.3', { versions: '1.0' }],
+	['SampleBoot', 'sampleboot', '1.3.0.12, 1.4.0.8', '1.4', { versions_1_4: '1.0' }]
+]) {
+	for (const Result of ['Booted', "Didn't boot"]) {
+		const state = fixture({
+			text: `name: Launcher\nfirmware: ${firmware}\n`, issueBody: body({ Launcher, Firmware, Result }),
+			compat: { [launcherId]: { entries: { player: row } } }
+		});
+		assert.match(await state.run(), Result === 'Booted' ? /already recorded/ : /conflicts/);
+		assert.equal(state.comments.length, 1, 'imported results receive a reply');
+		assert.equal(state.calls.some((call) => call.data?.labels?.includes('needs-review')), Result === "Didn't boot");
+		assert.ok(!state.calls.some((call) => call.method !== 'GET' && /\/(?:git|pulls)(?:\/|$)/.test(call.url)), 'imported results do not change YAML or open a PR');
+	}
+}
+for (const versions_1_4 of [undefined, '', '-', 'Not yet']) {
+	const state = fixture({
+		text: 'name: Launcher\nfirmware: 1.3.0.12, 1.4.0.8\n', issueBody: body({ Result: "Didn't boot" }),
+		compat: { sampleboot: { entries: { player: { versions: '1.0', versions_1_4 } } } }
+	});
+	assert.match(await state.run(), /PR opened/, 'unknown 1.4 evidence and a successful 1.3 boot do not conflict');
+}
 const longReport = fixture({ issueBody: body({ Notes: '#'.repeat(60000) }) });
 await longReport.run();
 assert.ok(longReport.calls.find((call) => call.method === 'POST' && call.url.endsWith('/pulls')).data.body.length < 10000);
