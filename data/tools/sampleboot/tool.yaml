@@ -77,7 +77,6 @@ compatible_firmware:
   # Boot report #285: "Booted"; ArpeggiGator v0.1.2.1, SampleBoot v1.0.6, firmware 1.3.
   # https://github.com/2wenty2wo/samplemods/issues/285
   arpeggigator: [1.3]
-no_boot:
-  # Boot report #324: "Didn't boot"; SampQOL OS 0.5.2, firmware 1.4, SampleBoot version not supplied.
-  # https://github.com/2wenty2wo/samplemods/issues/324
-  sampqol-os: [1.4]
+  # Confirmed working with SampleBoot on firmware 1.4 (supersedes boot report #324, which had no SampleBoot version).
+  # https://github.com/snarebes/SampQOL-OS/issues/122
+  sampqol-os: [1.3, 1.4]
