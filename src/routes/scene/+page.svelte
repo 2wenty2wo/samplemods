@@ -27,7 +27,6 @@
 	}
 
 	const asOfLabel = $derived(fullDate(scene.as_of));
-	const obsStartLabel = $derived(fullDate(scene.history?.observation_start));
 
 	// —— 1. Honest zero-baseline Catalog Growth SVG geometry ——
 	const growthChart = $derived.by(() => {
@@ -164,50 +163,26 @@
 				<div>
 					<p class="mpc-hero-kicker">MPC SAMPLE SCENE · AS OF {asOfLabel.toUpperCase()}</p>
 					<h1 class="mpc-hero-title">State of the MPC Sample Scene</h1>
-					<p class="mpc-hero-lead">
-						Measured directly from the Sample Mods catalog and {scene.history.snapshots} tracked
-						GitHub snapshots since {obsStartLabel}.
-					</p>
+					<p class="mpc-hero-lead">What the MPC Sample community has built.</p>
 				</div>
 			</div>
 
-			<dl class="scene-kpi-row" aria-label="Headline catalog metrics">
-				<div class="mpc-stat-box scene-kpi">
-					<dt class="scene-kpi-label">Catalog Projects</dt>
-					<dd class="scene-kpi-val stat-amber">{scene.totals.entries}</dd>
-					<dd class="scene-kpi-sub">
-						{#if growthChart}
-							Up from {growthChart.first.cumulative_entries} on {shortDate(growthChart.first.date)}{growthChart.pct !== null ? ` (+${growthChart.pct}%)` : ''}
-						{:else}
-							Growth history not recorded
-						{/if}
-					</dd>
-				</div>
-
-				<div class="mpc-stat-box scene-kpi">
-					<dt class="scene-kpi-label">Tracked Releases</dt>
-					<dd class="scene-kpi-val stat-cyan">{scene.totals.releases}</dd>
-					<dd class="scene-kpi-sub">Deduplicated GitHub tags</dd>
-				</div>
-
-				<div class="mpc-stat-box scene-kpi">
-					<dt class="scene-kpi-label">Makers</dt>
-					<dd class="scene-kpi-val stat-white">
-						<a href="{base}/makers/">{scene.totals.makers}</a>
-					</dd>
-					<dd class="scene-kpi-sub">
-						{scene.totals.repositories} repos · {scene.totals.entry_relationships} ecosystem links
-					</dd>
-				</div>
-
-				<div class="mpc-stat-box scene-kpi">
-					<dt class="scene-kpi-label">Media Captured</dt>
-					<dd class="scene-kpi-val stat-green">{scene.media.screenshot_files}</dd>
-					<dd class="scene-kpi-sub">
-						Screenshots across {scene.media.entries_with_screenshots} projects
-					</dd>
-				</div>
-			</dl>
+			<p class="scene-stats" aria-label="Scene highlights">
+				<span class="scene-stat" style="--accent: var(--mpc-btn-orange)">
+					<strong class="scene-stat-num">{scene.totals.entries}</strong>
+					<span class="scene-stat-word">projects</span>
+				</span>
+				<span class="scene-stat-sep" aria-hidden="true">/</span>
+				<span class="scene-stat" style="--accent: var(--mpc-btn-blue-light)">
+					<strong class="scene-stat-num">{scene.totals.releases}</strong>
+					<span class="scene-stat-word">releases</span>
+				</span>
+				<span class="scene-stat-sep" aria-hidden="true">/</span>
+				<a class="scene-stat scene-stat-link" href="{base}/makers/" style="--accent: var(--mpc-btn-orange)">
+					<strong class="scene-stat-num">{scene.totals.makers}</strong>
+					<span class="scene-stat-word">makers →</span>
+				</a>
+			</p>
 		</div>
 	</div>
 </section>
@@ -599,7 +574,7 @@
 		display: grid;
 		gap: 1.05rem;
 		position: relative;
-		padding-right: 320px;
+		padding-right: 365px;
 	}
 
 	/* Same hero style as about/submit: hand breaks out of the top, body runs under the box bottom. */
@@ -611,7 +586,7 @@
 	.scene-rays {
 		position: absolute;
 		inset: 0;
-		background: repeating-conic-gradient(from 0deg at calc(100% - 160px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
+		background: repeating-conic-gradient(from 0deg at calc(100% - 175px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
 		border-radius: 7px;
 		z-index: 1;
 		pointer-events: none;
@@ -621,25 +596,25 @@
 		position: absolute;
 		z-index: 1;
 		right: 10px;
-		top: -40px;
+		top: -42px;
 		bottom: 0;
-		width: 310px;
+		width: 360px;
 		overflow: hidden;
 		pointer-events: none;
 	}
 
 	.scene-mascot-img {
 		position: absolute;
-		right: 20px;
+		right: 14px;
 		top: 0;
-		height: 330px;
+		height: 368px;
 		width: auto;
 		max-width: none;
 		filter: drop-shadow(10px 10px 0 #090a0d);
 	}
 
 	@media (max-width: 900px) {
-		/* Narrow: keep the KPI grid full width; the mascot sits beside the intro text only. */
+		/* Narrow: keep the stats full width; the mascot sits beside the intro text only. */
 		.scene-screen {
 			padding-right: 1rem;
 		}
@@ -647,6 +622,7 @@
 		.scene-screen .mpc-hero-top {
 			padding-right: 130px;
 			min-height: 140px;
+			align-items: center;
 		}
 
 		.scene-rays {
@@ -676,38 +652,53 @@
 		}
 	}
 
-	.scene-kpi-row {
+	.scene-stats {
 		margin: 0;
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 0.65rem;
+		padding-top: 0.55rem;
+		border-top: 1px solid rgb(255 255 255 / 0.12);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.45rem 0.85rem;
+		line-height: 1.1;
 	}
 
-	.scene-kpi {
-		padding: 0.65rem 0.85rem;
-		min-width: 0;
-	}
-
-	.scene-kpi-val {
-		margin-top: 0.12rem;
-		font-size: 1.65rem;
-		line-height: 1.15;
-	}
-
-	.scene-kpi-val a {
+	.scene-stat {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.35rem;
+		color: inherit;
 		text-decoration: none;
 	}
 
-	.scene-kpi-val a:hover {
+	.scene-stat-link:hover .scene-stat-word,
+	.scene-stat-link:focus-visible .scene-stat-word {
+		color: var(--mpc-screen-white);
 		text-decoration: underline;
+		text-underline-offset: 0.16em;
 	}
 
-	.scene-kpi-sub {
-		margin: 0.12rem 0 0;
+	.scene-stat-num {
+		font-family: var(--font-screen);
+		font-size: 2.05rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+		color: var(--accent);
+	}
+
+	.scene-stat-word {
 		font-family: var(--font-sans);
-		font-size: 0.74rem;
-		font-weight: 400;
-		color: #9ba3b4;
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: #d6dce8;
+	}
+
+	.scene-stat-sep {
+		color: #4b5263;
+		font-family: var(--font-screen);
+		font-size: 1.15rem;
+		user-select: none;
 	}
 
 	/* —— Main Dashboard Panels (Hybrid MPC Chassis) —— */
@@ -1064,15 +1055,26 @@
 		.scene-grid {
 			grid-template-columns: 1fr;
 		}
-
-		.scene-kpi-row {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
 	}
 
 	@media (max-width: 640px) {
-		.scene-kpi-val {
-			font-size: 1.32rem;
+		.scene-stats {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.65rem;
+		}
+
+		.scene-stat {
+			display: grid;
+			gap: 0.12rem;
+		}
+
+		.scene-stat-sep {
+			display: none;
+		}
+
+		.scene-stat-num {
+			font-size: 1.7rem;
 		}
 
 		.scene-panel {
