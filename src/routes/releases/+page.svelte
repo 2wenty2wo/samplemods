@@ -87,7 +87,11 @@
 		<div class="hero-crumb">
 			<a href="{base}/">← All projects</a>
 		</div>
-		<div class="mpc-hero-screen">
+		<div class="mpc-hero-screen release-screen">
+			<div class="release-rays" aria-hidden="true"></div>
+			<div class="release-mascot-slot" aria-hidden="true">
+				<img class="release-mascot-img" src="{base}/mascots/release.svg" alt="" width="1489" height="980" />
+			</div>
 			<p class="mpc-hero-kicker">RELEASE FEED</p>
 			<h1 class="mpc-hero-title">Latest Releases</h1>
 			<p class="mpc-hero-lead">
@@ -153,6 +157,94 @@
 </div>
 
 <style>
+	/* Same hero style as submit/404: rays from the mascot, record breaking out of the top. */
+	.release-screen {
+		position: relative;
+		padding-right: 450px;
+	}
+
+	.release-screen > :not(.release-rays, .release-mascot-slot) {
+		position: relative;
+		z-index: 2;
+	}
+
+	.release-rays {
+		position: absolute;
+		inset: 0;
+		background: repeating-conic-gradient(from 0deg at calc(100% - 225px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
+		border-radius: 7px;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.release-mascot-slot {
+		position: absolute;
+		z-index: 1;
+		right: 10px;
+		top: -22px;
+		bottom: 0;
+		width: 450px;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.release-mascot-img {
+		position: absolute;
+		right: 14px;
+		top: 0;
+		height: 285px;
+		width: auto;
+		max-width: none;
+		filter: drop-shadow(1.5px 0 0 #f6f4f0) drop-shadow(-1.5px 0 0 #f6f4f0) drop-shadow(0 1.5px 0 #f6f4f0)
+			drop-shadow(0 -1.5px 0 #f6f4f0) drop-shadow(10px 10px 0 #090a0d);
+	}
+
+	/* Narrower: the box gets taller, so sit him inside it, vertically centred. */
+	@media (max-width: 900px) {
+		.release-screen {
+			padding-right: 230px;
+		}
+
+		.release-rays {
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 113px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+		}
+
+		.release-mascot-slot {
+			right: 8px;
+			top: 0;
+			width: 210px;
+			overflow: visible;
+		}
+
+		.release-mascot-img {
+			right: 0;
+			top: 50%;
+			transform: translateY(-50%);
+			height: auto;
+			width: 210px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.release-screen {
+			padding-right: 160px;
+		}
+
+		.release-rays {
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 83px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+		}
+
+		.release-mascot-slot {
+			width: 150px;
+		}
+
+		.release-mascot-img {
+			width: 150px;
+			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
+				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
+		}
+	}
+
 	.page-rss {
 		margin: 0.75rem 0 0;
 		font-family: var(--font-mono);
