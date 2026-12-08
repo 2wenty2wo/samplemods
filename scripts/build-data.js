@@ -134,6 +134,32 @@ export function pluginFirmwareError({ section, record, file }) {
 	return null;
 }
 
+/** Validate per-project boot reports and normalize unquoted YAML firmware numbers for consumers. */
+export function normalizeCompatibleFirmware({ id, record, file }, ids) {
+	const normalized = {};
+	for (const field of ['compatible_firmware', 'no_boot']) {
+		const reports = record[field];
+		if (reports === undefined) continue;
+		if (!reports || typeof reports !== 'object' || Array.isArray(reports)) {
+			throw new Error(`${file}: ${field} must map entry ids to firmware lines`);
+		}
+		normalized[field] = {};
+		for (const [target, lines] of Object.entries(reports)) {
+			if (!ids.has(target) || target === id) {
+				throw new Error(`${file}: ${field} ${target === id ? 'cannot reference itself' : `unknown entry id "${target}"`}`);
+			}
+			if (!Array.isArray(record.compatible) || !record.compatible.includes(target)) {
+				throw new Error(`${file}: ${field} entry id "${target}" must be listed in compatible`);
+			}
+			if (!Array.isArray(lines) || !lines.length || lines.some((line) => !['1.3', '1.4', 1.3, 1.4].includes(line))) {
+				throw new Error(`${file}: ${field}.${target} must list firmware lines 1.3 or 1.4`);
+			}
+			normalized[field][target] = [...new Set(lines.map(String))];
+		}
+	}
+	return normalized;
+}
+
 /**
  * Generate 200px-wide WebP thumbnails (first frame for GIFs) into `<targetMediaDir>/<id>/thumbs/<name>.webp`.
  * Warns and skips individual images that fail rather than failing the build.
@@ -167,9 +193,11 @@ export async function buildScreenshotThumbs(media, dir, id, targetMediaDir, { wa
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const entries = readEntries();
+const entryIds = new Set(entries.map(({ id }) => id));
 for (const entry of entries) {
 	const error = pluginFirmwareError(entry);
 	if (error) throw new Error(error);
+	Object.assign(entry.record, normalizeCompatibleFirmware(entry, entryIds));
 }
 const entryNames = new Map(entries.map(({ id, record }) => [id, record.name]));
 const compatFile = readCompat(path.join(root, 'data')) ?? {};

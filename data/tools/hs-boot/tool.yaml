@@ -39,3 +39,22 @@ compatible:
 compatible_versions:
   # Upstream release notes and readme.txt, see https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.1.0
   sxl: alpha.0.1.0
+compatible_firmware:
+  # "This kit is for firmware 1.3.0 (1.3.0.12) only." Existing D.S.B/HS Boot pair; single-firmware project.
+  # https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit#readme
+  henryskillz-mod-kit: [1.3]
+  # Melodee installation: "This is autorun/os/melodee on 1.3 and os/melodee on 1.4."
+  # https://github.com/Holla-Back-Entertainment/hs-boot-loader/blob/main/docs/COMMUNITY-OS.md#melodee-and-mpc-sxl
+  # Maker installation layouts, not a separate hardware boot report.
+  melodee-sample: [1.3, 1.4]
+  # "For Akai MPC Sample stock firmware 1.3.0.12." Exit returns to the boot menu "as it does for D.S.B."
+  # https://github.com/AlekseyMalykh/am-mod/releases/tag/r30d-beta3
+  # D.S.B Boot is the former name of the existing HS Boot catalog entry.
+  am-mod: [1.3]
+  # "for the Akai MPC Sample on stock firmware 1.3.0.12, booting from HS Boot by Henry Skillz."
+  # https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.10.1
+  fm-step: [1.3]
+  # readme.txt: "choose HS Boot or Sample Boot"; "SXL supports stock firmware 1.3.0.12, 1.4.0.7 and 1.4.0.8."
+  # https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.1.0
+  # Maker-supported installer choices; hardware acceptance testing remains pending.
+  sxl: [1.3, 1.4]
