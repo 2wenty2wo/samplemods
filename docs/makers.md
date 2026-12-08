@@ -15,7 +15,7 @@ links:
 ```
 
 Every field is optional. The other supported link keys are `discord`, `youtube`,
-`reddit`, `instagram`, and `bandcamp`. Links must be public HTTP(S) URLs without
+`reddit`, `x`, `instagram`, and `bandcamp`. Links must be public HTTP(S) URLs without
 embedded credentials. The ID must match a maker already named in the catalog.
 No profile metadata should be invented.
 

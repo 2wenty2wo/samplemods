@@ -3,6 +3,7 @@
 	import DiscordLogo from '$lib/DiscordLogo.svelte';
 	import YoutubeLogo from '$lib/YoutubeLogo.svelte';
 	import RedditLogo from '$lib/RedditLogo.svelte';
+	import XLogo from '$lib/XLogo.svelte';
 	import InstagramLogo from '$lib/InstagramLogo.svelte';
 	import BandcampLogo from '$lib/BandcampLogo.svelte';
 	import Globe from '$lib/Globe.svelte';
@@ -16,6 +17,7 @@
 		discord: [DiscordLogo, 'Discord'],
 		youtube: [YoutubeLogo, 'YouTube'],
 		reddit: [RedditLogo, 'Reddit'],
+		x: [XLogo, 'X'],
 		instagram: [InstagramLogo, 'Instagram'],
 		bandcamp: [BandcampLogo, 'Bandcamp']
 	};
