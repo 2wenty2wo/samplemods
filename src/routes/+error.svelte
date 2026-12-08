@@ -123,7 +123,7 @@
 		position: absolute;
 		right: 12px;
 		top: 0;
-		height: 300px;
+		height: 260px;
 		width: auto;
 		max-width: none;
 		filter: drop-shadow(10px 10px 0 #090a0d);
@@ -155,7 +155,7 @@
 			right: 0;
 			top: 50%;
 			transform: translateY(-50%);
-			height: 140px;
+			height: 97px;
 			filter: drop-shadow(5px 5px 0 #090a0d);
 		}
 	}

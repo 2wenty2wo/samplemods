@@ -317,7 +317,7 @@ audience: [musician]
 		position: absolute;
 		right: 10px;
 		top: 0;
-		height: 290px;
+		height: 310px;
 		width: auto;
 		max-width: none;
 		filter: drop-shadow(10px 10px 0 #090a0d);
@@ -351,19 +351,19 @@ audience: [musician]
 
 	@media (max-width: 640px) {
 		.submit-screen {
-			padding-right: 150px;
+			padding-right: 162px;
 		}
 
 		.submit-rays {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 78px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 84px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
 		}
 
 		.submit-mascot-slot {
-			width: 140px;
+			width: 152px;
 		}
 
 		.submit-mascot-img {
-			width: 140px;
+			width: 152px;
 			filter: drop-shadow(5px 5px 0 #090a0d);
 		}
 	}
