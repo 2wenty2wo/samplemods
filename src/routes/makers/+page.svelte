@@ -22,7 +22,6 @@
 		{ value: 'name', label: 'Name', lit: 'var(--mpc-screen-yellow)' }
 	];
 
-	const totalProjects = $derived(data.makers.reduce((sum, maker) => sum + maker.entry_count, 0));
 
 	/** @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} a
 	 *  @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} b */
@@ -59,7 +58,11 @@
 		<div class="hero-crumb">
 			<a href="{base}/">← All projects</a>
 		</div>
-		<div class="mpc-hero-screen">
+		<div class="mpc-hero-screen makers-screen">
+			<div class="makers-rays" aria-hidden="true"></div>
+			<div class="makers-mascot-slot" aria-hidden="true">
+				<img class="makers-mascot-img" src="{base}/mascots/crown.svg" alt="" width="1089" height="1264" />
+			</div>
 			<div class="mpc-hero-top">
 				<div class="hero-copy">
 					<p class="mpc-hero-kicker">MPC SAMPLE COMMUNITY</p>
@@ -68,16 +71,6 @@
 						The people and teams behind the catalog.
 					</p>
 				</div>
-				<dl class="mpc-hero-stats makers-stats" aria-label="Maker directory statistics">
-					<div class="mpc-stat-box">
-						<dt>MAKERS</dt>
-						<dd class="stat-amber">{data.makers.length}</dd>
-					</div>
-					<div class="mpc-stat-box">
-						<dt>PROJECTS</dt>
-						<dd class="stat-white">{totalProjects}</dd>
-					</div>
-				</dl>
 			</div>
 		</div>
 	</div>
@@ -183,6 +176,93 @@
 </div>
 
 <style>
+	/* Same hero style as about/submit: crown breaks out of the top, body runs under the box bottom. */
+	.makers-screen {
+		position: relative;
+		padding-right: 290px;
+	}
+
+	.makers-screen > :not(.makers-rays, .makers-mascot-slot) {
+		position: relative;
+		z-index: 2;
+	}
+
+	.makers-rays {
+		position: absolute;
+		inset: 0;
+		background: repeating-conic-gradient(from 0deg at calc(100% - 145px) 100%, #000 0deg 8deg, #17191f 8deg 16deg);
+		border-radius: 7px;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.makers-mascot-slot {
+		position: absolute;
+		z-index: 1;
+		right: 10px;
+		top: -40px;
+		bottom: 0;
+		width: 270px;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.makers-mascot-img {
+		position: absolute;
+		right: 22px;
+		top: 0;
+		height: 270px;
+		width: auto;
+		max-width: none;
+		filter: drop-shadow(1.5px 0 0 #f6f4f0) drop-shadow(-1.5px 0 0 #f6f4f0) drop-shadow(0 1.5px 0 #f6f4f0)
+			drop-shadow(0 -1.5px 0 #f6f4f0) drop-shadow(10px 10px 0 #090a0d);
+	}
+
+	/* Narrower: fit him inside the box, centred. */
+	@media (max-width: 900px) {
+		.makers-screen {
+			padding-right: 175px;
+		}
+
+		.makers-rays {
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 83px) 50%, #000 0deg 8deg, #17191f 8deg 16deg);
+		}
+
+		.makers-mascot-slot {
+			right: 8px;
+			top: 10px;
+			bottom: 10px;
+			width: 150px;
+			overflow: visible;
+		}
+
+		.makers-mascot-img {
+			position: static;
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.makers-screen {
+			padding-right: 135px;
+		}
+
+		.makers-rays {
+			background-image: repeating-conic-gradient(from 0deg at calc(100% - 68px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+		}
+
+		.makers-mascot-slot {
+			width: 120px;
+		}
+
+		.makers-mascot-img {
+			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
+				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
+		}
+	}
+
 	.hero-copy {
 		max-width: 58ch;
 	}
@@ -469,10 +549,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.makers-stats {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
 		.search-wrap {
 			max-width: none;
 		}
