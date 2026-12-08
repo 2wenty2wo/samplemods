@@ -8,11 +8,8 @@ body:
       value: >-
         **Bugs or support for a mod?** Go to that mod's own repo or the comments on its Sample Mods page, not here.
 
-        Know GitHub? Add the project id under `compatible:` in the launcher's file and open a PR:
-        [SampleBoot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/sampleboot/tool.yaml),
-        [MP Selector](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/mpselector/tool.yaml),
-        [HS Boot](https://github.com/2wenty2wo/samplemods/edit/main/data/tools/hs-boot/tool.yaml).
-        Otherwise, fill in this report.
+        Fill in this report and a bot opens the PR for you. Shaun reviews it before the site changes.
+        Conflicting reports need a maintainer's review; results already recorded need no PR.
   - type: input
     id: entry
     attributes:
@@ -35,6 +32,7 @@ body:
     id: firmware
     attributes:
       label: Firmware
+      description: A PR needs firmware 1.3 or 1.4. Choose Not sure if you need help finding it.
       options:
         - "1.3"
         - "1.4"

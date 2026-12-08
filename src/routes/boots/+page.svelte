@@ -112,7 +112,7 @@
 		state={cell?.states[line] ?? 'none'}
 		firmware={chip ? line : undefined}
 		title={cell?.titles[line] ?? `Not listed on ${line}`}
-		reportUrl={githubBootReportIssueUrl(absoluteUrl(row.path, base), col.name, line)}
+		reportUrl={githubBootReportIssueUrl(absoluteUrl(row.path, base), col.name, line, row.name)}
 	/>
 {/snippet}
 

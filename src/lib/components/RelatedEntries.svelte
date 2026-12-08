@@ -338,7 +338,7 @@
 									{#if isBootsRow}
 										<span class="fw-chips">
 											{#each Object.entries(bootStates) as [line, state] (line)}
-												<BootFirmwareStatus {state} firmware={line} reportUrl={githubBootReportIssueUrl(entryUrl, rel.name, line)} />
+												<BootFirmwareStatus {state} firmware={line} reportUrl={githubBootReportIssueUrl(entryUrl, rel.name, line, mod.name)} />
 											{/each}
 										</span>
 									{/if}

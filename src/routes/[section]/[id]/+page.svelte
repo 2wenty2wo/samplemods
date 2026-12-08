@@ -51,7 +51,7 @@
 	);
 	const reportProblemUrl = $derived(githubChangeEntryIssueUrl(detailUrl));
 	const bootReportUrl = $derived(
-		bootReportEligible(mod) ? githubBootReportIssueUrl(detailUrl) : ''
+		bootReportEligible(mod) ? githubBootReportIssueUrl(detailUrl, '', '', mod.name) : ''
 	);
 
 	const runsOnText = $derived(
