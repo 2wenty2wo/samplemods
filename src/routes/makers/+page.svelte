@@ -22,7 +22,6 @@
 		{ value: 'name', label: 'Name', lit: 'var(--mpc-screen-yellow)' }
 	];
 
-	const totalProjects = $derived(data.makers.reduce((sum, maker) => sum + maker.entry_count, 0));
 
 	/** @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} a
 	 *  @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} b */
@@ -72,16 +71,6 @@
 						The people and teams behind the catalog.
 					</p>
 				</div>
-				<dl class="mpc-hero-stats makers-stats" aria-label="Maker directory statistics">
-					<div class="mpc-stat-box">
-						<dt>MAKERS</dt>
-						<dd class="stat-amber">{data.makers.length}</dd>
-					</div>
-					<div class="mpc-stat-box">
-						<dt>PROJECTS</dt>
-						<dd class="stat-white">{totalProjects}</dd>
-					</div>
-				</dl>
 			</div>
 		</div>
 	</div>
@@ -229,7 +218,7 @@
 			drop-shadow(0 -1.5px 0 #f6f4f0) drop-shadow(10px 10px 0 #090a0d);
 	}
 
-	/* Narrower: the box height varies as the stats wrap, so fit him inside it, centred. */
+	/* Narrower: fit him inside the box, centred. */
 	@media (max-width: 900px) {
 		.makers-screen {
 			padding-right: 175px;
@@ -273,6 +262,7 @@
 				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
 		}
 	}
+
 	.hero-copy {
 		max-width: 58ch;
 	}
@@ -559,10 +549,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.makers-stats {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
 		.search-wrap {
 			max-width: none;
 		}
