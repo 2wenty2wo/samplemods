@@ -121,7 +121,7 @@
 <section class="mpc-hero-band boots-hero-band" aria-label="Launcher compatibility overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← All projects</a>
+			<a href="{base}/">← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen boots-hero-screen">
 			<div class="boots-accent-stripe" aria-hidden="true"></div>
