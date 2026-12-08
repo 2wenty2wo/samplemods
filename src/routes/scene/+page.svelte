@@ -640,19 +640,30 @@
 	}
 
 	@media (max-width: 900px) {
+		/* Narrow: keep the KPI grid full width; the mascot sits beside the intro text only. */
 		.scene-screen {
-			padding-right: 145px;
+			padding-right: 1rem;
+		}
+
+		.scene-screen .mpc-hero-top {
+			padding-right: 130px;
+			min-height: 140px;
 		}
 
 		.scene-rays {
-			background-image: repeating-conic-gradient(from 0deg at calc(100% - 73px) 50%, #000 0deg 9deg, #17191f 9deg 18deg);
+			background-image: repeating-conic-gradient(
+				from 0deg at calc(100% - 72px) calc(1rem + 70px),
+				#000 0deg 9deg,
+				#17191f 9deg 18deg
+			);
 		}
 
-		/* Narrow: the box gets taller, so sit him inside it, vertically centred. */
 		.scene-mascot-slot {
-			right: 8px;
-			top: 0;
-			width: 130px;
+			right: 12px;
+			top: 1rem;
+			bottom: auto;
+			height: 140px;
+			width: 120px;
 			overflow: visible;
 		}
 
@@ -661,7 +672,7 @@
 			top: 50%;
 			transform: translateY(-50%);
 			height: auto;
-			width: 130px;
+			width: 120px;
 			filter: drop-shadow(1px 0 0 #f6f4f0) drop-shadow(-1px 0 0 #f6f4f0) drop-shadow(0 1px 0 #f6f4f0)
 				drop-shadow(0 -1px 0 #f6f4f0) drop-shadow(5px 5px 0 #090a0d);
 		}
