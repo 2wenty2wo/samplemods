@@ -161,7 +161,7 @@
 			</div>
 			<div class="mpc-hero-top">
 				<div>
-					<p class="mpc-hero-kicker">MPC SAMPLE SCENE · AS OF {asOfLabel.toUpperCase()}</p>
+					<p class="mpc-hero-kicker"><span class="scene-kicker-name">MPC SAMPLE SCENE ·</span> AS OF {asOfLabel.toUpperCase()}</p>
 					<h1 class="mpc-hero-title">State of the MPC Sample Scene</h1>
 					<p class="mpc-hero-lead">What the MPC Sample community has built.</p>
 				</div>
@@ -1056,6 +1056,15 @@
 	}
 
 	@media (max-width: 640px) {
+		/* Phones: date only, so the kicker stays on one line. */
+		.scene-kicker-name {
+			display: none;
+		}
+
+		.scene-screen .mpc-hero-kicker {
+			white-space: nowrap;
+		}
+
 		.scene-stats {
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
