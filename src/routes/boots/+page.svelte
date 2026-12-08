@@ -341,10 +341,6 @@
 		max-width: none;
 		display: block;
 		filter:
-			drop-shadow(1.5px 0 0 #f6f4f0)
-			drop-shadow(-1.5px 0 0 #f6f4f0)
-			drop-shadow(0 1.5px 0 #f6f4f0)
-			drop-shadow(0 -1.5px 0 #f6f4f0)
 			drop-shadow(8px 8px 0 #090a0d);
 	}
 
@@ -445,10 +441,6 @@
 			top: 0;
 			height: 68px;
 			filter:
-				drop-shadow(1px 0 0 #f6f4f0)
-				drop-shadow(-1px 0 0 #f6f4f0)
-				drop-shadow(0 1px 0 #f6f4f0)
-				drop-shadow(0 -1px 0 #f6f4f0)
 				drop-shadow(4px 4px 0 #090a0d);
 		}
 
