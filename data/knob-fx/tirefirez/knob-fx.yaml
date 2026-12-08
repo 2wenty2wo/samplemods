@@ -1,0 +1,17 @@
+name: Tire Firez
+description: >-
+  Delay-line pitch shifter with Nightmare modes (clean, swarm, glitch, sub rumble), Smolder feedback and Stink lo-fi. Runs as a Knob FX on the MPC Sample, with Shift, Night and Mix on the knobs and Smolder, Stink and Level on Shift.
+repo: GreasyCratez/TireFirez
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - pitch
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
