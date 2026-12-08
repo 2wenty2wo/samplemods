@@ -72,16 +72,17 @@
 	afterNavigate(async () => {
 		if (typeof window === 'undefined') return;
 		const params = new URLSearchParams(window.location.search);
+		// Link navigation (e.g. footer section links) swaps the grid without animating:
+		// auto-animate holds the old scroll position, which would beat SvelteKit's scroll-to-top.
+		gridAnim?.disable();
 		cardLayout = params.get('cards') === 'stack' ? 'stack' : 'row';
 		section = sectionFromParam(params.get('section'));
 		firmware = firmwareFromParam(params.get('fw'));
 		query = params.get('q') ?? '';
-		if (!ready) {
-			await tick();
-			ready = true;
-			if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-				gridAnim?.enable();
-			}
+		await tick();
+		ready = true;
+		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			gridAnim?.enable();
 		}
 	});
 

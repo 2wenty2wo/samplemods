@@ -37,10 +37,9 @@
 	 *   },
 	 *   compact?: boolean,
 	 *   showVersion?: boolean,
-	 *   showPrerelease?: boolean,
-	 *   hrefHash?: string
+	 *   showPrerelease?: boolean
 	 * }} */
-	let { rel, compact = false, showVersion = true, showPrerelease = true, hrefHash = '#releases' } = $props();
+	let { rel, compact = false, showVersion = true, showPrerelease = true } = $props();
 
 	const thumbSrc = $derived(assetUrl(rel.thumb?.src));
 	const glow = $derived(sectionGlow(rel.section));
@@ -90,10 +89,10 @@
 
 {#if compact}
 	<article class="release-row is-compact" class:no-version={!showVersion} style="--pad-glow: {glow}">
-		<!-- The whole row is one link to the entry page (or its #releases section). -->
+		<!-- The whole row is one link to the entry page. -->
 		<a
 			class="compact-grid"
-			href="{base}{rel.entryPath}{hrefHash}"
+			href="{base}{rel.entryPath}"
 			aria-labelledby="rel-name-{rel.key} rel-section-{rel.key}"
 		>
 			<div class="release-thumb-link compact-thumb">
