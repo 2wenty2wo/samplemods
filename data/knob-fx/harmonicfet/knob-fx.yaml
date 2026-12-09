@@ -1,0 +1,15 @@
+name: HarmonicFet for MPC
+description: >-
+  Dual harmonic generator: an even (2nd) and an odd (3rd) harmonic circuit blended under the dry
+  signal, with a circuit-bent page.
+repo: GreasyCratez/HarmonicFet
+author: GreasyCratez
+website: https://greasy.wtf/cratez
+runs_on:
+  - device
+install: sd-card
+firmware: 1.4.0+
+audience:
+  - musician
+price: free
+source: open
