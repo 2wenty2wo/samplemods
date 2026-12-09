@@ -1,0 +1,10 @@
+name: Pixel Pop
+description: MPC Glitch2 FX.
+repo: Echoscape/PixelPop
+author: Echoscape
+runs_on:
+  - device
+install: sd-card
+firmware: 1.4.0+
+audience:
+  - musician
