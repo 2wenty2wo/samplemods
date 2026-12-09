@@ -5,6 +5,7 @@ author: vesahc
 runs_on:
   - desktop
 install: none
+firmware_ignore: ["1.3.0.12", "1.4.0.8"] # README uses these only as example card firmware in CLI output, not support claims
 audience:
   - musician
 price: free
