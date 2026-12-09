@@ -8,7 +8,6 @@ House rules for AI agents working on samplemods.com, a community catalog of MPC 
 - Branch from `origin/main`. Don't push to `main`.
 - PRs open as **ready**, not draft. The Codex review bot skips drafts.
 - Run `gh pr view <n> --json state` right before you push to an existing PR branch. If it's already merged, open a new PR from `origin/main`.
-- After fixing Codex review comments, comment `@codex review` on the PR. It doesn't re-review new pushes by itself.
 - Codex's 👍 is not permission to merge. A maintainer merges.
 - Don't commit preview or QA screenshots, `artifacts/` or `.screenshots/`. Catalog screenshots under `data/` are the exception.
 
@@ -58,12 +57,6 @@ Compatibility must stay a one-line YAML edit that a stranger can make in GitHub'
 ## Tests
 
 Tests use fixtures and invariants. Never assert live catalog facts like entry counts, a named entry's version, or link totals. A community PR or a scheduled refresh would break them.
-
-## Automation
-
-Keep it boring. Automate only high-volume pain. No bots that parse prose and no review churn. Prefer an issue a maintainer can act on over a bot that edits files. Bot PRs from the star list get fixed on their own `auto/add-*` branch.
-
-Discovery sources are read from GitHub secrets. Never name those sites or domains anywhere: code, comments, tests, logs, issues, commits, branch names or PRs.
 
 ## Site copy and design
 
