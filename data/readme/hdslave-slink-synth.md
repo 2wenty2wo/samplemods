@@ -2,12 +2,12 @@
 
 > **Work in progress.**
 
-**A 303-style acid bass synthesizer driven by a tick-accurate port of Ornament & Crime's TB-3PO generative sequencer, for the Akai MPC Sample, hdslaveOS-SP16 on SP-16, and macOS and Windows as CLAP and VST3.**
+**A 303-style acid bass synthesizer driven by a tick-accurate port of Ornament & Crime's TB-3PO generative sequencer, for the Akai MPC Sample, DriftOS on SP-16, and macOS and Windows as CLAP and VST3.**
 
 <table>
   <tr>
     <th width="26%">MPC Sample</th>
-    <th width="26%">SP-16 · hdslaveOS-SP16</th>
+    <th width="26%">SP-16 · DriftOS</th>
     <th width="48%">macOS and Windows · CLAP and VST3</th>
   </tr>
   <tr>
@@ -17,7 +17,7 @@
   </tr>
 </table>
 
-[Annotated control guides](#annotated-interface) · [See all six SP-16 pages](docs/screen.md#thorn-crown-on-hdslaveos-sp16) · [Watch the SP-16 panel in motion](docs/slink-sp16.webp) · [See the silver MPC panel](docs/screen.md#silver-panel-on-mpc) · [View Blacklight Transfer](docs/slink-mpc-blacklight.png)
+[Annotated control guides](#annotated-interface) · [See all six SP-16 pages](docs/screen.md#thorn-crown-on-driftos) · [Watch the SP-16 panel in motion](docs/slink-sp16.webp) · [See the silver MPC panel](docs/screen.md#silver-panel-on-mpc) · [View Blacklight Transfer](docs/slink-mpc-blacklight.png)
 
 ## Donate
 
@@ -32,11 +32,11 @@ You may use these plug-ins to make, perform, record and sell music, including pa
 | Platform | Packaged build |
 | --- | --- |
 | MPC Sample with hdslaveOS or Melodee | [Slink 0.9.25 for MPC Sample](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-MPC-Sample.zip) |
-| SP-16 with hdslaveOS-SP16 | [Slink 0.9.25 for hdslaveOS-SP16](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip) |
+| SP-16 with DriftOS | [Slink 0.9.26 for DriftOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.26/Slink-0.9.26-SP-16.zip) |
 | macOS, Apple Silicon and Intel | [Slink 0.9.25 for macOS, CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-macOS-universal.zip) |
 | Windows x64 | [Slink 0.9.25 for Windows, CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-Windows-x64.zip) |
 
-Release notes: [0.9.25 for MPC Sample, SP-16, macOS and Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.25) · SHA-256 checksums: [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/SHA256SUMS.txt)
+Release notes: [SP-16 0.9.26](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.26) · [0.9.25 for MPC Sample, SP-16, macOS and Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.25) · SHA-256 checksums: [SP-16 0.9.26](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.26/SHA256SUMS.txt) · [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/SHA256SUMS.txt)
 
 Slink 0.9.21 saves edited notes, gates, accents and slides with each seed on every edition. Dial to a fresh seed or press Regen for its generated pattern. Revisit a seed to hear your edits again, including after reopening the project.
 
@@ -238,7 +238,7 @@ is), held until the next note. A − / + on the MPC therefore turned the pads in
 Mode: Notes is untouched: the keyboard below, chromatic, every note at its own pitch, as in 0.8.2 to the bit. Pads
 A01 – A16 play C2 – D#3; on bank B, pad 1 (52) plays E3, 16 semitones above pad 1 of bank A, and so on up.
 
-On **SP-16** (hdslaveOS-SP16) none of this changes: notes 60 – 75 (up to 91 with a longer pattern) audition the steps,
+On **SP-16** (DriftOS) none of this changes: notes 60 – 75 (up to 91 with a longer pattern) audition the steps,
 other notes transpose, and Mode: Notes is chromatic. The macOS and Windows build (`mac-clap/`) keeps its own engine
 and its keyboard mapping as before: a desktop keyboard has no banks.
 
@@ -361,10 +361,11 @@ envelopes run, then nothing. The voice's sample is compiled into the run's loop 
 nothing until it is hit (then a step's pitch, or a pattern made again once when one waits for its clock).
 
 <a id="freesp16-on-sp-16"></a>
+<a id="hdslaveos-sp16"></a>
 
-## hdslaveOS-SP16
+## DriftOS
 
-**Slink 0.9.25** installs at `Plugins/TB-MPC-3-P-0.clap`. Extract the release ZIP at the root of the USB stick, then open **Track Type → Plugin → Select Plugin → hdslave Slink → Open UI**. The ZIP includes the controls and notices in `PluginDocs/hdslave Slink-docs/`. Older projects retain their saved settings and single-seed edits. Projects that predate the LFO shape controls open with sine waves.
+**Slink 0.9.26** installs at `Plugins/TB-MPC-3-P-0.clap`. Extract the release ZIP at the root of the USB stick, then open **Track Type → Plugin → Select Plugin → hdslave Slink → Open UI**. The ZIP includes the controls and notices in `PluginDocs/hdslave Slink-docs/`. Older projects retain their saved settings and single-seed edits. Projects that predate the LFO shape controls open with sine waves.
 
 **Pattern** opens first. Turn SELECT or tap a numbered header to select a step. The first four bottom encoders edit its pitch, gate, accent and slide. Pitch reads as a note and octave. Press SELECT while stopped in Sequence mode to audition it. Drag a pitch mark or note key vertically to change pitch, or paint across a Gate, Accent or Slide row. The first manual edit locks a random pattern to its displayed seed. Pattern and Perform share each seed’s step edits. A fresh seed starts at its generated pitches. Returning to an edited seed restores its notes, including after a project reload. For a long pattern, tap the large step counter to switch halves.
 
@@ -405,11 +406,33 @@ docker --context colima run --rm --ulimit stack=268435456 -v "$PWD:/work" -w /wo
     sp16-toolchain:gcc11-egl make -j2 sp16-test
 ```
 
-The output is `build/sp16/Slink.clap`. The test loads that binary under Cortex-A9 QEMU and checks 85 audio fingerprints against the SP-16 reference. The hdslaveOS-SP16 Linux preview also exercised the custom page, saved-project recall, pad audio and transport playback. Physical SP-16 playback and real-time load await a unit trial.
+The output is `build/sp16/Slink.clap`. The test loads that binary under Cortex-A9 QEMU and checks 85 audio fingerprints against the SP-16 reference. The DriftOS Linux preview also exercised the custom page, saved-project recall, pad audio and transport playback. Physical SP-16 playback and real-time load await a unit trial.
 
 ### SP-16 performance
 
-Compared with 0.9.21, the current source build takes 999 ARM instructions per 128-frame callback after stopping on an upward TB-3PO slide, down from 11,917 once the envelopes settle. With Twin Peak and both LFOs active, the average fell from 137,999 to 133,152. Typical and dense diode-filter playback rose by 0.10% and 0.24%, respectively. Cortex-A9 QEMU counted 375 callbacks per case at 48 kHz.
+In **0.9.26**, audio DSP, cache layout, and panel rendering were optimized for the SP-16’s i.MX6 Cortex-A9 (32 KiB 4-way 32 B-line L1I and L1D, ARMv7-A VFPv3/NEON) while holding all 85 SP-16 audio fingerprints bit-identical to 0.9.25 and all 1,174 tested panel frames pixel-identical. The stripped binary’s `.text` section dropped from 237,048 B to 186,440 B (−21.4%). Under Cortex-A9 QEMU with a simulated 32 KiB L1I/L1D model (64-frame audio callbacks at 44.1 kHz with L1 flushed between callbacks; 780×285 panel renders over 40 frames):
+
+| Scenario | 0.9.25 insns | 0.9.26 insns | Delta | L1I misses | L1D misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Audio · Stopped | 845 | 690 | −18.3% | 110 → 96 | 79 → 69 |
+| Audio · Typical sequence | 15,361 | 8,953 | −41.7% | 135 → 122 | 89 → 78 |
+| Audio · Dense 303 sequence | 31,337 | 16,120 | −48.6% | 178 → 153 | 94 → 84 |
+| Audio · 18 dB + Drive | 31,079 | 14,958 | −51.9% | 181 → 162 | 95 → 85 |
+| Audio · Twin Peak + Drive | 38,066 | 15,897 | −58.2% | 195 → 166 | 97 → 85 |
+| Audio · Twin Peak + both LFOs | 67,603 | 21,990 | −67.5% | 230 → 198 | 105 → 104 |
+| Audio · Notes MIDI | 38,983 | 20,398 | −47.7% | 220 → 199 | 102 → 95 |
+| UI · Pattern full animation | 234,825 | 207,942 | −11.4% | 7.6 → 7.0 | 7,044 → 7,068 |
+| UI · Pattern compact animation | 1,209,311 | 287,209 | −76.3% | 58.1 → 28.9 | 9,854 → 2,843 |
+| UI · Perform envelope glow | 299,027 | 244,677 | −18.2% | 65.8 → 60.1 | 7,645 → 7,671 |
+| UI · Perform XY drag | 1,612,935 | 498,177 | −69.1% | 769 → 441 | 19,986 → 14,456 |
+| UI · Voice filter drag | 3,005,910 | 719,136 | −76.1% | 1,040 → 496 | 35,821 → 17,453 |
+| UI · LFO pad drag | 757,728 | 425,699 | −43.8% | 181 → 20 | 19,518 → 12,269 |
+| UI · Slide playhead step | 766,149 | 248,397 | −67.6% | 112 → 36 | 17,062 → 7,597 |
+| UI · Clock playhead step | 750,673 | 249,047 | −66.8% | 104 → 35 | 16,315 → 7,696 |
+
+Physical SP-16 callback timing and frame pacing remain unmeasured.
+
+Compared with 0.9.21, 0.9.25 took 999 ARM instructions per 128-frame callback after stopping on an upward TB-3PO slide, down from 11,917 once the envelopes settle. With Twin Peak and both LFOs active, the average fell from 137,999 to 133,152. Typical and dense diode-filter playback rose by 0.10% and 0.24%, respectively. Cortex-A9 QEMU counted 375 callbacks per case at 48 kHz.
 
 On Cortex-A9 QEMU, reading all 128 step controls took about 12,452 ARM instructions in 0.9.21, down from 58,626 in the preceding per-seed preview. Reading the 32 pitches took 1,730 instructions, down from 14,402. The host read all controls 100 times across a project containing 16 edited seeds and received identical values on both builds.
 

@@ -2,15 +2,15 @@
 
 > **Work in progress.**
 
-Ten instruments and one stereo effect for MPC Sample, macOS and Windows. Slink, Reverie, Anvil and Cortex Filter also have editions for the TORAIZ SP-16 running hdslaveOS-SP16 or a compatible freesp16 build.
+Ten instruments and one stereo effect for MPC Sample, macOS and Windows. Slink, Reverie, Anvil and Cortex Filter also have editions for the TORAIZ SP-16 running DriftOS or a compatible freesp16 build.
 
 [Control guides](#annotated-control-guides) · [Synthesizers](#synthesizers) · [Drums & percussion](#drums--percussion) · [Effects](#effects) · [Installation & source](#installation--source) · [Donate](#donate)
 
 | Platform | Downloads and builds |
 | --- | --- |
 | **MPC Sample** | [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-MPC-Sample.zip) · [Reverie 0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.9/Reverie-0.6.9-MPC-Sample.zip) · [All eleven plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.9.zip) or [hdslaveOS with the plug-ins included](https://github.com/hdslave/hdslaveOS/releases/latest) |
-| **SP-16** | [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip) · [Reverie 0.4.4-sp16.25](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.25) · [Anvil 0.11.4](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.4) · [Cortex Filter 0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.9) |
-| **macOS & Windows** | [Build all eleven desktop plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md). Download Slink 0.9.25 for [macOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-macOS-universal.zip) or [Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-Windows-x64.zip) in CLAP and VST3 or [Reverie 0.3.15 in CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.15). |
+| **SP-16** | [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip) · [Reverie 0.4.4-sp16.25](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.25) · [Anvil 0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.5) · [Cortex Filter 0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.9) |
+| **macOS & Windows** | [Build all eleven desktop plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md). Download Slink 0.9.25 for [macOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-macOS-universal.zip) or [Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-Windows-x64.zip) in CLAP and VST3, [Reverie 0.3.16 in CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.16) or [Anvil 0.6.0 in CLAP](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/desktop-v0.6.0). |
 
 ## Annotated control guides
 
@@ -19,14 +19,14 @@ Select a version to see its interface, labeled controls and parameter assignment
 | Plug-in | MPC Sample | SP-16 | macOS & Windows |
 | --- | --- | --- | --- |
 | Slink | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16-control-map.webp) | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-desktop-control-map.webp) |
-| Reverie | [0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.4.4-sp16.25](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/sp16/README.md) | [0.3.15](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/desktop/README.md) |
+| Reverie | [0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.4.4-sp16.25](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/sp16/README.md) | [0.3.16](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/desktop/README.md) |
 | Psychic | [0.3.1](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
 | Machine | [0.2.1](https://github.com/hdslave/hdslave-Machine/blob/main/docs/control-guides/mpc/README.md) | — | — |
 | Nexus | [0.1.9](https://github.com/hdslave/hdslave-Nexus-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
 | Necronomicon | [0.3.1](https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| Anvil | [0.11.4](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.11.4](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/sp16/README.md) | — |
+| Anvil | [0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/sp16/README.md) | [0.6.0](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/mac-clap/README.md) |
 | Foundry | [0.7.0](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| MoonBass | [0.2.1](https://github.com/hdslave/hdslave-MoonBass-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
+| MoonBass | [0.2.2](https://github.com/hdslave/hdslave-MoonBass-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
 | Mystik | [0.4.1](https://github.com/hdslave/hdslave-Mystik-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
 | Cortex Filter | [0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/mpc/README.md) | [0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/sp16/README.md) | — |
 
@@ -36,7 +36,7 @@ Select an interface to open its full-size recording.
 
 ### [Slink](https://github.com/hdslave/hdslave-Slink-Synth)
 
-Slink makes acid bass lines with the TB-3PO pattern generator. Dial in a seed, density and scale to recall a line, then edit its notes, gates, accents and slides. The MPC Sample and SP-16 editions save edits with each seed. Returning to an edited seed restores its notes. On hdslaveOS-SP16, tap a step or select it with the encoder. The SP-16 Perform page pairs a compact sequence with touch pads for cutoff and resonance, envelope modulation and decay. On MPC Sample, Minus opens Step Edit from Pattern. [Slink 0.9.21 release notes and checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21)
+Slink makes acid bass lines with the TB-3PO pattern generator. Dial in a seed, density and scale to recall a line, then edit its notes, gates, accents and slides. The MPC Sample and SP-16 editions save edits with each seed. Returning to an edited seed restores its notes. On DriftOS, tap a step or select it with the encoder. The SP-16 Perform page pairs a compact sequence with touch pads for cutoff and resonance, envelope modulation and decay. On MPC Sample, Minus opens Step Edit from Pattern. [Slink 0.9.25 release notes and checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.25)
 
 <p>
   <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/screen.md#thorn-crown-on-hdslaveos-sp16">Perform and Pattern controls</a><br>
@@ -218,7 +218,7 @@ Move through the eight corners of a stereo filter cube on three axes. Sequence c
 
 On an instrument track in hdslaveOS, press **B1** on Stage to switch from **PRESETS** to **PANEL**. Load Cortex Filter in an FX slot. Keep Slink’s device filename, `hdslave TB-MPC-3-P-0.clap`, so existing projects can find it.
 
-**SP-16.** Use hdslaveOS-SP16 or a compatible freesp16 build. Extract the SP-16 package for [Slink 0.9.22](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.22/Slink-0.9.22-SP-16.zip), [Reverie](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.25) or [Anvil](https://github.com/hdslave/hdslave-Anvil-Synth#freesp16) to the root of the USB stick so its `.clap` file lands in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). Choose **Track Type → Plugin → Select Plugin**, select the instrument, then choose **Open UI**. For [Cortex Filter](https://github.com/hdslave/hdslave-Cortex-Filter#sp-16-effect-editor), select **Plugin** in an FX1, FX2, Send or Master slot instead.
+**SP-16.** Use DriftOS or a compatible freesp16 build. Extract the SP-16 package for [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip), [Reverie](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.25) or [Anvil](https://github.com/hdslave/hdslave-Anvil-Synth#freesp16) to the root of the USB stick so its `.clap` file lands in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). Choose **Track Type → Plugin → Select Plugin**, select the instrument, then choose **Open UI**. For [Cortex Filter](https://github.com/hdslave/hdslave-Cortex-Filter#sp-16-effect-editor), tap **+ ADD** in DriftOS’s Device Rack and choose **PLUGIN** in SELECT FX instead, or press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. In freesp16, select **Plugin** in an FX1, FX2, Send or Master slot.
 
 **macOS & Windows.** The [desktop build guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) covers building and installing the CLAP suite. The Slink and Reverie downloads above include builds for Apple Silicon, Intel Mac and Windows x64.
 

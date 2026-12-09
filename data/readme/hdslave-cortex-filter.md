@@ -105,6 +105,51 @@ and paired `GESTURE_BEGIN` / `PARAM_VALUE` / `GESTURE_END` output events for sin
 dual-parameter cube drags. The engine, presets, parameters, saved state and MPC page are untouched (every fingerprint
 hash holds).
 
+**Version 0.3.10** makes a block that runs while a state or preset loads take all of its values (a state's settled) or
+none of them, on the MPC and the SP-16. On the MPC a preset picked while the effect runs loads on the main thread as
+the audio thread runs blocks; hdslaveOS loads a state only into a copy of the plug-in it has just opened (a user
+preset, a project, an undo), before its first block. Up to 0.3.9 a state's load published its values and only then
+asked for the settle, so a block in between took them gliding and the settle came a block late; and a block could take
+part of a preset if a page edit or a flush had left the values marked changed. Now a load writes its values while a
+count is odd and makes it even after them; a block takes them only from an even count that did not move while it read
+them, and settles when a state's count is newer than the last it took. A preset still glides to its values, as before.
+A test build with a hook runs a block at each step of a state's and a preset's load (one partway through the values),
+with and without a value waiting, and finds the same output, to the bit, as when that block runs before the load or
+after it (with a value waiting, possibly before that value too). The desktop build's copy of 0.3.4 has the same fix
+(its own test, `load_test`, run by `build-macos.sh`; the Windows build does not run it).
+
+0.3.10 also makes a state's filters and sequences part of the same load: a block that runs while a state loads hears its
+bank with its values, or neither. Up to 0.3.9 the bank went into the filters the sound reads slot by slot, before the
+values, so a block in between heard the new filters under the old values. No block runs then on the MPC (above); a
+desktop host or the SP-16 may load a state into a running effect. Now the plug-in keeps two banks: the one the page, the
+host's filter names and a saved state use, which its main thread edits, and the one the sound reads. A state's load, and
+a page input (Copy, Restore, a sequence's steps), writes the first while the load count is odd; a block copies it only
+from an even count that did not move while it copied, together with the values, and otherwise leaves both for a later
+block. It looks at the bank's flag only after the count, so a load that ends just before the count is read is taken with
+its bank. A host's edit-filter values (Cube to XForm>Dist) still go into both at once, on the thread that runs the
+sound; a flushed one also has the next block copy the bank again, in case a host flushed from another thread while a
+block copied. A state saved straight after a load is the state loaded, bank and all, with no block in between. The test
+build's hook now also stops a state's load partway through its bank and after it, a page input once its writes are made,
+and each block after it has read what is waiting, where a whole load may run: a state with filters of its own loads with
+nothing, a flushed value or a page edit (Restore) waiting, a page Copy is heard whole, and a page edit to the bank must
+reach the sound at all. The values' fix alone fails 29 of these checks; six broken variants of the fix fail too (the
+bank taken unchecked or its flag read before the count, the values taken only with mainChanged, a page input uncounted
+or its bank edit dropped, the copy without the sequences). The copy (about 1,550 values, twice) runs only in the block
+that takes a bank edit; across `tools/bench.sh`'s eight cases a block costs from 387 instructions fewer to 251 more than
+the build before the two load fixes, `8a767a2` (worst 133,343 against 133,715, typical 55,756 against 55,739, standing
+still 39,142 against 38,891). The
+desktop build's copy of 0.3.4 has the same change. Every fingerprint hash holds; 0.3.10 has not been run on the MPC or
+the SP-16.
+
+On the SP-16, 0.3.10 also plays the same sound, to the bit, in 30% to 75% fewer instructions a callback than the
+build before that change, with its left and right in NEON written by hand ([Cost](#cost)). The MPC's build takes
+the part of that change that is not NEON (a level's gain kept while its dB stands still, a design put straight where
+the control step reads it): across `tools/bench.sh`'s eight cases its block then costs 149 (standing still) to 5,438
+(distorted) instructions fewer than with the load fixes alone (worst 129,041 against 133,343, typical 54,841 against
+55,756, standing still 38,993 against 39,142), and every fingerprint hash holds. Against release 0.3.9 itself,
+0.3.10's block is 1,900 (typical) to 16,075 (distorted) instructions shorter in those eight cases (worst 129,041
+against 137,445, typical 54,841 against 56,741, standing still 38,993 against 41,747).
+
 ## Donate
 
 If you'd like to support the work on these plug-ins, you can donate at [ko-fi.com/hdslave](https://ko-fi.com/hdslave).
@@ -115,21 +160,23 @@ You may use these plug-ins to make, perform, record and sell music, including pa
 
 ## SP-16 effect editor
 
-Choose **Plugin** in an FX1, FX2, Send or Master slot and select **Cortex Filter**. The effect opens on its Cube page. Drag in the cube to change Morph and Frequency, or use the six parameter cards and the matching encoders. Tap the response plot on Cube to switch between time history and the morph landscape. Page tabs lead to the filter bank, sequence, triggers, modulation and output. Swipe a list to browse, then tap its selected row to edit. The selector turns and presses work on the active page. In the full-size hdslaveOS-SP16 editor, **Back** returns to the slot’s wet/dry control and **EDITOR** reopens Cortex. Older hosts use **SLOT MIX** to leave the editor.
+In DriftOS 0.0.4-alpha and later, tap **+ ADD** in TRACK MENU’s Device Rack, choose **PLUGIN** in SELECT FX and select **Cortex Filter**. For a send or master effect, press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. In freesp16 and in builds released as hdslaveOS-SP16, choose **Plugin** in an FX1, FX2, Send or Master slot instead. The effect opens on its Cube page. Drag in the cube to change Morph and Frequency, or use the six parameter cards and the matching encoders. Tap the response plot on Cube to switch between time history and the morph landscape. Page tabs lead to the filter bank, sequence, triggers, modulation and output. Swipe a list to browse, then tap its selected row to edit. The selector turns and presses work on the active page. In DriftOS’s Device Rack, Cortex opens inside the chain: tap the outward arrows for the full-size view, and **BACK** returns to the same device. In earlier builds, released as hdslaveOS-SP16, **Back** returns to the slot’s wet/dry control and **EDITOR** reopens Cortex. Older hosts use **SLOT MIX** to leave the editor.
 
 The Linux desktop test build is `build/CortexFilter.clap` from `./build.sh`. With the freesp16 ARM toolchain, `make sp16` produces `build/sp16/CortexFilter.clap` for the SP-16 Plugins directory. Both use the same CLAP ID and project state. The editor uses Barlow on its touch controls, licensed under the SIL Open Font License in `licenses/OFL-barlow.txt`.
 
-The download is `hdslave-Cortex-Filter-freesp16-0.3.9.zip` in [release 0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.9). Unzip it at the root of the USB stick the app starts from: `CortexFilter.clap` then sits in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). The object is ARMv7-A, softfp, glibc 2.13, and it needs only `libm` and `libc`. It implements `sp16plugins` 0.2 (`org.sixteen.screen/2` with dirty rectangles and `clap.remote-controls`, keeping `org.sixteen.screen/1` for v1 hosts). The host tests, the editor's included, pass on it under qemu-arm as a Cortex-A9 (`make sp16-test` in freesp16's toolchain image `sp16-toolchain:gcc11-egl`) and `sp16plugins-check --unit` passes with 0 failures and 0 warnings. It has not been run on a unit yet.
+The download is `hdslave-Cortex-Filter-freesp16-0.3.10.zip` in [release 0.3.10](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.10). Unzip it at the root of the USB stick the app starts from: `CortexFilter.clap` then sits in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). The object is ARMv7-A, softfp, glibc 2.13, and it needs only `libm` and `libc`. It implements `sp16plugins` 0.2 (`org.sixteen.screen/2` with dirty rectangles and `clap.remote-controls`, keeping `org.sixteen.screen/1` for v1 hosts). The host tests, the editor's included, pass on it under qemu-arm as a Cortex-A9 (`make sp16-test` in freesp16's toolchain image `sp16-toolchain:gcc11-egl`), its sound is held to the bit there by `tests/fingerprint-sp16.txt` (`make sp16-fingerprint`), and `sp16plugins-check --unit` passes with 0 failures and 0 warnings. It has not been run on a unit yet.
 
 The 0.3.8 source build keeps clocked filter sequences running through quiet passages so the selected filter and fade are ready as soon as input returns.
 
-In 0.3.9 the editor draws its text, wordmark and cube at their own size for hosts that show its 780 × 285 screen one canvas pixel per panel pixel, as hdslaveOS-SP16 does. An edit made on the page, a filter-bank field or a sequence step included, now marks the plug-in's state as changed once the gesture ends, so the host's next project save keeps it.
+In 0.3.9 the editor draws its text, wordmark and cube at their own size for hosts that show its 780 × 285 screen one canvas pixel per panel pixel, as DriftOS’s full-size view does. An edit made on the page, a filter-bank field or a sequence step included, now marks the plug-in's state as changed once the gesture ends, so the host's next project save keeps it.
+
+In 0.3.10 the editor's plot, text and meters are laid out on the panel's own pixels and a paint takes fewer instructions; the sound takes 30% to 75% fewer instructions a callback and gives the same samples; and a state or preset that loads while the effect runs is taken whole ([Cost](#cost)).
 
 To create a stick ZIP after building, use a local [sp16plugins checkout](https://github.com/hdslave/sp16plugins).
 The ZIP contains `Plugins/CortexFilter.clap` and `PluginDocs/hdslave Cortex Filter-docs/`.
 
 ```sh
-tools/package-sp16.sh /path/to/sp16plugins build/sp16/CortexFilter.clap build/hdslave-Cortex-Filter-freesp16-0.3.9.zip
+tools/package-sp16.sh /path/to/sp16plugins build/sp16/CortexFilter.clap build/hdslave-Cortex-Filter-freesp16-0.3.10.zip
 ```
 
 ## Signal flow
@@ -376,11 +423,11 @@ instruction a cycle):
 
 | Case | Instructions | Share of one A55 core |
 |---|---|---|
-| Worst: a seven-band cube, both sides apart, a fast LFO on all three axes, the envelope, Drive | about 137,000 | 2.9 % |
-| The same with the filter's distortion on both sides | about 167,000 | 3.5 % |
-| The same distorted, Acid Steps stepping every sixteenth | about 93,000 | 1.9 % |
-| Typical: a five-band cube moved by the LFO | about 57,000 | 1.2 % |
-| Standing still | about 42,000 | 0.9 % |
+| Worst: a seven-band cube, both sides apart, a fast LFO on all three axes, the envelope, Drive | about 129,000 | 2.7 % |
+| The same with the filter's distortion on both sides | about 151,000 | 3.1 % |
+| The same distorted, Acid Steps stepping every sixteenth | about 88,000 | 1.8 % |
+| Typical: a five-band cube moved by the LFO | about 55,000 | 1.1 % |
+| Standing still | about 39,000 | 0.8 % |
 
 On the SP-16 build, reusing identical band settings and skipping the distortion curve when both channels are within
 its linear range reduced average instructions per 128-frame block by 1.9% with a slow LFO, 3.8% in the moving
@@ -388,20 +435,96 @@ seven-band case, 9.6% with distortion, 4.8% with Acid Steps, and 4.4% with the c
 compare the ARMv7 plug-in with `18679c0` under Cortex-A9 QEMU, over 750 CLAP process calls per case at 48 kHz.
 Physical SP-16 callback timing remains unmeasured.
 
+Since 0.3.10 the SP-16's object also plays in fewer instructions and touches less of the processor's first-level
+caches, with the same sound to the bit. Its compiler keeps a float vector's arithmetic out of NEON registers on
+ARMv7, so the pairs that carry left and right through the bands had become scalar code a lane at a time, working on
+copies of the coefficients on the stack, in a loop unrolled once for each count of bands; and the filter's design
+rounded through the C library's `nearbyint` up to three times a band. Now:
+
+- a control step's frames run in NEON written by hand (`Engine::runStep`): the same sums and products in the same
+  order, a band at a time over the step's eight frames, the coefficients and state read and written where they
+  live, one loop for every count of bands;
+- the design rounds with the one instruction that rounds as the thread does, blends the cube's corners in NEON,
+  keeps a level's gain while its dB stands still, and puts a side's coefficients straight where the control step
+  reads them, with no copy kept beside them;
+- a band's setting at the cube's eight corners lies on one line of the data cache, where it lay across two; the
+  branches seldom taken (a filter changing, a load) are laid away from the code every control step runs; and the
+  page's meters and the host's quiet check look at four samples at a time;
+- NEON on this processor always rounds to nearest and flushes denormals to zero, so the plug-in reads the thread's
+  mode at each call and takes these paths only when it is that mode, as DriftOS sets its audio thread; in any other
+  mode it plays through the scalar code.
+
+The counts are for one process call of 64 frames at 44.1 kHz with the loop playing, as DriftOS calls an insert, under
+Cortex-A9 QEMU against the toolchain's glibc 2.13 sysroot, compared with `989f5cd` (`tools/sp16-audio.sh`). A line is
+32 bytes of an L1 cache (1,024 lines each for data and for code):
+
+| Scene | Instructions | of them in the C library | Data lines touched | Code lines touched |
+| --- | ---: | ---: | ---: | ---: |
+| Init | 20,555 → 14,288 | 2 → 1 | 149 → 146 | 318 → 294 |
+| Talking Loop | 198,805 → 61,518 | 52,885 → 16,938 | 330 → 224 | 952 → 462 |
+| Wide Space (left and right apart) | 185,574 → 70,219 | 67,098 → 24,934 | 283 → 204 | 843 → 478 |
+| Chord Glow | 169,707 → 41,872 | 29,194 → 1 | 317 → 212 | 903 → 405 |
+| Acid Sequence | 117,011 → 48,277 | 40,135 → 15,662 | 264 → 216 | 776 → 535 |
+| A cube standing still | 37,771 → 19,760 | 1,479 → 1 | 167 → 154 | 381 → 294 |
+| Seven bands, both sides apart, everything moving, Drive | 274,158 → 97,109 | 103,218 → 34,726 | 342 → 234 | 1,000 → 505 |
+| The same with the filter's distortion | 324,573 → 103,793 | 115,410 → 34,727 | 340 → 234 | 989 → 528 |
+
+Every one of the 25 scenes measured (the fifteen factory presets and ten settings made to cost, or to reach a
+corner of the code) takes fewer instructions in every callback, from 30% fewer (Init) to 75% (Chord Glow), and all
+25 give the same output samples from both objects. What is left in the C library is mostly the LFO's sine and the
+envelope's logarithm, which stay calls because only the library gives the library's bits; that sysroot's library
+does its arithmetic in software, so those calls weigh more here than they may on a unit. In the mode a thread
+starts in, which DriftOS's audio thread is not in, the object plays through its scalar loop: the same samples
+again, every scene 0.5% to 27% shorter than before (the design's and the control step's share).
+
+The model also runs each cache with only the plug-in's own callbacks in it, which shows what does not fit even
+undisturbed. The old object then missed its code about 1,300 times a callback on Talking Loop and 1,600 on the
+seven-band scene (its loops, unrolled for each count of bands, did not sit together in a four-way cache); now about
+30 and 240. Its data fits either way: under one miss a callback in every scene now, as in most before (the two
+stepping scenes had 14 and 40). These figures move with where the object, the C library and the stack happen to
+lie, and one went the other way: Hit Steps' code misses (4 to 80 a callback). A unit's caches also hold whatever
+else the sampler runs between calls, and none of this is a time: physical SP-16 callback timing remains unmeasured.
+
+Since 0.3.10 the SP-16 editor is also drawn for a screen shown one canvas pixel to one panel pixel:
+
+- the response plot has a sample for every pixel column (204 across, where the MPC page's 112 were stretched), each
+  on the row its exact response rounds to;
+- tab names and list rows are centred in their boxes, a heading and the small text beside it share a baseline, a
+  sequence step's number and name do too, every card label is one size, and each meter follows its name at one
+  distance;
+- a list that reads the same is not painted again while sound moves the plot beside it.
+
+A paint also takes fewer instructions. The counts are guest instructions for one render call of the ARMv7 plug-in
+under Cortex-A9 QEMU against the toolchain's glibc 2.13 sysroot, with sound running and a paint every 40 ms, compared
+with `5482b1a` (`tools/sp16-paint.sh`):
+
+| Paint | `5482b1a` | of it in the C library | Now | of it in the C library | Pixels handed to the host |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Cube page | 1,884,070 | 731,571 | 948,756 | 21,292 | 117,127, unchanged |
+| Cube page, left and right apart | 2,294,564 | 1,090,064 | 1,047,530 | 25,545 | 117,127, unchanged |
+| Filter page (a list) | 1,265,061 | 447,228 | 453,394 | 24,824 | 116,522 → 67,263 |
+| Seq page, a sequence running | 1,319,179 | 456,367 | 536,773 | 26,551 | 116,522 → 85,735 |
+| A card dragged on the Cube page | 2,632,875 | 1,107,754 | 1,323,557 | 40,294 | 178,720, unchanged |
+
+The library's share was rounding (`floorf`, `lroundf` and `ceilf`, about 7,300 calls on a Cube paint) and a `log10`
+for each of the plot's columns; a paint no longer makes those. That sysroot's libm does its arithmetic in software,
+so how much of the share a unit gets back depends on its own C library. Outside the library a Cube paint is 20%
+shorter and a Filter page's 48%. Physical SP-16 paint timing remains unmeasured.
+
 The page's input and output meters are worked out only while Melodee paints the page.
 
 Since 0.3.3 the effect does not sleep while the envelope follower is still falling with an Env depth or Env Trigger
 set: it asks Melodee to keep running it, so the follower falls as it would while sounding. Until what it follows is
 under −100 dB, a rest then costs what the table says (silence costs as much as sound) instead of nothing: about
 1.2 seconds after a full-scale sound at the default Env Release, about 23 seconds at the longest (at most about
-3.5 % of a core meanwhile, the worst case above). With the follower at rest or unread it sleeps as before, a
+3.1 % of a core meanwhile, the worst case above). With the follower at rest or unread it sleeps as before, a
 sequence running or not. hdslaveOS itself keeps the effect awake for the 10 seconds of its reported tail after a
 sound, so on the MPC this only adds time at the longest Env Releases (a fall over 10 seconds: Env Release above about
 0.87 s). The follower is not settled on waking instead, as the sequence and the LFO are: it falls a sample at a time
 in floats, and no closed form gives its roundings, so only running it keeps the sound to the bit.
 
 The left and right channels run side by side in one vector register, through a loop unrolled for the cube's band
-count. While the point moves, the filter is worked out again every 8 frames, with polynomial `exp2` and `tan`
+count (on the MPC; on the SP-16 through `runStep` above). While the point moves, the filter is worked out again every 8 frames, with polynomial `exp2` and `tan`
 (accurate to about 1e-6) and the corners blended four at a time, and its SVF and gain coefficients are linearly
 interpolated per sample across each 8-frame step; standing still, neither runs. That keeps modulation artifacts
 within 0.3 dB of per-sample filter design (`-98.1 dB` on a 3 Hz vowel sweep and `-83.0 dB` on a 20 Hz resonant sweep,
@@ -455,7 +578,9 @@ tools/artifacts.sh  # what the 8-frame control steps add to a tone under a movin
 - `tests/host.cpp` loads the plug-in through the CLAP API: description and ports, every parameter's text there and
   back, state (and older, foreign and cut-off states; 0.1.0's Cube loading as its factory filter; the bank and the
   sequences saved and loaded back to the byte, a sequence programmed on the page; a state loaded into a running
-  plug-in sounding to the bit as one loaded before activation), presets as preset discovery lists them (the edit
+  plug-in sounding to the bit as one loaded before activation, and a block run at each step of a state's or a preset's
+  load, through a test build's hook, taking all of its values (a state's settled) or none of them, to the bit, also with
+  a flushed value still waiting), presets as preset discovery lists them (the edit
   filter's controls showing the filter each picks); the measured response
   against the screen's for every cube at several points, Emphasis settings and three rates (within 0.05 dB); the
   Butterworth low and high pass measured with no help from the plug-in's maths; a vowel's formant peaks; the same

@@ -25,9 +25,9 @@ The full list of synths and drum machines is [hdslave Synths & Drum Machines](ht
 
 [![Anvil on MPC Sample with callouts for its controls](docs/control-guides/mpc/overview.webp)](docs/control-guides/mpc/README.md)
 
-> **Desktop CLAP version (macOS & Windows):** A separate desktop CLAP build with all MPC screens on one interactive panel lives in [**`mac-clap/`**](mac-clap/) (`cd mac-clap && ./install-macos.sh`). The SP-16 build is [below](#freesp16).
+> **Desktop CLAP version (macOS & Windows):** A separate desktop CLAP build with all MPC screens on one interactive panel lives in [**`mac-clap/`**](mac-clap/) (`cd mac-clap && ./install-macos.sh`). Download Anvil Desktop 0.6.0 for [macOS (universal)](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/desktop-v0.6.0/hdslave-Anvil-Desktop-0.6.0-macOS-universal-CLAP.zip) or [Windows (x64)](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/desktop-v0.6.0/hdslave-Anvil-Desktop-0.6.0-Windows-x64-CLAP.zip). The SP-16 build is [below](#freesp16).
 
-Anvil runs on the Akai MPC Sample under [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55). Hosts list it as **hdslave Anvil** (id `com.hdslave.anvil`, version 0.11.4). It follows the front panel and the normalled signal flow of the Moog DFAM and the Behringer Edge: dual VCOs with linear FM, hard sync, white or pink noise, an overdriving mixer, and a 4-pole low-pass or high-pass ladder, without the patch bay. One modulation control is new: **VCO EG > FM 1-2 Amt**.
+Anvil runs on the Akai MPC Sample under [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55). Hosts list it as **hdslave Anvil** (id `com.hdslave.anvil`, version 0.11.5). It follows the front panel and the normalled signal flow of the Moog DFAM and the Behringer Edge: dual VCOs with linear FM, hard sync, white or pink noise, an overdriving mixer, and a 4-pole low-pass or high-pass ladder, without the patch bay. One modulation control is new: **VCO EG > FM 1-2 Amt**.
 
 The screen uses `melodee.screen/1` on Melodee 0.7 and on hdslaveOS built from it. Open Edit on the plug-in track, or choose PANEL on Stage.
 
@@ -109,11 +109,23 @@ removed, renamed or added preset lands on a different preset than it did in 0.9.
 paired `GESTURE_BEGIN` / `PARAM_VALUE` / `GESTURE_END` output events for touch drags on the SP-16 screen. The engine,
 presets, parameters, saved state and MPC page are untouched (every fingerprint hash holds).
 
+0.11.5 makes a block that runs while a state or preset loads take the whole load, settled, or none of it, on the MPC
+and the SP-16. A preset picked while a track plays loads on the main thread as the audio thread runs blocks. Up to
+0.11.4 a block that came after the load wrote its values but before it asked for the settle took them gliding, and the
+settle came a block late. Now a load writes its values while a count is odd and makes it even after them; a block
+takes them only from an even count that did not move while it read them, and settles when that count is newer than the
+last it took. So a page edit still waiting when a load starts cannot let a block take the loaded values without their
+settle either. A test build with a hook runs a block at each step of a load (one partway through its values), with and
+without a page value waiting, and finds the same output, to the bit, as when that block runs before the load or after
+it (with a value waiting, possibly before that value too). Every fingerprint hash holds; 0.11.5 has not been run on
+the MPC or the SP-16. The desktop build (`mac-clap/`, its 0.5.7) has the same fix, and settles a load as this build
+has since 0.6.2: until then a load there never settled.
+
 ## freesp16
 
 A 32-bit ARM build for [freesp16](https://freesp16.github.io/) and [hdslaveOS-16](https://github.com/hdslave/hdslaveOS-16) on the SP-16. The host keeps its own screen chrome and its six encoders. Anvil draws the 780×285 body between them through `org.sixteen.screen/2` (with dirty rectangles, `request_redraw` and optional `clap.timer-support`) and exposes all 15 six-knob banks through `clap.remote-controls` with `suggest_page`, keeping `org.sixteen.screen/1` beside it for v1 hosts. STEPS, VCO, MIX, VCF, VCA and SEQ are on screen. VCO and SEQ each have a second bank: tap the tab again.
 
-The download is `hdslave-Anvil-freesp16-0.11.4.zip` in [release 0.11.4](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.4). Unzip it at the root of the USB stick the app starts from. `Anvil.clap` then sits in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). On a track: TRACK TYPE, PLUGIN, SELECT PLUGIN, **hdslave Anvil**, OPEN UI.
+The download is `hdslave-Anvil-freesp16-0.11.5.zip` in [release 0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.5). Unzip it at the root of the USB stick the app starts from. `Anvil.clap` then sits in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). On a track: TRACK TYPE, PLUGIN, SELECT PLUGIN, **hdslave Anvil**, OPEN UI.
 
 The object is ARMv7-A, softfp, glibc 2.13, and it needs only `libm` and `libc`. The host tests pass on it under qemu-arm (0.11.4: `make sp16-test`), `sp16plugins-check --unit` passes (0 failed, 1 warning for the legacy `Trigger` and `Advance` momentary parameters), and the MPC build's fingerprint did not move. 0.6.4 was loaded on a unit on 2026-11-23 and it worked; 0.11.4 is awaiting physical SP-16 testing.
 
@@ -121,7 +133,7 @@ The 0.11.2 source build keeps its sequencer awake through rests and scopes choke
 
 The 0.11.4 source build paints the same pixels for about a quarter less work on the unit's processor. A frame of the moving masthead took 12,522,226 guest instructions under qemu-arm as a Cortex-A9 and takes 9,083,168; all 76 paints of the comparison (at rest, playing, turning the selector and dragging) matched pixel for pixel. Its rounding no longer calls the C library, which is soft-float on the unit (about 18,000 `floorf` calls a frame), and each row of the masthead art is stretched across once instead of once for every canvas row beside it. These are counts of instructions in an emulator, not times on a unit. The masthead still moves on every 40 ms frame, at rest as well.
 
-0.11.4 also keeps edits made on the SP-16 page when the project is saved. hdslaveOS-SP16 and freesp16 0.4.1 save a plug-in's own state only when the plug-in has marked it dirty, and they do not count the page's own value reports as a change, so a drag or a step edit on Anvil's page could be lost on save while an encoder turn was kept. Each finished page gesture or edit now marks the state dirty once: a drag when it is released (or when the page is closed during it), any other edit at once. Moving around the page, the trigger keys and playback mark nothing.
+0.11.4 also keeps edits made on the SP-16 page when the project is saved. DriftOS and freesp16 0.4.1 save a plug-in's own state only when the plug-in has marked it dirty, and they do not count the page's own value reports as a change, so a drag or a step edit on Anvil's page could be lost on save while an encoder turn was kept. Each finished page gesture or edit now marks the state dirty once: a drag when it is released (or when the page is closed during it), any other edit at once. Moving around the page, the trigger keys and playback mark nothing.
 
 To create a stick ZIP after building, use a local [sp16plugins checkout](https://github.com/hdslave/sp16plugins).
 The ZIP contains `Plugins/Anvil.clap` and `PluginDocs/hdslave Anvil-docs/`.
@@ -289,6 +301,9 @@ A preset key is never handed to another preset. HYPNOTIK went in at the top, and
 The eleven presets removed in 0.9.0, and the six removed in 0.10.0, are refused by key from then on. A host is told
 there is no such preset. The fingerprint still plays them from the tests' own copy (`tests/retired_presets.h`).
 
+The desktop build (`mac-clap/`) has the same thirteen from its 0.6.0, and opens on HYPNOTIK too. Its `presets.h` is
+this one, byte for byte, and its `preset_test` fails if they drift apart.
+
 ## The screen
 
 In hdslaveOS (hdslave's Melodee fork), Anvil draws its own page in place of the parameter list:
@@ -366,8 +381,8 @@ Instructions a 128-frame block takes, from `tools/bench.sh` (callgrind):
 
 | Case | Instructions | Share of one A55 core at 1 instruction a cycle |
 |---|---|---|
-| Everything busy (FM, its envelope, sync, pink noise on the cutoff, resonance, the VCA never closing) | about 92,900 | 1.9 % |
-| A short percussive pattern | about 86,400 | 1.8 % |
+| Everything busy (FM, its envelope, sync, pink noise on the cutoff, resonance, the VCA never closing) | about 97,400 | 2.0 % |
+| A short percussive pattern | about 90,700 | 1.9 % |
 | Stopped | about 600 | 0.01 % |
 
 While the VCA is closed between hits the oscillators and filter are skipped. The voice's two samples a frame, and the
@@ -397,7 +412,8 @@ That builds `build/Anvil-sp16.clap`, checks its glibc symbol versions and runs `
 with the pictures of both pages in `build/sp16/`.
 
 The tests load the plug-in through the CLAP API and check: description and ports; every parameter's range, text and
-default; state save and load; the presets as preset discovery lists them and preset-load loads them; step timing to the frame at 44.1, 48 and 96 kHz and two tempos; stop, restart, jumps,
+default; state save and load, and a block run at each step of a load (a test build's hook, 0.11.5) taking the whole
+load, settled, or none of it, to the bit, also with a page value still waiting; the presets as preset discovery lists them and preset-load loads them; step timing to the frame at 44.1, 48 and 96 kHz and two tempos; stop, restart, jumps,
 a host without a song position; a loop wrapping inside a block and told a block late (one hit on the downbeat, not
 two; a downbeat the loop's end left silent still played, in whole blocks and in Melodee's smaller parts), a tempo
 change inside a block, the place off its line (up to 0.002 of a quarter either way, also in parts; swing 60's ticks;
