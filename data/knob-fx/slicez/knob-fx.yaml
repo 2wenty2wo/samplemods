@@ -1,0 +1,17 @@
+name: Slicez
+description: >-
+  Pattern slicer that chops the sound in time with the tempo: gates, tremolo, pitched and glitch steps. Runs as a Knob FX on the MPC Sample, with Pattern, Duty and Balance on the knobs and Type, Attack and Speed on Shift.
+repo: GreasyCratez/Slicez
+author: GreasyCratez
+status: experimental # Built and tested on a computer only; not yet tested on MPC hardware (no tested.json).
+tags:
+  - vst
+  - effect
+  - glitch
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

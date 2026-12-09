@@ -1,0 +1,17 @@
+name: Moonwalkz
+description: >-
+  Six-tap series delay with dual dynamic flangers, modulation sections and a barberpole phaser. Runs as a Knob FX on the MPC Sample, with Time, Feedback and Mix on the knobs and Multiply, Dimens and Dynamics on Shift.
+repo: GreasyCratez/Moonwalkz
+author: GreasyCratez
+status: experimental # Built and tested on a computer only; not yet tested on MPC hardware (no tested.json).
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

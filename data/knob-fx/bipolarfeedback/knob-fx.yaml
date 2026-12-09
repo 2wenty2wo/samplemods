@@ -1,0 +1,17 @@
+name: Bipolar Feedback
+description: >-
+  Active feedback loop with a tray of built-in effects, for squeals, no-input drones and removing the fundamental. Runs as a Knob FX on the MPC Sample, with Feed, Amt 1 and Wet on the knobs and Dry, Feed +/- and Wet +/- on Shift.
+repo: GreasyCratez/BipolarFeedback
+author: GreasyCratez
+status: experimental # Built and tested on a computer only; not yet tested on MPC hardware (no tested.json).
+tags:
+  - vst
+  - effect
+  - multi-fx
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
