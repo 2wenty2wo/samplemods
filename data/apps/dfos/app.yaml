@@ -6,6 +6,7 @@ description: >-
 author: Damon Flores
 author_url: https://getdfos.com/
 website: https://getdfos.com/
+reddit: https://www.reddit.com/r/GETDFOS/
 watch_pages:
   - https://getdfos.com/release-notes/ # No RSS/Atom; page has no stable #fragment for the current release block
 
