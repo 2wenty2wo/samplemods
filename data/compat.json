@@ -1,23 +1,23 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-12-07",
+    "updated": "2026-12-09",
     "entries": {
       "sampqol-os": {
-        "versions": "0.1.4.7 – 0.5.0",
+        "versions": "0.1.4.7 – 0.5.2",
         "status": "Works",
         "checked_by": "Tested",
         "notes": "0.5.0: copy its release folder as it is (SampleBoot 1.0.6 or later). 16 USB outputs: SampleBoot 1.0.1 or later"
       },
       "melodee-sample": {
-        "versions": "0.1.0 – 0.11.0",
+        "versions": "0.1.0 – 0.13.1",
         "status": "Works",
         "checked_by": "Tested; 1.4: user report",
         "notes": "Update it by replacing its folder",
         "versions_1_4": "0.10.4"
       },
       "mpc-simple": {
-        "versions": "1.0 Beta 1 – Beta 14",
+        "versions": "1.0 Beta 1 – Beta 16",
         "status": "Works",
         "checked_by": "Tested",
         "notes": ""
@@ -29,7 +29,7 @@
         "notes": "0.1.0 needs an empty sampleboot.inplace file in its folder (SampleBoot 1.0.2 or later); 0.1.1 doesn't"
       },
       "mpc-600-s": {
-        "versions": "v1.7b – v2.0N",
+        "versions": "v1.7b – v2.1A",
         "status": "Works",
         "checked_by": "Tested",
         "notes": "Needs an empty sampleboot.inplace file in its folder (SampleBoot 1.0.2 or later)"
@@ -58,6 +58,12 @@
         "status": "Works",
         "checked_by": "Tested",
         "notes": "Install it with the SampleBoot option of its installer, or see MPC SXL"
+      },
+      "mpc-calculator": {
+        "versions": "0.1.1-beta",
+        "status": "Works",
+        "checked_by": "Tested",
+        "notes": ""
       }
     },
     "stock": {
