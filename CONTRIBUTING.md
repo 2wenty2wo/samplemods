@@ -93,11 +93,11 @@ youtube_watch:
 | Entry-relative path | Purpose |
 |---|---|
 | `logo.svg` (or `.png`, `.webp`, `.jpg`, `.jpeg`, `.gif`) | Project logo |
-| `screenshots/01-splash.png` | Screenshots or photos, sorted by filename; first image becomes the card image |
+| `screenshots/01-splash.webp` | Screenshots or photos, sorted by filename; first image becomes the card image |
 
-For example, an app's image belongs at `data/apps/<id>/screenshots/01-splash.png`. Screenshots support PNG, WebP, JPEG and GIF. Prefer files at or below **500 KB**; validation warns for larger files. Media directories without the correct YAML record, duplicate IDs, unknown sections and incorrect record filenames fail validation.
+For example, an app's image belongs at `data/apps/<id>/screenshots/01-splash.webp`. Use WebP for catalog screenshots. Prefer lossless WebP when the file stays at or below **500 KB**. Validation warns for larger files. Media directories without the correct YAML record, duplicate IDs, unknown sections and incorrect record filenames fail validation.
 
-The media-source `file` value stays relative to the entry directory, such as `screenshots/01-splash.png`; retain `source`, `repo` and any existing notes. Use media you have permission to publish and preserve applicable notices.
+The media-source `file` value stays relative to the entry directory, such as `screenshots/01-splash.webp`; retain `source`, `repo` and any existing notes. Use media you have permission to publish and preserve applicable notices.
 
 `scripts/build-data.js` copies source images into generated `static/media/<id>/` and writes those URLs into the public catalog. Do not edit or commit generated media, `src/lib/data.json`, `src/lib/server/details.json` or `static/catalog.json`. The originals remain beside the YAML.
 
