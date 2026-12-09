@@ -16,6 +16,7 @@ properties:
       discord: { $ref: '#/$defs/link' }
       youtube: { $ref: '#/$defs/link' }
       reddit: { $ref: '#/$defs/link' }
+      x: { $ref: '#/$defs/link' }
       instagram: { $ref: '#/$defs/link' }
       bandcamp: { $ref: '#/$defs/link' }
 $defs:
