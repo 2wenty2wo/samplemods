@@ -1,0 +1,10 @@
+name: Drop Zone
+description: Drop Zone MPC.
+repo: Echoscape/Drop-Zone-MPC
+author: Echoscape
+runs_on:
+  - device
+install: sd-card
+firmware: 1.4.0+
+audience:
+  - musician
