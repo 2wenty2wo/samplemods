@@ -1478,6 +1478,36 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Wobblez": {
+    "full_name": "GreasyCratez/Wobblez",
+    "database_id": 1490371831,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-09T19:41:55Z",
+    "last_commit_at": "2026-12-09T19:41:32Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Harmonic tremolo with auto-pan and a tempo-synced stepped gate.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-09T19:41:59Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Wobblez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-09T19:41:59Z",
+        "html_url": "https://github.com/GreasyCratez/Wobblez/releases/tag/v0.1.0",
+        "body": "First release. A harmonic tremolo for Akai MPC standalones: standard, harmonic or both (S / B / H), with Drive, Volume, Tone, Rate, Depth and Sway, two half-wave shape toggles, tap tempo with divisions, ramping and bounce, 16 dip switches and two preset slots. Plus our own auto-pan, a tempo-synced 16-step gate (eight patterns and Random), MPC tempo sync and a BENT page of circuit bends. 23 programs.\n\n- `Wobblez-0.1.0-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Wobblez-0.1.0-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Wobblez-0.1.0-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Depth, Rate, Tone; SHIFT: Sway, S B H, Steps.\n\nTested on the MPC Key 61, MPC OS 3.10.1.12.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit": {
     "full_name": "Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit",
     "database_id": 1452320825,
@@ -4973,7 +5003,7 @@
     "pushed_at": "2026-12-09T20:10:43Z",
     "last_commit_at": "2026-12-09T20:10:43Z",
     "contributors": 112,
-    "open_issues": 33,
+    "open_issues": 36,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -5091,7 +5121,7 @@
     "database_id": 1459432585,
     "stars": 45,
     "forks": 3,
-    "pushed_at": "2026-12-09T21:26:54Z",
+    "pushed_at": "2026-12-09T21:59:48Z",
     "last_commit_at": "2026-12-09T18:22:27Z",
     "contributors": 2,
     "open_issues": 3,
