@@ -103,7 +103,7 @@ body {
 	left: 0.68rem;
 	width: 14px;
 	height: 14px;
-	color: var(--mpc-screen-cyan);
+	color: var(--mpc-screen-white);
 	pointer-events: none;
 }
 
