@@ -28,14 +28,6 @@ House rules for AI agents working on samplemods.com, a community catalog of MPC 
 | Site code or new media | `npm run build` too |
 | Preview star-list drafts | `node scripts/check-star-list.js --dry-run` |
 
-## Before you push
-
-- Branch from `origin/main`. Don't push to `main`.
-- PRs open as **ready**, not draft. The Codex review bot skips drafts.
-- Run `gh pr view <n> --json state` right before you push to an existing PR branch. If it's already merged, open a new PR from `origin/main`.
-- Codex's 👍 is not permission to merge. A maintainer merges.
-- Don't commit preview or QA screenshots, `artifacts/` or `.screenshots/`. Catalog screenshots under `data/` are the exception.
-
 ## What gets in
 
 - **MPC Sample only.** The README or release notes must name the MPC Sample or its firmware (1.3.0.12, 1.4.0.x). "Akai MPC standalone" is not enough. Quote the line in the PR. No explicit support means report it, don't add it.
@@ -83,11 +75,11 @@ Compatibility must stay a one-line YAML edit that a stranger can make in GitHub'
 ## Screenshots
 
 - Catalog screenshots are **WebP only**, never PNG, even though `CONTRIBUTING.md` lists other formats. Use lossless WebP when it stays small; the guideline is 500 KB or less.
-- Use real 320×240 device captures from the emulator. Don't use images of the big MPC's touchscreen, mockups or cropped video frames.
-- Only capture publicly released builds. A source-only entry with public source can be built from that source.
-- **Knob FX:** capture the normal page and the SHIFT page (`01-<id>.webp`, `02-<id>-shift.webp`). Skip the SHIFT shot when it's identical. Clear other plugins off the card first.
+- Use real 320×240 MPC Sample screen captures. Don't use images of the big MPC's touchscreen, mockups or cropped video frames.
+- Only show publicly released builds.
+- **Knob FX:** show the normal page and the SHIFT page (`01-<id>.webp`, `02-<id>-shift.webp`). Skip the SHIFT shot when it's identical.
 - In animated WebPs, put the meaningful frame first.
-- **Credit every screenshot** in `data/media-sources.json`. Emulator shots use the note `Captured by Sample Mods in Virtual MPC Sample (firmware <build>)`, with `source` set to the release that was captured.
+- **Credit every screenshot** in `data/media-sources.json`, with `source` set to where it came from.
 
 ## Tests
 
