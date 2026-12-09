@@ -1,0 +1,17 @@
+name: Shadowz
+description: >-
+  Three-mode multi-delay: a fuzzed delay with a sub octave, repeats that climb and fall in pitch, or four taps with a comb. Runs as a Knob FX on the MPC Sample, with Time, Span and Filter on the knobs and Mode, Width and Sync on Shift.
+repo: GreasyCratez/Shadowz
+author: GreasyCratez
+status: experimental # Built and tested on a computer only; not yet tested on MPC hardware (no tested.json).
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

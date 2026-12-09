@@ -1,0 +1,17 @@
+name: Dead Starz
+description: >-
+  Stereo pad reverb with a pitch shifter inside each side of the tank, plus lag, multiply, crush and filter. Runs as a Knob FX on the MPC Sample, with Decay, Filter and Mix on the knobs and Pitch 1, Pitch 2 and Crush on Shift.
+repo: GreasyCratez/DeadStarz
+author: GreasyCratez
+status: experimental # Built and tested on a computer only; not yet tested on MPC hardware (no tested.json).
+tags:
+  - vst
+  - effect
+  - reverb
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
