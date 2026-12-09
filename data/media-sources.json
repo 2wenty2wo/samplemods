@@ -1621,7 +1621,7 @@
   "sampleterm": [
     {
       "file": "screenshots/00-banner.webp",
-      "source": "https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/v0.1.12/docs/assets/sampleterm-banner.webp",
+      "source": "https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/main/docs/assets/sampleterm-banner.webp",
       "repo": "OSCILLUNE/SampleTERM"
     },
     {
