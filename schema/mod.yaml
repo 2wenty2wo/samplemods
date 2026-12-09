@@ -147,6 +147,10 @@ properties:
   website:
     type: string
     pattern: ^https?://
+  reddit:
+    type: string
+    pattern: ^https://(www\.)?reddit\.com/r/[^\s]+$
+    description: Project subreddit
   watch:
     type: string
     pattern: ^https?://

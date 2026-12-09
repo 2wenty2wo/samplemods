@@ -2,6 +2,7 @@
 	import DownloadIcon from '$lib/DownloadIcon.svelte';
 	import GithubLogo from '$lib/GithubLogo.svelte';
 	import Globe from '$lib/Globe.svelte';
+	import RedditLogo from '$lib/RedditLogo.svelte';
 	import { base } from '$app/paths';
 	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
@@ -191,6 +192,18 @@
 						>
 							<Globe />
 							<span>Website</span>
+						</a>
+					{/if}
+
+					{#if mod.reddit && mod.status !== 'removed'}
+						<a
+							class="hw-action-btn grey"
+							href={mod.reddit}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<RedditLogo />
+							<span>Reddit</span>
 						</a>
 					{/if}
 
