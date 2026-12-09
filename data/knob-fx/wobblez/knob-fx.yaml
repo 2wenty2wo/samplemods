@@ -1,0 +1,17 @@
+name: Wobblez
+description: >-
+  Harmonic tremolo with standard, harmonic and combined modes, auto-pan and a tempo-synced 16-step gate. Runs as a Knob FX on the MPC Sample, with Depth, Rate and Tone on the knobs and Sway, S B H and Steps on Shift.
+repo: GreasyCratez/Wobblez
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
