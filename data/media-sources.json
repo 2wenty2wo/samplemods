@@ -2592,5 +2592,19 @@
       "repo": "GreasyCratez/Weepz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
+  ],
+  "wobblez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Wobblez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Wobblez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Wobblez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Wobblez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
   ]
 }
