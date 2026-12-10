@@ -569,6 +569,36 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Choruz": {
+    "full_name": "GreasyCratez/Choruz",
+    "database_id": 1491874883,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-10T21:37:42Z",
+    "last_commit_at": "2026-12-10T21:37:28Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A chorus, ensemble and flanger that follows how you play, with a patch bay that steers it.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-10T21:37:46Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Choruz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-10T21:37:46Z",
+        "html_url": "https://github.com/GreasyCratez/Choruz/releases/tag/v0.2.1",
+        "body": "A chorus, ensemble and flanger that follows how you play, with a patch bay that steers it.\n\nFirst release. Tested on an MPC Key 61 (MPC OS 3.10.1.12).\n\nNeeds MPC OS 3.10.1 or later with External Plugin Support on (Preferences > Enhancements (Beta)). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample).\n\nCopy the folder from the `-mpc-sdk.zip` into `VST2 Plugins` on an MPC drive.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Corruptz": {
     "full_name": "GreasyCratez/Corruptz",
     "database_id": 1491375000,
@@ -842,6 +872,36 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Goldz": {
+    "full_name": "GreasyCratez/Goldz",
+    "database_id": 1491879117,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-10T21:42:47Z",
+    "last_commit_at": "2026-12-10T21:37:52Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A transparent gold-pedal overdrive: the clean path fades out as germanium drive comes in.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-10T21:42:51Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Goldz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-10T21:42:51Z",
+        "html_url": "https://github.com/GreasyCratez/Goldz/releases/tag/v0.1.1",
+        "body": "A transparent gold-pedal overdrive: the clean path fades out as germanium drive comes in.\n\nFirst release. Tested on an MPC Key 61 (MPC OS 3.10.1.12).\n\nNeeds MPC OS 3.10.1 or later with External Plugin Support on (Preferences > Enhancements (Beta)). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample).\n\nCopy the folder from the `-mpc-sdk.zip` into `VST2 Plugins` on an MPC drive.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Grudgez": {
     "full_name": "GreasyCratez/Grudgez",
     "database_id": 1491401158,
@@ -932,6 +992,36 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Hybridz": {
+    "full_name": "GreasyCratez/Hybridz",
+    "database_id": 1491887681,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-10T21:52:59Z",
+    "last_commit_at": "2026-12-10T21:48:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A polyphonic tracking synth effect: play into it and it plays your notes back on its own voices.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-10T21:53:04Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Hybridz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-10T21:53:04Z",
+        "html_url": "https://github.com/GreasyCratez/Hybridz/releases/tag/v0.1.1",
+        "body": "A polyphonic tracking synth effect: play into it and it plays your notes back on its own voices.\n\nFirst release. Tested on an MPC Key 61 (MPC OS 3.10.1.12).\n\nNeeds MPC OS 3.10.1 or later with External Plugin Support on (Preferences > Enhancements (Beta)). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample).\n\nCopy the folder from the `-mpc-sdk.zip` into `VST2 Plugins` on an MPC drive.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Knockz": {
     "full_name": "GreasyCratez/Knockz",
     "database_id": 1491387988,
@@ -957,6 +1047,36 @@
         "published_at": "2026-12-10T14:05:34Z",
         "html_url": "https://github.com/GreasyCratez/Knockz/releases/tag/v0.1.1",
         "body": "Knockz 0.1.1: first public release. Tested on the MPC Key 61 (MPC OS 3.10.1.12).\n\nInstall: copy the folder from the zip for your MPC (armv7 = 32-bit MPCs, aarch64 = 64-bit MPCs) into a `VST2 Plugins` folder on a drive, or install it from the OpenMPC Plugin Manager. Needs MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/Linez": {
+    "full_name": "GreasyCratez/Linez",
+    "database_id": 1491595930,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-10T16:56:39Z",
+    "last_commit_at": "2026-12-10T16:56:15Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Telephone line effect and feedback synth: line filters, phase jitter, frequency shift, distortion, noise, pulses and bends.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.1.1",
+      "published_at": "2026-12-10T16:56:43Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.1.1",
+        "name": "Linez 1.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-10T16:56:43Z",
+        "html_url": "https://github.com/GreasyCratez/Linez/releases/tag/v1.1.1",
+        "body": "First public release. Telephone line effect and feedback synth with a rack-unit skin, LINE PATCH jackfield, BENT page and MPC Sample Knob FX mapping. Tested on MPC Key 61 (MPC OS 3.10.1.12). Needs MPC OS 3.10.1+. If you have the old Expiriment Lines folder, remove it first (same uid).",
         "truncated": false
       }
     ],
@@ -1598,6 +1718,36 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Scrubz": {
+    "full_name": "GreasyCratez/Scrubz",
+    "database_id": 1491892032,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-10T21:58:03Z",
+    "last_commit_at": "2026-12-10T21:53:10Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A creative compressor, from gentle glue to sputtering sag, with swells and a dynamic EQ.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.2",
+      "published_at": "2026-12-10T21:58:07Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "Scrubz 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-10T21:58:07Z",
+        "html_url": "https://github.com/GreasyCratez/Scrubz/releases/tag/v0.1.2",
+        "body": "A creative compressor, from gentle glue to sputtering sag, with swells and a dynamic EQ.\n\nFirst release. Tested on an MPC Key 61 (MPC OS 3.10.1.12).\n\nNeeds MPC OS 3.10.1 or later with External Plugin Support on (Preferences > Enhancements (Beta)). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample).\n\nCopy the folder from the `-mpc-sdk.zip` into `VST2 Plugins` on an MPC drive.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Shadowz": {
     "full_name": "GreasyCratez/Shadowz",
     "database_id": 1490464654,
@@ -1740,6 +1890,36 @@
         "published_at": "2026-12-08T17:24:47Z",
         "html_url": "https://github.com/GreasyCratez/Springz/releases/tag/v1.4.0",
         "body": "Springz is a physically modelled spring reverb for Akai MPC standalones: eight tanks, dwell and tone, shake to crash the springs, filter, LFO, envelope and a mod matrix, plus a BENT page of physical spring abuse. Formerly Spring Tank (same plugin id: Spring Tank projects open in Springz).\n\n**What's new in 1.4.0**\n- The first three tanks have names: **Classic**, **Dense** and **Open** (were Type 4 / 8 / 9; same tanks).\n- BENT: **Scrape** replaces Trem. A screwdriver dragged along the coils on the off-beat of every Pulse step: the spring \"zap\", up and down strokes in turn. The amp tremolo lives on as the MATRIX page's AMP mod.\n- \"Bent: Surf Trem\" is now \"Bent: Surf Zap\"; new program \"Bent: Dub Zapper\" (46 programs).\n\n**Install**\n- 32-bit MPCs (MPC X, Live, One, Key 61, Force): `Springz-1.4.0-mpc-armv7.zip`. 64-bit MPCs (Live II, One+, Key 37, Live III, XL): `Springz-1.4.0-mpc-aarch64.zip`. Or `-mpc-sdk.zip`, one folder for every model.\n- If you have the old `GreasyCratez - VST - Spring Tank` folder, delete it first.\n- Copy the `GreasyCratez - VST - Springz` folder into `VST2 Plugins` on a drive. Needs MPC OS 3.10.1 or later, with Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support on.\n- MPC Sample: runs as a Knob FX (firmware 1.4.0+, MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support): Decay, Tension, Mix; SHIFT: Dwell, Shake, Tank.\n\nTested on an MPC Key 61 (MPC OS 3.10.1.12). MIT licence.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/Squashz": {
+    "full_name": "GreasyCratez/Squashz",
+    "database_id": 1491883459,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-10T21:47:52Z",
+    "last_commit_at": "2026-12-10T21:42:57Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A squash compressor with an opto mode, parallel blend and a sidechain high-pass.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-10T21:47:57Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Squashz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-10T21:47:57Z",
+        "html_url": "https://github.com/GreasyCratez/Squashz/releases/tag/v0.1.1",
+        "body": "A squash compressor with an opto mode, parallel blend and a sidechain high-pass.\n\nFirst release. Tested on an MPC Key 61 (MPC OS 3.10.1.12).\n\nNeeds MPC OS 3.10.1 or later with External Plugin Support on (Preferences > Enhancements (Beta)). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample).\n\nCopy the folder from the `-mpc-sdk.zip` into `VST2 Plugins` on an MPC drive.\n",
         "truncated": false
       }
     ],
@@ -1995,6 +2175,36 @@
         "published_at": "2026-11-20T19:56:55Z",
         "html_url": "https://github.com/GreasyCratez/TouchEQ-8/releases/tag/v0.1.3",
         "body": "**First release: please test and report back.** 8-band parametric EQ for standalone MPCs with a live curve and spectrum analyser. Pick a band (1-8) and drag its point on the graph; every band is one row of four Q-Links (Freq, Gain, Q, Type).\n\n### Which file\n\n| File | For |\n|---|---|\n| `TouchEQ-8-0.1.3-mpc-sdk.zip` | **Copy by hand.** Unzip, put the folder `GreasyCratez - VST - TouchEQ 8` in `VST2 Plugins` at the root of an MPC drive, restart. One folder for every model. |\n| `TouchEQ-8-0.1.3-mpc-armv7.zip` | Open MPC catalog package for 32-bit MPCs (Key 61, Key 37, Live, Live II, One, X, Force), with installer. |\n| `TouchEQ-8-0.1.3-mpc-aarch64.zip` | Open MPC catalog package for 64-bit MPCs, with installer. |\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. TouchEQ 8 is under External Plugins.\n\n### What's in it\n- Filter types per band: 48/12 dB low and high cuts, low/high shelf, bell, notch. Adaptive Q, Scale (0-200 %), Mix, Output.\n- Live curve (exactly what you hear) and post-EQ analyser (switch it off on the OUTPUT tab).\n- QLink Follow (OUTPUT tab, on by default): tapping a band number moves the Q-Links to that band's row.\n- 8 presets (Init, Vocal Presence, Kick Punch, Clean Bass, Air Lift, Lo-Fi Phone, Mix Smile, Hat Tamer).\n\n### Tested\n- MPC Key 61, MPC OS 3.10.1.12 (copied-folder install).\n- Offline: 53 DSP checks, Akai SDK validation and host simulator, end-to-end test of the real plugin, ThreadSanitizer, open-mpc `catalog_check.py --catalog` OK on both packages.\n- Not measured yet: CPU per instance on the device. The 64-bit build has not been run on a 64-bit MPC.\n\n### Known\n- Dragging fast while music plays could click on 0.1.2; 0.1.3 cuts screen-update traffic to the MPC by more than half. If you still hear clicks, try with Analyzer off and tell us whether it helps.\n- A band-number button can only move the Q-Links to rows on its own tab (BAND 1-4 / BAND 5-8): MPC plugin screens cannot switch tabs.\n\nSHA-256:\n```\nbc4e4ef7d494b83763d15d4745a77f4f87b698bafc2580ca071fbef3358bd219  TouchEQ-8-0.1.3-mpc-armv7.zip\n2aba7d242f1d726b6033789ff2f71b563f4511a8fc81bd9b2ca451cdbe2c9565  TouchEQ-8-0.1.3-mpc-aarch64.zip\nd0be8e25908eda3b8968510aa84f0ccb1a946e6ca450ad3e71d1300460ffb4a3  TouchEQ-8-0.1.3-mpc-sdk.zip\n```\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "GreasyCratez/Tralalaz": {
+    "full_name": "GreasyCratez/Tralalaz",
+    "database_id": 1491896059,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-10T22:03:09Z",
+    "last_commit_at": "2026-12-10T21:58:12Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "An arpeggiator made of pitch shifts that steps what you play through a scale in time.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.2",
+      "published_at": "2026-12-10T22:03:18Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "Tralalaz 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-10T22:03:18Z",
+        "html_url": "https://github.com/GreasyCratez/Tralalaz/releases/tag/v0.1.2",
+        "body": "An arpeggiator made of pitch shifts that steps what you play through a scale in time.\n\nFirst release. Tested on an MPC Key 61 (MPC OS 3.10.1.12).\n\nNeeds MPC OS 3.10.1 or later with External Plugin Support on (Preferences > Enhancements (Beta)). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample).\n\nCopy the folder from the `-mpc-sdk.zip` into `VST2 Plugins` on an MPC drive.\n",
         "truncated": false
       }
     ],
@@ -5924,7 +6134,7 @@
     "database_id": 1459432585,
     "stars": 45,
     "forks": 3,
-    "pushed_at": "2026-12-10T22:46:37Z",
+    "pushed_at": "2026-12-10T23:04:56Z",
     "last_commit_at": "2026-12-10T21:16:35Z",
     "contributors": 2,
     "open_issues": 2,
