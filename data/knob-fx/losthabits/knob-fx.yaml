@@ -1,0 +1,17 @@
+name: Lost Habits
+description: >-
+  Echo with a memory that forgets: about three minutes of what you play stays in memory, and three read heads wander it, skipping back, playing backwards and wearing out. Runs as a Knob FX on the MPC Sample, with Time, Repeats and Mix on the knobs and Skip, Reverse and Loss on Shift.
+repo: GreasyCratez/LostHabits
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

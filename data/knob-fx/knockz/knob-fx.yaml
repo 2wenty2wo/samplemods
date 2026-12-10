@@ -1,0 +1,17 @@
+name: Knockz
+description: >-
+  Level-independent transient shaper: Attack and Sustain push up or soften the hit and the tail of drums and plucks, whatever the input level, with a limiter. Runs as a Knob FX on the MPC Sample, with Attack, Sustain and Mix on the knobs and Focus, Speed and Limit on Shift.
+repo: GreasyCratez/Knockz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - utility
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
