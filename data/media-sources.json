@@ -2235,6 +2235,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "quaddreamz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/QuadDreamz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/QuadDreamz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "raindropletz": [
     {
       "file": "screenshots/01-knob-fx.webp",
