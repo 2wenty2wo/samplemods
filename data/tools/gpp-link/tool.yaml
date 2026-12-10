@@ -1,0 +1,14 @@
+name: GPP Link
+description: >-
+  Send samples, kits and stems from a Mac or Windows PC to the MPC Sample's microSD card over
+  USB-C using SD Card Access, or copy exported songs back to the computer. The MPC Sample workflow
+  doesn't use the Wi-Fi plugin for other MPCs.
+repo: zay2001-beatsbylonza/GPP-Link
+author: zay2001-beatsbylonza
+status: experimental # tested.json lists the MPC Live III, MPC One, Akai Force and MPC X SE; no MPC Sample test is recorded there.
+tags: [file-transfer, samples, usb, macos, windows]
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+price: free
+source: open # MIT
