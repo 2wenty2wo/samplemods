@@ -10,7 +10,7 @@ tags:
   - modulation
   - knob-fx
 install: sd-card
-firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
 runs_on: [device]
 audience: [musician]
 price: free
