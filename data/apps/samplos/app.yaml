@@ -1,9 +1,9 @@
 name: SamplOS
 description: >-
-  A standalone sampling, sequencing, arranging, and mixing environment for the
-  Akai MPC Sample. Record chops directly into a sequence on one pad or convert
-  them to separate pads in a shared mute group. Large Text mode makes labels and
-  SHIFT actions easier to read on the 320 × 240 display. Boots from microSD into RAM.
+  A standalone sampler, sequencer, arranger, and mixer for the Akai MPC Sample.
+  Record chops directly into a sequence or convert them to pads in a shared mute
+  group. Built-in mic pad recording has automatic pad-strike cleanup.
+  Boots from microSD and runs in RAM.
 repo: AldanisVigo/SamplOS-Releases
 website: https://mpcpluginlab.com/samplos
 author: AldanisVigo
