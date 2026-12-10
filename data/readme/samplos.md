@@ -1361,11 +1361,17 @@ Open Settings with SHIFT + Pad 8 and enable USB Interface Playback. The setting 
 ### Connect in Chrome or Edge
 On supported Akai 1.4 firmware, connect the USB-C data cable and choose **USB Network Remote** in SamplOS Settings. Press **B2** to choose **View** or **Control**. Open **http://192.168.155.1:8080** on the connected computer once the address appears in Settings. The viewer streams the original 320 × 240 screen pixels and scales them without smoothing. It offers basic mouse and keyboard control in Control mode. Use **Off** to close the connection.
 
+### Full screen and display sharpness
+In builds with a **Full screen** button, select it in the 1.4 USB Network Remote viewer and press **Esc** to exit. The viewer enlarges the MPC’s native 320 × 240 picture in whole-pixel steps with smoothing disabled. Black borders preserve the 4:3 shape. Small labels can still look coarse when enlarged.
+
+Keep just one USB Network Remote viewer open. If **Connected over USB** alternates with **Connection lost**, close any other MPC viewer tabs or windows. The MPC serves one viewer at a time.
+
+### USB camera viewer on firmware 1.3
 The instructions below for browser webcam and MIDI access apply to USB Screen Sharing on supported 1.3 firmware.
 
 Connect the computer and MPC with a USB-C data cable. Press SHIFT + Pad 8, select USB Screen Sharing, and use B2 to choose Control for mouse and keyboard or View for video only.
 
-Open mpcpluginlab.com/remote in Chrome or Edge. Remote tries to connect automatically. Allow camera access for the screen and MIDI access for control. Use Connect MPC to retry or reconnect.
+Open https://mpcpluginlab.com/remote/camera.html in Chrome or Edge and select **Connect USB camera**. Allow camera access for the screen and MIDI access for control.
 
 ### Mouse and control panel
 In Control mode, click supported pads, grid and Arranger cells, browser entries, mixer strips and insert rows. Drag supported faders. Scroll over the display to turn the encoder.
