@@ -1,0 +1,19 @@
+name: MPC Quest OS
+description: >-
+  A standalone learning OS for the MPC Sample with eight modes for finger drumming, beatmaking, ear training and sample chopping. Try it in the browser simulator or boot it from microSD with Developer Mode enabled, standalone or through MP Selector 1.3.1 or newer.
+repo: mattaereal/mpc-quest
+author: mattaereal
+website: https://mattaereal.github.io/mpc-quest/
+runs_on:
+  - device
+  - browser
+install: sd-card
+firmware: 1.4.0.8 # README: "Install on Akai MPC Sample `1.4.0.8`"
+status: experimental # README documents "Standalone microSD boot" but records no MPC Sample hardware test.
+tags:
+  - os
+  - training
+audience:
+  - musician
+price: free
+source: open # MIT for the engine and build tools; CC BY 4.0 for starter audio.
