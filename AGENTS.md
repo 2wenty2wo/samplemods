@@ -87,7 +87,7 @@ Tests use fixtures and invariants. Never assert live catalog facts like entry co
 
 ## Site copy and design
 
-- Use plain words a musician understands. No jargon, evidence tiers or launcher names in labels. What a maker has made is called "Projects".
+- Use plain words, No jargon, evidence tiers or launcher names in labels. What a maker has made is called "Projects".
 - Never name a maintainer in site copy. Say "a maintainer".
 - Keep the palette in `docs/theme-spec.md`. Accents are only black, white, MPC orange `#ff8a1e` and MPC blue `#008cc1`. Mock up any colour change before building it.
 - Icons are Phosphor **Fill** SVGs copied into small Svelte components. No icon package.
