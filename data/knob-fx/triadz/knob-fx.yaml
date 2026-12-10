@@ -1,0 +1,17 @@
+name: Triadz
+description: >-
+  Three-voice rhythmic pitch shifter: three voices (chromatic, in a key or on a pentatonic scale), each on its own time division of a tapped tempo, with feedback. Runs as a Knob FX on the MPC Sample, with Pitch 1, Pitch 2 and Mix on the knobs and Pitch 3, Key and Feedbk on Shift.
+repo: GreasyCratez/Triadz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - pitch
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

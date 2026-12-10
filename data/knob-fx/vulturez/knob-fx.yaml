@@ -1,0 +1,17 @@
+name: Vulturez
+description: >-
+  Analog-style EQ, preamp and filter in one: a bass shelf with three ranges, a swept mid, gain up to +20 dB and a resonant low-pass. Runs as a Knob FX on the MPC Sample, with Freq, Mids and LPF on the knobs and Gain, Bass and Drive on Shift.
+repo: GreasyCratez/Vulturez
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - eq
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

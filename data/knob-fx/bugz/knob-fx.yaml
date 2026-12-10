@@ -1,0 +1,17 @@
+name: Bugz
+description: >-
+  Six-mode glitch and mangling effect: a replaying stretch buffer, a grainy lo-fi reverb, a ring mod, a crusher, a pitch shifter and more, with a small step sequencer. The B, X and Y knobs change job with the mode. Runs as a Knob FX on the MPC Sample, with Mode, B and Mix on the knobs and X, Y and Samp on Shift.
+repo: GreasyCratez/Bugz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - glitch
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

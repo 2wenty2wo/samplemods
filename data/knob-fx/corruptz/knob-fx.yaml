@@ -1,0 +1,17 @@
+name: Corruptz
+description: >-
+  Monophonic PLL harmonizer: square-wave fuzz, an oscillator locked to one of eight harmonics above your note and a subharmonic one to three octaves below, on a three-voice mixer. Runs as a Knob FX on the MPC Sample, with Harmony, Rate and Mix on the knobs and Sub, Sub Lvl and Mode on Shift.
+repo: GreasyCratez/Corruptz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - pitch
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

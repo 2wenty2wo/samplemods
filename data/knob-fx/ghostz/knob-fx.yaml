@@ -1,0 +1,17 @@
+name: Ghostz
+description: >-
+  Through-zero flanger: two delay lines that sweep through the zero point, from jet sweeps to whale calls, with regeneration and stereo width. Runs as a Knob FX on the MPC Sample, with Zero, Rate and Mix on the knobs and Regen, Width and Shift on Shift.
+repo: GreasyCratez/Ghostz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

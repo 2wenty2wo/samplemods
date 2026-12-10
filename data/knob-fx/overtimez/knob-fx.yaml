@@ -1,0 +1,17 @@
+name: Overtimez
+description: >-
+  Hybrid 80s rack-style echo: Mod, Short, Long and Loop delay, four voicings, cluster taps, tilt EQ and diffusion, with tempo sync. Runs as a Knob FX on the MPC Sample, with Time, Feedbk and Wet on the knobs and Cluster, Color and Tilt on Shift.
+repo: GreasyCratez/Overtimez
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
