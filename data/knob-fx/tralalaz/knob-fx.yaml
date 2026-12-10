@@ -3,14 +3,14 @@ description: >-
   An arpeggiator made of pitch shifts, stepping through a scale in time. Runs as a Knob FX on the MPC Sample, with Mode, Divide and Wet on the knobs and Scale, Option and Envelope on Shift.
 repo: GreasyCratez/Tralalaz
 author: GreasyCratez
-status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+status: experimental # README: "Tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10."
 tags:
   - vst
   - effect
   - pitch
   - knob-fx
 install: sd-card
-firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample)."
 runs_on: [device]
 audience: [musician]
 price: free
