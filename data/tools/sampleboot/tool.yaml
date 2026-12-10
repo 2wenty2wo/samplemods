@@ -16,14 +16,14 @@ install: sd-card
 firmware: 1.3.0.12, 1.4.0.8 (v1.0.5+)
 runs_on: [device]
 audience: [musician, player, developer]
-# From https://sampleboot.com/ #works-with table (stock firmware skipped).
-# Versions tested: SampQOL OS 0.1.4.7–0.3.0, Melodee 0.1.0–0.3.0, MPC Simple 1.0 Beta 1–Beta 3, MPCTRACKER 0.1.0.
+# Upstream tested versions are synced from https://github.com/pxcm/SampleBoot#works-with.
 # ODDFORM 1.2.0 beta (user report) skipped — no catalog entry.
 compatible:
   - sampqol-os
   - melodee-sample
   - mpc-simple
   - mpc-sample-tracker
+  - mpc-600-s
   # User report per sampleboot.com (Nov 2026): Rhythmer OS 0.2.0.
   - rhythmer-os
   - console-mpc
@@ -59,6 +59,8 @@ compatible_firmware:
   # "An MPC Sample on firmware 1.3.0"; Console v0.0.27+ fixes startup through SampleBoot.
   # https://consoleforthesample.com/sampleboot.html
   console-mpc: [1.3]
+  # https://sampleboot.com/#works-with lists MPC 600 S “v1.7b – v2.1A” as tested on 1.3.0.12.
+  mpc-600-s: [1.3]
   # "MPC Sample on firmware 1.3.0.12, 1.4.0.7 or 1.4.0.8." / "Start SampleBoot and choose MPC Calculator."
   # https://github.com/2wenty2wo/MPC-Calculator/blob/v0.1.1-beta/release/README.txt
   # Maker-supported installation; other Power handlers on 1.4 remain unverified on hardware.
