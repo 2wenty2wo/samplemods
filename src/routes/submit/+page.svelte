@@ -174,13 +174,13 @@ audience: [musician]
 
 		<article class="choice-card mpc-panel">
 			<p class="choice-kicker">Option 2</p>
-			<h2>Update your listing</h2>
+			<h2>Update a project</h2>
 			<p>
-				Open your project page and press <strong>Edit on GitHub</strong> at the bottom. You can
+				Open a project page and press <strong>Edit on GitHub</strong> at the bottom. You can
 				update descriptions, firmware support, screenshots, or download links in one pull request.
 			</p>
 			<div class="card-actions">
-				<a class="hw-action-btn blue" href="{base}/">Find your project</a>
+				<a class="hw-action-btn blue" href="{base}/">Find a project</a>
 				<a class="hw-action-btn grey" href="{base}/makers/">Browse makers</a>
 			</div>
 		</article>
