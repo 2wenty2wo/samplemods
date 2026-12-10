@@ -5303,7 +5303,7 @@
     "pushed_at": "2026-12-10T22:05:15Z",
     "last_commit_at": "2026-12-10T22:04:21Z",
     "contributors": 6,
-    "open_issues": 39,
+    "open_issues": 40,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -5595,6 +5595,23 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "mattaereal/mpc-quest": {
+    "full_name": "mattaereal/mpc-quest",
+    "database_id": 1490327050,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-10T21:50:50Z",
+    "last_commit_at": "2026-12-10T21:50:10Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "MPC Quest: A gamified learning experience for the Akai MPC Sample",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
     "archived": false
   },
   "micknoise/mpc-sample-kit": {
