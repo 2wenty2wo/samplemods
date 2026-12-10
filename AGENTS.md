@@ -25,6 +25,7 @@ House rules for AI agents working on samplemods.com, a community catalog of MPC 
 |---|---|
 | Any data change | `npm run validate` |
 | Before every PR | `npm test` |
+| Before every push | `git diff --stat origin/main` lists only the files you meant to change |
 | Site code or new media | `npm run build` too |
 | Preview star-list drafts | `node scripts/check-star-list.js --dry-run` |
 
