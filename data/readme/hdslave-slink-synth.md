@@ -31,18 +31,18 @@ You may use these plug-ins to make, perform, record and sell music, including pa
 
 | Platform | Packaged build |
 | --- | --- |
-| MPC Sample with hdslaveOS or Melodee | [Slink 0.9.25 for MPC Sample](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-MPC-Sample.zip) |
-| SP-16 with DriftOS | [Slink 0.9.26 for DriftOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.26/Slink-0.9.26-SP-16.zip) |
-| macOS, Apple Silicon and Intel | [Slink 0.9.25 for macOS, CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-macOS-universal.zip) |
-| Windows x64 | [Slink 0.9.25 for Windows, CLAP and VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-Windows-x64.zip) |
+| MPC Sample with hdslaveOS or Melodee | [Slink 0.9.28 for MPC Sample](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-MPC-Sample.zip) |
+| SP-16 with DriftOS | [Slink 0.9.28 for DriftOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-SP-16.zip) |
+| macOS, Apple Silicon and Intel | [CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-macOS-universal-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-macOS-universal-VST3.zip) |
+| Windows x64 | [CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-Windows-x64-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-Windows-x64-VST3.zip) |
 
-Release notes: [SP-16 0.9.26](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.26) · [0.9.25 for MPC Sample, SP-16, macOS and Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.25) · SHA-256 checksums: [SP-16 0.9.26](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.26/SHA256SUMS.txt) · [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/SHA256SUMS.txt)
+Release notes: [0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.28) · SHA-256 checksums: [0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/SHA256SUMS.txt) · [individual downloads](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/SHA256SUMS-individual.txt)
 
 Slink 0.9.21 saves edited notes, gates, accents and slides with each seed on every edition. Dial to a fresh seed or press Regen for its generated pattern. Revisit a seed to hear your edits again, including after reopening the project.
 
 On MPC, open **Step Edit** to select and audition steps. On SP-16, tap a step in **Perform** and turn SELECT to change its pitch, or press SELECT on **Pattern** to audition while stopped. On desktop, the Perform pads control cutoff and resonance, or envelope modulation and decay. The pitch and cutoff LFOs each have five waveforms. Desktop 0.9.22 lets a touch screen play two XY pads at once, one finger each. [Desktop controls and installation](mac-clap/README.md)
 
-Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55); it runs in any Linux `arm64` CLAP host. Hosts list this MPC build as **hdslave Slink** (id `com.hdslave.tb-mpc-3-p-0`, version 0.9.25).
+Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55); it runs in any Linux `arm64` CLAP host. Hosts list this MPC build as **hdslave Slink** (id `com.hdslave.tb-mpc-3-p-0`, version 0.9.28).
 
 On hdslaveOS 0.11.0, select **Stage → PANEL** to open Slink’s custom screen. Edit opens the host parameter list. On hdslaveOS 0.7.1, the custom screen also opens directly in Edit. Both use the `melodee.screen/1` extension. An MPC instance that has never received a screen callback uses 413,832 fewer bytes than in 0.5.3. It creates the page on first use.
 
@@ -69,11 +69,11 @@ The drum map and bank rule of 0.9.0 (see [MIDI notes and pads](#midi-notes-and-p
 
 ### Annotated interface
 
-**MPC Sample 0.9.25.** On Voice, scroll to **LFO Shape** to select the cutoff waveform. On Tone, the same row selects the pitch waveform. Each LFO offers sine, triangle, square, rising ramp and falling ramp. The guide shows a square cutoff LFO and a rising pitch LFO. [Open the MPC control guide and parameter sheets](docs/control-guides/mpc/README.md).
+**MPC Sample 0.9.28.** On Voice, scroll to **LFO Shape** to select the cutoff waveform. On Tone, the same row selects the pitch waveform. Each LFO offers sine, triangle, square, rising ramp and falling ramp. The guide shows a square cutoff LFO and a rising pitch LFO. [Open the MPC control guide and parameter sheets](docs/control-guides/mpc/README.md).
 
 [![Slink MPC Pattern and Step Edit screens with side labels, plus Voice and Tone scrolled to their independent LFO Shape controls](docs/control-guides/mpc/overview.webp)](docs/control-guides/mpc/README.md)
 
-The desktop CLAP and VST3 panel shows all 36 synth parameters in one window. The panel captured in desktop 0.9.22 has the same control layout in 0.9.25, with side labels pointing to the seed and transport controls, step editor and each parameter in Perform, Voice, Glide, LFO, Pattern and Clock. Each bank is enlarged below the full panel for readability.
+The desktop CLAP and VST3 panel shows all 36 synth parameters in one window. The panel captured in desktop 0.9.22 has the same control layout in 0.9.28, with side labels pointing to the seed and transport controls, step editor and each parameter in Perform, Voice, Glide, LFO, Pattern and Clock. Each bank is enlarged below the full panel for readability.
 
 [![Annotated Slink desktop interface with arrows to each of the 36 synth parameters and step-editing controls](docs/slink-desktop-control-map.webp)](docs/slink-desktop-control-map.webp)
 
@@ -162,12 +162,14 @@ for Diode and 18 dB, the band's lower edge for Twin Peak. So with Resonance at 0
 | Mutate | 0 – 100 % | — (new): at a reset that brings a new seed (Seed Mode: Random), only this share of the steps take the new seed's pattern; the rest keep the one playing, so the line changes a little each time. Which steps change comes from the new seed. 0 % is the applet. Seed and Seed Back give a seed's own pattern, not the mutated mix. |
 | Seed Back | button | — (new): back to the seed before, and Seed Mode to Locked so the next Play keeps it. It remembers the last 16 seeds whose patterns played (a knob turned through seeds remembers only the ones that played); press again to go further back. |
 | Density | -7 – +7 | Density. Its distance from 0 sets how many steps play (0: 10 %, ±7: all); left of +1, fewer different pitches and more repeated notes (-7: the root alone). |
-| Scale | 128 scales | The firmware's quantizer scales, from Semitone on (its four user scales and Off are left out). Starts on Gunakri, as the applet does. |
+| Scale | 128 scales | Harmonic Minor and Melodic Minor Asc follow the pentatonics in 0.9.28. Starts on Gunakri, as the applet does. |
 | Root | C – B | The root, a step of the scale (a scale with fewer than 12 notes has that many roots). |
 | Octave | -3 – +3 | The octave offset (one span of the scale). |
 | Steps | 1 – 32 | The pattern's length. The pads reach steps 1 – 16; steps 17 – 32 are the sequencer's (before 0.9.0, notes 52 on played them). |
 | Gate | 10 – 95 % | — (new): how long a step's gate stays open, as a share of the step (50 %: the applet's half clock). A pad's step lasts as long. |
 | Transpose | ±36 semitones | CV 1, quantized to the scale from C, as the applet does with its transpose CV. Since 0.9.0 no MIDI note transposes on the MPC: every key is a step pad, and the pads leave the transposition as it is. (On SP-16, notes outside its step pads still add to it, C4 as it is.) |
+
+Saved scale selections keep their tuning. **6-ED2** and **Bohlen-Pierce =** recall as **Whole tone** and **13-ED (2 or 3)**, respectively. Host automation for **Folk**, **Japanese**, or either retired duplicate needs updating if it stores the old numeric value. If you open a new minor-scale patch in an older build, Harmonic Minor plays as Aeolian and Melodic Minor Asc plays as Dorian.
 
 CV 2 (density) has no control of its own: a host's automation of Density does what it did.
 
@@ -365,7 +367,7 @@ nothing until it is hit (then a step's pitch, or a pattern made again once when 
 
 ## DriftOS
 
-**Slink 0.9.26** installs at `Plugins/TB-MPC-3-P-0.clap`. Extract the release ZIP at the root of the USB stick, then open **Track Type → Plugin → Select Plugin → hdslave Slink → Open UI**. The ZIP includes the controls and notices in `PluginDocs/hdslave Slink-docs/`. Older projects retain their saved settings and single-seed edits. Projects that predate the LFO shape controls open with sine waves.
+**Slink 0.9.28** installs at `Plugins/TB-MPC-3-P-0.clap`. Extract the release ZIP at the root of the USB stick, then open **Track Type → Plugin → Select Plugin → hdslave Slink → Open UI**. The ZIP includes the controls and notices in `PluginDocs/hdslave Slink-docs/`. Older projects retain their saved settings and single-seed edits. Projects that predate the LFO shape controls open with sine waves.
 
 **Pattern** opens first. Turn SELECT or tap a numbered header to select a step. The first four bottom encoders edit its pitch, gate, accent and slide. Pitch reads as a note and octave. Press SELECT while stopped in Sequence mode to audition it. Drag a pitch mark or note key vertically to change pitch, or paint across a Gate, Accent or Slide row. The first manual edit locks a random pattern to its displayed seed. Pattern and Perform share each seed’s step edits. A fresh seed starts at its generated pitches. Returning to an edited seed restores its notes, including after a project reload. For a long pattern, tap the large step counter to switch halves.
 
@@ -408,7 +410,38 @@ docker --context colima run --rm --ulimit stack=268435456 -v "$PWD:/work" -w /wo
 
 The output is `build/sp16/Slink.clap`. The test loads that binary under Cortex-A9 QEMU and checks 85 audio fingerprints against the SP-16 reference. The DriftOS Linux preview also exercised the custom page, saved-project recall, pad audio and transport playback. Physical SP-16 playback and real-time load await a unit trial.
 
+**0.9.28** keeps the 0.9.27 SP-16 voice render. On MPC Sample and desktop, a settled release batches the same envelope steps up to the next knob update instead of calling the per-sample idle path. Callgrind on the MPC build, 375 blocks of 128 frames, counted 623 instructions after stopping (630 without the batch), 15,375 on a typical sequence (16,405), and the same 40,044 and 56,009 on Twin Peak and both-LFO playback. Audio fingerprints were unchanged: 77 on MPC Sample and 85 on SP-16, 0 changed and 0 new.
+
 ### SP-16 performance
+
+In **0.9.27**, a second SP-16 Cortex-A9 pass tightened 32 B cache-line packing and `.text.hot.*` placement across `Plugin`, `Engine`, `Voice`, and `StepEditProject`, added chunked silent envelope decay, in-place NEON LFO tile evaluation, 4-sample NEON filter/drive rendering (with a pure-scalar VFP fallback when the host enters with non-RN FPSCR rounding), compact palette-indexed `StormRimCache` (`.bss` reduced from 12,412 B to 2,804 B, −77.4%; `.text` is 217,856 B vs 186,440 B), a 12-instruction Thumb-2 `strd` RLE literal decoder, zero-`snprintf` exact parameter/readout formatting, incremental header/footer tab repainting on page switches, fused single-pass banded curve rasterizers (`traceVoiceBand` with precomputed `coreOnGlow` and `traceLfoBand`), zero-overdraw plate/key/score rendering, value-only readout slicing, and binary search across all three filter modes in `cutoffEdgeRatio`. All 85 SP-16 audio fingerprints remain bit-identical (`0 changed, 0 new`) and all 1,286 tested panel frames remain pixel- and dirty-rect-identical (`0` violations) to released `sp16-v0.9.26` (baseline SHA-256 `42b2e166cacf4e977d5fba39645c0d861c791ae98df5f6c5215919868507e9b1`, 0.9.27 SHA-256 `93681dd278adaff7d0af4aaa0eea9f56415b56ba6d47925cf51af37b0a327598`).
+
+Under Cortex-A9 QEMU with a simulated 32 KiB 4-way 32 B-line L1I/L1D model (`CACHE_LAYOUT=slink`, verified on a second stack alignment; 64-frame audio callbacks at 44.1 kHz with L1 flushed between callbacks; 780×285 `screen/2` panel renders over 40 frames):
+
+| Scenario | 0.9.26 insns | 0.9.27 insns | Delta | L1D misses | L1D delta | L1I misses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Audio · Stopped | 703.0 | 568.0 | −19.2% | 71.0 → 49.0 | −31.0% | 97.0 → 74.0 |
+| Audio · Typical sequence | 6,608.1 | 4,355.9 | −34.1% | 77.4 → 60.6 | −21.7% | 112.8 → 106.4 |
+| Audio · Dense 303 sequence | 16,036.5 | 12,826.0 | −20.0% | 87.4 → 77.8 | −11.0% | 154.5 → 154.9 |
+| Audio · 18 dB + Drive | 14,878.1 | 11,991.2 | −19.4% | 87.9 → 77.9 | −11.4% | 163.3 → 163.1 |
+| Audio · Twin Peak + Drive | 15,815.4 | 13,955.2 | −11.8% | 88.9 → 80.6 | −9.3% | 166.7 → 193.7 |
+| Audio · Twin Peak + both LFOs | 21,899.2 | 18,256.4 | −16.6% | 107.5 → 96.7 | −10.0% | 199.2 → 256.6 |
+| Audio · Twin Peak + LFO shapes | 22,309.0 | 17,856.1 | −20.0% | 107.3 → 96.7 | −9.9% | 187.6 → 255.8 |
+| Audio · Notes MIDI | 20,498.7 | 17,623.0 | −14.0% | 97.0 → 86.9 | −10.4% | 206.4 → 229.3 |
+| Audio · Automation split | 76,488.6 | 72,093.3 | −5.7% | 166.7 → 159.1 | −4.6% | 458.7 → 419.2 |
+| Audio · Regen | 15,369.4 | 11,982.9 | −22.0% | 87.8 → 77.5 | −11.7% | 154.4 → 151.5 |
+| UI · Pattern full animation | 200,721.5 | 142,971.9 | −28.8% | 6,220.2 → 5,981.3 | −3.8% | 4.5 → 4.3 |
+| UI · Pattern compact animation | 267,480.9 | 191,941.2 | −28.2% | 2,541.1 → 2,276.4 | −10.4% | 16.2 → 17.2 |
+| UI · Perform envelope glow | 231,069.4 | 170,777.8 | −26.1% | 7,135.1 → 6,890.2 | −3.4% | 36.4 → 17.7 |
+| UI · Perform XY drag | 455,493.0 | 301,917.4 | −33.7% | 13,010.2 → 10,781.7 | −17.1% | 251.3 → 120.6 |
+| UI · Voice filter drag | 709,999.9 | 533,943.3 | −24.8% | 16,607.6 → 14,670.2 | −11.7% | 461.9 → 105.6 |
+| UI · Voice Twin Peak drag | 689,634.9 | 525,887.7 | −23.7% | 16,558.0 → 14,664.8 | −11.4% | 454.2 → 122.5 |
+| UI · LFO pad drag | 418,394.0 | 359,043.3 | −14.2% | 11,430.9 → 10,521.8 | −8.0% | 15.4 → 14.9 |
+| UI · Slide playhead step | 336,733.4 | 254,937.4 | −24.3% | 9,716.4 → 9,429.8 | −2.9% | 125.2 → 84.1 |
+| UI · Clock playhead step | 294,614.5 | 218,396.0 | −25.9% | 8,786.7 → 8,510.2 | −3.1% | 61.3 → 55.6 |
+| UI · Page switch | 2,124,096.5 | 994,486.3 | −53.2% | 78,872.6 → 29,156.2 | −63.0% | 685.9 → 427.9 |
+
+With warm L1 (`flush=0`), audio instruction counts match the table above, L1D misses stay at 0.0 across all 10 cases, and Automation split L1I misses drop from 43.9 to 4.7 (−89.3%). Peak single-frame L1D misses dropped from 71,243 to 21,694 (−69.5%) on Perform XY drag and from 88,635 to 42,672 (−51.9%) on Page switch. Physical SP-16 callback timing, frame pacing, and audio playback by ear remain unmeasured.
 
 In **0.9.26**, audio DSP, cache layout, and panel rendering were optimized for the SP-16’s i.MX6 Cortex-A9 (32 KiB 4-way 32 B-line L1I and L1D, ARMv7-A VFPv3/NEON) while holding all 85 SP-16 audio fingerprints bit-identical to 0.9.25 and all 1,174 tested panel frames pixel-identical. The stripped binary’s `.text` section dropped from 237,048 B to 186,440 B (−21.4%). Under Cortex-A9 QEMU with a simulated 32 KiB L1I/L1D model (64-frame audio callbacks at 44.1 kHz with L1 flushed between callbacks; 780×285 panel renders over 40 frames):
 
