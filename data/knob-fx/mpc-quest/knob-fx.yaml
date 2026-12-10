@@ -1,0 +1,12 @@
+name: MPC Quest OS
+description: 'MPC Quest: A gamified learning experience for the Akai MPC Sample.'
+repo: mattaereal/mpc-quest
+author: mattaereal
+runs_on:
+  - device
+install: sd-card
+firmware: 1.4.0+
+audience:
+  - musician
+price: free
+source: open
