@@ -3,6 +3,7 @@ description: >-
   A standalone sampler, sequencer, arranger, and mixer for the Akai MPC Sample.
   Record chops directly into a sequence or convert them to pads in a shared mute
   group. Built-in mic pad recording has automatic pad-strike cleanup.
+  Firmware 1.4 supports fullscreen USB Network Remote with whole-pixel scaling.
   Boots from microSD and runs in RAM.
 repo: AldanisVigo/SamplOS-Releases
 website: https://mpcpluginlab.com/samplos
