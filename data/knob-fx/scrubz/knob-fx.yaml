@@ -1,0 +1,17 @@
+name: Scrubz
+description: >-
+  A creative compressor with dynamic EQ, swells and overdrive. Runs as a Knob FX on the MPC Sample, with Dynamics, Sens and Wet on the knobs and Attack, EQ and Dry on Shift.
+repo: GreasyCratez/Scrubz
+author: GreasyCratez
+status: experimental # README: "Tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10."
+tags:
+  - vst
+  - effect
+  - dynamics
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

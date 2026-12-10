@@ -110,6 +110,20 @@
       "repo": "drose030/beat-train-mpc-sample"
     }
   ],
+  "choruz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Choruz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Choruz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Choruz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Choruz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "console-mpc": [
     {
       "file": "screenshots/01-welcome.webp",
@@ -296,6 +310,20 @@
       "file": "screenshots/02-shift-controls.webp",
       "source": "https://github.com/GreasyCratez/Ghostz/releases/tag/v0.2.1",
       "repo": "GreasyCratez/Ghostz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "goldz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Goldz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Goldz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Goldz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Goldz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
@@ -588,6 +616,20 @@
       "source": "https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/v0.6.1",
       "repo": "Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12). HS Tools v0.6.1 stereo VU, LUFS and peak readouts during playback."
+    }
+  ],
+  "hybridz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Hybridz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Hybridz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Hybridz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Hybridz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
   "imageboot": [
@@ -1829,6 +1871,20 @@
       "source": "https://gazillionindustries.com/landing-20261010/smplutility/media/lockup.png"
     }
   ],
+  "squashz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Squashz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Squashz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Squashz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Squashz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "squealz": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -1939,6 +1995,20 @@
       "source": "https://raw.githubusercontent.com/drose030/trackyard/main/docs/images/editor.png",
       "repo": "drose030/trackyard",
       "note": "Trackyard editor UI from the README; lossless WebP"
+    }
+  ],
+  "tralalaz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Tralalaz/releases/tag/v0.1.2",
+      "repo": "GreasyCratez/Tralalaz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Tralalaz/releases/tag/v0.1.2",
+      "repo": "GreasyCratez/Tralalaz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
   "triadz": [
@@ -2716,6 +2786,20 @@
       "file": "screenshots/02-shift-controls.webp",
       "source": "https://github.com/GreasyCratez/Riftz/releases/tag/v0.3.1",
       "repo": "GreasyCratez/Riftz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "scrubz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Scrubz/releases/tag/v0.1.2",
+      "repo": "GreasyCratez/Scrubz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Scrubz/releases/tag/v0.1.2",
+      "repo": "GreasyCratez/Scrubz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],

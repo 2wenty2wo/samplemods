@@ -1,0 +1,17 @@
+name: Goldz
+description: >-
+  A transparent gold-pedal style overdrive with a clean path that fades out as the drive comes in. Runs as a Knob FX on the MPC Sample, with Gain, Treble and Output on the knobs and Voice, Clip and Bass on Shift.
+repo: GreasyCratez/Goldz
+author: GreasyCratez
+status: experimental # README: "tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10."
+tags:
+  - vst
+  - effect
+  - distortion
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
