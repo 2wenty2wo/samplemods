@@ -3,14 +3,14 @@ description: >-
   Telephone-line simulator and feedback synth: line filters, phase jitter, frequency shift, 2nd and 3rd harmonic distortion, noise, a pulse sequencer, loop delay and codec grit. Runs as a Knob FX on the MPC Sample, with Feedback, Shift Hz and Line on the knobs and Jitter, 2nd Dist and Mix on Shift.
 repo: GreasyCratez/Linez
 author: GreasyCratez
-status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+status: experimental # Release notes: "Tested on MPC Key 61 (MPC OS 3.10.1.12)."
 tags:
   - vst
   - effect
   - lofi
   - knob-fx
 install: sd-card
-firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+firmware: 1.4.0+ # README: "Linez also runs on the MPC Sample as a Knob FX: firmware v1.4.0 or later"
 runs_on: [device]
 audience: [musician]
 price: free

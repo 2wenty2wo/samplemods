@@ -2311,6 +2311,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "linez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Linez/releases/tag/v1.1.1",
+      "repo": "GreasyCratez/Linez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Linez/releases/tag/v1.1.1",
+      "repo": "GreasyCratez/Linez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "loop-club": [
     {
       "file": "screenshots/01-loop.webp",
