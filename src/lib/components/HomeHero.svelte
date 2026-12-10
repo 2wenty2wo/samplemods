@@ -34,7 +34,8 @@
 	.hero-band {
 		position: relative;
 		z-index: 2;
-		padding: 2.2rem 0;
+		/* Top matches the other pages, whose hero sits under a ~27px "← Catalog" crumb. */
+		padding: calc(1.7rem + 27px) 0 2.2rem;
 		margin-bottom: 2.75rem;
 		overflow-x: clip;
 	}
@@ -100,7 +101,7 @@
 	.hero-mascot-slot {
 		position: absolute;
 		right: 20px;
-		top: -48px;
+		top: -66px;
 		bottom: -1.3rem;
 		width: 380px;
 		overflow: hidden;
