@@ -2,7 +2,9 @@
 
 <a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
 
-<img src="assets/readme-user-banner.webp" alt="ArpeggiGator — original gator artwork in purple and gold" width="500">
+<a href="https://oscillune.github.io/ArpeggiGator/"><img src="assets/project-site.svg" alt="Open the ArpeggiGator project website" width="270" height="48"></a>
+
+<a href="https://oscillune.github.io/ArpeggiGator/"><img src="assets/readme-user-banner.webp" alt="ArpeggiGator — original gator artwork in purple and gold" width="500"></a>
 
 # ArpeggiGator 🐊
 
@@ -18,7 +20,7 @@
 
 **Stable: [v0.0.7.12](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.0.7.12)** — verified 0.0.7.x build (**firmware 1.3.0.12 only**; `116/116` unit tests passed in both feature modes).
 
-**[User manual (v0.1.2.1)](https://github.com/OSCILLUNE/ArpeggiGator/blob/main/docs/USERS-MANUAL-0.1.2.1.md)** · **[Archived manual (v0.1.1.3)](https://github.com/OSCILLUNE/ArpeggiGator/blob/main/docs/USERS-MANUAL-0.1.1.3.md)**
+**[Project website](https://oscillune.github.io/ArpeggiGator/)** · **[User Manual (v0.1.2.1)](https://oscillune.github.io/ArpeggiGator/user-manual.html)** · **[Archived manual (v0.1.1.3)](https://github.com/OSCILLUNE/ArpeggiGator/blob/main/docs/USERS-MANUAL-0.1.1.3.md)**
 
 ❤️ SPONSOR: <a href="https://github.com/sponsors/OSCILLUNE"><img src="assets/github-red.svg" alt="GITHUB" width="62" height="16"></a> / <a href="https://ko-fi.com/arpeggigator"><img src="assets/kofi-red.svg" alt="KOFI" width="39" height="16"></a> ☕
 
@@ -46,7 +48,7 @@ A Linux terminal for the AKAI MPC Sample. Run Bash and type with the pads. Sampl
 
 </div>
 
-[Installation](#installation) · [Interface](#interface-tree) · [Shortcuts](#shortcuts) · [Parameters](#parameters) · [Modes](#modes) · [Procedures](#procedures) · [Download](#download)
+[Installation](#installation) · [How to launch](#how-to-launch-arpeggigator) · [Interface](#interface-tree) · [Shortcuts](#shortcuts) · [Parameters](#parameters) · [Modes](#modes) · [Procedures](#procedures) · [Download](#download)
 
 ---
 
@@ -253,15 +255,24 @@ The three **B** buttons are the soft keys immediately above the MPC display.
 
 **Uninstall / restore:** power off the MPC, remove the ArpeggiGator card or restore your backed-up `autorun/` folder (leaving `MPC-Sample/` intact), and reboot.
 
-## Preview
+## How to launch ArpeggiGator
 
-<div align="center">
+1. **Open ArpeggiGator:** after installing, press **SAMPLE**, then **16 LEVELS**. **Hold SHIFT** to reveal the ArpeggiGator controls above the waveform.
+2. **Orbitator via DATA:** while holding **SHIFT**, press the **DATA knob** to open Engine Library. Release SHIFT, turn DATA to **ORBITATOR (5/9)**, then press DATA to select.
+3. **Bombardino via B1:** with the library closed, keep **SHIFT** held and tap **B1** (the left button above the screen) to cycle engines. Starting from **OFF**, tap B1 **nine times** to reach **BOMBARDINO**. Release SHIFT and play a pad.
 
-**Running in the MPC Sample emulator**
+The first GIF shows the **1.4.0.8** Developer Mode and autorun prompts. On **1.3.0.12**, the SD-card autorun loads at boot without Developer Mode. The two engine shortcuts are the same.
 
-<img src="docs/images/led-1-running.jpg" alt="ArpeggiGator running on the MPC Sample" width="760">
+<p align="center">
+<a href="docs/assets/quick-start/01-developer-mode-autorun.gif"><img src="docs/assets/quick-start/01-developer-mode-autorun.gif" alt="Developer Mode and autorun (firmware 1.4.0.8)" width="49%"></a>
+<a href="docs/assets/quick-start/02-orbitator-data.gif"><img src="docs/assets/quick-start/02-orbitator-data.gif" alt="Orbitator using SHIFT and the DATA knob on the MPC Sample" width="49%"></a>
+</p>
 
-</div>
+<p align="center">
+<a href="docs/assets/quick-start/03-bombardino-shift-b1.gif"><img src="docs/assets/quick-start/03-bombardino-shift-b1.gif" alt="Bombardino using SHIFT and the left screen button, B1, on the MPC Sample" width="99%"></a>
+</p>
+
+*Recorded in the MPC Sample emulator. Full-panel artwork: Virtual MPC Sample by orrpunk-art ([MIT license](docs/assets/quick-start/LICENSE-virtual-mpc-sample.txt)).*
 
 > ### ⚠️ Compatibility — read before you insert the card
 >
@@ -283,16 +294,16 @@ Three versions are listed — **v0.1.2.1** (latest / default), **v0.1.1.3** (pre
 
 <strong style="color:#dc2626">NEW! Now works on BOTH AKAI MPC Sample firmware 1.4 (1.4.0.8) and 1.3 (1.3.0.12) in one universal package!</strong>
 
-| Version | Artifact (two links per version) | Size | Purpose | SHA-256 |
+| Version | Artifact | Size | Purpose | SHA-256 |
 |:--|:--|:--|:--|:--|
-| **v0.1.2.1** (latest / default) | [`arpeggigator-v0.1.2.1.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.2.1/arpeggigator-v0.1.2.1.zip) | 356,598 B | Ready-to-use universal SD-card package (8 entries) for physical MPC Sample **1.4.0.8** and **1.3.0.12**. Extract all files to SD root. | `8dc93dbb8f487ce78c47e887f5c94a6d733781a03bd53927da1bc063201e31cc` |
-| **v0.1.2.1** (latest / default) | [`arpeggigator-v0.1.2.1-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.2.1/arpeggigator-v0.1.2.1-lab.so) | 677,512 B | Emulator / QA-DEV (`1.4.0.8` + `1.3.0.12`) via `python3 lab.py preload …`. **This is not an SD-card package.** | `772910c98267d16c10a94602107585fdda245e8d6cd677e31788f59c21fd69cc` |
-| v0.1.1.3 (previous) | [`arpeggigator-v0.1.1.3.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.1.3/arpeggigator-v0.1.1.3.zip) | 352,275 B | SD-card package for physical MPC Sample **1.3.0.12 only**. | `5571902cc63d192ab8ea655c14be49d995465b7c5ebdc42686f95b49643e747d` |
-| v0.1.1.3 (previous) | [`arpeggigator-v0.1.1.3-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.1.3/arpeggigator-v0.1.1.3-lab.so) | 676,448 B | Emulator / QA-DEV (**1.3.0.12 only**). **This is not an SD-card package.** | `4c5ab3d1272d02e67ffca714aaeddb171075bda2e89b59696c84314a829af064` |
-| v0.0.7.12 (stable) | [`arpeggigator-v0.0.7.12.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.0.7.12/arpeggigator-v0.0.7.12.zip) | 321,572 B | SD-card package for physical MPC Sample **1.3.0.12 only**. | `c066f1214d4acd80473af7229d9a9030491a7461ca0e00f02957dd8395d98e2a` |
-| v0.0.7.12 (stable) | [`arpeggigator-v0.0.7.12-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.0.7.12/arpeggigator-v0.0.7.12-lab.so) | 611,232 B | Emulator / QA-DEV (**1.3.0.12 only**). **This is not an SD-card package.** | `054a1a7fdc8bda7e325a34d610bec3d703e6a54fed1695fda58a0d5ffe7f204c` |
+| **v0.1.2.1** (latest / default) | [`arpeggigator-v0.1.2.1.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.2.1/arpeggigator-v0.1.2.1.zip) | 356,598 B | Ready-to-use universal SD-card package (8 entries) for physical MPC Sample **1.4.0.8** and **1.3.0.12**. Extract all files to SD root. | <code>8dc93dbb8f487ce7</code><br><code>8c47e887f5c94a6d</code><br><code>733781a03bd53927</code><br><code>da1bc063201e31cc</code> |
+| **v0.1.2.1** (latest / default) | [`arpeggigator-v0.1.2.1-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.2.1/arpeggigator-v0.1.2.1-lab.so) | 677,512 B | Emulator / QA-DEV (`1.4.0.8` + `1.3.0.12`) via `python3 lab.py preload …`. **This is not an SD-card package.** | <code>772910c98267d16c</code><br><code>10a94602107585fd</code><br><code>da245e8d6cd677e3</code><br><code>1788f59c21fd69cc</code> |
+| v0.1.1.3 (previous) | [`arpeggigator-v0.1.1.3.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.1.3/arpeggigator-v0.1.1.3.zip) | 352,275 B | SD-card package for physical MPC Sample **1.3.0.12 only**. | <code>5571902cc63d192a</code><br><code>b8ea655c14be49d9</code><br><code>95465b7c5ebdc426</code><br><code>86f95b49643e747d</code> |
+| v0.1.1.3 (previous) | [`arpeggigator-v0.1.1.3-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.1.3/arpeggigator-v0.1.1.3-lab.so) | 676,448 B | Emulator / QA-DEV (**1.3.0.12 only**). **This is not an SD-card package.** | <code>4c5ab3d1272d02e6</code><br><code>7ffca714aaeddb17</code><br><code>1075bda2e89b5969</code><br><code>6c84314a829af064</code> |
+| v0.0.7.12 (stable) | [`arpeggigator-v0.0.7.12.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.0.7.12/arpeggigator-v0.0.7.12.zip) | 321,572 B | SD-card package for physical MPC Sample **1.3.0.12 only**. | <code>c066f1214d4acd80</code><br><code>473af7229d9a9030</code><br><code>491a7461ca0e00f0</code><br><code>2957dd8395d98e2a</code> |
+| v0.0.7.12 (stable) | [`arpeggigator-v0.0.7.12-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.0.7.12/arpeggigator-v0.0.7.12-lab.so) | 611,232 B | Emulator / QA-DEV (**1.3.0.12 only**). **This is not an SD-card package.** | <code>054a1a7fdc8bda7e</code><br><code>325a34d610bec3d7</code><br><code>03e6a54fed1695fd</code><br><code>a58a0d5ffe7f204c</code> |
 
-Verify the chosen package before inserting the card (`shasum -a 256` on macOS, `sha256sum` on Linux):
+[Copy-ready SHA-256 checksums (SHA256SUMS)](docs/SHA256SUMS). Verify the chosen package before inserting the card (`shasum -a 256` on macOS, `sha256sum` on Linux):
 
 ```
 shasum -a 256 arpeggigator-v0.1.2.1.zip
@@ -317,7 +328,7 @@ ArpeggiGator is licensed **GPL-3.0** (`GPL-3.0-only`); see [LICENSE](LICENSE). T
 
 ## Development notes
 
-Interested in the implementation? See the [changelog](CHANGELOG.md) and the [user manual](https://github.com/OSCILLUNE/ArpeggiGator/blob/main/docs/USERS-MANUAL-0.1.2.1.md).
+Interested in the implementation? See the [changelog](CHANGELOG.md) and the [User Manual](https://oscillune.github.io/ArpeggiGator/user-manual.html).
 
 ## Contact
 
