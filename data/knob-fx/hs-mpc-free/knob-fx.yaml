@@ -2,8 +2,8 @@ name: Henry Skillz Free Effects
 description: >-
   Eight free, open-source insert effects for a stock MPC Sample on firmware 1.4: saturation, an
   exciter, a feedback compressor, drive into filter, a tube strip, bass mono, a scratch scrubber and
-  a talkbox. Separate from the 22-effect HS Effects pack. On firmware 1.4.0.8, SampQOL OS 0.5.0+
-  also loads them as Knob FX and insert effects.
+  a talkbox. Separate from the 22-effect HS Effects pack. On firmware 1.4.0.8, use the separate
+  SampQOL download with SampQOL OS 0.5.2 or newer to load them as Knob FX or insert effects.
 repo: Holla-Back-Entertainment/hs-mpc-free
 author: Holla-Back-Entertainment
 author_url: https://www.henryskillz.com
@@ -13,9 +13,11 @@ tags:
   - vst
 install: sd-card
 firmware: 1.4.0+ # README: "Eight free effects for the Akai MPC Sample on firmware 1.4 ... stock 1.3 cannot load them"
-firmware_ignore: ["1.3.0.12"] # README mentions 1.3.0.12 only for a host-simulator run; stock 1.3 cannot load them
+# 1.3.0.12 was a host-simulator run, not stock plugin support. The 1.4.0.8 mention is for the
+# separate SampQOL install; stock firmware is already covered by 1.4.0+.
+firmware_ignore: ["1.3.0.12", "1.4.0.8"]
 runs_on: [device]
 audience: [musician]
 price: free
 source: open # MIT
-# SampQOL OS v0.5.0 README/CHANGELOG: "VST2 effect plugins (for example the free HS Effects of Henry Skillz) work as Knob FX and as insert effects" on firmware 1.4.
+# README, SampQOL install: "SampQOL OS 0.5.2 or newer" on firmware 1.4.0.8.

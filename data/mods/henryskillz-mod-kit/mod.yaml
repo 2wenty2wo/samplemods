@@ -12,8 +12,9 @@ tags:
   - sampqol
 install: sd-card
 firmware: 1.3.0.12
-# 1.4.0.7 belongs to the HS Plug and Play Card; the D.S.B kit itself is 1.3.0.12 only
-firmware_ignore: ["1.4.0.7"]
+# 1.4.0.7 belongs to the HS Plug and Play Card. The README directs 1.4.0.8 users to the
+# separate HS Effects SampQOL download, not this kit: "This kit is for firmware 1.3.0 (1.3.0.12) only."
+firmware_ignore: ["1.4.0.7", "1.4.0.8"]
 requires:
   - sampqol-os
 website: https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/
