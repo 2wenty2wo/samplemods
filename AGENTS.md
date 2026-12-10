@@ -77,7 +77,7 @@ Compatibility must stay a one-line YAML edit that a stranger can make in GitHub'
 - Catalog screenshots are **WebP only**, never PNG, even though `CONTRIBUTING.md` lists other formats. Use lossless WebP when it stays small; the guideline is 500 KB or less.
 - Use real 320×240 MPC Sample screen captures. Don't use images of the big MPC's touchscreen, mockups or cropped video frames.
 - Only show publicly released builds.
-- **Knob FX:** show the normal page and the SHIFT page (`01-<id>.webp`, `02-<id>-shift.webp`). Skip the SHIFT shot when it's identical.
+- **Knob FX:** show the normal page and the SHIFT page (`01-knob-fx.webp`, `02-shift-controls.webp`). Skip the SHIFT shot when it's identical.
 - In animated WebPs, put the meaningful frame first.
 - **Credit every screenshot** in `data/media-sources.json`, with `source` set to where it came from.
 
