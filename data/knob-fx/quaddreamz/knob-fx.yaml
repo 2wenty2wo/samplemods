@@ -3,7 +3,7 @@ description: >-
   Rack multi-effect with EQ, chorus or flange, delay and reverb running at once in seven configurations, with 90 factory programs. Runs as a Knob FX on the MPC Sample, with Decay, Time and Effects on the knobs and Config, Rev Type and Feedback on Shift.
 repo: GreasyCratez/QuadDreamz
 author: GreasyCratez
-status: experimental # README "Status" lists an MPC Key 61 test only; no MPC Sample test recorded.
+status: experimental # README: "Tested on the MPC Key 61 (MPC OS 3.10.1.12), 2026-12-10." No MPC Sample test recorded.
 tags:
   - vst
   - effect
