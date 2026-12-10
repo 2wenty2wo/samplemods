@@ -5300,8 +5300,8 @@
     "database_id": 1453175677,
     "stars": 107,
     "forks": 20,
-    "pushed_at": "2026-12-10T22:05:15Z",
-    "last_commit_at": "2026-12-10T22:04:21Z",
+    "pushed_at": "2026-12-10T22:46:13Z",
+    "last_commit_at": "2026-12-10T22:43:59Z",
     "contributors": 6,
     "open_issues": 40,
     "license": "AGPL-3.0",
@@ -5309,10 +5309,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.14.1",
-      "published_at": "2026-12-10T21:58:32Z"
+      "tag": "v0.14.2",
+      "published_at": "2026-12-10T22:47:03Z"
     },
     "releases": [
+      {
+        "tag": "v0.14.2",
+        "name": "Melodee 0.14.2",
+        "prerelease": false,
+        "published_at": "2026-12-10T22:47:03Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.14.2",
+        "body": "Melodee 0.14.2 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds SELECT to Roll: mark notes one at a time, wherever they are in the pattern.\n\n## Update\n\n- **From 0.2.x to 0.14.1:** copy `Melodee-MPC-Sample-v0.14.2.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.14.2?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n\n## Changed\n\n- **SELECT on Roll: mark notes one at a time.** Tap **SHIFT** twice quickly to turn **SELECT** on (the header shows **SELECT**). The encoder and **−** / **+** then move the cursor while the marked notes stay where they are, and a push of the encoder marks or unmarks the note under the cursor, so you can mark notes that are not next to each other. Tap **SHIFT** once to leave **SELECT**; the marked notes then move, nudge, mute, copy and erase together as before. Notes you had marked stay marked when **SELECT** starts.\n\nThe changes in 0.14.1 (select a pad's notes on Roll, NUDGE on marked notes, three fixes) are in the [0.14.1 notes](https://github.com/keremimo/melodee-sample/releases/tag/v0.14.1).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.14.1",
         "name": "Melodee 0.14.1",
@@ -5330,15 +5339,6 @@
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.14.0",
         "body": "Melodee 0.14.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release makes the workflow shorter: one way to do each job, fewer questions, notices of a symbol and a few words, and several keys moved to match the rest of the app. Read **Changed** before you play.\n\n## Update\n\n- **From 0.2.x to 0.13.2:** copy `Melodee-MPC-Sample-v0.14.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.14.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n\n## Changed: read this first\n\n- **One swing on the pattern pages.** **K3** on Patterns, with **SEQ** held and on Basic Sequences now sets the swing of the selected track's pattern, the same value as Time Correct's **K3**. That swing now plays at any Time Correct strength. The swing for every track is **K2** on the Tempo page only. Projects saved before sound the same: each pattern's swing loads scaled by its strength, as it was heard (a swing set at strength 0 loads as 50 %).\n- **One name for a pattern.** Every page and notice names a pattern by its bank and pad, **A1** to **H16**, as Song, Time Correct and prints did: the Patterns cells, the pattern cards (**A2 LENGTH**, **A2 Q**), the editors' header, the SEQ sheet and the notices. Before, most of them read P1 to P128. A queued cell on Patterns shows a clock in place of NEXT. Files, MIDI and exports keep the numbers 1–128.\n- **SEQ held: each pad launches, a held pad makes a chain.** With **SEQ** held, each pad you press launches its pattern and the last one pressed plays. Before, the pads after the first in one hold made a chain, so changing your mind (4, then 2) made the chain 4, 2. To make a chain now, hold its first pad and press the others in order; with **SHIFT**, the same for sequences. A held pad + pad with **SEQ** held no longer copies a pattern: copy with **SHIFT** + **ERASE**, or hold a pad and press another on Patterns.\n- **Step Edit keeps STEPS for each track.** The pads' mode (**SHIFT** + **B1** **PADS**: PLAY or STEPS) is kept a track at a time: Step Edit opens in the mode you left on the selected track. Before, one mode served every track.\n- **The header names the pattern you hear.** On Roll, Motion and Step Edit, while a launch waits for the pattern's end, the amber chip of the pattern you edit has the pattern you hear beside it: **B5** **▶A1**. While **SEQ RECORD** is armed, a red chip in the header says what the take does: a magnet and **Q 1/16** (Rec Quantize on the pattern's Q) or **Q OFF**; on an audio track **FREE** for an empty pattern, **1 PASS**, or **REPLACES TAKE** when the pattern has a take (on Stage the pattern's pill adds **FREE** or **REPLACES**).\n- **Song: PLACE moves the cursor to the clip's end.** After **B3** (**PLACE**), or a push on empty time, the cursor is at the end of the new clip, so the next **B3** places the next clip after it, as **DUPLICATE** does.\n- **Settings rows in one place each.** The takeover rows are in Settings > **KNOBS** only; MIDI Config no longer lists them. **File sharing** moved from **AUDIO** and **Reset factory settings** from MIDI Config to **SYSTEM**. Saved settings keep their values.\n- **B1 SAVE with Autosave on.** The Project page's **B1** (**SAVE**) saves the project to its file at once, with Autosave on or off; **SHIFT** + **B1** is **SAVE AS**. A project with no file yet keeps **SAVE AS** on **B1**.\n- **Autosave moved to the Project page.** **SHIFT** + **B2** (**AUTOSAVE**) turns it on or off. Settings > **SEQ** no longer lists it; the value you had is kept.\n- **MENU shows unsaved changes.** On MENU's **GO**, the **PROJECT** tile has an amber edge and dot while the project has changes not on the card.\n- **The Project list asks on the Ask sheet.** **DELETE**, **REVERT** and a **LOAD** that loses changes no longer say PRESS AGAIN: each opens the question sheet, which says what is lost. **B3** does it, **B1** cancels. **ERASE** on a project asks the same way.\n- **Erases that undo brings back no longer ask.** Clearing a pattern or a track, erasing a pad's or a key's notes, a Motion lane or kept punches, replacing a plug-in and a rechop now happen at once. The header names what went, with **SHIFT** + **−** beside it for 3 seconds; **SHIFT** + **−** brings it back. Melodee still asks before a loss undo can't bring back: a file deleted from the card, a project's unsaved changes, Looper audio, settings.\n- **The browser's trim view: START on K1, END on K2.** In the trim view **K1** is **START** and **K2** **END**, as on Trim, and **K3** jumps to another file. In the list **K1** still jumps; **K2** (**END**) on a sample opens the trim view. **SHIFT** + **K1** / **K2** zoom on the start or the end. Before, **K2** and **K3** were the start and end.\n- **Save Sample names itself.** **SHIFT** + **SAMPLE SELECT** on a kit saves the pad's region at once, named after its sample, as Trim Sample does. Before, a Name sheet opened first.\n- **LOAD KIT on an empty kit.** On a kit with no sounds yet, an MPC kit or a file of several banks loads at once as **WHOLE KIT**, without the sheet. **UNDO** takes it back.\n- **TO PADS in one press.** On Chop, a press on **B3** (**TO PADS**) puts the slices on pads at once with your last choice, opens Stage and says where they went and how they play (**B01 · 12 POLY**, or **B01 · 12 → A2** with the pattern written). **UNDO** takes it back. Hold **B3** to open the **TO PADS** sheet as before.\n- **Chop's B1 is CANCEL.** **B1** (**CANCEL**) leaves Chop with the slices as they were when you opened it, in the sample's WAV file too. **UNDO** brings the cuts back. To keep the cuts, leave with **CHOP** or any other page, as before.\n- **Record and Input Config are one page.** **SHIFT** + **SAMPLE** and the mixer's input channel open Record. Before a take, and while you turn **K1** (**SOURCE**), it shows the inputs as sockets, as Input Config did; with a take, the take. **B2** is **INPUT FX**. On a track that is not a kit, the pads play the track.\n- **The pad a sound goes onto pulses first.** On Record, the pad the encoder push records onto pulses while Record waits; with **SHIFT** held, the pad Audio Recall goes onto. In the browser with **SHIFT** held on a sample, the pad **SHIFT** + pad loads onto pulses.\n- **Record and Resample say when a pad's settings go.** A take or Resample onto a pad that had a sound gives the pad the default settings, as before; the message now says **pad reset**, and **UNDO** brings them back.\n- **Sounds: STARRED and RECENT rows.** The Sounds list starts with **STARRED** and **RECENT**, as the sample browser does; the encoder push opens them and **B1** (**BACK**) comes back. The **ALL**, **FAVOURITES** and **RECENT** keys are gone.\n- **Pads play the trimmed sample in the browser** (#150). While the trim view is open, a pad plays the part you keep instead of its own sound, and becomes the pad the encoder push loads onto. From Layers' **LOAD**, you hear the part going onto the layer before you load it. With **SEQ RECORD**, 16 Levels, Note Repeat or the arp on, pads play as before.\n- **A kit's FX on Stage, one FILTER page.** A kit's **B3** goes **MIX**, **SENDS**, **FX**, **FILTER**, **FILT ENV**. **FX** is the last pad's own chain, the same as the Pad FX chain page: **K1**–**K3** the effect, **SHIFT** its second row, the encoder push the next effect or, on the plus, the effect list. **KIT FILT** is gone: the kit filter is **SHIFT** + **K1**–**K3** on **FILTER** (in Full), named as a pad's filter (**CUTOFF**, **RESO**, **TYPE** LPF2, BPF2 or HPF2). The band draws both filters, the one the knobs set solid, the other dashed. Projects sound the same. In Basic a kit pad shows **FX** too.\n- **The project's key has two homes.** Set it on Keys (**SAMPLE** held on a synth track, **K1** / **K2**) or with 16 Levels of type Scale (**K2** / **K3**). **SHIFT** + **K1** / **K2** on Tempo and on Pads no longer set it. Tempo shows the key in its header; on Pads it shows while **SHIFT** is held.\n- **One way through an effect chain.** On a chain page (Pad FX, **SHIFT** + **KNOB FX**), on the mixer's **FX** and on Stage's **FX**, **−** / **+** move to the effect before or after and to the **+**, a tap on **MUTE** turns the effect off or on, **ERASE** removes it and **SHIFT** + **ERASE** copies it. Undo takes each back. On a chain page the encoder now steps the effect's rows (before, **−** / **+** did) and **SHIFT** + **K1**–**K3** set its second row. On Stage's **FX** the encoder push opens the chain page on the effect, or the effect list on the **+**; once you add an effect or press **B1** (**BACK**) you come back to Stage, as you come back to the mixer from its **FX**.\n- **The same knob for the same job.** **START** is **K1** and **END** **K2** on an audio track's **CLIP** too (**LEVEL** moved to **K3**). Time Correct's grid (**Q**) is **K2**, as on Patterns, and the strength **K1**. A Compressor in a chain has the mixer **COMP**'s order: **K1** **THRESH**, **K2** **RATIO**, **K3** **ATTACK**, then **RELEASE**, **MIX**, **MAKEUP**; **RATIO** reads **4:1**. The Filter effect's types are **LPF2**, **BPF2** and **HPF2**, as a pad's filter. **PREVIEW** in the sample browser is **B2**, as on Chop, and the drive (**CARD** / **INTERNAL**) **B3**. A pad's level and the kit's are **LEVEL** and **KIT LEVEL** (the fader's Pad Level and Kit Level); the MIDI track's and Auto Sample's input is **SOURCE**, as on Record. Saved projects keep their values and sound the same. With the stock app's controls on, the browser keeps **PREVIEW** on **B3**, the pads say **VOLUME**, and Time Correct keeps the stock app's knobs.\n- **Knob FX uses the effect list's names.** Knob FX names each effect as the effect picker does: **Room** for Reverb Small, **Plate**, **Echo** for Delay, **Gate** for Noise Gate; the filters read **Filter LPF2**, **Filter HPF2** and **Filter BPF2**. With the stock app's controls on, Knob FX keeps the MPC's names.\n- **Keygroup envelopes have a Shift row.** On a keygroup track's **AMP ENV** and **FILT ENV**, **SHIFT** + **K1** sets the sustain, **SHIFT** + **K2** decay from the start or the end, **SHIFT** + **K3** the release (the decay in Note On mode), as on a kit.\n- **An empty audio pattern grows as you record.** On an audio track, recording into an empty pattern works as Free length does on other tracks: the take starts at the pattern's top, the pattern grows a bar at a time, and **SEQ RECORD** or **STOP** ends it at the end of the bar playing (in a bar's first eighth, at the bar line just passed). Stage counts **BAR 3** and **INPUT** says **RECORDS A1 BAR BY BAR**. A pattern with a length set on Patterns, or with a take, records one pass as before. One undo makes the pattern Free again.\n- **Looper COMMIT into an audio track.** With an audio track selected, the loop's sheet **B2** (**COMMIT**) puts the loop into the pattern in hand as its take, and names it: **TO 13 · A1**. The pattern takes the loop's length in whole bars; one undo puts it back. The project must have been saved (**SAVE FIRST**); **+ NOTE** stays for ",
         "truncated": true
-      },
-      {
-        "tag": "v0.13.2",
-        "name": "Melodee 0.13.2",
-        "prerelease": false,
-        "published_at": "2026-12-08T19:54:10Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.13.2",
-        "body": "Melodee 0.13.2 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\n## Update\n\n- **From 0.2.x to 0.13.1:** copy `Melodee-MPC-Sample-v0.13.2.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.13.2?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Changed: read this first\n\n- **Spring Reverb on firmware 1.4.0.7 has no spring.** Melodee no longer carries the stock app's spring sound: it reads it from the stock app on your MPC when it starts. On firmware 1.3.0.12 and 1.4.0.8 Spring Reverb sounds as before. On 1.4.0.7 its wet sound is silent; update the firmware to 1.4.0.8 to get it back.\n\n## Fixed\n\n- **Instrument notes cut out in busy projects**. All tracks together could read 96 instrument notes from the card at once; past that, a new note played about a third of a second and stopped, and released notes kept their place until their tails ended. Now 256 read at once, and past that a new note takes the place of the oldest note already released, which fades out.\n- **Trim knobs jumped back on long samples** (#136). On a sample longer than about 6 minutes, **K1**-**K3** on Trim jumped back to the start past two thirds of their travel. They now follow the knob across samples up to 6 hours.\n- **Programs missing in big folders** (#140). The browser read only the first 4000 files of a folder, so programs and folders after them were not listed. It now lists them first, before the samples. A folder of more than 16384 rows shows its count with a **+**.\n- **Plug-in parameter names stayed after a preset** (#138). A CLAP plug-in that renames its parameters when a preset loads (Surge XT's macros) now shows the new names on **EDIT**, also when the project opens again.\n- **Pasting marked notes on Roll** (#137). After **SHIFT** + **ERASE** copied the marked notes, the encoder moved the notes with the cursor, so **Push** pasted them onto themselves. The encoder now moves only the cursor.\n- **Audio patterns could not be cleared** (#135). Clearing a pattern of an audio track (**Seq** + **ERASE** + pad) now clears its audio too, and the question says so. **Undo** brings it back.\n- **Sequence pad did not follow a follow action** (#132). When follow actions move the tracks into another sequence, that sequence becomes the one in hand and its pad lights.\n- **Clip Matrix imports: tempo and clip lengths** (#131). With the master tempo off, a Clip Matrix project now opens at its sequence's tempo, not the master tempo the MPC keeps beside it. A clip with Loop on is as long as its loop, not its start to end.\n- **K1 JUMP went past a one-row list** (#147). In a list with one row, on the browser, the plug-in picker and the Project list, turning **K1** right showed `02/1` and **Push** loaded nothing. **K1** now stays on the last row.\n- **Shift + wheel on a plug-in's own page** fine-edited the last knob turned. It now reaches the plug-in's page, as the wheel does.\n- **Empty pages at start with the boot animation off**. The pages of an empty project showed for a moment before the start project opened. Nothing is drawn now until it is in.\n- **Reinstalling an expansion kept changed files** (#146). Installing an updated `.xpn` again skipped every file already on the card at the same size, so a changed mute group or a sample rendered again at the same length did not land. Files are now compared by their contents (CRC-32), and only the changed ones are written.\n\nEverything new in 0.13.0 is in its [release notes](https://github.com/keremimo/melodee-sample/releases/tag/v0.13.0) and in [CHANGELOG.md](https://github.com/keremimo/melodee-sample/blob/main/CHANGELOG.md).\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -5602,8 +5602,8 @@
     "database_id": 1490327050,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-10T21:50:50Z",
-    "last_commit_at": "2026-12-10T21:50:10Z",
+    "pushed_at": "2026-12-10T22:43:14Z",
+    "last_commit_at": "2026-12-10T22:13:13Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -5824,6 +5824,45 @@
     "releases": [],
     "archived": false
   },
+  "orrpunk-art/altstore": {
+    "full_name": "orrpunk-art/altstore",
+    "database_id": 1487449972,
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-12-09T12:33:20Z",
+    "last_commit_at": "2026-12-09T12:32:54Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "AltStore Classic downloads for MPC Mix",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "mpc-mix-0.2.0-96",
+      "published_at": "2026-12-07T19:41:36Z"
+    },
+    "releases": [
+      {
+        "tag": "mpc-mix-0.2.0-96",
+        "name": "MPC Mix 0.2.0 (build 96)",
+        "prerelease": false,
+        "published_at": "2026-12-07T19:41:36Z",
+        "html_url": "https://github.com/orrpunk-art/altstore/releases/tag/mpc-mix-0.2.0-96",
+        "body": "Adds MIDI Learn for external MIDI controllers. Map knobs, faders, and buttons to mixer and effect controls, with pickup for absolute faders, relative encoders, 14-bit CC, and MIDI feedback. Create, import, and export mapping profiles. Open Settings → MIDI in MPC Mix to get started.\n\nRequires iOS or iPadOS 16.4 or later. The matching bridge ZIP for each MPC Sample firmware is included with this release. Follow the microSD installation instructions before connecting for live MPC processing.\n\n## Downloads\n\n- [iPhone and iPad IPA](https://github.com/orrpunk-art/altstore/releases/download/mpc-mix-0.2.0-96/mpc-mix-0.2.0-96.ipa)\n- [Bridge for firmware 1.3.0.12](https://github.com/orrpunk-art/altstore/releases/download/mpc-mix-0.2.0-96/MPC-Mix-SD-1.3.0.12.zip)\n- [Bridge for firmware 1.4.0.8](https://github.com/orrpunk-art/altstore/releases/download/mpc-mix-0.2.0-96/MPC-Mix-SD-1.4.0.8.zip)\n\n[Install MPC Mix and prepare the microSD card](https://orrpunk-art.github.io/altstore/#sd-bridge)\n\nGitHub's automatic Source code archives contain only the distribution repository.\n",
+        "truncated": false
+      },
+      {
+        "tag": "mpc-mix-0.2.0-92",
+        "name": "MPC Mix 0.2.0 (build 92)",
+        "prerelease": false,
+        "published_at": "2026-12-07T18:38:49Z",
+        "html_url": "https://github.com/orrpunk-art/altstore/releases/tag/mpc-mix-0.2.0-92",
+        "body": "First public AltStore Classic beta for iPhone and iPad.\n\nMix pads with level, pan, mute and solo. Use built-in effects or host compatible Audio Units already installed on the device. Edit slices and instrument notes, record selected pads and export WAV stems.\n\nRequires iOS or iPadOS 16.4 or later. Live MPC processing requires the matching MPC Mix companion bridge for your Akai MPC Sample firmware.\n\n## MPC Sample microSD downloads\n\nChoose the ZIP for your current firmware and extract it to the root of an exFAT microSD card. [Firmware-specific instructions](https://orrpunk-art.github.io/altstore/#sd-bridge)\n\n- [Firmware 1.3.0.12 bridge ZIP](https://github.com/orrpunk-art/altstore/releases/download/mpc-mix-0.2.0-92/MPC-Mix-SD-1.3.0.12.zip) · SHA-256 `11ff007706984e388dff6aad29b33de34a62650fb9a4cda224ca198ac6e3cbde`\n- [Firmware 1.4.0.8 bridge ZIP](https://github.com/orrpunk-art/altstore/releases/download/mpc-mix-0.2.0-92/MPC-Mix-SD-1.4.0.8.zip) · SHA-256 `c38602da7438ed0bcc21752fbdcb1302c96792be436aff9e1981dbeabe17f19f`\n\nGitHub generates the Source code downloads from this distribution repository. They contain the catalog, website, and publication scripts.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "orrpunk-art/mpc-sample-root-ssh": {
     "full_name": "orrpunk-art/mpc-sample-root-ssh",
     "database_id": 1425689361,
@@ -5885,7 +5924,7 @@
     "database_id": 1459432585,
     "stars": 45,
     "forks": 3,
-    "pushed_at": "2026-12-10T21:34:39Z",
+    "pushed_at": "2026-12-10T22:46:37Z",
     "last_commit_at": "2026-12-10T21:16:35Z",
     "contributors": 2,
     "open_issues": 2,
@@ -6383,6 +6422,54 @@
         "published_at": "2026-12-08T11:33:10Z",
         "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.1",
         "body": "The trash could be filled from the page but not emptied. An old copy left by an update\nhad no action at all, and a removal had only Restore, so clearing anything meant the\nterminal. Each row now deletes itself and says what it is about to lose. Behind that,\ntwo things that made a failed delete look like a page bug: a handler's exception became\na 500 with the reason discarded, and a folder that refused to go was cleared from the\nrecord anyway, leaving files on the card that no view listed.\n\n### Added\n\n- **Delete on a trash row**, on both kinds. It names the size first and acts on that row\n  alone. The route takes one folder, never a list, so `empty-trash --all` stays the only\n  bulk irreversible step and `/api/empty-trash` still does not exist.\n- **`mpcpm empty-trash <folder>`** deletes one row from the terminal, by the path\n  `mpcpm trash` prints. A package can sit in the trash twice, as a removal and as the\n  copy an update retired, so an id that names both is answered with both rather than\n  guessed at.\n\n### Fixed\n\n- **A folder the card will not give up keeps its row.** `rmtree(ignore_errors=True)`\n  reports nothing, and an exFAT card on a Mac can refuse one file while every other one\n  goes. The delete now counts what survived, keeps the record and the row, and says how\n  many files are still there; `empty-trash` reports the same instead of calling it\n  purged.\n- **A handler that throws prints its traceback.** It used to become a 500 body with the\n  reason discarded; the terminal is the only place a traceback can land.\n- **A deleted old copy stops being listed on the install record**, which carried its own\n  copy of the retired entry and kept pointing at a folder nobody could see.\n- **A click that never reaches the server says so.** `TypeError: Failed to fetch` was\n  logged bare; it now reads as a dead server, says nothing was deleted, and the row's\n  button reads `Deleting…` while the request is in flight.\n\n### Changed\n\n- `install.trashed()` gives a removal row `kind: removed`, the same field the retired\n  folders already carried, instead of leaving it to every reader to invent.\n- Trash sizes on the page read in kB and B: a launcher's entry file is 2 kB, and\n  `0.0 MB` on a delete confirmation reads as nothing at all.\n- The README says what the four row verbs do, Remove, Park, Forget and Delete, and which\n  one of them is the destructive one.\n\n---\n\n`mpcpm-0.4.1-py3-none-any.whl` below, 13 verified recipes, no drafts.\n\n```\npip install mpcpm-0.4.1-py3-none-any.whl\n```\n\nBack up your card before any operation in this app. `verified` is about install steps, not\nabout whether a package is safe.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "zay2001-beatsbylonza/GPP-Link": {
+    "full_name": "zay2001-beatsbylonza/GPP-Link",
+    "database_id": 1459027331,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-09T16:00:03Z",
+    "last_commit_at": "2026-12-09T16:00:03Z",
+    "contributors": 2,
+    "open_issues": 1,
+    "license": "MIT",
+    "description": null,
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.3.0",
+      "published_at": "2026-12-08T22:54:12Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.3.0",
+        "name": "GPP Link 1.3.0",
+        "prerelease": false,
+        "published_at": "2026-12-08T22:54:12Z",
+        "html_url": "https://github.com/zay2001-beatsbylonza/GPP-Link/releases/tag/v1.3.0",
+        "body": "",
+        "truncated": false
+      },
+      {
+        "tag": "v1.2.1",
+        "name": "GPP Link 1.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-08T22:28:05Z",
+        "html_url": "https://github.com/zay2001-beatsbylonza/GPP-Link/releases/tag/v1.2.1",
+        "body": "Jog wheel fix: every click moves one file on all pickers, including RECEIVED. Hub page: Send to GPP button on every file.",
+        "truncated": false
+      },
+      {
+        "tag": "v1.2.0",
+        "name": "GPP Link 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-11-21T21:28:59Z",
+        "html_url": "https://github.com/zay2001-beatsbylonza/GPP-Link/releases/tag/v1.2.0",
+        "body": "GPP Link 1.2.0 — the RECEIVED tab\r\n\r\nNew: RECEIVED tab (cassette side B)\r\n- See everything your MPC has received: the files in From Computer, newest first, with a files-received counter\r\n- Turn Received and press PLAY to hear a received beat on the cassette (your computer converts it; nothing is kept there)\r\n- SEND TO FOLDER and SEND TO GET PRODUCERS PAID on this tab send the received beat\r\n- Load received beats in the MPC browser: MPC User > From Computer\r\n\r\nNew look\r\n- The bars on the cassette bounce to the sound: bass on the left, highs on the right, red tips when it's loud\r\n- Pickers show the file name big and yellow (full width on the long bars) with a 3 / 48 counter, no slider bar\r\n- BEATS BY LONZA sticker on the cassette\r\n\r\nBetter to use\r\n- Browse while you listen: turning a Q-Link or the data wheel keeps the beat playing. PLAY on another beat switches to it; PLAY on the same beat stops it\r\n- Q-Links only scroll the lists, so a knob turned by accident never sends a file or starts the tape\r\n- The Q-Link highlight is a thin strip instead of a box over the controls\r\n- Tip: tap a list and turn the data wheel to scroll without the MPC's Q-Link sidebar\r\n- Lists keep the beat you picked when new files arrive\r\n\r\nUpdate both parts: the hub on your computer and the plugin on your MPCs (the RECEIVED tab's cassette needs the new hub).\r\nInstall the plugin on the MPC's internal drive (MPC User > VST2 Plugins) on the Live III and XL.\r\n\r\nDownloads\r\n- GPP-Link-Mac.zip: the hub for your Mac (if your beats aren't in Music/Beats, set BEATS_FOLDER in Start GPP Link.command)\r\n- GPP-Link-Windows.zip: the hub for a Windows 10/11 PC (read \"Windows - Read Me First.txt\" inside)\r\n- GPP-Link-1.2.0-mpc-sdk.zip: the plugin folder for any MPC on OS 3.10.1, copy it into VST2 Plugins\r\n- The -mpc-armv7 / -mpc-aarch64 zips are used by the Open MPC Plugin Manager\r\n\r\nTested on the MPC Live III, MPC OS 3.10.1.\r\n\r\nMPC is a trademark of Akai Professional. GPP Link is not affiliated with Akai.\r\n\r\n— BeatsbyLonza",
         "truncated": false
       }
     ],
