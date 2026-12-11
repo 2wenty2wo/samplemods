@@ -1,5 +1,6 @@
 <script>
-	import { base } from '$app/paths';
+	import { padSweep } from '$lib/padSweep.js';
+	import winkMascot from '$lib/mascots/wink.svg?raw';
 </script>
 
 <section class="mpc-hero-band hero-band" aria-label="Catalog overview">
@@ -15,15 +16,7 @@
 				</div>
 
 				<div class="hero-mascot-slot" aria-hidden="true">
-					<img
-						class="hero-mascot-img"
-						src="{base}/mascots/wink.svg"
-						alt=""
-						width="1160"
-						height="1229"
-						aria-hidden="true"
-						decoding="async"
-					/>
+					<div class="hero-mascot-img mascot" use:padSweep>{@html winkMascot}</div>
 				</div>
 			</div>
 		</div>
@@ -114,9 +107,7 @@
 		right: 30px;
 		top: 0;
 		height: 321px;
-		width: auto;
-		max-width: none;
-		display: block;
+		aspect-ratio: 1160 / 1229;
 		filter:
 			drop-shadow(10px 10px 0 #090a0d);
 	}

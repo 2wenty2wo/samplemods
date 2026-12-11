@@ -5,6 +5,7 @@
 	import { SECTIONS, sectionLabel, sectionSingular } from '$lib/categories.js';
 	import catalogMeta from '$lib/catalog-meta.json';
 	import LogoMark from '$lib/LogoMark.svelte';
+	import { padSweep } from '$lib/padSweep.js';
 	import GithubLogo from '$lib/GithubLogo.svelte';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
@@ -93,7 +94,7 @@
 
 <header class="site-topbar">
 	<div class="site-topbar-inner">
-		<a class="brand-lockup" href="{base}/" aria-current={navCurrent('/')}>
+		<a class="brand-lockup" href="{base}/" aria-current={navCurrent('/')} use:padSweep>
 			<LogoMark class="brand-mark" />
 			<span class="wordmark">{SITE_NAME}</span>
 		</a>
@@ -136,7 +137,7 @@
 	<div class="footer-top">
 		<div class="site-footer-inner">
 			<div class="footer-row-main">
-				<div class="footer-brand">
+				<div class="footer-brand" use:padSweep>
 					<LogoMark class="footer-mark" />
 					<p class="wordmark footer-wordmark">{SITE_NAME}</p>
 				</div>

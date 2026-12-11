@@ -1,4 +1,6 @@
 <script>
+	import { padSweep } from '$lib/padSweep.js';
+	import rapperMascot from '$lib/mascots/rapper.svg?raw';
 	import { base } from '$app/paths';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
@@ -157,7 +159,7 @@
 		<div class="mpc-hero-screen scene-screen">
 			<div class="scene-rays" aria-hidden="true"></div>
 			<div class="scene-mascot-slot" aria-hidden="true">
-				<img class="scene-mascot-img" src="{base}/mascots/rapper.svg" alt="" width="1122" height="1270" />
+				<div class="scene-mascot-img mascot" style="aspect-ratio: 1122 / 1270" use:padSweep>{@html rapperMascot}</div>
 			</div>
 			<div class="mpc-hero-top">
 				<div>

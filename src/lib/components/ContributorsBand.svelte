@@ -1,5 +1,6 @@
 <script>
-	import { base } from '$app/paths';
+	import { padSweep } from '$lib/padSweep.js';
+	import heartMascot from '$lib/mascots/heart.svg?raw';
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	/** @type {{
 	 *   contributors: Array<{ login: string, html_url: string, avatar_url: string, contributions: number }>,
@@ -20,7 +21,7 @@
 </script>
 
 <section class="hw-band contributors-band" aria-label="Contributors">
-	<img class="contributors-mascot" src="{base}/mascots/heart.svg" alt="" width="1047" height="1199" />
+	<div class="contributors-mascot mascot" style="aspect-ratio: 1047 / 1199" use:padSweep>{@html heartMascot}</div>
 	<div class="hw-band-inner">
 		<div class="hw-band-head">
 			<h2 class="silk-heading hw-band-title">Contributors</h2>
@@ -80,7 +81,6 @@
 		height: 175px;
 		width: auto;
 		max-width: none;
-		pointer-events: none;
 	}
 
 	.contributor-list {

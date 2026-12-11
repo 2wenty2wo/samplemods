@@ -1,4 +1,6 @@
 <script>
+	import { padSweep } from '$lib/padSweep.js';
+	import submitMascot from '$lib/mascots/submit.svg?raw';
 	import { base } from '$app/paths';
 	import CaretIcon from '$lib/CaretIcon.svelte';
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
@@ -82,7 +84,7 @@ audience: [musician]
 		<div class="mpc-hero-screen submit-screen">
 			<div class="submit-rays" aria-hidden="true"></div>
 			<div class="submit-mascot-slot" aria-hidden="true">
-				<img class="submit-mascot-img" src="{base}/mascots/submit.svg" alt="" width="1428" height="1081" />
+				<div class="submit-mascot-img mascot" style="aspect-ratio: 1428 / 1081" use:padSweep>{@html submitMascot}</div>
 			</div>
 			<p class="mpc-hero-kicker">CONTRIBUTING GUIDE</p>
 			<h1 class="mpc-hero-title">Add or update a project</h1>

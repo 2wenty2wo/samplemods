@@ -1,4 +1,6 @@
 <script>
+	import { padSweep } from '$lib/padSweep.js';
+	import crownMascot from '$lib/mascots/crown.svg?raw';
 	import autoAnimate from '@formkit/auto-animate';
 	import { base } from '$app/paths';
 	import SeoHead from '$lib/SeoHead.svelte';
@@ -61,7 +63,7 @@
 		<div class="mpc-hero-screen makers-screen">
 			<div class="makers-rays" aria-hidden="true"></div>
 			<div class="makers-mascot-slot" aria-hidden="true">
-				<img class="makers-mascot-img" src="{base}/mascots/crown.svg" alt="" width="1089" height="1264" />
+				<div class="makers-mascot-img mascot" style="aspect-ratio: 1089 / 1264" use:padSweep>{@html crownMascot}</div>
 			</div>
 			<div class="mpc-hero-top">
 				<div class="hero-copy">

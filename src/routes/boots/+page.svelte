@@ -1,4 +1,6 @@
 <script>
+	import { padSweep } from '$lib/padSweep.js';
+	import sdcardMascot from '$lib/mascots/sdcard.svg?raw';
 	import { afterNavigate } from '$app/navigation';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
@@ -133,15 +135,7 @@
 				</div>
 
 				<div class="boots-mascot-slot" aria-hidden="true">
-					<img
-						class="boots-mascot-img"
-						src="{base}/mascots/sdcard.svg"
-						alt=""
-						width="1476"
-						height="885"
-						aria-hidden="true"
-						decoding="async"
-					/>
+					<div class="boots-mascot-img mascot" style="aspect-ratio: 1476 / 885" use:padSweep>{@html sdcardMascot}</div>
 				</div>
 			</div>
 		</div>
