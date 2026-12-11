@@ -5,7 +5,8 @@ description: >-
   group. Built-in mic pad recording has automatic pad-strike cleanup.
   Firmware 1.4 supports fullscreen USB Network Remote with whole-pixel scaling.
   Browse MPC Expansions and search for samples and MPC Keygroups on the SD card.
-  Play imported keygroups with editable envelopes. Boots from microSD and runs in RAM.
+  Play imported keygroups with editable envelopes. The manual includes walkthroughs
+  for recording, arranging and mixing. Boots from microSD and runs in RAM.
 repo: AldanisVigo/SamplOS-Releases
 website: https://mpcpluginlab.com/samplos
 author: AldanisVigo
