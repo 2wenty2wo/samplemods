@@ -1747,8 +1747,9 @@
   "sampleterm": [
     {
       "file": "screenshots/00-banner.webp",
-      "source": "https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/main/docs/assets/sampleterm-banner.webp",
-      "repo": "OSCILLUNE/SampleTERM"
+      "source": "https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/v0.2.0/docs/assets/sampleterm-banner.webp",
+      "repo": "OSCILLUNE/SampleTERM",
+      "note": "Official SampleTERM v0.2.0 banner by OSCILLUNE, featuring SampleCHECK."
     },
     {
       "file": "screenshots/01-terminal-session.png",
