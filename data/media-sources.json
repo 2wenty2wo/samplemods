@@ -905,6 +905,38 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, Melodee Sample Engines v0.1.0"
     }
   ],
+  "moodring-panel": [
+    {
+      "file": "screenshots/01-pedal.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/moodring-panel",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, MoodRing Panel v0.1.0, MoodRing v0.3.0"
+    },
+    {
+      "file": "screenshots/02-hidden.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/moodring-panel",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, MoodRing Panel v0.1.0, MoodRing v0.3.0"
+    },
+    {
+      "file": "screenshots/03-dips.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/moodring-panel",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, MoodRing Panel v0.1.0, MoodRing v0.3.0"
+    },
+    {
+      "file": "screenshots/04-bent.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/moodring-panel",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, MoodRing Panel v0.1.0, MoodRing v0.3.0"
+    },
+    {
+      "file": "screenshots/05-midi.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/moodring-panel",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, MoodRing Panel v0.1.0, MoodRing v0.3.0"
+    }
+  ],
   "moonwalkz": [
     {
       "file": "screenshots/01-knob-fx.webp",
