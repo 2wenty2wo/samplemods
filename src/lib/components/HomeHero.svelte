@@ -16,7 +16,7 @@
 				</div>
 
 				<div class="hero-mascot-slot" aria-hidden="true">
-					<div class="hero-mascot-img mascot" use:padSweep>{@html winkMascot}</div>
+					<div class="hero-mascot-img mascot" use:padSweep={'view'}>{@html winkMascot}</div>
 				</div>
 			</div>
 		</div>

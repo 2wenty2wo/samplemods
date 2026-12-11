@@ -159,7 +159,7 @@
 		<div class="mpc-hero-screen scene-screen">
 			<div class="scene-rays" aria-hidden="true"></div>
 			<div class="scene-mascot-slot" aria-hidden="true">
-				<div class="scene-mascot-img mascot" style="aspect-ratio: 1122 / 1270" use:padSweep>{@html rapperMascot}</div>
+				<div class="scene-mascot-img mascot" style="aspect-ratio: 1122 / 1270" use:padSweep={'view'}>{@html rapperMascot}</div>
 			</div>
 			<div class="mpc-hero-top">
 				<div>

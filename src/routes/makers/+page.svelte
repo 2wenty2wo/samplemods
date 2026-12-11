@@ -63,7 +63,7 @@
 		<div class="mpc-hero-screen makers-screen">
 			<div class="makers-rays" aria-hidden="true"></div>
 			<div class="makers-mascot-slot" aria-hidden="true">
-				<div class="makers-mascot-img mascot" style="aspect-ratio: 1089 / 1264" use:padSweep>{@html crownMascot}</div>
+				<div class="makers-mascot-img mascot" style="aspect-ratio: 1089 / 1264" use:padSweep={'view'}>{@html crownMascot}</div>
 			</div>
 			<div class="mpc-hero-top">
 				<div class="hero-copy">

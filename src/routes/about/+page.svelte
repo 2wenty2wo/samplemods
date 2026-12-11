@@ -31,7 +31,7 @@
 		<div class="mpc-hero-screen about-screen">
 			<div class="about-rays" aria-hidden="true"></div>
 			<div class="about-mascot-slot" aria-hidden="true">
-				<div class="about-mascot-img mascot" style="aspect-ratio: 1182 / 1205" use:padSweep>{@html aboutMascot}</div>
+				<div class="about-mascot-img mascot" style="aspect-ratio: 1182 / 1205" use:padSweep={'view'}>{@html aboutMascot}</div>
 			</div>
 			<p class="mpc-hero-kicker">ABOUT THIS PROJECT</p>
 			<h1 class="mpc-hero-title">About {SITE_NAME}</h1>
