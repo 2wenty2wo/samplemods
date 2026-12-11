@@ -164,7 +164,21 @@ export function firmwareFromParam(param) {
   return "";
 }
 
-const ACTIVE_SORTS = new Set(["stars", "updated"]);
+const ACTIVE_SORTS = new Set(["stars", "added", "released", "updated"]);
+
+/**
+ * Sort comparator for two date strings, newest first. Missing or unparseable dates go last.
+ * @param {string | null | undefined} a
+ * @param {string | null | undefined} b
+ * @returns {number}
+ */
+export function newestFirst(a, b) {
+  const at = a ? Date.parse(a) : NaN;
+  const bt = b ? Date.parse(b) : NaN;
+  if (Number.isNaN(at)) return Number.isNaN(bt) ? 0 : 1;
+  if (Number.isNaN(bt)) return -1;
+  return bt - at;
+}
 
 /**
  * How many filters behind the phone "More filters" button are on (firmware and sort), 0 to 2.
