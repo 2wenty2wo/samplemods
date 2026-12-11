@@ -164,7 +164,17 @@ export function firmwareFromParam(param) {
   return "";
 }
 
-const ACTIVE_SORTS = new Set(["stars", "added", "released", "updated"]);
+const ACTIVE_SORTS = new Set(["stars", "added", "updated"]);
+
+/**
+ * When an entry last got something new to download: its latest GitHub release,
+ * or its last commit when it doesn't publish releases (people grab the repo).
+ * @param {{ latest_release?: { published_at?: string | null } | null, last_commit_at?: string | null, pushed_at?: string | null }} entry
+ * @returns {string | null}
+ */
+export function updatedAt(entry) {
+  return entry.latest_release?.published_at || entry.last_commit_at || entry.pushed_at || null;
+}
 
 /**
  * Sort comparator for two date strings, newest first. Missing or unparseable dates go last.

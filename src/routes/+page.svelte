@@ -16,7 +16,8 @@
 		firmwareFromParam,
 		firmwareFilterParam,
 		matchesFirmwareFilter,
-		newestFirst
+		newestFirst,
+		updatedAt
 	} from '$lib/categories.js';
 	import HomeHero from '$lib/components/HomeHero.svelte';
 	import LatestReleasesStrip from '$lib/components/LatestReleasesStrip.svelte';
@@ -162,12 +163,8 @@
 			if (sort === 'added') {
 				return newestFirst(a.added, b.added) || a.name.localeCompare(b.name);
 			}
-			if (sort === 'released') {
-				return newestFirst(a.latest_release?.published_at, b.latest_release?.published_at) || a.name.localeCompare(b.name);
-			}
-			// 'updated' is hidden from the dropdown; kept so it can be switched back on.
 			if (sort === 'updated') {
-				return newestFirst(a.pushed_at, b.pushed_at) || a.name.localeCompare(b.name);
+				return newestFirst(updatedAt(a), updatedAt(b)) || a.name.localeCompare(b.name);
 			}
 			return a.name.localeCompare(b.name);
 		});

@@ -252,10 +252,8 @@
 			<select id="mod-sort" class="hw-select deck-sort-select" bind:value={sort}>
 				<option value="name">Name (A–Z)</option>
 				<option value="added">Newly added</option>
-				<option value="released">Latest releases</option>
+				<option value="updated">Recently updated</option>
 				<option value="stars">GitHub stars (most first)</option>
-				<!-- Hidden for now: last code push isn't a download. Uncomment to bring back.
-				<option value="updated">Recently updated</option> -->
 			</select>
 		</div>
 		</div>

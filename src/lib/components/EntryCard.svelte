@@ -9,7 +9,8 @@ import { base } from '$app/paths';
 		sectionSingularLabel,
 		entryPath,
 		installLabel,
-		priceBadge
+		priceBadge,
+		updatedAt
 	} from '$lib/categories.js';
 	import { assetUrl } from '$lib/media.js';
 	import { formatCatalogDate } from '$lib/format-date.js';
@@ -137,8 +138,8 @@ import { base } from '$app/paths';
 					>
 				</span>
 			{/if}
-			{#if formatUpdated(mod.latest_release?.published_at)}
-				<span class="screen-badge date" title="Latest release">{formatUpdated(mod.latest_release?.published_at)}</span>
+			{#if formatUpdated(updatedAt(mod))}
+				<span class="screen-badge date" title="Last updated">{formatUpdated(updatedAt(mod))}</span>
 			{/if}
 		</div>
 	</div>

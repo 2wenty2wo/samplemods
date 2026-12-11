@@ -16,6 +16,7 @@ import {
   githubNewEntryUrl,
   hiddenFilterCount,
   newestFirst,
+  updatedAt,
   hostnameOf,
   humanizeRepoName,
   initials,
@@ -438,7 +439,7 @@ assert.match(
       const count = hiddenFilterCount({ firmware, sort });
       const expected =
         (["1.4", "1.3", "none"].includes(firmware) ? 1 : 0) +
-        (["stars", "added", "released", "updated"].includes(sort) ? 1 : 0);
+        (["stars", "added", "updated"].includes(sort) ? 1 : 0);
       assert.equal(count, expected, `firmware=${firmware} sort=${sort}`);
       assert.ok(Number.isInteger(count) && count >= 0 && count <= 2);
       assert.equal(count === 0, expected === 0, "badge is off exactly when no hidden filter is on");
@@ -458,4 +459,13 @@ assert.match(
   assert.ok(sorted.slice(3).every((d) => !d || Number.isNaN(Date.parse(d))), "undated entries sink to the bottom");
   assert.equal(newestFirst("2026-01-01", "2026-01-01"), 0);
   assert.equal(newestFirst(null, undefined), 0);
+}
+
+// updatedAt: release date first, then last commit, then last push.
+{
+  const release = { published_at: "2026-12-01" };
+  assert.equal(updatedAt({ latest_release: release, last_commit_at: "2026-12-09" }), "2026-12-01");
+  assert.equal(updatedAt({ latest_release: null, last_commit_at: "2026-12-09", pushed_at: "2026-12-10" }), "2026-12-09");
+  assert.equal(updatedAt({ pushed_at: "2026-12-10" }), "2026-12-10");
+  assert.equal(updatedAt({}), null);
 }
