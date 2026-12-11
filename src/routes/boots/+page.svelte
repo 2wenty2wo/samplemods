@@ -135,7 +135,7 @@
 				</div>
 
 				<div class="boots-mascot-slot" aria-hidden="true">
-					<div class="boots-mascot-img mascot" style="aspect-ratio: 1476 / 885" use:padSweep>{@html sdcardMascot}</div>
+					<div class="boots-mascot-img mascot" style="aspect-ratio: 1476 / 885" use:padSweep={'view'}>{@html sdcardMascot}</div>
 				</div>
 			</div>
 		</div>

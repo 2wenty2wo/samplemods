@@ -92,7 +92,7 @@
 		<div class="mpc-hero-screen release-screen">
 			<div class="release-rays" aria-hidden="true"></div>
 			<div class="release-mascot-slot" aria-hidden="true">
-				<div class="release-mascot-img mascot" style="aspect-ratio: 1489 / 980" use:padSweep>{@html releaseMascot}</div>
+				<div class="release-mascot-img mascot" style="aspect-ratio: 1489 / 980" use:padSweep={'view'}>{@html releaseMascot}</div>
 			</div>
 			<p class="mpc-hero-kicker">RELEASE FEED</p>
 			<h1 class="mpc-hero-title">Latest Releases</h1>

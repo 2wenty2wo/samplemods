@@ -84,7 +84,7 @@ audience: [musician]
 		<div class="mpc-hero-screen submit-screen">
 			<div class="submit-rays" aria-hidden="true"></div>
 			<div class="submit-mascot-slot" aria-hidden="true">
-				<div class="submit-mascot-img mascot" style="aspect-ratio: 1428 / 1081" use:padSweep>{@html submitMascot}</div>
+				<div class="submit-mascot-img mascot" style="aspect-ratio: 1428 / 1081" use:padSweep={'view'}>{@html submitMascot}</div>
 			</div>
 			<p class="mpc-hero-kicker">CONTRIBUTING GUIDE</p>
 			<h1 class="mpc-hero-title">Add or update a project</h1>
