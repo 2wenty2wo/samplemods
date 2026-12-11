@@ -1,4 +1,6 @@
 <script>
+	import { padSweep } from '$lib/padSweep.js';
+	import releaseMascot from '$lib/mascots/release.svg?raw';
 	import autoAnimate from '@formkit/auto-animate';
 	import { base } from '$app/paths';
 	import { SITE_NAME } from '$lib/site.js';
@@ -90,7 +92,7 @@
 		<div class="mpc-hero-screen release-screen">
 			<div class="release-rays" aria-hidden="true"></div>
 			<div class="release-mascot-slot" aria-hidden="true">
-				<img class="release-mascot-img" src="{base}/mascots/release.svg" alt="" width="1489" height="980" />
+				<div class="release-mascot-img mascot" style="aspect-ratio: 1489 / 980" use:padSweep>{@html releaseMascot}</div>
 			</div>
 			<p class="mpc-hero-kicker">RELEASE FEED</p>
 			<h1 class="mpc-hero-title">Latest Releases</h1>

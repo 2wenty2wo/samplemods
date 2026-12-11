@@ -1,4 +1,6 @@
 <script>
+	import { padSweep } from '$lib/padSweep.js';
+	import shrugMascot from '$lib/mascots/shrug.svg?raw';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { SITE_NAME } from '$lib/site.js';
@@ -18,7 +20,7 @@
 		<div class="mpc-hero-screen error-screen">
 			<div class="error-rays" aria-hidden="true"></div>
 			<div class="error-mascot-slot" aria-hidden="true">
-				<img class="error-mascot-img" src="{base}/mascots/shrug.svg" alt="" width="1212" height="1207" />
+				<div class="error-mascot-img mascot" style="aspect-ratio: 1212 / 1207" use:padSweep>{@html shrugMascot}</div>
 			</div>
 			<div class="error-kicker-row">
 				<p class="mpc-hero-kicker">ERROR {page.status}</p>

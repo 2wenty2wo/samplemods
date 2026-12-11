@@ -90,7 +90,7 @@ Tests use fixtures and invariants. Never assert live catalog facts like entry co
 
 - Use plain words, No jargon, evidence tiers or launcher names in labels. What a maker has made is called "Projects".
 - Never name a maintainer in site copy. Say "a maintainer".
-- Keep the palette in `docs/theme-spec.md`. Accents are only black, white, MPC orange `#ff8a1e` and MPC blue `#008cc1`. Mock up any colour change before building it.
+- Keep the palette in `docs/theme-spec.md`. Accents are only black, white, MPC orange `#ff8a1e` and MPC blue `#008cc1`. One approved exception: the pad sweep on the logo and mascots (pink `#ff4d7d`, amber `#f8b800`, cyan `#38b6e8`, set in `LogoMark.svelte` and `src/lib/mascots/`). Mock up any colour change before building it.
 - Icons are Phosphor **Fill** SVGs copied into small Svelte components. No icon package.
 - For UI changes, show desktop and 390px previews before merging. "Make X follow Y's styling" means restyle X and keep X's layout.
 - Bug reports about a mod belong in that mod's own repo. Reply with a link to its issues page.

@@ -236,13 +236,24 @@ input[type='search']::-webkit-search-cancel-button {
 	}
 }
 
+/* padSweep (src/lib/padSweep.js) adds .pad-sweep on hover/focus and removes it when the sweep ends. */
 @media (prefers-reduced-motion: no-preference) {
-	.brand-lockup:hover .logo-cell,
-	.brand-lockup:focus-visible .logo-cell,
-	.footer-brand:hover .logo-cell {
+	.pad-sweep .logo-cell {
 		animation: logo-wave 650ms ease-out;
 		animation-delay: calc(var(--d) * 75ms);
 	}
+}
+
+/* Inline mascots (src/lib/mascots/*.svg): their pads sweep like the logo's. */
+.mascot {
+	pointer-events: auto;
+}
+
+.mascot > svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	color: var(--mascot-ink, #090a0d);
 }
 
 .wordmark {
