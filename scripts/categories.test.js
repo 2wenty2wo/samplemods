@@ -15,6 +15,8 @@ import {
   githubNewEntryIssueUrl,
   githubNewEntryUrl,
   hiddenFilterCount,
+  newestFirst,
+  updatedAt,
   hostnameOf,
   humanizeRepoName,
   initials,
@@ -431,13 +433,13 @@ assert.match(
 // including unknown ones. Invariant: count = (firmware is a real filter) + (sort is not Name).
 {
   const firmwares = ["", "1.4", "1.3", "none", "9.9", "1.4 ", null, undefined];
-  const sorts = ["name", "stars", "updated", "bogus", "", null, undefined];
+  const sorts = ["name", "stars", "added", "released", "updated", "bogus", "", null, undefined];
   for (const firmware of firmwares) {
     for (const sort of sorts) {
       const count = hiddenFilterCount({ firmware, sort });
       const expected =
         (["1.4", "1.3", "none"].includes(firmware) ? 1 : 0) +
-        (["stars", "updated"].includes(sort) ? 1 : 0);
+        (["stars", "added", "updated"].includes(sort) ? 1 : 0);
       assert.equal(count, expected, `firmware=${firmware} sort=${sort}`);
       assert.ok(Number.isInteger(count) && count >= 0 && count <= 2);
       assert.equal(count === 0, expected === 0, "badge is off exactly when no hidden filter is on");
@@ -447,4 +449,23 @@ assert.match(
   assert.equal(hiddenFilterCount({ firmware: "1.4", sort: "name" }), 1);
   assert.equal(hiddenFilterCount({ firmware: "", sort: "updated" }), 1);
   assert.equal(hiddenFilterCount({ firmware: "none", sort: "stars" }), 2);
+}
+
+// newestFirst: newest date first, missing or bad dates last, stable for equal dates.
+{
+  const dates = ["2026-12-01", null, "2026-12-10T08:00:00Z", "not a date", undefined, "2025-01-05"];
+  const sorted = [...dates].sort(newestFirst);
+  assert.deepEqual(sorted.slice(0, 3), ["2026-12-10T08:00:00Z", "2026-12-01", "2025-01-05"]);
+  assert.ok(sorted.slice(3).every((d) => !d || Number.isNaN(Date.parse(d))), "undated entries sink to the bottom");
+  assert.equal(newestFirst("2026-01-01", "2026-01-01"), 0);
+  assert.equal(newestFirst(null, undefined), 0);
+}
+
+// updatedAt: release date first, then last commit, then last push.
+{
+  const release = { published_at: "2026-12-01" };
+  assert.equal(updatedAt({ latest_release: release, last_commit_at: "2026-12-09" }), "2026-12-01");
+  assert.equal(updatedAt({ latest_release: null, last_commit_at: "2026-12-09", pushed_at: "2026-12-10" }), "2026-12-09");
+  assert.equal(updatedAt({ pushed_at: "2026-12-10" }), "2026-12-10");
+  assert.equal(updatedAt({}), null);
 }
