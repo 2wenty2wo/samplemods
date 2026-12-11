@@ -117,8 +117,8 @@
     "database_id": 1440989235,
     "stars": 26,
     "forks": 1,
-    "pushed_at": "2026-12-02T18:33:51Z",
-    "last_commit_at": "2026-12-02T18:32:11Z",
+    "pushed_at": "2026-12-11T14:32:44Z",
+    "last_commit_at": "2026-12-11T14:31:10Z",
     "contributors": 5,
     "open_issues": 3,
     "license": "MIT",
@@ -126,10 +126,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "r32c",
-      "published_at": "2026-12-02T18:35:28Z"
+      "tag": "r32e",
+      "published_at": "2026-12-11T14:27:12Z"
     },
     "releases": [
+      {
+        "tag": "r32e",
+        "name": "Am MOD r32e",
+        "prerelease": false,
+        "published_at": "2026-12-11T14:27:12Z",
+        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32e",
+        "body": "## Am MOD r32e\r\n\r\nFor Akai MPC Sample firmware **1.3.0.12**. Runs from SD in RAM; no firmware flashing.\r\n\r\n- Arrange tempo maps: **Step / Linear**, saved points and Undo; hold Tempo to edit.\r\n- Independent playback for supported Pads/Synth/WAV arrangements; fixed Stop, repeat Play and transport handoffs. **Shift+Play** continues from inside Loop.\r\n- Six original Guitar pedals: **AM Hush, Squeeze, Lift, Copper, Gravel, Wool**.\r\n- Steps: stable pad colours, circular time, **Stop+DATA** edges and Chop/16 Levels insertion with Write Off.\r\n- Steps **K1**: 1/2/4/8…128 bars; **Shift+K1**: exact 1…128. Seq **Shift+K1** restores Bars; colour moves to **Shift+K3**. Metronome volume moves to Mod Settings → Quick; fixed “Unavailable”.\r\n- Steps/Events **Stop+Play** audition and optional stopped-cursor Step preview; green position strip follows the edit cursor.\r\n\r\n[Full release notes](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/RELEASE_NOTES-r32e.md) · [User guide](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/USER_GUIDE-r32e.md)\r\n\r\n### По-русски\r\n\r\nКарта темпа Arrange, самостоятельное воспроизведение, продолжение внутри Loop и шесть гитарных педалей. Исправлены мерцание Steps, прокрутка времени, вставка чопов, длина секвенции и громкость метронома. Обновлены сочетания клавиш, главная страница и инструкция.\r\n\r\n[Все изменения](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/RELEASE_NOTES-r32e.ru.md) · [Инструкция r32e](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/USER_GUIDE-r32e.ru.md)\r\n\r\n### Install / Установка\r\n\r\nBack up projects and the card. Use **am-mod-r32e.zip** with **MPC-Sample-Mod-Installer.exe** (Windows) or **mpc_mod_installer.py** (macOS/Linux). The installer detects supported card/bootloader layouts. The SampleBoot and D.S.B ZIPs are alternative layouts; do not install all three archives together. Safely eject and restart.\r\n\r\nСохраните копии проектов и карты. Выберите **am-mod-r32e.zip** и карту в установщике. SampleBoot/D.S.B архивы — альтернативные раскладки. Не заменяйте корневой autorun загрузочного меню вручную. Безопасно извлеките карту и перезагрузите MPC.\r\n\r\nArrange/recording remain beta. **Variable-tempo export is not available**; recording/count-in/export still retain the legacy backend. WAV keeps its original speed/pitch. See the release notes for remaining limits.\r\n\r\nArrange и его запись остаются бета; экспорт переменного темпа пока недоступен. Полный список ограничений — в описании выше.\r\n\r\nAll 16 Henry Skillz effects remain bundled with permission. **Thank you Henry Skillz!** Author DSP is unchanged; private sources are not published. See [NOTICE](https://github.com/AlekseyMalykh/am-mod/blob/r32e/NOTICE.md). Checksums: **SHA256SUMS.txt**.\r\n",
+        "truncated": false
+      },
       {
         "tag": "r32c",
         "name": "Am MOD r32c",
@@ -146,15 +155,6 @@
         "published_at": "2026-12-01T01:23:11Z",
         "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32b",
         "body": "**Русский:** [полный список изменений](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.ru.md) · **English:** [release notes](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.md) · **Español:** [notas](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.es.md)\n\nFor **Akai MPC Sample firmware 1.3.0.12**. Consolidates Piano Tests 1–5 on r32a. Feature code is identical to Piano Test 5, rebuilt as **r32b**. Arrange remains beta; final r32b hardware validation is pending.\n\n## Changes\n\n- **Sample Record:** Auto/Button start (K3, Auto by default); K1/fader Level, K2 Balance/Pan. Cleared pad targets on entry; assign every enabled source, then Auto waits for Threshold (−60 dB when disabled). Button records immediately, including silence. Recording pads blink red. Press a recording pad to save its group while others continue; a free pad starts that group's next take. Sources on one pad produce one WAV. Stop/close save started takes; an empty wait creates no sample. Fixed stale targets and deferred pad changes across projects.\n- **Input/Synth Mixer:** existing FX Chain left panel and fader, large L/R meters; K1 Balance/Pan, K2 Output, K3 Monitor. Erase + pads 13–16 confirms removal of that FX slot; Pad Bank resets follow the new assignments.\n- **Piano Roll:** Seq Record toggles cursor Write with pad velocity and Grid duration. Shared Step Edit/pattern/Arrange gestures, Note Repeat move on release, Shift+Erase copy/paste, Erase delete, rectangle selection, Tune/Chop and Undo/Redo. Shift+pad selects the nearest note on a row; B2 + pads selects whole rows.\n- **Arrange and transitions:** K1–K3 panel and Grid-aligned drawing; return from Sample to retained Arrange without Stop; corrected synth keyboard/record input ownership and hidden Recorder controls. Ordinary sequence restored after Stop.\n\n## Known issue: editing after leaving a playing Arrange\n\n**Step Edit may remain on service Seq 128. Edits there do not update the song's blocks and may be overwritten when Arrange is rendered again. Do not edit Seq 128.** Stop Arrange and wait for the ordinary sequence to return before editing, or open the intended block from stopped Arrange. Opening a block's Piano Roll during Play remains unavailable.\n\nPlayback/edit separation, a shared coloured transport bar and independent sequence recording over Arrange playback are planned, **not included in r32b**. Other open items: Count In, manual destination pads for Arrange takes, independent Arrange-to-Mixer routing, Piano Roll settings menu, section-name presets and pattern Length/Bars/extension on paste. Saving can pause the same pad group between takes. No separately confirmed Screen Mirror fix.\n\n## Downloads\n\n- **am-mod-r32b.zip** — normal package for the installer; the installer detects direct SD, D.S.B and SampleBoot layouts.\n- **sampleboot-r32b.zip** — manual SampleBoot layout under `autorun/mods/AM-Mod/`. Same library; install one layout, not both. Existing Piano Test modules are separate entries.\n- **MPC-Sample-Mod-Installer.exe** — unchanged installer from r32a.\n- **SHA256SUMS.txt** — checksums for both archives and the installer.\n\n## Validation\n\nAll 16 Test 5 regression reports match the current source hashes, including ARM/QEMU and UBSan checks. Fresh r32b full-library build, stock ARM ELF bootstrap/hook checks and production input routes passed. Both archive layouts contain the same 88 payload files; ZIP integrity, loader signatures, payload hashes and source provenance are verified. Source and reports are included under `SOURCE/`. **Final r32b validation on a physical MPC is still required.**\n",
-        "truncated": false
-      },
-      {
-        "tag": "r32a",
-        "name": "Am MOD r32a",
-        "prerelease": false,
-        "published_at": "2026-11-29T06:16:52Z",
-        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32a",
-        "body": "**Русский:** [RELEASE_NOTES-r32.ru.md](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/RELEASE_NOTES-r32.ru.md) · **Español:** [RELEASE_NOTES-r32.es.md](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/RELEASE_NOTES-r32.es.md)\n\nFor **Akai MPC Sample stock firmware 1.3.0.12**. **r32a replaces r32** (one fix, below) and continues r31a; the installed firmware is never rewritten. **Arrange and recording into Arrange are beta features**: back up your projects before you arrange or record into them.\n\n![Arrange in r32](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r32a/docs/media/r32/arrange-r32.png)\n\n## r32a — fix for the pattern library limit\n\n- **Fixed:** adding a sequence to Arrange could fail with *Pattern library limit* in projects that had been used for a while. Every tap of a sequence pad took a new slot of the 32-pattern library, and deleting the block did not free it. Now all blocks of one sequence share one library entry, and entries that no block uses (and unused empty patterns) are removed automatically when room is needed. Existing projects are repaired the next time you add a block.\n- Clearer messages when Arrange is really full: *Pattern library full (32)*, *Arrange: 32 rows max*, *Arrange: 512 blocks max*.\n- Boot screen and About show r32a.\n\n## In short\n\n- **Several inputs at once.** The Synth and the external inputs (Mic, Rear, USB) are now separate sources with their own level, pan, monitor, effects and output. Sample Record can record them together.\n- **Record audio straight into Arrange.** Takes become audio blocks on the timeline, with a waveform you can see. Arm with Seq Rec, start with Play, punch in and out while the song keeps playing.\n- **Mixer while the song plays.** Open the Mixer from a playing Song or Arrange and go back with B1 without stopping.\n- **A tidier Arrange:** pattern blocks show their notes, the Actions menu is grouped into folders, new button layout, Mute for blocks, a slim title row with the playhead position and the tempo.\n- **Optional FX add-ons** can be loaded from the card (`AmMod/Addons/`). The built-in HS effects are no longer part of Am MOD.\n\n## Inputs and the Mixer\n\n- **Independent sources.** The Synth and the selected external input (Mic, Rear or USB) each have their own page in the Mixer: level, pan or balance, mute, monitor and input meters. Rear can run as one **Stereo** pair or as two separate mono inputs (**Split**).\n- **Source effects and routing.** Every source has its own FX chain and its own output: Master or one of the tracks A–H. Several sources can share a track. The settings are saved with the project.\n- **16 Levels on the Synth page** opens the synth with its keyboard on the pads.\n- **Mixer during playback.** Knob FX opens the Mixer while Song or Arrange plays, and **B1 (now labelled Exit)** returns to the Song / Arrange screen without stopping the music.\n- **Add Effect list:** the K3 filter stays where you left it when you reopen the list or press the slot pad again.\n\n## Sample Record with several sources\n\n- One Start / Stop records all armed sources at once: either a separate WAV per pad, or one mix into a single pad.\n- Each source can be recorded **Dry**, after its own **Source FX**, or after the full **Track FX**.\n- **B2 To Seq** still places the take into the sequence.\n- Settings: click DATA to edit a row, turn to change, click again to save.\n\n## Recording into Arrange (beta)\n\nOpen the recorder in Arrange with **Seq Rec** (armed, ready to record) or **Sample Record** (not armed). The window shows the sources and target tracks.\n\n| Control | Result |\n|---|---|\n| **Seq Rec** | Arm / disarm. The Seq Rec light blinks while armed |\n| **Play** / **Shift+Play** | Start playback and recording from the start / from the cursor |\n| **Stop** or **Seq Rec** during a take | End the take; playback goes on |\n| **Seq Rec** while playing | Punch in: record a new piece from the current position |\n| **Stop**, **Stop** | Stop playback; the second Stop silences everything |\n| **B1** | Back to the Arrange timeline (playback continues) |\n| **B2** | Recorder settings |\n| **B3** | Minimize: keep recording with the normal Arrange view, meters on the recorded rows and a growing clip |\n\n- Takes become **audio blocks** at the position where they were recorded. If a take would overlap a block on its row, it goes to a new row.\n- Audio blocks show their **waveform**. You can trim them (In point and length), cut them with **Chop**, join neighbouring pieces of the same take, and start playback inside a block with Shift+Play.\n- If the sound of a recorded pad was deleted, its block is skipped during playback with a warning (*Missing audio*). Bring the sound back with Undo or by loading the original WAV into that pad.\n- Recording ends at the end of the song.\n\n## Arrange\n\n- **New button layout.** **B2** Follow on / off (the view follows the playhead), **B3** Actions. With Shift: **Shift+B1** Export, **Shift+B2** Range, **Shift+B3** New block. Open a block with **Shift+DATA**, edit its position and length by holding **Note Repeat**.\n- **Grouped Actions.** Pattern, Block, Track and Song are folders: press a folder to open it, press it again to close it. The open folders are remembered.\n- **Mute** mutes the selected blocks, or the block under the cursor. Press it again to unmute. Muted blocks are grey and silent.\n- **Pattern blocks show their notes** as small squares, one row per pad. Audio blocks show their waveform.\n- **A sequence pad adds its block at once**, without a confirmation window.\n- **Empty pattern** fills the free space up to the next block on the row. On an occupied place Arrange says so instead of failing.\n- **Play while playing** restarts from the start, **Shift+Play** from the cursor.\n- **Slim title row** with the playhead (or cursor) position and the tempo; the freed space goes to the rows.\n- **Renaming:** Shift+Erase clears the whole name; when you pick a letter with DATA, the pads switch to the matching keypad (capitals, small letters or digits).\n\n## FX add-ons and the HS effects\n\n- Am MOD can load **optional effect add-ons** from the card: `AmMod/Addons/<name>/addon.so`. They appear in the Add Effect list next to the built-in effects. Without that folder nothing changes. The format is described in `SOURCE/sd-mod-session/src/am_fx_addon.h`.\n- **The built-in HS Saturator, HS Bass Focus and HS Heat are no longer part of Am MOD.** Projects that use them still open; those slots pass the sound through unchanged. Henry Skillz's effects are distributed separately by their author.\n\n## Fixes\n\n- Recording in Arrange could not be stopped, and the end of a take stopped the whole song.\n- Sample Record followed by Stop in Arrange threw you out to the Sample screen.\n- Play and Shift+Play did nothing while the song was playing; the second Stop did not silence the sounds.\n- At the end of the song Arrange now stops the same way as the Stop button: your Song steps are restored only after the transport has stopped.\n- Arrange Record left open behind the Mixer kept the buttons B1–B3, DATA, Seq Rec, the knobs and the fader, so the Sample screen stopped responding.\n- Pressing the free FX slot pad reset the Add Effect filter; HS Saturator showed twice when the HS add-on was installed.\n- 16 Levels did nothing on the Synth page of the Mixer.\n- An empty pattern at the cursor failed with *Invalid pattern operation* when it ran into the next block.\n- Shift+B3 on a minimized recorder opened the recorder instead of Actions.\n- From Input Test 5d–5f: a crash after a recording was saved into Arrange (stock Undo read missing type information), the Power dialog did not take the buttons while a mod window was open, and recording did not start after the sound of a recorded pad had been deleted.\n\n## Status\n\nTested in the QEMU MPC Sample lab (ARM, stock 1.3.0.12 application): recording, punch-in, restart, double Stop, the Mixer during playback, the new Arrange buttons, Mute, grouped Actions, renaming and the FX add-on loader. The recording features were also used on a physical MPC in the Input Test builds up to 5f. **The final r32 package has not been checked on a physical MPC yet.** The waveform of real recordings (the lab microphone is silent) and the pad colours of the text input need a device check.\n\n## Limits\n\n- Recording ends at the end of the song; songs longer than 128 bars are not supported yet.\n- Trimmed or partly played audio blocks are prepared on free pads (they appear as `Arrange-…` samples) and take project memory; they are not cleaned up automatically yet.\n- A block cannot be opened while the song plays.\n- Seq 128 is Arrange's service slot.\n- Stock firmware and older Am MOD versions may drop Arrange data when they re-save a project.\n\n[Arrange guide](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/ARRANGE_GUIDE.md) · [Known limitations](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/KNOWN_ISSUES.md) · [Installation](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/INSTALL.md) · [Changelog](https://github.com/AlekseyMalykh/am-mod/blob/r32a/CHANGELOG.md)\n\n## Known issue under investigation\n\nIn the emulator, one long Arrange session (40 blocks, a song longer than 128 bars, a refused recording) crashed while the power button saved the project copy; the mod recovered by itself, but that copy was not written. A short session powered off normally. Save your project with the stock Save before switching off until this is resolved.\n\n## Downloads\n\n- `am-mod-r32a.zip` — the mod package (SHA-256 in `SHA256SUMS.txt`). Install it over r32 or any earlier Am MOD with the installer; your projects are not touched.\n- `MPC-Sample-Mod-Installer.exe` — installer 1.6.0 for Windows. On macOS/Linux use the Python installer from the repository.\n",
         "truncated": false
       }
     ],
@@ -216,7 +216,7 @@
     "database_id": 1447460297,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-10T16:01:48Z",
+    "pushed_at": "2026-12-11T13:31:18Z",
     "last_commit_at": "2026-12-10T16:01:08Z",
     "contributors": 3,
     "open_issues": 0,
@@ -332,8 +332,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-10T17:24:46Z",
-    "last_commit_at": "2026-12-10T17:24:44Z",
+    "pushed_at": "2026-12-11T14:00:58Z",
+    "last_commit_at": "2026-12-11T14:00:54Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -2674,8 +2674,8 @@
     "database_id": 1457053337,
     "stars": 25,
     "forks": 4,
-    "pushed_at": "2026-12-11T05:05:58Z",
-    "last_commit_at": "2026-12-11T04:59:36Z",
+    "pushed_at": "2026-12-11T14:14:57Z",
+    "last_commit_at": "2026-12-11T14:14:53Z",
     "contributors": 1,
     "open_issues": 27,
     "license": "MIT",
@@ -2683,8 +2683,8 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.2",
-      "published_at": "2026-12-11T05:06:19Z"
+      "tag": "v2.2A",
+      "published_at": "2026-12-11T14:04:07Z"
     },
     "releases": [
       {
@@ -2697,21 +2697,21 @@
         "truncated": false
       },
       {
+        "tag": "v2.2A",
+        "name": "LA Version 2.2A",
+        "prerelease": false,
+        "published_at": "2026-12-11T14:04:07Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2A",
+        "body": "## LA Version 2.2A\n\n- **Timing Correct: ALL TRACKS.** Turn Track left of track 1 and Move Existing corrects every track of the sequence at once.\n- **Grid: notes off the grid.** − and + now stop on any note that sits between two steps, and pick its row, so you can always get onto it.\n- **Grid: Nudge.** With a note selected, SHIFT + B2 opens a Nudge window: set the ticks with the wheel, − earlier, + later, B3 Do it.\n- **Grid: 8 pads.** SHIFT + B3 switches the Grid between 16 rows and 8 taller rows, and back.\n- **Track solo on the main page.** SHIFT + B1 solos the active track.\n- **Master tempo.** MIDI Settings has a new Tempo Source setting. SEQUENCE (the default) plays each sequence at its own BPM. MASTER plays every sequence at the Master BPM, which you can change while it plays. The main page shows (MST).\n- **ASR-10 effects in CLASSIC.** All 50 ASR-10 effects are now on the CLASSIC Input/Track/Pad effects and on Insert Effects (category ASR-10). Their controls show three at a time, and SHIFT + B2/B3 turns the page.\n- Manual updated.\n",
+        "truncated": false
+      },
+      {
         "tag": "v2.1C",
         "name": "LA Version 2.1C",
         "prerelease": false,
         "published_at": "2026-12-09T04:14:17Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.1C",
         "body": "## LA Version 2.1C\n\n- **Track Mute: recorded mutes and solos.** While the sequencer records (REC or OVERDUB), TRACK MUTE, TRACK SOLO, PAD MUTE and PAD SOLO presses on the Track Mute page (`<All Off>` and SHIFT + MUTE there too) go into the sequence on the Timing Correct grid and play back every pass. The first press of a mute or solo also records what it was at the start of the sequence, so each loop starts the way the take did. Only the Track Mute page records them; the Track Mixer and main page do not. Erasing a track clears them.\n- Help and manual updated.\n- **Main page: Now is a field.** Put the cursor on Now: stopped, the wheel moves it a beat (a tick turned fine), − and + a bar. PLAY still starts at the beginning; SHIFT + PLAY starts at Now, so with SEQ REC armed it records from anywhere in the sequence. A count-in drops in at Now.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v2.1B",
-        "name": "LA Version 2.1B",
-        "prerelease": false,
-        "published_at": "2026-12-08T22:14:03Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.1B",
-        "body": "## LA Version 2.1B\n\n- **Load, Type ALL FILES** (to start): Type need not be set. `<Browse>` lists everything in the folder, folders first, then every file with its extension, and each file loads as what it is: WAV and .SND onto the selected pad, .PGM, .ALL, .SEQ, .MID, .PRJ, .APS, .xpm, saved projects and programs, settings, FX chains, ARP patterns. MPC 2500 and 2000XL files are told apart by their contents. A file the MPC cannot read says **Unrecognized file type**. Turn Type to one kind to see only those files, as before.\n- **Track Mixer:** B3 `<FX>` opens FX Sends; SHIFT + B3 `<EQ>` opens the EQ page (swapped). **− / +** step one track at a time, on into the next bank; pads still pick a track in the bank on screen.\n- **MIDI CC Map: Fader** (CC 0 to start): a CC from MIDI IN moves the MPC's slider, on any page. Set it OFF if your controller sends Bank Select (CC 0).\n- Help and manual updated.\n",
         "truncated": false
       }
     ],
@@ -2767,8 +2767,8 @@
     "database_id": 1456339402,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-11T08:02:02Z",
-    "last_commit_at": "2026-12-11T08:02:01Z",
+    "pushed_at": "2026-12-11T11:53:32Z",
+    "last_commit_at": "2026-12-11T11:53:26Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -2815,8 +2815,8 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-11T09:13:39Z",
-    "last_commit_at": "2026-12-11T09:13:37Z",
+    "pushed_at": "2026-12-11T11:53:28Z",
+    "last_commit_at": "2026-12-11T11:53:26Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -3294,6 +3294,36 @@
     "releases": [],
     "archived": false
   },
+  "bartvw/vinyl33": {
+    "full_name": "bartvw/vinyl33",
+    "database_id": 1492350912,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-11T10:39:09Z",
+    "last_commit_at": "2026-12-11T10:30:19Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A worn-record effect for the Akai MPC Sample and the other standalone MPCs: an upward compressor, hiss and crackle, and wow and flutter at about 33 1/3 rpm",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.3.0",
+      "published_at": "2026-12-11T10:35:41Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.3.0",
+        "name": "Vinyl 33 1.3.0",
+        "prerelease": false,
+        "published_at": "2026-12-11T10:35:41Z",
+        "html_url": "https://github.com/bartvw/vinyl33/releases/tag/v1.3.0",
+        "body": "# Vinyl 33 1.3.0\r\n\r\nA worn-record effect for the Akai MPC Sample, where it runs as a Knob FX, and the other standalone MPCs: an upward compressor that brings up quiet detail, surface hiss and crackle, and slow wow with a light flutter on top.\r\n\r\n## Controls\r\n\r\n| Knob | Parameter | What it does |\r\n|---|---|---|\r\n| 1 | **Press** | Upward compression, 0–100. Lifts quiet sound and evens out the level. At 100 everything is pulled towards about -13 dBFS. |\r\n| 2 | **Dust** | Surface noise, 0–100: a soft hiss plus random crackle. |\r\n| 3 | **Warp** | Pitch wobble, 0–100: a slow wow with faster flutter on top. The first half of the knob is subtle; the top end gets seasick. |\r\n| SHIFT + 1 | **Level** | Output level, -24 to +12 dB. |\r\n| SHIFT + 2 | **Peak** | Meter: the output peak in dB, or `CLIP` for 2 s after the output goes over full scale. |\r\n| SHIFT + 3 | **Lift** | Meter: how much the compressor changes the level right now, e.g. `+12dB` when it lifts quiet sound, `-6dB` when it pulls loud sound down. |\r\n\r\nThe meters update live, about 4 times a second, while you hold SHIFT. Turning their knobs does nothing.\r\n\r\nPresets: Default, Clean, Worn Out.\r\n\r\n## Good to know\r\n\r\n- **Latency:** about 11 ms, reported to the host. It's needed for the pitch wobble, and it stays the same at every setting, so turning Warp never shifts the timing.\r\n- **Noise and Stop:** the hiss and crackle keep going through pauses, like a record does. After a double press on Stop they go silent, and fade back in when sound plays through the effect again.\r\n- **Clipping:** at high Press settings the output can go over full scale. Watch the Peak meter and turn Level down if needed.\r\n\r\n## Downloads\r\n\r\n- **Vinyl33-1.3.0-MPC.zip**: for the MPC Sample and the other standalone MPCs.\r\n- **Vinyl33-1.3.0-macOS-VST2.zip**: a VST2 plugin for macOS (Apple Silicon and Intel), for trying it in a desktop host.\r\n\r\n## Install on an MPC Sample\r\n\r\nNeeds firmware 1.4.0 or later.\r\n\r\n1. In **MIDI Config**, turn on **Dev Enhancements (Beta)** and **Custom Plug-In Support**.\r\n2. Enter **SD Card Access** mode. Copy the folder `uniqid - VST - Vinyl 33` from the zip into a folder named `VST2 Plugins` at the top of the microSD card (create it if needed).\r\n3. Eject the card on the computer, then leave SD Card Access mode. **Vinyl 33** is at the bottom of the FX Select list.\r\n\r\nOn the other standalone MPCs (MPC OS 3.10.1 or later): copy the same folder into `VST2 Plugins` on a drive, and turn on **Preferences → Enhancements (Beta) → Enable Enhancements** and **External Plugin Support**.\r\n\r\n## macOS\r\n\r\nCopy `Vinyl 33.vst` to `~/Library/Audio/Plug-Ins/VST/` and rescan plugins in a host that loads VST2 (for example Audacity or Reaper). The plugin is not notarized, so macOS may block it after downloading. If it does, run:\r\n\r\n    xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST/\"Vinyl 33.vst\"\r\n\r\n## Build details\r\n\r\nBuilt with the MPC Plugin Builder SDK 1.1 (commit c2a720c) and Zig 0.17.1.\r\nSHA-256 of `VST/vinyl-33-arm64.so`: `50c9bc8e8e38d1fc3242f7beb69ef5a6a9646e84b14218dc24a4206aeb7a8607`\r\n\r\nMIT licensed. The compiled plugin includes the SDK's MIT-licensed framework; see THIRD_PARTY_NOTICES.md. Not affiliated with Akai Professional or inMusic.",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "billbiggah-sudo/top-10-boards-mpc": {
     "full_name": "billbiggah-sudo/top-10-boards-mpc",
     "database_id": 1476124074,
@@ -3471,7 +3501,7 @@
   "c1t1zen1/MPC-Sample-Secrets": {
     "full_name": "c1t1zen1/MPC-Sample-Secrets",
     "database_id": 1440737653,
-    "stars": 10,
+    "stars": 11,
     "forks": 0,
     "pushed_at": "2026-11-29T09:10:28Z",
     "last_commit_at": "2026-11-29T04:13:27Z",
@@ -3714,7 +3744,7 @@
   "fomoPhil/mp-doom": {
     "full_name": "fomoPhil/mp-doom",
     "database_id": 1449910534,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-11-08T23:16:22Z",
     "last_commit_at": "2026-11-08T23:16:01Z",
@@ -3840,7 +3870,7 @@
   "garrettjwilke/mpc-furnace": {
     "full_name": "garrettjwilke/mpc-furnace",
     "database_id": 1439020849,
-    "stars": 6,
+    "stars": 5,
     "forks": 1,
     "pushed_at": "2026-11-01T15:12:22Z",
     "last_commit_at": "2026-11-01T15:12:19Z",
@@ -4661,7 +4691,7 @@
   "ioma8/mpc-minimod": {
     "full_name": "ioma8/mpc-minimod",
     "database_id": 1443616889,
-    "stars": 17,
+    "stars": 16,
     "forks": 2,
     "pushed_at": "2026-12-04T11:31:09Z",
     "last_commit_at": "2026-12-04T11:31:04Z",
@@ -5122,7 +5152,7 @@
   "jazzyrhythmer/mpc-sample-rhythmer-os": {
     "full_name": "jazzyrhythmer/mpc-sample-rhythmer-os",
     "database_id": 1457968069,
-    "stars": 24,
+    "stars": 23,
     "forks": 0,
     "pushed_at": "2026-12-10T16:18:50Z",
     "last_commit_at": "2026-12-10T16:15:50Z",
@@ -5248,7 +5278,7 @@
   "jeffwebb-to/mpc-sample-tracker": {
     "full_name": "jeffwebb-to/mpc-sample-tracker",
     "database_id": 1452345897,
-    "stars": 16,
+    "stars": 15,
     "forks": 2,
     "pushed_at": "2026-12-02T21:57:12Z",
     "last_commit_at": "2026-12-02T21:57:11Z",
@@ -5522,7 +5552,7 @@
     "pushed_at": "2026-12-10T22:46:13Z",
     "last_commit_at": "2026-12-10T22:43:59Z",
     "contributors": 6,
-    "open_issues": 36,
+    "open_issues": 37,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -5625,7 +5655,7 @@
   "keremimo/mpc-vst-melodee-chip": {
     "full_name": "keremimo/mpc-vst-melodee-chip",
     "database_id": 1455400059,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-11-22T14:58:25Z",
     "last_commit_at": "2026-11-22T14:57:05Z",
@@ -6041,12 +6071,12 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 240,
+    "stars": 241,
     "forks": 136,
-    "pushed_at": "2026-12-11T01:50:02Z",
-    "last_commit_at": "2026-12-11T01:50:02Z",
+    "pushed_at": "2026-12-11T11:17:32Z",
+    "last_commit_at": "2026-12-11T11:17:31Z",
     "contributors": 113,
-    "open_issues": 22,
+    "open_issues": 24,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -6091,8 +6121,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-11T03:13:00Z",
-    "last_commit_at": "2026-12-11T03:12:57Z",
+    "pushed_at": "2026-12-11T12:33:51Z",
+    "last_commit_at": "2026-12-11T12:33:48Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -6201,7 +6231,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 45,
+    "stars": 44,
     "forks": 3,
     "pushed_at": "2026-12-10T23:42:22Z",
     "last_commit_at": "2026-12-10T23:42:18Z",
@@ -6461,7 +6491,7 @@
     "pushed_at": "2026-12-07T22:55:26Z",
     "last_commit_at": "2026-12-07T22:55:25Z",
     "contributors": 1,
-    "open_issues": 45,
+    "open_issues": 46,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
