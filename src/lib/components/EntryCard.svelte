@@ -137,8 +137,8 @@ import { base } from '$app/paths';
 					>
 				</span>
 			{/if}
-			{#if formatUpdated(mod.pushed_at)}
-				<span class="screen-badge date">{formatUpdated(mod.pushed_at)}</span>
+			{#if formatUpdated(mod.latest_release?.published_at)}
+				<span class="screen-badge date" title="Latest release">{formatUpdated(mod.latest_release?.published_at)}</span>
 			{/if}
 		</div>
 	</div>
