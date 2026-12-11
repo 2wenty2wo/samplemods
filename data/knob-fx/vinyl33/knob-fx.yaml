@@ -1,0 +1,15 @@
+name: Vinyl 33
+description: >-
+  A worn-record effect with upward compression, hiss, crackle and pitch wobble.
+  Runs as a Knob FX on the MPC Sample, with Press, Dust and Warp on the knobs and Level, Peak
+  and Lift on Shift; Peak and Lift are read-only meters.
+repo: bartvw/vinyl33
+author: bartvw
+status: experimental # The README and v1.3.0 release notes document Sample installation but no hardware test.
+tags: [knob-fx, effect, vinyl, compression]
+install: sd-card
+firmware: 1.4.0+ # v1.3.0 release notes: "Needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
