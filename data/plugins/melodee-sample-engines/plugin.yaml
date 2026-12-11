@@ -1,0 +1,15 @@
+name: Melodee Sample Engines
+description: >-
+  Adds 27 synth and drum engines to Melodee Sample, each with its own on-device page for browsing
+  presets and adjusting parameters with the three knobs.
+repo: keremimo/melodee-sample-engines
+author: keremimo
+tags: [synth, drums, vst]
+install: sd-card
+# v0.1.0 ships an MPC Sample ZIP; neither the release notes nor the README records a hardware test.
+status: experimental
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # AGPL-3.0 for the pack; individual engines have their own licences.
