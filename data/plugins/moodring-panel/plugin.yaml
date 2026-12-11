@@ -1,0 +1,17 @@
+name: MoodRing Panel
+description: >-
+  Adds a dedicated control screen for MoodRing 0.3.0 inside Melodee Sample, with five pages
+  for adjusting the effect from the MPC Sample's knobs and encoder. Use the bundled download
+  if you don't already have MoodRing 0.3.0 installed in Melodee.
+repo: keremimo/moodring-panel
+author: keremimo
+tags: [effect, companion, controls]
+install: sd-card
+# README documents the MPC Sample display and a desktop preview, but no hardware test.
+status: experimental
+hosts: [melodee-sample]
+requires: [moodring]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per README and LICENSE.
