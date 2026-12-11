@@ -879,6 +879,32 @@
       "repo": "keremimo/melodee-sample"
     }
   ],
+  "melodee-sample-engines": [
+    {
+      "file": "screenshots/01-braids.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/melodee-sample-engines",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, Melodee Sample Engines v0.1.0"
+    },
+    {
+      "file": "screenshots/02-hortator-kit.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/melodee-sample-engines",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, Melodee Sample Engines v0.1.0"
+    },
+    {
+      "file": "screenshots/03-dexed-preset.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/melodee-sample-engines",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, Melodee Sample Engines v0.1.0"
+    },
+    {
+      "file": "screenshots/04-prophet-envelopes.webp",
+      "source": "emulator capture",
+      "repo": "keremimo/melodee-sample-engines",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, Melodee Sample Engines v0.1.0"
+    }
+  ],
   "moonwalkz": [
     {
       "file": "screenshots/01-knob-fx.webp",
