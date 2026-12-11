@@ -1,13 +1,14 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "entries": {
       "sampqol-os": {
         "versions": "0.1.4.7 – 0.5.2",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": "0.5.0: copy its release folder as it is (SampleBoot 1.0.6 or later). 16 USB outputs: SampleBoot 1.0.1 or later"
+        "notes": "0.5.0: copy its release folder as it is (SampleBoot 1.0.6 or later). 16 USB outputs: SampleBoot 1.0.1 or later",
+        "versions_1_4": "0.5.0 – 0.5.2"
       },
       "melodee-sample": {
         "versions": "0.1.0 – 0.13.1",
