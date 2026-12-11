@@ -5552,7 +5552,7 @@
     "pushed_at": "2026-12-10T22:46:13Z",
     "last_commit_at": "2026-12-10T22:43:59Z",
     "contributors": 6,
-    "open_issues": 37,
+    "open_issues": 38,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -6573,7 +6573,7 @@
   "sunskiefer/FM1EXXLSAMPLE": {
     "full_name": "sunskiefer/FM1EXXLSAMPLE",
     "database_id": 1486241100,
-    "stars": 4,
+    "stars": 5,
     "forks": 0,
     "pushed_at": "2026-12-06T22:22:56Z",
     "last_commit_at": "2026-12-06T22:19:41Z",
