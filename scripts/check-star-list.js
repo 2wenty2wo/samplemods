@@ -517,6 +517,32 @@ export async function readStarList(token, user, slug) {
 	return repos;
 }
 
+const BODY_CAP = 2 * 1024 * 1024;
+
+/** Read a fetched body, refusing anything over `cap` bytes so one huge upstream page cannot stall the job. */
+export async function readBody(response, cap = BODY_CAP) {
+	if (Number(response.headers?.get?.('content-length')) > cap) throw new Error(`Body over ${cap} bytes`);
+	if (!response.body?.getReader) {
+		const text = await response.text();
+		if (Buffer.byteLength(text) > cap) throw new Error(`Body over ${cap} bytes`);
+		return text;
+	}
+	const reader = response.body.getReader();
+	const chunks = [];
+	let size = 0;
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		size += value.byteLength;
+		if (size > cap) {
+			await reader.cancel().catch(() => {});
+			throw new Error(`Body over ${cap} bytes`);
+		}
+		chunks.push(value);
+	}
+	return new TextDecoder().decode(Buffer.concat(chunks));
+}
+
 /** An http(s) URL with no credentials, resolved against `base`, or null. */
 export function httpUrl(value, base) {
 	if (typeof value !== 'string' || !value.trim()) return null;

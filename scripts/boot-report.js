@@ -11,7 +11,7 @@ import { bootFirmwareState } from '../src/lib/boots-matrix.js';
 const LAUNCHERS = new Map([['SampleBoot', 'sampleboot'], ['MP Selector', 'mpselector'], ['HS Boot', 'hs-boot']]);
 const FIELDS = ['Entry', 'Launcher', 'Firmware', 'Entry version', 'Launcher version', 'Result', 'Notes'];
 const MARKER = '<!-- boot-report-bot -->';
-const OPEN_REPORTS_PER_AUTHOR = 5;
+const REPORTS_PER_AUTHOR_PER_WEEK = 5;
 
 export function parseBootReport(body, entries) {
 	const fields = {};
@@ -126,11 +126,16 @@ export async function syncBootReport(token, repository, number, entries, { api =
 	if (await optionalRequest(`${base}/git/ref/heads/${branch}`, token, api)) {
 		return reply(`The branch ${branch} already exists without a PR. A maintainer needs to review it; the bot will not overwrite it.`, true);
 	}
-	// Anyone can open reports, so cap the branches and PRs one account can make the bot open.
-	const mine = await api(`${base}/issues?state=open&labels=boot-report&creator=${encodeURIComponent(issue.user?.login ?? '')}&per_page=100`, token);
-	const waiting = mine.filter((item) => !item.pull_request && item.number < number).length;
-	if (waiting >= OPEN_REPORTS_PER_AUTHOR) {
-		return reply(`You have ${waiting} earlier boot reports still open. A maintainer will look at this one after those are reviewed.`, true);
+	// Anyone can open reports, so cap how many PRs one account can make the bot open in a week.
+	// Closed reports still count: closing an issue leaves its bot PR open.
+	const login = issue.user?.login;
+	if (login) {
+		const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+		const mine = await api(`${base}/issues?state=all&labels=boot-report&creator=${encodeURIComponent(login)}&per_page=100`, token);
+		const recent = mine.filter((item) => !item.pull_request && item.number < number && Date.parse(item.created_at) > weekAgo).length;
+		if (recent >= REPORTS_PER_AUTHOR_PER_WEEK) {
+			return reply(`You have sent ${recent} other boot reports this week. A maintainer will look at this one by hand.`, true);
+		}
 	}
 	const main = await api(`${base}/git/ref/heads/main`, token);
 	const filePath = `data/tools/${report.launcherId}/tool.yaml`;

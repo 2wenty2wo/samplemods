@@ -974,7 +974,7 @@ extractPageWatchText(`<div id="x">${'<div'.repeat(200_000)}`, 'https://p.test/#x
 extractPageWatchText(`<p>${'<br'.repeat(200_000)}${'<style>'.repeat(100_000)}`);
 assert.ok(Date.now() - started < 3000, `hostile bodies parse in linear time (${Date.now() - started} ms)`);
 assert.equal(fingerprint('<p>a <b>b</b> <script>x</script> c<d', 'text/html'), fingerprint('<p>a b  c<d', 'text/html'), 'tag stripping unchanged');
-const { readBody } = await import('./watch.js');
+const { readBody } = await import('./check-star-list.js');
 await assert.rejects(readBody(new Response('x'.repeat(11)), 10), /Body over 10 bytes/);
 assert.equal(await readBody(new Response('héllo'), 10), 'héllo');
 await assert.rejects(readBody({ headers: new Headers({ 'content-length': '999' }), text: async () => 'x' }, 10), /Body over/);

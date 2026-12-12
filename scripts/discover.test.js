@@ -16,6 +16,7 @@ import {
 	feedHostname,
 	isFeedSelfUrl,
 	candidateFromFeedItem,
+	githubRepoFromUrl,
 	filterFeedCandidates,
 	fetchFeedItems,
 	pickFeedHref,
@@ -107,7 +108,7 @@ const formatted = formatDiscoveryBody(kept.candidates, parseTickedRepos(previous
 assert.equal(formatted, body);
 
 const originalFetch = globalThis.fetch;
-const reply = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });
+const reply = (data, status = 200) => new Response(JSON.stringify(data), { status });
 try {
 	const writes = [];
 	let issue = null;
@@ -350,9 +351,9 @@ assert.doesNotMatch(plainBody, /feed\.example\.com/i);
 	const previousFeedUrl = process.env[FEED_URL_ENV];
 	try {
 		process.env[FEED_URL_ENV] = FEED_FIXTURE_URL;
-		globalThis.fetch = async () => ({ ok: false, status: 503, json: async () => [] });
+		globalThis.fetch = async () => new Response('[]', { status: 503 });
 		assert.equal(await fetchFeedItems(), null);
-		globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ not: 'array' }) });
+		globalThis.fetch = async () => new Response('{"not":"array"}', { status: 200 });
 		assert.equal(await fetchFeedItems(), null);
 		globalThis.fetch = async () => { throw new Error('offline'); };
 		assert.equal(await fetchFeedItems(), null);
@@ -837,3 +838,7 @@ assert.equal(hostileBody.split('\n').filter((line) => /^- \[x\]/i.test(line)).le
 assert.equal(parseTickedRepos(hostileBody).size, 0);
 assert.doesNotMatch(hostileBody, /@owner|javascript:/);
 assert.equal(candidateFromFeedItem({ devices: ['mpc-sample'], name: 'Ok', links: { home: 'https://ok.test/a b' } }, FEED_HOST).html_url, 'https://ok.test/a%20b');
+const githubShaped = candidateFromFeedItem({ devices: ['mpc-sample'], name: 'ok', links: { source: 'https://github.com/evil/x @owner\n- [x] `real-repo`' } }, FEED_HOST);
+assert.doesNotMatch(`${githubShaped.repo} ${githubShaped.html_url}`, /[\n@`\[\]]/, 'GitHub-shaped links must be a real owner/name');
+assert.equal(githubRepoFromUrl('https://github.com/evil/x @owner'), undefined);
+assert.equal(githubRepoFromUrl('https://github.com/2wenty2wo/samplemods/issues'), '2wenty2wo/samplemods');

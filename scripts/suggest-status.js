@@ -97,7 +97,7 @@ export async function syncStatusSuggestions(token, repository, suggestions, { ap
 		}
 	}
 	// Only the bot's own branch counts: a fork PR can reuse the branch name.
-	const open = JSON.parse(gh(['pr', 'list', '--repo', repository, '--state', 'open', '--base', 'main', '--head', BRANCH, '--json', 'number,url,body,isCrossRepository', '--limit', '20'], token))
+	const open = JSON.parse(gh(['pr', 'list', '--repo', repository, '--state', 'open', '--base', 'main', '--head', BRANCH, '--json', 'number,url,body,isCrossRepository', '--limit', '100'], token))
 		.find((pull) => !pull.isCrossRepository);
 	const base = `repos/${repository}`;
 	const rejected = new Set();

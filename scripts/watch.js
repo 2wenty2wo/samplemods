@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import yaml from 'js-yaml';
 import { readEntries, SECTION_FILES } from './catalog.js';
-import { createCatalogPullRequest, httpUrl, markdownText, repoId } from './check-star-list.js';
+import { createCatalogPullRequest, httpUrl, markdownText, readBody, repoId } from './check-star-list.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 import {
 	cachedVideos,
@@ -34,32 +34,6 @@ const SECTION_SINGULAR = {
 const USER_AGENT = 'samplemods-release-watch';
 const FETCH_MS = 20_000;
 const PAGE_TEXT_CAP = 8 * 1024;
-const BODY_CAP = 2 * 1024 * 1024;
-
-/** Read a fetched body, refusing anything over `cap` bytes so one huge upstream page cannot stall the job. */
-export async function readBody(response, cap = BODY_CAP) {
-	if (Number(response.headers?.get?.('content-length')) > cap) throw new Error(`Body over ${cap} bytes`);
-	if (!response.body?.getReader) {
-		const text = await response.text();
-		if (Buffer.byteLength(text) > cap) throw new Error(`Body over ${cap} bytes`);
-		return text;
-	}
-	const reader = response.body.getReader();
-	const chunks = [];
-	let size = 0;
-	for (;;) {
-		const { done, value } = await reader.read();
-		if (done) break;
-		size += value.byteLength;
-		if (size > cap) {
-			await reader.cancel().catch(() => {});
-			throw new Error(`Body over ${cap} bytes`);
-		}
-		chunks.push(value);
-	}
-	return new TextDecoder().decode(Buffer.concat(chunks));
-}
-
 /**
  * Start and end of each complete <tag ...>...</tag> element, in one pass. A lazy regex such as
  * /<item\b[\s\S]*?<\/item>/ rescans to the end of the body for every unclosed tag.
@@ -1001,7 +975,7 @@ export async function runWatch(options = {}) {
 				headers: { 'User-Agent': USER_AGENT, Accept: 'application/atom+xml,application/xml,text/xml,*/*' }
 			});
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
-			const body = await response.text();
+			const body = await readBody(response);
 			const fetched = parseYoutubeFeed(body, response.headers.get('content-type') ?? '', channel);
 			const videos = mergeYoutubeVideos(previous, fetched, rules);
 			// A new channel with no matching video writes nothing, so it cannot cause a deploy.

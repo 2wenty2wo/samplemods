@@ -59,7 +59,7 @@ function fixture({ issueBody = body(), text = source, pulls = [], branch = false
 		if (method === 'GET' && url.endsWith('/issues/10')) return issue;
 		if (method === 'GET' && url.includes('/comments?')) return comments;
 		if (method === 'GET' && url.includes('/issues?')) {
-			assert.match(url, /creator=reporter&/);
+			assert.match(url, /state=all&labels=boot-report&creator=reporter&/);
 			return [...earlier, issue];
 		}
 		if (method === 'GET' && url.includes('/pulls?')) return pulls;
@@ -116,11 +116,19 @@ for (const options of [
 	assert.ok(state.comments.length <= 1, 'repeat triggers do not spam comments');
 	assert.ok(!state.calls.some((call) => call.method !== 'GET' && /\/(?:git|pulls)(?:\/|$)/.test(call.url)), 'no branch or PR mutation');
 }
-const busy = fixture({ earlier: [1, 2, 3, 4, 5].map((number) => ({ number })) });
-assert.match(await busy.run(), /5 earlier boot reports/);
+const recent = new Date().toISOString();
+const busy = fixture({ earlier: [1, 2, 3, 4, 5].map((number) => ({ number, state: 'closed', created_at: recent })) });
+assert.match(await busy.run(), /5 other boot reports this week/, 'closed reports still count: their bot PRs stay open');
 assert.ok(!busy.calls.some((call) => call.method !== 'GET' && /\/(?:git|pulls)(?:\/|$)/.test(call.url)), 'no branch or PR past the per-author cap');
-const four = fixture({ earlier: [1, 2, 3, 4, { number: 11 }, { number: 7, pull_request: {} }].map((item) => typeof item === 'number' ? { number: item } : item) });
-assert.match(await four.run(), /PR opened/, 'later reports and PRs do not count toward the cap');
+const four = fixture({ earlier: [
+	...[1, 2, 3, 4].map((number) => ({ number, created_at: recent })),
+	{ number: 11, created_at: recent }, { number: 7, pull_request: {}, created_at: recent }, { number: 3, created_at: '2020-01-01T00:00:00Z' }
+] });
+assert.match(await four.run(), /PR opened/, 'later reports, PRs and reports older than a week do not count');
+const ghost = fixture();
+ghost.issue.user = null;
+assert.match(await ghost.run(), /PR opened/, 'a deleted account skips the cap instead of counting everyone');
+assert.ok(!ghost.calls.some((call) => call.url.includes('/issues?')));
 const conflict = fixture({ text: source + 'no_boot:\n  player: [1.4]\n' });
 await conflict.run();
 assert.ok(conflict.calls.some((call) => call.method === 'POST' && call.data?.labels?.includes('needs-review')));

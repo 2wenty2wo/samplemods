@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readEntries } from './catalog.js';
+import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { CATALOG_REPO } from './catalog-contributors.js';
-import { httpUrl, markdownText, optionalRequest, readStarList, request } from './check-star-list.js';
+import { httpUrl, markdownText, optionalRequest, readBody, readStarList, request } from './check-star-list.js';
 
 export const TITLE = 'Discovery candidates';
 export const LABEL = 'discovery';
@@ -97,6 +97,8 @@ export function githubRepoFromUrl(url) {
 	const owner = match[1];
 	const name = match[2];
 	if (['orgs', 'users', 'sponsors', 'settings', 'topics', 'collections'].includes(owner.toLowerCase())) return;
+	// Links come from outside feeds: only a real owner/name may become a row label or link.
+	if (!GITHUB_REPO_RE.test(`${owner}/${name}`)) return;
 	return `${owner}/${name}`;
 }
 
@@ -208,7 +210,7 @@ export async function fetchFeedItems(fetchImpl = globalThis.fetch, env = process
 			warnSourceFailure('catalog feed', response.status);
 			return null;
 		}
-		const data = await response.json();
+		const data = JSON.parse(await readBody(response));
 		if (!Array.isArray(data)) {
 			console.warn('warn: catalog feed was not an array.');
 			return null;
@@ -302,7 +304,7 @@ export async function fetchListMarkdown(fetchImpl = globalThis.fetch, env = proc
 			warnSourceFailure('curated list', response.status);
 			return null;
 		}
-		return await response.text();
+		return await readBody(response);
 	} catch {
 		warnSourceFailure('curated list');
 		return null;
@@ -385,7 +387,7 @@ export async function fetchDirectoryCandidates(entries, fetchImpl = globalThis.f
 			warnSourceFailure('mod directory', response.status);
 			return null;
 		}
-		items = directoryItems(await response.text());
+		items = directoryItems(await readBody(response));
 	} catch {
 		warnSourceFailure('mod directory');
 		return null;
@@ -424,7 +426,7 @@ export async function fetchDirectoryCandidates(entries, fetchImpl = globalThis.f
 		try {
 			const response = await fetchImpl(detail.href, options);
 			if (response.status !== 200) continue;
-			const upstream = directoryUpstream(await response.text(), detail);
+			const upstream = directoryUpstream(await readBody(response), detail);
 			const github = githubRepoFromUrl(upstream);
 			const repo = github ? normalizeRepo(github) : name;
 			const reason = 'listed in a mod directory';
