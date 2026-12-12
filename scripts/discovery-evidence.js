@@ -1,0 +1,91 @@
+export async function assess(repo, get, fetchImpl = globalThis.fetch) {
+	if (!/^[a-z0-9-]+\/[\w-][\w.-]*$/i.test(repo)) return 'Waiting — invalid repository';
+	const doc = await get(`repos/${repo}/readme`);
+	const release = await get(`repos/${repo}/releases/latest`);
+	if (release?.draft !== false || release.prerelease !== false) return 'Waiting — no stable release';
+	const readme = doc?.encoding === 'base64' && typeof doc.content === 'string'
+		? Buffer.from(doc.content, 'base64').toString('utf8') : '';
+	if (!supportsSample([readme, release.body ?? ''], repo.split('/')[1])) return 'Waiting — MPC Sample support unclear';
+	const url = deviceZip(repo, release);
+	if (!url) return 'Waiting — no unambiguous MPC ZIP';
+	return await probe(url, fetchImpl)
+		? 'Ready — MPC Sample support and ZIP signature confirmed'
+		: 'Waiting — ZIP signature not confirmed';
+}
+
+async function probe(url, fetchImpl) {
+	const options = {
+		credentials: 'omit', redirect: 'manual', headers: { Range: 'bytes=0-3' },
+		signal: AbortSignal.timeout(5000)
+	};
+	let response = await fetchImpl(url, options);
+	if ([301, 302, 303, 307, 308].includes(response.status)) {
+		await response.body?.cancel();
+		const target = URL.parse(response.headers.get('location'));
+		if (target?.protocol !== 'https:' || target.host !== 'release-assets.githubusercontent.com' || target.username || target.password) return false;
+		response = await fetchImpl(target.href, options);
+	}
+	const { status } = response;
+	if (![200, 206].includes(status) || !response.body) {
+		await response.body?.cancel();
+		if (status >= 500 || [403, 408, 429].includes(status)) throw new Error(`ZIP probe HTTP ${status}`);
+		return false;
+	}
+	const reader = response.body.getReader();
+	const signature = [80, 75, 3, 4];
+	let offset = 0;
+	try {
+		while (true) {
+			const { done, value } = await reader.read();
+			if (done) return false;
+			for (const byte of value) {
+				if (byte !== signature[offset++]) return false;
+				if (offset === signature.length) return true;
+			}
+		}
+	} finally {
+		await reader.cancel();
+	}
+}
+
+// Require a direct statement, not a keyword inside a quote, credit or comparison.
+function supportsSample(documents, project) {
+	const statement = /^(?:this (?:plugin|app|mod|tool|release) |it )?(?:supports|adds support for|runs on|works on|(?:is )?(?:compatible with|tested on|(?:built|made|designed) for))$/i;
+	const product = /^(?:an? )?(?:synth|plugin|app|mod|knob fx|effect|instrument) for$/i;
+	let found = false;
+	for (const text of documents) {
+		let excluded = false;
+		const prose = text.replace(/```[\s\S]*?(?:```|$)|<!--[\s\S]*?(?:-->|$)/g, '\n');
+		for (const raw of prose.split('\n')) {
+			const line = raw.replaceAll('**', '').trim().replace(/^(?:#{1,6}|[-*])\s+/, '');
+			if (/^#/.test(raw.trim())) excluded = false;
+			if (/^(?:credits|thanks|acknowledgements?|acknowledgments?|warnings?|roadmap|todo|references|fork(?:ed)?)\b/i.test(line)) excluded = true;
+			if (!/\bmpc sample\b/i.test(line)) continue;
+			if (/\b(?:not|never|no|unsupported|incompatible|untested|warning|cannot|doesn't|planned|might|may)\b|\?/i.test(line)) return false;
+			if (/\b(?:drop(?:s|ped|ping)?|remov(?:es?|ed|ing|al)|withdraw(?:s|n|ing|al)?|withdrew|discontinu(?:es?|ed|ing|ation)|end(?:s|ed|ing)?|deprecat(?:es?|ed|ing|ion)|revok(?:es?|ed|ing)|revocation)\b/i.test(line)) return false;
+			if (excluded) continue;
+			const prefix = line.match(/^(.+?) (?:the )?(?:akai )?mpc sample[.!]?$/i)?.[1];
+			const subject = line.match(/^([\w.-]+) (?:also )?runs on (?:the )?(?:akai )?mpc sample as (?:a )?knob fx[.!]/i)?.[1];
+			if (subject?.toLowerCase() === project.toLowerCase() ||
+				/^an? (?:[\w-]+ ){0,3}effect for (?:the )?(?:akai )?mpc sample \(as a knob fx\)(?: and |[.!]|$)/i.test(line) ||
+				statement.test(prefix) || product.test(prefix) ||
+				/^(?:the )?(?:akai )?mpc sample(?: is|:) supported[.!]?$/i.test(line)) found = true;
+		}
+	}
+	return found;
+}
+
+function deviceZip(repo, { tag_name: tag, assets }) {
+	if (!Array.isArray(assets) || typeof tag !== 'string' || !/^[\w-][\w.-]*$/.test(tag)) return;
+	const unstable = /(?:^|[-_.])(?:alpha|beta|rc|nightly|preview)\d*(?:[-_.]|$)/i;
+	const desktop = /(?:desktop|source|src|macos|darwin|osx|windows|linux|x64|x86|amd64|intel|vst|standalone|(?:^|[-_.])(?:mac|win)\d*(?:[-_.]|$))/i;
+	const matches = assets.filter(a => /^[\w-][\w.-]*\.zip$/i.test(a?.name) &&
+		/(?:^|[-_.])mpc(?:[-_.]?sample)?(?:[-_.]v\d+(?:\.\d+)*)?\.zip$/i.test(a.name) && !desktop.test(a.name));
+	if (matches.length !== 1 || unstable.test(tag)) return;
+	const [file] = matches;
+	if (file.state !== 'uploaded' || !Number.isSafeInteger(file.size) || file.size < 4 || unstable.test(file.name)) return;
+	const url = file.browser_download_url;
+	const canonical = /^https:\/\/github\.com\/([\w-]+\/[\w.-]+)\//.exec(url)?.[1];
+	if (canonical?.toLowerCase() === repo.toLowerCase() &&
+		url === `https://github.com/${canonical}/releases/download/${tag}/${file.name}`) return url;
+}

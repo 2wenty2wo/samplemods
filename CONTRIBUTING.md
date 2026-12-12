@@ -113,6 +113,17 @@ The metadata refresh reads `plugin.json` from automatic MPC ZIPs or one unambigu
 
 The inspector uses Python 3’s standard library and existing release metadata. It processes up to 12 changed packages per refresh (8 MiB per ZIP, 64 KiB per manifest). Unchanged files are not fetched again. Actions warnings identify unreadable packages. No ZIPs are committed.
 
+## Discovery checklist
+
+The daily discovery job groups candidates in the catalog bot’s **Discovery candidates** issue. Preview with `node scripts/discover.js --dry-run` using a GitHub token with read access to the star list, issues and pull requests. The preview reads existing decisions without editing the issue.
+
+- **Ready** is a request for human review. The README or latest stable release must explicitly support MPC Sample, and a single matching uploaded MPC ZIP must return a ZIP signature. This does not establish archive integrity, a successful install or hardware testing.
+- **Waiting** keeps unresolved projects beyond the search window. Up to ten GitHub candidates are checked per run in a rotating window. External links, source-only tools and nonstandard packages may need manual review. A missing result is not a rejection.
+- **In progress** links a matching catalog PR. A closed, unmerged proposal can return for review if it is not already handled by the star list.
+- **Dismissed** keeps checked rows. Tick only permanent skips, not projects awaiting a release. **Published** matches leave the active queue automatically.
+
+Discovery does not star, publish or merge anything. Star a ready project to request a draft, or submit an entry directly, not both.
+
 ## Add images
 
 | Entry-relative path | Purpose |
