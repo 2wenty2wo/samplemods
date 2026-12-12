@@ -51,6 +51,10 @@ for (const { id, section, file, dir, record, media } of entries) {
 		console.error(`${file}: website is required when repo is absent`);
 		failed = true;
 	}
+	if (!record.repo && record.downloads?.some(row => !row.url)) {
+		console.error(`${file}: automatic downloads require repo`);
+		failed = true;
+	}
 	if (record.watch_version) {
 		try {
 			if (!record.watch) throw new Error('watch_version requires watch');

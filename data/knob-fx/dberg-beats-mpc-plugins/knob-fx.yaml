@@ -15,10 +15,10 @@ audience: [musician]
 price: free
 downloads:
   - label: Dust Shot — MPC ZIP
-    url: https://raw.githubusercontent.com/drewphishes/mpc-plugins/main/downloads/dust-shot-1.4.0-mpc.zip
+    path: downloads/dust-shot-*-mpc.zip
   - label: XL Out — MPC ZIP
-    url: https://raw.githubusercontent.com/drewphishes/mpc-plugins/main/downloads/xl-out-1.1.0-mpc.zip
+    path: downloads/xl-out-*-mpc.zip
   - label: Horn Throw — MPC ZIP
-    url: https://raw.githubusercontent.com/drewphishes/mpc-plugins/main/downloads/horn-throw-1.0.0-mpc.zip
+    path: downloads/horn-throw-*-mpc.zip
   - label: Tape Throw — MPC ZIP
-    url: https://raw.githubusercontent.com/drewphishes/mpc-plugins/main/downloads/tape-throw-1.1.0-mpc.zip
+    path: downloads/tape-throw-*-mpc.zip

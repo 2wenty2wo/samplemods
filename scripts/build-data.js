@@ -1,3 +1,4 @@
+import { packageKey } from './downloads.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -333,6 +334,10 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		id,
 		section,
 		...raw,
+		...(raw.downloads && { downloads: raw.downloads.flatMap(row => {
+			const url = row.url ?? gh.packages?.[packageKey(row)]?.url;
+			return url ? [{ label: row.label, url }] : [];
+		}) }),
 		...fwMeta,
 		...(raw.hosts?.length
 			? { host_names: raw.hosts.map((hostId) => entryNames.get(hostId) ?? hostId) }

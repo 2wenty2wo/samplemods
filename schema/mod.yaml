@@ -202,12 +202,27 @@ properties:
       additionalProperties: false
       required:
         - label
-        - url
+      oneOf:
+        - required: [url]
+        - required: [path]
+        - required: [release_prefix, asset_pattern]
+      dependentRequired:
+        release_prefix: [asset_pattern]
+        asset_pattern: [release_prefix]
       properties:
         label:
           type: string
           minLength: 1
           maxLength: 80
+        release_prefix:
+          type: string
+          pattern: '^[A-Za-z0-9_.-]+$'
+        asset_pattern:
+          type: string
+          pattern: '^[A-Za-z0-9_.-]*\*-mpc\.zip$'
+        path:
+          type: string
+          pattern: '^downloads/[A-Za-z0-9_.-]+-\*-mpc\.zip$'
         url:
           type: string
           pattern: ^https?://
