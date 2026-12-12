@@ -1,4 +1,8 @@
-# GRIDZILLA — Choose your MPC firmware
+# GRIDZILLA | A complete beatmaking workstation on the MPC Sample
+
+Keep the pad-first feel of the MPC Sample and bring MPC Live III–style production tools to it. Build, play, arrange and mix a whole beat on the hardware, without a computer in the session.
+
+[Official Gridzilla site](https://zootedandrebooted.github.io/GRIDZILLA/)
 
 ## 🟢 [DOWNLOAD GRIDZILLA FOR FIRMWARE 1.4](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/download/v1.4.0/GRIDZILLA-1.4.zip)
 
@@ -15,7 +19,7 @@ The two builds have separate downloads and installation instructions. The firmwa
 
 [See the new Mixer, Arranger, and Articulation demo screens](https://zootedandrebooted.github.io/GRIDZILLA/#latest-screens) · [Illustrated 1.4 Mixer guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md)
 
-The new demo screens show a hardware-tested build, not the current public 1.4 ZIP.
+The current public 1.4 ZIP includes the December 11 tested build with live articulation preview. See the [current workstation feature list](https://github.com/ZootedandRebooted/GRIDZILLA-1.4#workstation-features). The separate firmware 1.3 package below remains unchanged.
 
 ---
 
