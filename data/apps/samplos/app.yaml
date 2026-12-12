@@ -1,14 +1,13 @@
 name: SamplOS
 description: >-
   A standalone sampler, sequencer, arranger, and mixer for the Akai MPC Sample.
-  Record chops directly into a sequence or convert them to pads in a shared mute
-  group. Manual Chop markers stay with the saved project. Built-in mic pad
-  recording has automatic pad-strike cleanup.
-  Firmware 1.4 supports fullscreen USB Network Remote with whole-pixel scaling.
-  Browse MPC Expansions and search for samples and MPC Keygroups on the SD card.
-  Play imported keygroups with editable envelopes. The manual includes walkthroughs
-  for recording, arranging and mixing. Boots from microSD and runs in RAM.
-  A shared card can keep its volume name when using SampleBoot.
+  Copy multiple Arranger clips together and export aligned track WAVs with
+  effects returns and a stereo reference. Collect projects with their audio
+  and keygroups, and recover unsaved edits from an SD-card snapshot.
+  Use tempo-synced per-pad LFOs and flatten sample edits into a new WAV.
+  Manual Chop markers save with projects. Browse MPC Expansions and play
+  imported keygroups. Firmware 1.4 supports fullscreen USB Network Remote.
+  Boots from microSD and runs in RAM. Supports shared cards with SampleBoot.
 repo: AldanisVigo/SamplOS-Releases
 website: https://mpcpluginlab.com/samplos
 author: AldanisVigo
