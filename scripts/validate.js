@@ -51,6 +51,17 @@ for (const { id, section, file, dir, record, media } of entries) {
 		console.error(`${file}: website is required when repo is absent`);
 		failed = true;
 	}
+	for (const { url, pin_reason } of record.downloads ?? []) {
+		if (!url || pin_reason) continue;
+		const release = url.match(/^https?:\/\/(?:www\.)?github\.com\/[^/]+\/[^/]+\/releases\/(?:tag|download)\/([^/?#]+)/i);
+		const rawZip = url.match(/^https?:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/(?:refs\/tags\/)?([^/?#]+)\/(?:[^?#]*\/)?([^/?#]+\.zip)(?:[?#]|$)/i);
+		const ref = release?.[1] ?? rawZip?.[1];
+		const pinnedRef = ref && !/-latest$/i.test(ref) && /(?:^|[-_])v?\d+(?:[._-]|$)/i.test(ref);
+		if (pinnedRef || (rawZip && /\d+\.\d+/.test(rawZip[2]))) {
+			console.error(`${file}: pinned GitHub download ${url}; omit downloads for the latest release, use a selector, or document pin_reason`);
+			failed = true;
+		}
+	}
 	if (!record.repo && record.downloads?.some(row => !row.url)) {
 		console.error(`${file}: automatic downloads require repo`);
 		failed = true;
