@@ -543,6 +543,33 @@ export async function readBody(response, cap = BODY_CAP) {
 	return new TextDecoder().decode(Buffer.concat(chunks));
 }
 
+/** One line of plain text for an issue row: no row breaks, link brackets, markdown or @mentions. */
+export function plainLabel(text) {
+	return String(text ?? '').replace(/[\s\[\]()`<>*_#|~\\@]+/g, ' ').trim();
+}
+
+/**
+ * Attributes and body of each complete <tag ...>...</tag> element, in one pass. A lazy regex such as
+ * /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/ rescans to the end of the page for every unclosed tag.
+ */
+export function elementBlocks(html, tag) {
+	const text = String(html ?? '');
+	const scan = text.slice(0, text.lastIndexOf('>') + 1);
+	const open = new RegExp(`<${tag}\\b([^>]*)>`, 'gi');
+	const close = new RegExp(`</${tag}\\s*>`, 'gi');
+	const blocks = [];
+	let match;
+	while ((match = open.exec(scan))) {
+		close.lastIndex = open.lastIndex;
+		const end = close.exec(scan);
+		// No closing tag after this one means none after any later opening tag either.
+		if (!end) break;
+		blocks.push({ attributes: match[1], body: scan.slice(open.lastIndex, end.index) });
+		open.lastIndex = close.lastIndex;
+	}
+	return blocks;
+}
+
 /** An http(s) URL with no credentials, resolved against `base`, or null. */
 export function httpUrl(value, base) {
 	if (typeof value !== 'string' || !value.trim()) return null;

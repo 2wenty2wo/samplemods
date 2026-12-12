@@ -842,3 +842,16 @@ const githubShaped = candidateFromFeedItem({ devices: ['mpc-sample'], name: 'ok'
 assert.doesNotMatch(`${githubShaped.repo} ${githubShaped.html_url}`, /[\n@`\[\]]/, 'GitHub-shaped links must be a real owner/name');
 assert.equal(githubRepoFromUrl('https://github.com/evil/x @owner'), undefined);
 assert.equal(githubRepoFromUrl('https://github.com/2wenty2wo/samplemods/issues'), '2wenty2wo/samplemods');
+
+// Directory names reach the issue as plain text, and hostile detail pages parse in one pass.
+{
+	const started = Date.now();
+	const directory = await fetchDirectoryCandidates([], async (url) => {
+		if (url === directoryUrl) return directoryResponse(directoryList([['Evil @owner **x** <b>y</b>', '/entries/evil']]));
+		return directoryResponse(`<html>${'<script>'.repeat(200_000)}${'<header>'.repeat(50_000)}`);
+	}, directoryEnv, new Date(0));
+	assert.ok(Date.now() - started < 3000, `unclosed script/header tags parse in linear time (${Date.now() - started} ms)`);
+	const row = formatDiscoveryBody(directory);
+	assert.doesNotMatch(row, /@owner|\*\*x\*\*|<b>/, 'directory names are plain text in the issue');
+	assert.match(row, /`Evil owner x b y \/b`/);
+}

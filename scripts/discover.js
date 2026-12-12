@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { CATALOG_REPO } from './catalog-contributors.js';
-import { httpUrl, markdownText, optionalRequest, readBody, readStarList, request } from './check-star-list.js';
+import { elementBlocks, httpUrl, markdownText, optionalRequest, plainLabel, readBody, readStarList, request } from './check-star-list.js';
 
 export const TITLE = 'Discovery candidates';
 export const LABEL = 'discovery';
@@ -144,8 +144,7 @@ export function candidateFromFeedItem(item, feedHost) {
 	const github = githubRepoFromItemLinks(item);
 	const href = pickFeedHref(item, feedHost);
 	if (href && isFeedSelfUrl(href, feedHost)) return null;
-	// One line of plain text: no row breaks, link brackets, markdown or @mentions.
-	const label = github ?? String(item.name ?? '').replace(/[\s\[\]()`<>*_#|~\\@]+/g, ' ').trim();
+	const label = github ?? plainLabel(item.name);
 	if (!label) return null;
 	const added = /^\d{4}-\d{2}-\d{2}/.exec(String(item.added ?? ''))?.[0] ?? '';
 	return {
@@ -323,7 +322,7 @@ function hasHtmlClass(attributes, name) {
 
 function jsonLdNodes(html) {
 	const nodes = [];
-	for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+	for (const { attributes, body } of elementBlocks(html, 'script')) {
 		if (htmlAttribute(attributes, 'type').toLowerCase() !== 'application/ld+json') continue;
 		try {
 			const data = JSON.parse(body);
@@ -357,7 +356,7 @@ function directoryUpstream(html, detail) {
 			if (href) return href;
 		}
 	}
-	for (const [, attributes, body] of html.matchAll(/<header\b([^>]*)>([\s\S]*?)<\/header\s*>/gi)) {
+	for (const { attributes, body } of elementBlocks(html, 'header')) {
 		if (!hasHtmlClass(attributes, 'mods-head')) continue;
 		for (const [, link] of body.matchAll(/<a\b([^>]*)>/gi)) {
 			if (!hasHtmlClass(link, 'mods-go')) continue;
@@ -401,7 +400,7 @@ export async function fetchDirectoryCandidates(entries, fetchImpl = globalThis.f
 	const unmatched = new Map();
 	for (const item of items) {
 		if (typeof item?.name !== 'string' || catalogNames.has(normalizeName(item.name))) continue;
-		const name = item.name.replace(/[\[\]`]/g, '').trim().replace(/\s+/g, ' ');
+		const name = plainLabel(item.name);
 		if (!name) continue;
 		const detail = httpUrl(item.url, page);
 		if (!detail || detail.origin !== page.origin) continue;
@@ -557,10 +556,12 @@ function parseTickedLines(body) {
 function candidateRow(candidate) {
 	const desc = markdownText(candidate.description || 'No description provided.');
 	const tail = `${desc} · ★${candidate.stars} · created ${candidate.created} · ${candidate.reason}`;
+	// Every source's label goes through here: a GitHub owner/name as is, anything else as plain text.
+	const label = GITHUB_REPO_RE.test(candidate.repo) ? candidate.repo : plainLabel(candidate.repo);
 	if (candidate.html_url) {
-		return `- [ ] [${candidate.repo}](${encodeLinkUrl(candidate.html_url)}): ${tail}`;
+		return `- [ ] [${label}](${encodeLinkUrl(candidate.html_url)}): ${tail}`;
 	}
-	const name = String(candidate.repo).replaceAll('`', '');
+	const name = label;
 	return `- [ ] \`${name}\`: ${tail}`;
 }
 

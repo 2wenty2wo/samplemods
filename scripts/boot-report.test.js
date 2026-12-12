@@ -60,7 +60,8 @@ function fixture({ issueBody = body(), text = source, pulls = [], branch = false
 		if (method === 'GET' && url.includes('/comments?')) return comments;
 		if (method === 'GET' && url.includes('/issues?')) {
 			assert.match(url, /state=all&labels=boot-report&creator=reporter&/);
-			return [...earlier, issue];
+			if (typeof earlier === 'function') return earlier(Number(url.match(/page=(\d+)/)[1]));
+			return url.endsWith('page=1') ? [...earlier, issue] : [];
 		}
 		if (method === 'GET' && url.includes('/pulls?')) return pulls;
 		if (method === 'GET' && url.endsWith('/git/ref/heads/auto/boot-report-10')) {
@@ -118,13 +119,18 @@ for (const options of [
 }
 const recent = new Date().toISOString();
 const busy = fixture({ earlier: [1, 2, 3, 4, 5].map((number) => ({ number, state: 'closed', created_at: recent })) });
-assert.match(await busy.run(), /5 other boot reports this week/, 'closed reports still count: their bot PRs stay open');
+assert.match(await busy.run(), /5 or more other boot reports this week/, 'closed reports still count: their bot PRs stay open');
 assert.ok(!busy.calls.some((call) => call.method !== 'GET' && /\/(?:git|pulls)(?:\/|$)/.test(call.url)), 'no branch or PR past the per-author cap');
 const four = fixture({ earlier: [
 	...[1, 2, 3, 4].map((number) => ({ number, created_at: recent })),
 	{ number: 11, created_at: recent }, { number: 7, pull_request: {}, created_at: recent }, { number: 3, created_at: '2020-01-01T00:00:00Z' }
 ] });
 assert.match(await four.run(), /PR opened/, 'later reports, PRs and reports older than a week do not count');
+// 100 newer reports fill page 1; the 5 older ones this week on page 2 still count.
+const paged = fixture({ earlier: (page) => page === 1
+	? Array.from({ length: 100 }, (_, i) => ({ number: 200 + i, created_at: recent }))
+	: [1, 2, 3, 4, 5].map((number) => ({ number, created_at: recent })) });
+assert.match(await paged.run(), /5 or more other boot reports/, 'newer reports cannot push older ones off the first page');
 const ghost = fixture();
 ghost.issue.user = null;
 assert.match(await ghost.run(), /PR opened/, 'a deleted account skips the cap instead of counting everyone');

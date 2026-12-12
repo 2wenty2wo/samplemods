@@ -131,10 +131,15 @@ export async function syncBootReport(token, repository, number, entries, { api =
 	const login = issue.user?.login;
 	if (login) {
 		const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-		const mine = await api(`${base}/issues?state=all&labels=boot-report&creator=${encodeURIComponent(login)}&per_page=100`, token);
-		const recent = mine.filter((item) => !item.pull_request && item.number < number && Date.parse(item.created_at) > weekAgo).length;
+		let recent = 0;
+		// Newest first: page until the cap is hit or the reports are older than a week.
+		for (let page = 1; recent < REPORTS_PER_AUTHOR_PER_WEEK; page++) {
+			const mine = await api(`${base}/issues?state=all&labels=boot-report&creator=${encodeURIComponent(login)}&per_page=100&page=${page}`, token);
+			recent += mine.filter((item) => !item.pull_request && item.number < number && Date.parse(item.created_at) > weekAgo).length;
+			if (mine.length < 100 || !(Date.parse(mine.at(-1).created_at) > weekAgo)) break;
+		}
 		if (recent >= REPORTS_PER_AUTHOR_PER_WEEK) {
-			return reply(`You have sent ${recent} other boot reports this week. A maintainer will look at this one by hand.`, true);
+			return reply(`You have sent ${REPORTS_PER_AUTHOR_PER_WEEK} or more other boot reports this week. A maintainer will look at this one by hand.`, true);
 		}
 	}
 	const main = await api(`${base}/git/ref/heads/main`, token);
