@@ -301,6 +301,10 @@ for (const { id, section, dir, record: raw, media } of entries) {
 	details[id] = {
 		readme_html: readmeText ? renderMarkdown(readmeText, markdownOptions) : '',
 		readme_from_repo: fromRepo,
+		// The About footer links to the file actually shown, not the root README.
+		readme_url: fromRepo && raw.readme_path
+			? `https://github.com/${raw.repo}/blob/${encodeURIComponent(markdownOptions.branch)}/${raw.readme_path.split('/').map(encodeURIComponent).join('/')}`
+			: null,
 		...(videos.length ? { videos } : {}),
 		releases: raw.repo
 			? shownReleases.map(({ body, ...release }) => ({

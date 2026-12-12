@@ -444,6 +444,7 @@ try {
 	assert.equal(details.host.readme_from_repo, false);
 	assert.equal(details.external.readme_from_repo, false);
 	assert.equal(details.player.readme_from_repo, true);
+	assert.equal(details.player.readme_url, null, 'entries without readme_path keep the #readme footer link');
 	assert.match(details.player.readme_html, /blob\/develop\/docs\/guide.md/);
 	assert.doesNotMatch(details.player.readme_html, /<script|<h1/);
 	assert.match(details.player.releases[0].body_html, /<strong>New<\/strong>/);
@@ -459,6 +460,7 @@ try {
 	let forkHtml = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).fork.readme_html;
 	assert.match(forkHtml, /Fork on the MPC Sample/);
 	assert.doesNotMatch(forkHtml, /samplemods:readme_path/, 'the cache marker never reaches the page');
+	assert.equal(JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).fork.readme_url, 'https://github.com/owner/fork/blob/main/ports/mpc-sample/README.md', 'the About footer links to the readme_path file');
 	assert.match(forkHtml, /href="https:\/\/github.com\/owner\/fork\/blob\/main\/ports\/core"/);
 	assert.match(forkHtml, /href="https:\/\/github.com\/owner\/fork\/blob\/main\/ports\/mpc-sample\/src\/main.cpp"/);
 	assert.match(forkHtml, /href="https:\/\/github.com\/owner\/fork\/blob\/main\/LICENSE"/);

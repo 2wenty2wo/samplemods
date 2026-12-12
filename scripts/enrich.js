@@ -149,11 +149,12 @@ for (const { id, record } of entries) {
 	const file = record.readme_path.split('/').map(encodeURIComponent).join('/');
 	try {
 		const result = await request(`${record.repo}/contents/${file}${branch ? `?ref=${encodeURIComponent(branch)}` : ''}`, true);
-		if (!result) throw new Error('HTTP 404');
+		if (!result) throw new Error('not found on the default branch');
 		if (result.data?.type !== 'file' || result.data.encoding !== 'base64') throw new Error('not a base64 file');
 		overrides.set(id, Buffer.from(result.data.content, 'base64').toString('utf8').replace(/\r\n/g, '\n'));
 	} catch (error) {
-		if (!(error instanceof Error)) throw error;
+		// Auth and rate-limit failures stop the job, as they do for the repo fetches above.
+		if (!(error instanceof Error) || /HTTP (?:401|403|429)/.test(error.message)) throw error;
 		overrides.set(id, null);
 		console.warn(`::warning::${id}: could not fetch readme_path ${record.readme_path} from ${record.repo} (${error.message}); keeping the last good copy of that file, if any`);
 	}
