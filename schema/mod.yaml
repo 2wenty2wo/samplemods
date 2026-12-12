@@ -2,6 +2,8 @@ $schema: https://json-schema.org/draft/2020-12/schema
 $title: MPC Sample catalog entry
 type: object
 additionalProperties: false
+dependentRequired:
+  readme_path: [repo]
 required:
   - name
   - description
@@ -24,6 +26,13 @@ properties:
     description: >-
       Only releases whose tag starts with this prefix belong to this entry; for repos that ship
       more than one product
+  readme_path:
+    type: string
+    pattern: ^(?!.*(?:^|\/)\.{1,2}(?:\/|$))(?!.*\/\/)[A-Za-z0-9._-][A-Za-z0-9._ \/-]*\.(?:md|MD|markdown)$
+    description: >-
+      Markdown file in the repo to show as About instead of the root README, as a path from the repo
+      root (for example ports/mpc-sample/README.md). Needs repo. Same as README_PATH_RE in
+      scripts/readme-cache.js
   section:
     type: string
     enum:

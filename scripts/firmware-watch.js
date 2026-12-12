@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readEntries, SECTION_FILES } from './catalog.js';
 import { markdownText, optionalRequest, request } from './check-star-list.js';
+import { readmeForEntry } from './readme-cache.js';
 
 export const TITLE = 'Firmware mentions to review';
 export const LABEL = 'firmware-watch';
@@ -183,7 +184,7 @@ function loadSources(entries, dataDir) {
 	const sources = {};
 	for (const { id, record } of entries) {
 		const readmePath = path.join(readmeDir, `${id}.md`);
-		const readme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '';
+		const readme = readmeForEntry(fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : null, record.readme_path);
 		const releases = record.repo ? (github[record.repo]?.releases ?? []) : [];
 		sources[id] = { readme, releases };
 	}

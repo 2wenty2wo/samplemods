@@ -9,6 +9,7 @@ import {
 	normalizeCatalogContributors
 } from './catalog-contributors.js';
 import { open404Entries } from './enrich-404-issue.js';
+import { README_PATH_RE, cachedReadmePath, markReadme } from './readme-cache.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'data', 'github.json');
@@ -139,6 +140,25 @@ for (const repo of repos) {
 	}
 }
 
+// readme_path overrides: one file per entry from the repo's default branch, so entries sharing a repo can differ.
+const overrides = new Map();
+for (const { id, record } of entries) {
+	if (!record.repo || !record.readme_path || retainedRepos.has(record.repo)) continue;
+	if (!README_PATH_RE.test(record.readme_path)) throw new Error(`${id}: invalid readme_path ${record.readme_path}`);
+	const branch = github[record.repo]?.default_branch;
+	const file = record.readme_path.split('/').map(encodeURIComponent).join('/');
+	try {
+		const result = await request(`${record.repo}/contents/${file}${branch ? `?ref=${encodeURIComponent(branch)}` : ''}`, true);
+		if (!result) throw new Error('HTTP 404');
+		if (result.data?.type !== 'file' || result.data.encoding !== 'base64') throw new Error('not a base64 file');
+		overrides.set(id, Buffer.from(result.data.content, 'base64').toString('utf8').replace(/\r\n/g, '\n'));
+	} catch (error) {
+		if (!(error instanceof Error)) throw error;
+		overrides.set(id, null);
+		console.warn(`::warning::${id}: could not fetch readme_path ${record.readme_path} from ${record.repo} (${error.message}); keeping the last good copy of that file, if any`);
+	}
+}
+
 const { data: catalogRepo } = await request(CATALOG_REPO);
 const catalogContributors = await fetchCatalogContributors();
 console.log(`Fetched ${catalogContributors.length} catalog contributor(s); ★${catalogRepo.stargazers_count}.`);
@@ -153,9 +173,21 @@ for (const { id, dir, record } of entries) {
 		if (fs.existsSync(path.join(readmeDir, file))) keep.add(file);
 		continue;
 	}
-	if (!readmes.has(record.repo)) continue;
 	if (fs.existsSync(path.join(dir, 'about.md'))) continue;
 	const file = `${id}.md`;
+	if (record.readme_path) {
+		const text = overrides.get(id);
+		const cached = path.join(readmeDir, file);
+		if (text != null) {
+			keep.add(file);
+			writeIfChanged(cached, markReadme(record.readme_path, text));
+		} else if (fs.existsSync(cached) && cachedReadmePath(fs.readFileSync(cached, 'utf8')) === record.readme_path) {
+			keep.add(file);
+		}
+		// Otherwise no file: an empty About beats showing the root README by mistake.
+		continue;
+	}
+	if (!readmes.has(record.repo)) continue;
 	keep.add(file);
 	writeIfChanged(path.join(readmeDir, file), readmes.get(record.repo));
 }

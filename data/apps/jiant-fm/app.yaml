@@ -4,6 +4,7 @@ description: >-
   starts from microSD and takes over the screen; press the wheel to return to the stock app.
 repo: juanjiant-bit/JIANT
 release_prefix: ports-V # The current MPC Sample tags; other standalones use ports-live-.
+readme_path: ports/mpc-sample/README.md # The MPC Sample port's guide; the root README is the M-VAVE FM-1's.
 author: juanjiant-bit
 # ports/mpc-sample/README: "It runs in place of the stock app, started from the microSD card, on [sample-base](https://github.com/keremimo/sample-base)"
 based_on: [sample-base]

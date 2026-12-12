@@ -18,6 +18,7 @@ import {
 } from './youtube.js';
 import { collectReleaseHistory, buildEntryReleaseHistories } from './release-history.js';
 import { buildMakers, readMakerProfiles } from './makers.js';
+import { readmeForEntry } from './readme-cache.js';
 import { buildSceneStats, collectCatalogGrowth } from './scene-stats.js';
 import {
 	effectiveFirmwareLines,
@@ -260,7 +261,6 @@ for (const { id, section, dir, record: raw, media } of entries) {
 	const gh = raw.repo ? github[raw.repo] ?? {} : {};
 	const watchItems = !raw.repo && Array.isArray(watchState[id]?.items) ? watchState[id].items : [];
 	const watchReleases = raw.repo ? [] : manualReleases(raw, watchItems);
-	const markdownOptions = { repo: raw.repo, website: raw.website, branch: gh.default_branch ?? 'main', readmePath: gh.readme_path ?? 'README.md', name: raw.name };
 	const aboutPath = path.join(dir, 'about.md');
 	const mirroredReadmePath = path.join(root, 'data', 'readme', `${id}.md`);
 	const readmePath = fs.existsSync(aboutPath)
@@ -268,6 +268,13 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		: raw.repo
 			? mirroredReadmePath
 			: aboutPath;
+	const fromRepo = readmePath === mirroredReadmePath;
+	// A readme_path README resolves its relative links and images from its own folder.
+	const sourcePath = (fromRepo && raw.readme_path) || gh.readme_path || 'README.md';
+	const markdownOptions = { repo: raw.repo, website: raw.website, branch: gh.default_branch ?? 'main', readmePath: sourcePath, name: raw.name };
+	const readmeText = !fs.existsSync(readmePath) ? ''
+		: fromRepo ? readmeForEntry(fs.readFileSync(readmePath, 'utf8'), raw.readme_path)
+			: fs.readFileSync(readmePath, 'utf8');
 	const ghReleases = [...(gh.releases ?? [])].sort((a, b) => {
 		const aTime = Date.parse(a?.published_at ?? '');
 		const bTime = Date.parse(b?.published_at ?? '');
@@ -292,8 +299,8 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		: [];
 	const videos = mergeVideos(manualVideos, automaticVideos, watchState);
 	details[id] = {
-		readme_html: fs.existsSync(readmePath) ? renderMarkdown(fs.readFileSync(readmePath, 'utf8'), markdownOptions) : '',
-		readme_from_repo: readmePath === mirroredReadmePath,
+		readme_html: readmeText ? renderMarkdown(readmeText, markdownOptions) : '',
+		readme_from_repo: fromRepo,
 		...(videos.length ? { videos } : {}),
 		releases: raw.repo
 			? shownReleases.map(({ body, ...release }) => ({
