@@ -207,6 +207,11 @@
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuJ9BbutHrMuYXZr_j-nDhw",
     "videos": [
       {
+        "id": "3BNpRA9toHo",
+        "title": "Melodee Sample Devlog 2: Changes Until 0.14.2",
+        "published_at": "2026-12-11T22:55:55.000Z"
+      },
+      {
         "id": "2u5eSYKZqvY",
         "title": "Melodee Mini Devlog: New way to install Melodee Sample + Small beat jam",
         "published_at": "2026-11-29T16:25:01.000Z"
@@ -242,6 +247,6 @@
         "published_at": "2026-11-12T14:24:10.000Z"
       }
     ],
-    "checked_at": "2026-12-07T04:44:02.691Z"
+    "checked_at": "2026-12-12T04:06:12.832Z"
   }
 }
