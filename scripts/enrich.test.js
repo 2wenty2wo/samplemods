@@ -30,6 +30,17 @@ globalThis.fetch = async (url, { headers }) => {
   const absent = url.includes('/z/');
   const release = { tag_name: 'v1', name: 'First release', prerelease: false, published_at: '2026-01-01T00:00:00Z', html_url: 'https://github.com/owner/a/releases/tag/v1', body: '**Changes**' + 'x'.repeat(13000) };
   if (url.endsWith('/releases/latest')) return reply(release, absent ? 404 : 200);
+  if (url.includes('/a/contents/downloads?')) {
+    const sha = 'a'.repeat(40);
+    assert.ok(url.endsWith('?ref=' + sha));
+    return reply([{ name: 'echo-1.0.0-mpc.zip', type: 'file', size: 100,
+      download_url: 'https://raw.githubusercontent.com/owner/a/' + sha + '/downloads/echo-1.0.0-mpc.zip' }], process.env.PACKAGE === 'missing' ? 404 : 200);
+  }
+  if (url.includes('/a/releases?') && process.env.PACKAGE) {
+    const name = 'Fx-1.10.0-mpc.zip';
+    const asset = { name, state: 'uploaded', size: 42, browser_download_url: 'https://github.com/owner/a/releases/download/Fx-v1.10.0/' + name };
+    return reply([{ ...release, tag_name: 'Fx-v1.10.0', assets: process.env.PACKAGE === 'missing' ? [] : [asset] }]);
+  }
   if (url.includes('/releases?')) {
     if (url.includes('owner/a') && process.env.EXPECT_PREFIX) assert.match(url, /per_page=10/);
     if (url.includes('owner/z') || (url.includes('owner/a') && !process.env.EXPECT_PREFIX)) assert.match(url, /per_page=3/);
@@ -47,7 +58,7 @@ globalThis.fetch = async (url, { headers }) => {
   }
   if (url.endsWith('/readme')) return reply({ encoding: 'base64', path: 'docs/README.md', content: Buffer.from('# A\\r\\nREADME').toString('base64') }, absent || process.env.NO_README ? 404 : 200);
   if (url.includes('/contributors?')) return reply(absent ? [] : [{ login: 'one' }], absent ? 204 : 200, absent ? {} : { link: '<https://api.github.com/repos/owner/a/contributors?anon=true&per_page=1&page=7>; rel="last"' });
-  if (url.includes('/commits?')) return reply(absent ? {} : [{ commit: { committer: { date: '2026-01-02T00:00:00Z' } } }], absent ? 409 : 200);
+  if (url.includes('/commits?')) return reply(absent ? {} : [{ sha: 'a'.repeat(40), commit: { committer: { date: '2026-01-02T00:00:00Z' } } }], absent ? 409 : 200);
   const name = process.env.RENAME_A && repo === 'a' ? 'owner/a-renamed' : 'owner/' + repo;
   return reply({ id: repo === 'a' ? 101 : 202, full_name: name, stargazers_count: process.env.GONE_404 ? 99 : 7, forks_count: 2, pushed_at: '2026-01-01T00:00:00Z', open_issues_count: 3, default_branch: 'develop',
     license: url.endsWith('/z') ? null : { spdx_id: 'MIT' }, description: null, archived: false });
@@ -65,7 +76,7 @@ try {
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'gone'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'apps', 'z'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'external'), { recursive: true });
-	for (const file of ['enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js', 'readme-cache.js']) {
+	for (const file of ['downloads.js', 'enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js', 'readme-cache.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'z', 'app.yaml'), 'repo: owner/z\n');
@@ -221,6 +232,24 @@ try {
 	assert.ok(!fs.existsSync(cache('a-boot')), 'a retained repo drops a root README cached for a readme_path entry');
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME', 'a retained repo keeps the root README for entries without readme_path');
 	console.log('Enrichment checks passed: README/release caches, stats, auth, no-op writes, rate limits, 5xx retention, failure preservation, rename warning, shared-repo prefix fetch, about.md skip and per-entry readme_path.');
+	const zip = 'https://github.com/owner/a/releases/download/Fx-v1.10.0/Fx-1.10.0-mpc.zip';
+	fs.writeFileSync(path.join(fixture, 'data/mods/a/mod.yaml'), `repo: owner/a
+downloads:
+  - label: FX
+    release_prefix: Fx-v
+    asset_pattern: "*-mpc.zip"
+  - label: Echo
+    path: downloads/echo-*-mpc.zip
+`);
+	const pinned = `https://raw.githubusercontent.com/owner/a/${'a'.repeat(40)}/downloads/echo-1.0.0-mpc.zip`;
+	for (const mode of ['ok', 'missing']) {
+		const result = run({ PACKAGE: mode });
+		assert.equal(result.status, 0, result.stderr);
+		if (mode === 'missing') assert.match(result.stderr, /::warning::.*Fx-v/);
+		const cached = JSON.parse(fs.readFileSync(output, 'utf8'))['owner/a'].packages;
+		assert.equal(cached['Fx-v:*-mpc.zip'].url, zip);
+		assert.equal(cached['downloads/echo-*-mpc.zip'].url, pinned);
+	}
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });
 }

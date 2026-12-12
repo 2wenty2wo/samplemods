@@ -202,7 +202,7 @@ try {
 	assert.throws(() => readEntries(dataDir), /missing mod.yaml/);
 	fs.renameSync(path.join(dataDir, 'mods/host/app.yaml'), path.join(dataDir, 'mods/host/mod.yaml'));
 	fs.mkdirSync(path.join(fixture, 'scripts'));
-	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'youtube.js', 'readme-cache.js']) {
+	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'downloads.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'youtube.js', 'readme-cache.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
@@ -223,6 +223,31 @@ try {
 	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\n');
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [legacy-boot]\n');
 	assert.equal(validate().status, 0, 'requires must resolve across sections');
+	const download = (url, extra = '') => write('apps/player/app.yaml', playerRecord +
+		`downloads:\n  - label: Player\n    url: ${url}\n${extra}`);
+	const releases = 'https://github.com/owner/player/releases';
+	for (const path of ['tag/v1.0.0', 'download/Player-v2.1/player.zip', 'tag/v3']) {
+		download(`${releases}/${path}`);
+		assert.match(validate().stderr, /pinned GitHub download/);
+	}
+	download('https://raw.githubusercontent.com/owner/player/main/downloads/player-1.0.0-mpc.zip');
+	assert.match(validate().stderr, /pinned GitHub download/);
+	download(`${releases}/tag/v1.0.0`, '    pin_reason: "   "\n');
+	assert.equal(validate().status, 1, 'whitespace is not a pin reason');
+	download('https://raw.githubusercontent.com/owner/player/v1.2.3/player.zip');
+	assert.match(validate().stderr, /pinned GitHub download/);
+	download('https://raw.githubusercontent.com/owner/player/refs/tags/v1.2.3/player.zip');
+	assert.match(validate().stderr, /pinned GitHub download/);
+	download(`${releases}/tag/v1.0.0`, '    pin_reason: Last build supporting firmware 1.3\n');
+	assert.equal(validate().status, 0);
+	for (const url of [
+		releases, `${releases}/latest`, `${releases}/tag/card-latest`,
+		`${releases}/tag/top-10-boards-latest`, 'https://example.org/releases/tag/v1'
+	]) {
+		download(url);
+		assert.equal(validate().status, 0, url);
+	}
+	write('apps/player/app.yaml', playerRecord);
 	write('makers/owner.yaml', 'links:\n  discord: not-a-url\n');
 	const invalidMaker = validate();
 	assert.equal(invalidMaker.status, 1, 'invalid maker profiles must fail catalog validation');
@@ -241,6 +266,12 @@ try {
 	const externalRecord = 'name: External\ndescription: Independent project\nauthor: Maker\nwebsite: https://example.com/project\n';
 	write('mods/external/mod.yaml', externalRecord.replace('website: https://example.com/project\n', ''));
 	assert.match(validate().stderr, /website is required when repo is absent/);
+	write('mods/external/mod.yaml', externalRecord + 'downloads:\n  - label: FX\n    path: downloads/fx-*-mpc.zip\n');
+	const missingRepo = validate();
+	assert.equal(missingRepo.status, 1, 'automatic downloads need a repository even with a website');
+	assert.match(missingRepo.stderr, /automatic downloads require repo/);
+	write('mods/external/mod.yaml', externalRecord + 'downloads:\n  - label: FX\n    url: https://example.com/fx.zip\n');
+	assert.equal(validate().status, 0, 'fixed downloads do not require a repository');
 	write('mods/external/mod.yaml', externalRecord);
 	assert.equal(validate().status, 0, 'repo-less entry with a website must validate');
 	write('mods/external/mod.yaml', externalRecord + 'firmware_ignore: ["1.4.0.8"]\n');
@@ -357,7 +388,23 @@ try {
 		}
 	}));
 	write('apps/fork/app.yaml', 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n');
-	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/player': { default_branch: 'develop', readme_path: 'docs/README.md',
+	const currentZip = 'https://github.com/owner/player/releases/download/FX-v1.1.0/FX-1.1.0-mpc.zip';
+	write('apps/player/app.yaml', playerBase + playerYoutubeRule + `downloads:
+  - label: FX
+    release_prefix: FX-v
+    asset_pattern: "*-mpc.zip"
+  - label: Not synced
+    path: downloads/pending-*-mpc.zip
+  - label: Delay
+    url: ${currentZip}
+    pin_reason: Last compatible build for Delay
+  - label: Reverb
+    url: ${currentZip}
+    pin_reason: Last compatible build for Reverb
+  - label: Manual
+    url: https://example.org/manual
+`);
+	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/player': { packages: { 'FX-v:*-mpc.zip': { url: currentZip } }, default_branch: 'develop', readme_path: 'docs/README.md',
 		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' }, releases: [{ tag: 'v1', body: '**New**<iframe>unsafe</iframe>', html_url: 'https://github.com/owner/player/releases/tag/v1' }] } }));
 	let result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);
@@ -370,6 +417,12 @@ try {
 	assert.equal(output.find((entry) => entry.id === 'player').screenshots[0], 'media/player/screenshots/01-screen.png');
 	assert.equal(fs.readFileSync(path.join(fixture, 'static/media/player/screenshots/01-screen.png'), 'utf8'), 'first image');
 	const player = output.find((entry) => entry.id === 'player');
+	assert.deepEqual(player.downloads, [
+		{ label: 'FX', url: currentZip },
+		{ label: 'Delay', url: currentZip },
+		{ label: 'Reverb', url: currentZip },
+		{ label: 'Manual', url: 'https://example.org/manual' }
+	]);
 	assert.equal(player.contributors, 4);
 	assert.equal(player.open_issues, 2);
 	assert.equal(player.last_commit_at, '2026-01-01');

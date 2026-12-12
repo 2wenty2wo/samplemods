@@ -15,6 +15,3 @@ runs_on: [device]
 audience: [musician]
 price: free
 source: open # MIT
-downloads:
-  - label: v1.0.0 (choose a plugin)
-    url: https://github.com/billbiggah-sudo/top-10-boards-mpc/releases/tag/v1.0.0

@@ -19,10 +19,14 @@ price: free
 source: open # MIT for the MPC source.
 downloads:
   - label: Adept — MPC ZIP
-    url: https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Adept-v1.4.1/Auxiox-Adept-1.4.1-mpc.zip
+    release_prefix: Adept-v
+    asset_pattern: "*-mpc.zip"
   - label: Athanor — MPC ZIP
-    url: https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Athanor-v1.4.2/Auxiox-Athanor-1.4.2-mpc.zip
+    release_prefix: Athanor-v
+    asset_pattern: "*-mpc.zip"
   - label: Azoth — MPC ZIP
-    url: https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Azoth-v1.4.1/Auxiox-Azoth-1.4.1-mpc.zip
+    release_prefix: Azoth-v
+    asset_pattern: "*-mpc.zip"
   - label: Calcinator — MPC ZIP
-    url: https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Calcinator-v1.4.1/Auxiox-Calcinator-1.4.1-mpc.zip
+    release_prefix: Calcinator-v
+    asset_pattern: "*-mpc.zip"

@@ -88,6 +88,25 @@ youtube_watch:
 
 3. Put optional media beside the YAML, credit its upstream source in `data/media-sources.json`, then run `npm test` and `npm run build` before opening a pull request.
 
+### Automatic MPC ZIP downloads
+
+For a single GitHub release page, omit `downloads` entirely. The default button follows the synced release. Keep rolling links such as `/releases/latest` for separate firmware repositories. If compatibility requires a specific version, explain why with `pin_reason` beside that button’s `url`.
+
+For entries with a `repo`, select a release attachment or a file in the default branch’s `downloads/` folder. Use `url` instead for a fixed button.
+
+```yaml
+downloads:
+  - label: Echo — MPC ZIP
+    release_prefix: Echo-v
+    asset_pattern: "*-mpc.zip"
+  - label: Delay — MPC ZIP
+    path: downloads/delay-*-mpc.zip
+```
+
+Enrichment checks the highest stable `X.Y.Z` tag after the prefix among the latest 100 releases. Exactly one uploaded, nonempty MPC ZIP must match. Narrow `asset_pattern` with a literal prefix if needed. For `path`, `*` is the version and the selected URL is pinned to the checked commit.
+
+Until the first successful sync, unresolved buttons are omitted. Later failures keep the previous link and emit an Actions warning. This checks metadata, not ZIP contents or hardware compatibility.
+
 ## Add images
 
 | Entry-relative path | Purpose |
