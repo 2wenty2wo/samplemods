@@ -90,6 +90,8 @@ youtube_watch:
 
 ### Automatic MPC ZIP downloads
 
+For a single GitHub release page, omit `downloads` entirely. The default button follows the synced release. Keep rolling links such as `/releases/latest` for separate firmware repositories. If compatibility requires a specific version, explain why with `pin_reason` beside that button’s `url`.
+
 For entries with a `repo`, select a release attachment or a file in the default branch’s `downloads/` folder. Use `url` instead for a fixed button.
 
 ```yaml

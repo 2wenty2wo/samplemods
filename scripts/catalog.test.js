@@ -222,6 +222,31 @@ try {
 	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\n');
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [legacy-boot]\n');
 	assert.equal(validate().status, 0, 'requires must resolve across sections');
+	const download = (url, extra = '') => write('apps/player/app.yaml', playerRecord +
+		`downloads:\n  - label: Player\n    url: ${url}\n${extra}`);
+	const releases = 'https://github.com/owner/player/releases';
+	for (const path of ['tag/v1.0.0', 'download/Player-v2.1/player.zip', 'tag/v3']) {
+		download(`${releases}/${path}`);
+		assert.match(validate().stderr, /pinned GitHub download/);
+	}
+	download('https://raw.githubusercontent.com/owner/player/main/downloads/player-1.0.0-mpc.zip');
+	assert.match(validate().stderr, /pinned GitHub download/);
+	download(`${releases}/tag/v1.0.0`, '    pin_reason: "   "\n');
+	assert.equal(validate().status, 1, 'whitespace is not a pin reason');
+	download('https://raw.githubusercontent.com/owner/player/v1.2.3/player.zip');
+	assert.match(validate().stderr, /pinned GitHub download/);
+	download('https://raw.githubusercontent.com/owner/player/refs/tags/v1.2.3/player.zip');
+	assert.match(validate().stderr, /pinned GitHub download/);
+	download(`${releases}/tag/v1.0.0`, '    pin_reason: Last build supporting firmware 1.3\n');
+	assert.equal(validate().status, 0);
+	for (const url of [
+		releases, `${releases}/latest`, `${releases}/tag/card-latest`,
+		`${releases}/tag/top-10-boards-latest`, 'https://example.org/releases/tag/v1'
+	]) {
+		download(url);
+		assert.equal(validate().status, 0, url);
+	}
+	write('apps/player/app.yaml', playerRecord);
 	write('makers/owner.yaml', 'links:\n  discord: not-a-url\n');
 	const invalidMaker = validate();
 	assert.equal(invalidMaker.status, 1, 'invalid maker profiles must fail catalog validation');
@@ -365,8 +390,10 @@ try {
     path: downloads/pending-*-mpc.zip
   - label: Delay
     url: ${currentZip}
+    pin_reason: Last compatible build for Delay
   - label: Reverb
     url: ${currentZip}
+    pin_reason: Last compatible build for Reverb
   - label: Manual
     url: https://example.org/manual
 `);
