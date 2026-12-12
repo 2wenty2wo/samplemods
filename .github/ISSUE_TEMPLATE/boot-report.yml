@@ -8,7 +8,7 @@ body:
       value: >-
         **Bugs or support for a mod?** Go to that mod's own repo or the comments on its Sample Mods page, not here.
 
-        Fill in this report and a bot opens the PR for you. Shaun reviews it before the site changes.
+        For a new result, a bot can propose a change. A maintainer reviews it before the site changes.
         Conflicting reports need a maintainer's review; results already recorded need no PR.
   - type: input
     id: entry
