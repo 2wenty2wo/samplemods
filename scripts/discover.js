@@ -2,7 +2,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { CATALOG_REPO } from './catalog-contributors.js';
-import { elementBlocks, httpUrl, markdownText, optionalRequest, plainLabel, readBody, readStarList, request } from './check-star-list.js';
+import { assess } from './discovery-evidence.js';
+import { classify } from './discovery-queue.js';
+import { cataloguedRepoNames, elementBlocks, httpUrl, markdownText, optionalRequest, plainLabel, readBody, readStarList, request } from './check-star-list.js';
 
 export const TITLE = 'Discovery candidates';
 export const LABEL = 'discovery';
@@ -555,7 +557,7 @@ function parseTickedLines(body) {
 
 function candidateRow(candidate) {
 	const desc = markdownText(candidate.description || 'No description provided.');
-	const tail = `${desc} · ★${candidate.stars} · created ${candidate.created} · ${candidate.reason}`;
+	const tail = candidate.compact ? desc.slice(0, 240) : `${desc} · ★${candidate.stars} · created ${candidate.created} · ${candidate.reason}`;
 	// Every source's label goes through here: a GitHub owner/name as is, anything else as plain text.
 	const label = GITHUB_REPO_RE.test(candidate.repo) ? candidate.repo : plainLabel(candidate.repo);
 	if (candidate.html_url) {
@@ -623,21 +625,25 @@ async function findDiscoveryIssue(token, repository) {
 		let issues;
 		do {
 			issues = await gh(`${base}/issues?state=${state}&per_page=100&page=${page++}`, token);
-			const issue = issues.find((entry) => !entry.pull_request && entry.title === TITLE);
+			const issue = issues.find((entry) =>
+				!entry.pull_request && entry.title === TITLE && entry.user?.login === 'samplemods-bot[bot]');
 			if (issue) return issue;
 		} while (issues.length === 100);
 	}
 	return null;
 }
 
-export async function syncDiscoveryIssue(token, repository, body, hasOpenCandidates, keepOpen = false) {
+export async function syncDiscoveryIssue(token, repository, body, hasOpenCandidates, keepOpen = false, snapshot) {
 	const base = `repos/${repository}`;
 	const issue = await findDiscoveryIssue(token, repository);
+	if (snapshot !== undefined && (snapshot?.number !== issue?.number || snapshot?.body !== issue?.body || snapshot?.state !== issue?.state)) {
+		throw new Error('Discovery issue changed during verification; refusing to overwrite edits.');
+	}
 
 	if (!hasOpenCandidates && !keepOpen) {
 		if (issue?.state === 'open') {
 			await gh(`${base}/issues/${issue.number}/comments`, token, 'POST', { body: CLOSE_COMMENT });
-			await gh(`${base}/issues/${issue.number}`, token, 'PATCH', { state: 'closed' });
+			await gh(`${base}/issues/${issue.number}`, token, 'PATCH', { state: 'closed', body });
 		}
 		return;
 	}
@@ -752,9 +758,32 @@ async function listCandidates(token, markdown, listUrl, entries) {
 function catalogRepoSet(entries) {
 	const set = new Set();
 	for (const { record } of entries) {
-		if (record.repo) set.add(normalizeRepo(record.repo));
+		for (const repo of cataloguedRepoNames(record)) set.add(repo);
 	}
 	return set;
+}
+
+export async function discoveryQueue(candidates, previousBody, entries, exclusions, repository, get, inspect = assess) {
+	const catalogRepos = new Set([...catalogRepoSet(entries),
+		...entries.flatMap(({ id, record }) => [normalizeName(id), normalizeName(record.name)]).filter(Boolean)]);
+	const known = { ...exclusions, catalogRepos, starRepos: new Set() };
+	const fresh = excludeKnown(candidates, known).candidates.map(row => ({ ...row, compact: true }));
+	const merged = mergeDiscoveryBody(fresh, previousBody, undefined, known);
+	const rows = [];
+	for (const line of merged.split('\n')) {
+		if (!line.startsWith('- [ ] ')) continue;
+		const key = discoveryRowKey(line);
+		const linked = githubRepoFromUrl(line.match(LINK_ROW_RE)?.[3]);
+		// A plain label resembling owner/repo is not permission to probe a different URL.
+		rows.push({ repo: linked && normalizeRepo(linked) === key ? key : '', line, starred: exclusions.starRepos.has(key) });
+	}
+	const published = previousBody.split(/\r?\n/).filter(line => line.startsWith('- [ ] ') && catalogRepos.has(discoveryRowKey(line)));
+	if (published.length) console.log(`Published: ${published.length} removed from discovery.`);
+	const grouped = await classify(rows, repository, get, inspect, previousBody);
+	const ticks = parseTickedLines(previousBody);
+	const history = ticks.length ? `<details><summary>Dismissed (${ticks.length})</summary>\n\n${ticks.join('\n')}\n\n</details>` : '';
+	const intro = 'Ready means ready for review, not hardware tested. GitHub candidates are rechecked automatically.';
+	return [intro, grouped, FOOTER, history].filter(Boolean).join('\n\n');
 }
 
 function parseSinceArg(argv) {
@@ -777,7 +806,6 @@ export async function main(entries) {
 
 	// readStarList uses request() directly; count approximate graphql pages via wrapping is hard —
 	// call it then add a note. Track our gh() calls around it.
-	const beforeStar = getApiCallCount();
 	const starred = await readStarList(token, starUser, starSlug);
 	// readStarList bypasses our counter; estimate from typical 2–4 graphql calls by bumping after.
 	apiCalls += Math.max(2, Math.ceil(starred.length / 100) + 1);
@@ -814,30 +842,20 @@ export async function main(entries) {
 		catalogRepo: CATALOG_REPO,
 		listUrl
 	};
-	const { candidates, excluded } = excludeKnown(raw, exclusions);
+	const { excluded } = excludeKnown(raw, exclusions);
 
-	let previousBody = '';
-	if (!dryRun) {
-		const existing = await findDiscoveryIssue(token, repository);
-		previousBody = existing?.body ?? '';
-	}
-
-	const carryForwardExclusions = partial ? {
-		...exclusions,
-		catalogRepos: new Set([
-			...exclusions.catalogRepos,
-			...entries.flatMap(({ id, record }) => [normalizeName(id), normalizeName(record.name)]).filter(Boolean)
-		])
-	} : undefined;
-	const body = mergeDiscoveryBody(candidates, previousBody, undefined, carryForwardExclusions);
+	const existing = await findDiscoveryIssue(token, repository);
+	const body = await discoveryQueue(raw, existing?.body ?? '', entries, exclusions, repository,
+		endpoint => ghOptional(endpoint, token));
 	const open = hasUntickedRows(body);
 
 	if (dryRun) {
 		console.log(`${TITLE}\n\nsince: ${since}\napi_calls: ${getApiCallCount()} (approx; star-list graphql counted roughly)\n`);
 		const empty = partial ? '(no candidates — existing open issue would stay open)\n' : '(no candidates — issue would close)\n';
-		console.log(open || parseTickedRepos(previousBody).size ? body : empty);
+		console.log(open || parseTickedRepos(body).size ? body : empty);
 		console.log('\n## Excluded (already in catalog or star list)\n');
-		const interesting = excluded.filter((row) => /catalog|star list/i.test(row.why));
+		const active = new Set(body.split('\n').filter(line => line.startsWith('- [ ] ')).map(discoveryRowKey));
+		const interesting = excluded.filter((row) => /catalog|star list/i.test(row.why) && !active.has(normalizeRepo(row.repo)));
 		if (!interesting.length) console.log('(none)');
 		else {
 			for (const row of interesting) {
@@ -851,9 +869,9 @@ export async function main(entries) {
 	if (!process.env.GITHUB_REPOSITORY) {
 		throw new Error('GITHUB_REPOSITORY is required unless --dry-run.');
 	}
-	await syncDiscoveryIssue(token, repository, body, open, partial);
+	await syncDiscoveryIssue(token, repository, body, open, partial, existing);
 	console.log(partial ? `Discovery finished with unavailable sources (${getApiCallCount()} API calls).` : open
-		? `Synced discovery issue (${candidates.length} open candidate${candidates.length === 1 ? '' : 's'}; ${getApiCallCount()} API calls).`
+		? `Synced discovery issue (${getApiCallCount()} API calls).`
 		: `Closed discovery issue (${getApiCallCount()} API calls).`);
 }
 

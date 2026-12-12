@@ -1,0 +1,173 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { assess } from './discovery-evidence.js';
+
+const repo = 'maker/echo';
+const support = 'Runs on the Akai MPC Sample.';
+const readme = text => ({ encoding: 'base64', content: Buffer.from(text).toString('base64') });
+const asset = (name = 'Echo-MPC-Sample.zip') => ({
+	name, size: 123, state: 'uploaded',
+	browser_download_url: `https://github.com/${repo}/releases/download/v1/${name}`
+});
+const stable = { draft: false, prerelease: false, tag_name: 'v1', assets: [asset()] };
+
+async function check(doc, release, fetchImpl = assert.fail) {
+	const calls = [];
+	const result = await assess(repo, async endpoint => {
+		calls.push(endpoint);
+		return endpoint.endsWith('/readme') ? doc : release;
+	}, fetchImpl);
+	assert.deepEqual(calls.sort(), [`repos/${repo}/readme`, `repos/${repo}/releases/latest`]);
+	return result;
+}
+
+test('missing release waits without a download', async () => {
+	assert.match(await check(readme(support), null), /^Waiting — /);
+});
+
+const zip = () => new Response(new Uint8Array([80, 75, 3, 4]), { status: 206 });
+
+test('explicit support and a signed ZIP prefix are ready; stop after four bytes', async () => {
+	let cancelled = false;
+	let calls = 0;
+	const result = await check(readme(support), stable, (url, options) => {
+		assert.equal(++calls, 1);
+		assert.equal(url, asset().browser_download_url);
+		assert.equal(options.credentials, 'omit');
+		assert.equal(options.redirect, 'manual');
+		assert.deepEqual(options.headers, { Range: 'bytes=0-3' });
+		assert.ok(options.signal instanceof AbortSignal);
+		return new Response(new ReadableStream({
+			start(controller) {
+				controller.enqueue(Uint8Array.of(80));
+				controller.enqueue(Uint8Array.of(75, 3, 4, 99));
+			},
+			cancel() { cancelled = true; }
+		}));
+	});
+	assert.match(result, /^Ready — /);
+	assert.ok(cancelled);
+});
+
+test('only affirmative maker claims count; contradictory notes veto support', async () => {
+	for (const text of [null, 'MPC plugin', 'MPC Sample', 'Supports MPC Sample libraries',
+		'Not compatible with MPC Sample.', 'May work on MPC Sample.', 'Does it run on MPC Sample?',
+		'Warning: built for MPC Sample.', 'Thanks to Echo for MPC Sample.',
+		'## Credits\nRuns on MPC Sample.', 'Fork of a tool designed for MPC Sample.',
+		'OtherTool supports MPC Sample.', '> Supports MPC Sample.', 'Supports MPC Sample? @someone']) {
+		assert.equal(await check(text && readme(text), stable), 'Waiting — MPC Sample support unclear', text);
+	}
+	assert.match(await check({ ...readme(support), encoding: 'none' }, stable), /^Waiting — /);
+	for (const body of ['MPC Sample not supported.', 'Dropped support for MPC Sample.',
+		'MPC Sample support removed.', 'Removed support for the Akai MPC Sample.', 'MPC Sample support was dropped.']) {
+		assert.equal(await check(readme(support), { ...stable, body }), 'Waiting — MPC Sample support unclear', body);
+	}
+});
+
+for (const body of ['Support for MPC Sample has been removed.', 'MPC Sample support discontinued.']) {
+	test(`latest release overrides README: ${body}`, async () => {
+		assert.equal(await check(readme(support), { ...stable, body }, zip), 'Waiting — MPC Sample support unclear');
+	});
+}
+
+test('explicit Knob FX support and canonical mixed-case GitHub URL', async () => {
+	const file = asset('Demo-1.0.0-MPC.zip');
+	file.browser_download_url = file.browser_download_url.replace(repo, 'Maker/Echo');
+	const release = { ...stable, assets: [file] };
+	for (const text of ['A delay effect for the Akai MPC Sample (as a Knob FX) and other MPCs.',
+		'Echo runs on the MPC Sample as Knob FX. Requires 1.4.']) {
+		assert.match(await check(readme(text), release, zip), /^Ready — /);
+	}
+	assert.match(await check(readme('OtherTool runs on the MPC Sample as Knob FX.'), release), /^Waiting — /);
+});
+
+test('release notes can provide support without a README', async () => {
+	for (const body of ['Supports **MPC Sample**.', 'Built for the MPC Sample.',
+		'MPC Sample is supported.', 'This plugin runs on MPC Sample.', 'Compatible with Akai MPC Sample']) {
+		assert.match(await check(null, { ...stable, body }, zip), /^Ready — /, body);
+	}
+});
+
+test('only one stable, uploaded, nonempty device ZIP with an exact URL qualifies', async () => {
+	const url = asset().browser_download_url;
+	for (const change of [{ draft: true }, { prerelease: true }, { tag_name: 'v2' },
+		{ assets: null }, { assets: [] }, { assets: [asset(), asset('echo-mpc.zip')] },
+		...['Echo.zip', 'notmpc.zip', 'mpc.zip.exe', 'mpc-source.zip', 'mpc-sample-desktop.zip',
+			'mpc-macOS.zip', 'mpc-win64.zip', 'mpc-linux.zip', 'mpc-src.zip', 'mpc-x64.zip',
+			'Echo-MPC-Live.zip', 'Echo-MPC-One.zip', 'Echo-MPC-X.zip', 'Echo-MPC-1000.zip',
+			'mpc-beta.zip', '../mpc.zip'].map(name => ({ assets: [asset(name)] })),
+		...[{ state: 'new' }, { size: 0 }, { size: '123' }, { name: 'Other-MPC.zip' },
+			...[url.replace(repo, 'other/echo'), url.replace('github.com', 'github.com.evil'),
+				url + '?redirect', url.replace('https:', 'http:'), url.replace('github', 'me@github')]
+				.map(browser_download_url => ({ browser_download_url }))]
+			.map(change => ({ assets: [{ ...asset(), ...change }] }))]) {
+		assert.match(await check(readme(support), { ...stable, ...change }), /^Waiting — /);
+	}
+	for (const name of ['echo-MPC.zip', 'echo-mpc-sample.zip', 'echo-MPCSample_v1.ZIP']) {
+		const assets = [asset('desktop.zip'), asset(name), asset('source.zip')];
+		assert.match(await check(readme(support), { ...stable, assets }, url => {
+			assert.equal(url, asset(name).browser_download_url);
+			return zip();
+		}), /^Ready — /);
+	}
+});
+
+test('invalid repository paths never reach the API', async () => {
+	for (const bad of ['owner/..', 'owner/repo?x', 'a/b/c', 'a/%2f']) {
+		assert.match(await assess(bad, assert.fail, assert.fail), /^Waiting — /);
+	}
+});
+
+test('only one manual redirect to the release asset host, without credentials', async () => {
+	const target = 'https://release-assets.githubusercontent.com/file?sig=abc';
+	for (const location of [target, target + '/second', null, '/other', 'blob:' + target, target.replace('https:', 'http:'),
+		target.replace('.com', '.com.evil'), target.replace('.com', '.com:8080'), target.replace('//', '//u:***@')]) {
+		let calls = 0;
+		let cancelled = 0;
+		const result = await check(readme(support), stable, (url, options) => {
+			assert.equal(options.redirect, 'manual');
+			assert.equal(options.credentials, 'omit');
+			assert.deepEqual(options.headers, { Range: 'bytes=0-3' });
+			if (++calls > 1) {
+				assert.equal(calls, 2);
+				assert.equal(url, location);
+				if (location === target) return zip();
+			}
+			return new Response(new ReadableStream({ start(c) { c.enqueue(Uint8Array.of(0)); }, cancel() { cancelled++; } }), {
+				status: 302, headers: location ? { Location: location } : {}
+			});
+		});
+		assert.match(result, location === target ? /^Ready — / : /^Waiting — /);
+		assert.equal(calls, location?.startsWith(target) ? 2 : 1);
+		assert.equal(cancelled, calls - Number(location === target));
+	}
+});
+
+test('missing, empty, truncated and fake ZIP responses wait', async () => {
+	for (const response of [new Response(null, { status: 404 }), new Response(null),
+		new Response('PK'), new Response('PK\x05\x06'), new Response('<html>')]) {
+		assert.match(await check(readme(support), stable, () => response), /^Waiting — /);
+	}
+});
+
+test('propagates API, transport, stream and transient HTTP failures', async () => {
+	const fail = () => { throw new Error('offline'); };
+	await assert.rejects(assess(repo, fail, assert.fail), /offline/);
+	await assert.rejects(check(readme(support), stable, fail), /offline/);
+	await assert.rejects(check(readme(support), stable, () => new Response(new ReadableStream({ pull: fail }))), /offline/);
+	for (const status of [403, 408, 429, 503]) {
+		await assert.rejects(check(readme(support), stable, () => new Response(null, { status })), /HTTP/);
+	}
+});
+
+test('device-specific project descriptions count, unlike examples or attribution', async () => {
+	for (const text of ['## Acknowledgements\nSupports MPC Sample.', '```\nRuns on MPC Sample.\n```',
+		'<!--\nRuns on MPC Sample.\n-->', '## Warnings\nRuns on MPC Sample.',
+		'Forked from Echo\nIt runs on MPC Sample.']) {
+		assert.match(await check(readme(text), stable), /^Waiting — /, text);
+	}
+	for (const text of ['A synth for the MPC Sample.', 'Knob FX for Akai MPC Sample',
+		'Adds support for MPC Sample.', 'Tested on the MPC Sample.', 'MPC Sample: supported']) {
+		assert.match(await check(readme(text), stable, zip), /^Ready — /, text);
+	}
+});

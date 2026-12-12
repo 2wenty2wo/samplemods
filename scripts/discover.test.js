@@ -10,6 +10,7 @@ import {
 	mergeDiscoveryBody,
 	formatDiscoveryBody,
 	syncDiscoveryIssue,
+	discoveryQueue,
 	candidateFromSearchItem,
 	sinceDateDaysAgo,
 	FEED_URL_ENV,
@@ -108,6 +109,7 @@ const formatted = formatDiscoveryBody(kept.candidates, parseTickedRepos(previous
 assert.equal(formatted, body);
 
 const originalFetch = globalThis.fetch;
+const discoveryBot = { login: 'samplemods-bot[bot]' };
 const reply = (data, status = 200) => new Response(JSON.stringify(data), { status });
 try {
 	const writes = [];
@@ -123,7 +125,7 @@ try {
 		if (method === 'GET' && url.includes('state=open')) return reply(issue?.state === 'open' ? [issue] : []);
 		if (method === 'GET' && url.includes('state=closed')) return reply([]);
 		if (method === 'POST' && url.endsWith('/issues')) {
-			issue = { number: 9, state: 'open', ...data, labels: data.labels.map((name) => ({ name })) };
+			issue = { number: 9, user: discoveryBot, state: 'open', ...data, labels: data.labels.map((name) => ({ name })) };
 		} else if (method === 'PATCH') {
 			Object.assign(issue, data);
 			if (data.labels) issue.labels = data.labels.map((name) => ({ name }));
@@ -141,6 +143,9 @@ try {
 	await syncDiscoveryIssue('issue-token', 'owner/catalog', body + '\n', true);
 	assert.equal(writes.at(-1)[0], 'PATCH');
 
+	await assert.rejects(syncDiscoveryIssue('issue-token', 'owner/catalog', '', false, false,
+		{ ...issue, body: 'stale' }), /refusing to overwrite/);
+	assert.equal(issue.state, 'open');
 	await syncDiscoveryIssue('issue-token', 'owner/catalog', '', false);
 	assert.equal(issue.state, 'closed');
 	assert.match(writes.at(-2)[2].body, /No open discovery candidates/);
@@ -151,6 +156,30 @@ try {
 assert.equal(normalizeRepo('FomoPhil/MPSelector'), 'fomophil/mpselector');
 
 const FEED_FIXTURE_URL = 'https://feed.example.com/data/items.json';
+{
+	const old = ['published', 'linked', 'web', 'requested', 'draft', 'unreleased', 'skip'].map(name =>
+		`- [${name === 'skip' ? 'x' : ' '}] [Maker/${name}](https://github.com/Maker/${name}): example`).join('\n');
+	const catalog = [{ id: 'known', record: { repo: 'maker/published', website: 'https://github.com/maker/web',
+		downloads: [{ url: 'https://github.com/Maker/Linked/releases/latest' }] } }];
+	const get = async url => url.includes('/files?') ? [{ filename: 'data/tools/a/tool.yaml', patch: '+repo: Maker/Draft' }] : [{ number: 23 }];
+	const exclusions = { starRepos: new Set(['maker/draft', 'maker/requested']) };
+	const inspected = [];
+	const queue = previous => discoveryQueue([], previous, catalog, exclusions, 'fixture/catalog', get, async repo => {
+		inspected.push(repo);
+		return inspected.length === 1 ? 'Waiting — no stable release' : 'Ready — verified ZIP';
+	});
+	const first = await queue(old);
+	assert.doesNotMatch(first, /Maker\/(published|linked|web|requested)/i);
+	assert.match(first, /### In progress — #23\n\n- .*Maker\/draft/);
+	assert.match(first, /### Waiting .*\n\n- .*Maker\/unreleased/);
+	assert.match(await queue(first), /### Ready .*\n\n- .*Maker\/unreleased/);
+	assert.deepEqual(inspected, ['maker/unreleased', 'maker/unreleased']);
+	assert.deepEqual(parseTickedRepos(first), parseTickedRepos(old));
+	const hit = candidateFromSearchItem({ full_name: 'Maker/Example', description: 'Demo', created_at: '2026-10-01' }, 'created:>=2026-11-01');
+	const render = candidate => discoveryQueue([candidate], '', catalog, exclusions, 'fixture/catalog', get, async () => 'Waiting — no stable release');
+	assert.equal(await render(hit), await render({ ...hit, reason: 'search: created:>=2026-11-02', stars: 2 }), 'daily metadata drift is not a decision');
+}
+
 const FEED_HOST = feedHostname(FEED_FIXTURE_URL);
 assert.equal(FEED_HOST, 'feed.example.com');
 
@@ -566,7 +595,8 @@ async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus
 	const writes = [];
 	const unexpected = [];
 	const base = 'https://api.github.com/';
-	const issue = { number: 21, title: TITLE, state: 'open', labels: [{ name: 'discovery' }], body: previousBody };
+	const issue = { number: 21, user: discoveryBot, title: TITLE, state: 'open', labels: [{ name: 'discovery' }], body: previousBody };
+	const spoof = { ...issue, number: 22, user: { login: 'community' }, body: '- [x] `Spoof`: not a decision' };
 	Object.assign(process.env, env);
 	console.log = console.warn = () => {};
 	globalThis.setTimeout = (callback) => queueMicrotask(callback);
@@ -586,8 +616,10 @@ async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus
 		if (endpoint.startsWith('search/repositories?')) return reply({ items: [] }, searchStatus);
 		if (endpoint.startsWith('users/Fixture/repos?') || endpoint.startsWith('repos/Fixture/Known/forks?')) return reply([]);
 		if (endpoint === 'repos/fixture/list-tool') return reply({ full_name: 'fixture/list-tool', description: 'Fresh list result' });
+		if (endpoint.startsWith('repos/fixture/catalog/pulls?')) return reply([]);
+		if (/^repos\/fixture\/list-tool\/(readme|releases\/latest)$/.test(endpoint)) return reply({}, 404);
 		if (endpoint === 'repos/fixture/catalog/labels/discovery') return reply({});
-		if (endpoint.startsWith('repos/fixture/catalog/issues?state=open')) return reply([issue]);
+		if (endpoint.startsWith('repos/fixture/catalog/issues?state=open')) return reply([spoof, issue]);
 		if (/^repos\/fixture\/catalog\/issues\/21(?:\/comments)?$/.test(endpoint)) {
 			writes.push({ method: options.method, ...JSON.parse(options.body) });
 			return reply({});
@@ -623,6 +655,7 @@ async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus
 	assert.equal(writes[0].state, undefined);
 	assert.ok(writes[0].body.includes(oldFeed));
 	assert.ok(writes[0].body.includes(ticked));
+	assert.doesNotMatch(writes[0].body, /Spoof/, 'ignore community issues with the discovery title');
 	assert.match(writes[0].body, /Fresh list result/);
 	assert.match(writes[0].body, /Directory Tool/);
 	assert.doesNotMatch(writes[0].body, /Now in the catalog|Now starred|Stale list result/);
@@ -633,9 +666,15 @@ async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus
 	assert.doesNotMatch(empty[0].body, /- \[ \]/);
 
 	const healthy = await runDiscoveryFixture({ previousBody });
-	assert.equal(healthy.at(-1).state, 'closed');
+	assert.match(healthy[0].body, /### Waiting[^#]*Stale list result/);
+	assert.match(healthy[0].body, /Dismissed[^]*Already reviewed/);
+	assert.doesNotMatch(healthy[0].body, /Now in the catalog|Now starred/);
+	assert.deepEqual(await runDiscoveryFixture({ previousBody: healthy[0].body }), []);
+	const published = await runDiscoveryFixture({ previousBody: known });
+	assert.equal(published.at(-1).state, 'closed');
+	assert.doesNotMatch(published.at(-1).body, /Now in the catalog/);
 	const replaced = await runDiscoveryFixture({ previousBody, fresh: true });
-	assert.doesNotMatch(replaced[0].body, /Old feed result/);
+	assert.match(replaced[0].body, /Old feed result/, 'retain unresolved items beyond the source window');
 	assert.match(replaced[0].body, /Fresh list result/);
 
 	const searchUnavailable = await runDiscoveryFixture({ previousBody, fresh: true, searchStatus: 503 });
@@ -784,7 +823,7 @@ assert.equal(feedHostname('not a url'), null);
 			return reply({
 				data: variables.user
 					? { user: { lists: { nodes: [{ id: 'fixture', slug: 'mpc-sample' }], pageInfo } } }
-					: { node: { items: { nodes: [], pageInfo } } }
+					: { node: { items: { nodes: [{ nameWithOwner: 'fixture/known' }], pageInfo } } }
 			});
 		}
 		if (endpoint.startsWith('search/repositories?')) {
@@ -799,6 +838,9 @@ assert.equal(feedHostname('not a url'), null);
 				}]
 			});
 		}
+		if (endpoint.includes('/issues?state=')) return reply([]);
+		if (endpoint.includes('/pulls?state=open')) return reply([{ number: 23 }]);
+		if (endpoint.includes('/pulls/23/files?')) return reply([{ filename: 'data/tools/known/tool.yaml', patch: '+repo: fixture/known' }]);
 		if (endpoint.startsWith('users/') || endpoint.includes('/forks?')) return reply([]);
 		throw new Error('Unexpected dry-run discover fetch: ' + url);
 	};
@@ -810,6 +852,12 @@ assert.equal(feedHostname('not a url'), null);
 			logs.some((line) => /Fixture\/Known: already in catalog/i.test(line)),
 			'known catalog repo from search must appear in the exclusion list'
 		);
+
+		logs.length = 0;
+		await runDiscovery([]);
+		const [active, excluded] = logs.join('\n').split('## Excluded');
+		assert.match(active, /### In progress — #23\n\n- .*Fixture\/Known/);
+		assert.doesNotMatch(excluded, /fixture\/known/i, 'a starred repo with an open PR is not excluded');
 	} finally {
 		process.argv = argv;
 		Object.assign(globalThis, { fetch, setTimeout });

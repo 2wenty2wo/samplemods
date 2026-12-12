@@ -32,6 +32,8 @@ jobs:
           app-id: ${{ secrets.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-issues: write
+          permission-pull-requests: read
+          permission-contents: read
       - run: node scripts/discover.js
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
