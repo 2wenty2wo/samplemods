@@ -2,6 +2,7 @@ name: Drop Zone
 description: Drop Zone MPC.
 repo: Echoscape/Drop-Zone-MPC
 author: Echoscape
+status: removed
 runs_on:
   - device
 install: sd-card
