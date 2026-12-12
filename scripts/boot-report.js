@@ -11,6 +11,7 @@ import { bootFirmwareState } from '../src/lib/boots-matrix.js';
 const LAUNCHERS = new Map([['SampleBoot', 'sampleboot'], ['MP Selector', 'mpselector'], ['HS Boot', 'hs-boot']]);
 const FIELDS = ['Entry', 'Launcher', 'Firmware', 'Entry version', 'Launcher version', 'Result', 'Notes'];
 const MARKER = '<!-- boot-report-bot -->';
+const REPORTS_PER_AUTHOR_PER_WEEK = 5;
 
 export function parseBootReport(body, entries) {
 	const fields = {};
@@ -124,6 +125,22 @@ export async function syncBootReport(token, repository, number, entries, { api =
 	if (pulls.length) return reply(`A PR already exists: ${pulls[0].html_url}. Report edits have not changed its branch; please review that PR.`);
 	if (await optionalRequest(`${base}/git/ref/heads/${branch}`, token, api)) {
 		return reply(`The branch ${branch} already exists without a PR. A maintainer needs to review it; the bot will not overwrite it.`, true);
+	}
+	// Anyone can open reports, so cap how many PRs one account can make the bot open in a week.
+	// Closed reports still count: closing an issue leaves its bot PR open.
+	const login = issue.user?.login;
+	if (login) {
+		const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+		let recent = 0;
+		// Newest first: page until the cap is hit or the reports are older than a week.
+		for (let page = 1; recent < REPORTS_PER_AUTHOR_PER_WEEK; page++) {
+			const mine = await api(`${base}/issues?state=all&labels=boot-report&creator=${encodeURIComponent(login)}&per_page=100&page=${page}`, token);
+			recent += mine.filter((item) => !item.pull_request && item.number < number && Date.parse(item.created_at) > weekAgo).length;
+			if (mine.length < 100 || !(Date.parse(mine.at(-1).created_at) > weekAgo)) break;
+		}
+		if (recent >= REPORTS_PER_AUTHOR_PER_WEEK) {
+			return reply(`You have sent ${REPORTS_PER_AUTHOR_PER_WEEK} or more other boot reports this week. A maintainer will look at this one by hand.`, true);
+		}
 	}
 	const main = await api(`${base}/git/ref/heads/main`, token);
 	const filePath = `data/tools/${report.launcherId}/tool.yaml`;

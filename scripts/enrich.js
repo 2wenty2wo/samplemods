@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readEntries } from './catalog.js';
+import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { updateCompat } from './compat.js';
 import {
 	CATALOG_REPO,
@@ -80,7 +80,7 @@ function keepPreviousSnapshot(repo, status) {
 	if (status === 404) missingRepos.add(repo);
 }
 for (const repo of repos) {
-	if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error(`Invalid GitHub repository: ${repo}`);
+	if (!GITHUB_REPO_RE.test(repo)) throw new Error(`Invalid GitHub repository: ${repo}`);
 	const releaseLimit = prefixRepos.has(repo) ? 10 : 3;
 	try {
 		const { data: metadata } = await request(repo);

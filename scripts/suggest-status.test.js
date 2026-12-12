@@ -94,11 +94,12 @@ const api = async (endpoint, token, method = 'GET', data) => {
  throw new Error(`Unexpected API request: ${method} ${endpoint}`);
 };
 let lastBody;
+let forkOpen = [];
 let automaticallyClosed;
 const gh = (args, token) => {
  assert.equal(token, 'test-token');
  calls.push({ gh: args });
- if (args[1] === 'list') return JSON.stringify(open ? [open] : []);
+ if (args[1] === 'list') return JSON.stringify([...forkOpen, ...(open ? [open] : [])]);
  if (args.includes('--body-file')) {
   const bodyFile = args[args.indexOf('--body-file') + 1];
   lastBody = bodyFile;
@@ -124,11 +125,11 @@ assert.ok(calls.some(c => c.endpoint?.endsWith('/git/refs/heads/auto/status-sugg
 await sync([]);
 assert.equal(open, null, 'no suggestions closes PR');
 assert.match(automaticallyClosed, /<!-- status-suggestions: \[\] -->/, 'automatic closure must not become a rejection');
-closed = [{ head: { ref: 'auto/status-suggestions' }, merged_at: null, body: automaticallyClosed }];
+closed = [{ head: { ref: 'auto/status-suggestions', repo: { full_name: 'owner/catalog' } }, merged_at: null, body: automaticallyClosed }];
 await sync([candidate]);
 assert.ok(open, 'automatic closure does not suppress a later suggestion');
 await sync([]);
-closed = [{ head: { ref: 'auto/status-suggestions' }, merged_at: null, body }];
+closed = [{ head: { ref: 'auto/status-suggestions', repo: { full_name: 'owner/catalog' } }, merged_at: null, body }];
 historyPage = true;
 writes = calls.length;
 await sync([candidate]);
@@ -138,7 +139,18 @@ closed[0].merged_at = '2026-11-18';
 await sync([candidate]);
 assert.ok(open, 'merged PRs are not rejections');
 await sync([]);
+closed = [{ head: { ref: 'auto/status-suggestions', repo: { full_name: 'fork/catalog' } }, merged_at: null, body }];
+historyPage = false;
+await sync([candidate]);
+assert.ok(open, 'a closed fork PR that reuses the branch name is not a rejection');
+await sync([]);
 closed = [];
+forkOpen = [{ number: 9, url: 'https://github.com/owner/catalog/pull/9', body, isCrossRepository: true }];
+await sync([candidate]);
+assert.ok(open, 'an open fork PR that reuses the branch name is not the bot PR');
+assert.equal(forkOpen[0].body, body, 'the fork PR body is never edited');
+await sync([]);
+forkOpen = [];
 remote = remote.replace('author: owner\n', 'author: owner\nstatus: stable\n');
 await sync([candidate]);
 assert.equal(open, null, 'honor status set on main after checkout');

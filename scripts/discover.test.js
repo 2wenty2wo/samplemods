@@ -16,6 +16,7 @@ import {
 	feedHostname,
 	isFeedSelfUrl,
 	candidateFromFeedItem,
+	githubRepoFromUrl,
 	filterFeedCandidates,
 	fetchFeedItems,
 	pickFeedHref,
@@ -107,7 +108,7 @@ const formatted = formatDiscoveryBody(kept.candidates, parseTickedRepos(previous
 assert.equal(formatted, body);
 
 const originalFetch = globalThis.fetch;
-const reply = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });
+const reply = (data, status = 200) => new Response(JSON.stringify(data), { status });
 try {
 	const writes = [];
 	let issue = null;
@@ -350,9 +351,9 @@ assert.doesNotMatch(plainBody, /feed\.example\.com/i);
 	const previousFeedUrl = process.env[FEED_URL_ENV];
 	try {
 		process.env[FEED_URL_ENV] = FEED_FIXTURE_URL;
-		globalThis.fetch = async () => ({ ok: false, status: 503, json: async () => [] });
+		globalThis.fetch = async () => new Response('[]', { status: 503 });
 		assert.equal(await fetchFeedItems(), null);
-		globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ not: 'array' }) });
+		globalThis.fetch = async () => new Response('{"not":"array"}', { status: 200 });
 		assert.equal(await fetchFeedItems(), null);
 		globalThis.fetch = async () => { throw new Error('offline'); };
 		assert.equal(await fetchFeedItems(), null);
@@ -821,3 +822,36 @@ assert.equal(feedHostname('not a url'), null);
 }
 
 console.log('Discovery checks passed: search/author/fork filters, exclusions, ticked merge, issue lifecycle, external source filtering and fail-soft logging.');
+
+// Feed items are written by outsiders: names cannot inject rows (or ticked rows) and links stay http(s).
+const hostile = candidateFromFeedItem({
+	devices: ['mpc-sample'],
+	name: 'Nice mod](https://evil.test)\n- [x] [real/repo](https://github.com/real/repo): @owner',
+	added: '2026-12-01\n- [x] x',
+	links: { home: 'javascript:alert(1)' },
+	authors: [{ url: 'data:text/html,hi' }]
+}, FEED_HOST);
+assert.equal(hostile.html_url, null, 'non-http(s) feed links are dropped');
+assert.doesNotMatch(hostile.repo, /[\n\[\]()@]/);
+const hostileBody = formatDiscoveryBody([hostile]);
+assert.equal(hostileBody.split('\n').filter((line) => /^- \[x\]/i.test(line)).length, 0, 'no injected ticked rows');
+assert.equal(parseTickedRepos(hostileBody).size, 0);
+assert.doesNotMatch(hostileBody, /@owner|javascript:/);
+assert.equal(candidateFromFeedItem({ devices: ['mpc-sample'], name: 'Ok', links: { home: 'https://ok.test/a b' } }, FEED_HOST).html_url, 'https://ok.test/a%20b');
+const githubShaped = candidateFromFeedItem({ devices: ['mpc-sample'], name: 'ok', links: { source: 'https://github.com/evil/x @owner\n- [x] `real-repo`' } }, FEED_HOST);
+assert.doesNotMatch(`${githubShaped.repo} ${githubShaped.html_url}`, /[\n@`\[\]]/, 'GitHub-shaped links must be a real owner/name');
+assert.equal(githubRepoFromUrl('https://github.com/evil/x @owner'), undefined);
+assert.equal(githubRepoFromUrl('https://github.com/2wenty2wo/samplemods/issues'), '2wenty2wo/samplemods');
+
+// Directory names reach the issue as plain text, and hostile detail pages parse in one pass.
+{
+	const started = Date.now();
+	const directory = await fetchDirectoryCandidates([], async (url) => {
+		if (url === directoryUrl) return directoryResponse(directoryList([['Evil @owner **x** <b>y</b>', '/entries/evil']]));
+		return directoryResponse(`<html>${'<script>'.repeat(200_000)}${'<header>'.repeat(50_000)}`);
+	}, directoryEnv, new Date(0));
+	assert.ok(Date.now() - started < 3000, `unclosed script/header tags parse in linear time (${Date.now() - started} ms)`);
+	const row = formatDiscoveryBody(directory);
+	assert.doesNotMatch(row, /@owner|\*\*x\*\*|<b>/, 'directory names are plain text in the issue');
+	assert.match(row, /`Evil owner x b y \/b`/);
+}

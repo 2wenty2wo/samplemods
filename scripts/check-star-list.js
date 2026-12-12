@@ -517,6 +517,71 @@ export async function readStarList(token, user, slug) {
 	return repos;
 }
 
+const BODY_CAP = 2 * 1024 * 1024;
+
+/** Read a fetched body, refusing anything over `cap` bytes so one huge upstream page cannot stall the job. */
+export async function readBody(response, cap = BODY_CAP) {
+	if (Number(response.headers?.get?.('content-length')) > cap) throw new Error(`Body over ${cap} bytes`);
+	if (!response.body?.getReader) {
+		const text = await response.text();
+		if (Buffer.byteLength(text) > cap) throw new Error(`Body over ${cap} bytes`);
+		return text;
+	}
+	const reader = response.body.getReader();
+	const chunks = [];
+	let size = 0;
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		size += value.byteLength;
+		if (size > cap) {
+			await reader.cancel().catch(() => {});
+			throw new Error(`Body over ${cap} bytes`);
+		}
+		chunks.push(value);
+	}
+	return new TextDecoder().decode(Buffer.concat(chunks));
+}
+
+/** One line of plain text for an issue row: no row breaks, link brackets, markdown or @mentions. */
+export function plainLabel(text) {
+	return String(text ?? '').replace(/[\s\[\]()`<>*_#|~\\@]+/g, ' ').trim();
+}
+
+/**
+ * Attributes and body of each complete <tag ...>...</tag> element, in one pass. A lazy regex such as
+ * /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/ rescans to the end of the page for every unclosed tag.
+ */
+export function elementBlocks(html, tag) {
+	const text = String(html ?? '');
+	const scan = text.slice(0, text.lastIndexOf('>') + 1);
+	const open = new RegExp(`<${tag}\\b([^>]*)>`, 'gi');
+	const close = new RegExp(`</${tag}\\s*>`, 'gi');
+	const blocks = [];
+	let match;
+	while ((match = open.exec(scan))) {
+		close.lastIndex = open.lastIndex;
+		const end = close.exec(scan);
+		// No closing tag after this one means none after any later opening tag either.
+		if (!end) break;
+		blocks.push({ attributes: match[1], body: scan.slice(open.lastIndex, end.index) });
+		open.lastIndex = close.lastIndex;
+	}
+	return blocks;
+}
+
+/** An http(s) URL with no credentials, resolved against `base`, or null. */
+export function httpUrl(value, base) {
+	if (typeof value !== 'string' || !value.trim()) return null;
+	try {
+		const url = new URL(value, base);
+		if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return url;
+	} catch {
+		// Ignore invalid links.
+	}
+	return null;
+}
+
 export function markdownText(text) {
 	return String(text ?? 'No description provided.').replace(/\s+/g, ' ')
 		.replace(/[\\`*_{}\[\]<>#|~]/g, '\\$&').replaceAll('@', '&#64;');

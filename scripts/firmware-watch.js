@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readEntries, SECTION_FILES } from './catalog.js';
-import { optionalRequest, request } from './check-star-list.js';
+import { markdownText, optionalRequest, request } from './check-star-list.js';
 
 export const TITLE = 'Firmware mentions to review';
 export const LABEL = 'firmware-watch';
@@ -125,7 +125,7 @@ export function formatIssueBody(flags, repository) {
 			: '';
 		const caveat = INCOMPATIBILITY.test(flag.quote) ? ' · Possible incompatibility' : '';
 		lines.push(`- [ ] \`${flag.id}\` (${flag.section}) — \`${flag.build}\`${caveat} · [entry YAML](${yaml})`);
-		lines.push(`  > ${flag.quote}`);
+		lines.push(`  > ${markdownText(flag.quote)}`);
 		lines.push(`  Source: ${source}${earliest}`);
 		lines.push('');
 	}

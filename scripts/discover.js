@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readEntries } from './catalog.js';
+import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { CATALOG_REPO } from './catalog-contributors.js';
-import { markdownText, optionalRequest, readStarList, request } from './check-star-list.js';
+import { elementBlocks, httpUrl, markdownText, optionalRequest, plainLabel, readBody, readStarList, request } from './check-star-list.js';
 
 export const TITLE = 'Discovery candidates';
 export const LABEL = 'discovery';
@@ -97,6 +97,8 @@ export function githubRepoFromUrl(url) {
 	const owner = match[1];
 	const name = match[2];
 	if (['orgs', 'users', 'sponsors', 'settings', 'topics', 'collections'].includes(owner.toLowerCase())) return;
+	// Links come from outside feeds: only a real owner/name may become a row label or link.
+	if (!GITHUB_REPO_RE.test(`${owner}/${name}`)) return;
 	return `${owner}/${name}`;
 }
 
@@ -118,9 +120,12 @@ export function pickFeedHref(item, feedHost) {
 	const links = item?.links ?? {};
 	const github = githubRepoFromItemLinks(item);
 	if (github) return `https://github.com/${github}`;
-	if (links.home && !isFeedSelfUrl(links.home, feedHost)) return links.home;
+	// Feed links are written by outside contributors: only http(s) links go into the issue.
+	const home = httpUrl(links.home)?.href;
+	if (home && !isFeedSelfUrl(home, feedHost)) return home;
 	for (const author of item?.authors ?? []) {
-		if (author?.url && !isFeedSelfUrl(author.url, feedHost)) return author.url;
+		const url = httpUrl(author?.url)?.href;
+		if (url && !isFeedSelfUrl(url, feedHost)) return url;
 	}
 	return null;
 }
@@ -139,9 +144,9 @@ export function candidateFromFeedItem(item, feedHost) {
 	const github = githubRepoFromItemLinks(item);
 	const href = pickFeedHref(item, feedHost);
 	if (href && isFeedSelfUrl(href, feedHost)) return null;
-	const label = github ?? String(item.name ?? '').trim();
+	const label = github ?? plainLabel(item.name);
 	if (!label) return null;
-	const added = String(item.added ?? '').slice(0, 10);
+	const added = /^\d{4}-\d{2}-\d{2}/.exec(String(item.added ?? ''))?.[0] ?? '';
 	return {
 		repo: label,
 		description: feedSummary(item.summary, feedHost),
@@ -204,7 +209,7 @@ export async function fetchFeedItems(fetchImpl = globalThis.fetch, env = process
 			warnSourceFailure('catalog feed', response.status);
 			return null;
 		}
-		const data = await response.json();
+		const data = JSON.parse(await readBody(response));
 		if (!Array.isArray(data)) {
 			console.warn('warn: catalog feed was not an array.');
 			return null;
@@ -298,7 +303,7 @@ export async function fetchListMarkdown(fetchImpl = globalThis.fetch, env = proc
 			warnSourceFailure('curated list', response.status);
 			return null;
 		}
-		return await response.text();
+		return await readBody(response);
 	} catch {
 		warnSourceFailure('curated list');
 		return null;
@@ -317,7 +322,7 @@ function hasHtmlClass(attributes, name) {
 
 function jsonLdNodes(html) {
 	const nodes = [];
-	for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+	for (const { attributes, body } of elementBlocks(html, 'script')) {
 		if (htmlAttribute(attributes, 'type').toLowerCase() !== 'application/ld+json') continue;
 		try {
 			const data = JSON.parse(body);
@@ -339,17 +344,6 @@ function directoryItems(html) {
 		?.itemListElement ?? null;
 }
 
-function httpUrl(value, base) {
-	if (typeof value !== 'string' || !value.trim()) return null;
-	try {
-		const url = new URL(value, base);
-		if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return url;
-	} catch {
-		// Ignore invalid links.
-	}
-	return null;
-}
-
 function directoryUpstream(html, detail) {
 	function upstream(value) {
 		const url = httpUrl(value, detail);
@@ -362,7 +356,7 @@ function directoryUpstream(html, detail) {
 			if (href) return href;
 		}
 	}
-	for (const [, attributes, body] of html.matchAll(/<header\b([^>]*)>([\s\S]*?)<\/header\s*>/gi)) {
+	for (const { attributes, body } of elementBlocks(html, 'header')) {
 		if (!hasHtmlClass(attributes, 'mods-head')) continue;
 		for (const [, link] of body.matchAll(/<a\b([^>]*)>/gi)) {
 			if (!hasHtmlClass(link, 'mods-go')) continue;
@@ -392,7 +386,7 @@ export async function fetchDirectoryCandidates(entries, fetchImpl = globalThis.f
 			warnSourceFailure('mod directory', response.status);
 			return null;
 		}
-		items = directoryItems(await response.text());
+		items = directoryItems(await readBody(response));
 	} catch {
 		warnSourceFailure('mod directory');
 		return null;
@@ -406,7 +400,7 @@ export async function fetchDirectoryCandidates(entries, fetchImpl = globalThis.f
 	const unmatched = new Map();
 	for (const item of items) {
 		if (typeof item?.name !== 'string' || catalogNames.has(normalizeName(item.name))) continue;
-		const name = item.name.replace(/[\[\]`]/g, '').trim().replace(/\s+/g, ' ');
+		const name = plainLabel(item.name);
 		if (!name) continue;
 		const detail = httpUrl(item.url, page);
 		if (!detail || detail.origin !== page.origin) continue;
@@ -431,7 +425,7 @@ export async function fetchDirectoryCandidates(entries, fetchImpl = globalThis.f
 		try {
 			const response = await fetchImpl(detail.href, options);
 			if (response.status !== 200) continue;
-			const upstream = directoryUpstream(await response.text(), detail);
+			const upstream = directoryUpstream(await readBody(response), detail);
 			const github = githubRepoFromUrl(upstream);
 			const repo = github ? normalizeRepo(github) : name;
 			const reason = 'listed in a mod directory';
@@ -562,10 +556,12 @@ function parseTickedLines(body) {
 function candidateRow(candidate) {
 	const desc = markdownText(candidate.description || 'No description provided.');
 	const tail = `${desc} · ★${candidate.stars} · created ${candidate.created} · ${candidate.reason}`;
+	// Every source's label goes through here: a GitHub owner/name as is, anything else as plain text.
+	const label = GITHUB_REPO_RE.test(candidate.repo) ? candidate.repo : plainLabel(candidate.repo);
 	if (candidate.html_url) {
-		return `- [ ] [${candidate.repo}](${encodeLinkUrl(candidate.html_url)}): ${tail}`;
+		return `- [ ] [${label}](${encodeLinkUrl(candidate.html_url)}): ${tail}`;
 	}
-	const name = String(candidate.repo).replaceAll('`', '');
+	const name = label;
 	return `- [ ] \`${name}\`: ${tail}`;
 }
 
