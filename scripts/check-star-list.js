@@ -517,6 +517,18 @@ export async function readStarList(token, user, slug) {
 	return repos;
 }
 
+/** An http(s) URL with no credentials, resolved against `base`, or null. */
+export function httpUrl(value, base) {
+	if (typeof value !== 'string' || !value.trim()) return null;
+	try {
+		const url = new URL(value, base);
+		if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return url;
+	} catch {
+		// Ignore invalid links.
+	}
+	return null;
+}
+
 export function markdownText(text) {
 	return String(text ?? 'No description provided.').replace(/\s+/g, ' ')
 		.replace(/[\\`*_{}\[\]<>#|~]/g, '\\$&').replaceAll('@', '&#64;');

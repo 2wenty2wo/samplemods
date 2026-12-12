@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readEntries } from './catalog.js';
 import { CATALOG_REPO } from './catalog-contributors.js';
-import { markdownText, optionalRequest, readStarList, request } from './check-star-list.js';
+import { httpUrl, markdownText, optionalRequest, readStarList, request } from './check-star-list.js';
 
 export const TITLE = 'Discovery candidates';
 export const LABEL = 'discovery';
@@ -118,9 +118,12 @@ export function pickFeedHref(item, feedHost) {
 	const links = item?.links ?? {};
 	const github = githubRepoFromItemLinks(item);
 	if (github) return `https://github.com/${github}`;
-	if (links.home && !isFeedSelfUrl(links.home, feedHost)) return links.home;
+	// Feed links are written by outside contributors: only http(s) links go into the issue.
+	const home = httpUrl(links.home)?.href;
+	if (home && !isFeedSelfUrl(home, feedHost)) return home;
 	for (const author of item?.authors ?? []) {
-		if (author?.url && !isFeedSelfUrl(author.url, feedHost)) return author.url;
+		const url = httpUrl(author?.url)?.href;
+		if (url && !isFeedSelfUrl(url, feedHost)) return url;
 	}
 	return null;
 }
@@ -139,9 +142,10 @@ export function candidateFromFeedItem(item, feedHost) {
 	const github = githubRepoFromItemLinks(item);
 	const href = pickFeedHref(item, feedHost);
 	if (href && isFeedSelfUrl(href, feedHost)) return null;
-	const label = github ?? String(item.name ?? '').trim();
+	// One line of plain text: no row breaks, link brackets, markdown or @mentions.
+	const label = github ?? String(item.name ?? '').replace(/[\s\[\]()`<>*_#|~\\@]+/g, ' ').trim();
 	if (!label) return null;
-	const added = String(item.added ?? '').slice(0, 10);
+	const added = /^\d{4}-\d{2}-\d{2}/.exec(String(item.added ?? ''))?.[0] ?? '';
 	return {
 		repo: label,
 		description: feedSummary(item.summary, feedHost),
@@ -337,17 +341,6 @@ function directoryItems(html) {
 		.map((node) => node?.mainEntity ?? node)
 		.find((node) => node?.['@type'] === 'ItemList' && Array.isArray(node.itemListElement))
 		?.itemListElement ?? null;
-}
-
-function httpUrl(value, base) {
-	if (typeof value !== 'string' || !value.trim()) return null;
-	try {
-		const url = new URL(value, base);
-		if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return url;
-	} catch {
-		// Ignore invalid links.
-	}
-	return null;
 }
 
 function directoryUpstream(html, detail) {

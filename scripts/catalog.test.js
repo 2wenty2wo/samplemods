@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { readEntries } from './catalog.js';
+import yaml from 'js-yaml';
+import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { deriveVersionFromTitle } from './watch.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 import {
@@ -691,3 +692,9 @@ try {
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });
 }
+
+// The repo pattern keeps catalog values to GitHub owner/name, so enrich's API URLs and bot links stay on that repo.
+const repoPattern = yaml.load(fs.readFileSync(new URL('../schema/mod.yaml', import.meta.url), 'utf8')).properties.repo.pattern;
+assert.equal(repoPattern, GITHUB_REPO_RE.source, 'schema and enrich use the same repo pattern');
+for (const ok of ['2wenty2wo/samplemods', 'a-b/c.d_e-f', 'owner/.github', 'owner/a..b']) assert.ok(GITHUB_REPO_RE.test(ok), ok);
+for (const bad of ['../orgs', 'owner/..', 'owner/.', 'a/b?x=1', 'a/b#x', 'a/b%2e', 'a/b)', 'a_b/c', 'a/b/c', ' a/b']) assert.ok(!GITHUB_REPO_RE.test(bad), bad);

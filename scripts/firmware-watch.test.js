@@ -200,3 +200,8 @@ assert.match(
 console.log(
 	'Firmware-watch checks passed: scan rules, ignore, skip, create/update/close, dry-run CLI.'
 );
+
+// Upstream README text is quoted escaped: no live @mentions, links or images from the maker's repo.
+const loud = formatIssueBody(scanEntry(base, { readme: 'Works on 1.4.0.8 @everyone see [here](https://evil.test) ![x](https://t.test/p.png)' }), '2wenty2wo/samplemods');
+assert.ok(!loud.includes('@everyone') && !loud.includes('[here](') && !loud.includes('![x]('), 'quote is markdown-escaped');
+assert.match(loud, /> .*1\.4\.0\.8/);

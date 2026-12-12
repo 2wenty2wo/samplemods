@@ -16,8 +16,8 @@ properties:
     minLength: 1
   repo:
     type: string
-    pattern: ^[^/\s]+/[^/\s]+$
-    description: GitHub repository as owner/name
+    pattern: ^[A-Za-z0-9-]+\/(?!\.\.?$)[A-Za-z0-9._-]+$
+    description: GitHub repository as owner/name (no . or .. segment; same as GITHUB_REPO_RE in scripts/catalog.js)
   release_prefix:
     type: string
     minLength: 1

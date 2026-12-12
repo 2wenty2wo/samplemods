@@ -49,15 +49,19 @@ assert.throws(() => editBootReport('compatible: [another]\n', report, 10), /form
 assert.throws(() => editBootReport(source.replace('["1.3"] # keep inline', '\n    - 1.3'), report, 10), /one-line/);
 assert.throws(() => editBootReport(source, { ...report, id: 'x\nmalicious: true' }, 10), /Invalid/);
 
-function fixture({ issueBody = body(), text = source, pulls = [], branch = false, labels = ['boot-report'], compat = {} } = {}) {
+function fixture({ issueBody = body(), text = source, pulls = [], branch = false, labels = ['boot-report'], compat = {}, earlier = [] } = {}) {
 	const calls = [];
 	const comments = [];
-	const issue = { number: 10, state: 'open', body: issueBody, labels: labels.map((name) => ({ name })) };
+	const issue = { number: 10, state: 'open', body: issueBody, labels: labels.map((name) => ({ name })), user: { login: 'reporter' } };
 	const api = async (url, token, method = 'GET', data) => {
 		assert.equal(token, 'fixture-token');
 		calls.push({ url, method, data });
 		if (method === 'GET' && url.endsWith('/issues/10')) return issue;
 		if (method === 'GET' && url.includes('/comments?')) return comments;
+		if (method === 'GET' && url.includes('/issues?')) {
+			assert.match(url, /creator=reporter&/);
+			return [...earlier, issue];
+		}
 		if (method === 'GET' && url.includes('/pulls?')) return pulls;
 		if (method === 'GET' && url.endsWith('/git/ref/heads/auto/boot-report-10')) {
 			if (branch) return { object: { sha: 'existing' } };
@@ -112,6 +116,11 @@ for (const options of [
 	assert.ok(state.comments.length <= 1, 'repeat triggers do not spam comments');
 	assert.ok(!state.calls.some((call) => call.method !== 'GET' && /\/(?:git|pulls)(?:\/|$)/.test(call.url)), 'no branch or PR mutation');
 }
+const busy = fixture({ earlier: [1, 2, 3, 4, 5].map((number) => ({ number })) });
+assert.match(await busy.run(), /5 earlier boot reports/);
+assert.ok(!busy.calls.some((call) => call.method !== 'GET' && /\/(?:git|pulls)(?:\/|$)/.test(call.url)), 'no branch or PR past the per-author cap');
+const four = fixture({ earlier: [1, 2, 3, 4, { number: 11 }, { number: 7, pull_request: {} }].map((item) => typeof item === 'number' ? { number: item } : item) });
+assert.match(await four.run(), /PR opened/, 'later reports and PRs do not count toward the cap');
 const conflict = fixture({ text: source + 'no_boot:\n  player: [1.4]\n' });
 await conflict.run();
 assert.ok(conflict.calls.some((call) => call.method === 'POST' && call.data?.labels?.includes('needs-review')));

@@ -944,3 +944,37 @@ ${videos.map(({ id, title, published, updated }) => ` <entry>
 console.log(
 	'Watch checks passed: RSS channel dates ignored, first-item change, JSON, decideWatchUpdate, HTML hash, no-op runs, alert retry, page watch extract/diff, YouTube channel cache, manual video dates, CLI dry-run.'
 );
+
+// Feed links reach release hrefs only as http(s), resolved against the feed URL.
+const feedXml = (link) => `<?xml version="1.0"?><rss><channel><item><title>v2.zip</title><link>${link}</link></item></channel></rss>`;
+for (const bad of ['javascript:alert(1)', 'java\tscript:alert(1)', ' JAVASCRIPT:alert(1)', 'data:text/html,x', 'https://user:pw@x.test/']) {
+	const [item] = parseFeedItems(feedXml(bad), 'application/rss+xml') ?? [{ title: 'v2.zip', html_url: bad }];
+	assert.equal(manualReleases({ watch: 'https://maker.test/feed' }, [{ ...item, html_url: item.html_url }])[0].html_url, null, bad);
+	assert.equal(manualReleases({ watch: 'https://maker.test/feed' }, [{ title: 'v2.zip', html_url: bad }])[0].html_url, null, `stored ${bad}`);
+}
+assert.equal(parseFeedItems(feedXml('javascript:alert(1)'), 'application/rss+xml')[0].html_url, null, 'feed parser drops other schemes');
+assert.equal(manualReleases({ watch: 'https://maker.test/feed/' }, [{ title: 'v2.zip', html_url: 'files/v2.zip' }])[0].html_url, 'https://maker.test/feed/files/v2.zip');
+assert.equal(manualReleases({ watch: 'https://maker.test/feed' }, [{ title: 'v2.zip', html_url: 'https://dl.test/v2.zip' }])[0].html_url, 'https://dl.test/v2.zip');
+assert.equal(manualReleases({ version: '1.0', website: 'javascript:alert(1)' }, [])[0].html_url, null);
+
+// A page line of backticks cannot close the diff fence and turn later lines into markdown.
+const fenced = pageWatchIssueBody(pageEntry, 'https://sampleboot.com/', 'old', 'safe\n```\n@owner [x](https://evil.test)\n````');
+const fence = fenced.match(/^(`{3,})$/m)[1];
+assert.ok(fence.length > 4, 'fence is longer than any backtick run in the page');
+const [, inside] = fenced.split(/### Added lines\n/);
+assert.ok(inside.indexOf('@owner') < inside.indexOf(`\n${fence}\n`, inside.indexOf(fence) + 1), 'hostile line stays inside the fence');
+
+// Huge or hostile bodies: capped, and unclosed tags cost one pass, not one pass per tag.
+const unclosed = `<?xml version="1.0"?><rss>${'<item><title>'.repeat(150_000)}`;
+let started = Date.now();
+assert.deepEqual(parseFeedItems(unclosed, 'application/rss+xml'), []);
+fingerprint(`<?xml version="1.0"?><rss><item><title>a</title></item>${'<item>'.repeat(200_000)}</rss>`, 'application/rss+xml');
+fingerprint(`<html>${'<script>'.repeat(200_000)}${'<a'.repeat(200_000)}`, 'text/html');
+extractPageWatchText(`<div id="x">${'<div'.repeat(200_000)}`, 'https://p.test/#x');
+extractPageWatchText(`<p>${'<br'.repeat(200_000)}${'<style>'.repeat(100_000)}`);
+assert.ok(Date.now() - started < 3000, `hostile bodies parse in linear time (${Date.now() - started} ms)`);
+assert.equal(fingerprint('<p>a <b>b</b> <script>x</script> c<d', 'text/html'), fingerprint('<p>a b  c<d', 'text/html'), 'tag stripping unchanged');
+const { readBody } = await import('./watch.js');
+await assert.rejects(readBody(new Response('x'.repeat(11)), 10), /Body over 10 bytes/);
+assert.equal(await readBody(new Response('héllo'), 10), 'héllo');
+await assert.rejects(readBody({ headers: new Headers({ 'content-length': '999' }), text: async () => 'x' }, 10), /Body over/);

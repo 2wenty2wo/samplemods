@@ -96,14 +96,16 @@ export async function syncStatusSuggestions(token, repository, suggestions, { ap
 			throw new Error(`Refusing unexpected status path: ${suggestion.path}`);
 		}
 	}
-	const open = JSON.parse(gh(['pr', 'list', '--repo', repository, '--state', 'open', '--base', 'main', '--head', BRANCH, '--json', 'number,url,body', '--limit', '1'], token))[0];
+	// Only the bot's own branch counts: a fork PR can reuse the branch name.
+	const open = JSON.parse(gh(['pr', 'list', '--repo', repository, '--state', 'open', '--base', 'main', '--head', BRANCH, '--json', 'number,url,body,isCrossRepository', '--limit', '20'], token))
+		.find((pull) => !pull.isCrossRepository);
 	const base = `repos/${repository}`;
 	const rejected = new Set();
 	if (suggestions.length) {
 		for (let page = 1; ; page++) {
 			const closed = await api(`${base}/pulls?state=closed&base=main&per_page=100&page=${page}`, token);
 			for (const pull of closed) {
-				if (pull.head?.ref === BRANCH && !pull.merged_at) {
+				if (pull.head?.ref === BRANCH && pull.head?.repo?.full_name === repository && !pull.merged_at) {
 					for (const pair of readMarker(pull.body)) rejected.add(`${pair.id}:${pair.status}`);
 				}
 			}

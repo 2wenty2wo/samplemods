@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import yaml from 'js-yaml';
 import { readEntries, SECTION_FILES } from './catalog.js';
-import { createCatalogPullRequest, markdownText, repoId } from './check-star-list.js';
+import { createCatalogPullRequest, httpUrl, markdownText, repoId } from './check-star-list.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 import {
 	cachedVideos,
@@ -34,6 +34,81 @@ const SECTION_SINGULAR = {
 const USER_AGENT = 'samplemods-release-watch';
 const FETCH_MS = 20_000;
 const PAGE_TEXT_CAP = 8 * 1024;
+const BODY_CAP = 2 * 1024 * 1024;
+
+/** Read a fetched body, refusing anything over `cap` bytes so one huge upstream page cannot stall the job. */
+export async function readBody(response, cap = BODY_CAP) {
+	if (Number(response.headers?.get?.('content-length')) > cap) throw new Error(`Body over ${cap} bytes`);
+	if (!response.body?.getReader) {
+		const text = await response.text();
+		if (Buffer.byteLength(text) > cap) throw new Error(`Body over ${cap} bytes`);
+		return text;
+	}
+	const reader = response.body.getReader();
+	const chunks = [];
+	let size = 0;
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		size += value.byteLength;
+		if (size > cap) {
+			await reader.cancel().catch(() => {});
+			throw new Error(`Body over ${cap} bytes`);
+		}
+		chunks.push(value);
+	}
+	return new TextDecoder().decode(Buffer.concat(chunks));
+}
+
+/**
+ * Start and end of each complete <tag ...>...</tag> element, in one pass. A lazy regex such as
+ * /<item\b[\s\S]*?<\/item>/ rescans to the end of the body for every unclosed tag.
+ * @param {string} text @param {string} tag @param {number} [limit]
+ */
+function elementSpans(text, tag, limit = Infinity) {
+	const open = new RegExp(`<${tag}\\b`, 'gi');
+	const close = new RegExp(`</${tag}>`, 'gi');
+	const spans = [];
+	let match;
+	while (spans.length < limit && (match = open.exec(text))) {
+		close.lastIndex = match.index;
+		if (!close.exec(text)) break;
+		spans.push([match.index, close.lastIndex]);
+		open.lastIndex = close.lastIndex;
+	}
+	return spans;
+}
+
+/** @param {string} text @param {string} tag @param {number} [limit] */
+function elements(text, tag, limit) {
+	return elementSpans(text, tag, limit).map(([start, end]) => text.slice(start, end));
+}
+
+/** Replace every complete <tag>...</tag> element with a space. @param {string} text @param {string} tag */
+function stripElements(text, tag) {
+	let out = '';
+	let last = 0;
+	for (const [start, end] of elementSpans(text, tag)) {
+		out += `${text.slice(last, start)} `;
+		last = end;
+	}
+	return out + text.slice(last);
+}
+
+/**
+ * `text.replace(re, replacement)` for a pattern that must end in `mark`, run only up to the last
+ * `mark`: same result, but nothing after it can make every earlier start rescan to the end.
+ */
+function replaceBefore(text, mark, re, replacement) {
+	const end = text.lastIndexOf(mark) + mark.length;
+	if (end < mark.length) return text;
+	return text.slice(0, end).replace(re, replacement) + text.slice(end);
+}
+
+/** @param {string} text @param {string} [replacement] */
+function stripTags(text, replacement = ' ') {
+	return replaceBefore(text, '>', /<[^>]+>/g, replacement);
+}
 
 /** @param {string} section @param {string} id */
 export function entryPageUrl(section, id) {
@@ -62,15 +137,16 @@ function isXmlFeed(body, contentType = '') {
 export function parseFeedItems(body, contentType = '', limit = 10, publicationOnly = false) {
 	const trimmed = String(body ?? '');
 	if (!isXmlFeed(trimmed, contentType)) return null;
-	const blocks = trimmed.match(/<item\b[\s\S]*?<\/item>/gi)
-		?? trimmed.match(/<entry\b[\s\S]*?<\/entry>/gi)
-		?? [];
-	return blocks.slice(0, limit).map((item) => {
+	const items = elements(trimmed, 'item', limit);
+	const blocks = items.length ? items : elements(trimmed, 'entry', limit);
+	return blocks.map((item) => {
 		const title = textOf(item, 'title') || '';
 		const rawDate = textOf(item, 'pubDate') || (!publicationOnly && textOf(item, 'updated')) || textOf(item, 'published') || '';
 		const parsed = rawDate ? new Date(rawDate) : null;
 		const published_at = parsed && !Number.isNaN(parsed.getTime()) ? parsed.toISOString() : (rawDate || null);
-		const html_url = linkOf(item) || null;
+		const link = linkOf(item);
+		// Keep relative links (resolved later against the feed URL) but never another scheme.
+		const html_url = link && httpUrl(link, 'https://feed.invalid/') ? link : null;
 		return { title, published_at, html_url };
 	}).filter((item) => item.title || item.html_url);
 }
@@ -100,11 +176,13 @@ export function manualReleases(raw, items) {
 	const rows = items.map((item) => {
 		const rawName = String(item.title ?? '').trim().replace(/^\/+/, '');
 		const tag = deriveVersionFromTitle(item.title ?? '');
-		return { tag, name: rawName || tag, published_at: item.published_at ?? null, html_url: item.html_url ?? raw.website ?? null };
+		// Feed links are untrusted: only http(s), resolved against the feed, ever reach an href.
+		const html_url = httpUrl(item.html_url, raw.watch)?.href ?? httpUrl(raw.website)?.href ?? null;
+		return { tag, name: rawName || tag, published_at: item.published_at ?? null, html_url };
 	}).filter((row) => row.tag);
 	if (!rows.length && raw.version) {
 		const tag = String(raw.version);
-		rows.push({ tag, name: tag, published_at: raw.released ?? null, html_url: raw.website ?? null });
+		rows.push({ tag, name: tag, published_at: raw.released ?? null, html_url: httpUrl(raw.website)?.href ?? null });
 	}
 	return rows.map((row) => ({
 		...row,
@@ -122,8 +200,7 @@ export function fingerprint(body, contentType = '') {
 	const type = String(contentType).toLowerCase();
 	const trimmed = String(body ?? '');
 	if (isXmlFeed(trimmed, contentType)) {
-		const item = trimmed.match(/<item\b[\s\S]*?<\/item>/i)?.[0]
-			?? trimmed.match(/<entry\b[\s\S]*?<\/entry>/i)?.[0];
+		const item = elements(trimmed, 'item', 1)[0] ?? elements(trimmed, 'entry', 1)[0];
 		if (!item) throw new Error('XML feed has no <item> or <entry>');
 		const title = textOf(item, 'title') || '';
 		const date = textOf(item, 'pubDate') || textOf(item, 'updated') || textOf(item, 'published') || '';
@@ -139,10 +216,7 @@ export function fingerprint(body, contentType = '') {
 		}
 	}
 
-	const text = trimmed
-		.replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-		.replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-		.replace(/<[^>]+>/g, ' ')
+	const text = stripTags(stripElements(stripElements(trimmed, 'script'), 'style'))
 		.replace(/\s+/g, ' ')
 		.trim();
 	return crypto.createHash('sha256').update(text).digest('hex');
@@ -150,16 +224,22 @@ export function fingerprint(body, contentType = '') {
 
 /** @param {string} xml @param {string} tag */
 function textOf(xml, tag) {
-	const match = xml.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'i'));
-	if (!match) return '';
-	return match[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').replace(/<[^>]+>/g, '').trim();
+	// Only the first opening tag can have a closing tag after it, so one pass finds the match.
+	const head = new RegExp(`<${tag}\\b[^>]*>`, 'i').exec(xml.slice(0, xml.lastIndexOf('>') + 1));
+	if (!head) return '';
+	const close = new RegExp(`</${tag}>`, 'gi');
+	close.lastIndex = head.index + head[0].length;
+	const end = close.exec(xml);
+	if (!end) return '';
+	const inner = xml.slice(head.index + head[0].length, end.index);
+	return stripTags(replaceBefore(inner, ']]>', /<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1'), '').trim();
 }
 
 /** @param {string} xml */
 function linkOf(xml) {
 	const text = textOf(xml, 'link');
 	if (text) return text;
-	const href = xml.match(/<link\b[^>]*\bhref\s*=\s*["']([^"']+)["']/i);
+	const href = xml.match(/<link\b[^<>]*\bhref\s*=\s*["']([^"'<>]+)["']/i);
 	if (href) return href[1].trim();
 	const guid = textOf(xml, 'guid');
 	return /^https?:\/\//i.test(guid) ? guid : '';
@@ -371,7 +451,8 @@ export function pageWatchDisplay(url) {
 /** @param {string} html @param {string} id */
 export function extractElementById(html, id) {
 	const escaped = String(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const openRe = new RegExp(`<([a-zA-Z][\\w:-]*)\\b[^>]*\\bid\\s*=\\s*(["'])${escaped}\\2[^>]*>`, 'i');
+	// [^<>] keeps each try inside one tag, so many unclosed tags cannot make the search quadratic.
+	const openRe = new RegExp(`<([a-zA-Z][\\w:-]*)\\b[^<>]*\\bid\\s*=\\s*(["'])${escaped}\\2[^<>]*>`, 'i');
 	const match = openRe.exec(html);
 	if (!match) return null;
 	const tag = match[1];
@@ -382,9 +463,10 @@ export function extractElementById(html, id) {
 	}
 	const re = new RegExp(`</?${tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^>]*>`, 'gi');
 	re.lastIndex = afterOpen;
+	const scan = html.slice(0, html.lastIndexOf('>') + 1);
 	let depth = 1;
 	let nest;
-	while ((nest = re.exec(html))) {
+	while ((nest = re.exec(scan))) {
 		if (nest[0].startsWith('</')) {
 			depth -= 1;
 			if (depth === 0) return html.slice(start, nest.index + nest[0].length);
@@ -413,12 +495,10 @@ export function extractPageWatchText(html, watchUrl = '') {
 		if (!el) throw new Error(`No element with id="${fragment}"`);
 		scope = el;
 	}
-	const lined = scope
-		.replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-		.replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-		.replace(/<(?:br|hr)\b[^>]*>/gi, '\n')
-		.replace(/<\/(?:p|div|tr|li|h[1-6]|section|article|header|footer|table|thead|tbody|tfoot|ul|ol)\s*>/gi, '\n')
-		.replace(/<[^>]+>/g, ' ');
+	const lined = stripTags(
+		replaceBefore(stripElements(stripElements(scope, 'script'), 'style'), '>', /<(?:br|hr)\b[^>]*>/gi, '\n')
+			.replace(/<\/(?:p|div|tr|li|h[1-6]|section|article|header|footer|table|thead|tbody|tfoot|ul|ol)\s*>/gi, '\n')
+	);
 	return lined
 		.split(/\r?\n/)
 		.map((line) => line.replace(/\s+/g, ' ').trim())
@@ -529,7 +609,10 @@ function formatDiffBlock(label, lines) {
 	if (!lines.length) return `_No ${label} lines._`;
 	const shown = lines.slice(0, 40);
 	const more = lines.length > shown.length ? `\n…and ${lines.length - shown.length} more` : '';
-	return ['```', ...shown, '```'].join('\n') + more;
+	// The fence must be longer than any backtick run in the page text, or a line can close it.
+	const longest = Math.max(0, ...shown.map((line) => Math.max(0, ...(line.match(/`+/g) ?? []).map((run) => run.length))));
+	const fence = '`'.repeat(Math.max(3, longest + 1));
+	return [fence, ...shown, fence].join('\n') + more;
 }
 
 export function pageWatchIssueBody(entry, watchUrl, previousText, nextText) {
@@ -762,7 +845,7 @@ export async function runWatch(options = {}) {
 				headers: { 'User-Agent': USER_AGENT, Accept: '*/*' }
 			});
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
-			const body = await response.text();
+			const body = await readBody(response);
 			const contentType = response.headers.get('content-type') ?? '';
 			const fp = fingerprint(body, contentType);
 			const items = parseFeedItems(body, contentType);
@@ -814,7 +897,7 @@ export async function runWatch(options = {}) {
 					headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,*/*' }
 				});
 				if (!response.ok) throw new Error(`HTTP ${response.status}`);
-				const body = await response.text();
+				const body = await readBody(response);
 				let text;
 				try {
 					text = extractPageWatchText(body, url);

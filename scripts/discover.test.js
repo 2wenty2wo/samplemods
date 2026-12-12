@@ -821,3 +821,19 @@ assert.equal(feedHostname('not a url'), null);
 }
 
 console.log('Discovery checks passed: search/author/fork filters, exclusions, ticked merge, issue lifecycle, external source filtering and fail-soft logging.');
+
+// Feed items are written by outsiders: names cannot inject rows (or ticked rows) and links stay http(s).
+const hostile = candidateFromFeedItem({
+	devices: ['mpc-sample'],
+	name: 'Nice mod](https://evil.test)\n- [x] [real/repo](https://github.com/real/repo): @owner',
+	added: '2026-12-01\n- [x] x',
+	links: { home: 'javascript:alert(1)' },
+	authors: [{ url: 'data:text/html,hi' }]
+}, FEED_HOST);
+assert.equal(hostile.html_url, null, 'non-http(s) feed links are dropped');
+assert.doesNotMatch(hostile.repo, /[\n\[\]()@]/);
+const hostileBody = formatDiscoveryBody([hostile]);
+assert.equal(hostileBody.split('\n').filter((line) => /^- \[x\]/i.test(line)).length, 0, 'no injected ticked rows');
+assert.equal(parseTickedRepos(hostileBody).size, 0);
+assert.doesNotMatch(hostileBody, /@owner|javascript:/);
+assert.equal(candidateFromFeedItem({ devices: ['mpc-sample'], name: 'Ok', links: { home: 'https://ok.test/a b' } }, FEED_HOST).html_url, 'https://ok.test/a%20b');
