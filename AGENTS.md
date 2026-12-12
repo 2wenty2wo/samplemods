@@ -34,7 +34,7 @@ House rules for AI agents working on samplemods.com, a community catalog of MPC 
 - **MPC Sample only.** The README or release notes must name the MPC Sample or its firmware (1.3.0.12, 1.4.0.x). "Akai MPC standalone" is not enough. Quote the line in the PR. No explicit support means report it, don't add it.
 - A set made for other MPCs where only one item mentions the Sample stays out.
 - If a new repo is a port of an existing entry, update that entry. If an entry's `downloads` already links the repo, it's already covered. Don't add a duplicate either way.
-- One repo with several separate products (an OS and a boot loader, say) becomes one entry per product.
+- One repo with several separate products (an OS and a boot loader, say) becomes one entry per product. A pack of Knob FX from one maker in one repo stays one entry.
 - Skip guides that cover many devices with the Sample as one of them, and dev notes that only summarise entries already in the catalog.
 - Paid and closed-source entries are allowed (`price`, `source`).
 - When you close a candidate PR, take the repo off the star list too, or the bot drafts it again.
