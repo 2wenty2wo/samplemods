@@ -1,88 +1,79 @@
 # hdslave Synths & Drum Machines
 
-> **Work in progress.**
+**Work in progress.** Ten instruments and one stereo effect for **MPC Sample**, **macOS** and **Windows**. Slink, Reverie, Anvil and Cortex Filter also run on the **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS).
 
-Ten instruments and one stereo effect for MPC Sample, macOS and Windows. Slink, Reverie, Anvil and Cortex Filter also have editions for the TORAIZ SP-16 running DriftOS or a compatible freesp16 build.
+**[Downloads & control guides](#downloads--control-guides)** · [Installation & source](#installation--source) · [Donate](#donate)
 
-[Control guides](#annotated-control-guides) · [Synthesizers](#synthesizers) · [Drums & percussion](#drums--percussion) · [Effects](#effects) · [Installation & source](#installation--source) · [Donate](#donate)
+<table>
+  <tr>
+    <th scope="col" width="23%">MPC</th>
+    <th scope="col" width="44%">SP-16</th>
+    <th scope="col" width="33%">Desktop</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/previews/index/mpc.webp"><img src="docs/previews/index/mpc.webp" width="100%" alt="Home screens of all eleven MPC Sample plug-ins"></a></td>
+    <td align="center"><a href="docs/previews/index/sp-16.webp"><img src="docs/previews/index/sp-16.webp" width="100%" alt="SP-16 home screens for Reverie, Anvil, Cortex Filter and Slink"></a></td>
+    <td align="center"><a href="docs/previews/index/desktop.webp"><img src="docs/previews/index/desktop.webp" width="100%" alt="Home screens of all eleven macOS and Windows plug-ins"></a></td>
+  </tr>
+</table>
 
-| Platform | Downloads and builds |
-| --- | --- |
-| **MPC Sample** | [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-MPC-Sample.zip) · [Reverie 0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.9/Reverie-0.6.9-MPC-Sample.zip) · [All eleven plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.9.zip) or [hdslaveOS with the plug-ins included](https://github.com/hdslave/hdslaveOS/releases/latest) |
-| **SP-16** | [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip) · [Reverie 0.4.4-sp16.29](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.29) · [Anvil 0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.5) · [Cortex Filter 0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.9) |
-| **macOS & Windows** | [Build all eleven desktop plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md). Download Slink 0.9.25 for [macOS](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-macOS-universal.zip) or [Windows](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-Windows-x64.zip) in CLAP and VST3, [Reverie 0.3.16 in CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.16) or [Anvil 0.6.0 in CLAP](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/desktop-v0.6.0). |
-
-## Annotated control guides
-
-Select a version to see its interface, labeled controls and parameter assignments.
-
-| Plug-in | MPC Sample | SP-16 | macOS & Windows |
-| --- | --- | --- | --- |
-| Slink | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16-control-map.webp) | [0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-desktop-control-map.webp) |
-| Reverie | [0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.4.4-sp16.29](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.29/docs/control-guides/sp16/README.md) | [0.3.16](https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/control-guides/desktop/README.md) |
-| Psychic | [0.3.1](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| Machine | [0.2.1](https://github.com/hdslave/hdslave-Machine/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| Nexus | [0.1.9](https://github.com/hdslave/hdslave-Nexus-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| Necronomicon | [0.3.1](https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| Anvil | [0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/sp16/README.md) | [0.6.0](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/mac-clap/README.md) |
-| Foundry | [0.7.0](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| MoonBass | [0.2.2](https://github.com/hdslave/hdslave-MoonBass-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| Mystik | [0.4.1](https://github.com/hdslave/hdslave-Mystik-Synth/blob/main/docs/control-guides/mpc/README.md) | — | — |
-| Cortex Filter | [0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/mpc/README.md) | [0.3.9](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/sp16/README.md) | — |
-
-Select an interface to open its full-size recording.
+<p align="center">
+  <a href="#synthesizers"><strong>Synthesizers</strong></a> ·
+  <a href="#drums--percussion"><strong>Drums &amp; percussion</strong></a> ·
+  <a href="#effects"><strong>Effects</strong></a>
+</p>
 
 ## Synthesizers
 
 ### [Slink](https://github.com/hdslave/hdslave-Slink-Synth)
 
-Slink makes acid bass lines with the TB-3PO pattern generator. Dial in a seed, density and scale to recall a line, then edit its notes, gates, accents and slides. The MPC Sample and SP-16 editions save edits with each seed. Returning to an edited seed restores its notes. On DriftOS, tap a step or select it with the encoder. The SP-16 Perform page pairs a compact sequence with touch pads for cutoff and resonance, envelope modulation and decay. On MPC Sample, Minus opens Step Edit from Pattern. [Slink 0.9.25 release notes and checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.25)
-
-<p>
-  <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/screen.md#thorn-crown-on-hdslaveos-sp16">Perform and Pattern controls</a><br>
-  <a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16-control-map.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/slink-sp16-compact-perform.webp" width="780" alt="Slink 0.9.25 compact Perform page on SP-16"></a>
-</p>
+Generate an acid bass line with TB-3PO, then edit the notes, gates, accents and slides. Slink remembers the edits for each seed. Press Minus from Pattern on MPC Sample to edit a step, or tap the step on SP-16.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/control-guides/mpc/pages.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/control-guides/mpc/pages.webp" alt="Slink on MPC Sample. Press Plate playing through the six 0.9.25 pages, including separate cutoff and pitch LFO waveforms"></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/slink.webp"><img src="docs/previews/mpc/slink.webp" width="288" alt="Slink on MPC Sample. Pattern playback, Step Edit and the filter response on Voice."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Slink-Synth/blob/main/mac-clap/assets/thorn-crown-desktop.png"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Slink-Synth/main/docs/slink-desktop-panel.webp" alt="Slink on macOS and Windows. Thorn Crown editor with a 16-step score above the six control groups"></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/slink.webp"><img src="docs/previews/desktop/slink.webp" width="400" alt="Slink on macOS and Windows. Thorn Crown sequencer playing a 16-step acid line."></a></td></tr>
 </table>
 <br clear="all">
+
+<p>
+  <strong>SP-16</strong> · Pattern, Perform, Voice, LFO, Slide and Clock pages<br>
+  <a href="docs/previews/sp-16/slink.webp"><img src="docs/previews/sp-16/slink.webp" width="744" alt="Slink on SP-16. Pattern, Perform, Voice, LFO, Slide and Clock pages."></a>
+</p>
 
 ### [Reverie](https://github.com/hdslave/hdslave-Reverie-Synth)
 
-Each pad plays a voiced chord. Pick one of 46 progressions or 18 Mood sets, then trace an X/Y Motion path to move the wavetable sound as the chord rings. The SP-16 chord page shows which notes the held pad is playing.
-
-<p>
-  <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.29/docs/control-guides/sp16/README.md">Dawn Mood chord page</a><br>
-  <a href="https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/reverie-sp16.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Reverie-Synth/main/docs/reverie-sp16.webp" width="780" alt="Dawn chord pads and the keyboard lighting up as Reverie plays on SP-16"></a>
-</p>
+Each pad plays a voiced chord. Pick one of 46 original progressions or 18 Mood sets, then trace an X/Y Motion path to move the wavetable sound as the chord rings. The keyboard shows the notes in each chord.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/docs/reverie-pages.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Reverie-Synth/main/docs/mpc-card.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Reverie-Synth/main/docs/reverie-chords.webp" alt="Reverie on MPC Sample. Velvet Night chords lighting up the pads and keyboard"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/reverie.webp"><img src="docs/previews/mpc/reverie.webp" width="288" alt="Reverie on MPC Sample. Velvet Night chords lighting up the pads and keyboard, followed by Motion and the oscillators."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Reverie-Synth/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Reverie-Synth/main/mac-clap/assets/desktop-card.webp"><source media="(max-width: 440px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/reverie-desktop-preview-704.webp"><source media="(max-width: 465px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/reverie-desktop-preview-752.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Reverie-Synth/main/mac-clap/assets/desktop-preview.webp" alt="Reverie on macOS and Windows. Chord pads, Motion orb and output meter"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/reverie.webp"><img src="docs/previews/desktop/reverie.webp" width="400" alt="Reverie on macOS and Windows. Held chords, X/Y Motion and the filter response."></a></td></tr>
 </table>
 <br clear="all">
+
+<p>
+  <strong>SP-16</strong> · Chord pads, Mood sets, oscillators, effects and the sound browser<br>
+  <a href="docs/previews/sp-16/reverie.webp"><img src="docs/previews/sp-16/reverie.webp" width="744" alt="Reverie on SP-16. Chord pads, Mood sets, oscillators, effects and the sound browser."></a>
+</p>
 
 ### [Psychic](https://github.com/hdslave/hdslave-Psychic-Synth)
 
 Two eight-step sequencers drive a voice with through-zero FM, ring modulation and a wavefolder. Introduce new gates and pitches with the corruption controls. The Contact Sheet lets you compare the live pattern with the one you saved.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/docs/psychic-screen.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Psychic-Synth/main/docs/mpc-card.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Psychic-Synth/main/docs/psychic-screen.webp" alt="Psychic on MPC Sample. Contact Sheet playback and a step voltage changing in the cell editor"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/psychic.webp"><img src="docs/previews/mpc/psychic.webp" width="288" alt="Psychic on MPC Sample. Contact Sheet playback and step voltages in the Cell Editor."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-width: 460px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/psychic-desktop-preview-740.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Psychic-Synth/main/mac-clap/assets/desktop-preview.webp" alt="Psychic on macOS and Windows. Dual sequencers and voltage displays during playback"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/psychic.webp"><img src="docs/previews/desktop/psychic.webp" width="400" alt="Psychic on macOS and Windows. Two sequencers, step voltages and voice controls."></a></td></tr>
 </table>
 <br clear="all">
 
@@ -91,12 +82,12 @@ Two eight-step sequencers drive a voice with through-zero FM, ring modulation an
 Switch among 18 engines, from four-operator FM and an eight-slot drum kit to plucked strings and a resonator kick. The engines share a filter, drive and envelopes, so you can shape a new voice with familiar controls.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Machine/blob/main/docs/machine-screen.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Machine/main/docs/mpc-card.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Machine/main/docs/machine-screen.webp" alt="Machine on MPC Sample. Engine pages and live voice visualizers"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/machine.webp"><img src="docs/previews/mpc/machine.webp" width="288" alt="Machine on MPC Sample. Switching from FM Tone through percussion and synthesis engines."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Machine/blob/main/mac-clap/assets/desktop-preview.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Machine/main/mac-clap/assets/desktop-preview.webp" alt="Machine on macOS and Windows. Voice controls around the oscilloscope"></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/machine.webp"><img src="docs/previews/desktop/machine.webp" width="400" alt="Machine on macOS and Windows. Four-operator FM controls and the output scope."></a></td></tr>
 </table>
 <br clear="all">
 
@@ -105,12 +96,12 @@ Switch among 18 engines, from four-operator FM and an eight-slot drum kit to plu
 Play all 24 Plaits oscillator models across eight voices. Route velocity to timbre for accents, stack voices in unison, or use two envelopes and two LFOs to animate a held chord.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Nexus-Synth/blob/main/docs/nexus-pages.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Nexus-Synth/main/docs/mpc-card.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Nexus-Synth/main/docs/nexus-pages.webp" alt="Nexus on MPC Sample. Model, voice and envelope pages during playback"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/nexus.webp"><img src="docs/previews/mpc/nexus.webp" width="288" alt="Nexus on MPC Sample. Virtual Analog model, voice, envelope and LFO pages."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Nexus-Synth/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Nexus-Synth/main/mac-clap/assets/desktop-card.webp"><source media="(max-width: 440px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/nexus-desktop-preview-704.webp"><source media="(max-resolution: 2dppx), (max-width: 390px) and (max-resolution: 3dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/nexus-desktop-preview-900.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Nexus-Synth/main/mac-clap/assets/desktop-preview.webp" alt="Nexus on macOS and Windows. Macro oscillator, envelopes and modulation controls"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/nexus.webp"><img src="docs/previews/desktop/nexus.webp" width="400" alt="Nexus on macOS and Windows. Macro oscillator, envelopes, LFOs and modulation controls."></a></td></tr>
 </table>
 <br clear="all">
 
@@ -119,12 +110,12 @@ Play all 24 Plaits oscillator models across eight voices. Route velocity to timb
 Tune two oscillators and four subharmonics into a chord. Four clock dividers drive a pair of four-step sequencers at different rates. The rhythm wheels show when their pulses line up.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/docs/necronomicon-screen.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Necronomicon-Synth/main/docs/mpc-card.webp"><source type="image/avif" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/necronomicon-mpc-loop.avif"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Necronomicon-Synth/main/docs/mpc-loop.webp" alt="Necronomicon on MPC Sample. Liquid Light rhythm wheels showing the clock divisions"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/necronomicon.webp"><img src="docs/previews/mpc/necronomicon.webp" width="288" alt="Necronomicon on MPC Sample. Four rhythm wheels advancing above the two sequencers."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Necronomicon-Synth/main/mac-clap/assets/desktop-card.webp"><source media="(max-width: 400px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/necronomicon-desktop-loop-628.webp"><source media="(max-width: 440px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/necronomicon-desktop-loop-704.webp"><source media="(max-width: 465px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/necronomicon-desktop-loop-752.webp"><source media="(max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/necronomicon-desktop-loop-920.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Necronomicon-Synth/main/mac-clap/assets/desktop-loop.webp" alt="Necronomicon on macOS and Windows. Oscillators, subharmonic dividers and rhythm wheels"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/necronomicon.webp"><img src="docs/previews/desktop/necronomicon.webp" width="400" alt="Necronomicon on macOS and Windows. Oscillators, subharmonic dividers and rhythm wheels."></a></td></tr>
 </table>
 <br clear="all">
 
@@ -134,32 +125,32 @@ Tune two oscillators and four subharmonics into a chord. Four clock dividers dri
 
 Program eight steps of pitch and velocity for two oscillators and noise. Hard sync and linear FM take the same sequence from tuned toms to metallic hits. On the SP-16, select a step to edit its pitch and velocity with the first two encoders.
 
-<p>
-  <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/README.md#freesp16">Pitch and velocity sequencer</a><br>
-  <a href="https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/sp16/steps.webp"><picture><source type="image/avif" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/anvil-sp16-loop.avif"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Anvil-Synth/main/docs/sp16-loop.webp" width="780" alt="Anvil STEPS page with pitch and velocity for eight steps and controls for the selected step"></picture></a>
-</p>
-
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/anvil-screen.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Anvil-Synth/main/docs/mpc-card.webp"><source type="image/avif" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/anvil-mpc-loop.avif"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Anvil-Synth/main/docs/mpc-loop.webp" alt="Anvil on MPC Sample. Eight-step percussion sequencer and voice controls"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/anvil.webp"><img src="docs/previews/mpc/anvil.webp" width="288" alt="Anvil on MPC Sample. Eight pitch and velocity steps, oscillator controls and mixer."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-width: 400px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/anvil-desktop-preview-628.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Anvil-Synth/main/mac-clap/assets/desktop-preview.webp" alt="Anvil on macOS and Windows. Eight-step percussion sequence during playback"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/anvil.webp"><img src="docs/previews/desktop/anvil.webp" width="400" alt="Anvil on macOS and Windows. Eight-step sequence, oscillators, envelopes and patch controls."></a></td></tr>
 </table>
 <br clear="all">
+
+<p>
+  <strong>SP-16</strong> · Steps, oscillator, mixer, filter, amplifier and sequencer pages<br>
+  <a href="docs/previews/sp-16/anvil.webp"><img src="docs/previews/sp-16/anvil.webp" width="744" alt="Anvil on SP-16. Steps, oscillator, mixer, filter, amplifier and sequencer pages."></a>
+</p>
 
 ### [Foundry](https://github.com/hdslave/hdslave-Foundry-Drum-Machine)
 
 Each of the 16 pads has its own drum voice, with a choice of 808, 909 or 606 models. Shape each hit with bend, drive and envelopes. A separate kick output can key the hdslaveOS master compressor.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/docs/foundry-screen.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Foundry-Drum-Machine/main/docs/mpc-card.webp"><source type="image/avif" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/foundry-mpc-loop.avif"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Foundry-Drum-Machine/main/docs/mpc-loop.webp" alt="Foundry on MPC Sample. X0X Drum Works pad triggers and hit timeline"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/foundry.webp"><img src="docs/previews/mpc/foundry.webp" width="288" alt="Foundry on MPC Sample. Drum hits lighting up the pad grid and timeline."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Foundry-Drum-Machine/main/mac-clap/assets/desktop-card.webp"><source media="(max-width: 440px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/foundry-desktop-loop-700.webp"><source media="(max-width: 465px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/foundry-desktop-loop-752.webp"><source media="(max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/foundry-desktop-loop-920.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Foundry-Drum-Machine/main/mac-clap/assets/desktop-loop.webp" alt="Foundry on macOS and Windows. Drum pads and individual voice controls during playback"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/foundry.webp"><img src="docs/previews/desktop/foundry.webp" width="400" alt="Foundry on macOS and Windows. Kit playback with individual drum controls."></a></td></tr>
 </table>
 <br clear="all">
 
@@ -168,12 +159,12 @@ Each of the 16 pads has its own drum voice, with a choice of 808, 909 or 606 mod
 Build a kick from its pitch sweep, harmonics, noise and decay. The Orbital Impact panel plots the pitch and amplitude curves as you play, so you can see where the attack ends and the low tail takes over.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-MoonBass-Synth/blob/main/docs/moonbass-screen.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-MoonBass-Synth/main/docs/mpc-card.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-MoonBass-Synth/main/docs/mpc-loop.webp" alt="MoonBass on MPC Sample. Orbital Impact pitch sweep and amplitude decay"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/moonbass.webp"><img src="docs/previews/mpc/moonbass.webp" width="288" alt="MoonBass on MPC Sample. Kick hits and the pitch and amplitude curves on Orbital Impact."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-MoonBass-Synth/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-MoonBass-Synth/main/mac-clap/assets/desktop-card.webp"><source media="(max-width: 440px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/moonbass-desktop-loop-700.webp"><source media="(max-width: 465px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/moonbass-desktop-loop-752.webp"><source media="(max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/moonbass-desktop-loop-920.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-MoonBass-Synth/main/mac-clap/assets/desktop-loop.webp" alt="MoonBass on macOS and Windows. Kick controls and Orbital Impact display"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/moonbass.webp"><img src="docs/previews/desktop/moonbass.webp" width="400" alt="MoonBass on macOS and Windows. Kick synthesis controls and Orbital Impact display."></a></td></tr>
 </table>
 <br clear="all">
 
@@ -182,12 +173,12 @@ Build a kick from its pitch sweep, harmonics, noise and decay. The Orbital Impac
 Play eight hand strokes on nine modeled drum bodies, from tabla to iron bell. A wavefolding oscillator and low-pass gate shape the strike. Sequence the strokes with Euclidean rhythms, a Turing generator or one of the built-in rhythm patterns.
 
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Mystik-Synth/blob/main/docs/mystik-pages.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Mystik-Synth/main/docs/mpc-card.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Mystik-Synth/main/docs/mpc-loop.webp" alt="Mystik on MPC Sample. The hand drum ringing and its step indicator advancing"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/mystik.webp"><img src="docs/previews/mpc/mystik.webp" width="288" alt="Mystik on MPC Sample. Hand drum playback, step sequencer and gate controls."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Mystik-Synth/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Mystik-Synth/main/mac-clap/assets/desktop-card.webp"><source media="(max-width: 440px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/mystik-desktop-card-2x-704.webp"><source media="(max-width: 465px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/mystik-desktop-card-2x-752.webp"><source media="(max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Mystik-Synth/main/mac-clap/assets/desktop-card-2x.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Mystik-Synth/main/mac-clap/assets/desktop-loop.webp" alt="Mystik on macOS and Windows. Percussion voices and sequencer during playback"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/mystik.webp"><img src="docs/previews/desktop/mystik.webp" width="400" alt="Mystik on macOS and Windows. Percussion voices, step sequencer and low-pass gate."></a></td></tr>
 </table>
 <br clear="all">
 
@@ -197,32 +188,68 @@ Play eight hand strokes on nine modeled drum bodies, from tabla to iron bell. A 
 
 Move through the eight corners of a stereo filter cube on three axes. Sequence changes across a bank of 64 filters, then watch the frequency response move in the waterfall display.
 
-<p>
-  <strong>SP-16</strong> · <a href="https://github.com/hdslave/hdslave-Cortex-Filter#sp-16-effect-editor">Cube effect editor</a><br>
-  <a href="https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/cortex-sp16.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Cortex-Filter/main/docs/cortex-sp16-loop.webp" width="780" alt="Cortex Filter on SP-16. Dragging inside the morph cube changes the filter response."></a>
-</p>
-
 <table align="left">
-  <tr><th scope="col" width="319">MPC Sample</th></tr>
-  <tr><td align="center" width="319"><a href="https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/cortex-filter-screen.webp"><picture><source media="(max-resolution: 1dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Cortex-Filter/main/docs/mpc-card.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Cortex-Filter/main/docs/mpc-loop.webp" alt="Cortex Filter on MPC Sample. Morphing filter cube and frequency-response waterfall"></picture></a></td></tr>
+  <tr><th scope="col">MPC Sample</th></tr>
+  <tr><td align="center"><a href="docs/previews/mpc/cortex-filter.webp"><img src="docs/previews/mpc/cortex-filter.webp" width="288" alt="Cortex Filter on MPC Sample. Filter cube and response waterfall during a sweep."></a></td></tr>
 </table>
 <table align="left">
-  <tr><th scope="col" width="459">macOS &amp; Windows</th></tr>
-  <tr><td align="center" width="459"><a href="https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/mac-clap/assets/desktop-preview.webp"><picture><source media="(max-width: 400px) and (max-resolution: 2dppx)" srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/cortex-filter-desktop-loop-628.webp"><source srcset="https://raw.githubusercontent.com/hdslave/hdslave-Synths-and-Drum-Machines/main/docs/previews/retina/cortex-filter-desktop-loop.webp"><img src="https://raw.githubusercontent.com/hdslave/hdslave-Cortex-Filter/main/mac-clap/assets/desktop-loop.webp" alt="Cortex Filter on macOS and Windows. Stereo filter controls, moving cube and response plot"></picture></a></td></tr>
+  <tr><th scope="col">macOS &amp; Windows</th></tr>
+  <tr><td align="center"><a href="docs/previews/desktop/cortex-filter.webp"><img src="docs/previews/desktop/cortex-filter.webp" width="400" alt="Cortex Filter on macOS and Windows. Morphing filter, response plot and sequencer controls."></a></td></tr>
 </table>
 <br clear="all">
 
+<p>
+  <strong>SP-16</strong> · Cube, Filter, LFO, envelope and output pages<br>
+  <a href="docs/previews/sp-16/cortex-filter.webp"><img src="docs/previews/sp-16/cortex-filter.webp" width="744" alt="Cortex Filter on SP-16. Cube, Filter, LFO, envelope and output pages."></a>
+</p>
+
+<a id="annotated-control-guides"></a>
+
+## Downloads & control guides
+
+### MPC Sample and SP-16
+
+Select a version for the ZIP or **Guide** for labeled controls. Some guides show earlier panels. The [gallery index](docs/previews/README.md) lists the versions shown in the previews.
+
+| Plug-in | MPC Sample | SP-16 |
+| --- | --- | --- |
+| [Slink](#slink) | [0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-MPC-Sample.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16-control-map.webp) |
+| [Reverie](#reverie) | [0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.9/Reverie-0.6.9-MPC-Sample.zip) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.9/docs/control-guides/mpc/README.md) | [0.4.4-sp16.29](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/sp16-v0.4.4-sp16.29/Reverie-0.4.4-sp16.29-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.29/docs/control-guides/sp16/README.md) |
+| [Psychic](#psychic) | [0.3.1](https://github.com/hdslave/hdslave-Psychic-Synth/releases/download/v0.3.1/hdslave-Psychic-MPC-Sample-v0.3.1.zip) · [Guide](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
+| [Machine](#machine) | [0.2.1](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.1/hdslave-Machine-MPC-Sample-v0.2.1.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/main/docs/control-guides/mpc/README.md) | — |
+| [Nexus](#nexus) | [0.1.9](https://github.com/hdslave/hdslave-Nexus-Synth/releases/download/v0.1.9/hdslave-Nexus-MPC-Sample-v0.1.9.zip) · [Guide](https://github.com/hdslave/hdslave-Nexus-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
+| [Necrono&shy;micon](#necronomicon) | [0.3.1](https://github.com/hdslave/hdslave-Necronomicon-Synth/releases/download/v0.3.1/hdslave-Necronomicon-MPC-Sample-v0.3.1.zip) · [Guide](https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
+| [Anvil](#anvil) | [0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/v0.11.5/hdslave-Anvil-MPC-Sample-v0.11.5.zip) · [Guide](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/v0.11.5/hdslave-Anvil-freesp16-0.11.5.zip) · [Guide](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/sp16/README.md) |
+| [Foundry](#foundry) | [0.7.0](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/v0.7.0/hdslave-Foundry-MPC-Sample-v0.7.0.zip) · [Guide](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/docs/control-guides/mpc/README.md) | — |
+| [MoonBass](#moonbass) | [0.2.2](https://github.com/hdslave/hdslave-MoonBass-Synth/releases/download/v0.2.2/hdslave-MoonBass-MPC-Sample-v0.2.2.zip) · [Guide](https://github.com/hdslave/hdslave-MoonBass-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
+| [Mystik](#mystik) | [0.4.1](https://github.com/hdslave/hdslave-Mystik-Synth/releases/download/v0.4.1/hdslave-Mystik-MPC-Sample-v0.4.1.zip) · [Guide](https://github.com/hdslave/hdslave-Mystik-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
+| [Cortex Filter](#cortex-filter) | [0.3.10](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/v0.3.10/hdslave-Cortex-Filter-MPC-Sample-v0.3.10.zip) · [Guide](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/mpc/README.md) | [0.3.10](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/v0.3.10/hdslave-Cortex-Filter-freesp16-0.3.10.zip) · [Guide](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/sp16/README.md) |
+
+**[All eleven MPC plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.9.zip)** · [Pack contents and checksum](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/tag/v0.11.0-hdslave.1) · [hdslaveOS with plug-ins](https://github.com/hdslave/hdslaveOS/releases/latest)
+
+**Eight plug-ins have newer individual downloads above.** The pack for hdslaveOS 0.11.0-hdslave.1 includes Slink 0.9.21, Anvil 0.11.1 and Cortex Filter 0.3.7.
+
+### macOS and Windows
+
+Choose CLAP or VST3 for your host. The macOS builds support Apple Silicon and Intel. Windows builds are x64. Select a version for release notes and checksums.
+
+| Plug-in | macOS | Windows |
+| --- | --- | --- |
+| [Slink 0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.28) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-desktop-control-map.webp) | [CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-macOS-universal-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-macOS-universal-VST3.zip) | [CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-Windows-x64-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-Windows-x64-VST3.zip) |
+| [Reverie 0.3.16](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.16) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/desktop-v0.3.16/docs/control-guides/desktop/README.md) | [CLAP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.16/Reverie-0.3.16-macOS-universal-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.16/Reverie-0.3.16-macOS-universal-VST3.zip) | [CLAP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.16/Reverie-0.3.16-Windows-x64-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.16/Reverie-0.3.16-Windows-x64-VST3.zip) |
+| [Anvil 0.6.0](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/desktop-v0.6.0) · [Setup](https://github.com/hdslave/hdslave-Anvil-Synth/blob/desktop-v0.6.0/mac-clap/README.md) | [CLAP](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/desktop-v0.6.0/hdslave-Anvil-Desktop-0.6.0-macOS-universal-CLAP.zip) | [CLAP](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/desktop-v0.6.0/hdslave-Anvil-Desktop-0.6.0-Windows-x64-CLAP.zip) |
+
+[Build all eleven desktop CLAP plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) from the desktop collection.
+
 ## Installation & source
 
-**MPC Sample.** Extract the [plug-in pack](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/latest) and copy its plug-ins into `Melodee/Plugins/hdslave/` on the microSD card. The [0.11.0-hdslave.1 pack with Reverie 0.6.9](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.9.zip) has all eleven, among them [Anvil 0.11.1](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.1), [Cortex Filter 0.3.7](https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.7), [Slink 0.9.21](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.21) and [Reverie 0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.9).
+**MPC Sample** — Copy the extracted plug-in files into `Melodee/Plugins/hdslave/` on the microSD card. Keep Slink’s filename, `hdslave TB-MPC-3-P-0.clap`, so existing projects can find it. On an instrument track in hdslaveOS, press **B1** on Stage to switch from **PRESETS** to **PANEL**. Load Cortex Filter in an FX slot.
 
-On an instrument track in hdslaveOS, press **B1** on Stage to switch from **PRESETS** to **PANEL**. Load Cortex Filter in an FX slot. Keep Slink’s device filename, `hdslave TB-MPC-3-P-0.clap`, so existing projects can find it.
+**SP-16** — Extract a package to the root of the USB stick so its `.clap` file lands in `Plugins/`. In DriftOS, choose **Track Type → Plugin → Select Plugin**, select the instrument and choose **Open UI**. For Cortex Filter, tap **+ ADD** in the Device Rack and choose **PLUGIN** in SELECT FX. To use it on a send or the master, press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. Compatible freesp16 builds offer **Plugin** in an FX1, FX2, Send or Master slot.
 
-**SP-16.** Use DriftOS or a compatible freesp16 build. Extract the SP-16 package for [Slink 0.9.25](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.25/Slink-0.9.25-SP-16.zip), [Reverie](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.29) or [Anvil](https://github.com/hdslave/hdslave-Anvil-Synth#freesp16) to the root of the USB stick so its `.clap` file lands in `Plugins/`, the plug-in folder every app on the stick shares (builds made before 2026-11-28 read `freesp16-data/freesp16/Plugins/` instead). Choose **Track Type → Plugin → Select Plugin**, select the instrument, then choose **Open UI**. For [Cortex Filter](https://github.com/hdslave/hdslave-Cortex-Filter#sp-16-effect-editor), tap **+ ADD** in DriftOS’s Device Rack and choose **PLUGIN** in SELECT FX instead, or press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. In freesp16, select **Plugin** in an FX1, FX2, Send or Master slot.
+**macOS and Windows** — See the [desktop guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) for installation paths.
 
-**macOS & Windows.** The [desktop build guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) covers building and installing the CLAP suite. The Slink and Reverie downloads above include builds for Apple Silicon, Intel Mac and Windows x64.
-
-**Source.** This hub pins the eleven plug-in repositories and the MPC’s hdslaveOS as Git submodules. Clone them together with the command below. For an existing clone, run `git submodule update --init --recursive`.
+**Source** — The eleven plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
 
 ```sh
 git clone --recurse-submodules https://github.com/hdslave/hdslave-Synths-and-Drum-Machines.git
