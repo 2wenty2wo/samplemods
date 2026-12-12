@@ -978,3 +978,6 @@ const { readBody } = await import('./check-star-list.js');
 await assert.rejects(readBody(new Response('x'.repeat(11)), 10), /Body over 10 bytes/);
 assert.equal(await readBody(new Response('héllo'), 10), 'héllo');
 await assert.rejects(readBody({ headers: new Headers({ 'content-length': '999' }), text: async () => 'x' }, 10), /Body over/);
+const many = `<?xml version="1.0"?><rss>${Array.from({ length: 12 }, (_, i) => `<item><title>v${i}.zip</title></item>`).join('')}</rss>`;
+assert.equal(parseFeedItems(many, 'application/rss+xml').length, 10, 'feed items stop at the limit');
+assert.equal(parseFeedItems(many, 'application/rss+xml', 1)[0].title, 'v0.zip');
