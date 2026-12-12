@@ -240,6 +240,12 @@ try {
 	const externalRecord = 'name: External\ndescription: Independent project\nauthor: Maker\nwebsite: https://example.com/project\n';
 	write('mods/external/mod.yaml', externalRecord.replace('website: https://example.com/project\n', ''));
 	assert.match(validate().stderr, /website is required when repo is absent/);
+	write('mods/external/mod.yaml', externalRecord + 'downloads:\n  - label: FX\n    path: downloads/fx-*-mpc.zip\n');
+	const missingRepo = validate();
+	assert.equal(missingRepo.status, 1, 'automatic downloads need a repository even with a website');
+	assert.match(missingRepo.stderr, /automatic downloads require repo/);
+	write('mods/external/mod.yaml', externalRecord + 'downloads:\n  - label: FX\n    url: https://example.com/fx.zip\n');
+	assert.equal(validate().status, 0, 'fixed downloads do not require a repository');
 	write('mods/external/mod.yaml', externalRecord);
 	assert.equal(validate().status, 0, 'repo-less entry with a website must validate');
 	write('mods/external/mod.yaml', externalRecord + 'firmware_ignore: ["1.4.0.8"]\n');
