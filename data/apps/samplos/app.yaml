@@ -2,7 +2,8 @@ name: SamplOS
 description: >-
   A standalone sampler, sequencer, arranger, and mixer for the Akai MPC Sample.
   Record chops directly into a sequence or convert them to pads in a shared mute
-  group. Built-in mic pad recording has automatic pad-strike cleanup.
+  group. Manual Chop markers stay with the saved project. Built-in mic pad
+  recording has automatic pad-strike cleanup.
   Firmware 1.4 supports fullscreen USB Network Remote with whole-pixel scaling.
   Browse MPC Expansions and search for samples and MPC Keygroups on the SD card.
   Play imported keygroups with editable envelopes. The manual includes walkthroughs
