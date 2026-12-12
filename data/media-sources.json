@@ -79,6 +79,56 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],
+  "auxiox-plugins": [
+    {
+      "file": "screenshots/01-calcinator.webp",
+      "source": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Calcinator-v1.4.1",
+      "repo": "ayhamthemayhem/auxiox-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-calcinator-shift.webp",
+      "source": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Calcinator-v1.4.1",
+      "repo": "ayhamthemayhem/auxiox-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/03-athanor.webp",
+      "source": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Athanor-v1.4.2",
+      "repo": "ayhamthemayhem/auxiox-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/04-athanor-shift.webp",
+      "source": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Athanor-v1.4.2",
+      "repo": "ayhamthemayhem/auxiox-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/05-adept.webp",
+      "source": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Adept-v1.4.1",
+      "repo": "ayhamthemayhem/auxiox-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/06-adept-shift.webp",
+      "source": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Adept-v1.4.1",
+      "repo": "ayhamthemayhem/auxiox-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/07-azoth.webp",
+      "source": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Azoth-v1.4.1",
+      "repo": "ayhamthemayhem/auxiox-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/08-azoth-shift.webp",
+      "source": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Azoth-v1.4.1",
+      "repo": "ayhamthemayhem/auxiox-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "awesome-mpc-sample": [
     {
       "file": "screenshots/01-cover.webp",
@@ -154,6 +204,50 @@
       "source": "https://github.com/briwil/console-mpc",
       "repo": "briwil/console-mpc",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12), Console v0.0.27"
+    }
+  ],
+  "dberg-beats-mpc-plugins": [
+    {
+      "file": "screenshots/01-dust-shot.webp",
+      "source": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/dust-shot-1.4.0-mpc.zip",
+      "repo": "drewphishes/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-dust-shot-shift.webp",
+      "source": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/dust-shot-1.4.0-mpc.zip",
+      "repo": "drewphishes/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/03-horn-throw.webp",
+      "source": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/horn-throw-1.0.0-mpc.zip",
+      "repo": "drewphishes/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/04-horn-throw-shift.webp",
+      "source": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/horn-throw-1.0.0-mpc.zip",
+      "repo": "drewphishes/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/05-tape-throw.webp",
+      "source": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/tape-throw-1.1.0-mpc.zip",
+      "repo": "drewphishes/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/06-tape-throw-shift.webp",
+      "source": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/tape-throw-1.1.0-mpc.zip",
+      "repo": "drewphishes/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/07-xl-out.webp",
+      "source": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/xl-out-1.1.0-mpc.zip",
+      "repo": "drewphishes/mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
   "deadstarz": [
@@ -235,6 +329,20 @@
       "file": "screenshots/03-tuner-page.webp",
       "source": "https://raw.githubusercontent.com/jacob-sabella/mpc-addin-sample-draw-handler/HEAD/docs/screenshots/tuner-page.png",
       "repo": "jacob-sabella/mpc-addin-sample-draw-handler"
+    }
+  ],
+  "echo84": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/bartvw/echo84/releases/tag/v1.0.0",
+      "repo": "bartvw/echo84",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/bartvw/echo84/releases/tag/v1.0.0",
+      "repo": "bartvw/echo84",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
   "hs-boot": [
@@ -638,6 +746,32 @@
       "source": "https://github.com/Trinzik-Labs2/ImageBoot",
       "repo": "Trinzik-Labs2/ImageBoot",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12); LogoMaker showing the Sample Mods logo instead of the bundled default"
+    }
+  ],
+  "jiant-fm": [
+    {
+      "file": "screenshots/01-drum-ecosystem.webp",
+      "source": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.07-mpc1",
+      "repo": "juanjiant-bit/JIANT",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12); JIANT FM V10.9.07-mpc1 release with Loopback audio"
+    },
+    {
+      "file": "screenshots/02-sequencer.webp",
+      "source": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.07-mpc1",
+      "repo": "juanjiant-bit/JIANT",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12); JIANT FM V10.9.07-mpc1 release with Loopback audio"
+    },
+    {
+      "file": "screenshots/03-arpeggiator.webp",
+      "source": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.07-mpc1",
+      "repo": "juanjiant-bit/JIANT",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12); JIANT FM V10.9.07-mpc1 release with Loopback audio"
+    },
+    {
+      "file": "screenshots/04-effects.webp",
+      "source": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.07-mpc1",
+      "repo": "juanjiant-bit/JIANT",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12); JIANT FM V10.9.07-mpc1 release with Loopback audio"
     }
   ],
   "kaosample": [
@@ -2020,6 +2154,20 @@
       "source": "https://github.com/bsauce42/tape-workshop-mpc-sample",
       "repo": "bsauce42/tape-workshop-mpc-sample",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    }
+  ],
+  "tape90": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/bartvw/tape90/releases/tag/v1.1.0",
+      "repo": "bartvw/tape90",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/bartvw/tape90/releases/tag/v1.1.0",
+      "repo": "bartvw/tape90",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
   "toxitron": [
