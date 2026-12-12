@@ -16,8 +16,8 @@ export function isEntryYamlPath(filePath) {
  * @param {string | null | undefined} yamlText
  * @returns {string}
  */
-export function extractRepoField(yamlText) {
-	const match = String(yamlText ?? '').match(/^\s*repo:\s*(.+?)\s*$/m);
+export function extractRepoField(yamlText, field = 'repo') {
+	const match = String(yamlText ?? '').match(new RegExp(`^\\s*${field}:\\s*(.+?)\\s*$`, 'm'));
 	if (!match) return '';
 	return match[1].replace(/^['"]|['"]$/g, '').trim();
 }
@@ -27,7 +27,8 @@ export function extractRepoField(yamlText) {
  * @param {string | null | undefined} afterText
  */
 export function repoFieldChanged(beforeText, afterText) {
-	return extractRepoField(beforeText) !== extractRepoField(afterText);
+	// readme_path picks which README is cached, so a change needs a refresh just like a new repo.
+	return ['repo', 'readme_path'].some((field) => extractRepoField(beforeText, field) !== extractRepoField(afterText, field));
 }
 
 /**

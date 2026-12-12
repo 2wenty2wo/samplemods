@@ -172,3 +172,7 @@ const dry = spawnSync(process.execPath, ['scripts/suggest-status.js', '--dry-run
 assert.equal(dry.status, 0, dry.stderr);
 assert.match(dry.stdout, /Dry run/);
 console.log('Status suggestion checks passed: rules, YAML preservation, PR isolation, idempotency, closure, rejection history and dry run.');
+
+// Beta evidence links to the README the entry shows: its readme_path, not the repo's root README.
+const portEvidence = suggestStatus({ name: 'Port', repo: 'owner/port', readme_path: 'ports/mpc-sample/README.md' }, { default_branch: 'main', readme_path: 'README.md' }, '# Port — public beta').evidence[0].url;
+assert.match(portEvidence, /\/blob\/main\/ports\/mpc-sample\/README\.md#L1$/);

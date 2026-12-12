@@ -97,7 +97,7 @@
 			{#if mod.readme_from_repo && mod.status !== 'removed'}
 				<div class="readme-footer">
 					<a
-						href="https://github.com/{mod.repo}#readme"
+						href={mod.readme_url ?? `https://github.com/${mod.repo}#readme`}
 						target="_blank"
 						rel="noopener noreferrer"
 					>

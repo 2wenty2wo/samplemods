@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from 'node:util';
 import yaml from 'js-yaml';
 import { readEntries, SECTION_FILES } from './catalog.js';
 import { runGh, request, optionalRequest, markdownText } from './check-star-list.js';
+import { readmeForEntry } from './readme-cache.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BRANCH = 'auto/status-suggestions';
@@ -39,7 +40,7 @@ export function suggestStatus(record, metadata = {}, readme = '') {
 	});
 	if (lineIndex !== -1) {
 		const branch = encodeURIComponent(metadata.default_branch ?? 'HEAD');
-		const readmePath = (metadata.readme_path ?? 'README.md').split('/').map(encodeURIComponent).join('/');
+		const readmePath = (record.readme_path ?? metadata.readme_path ?? 'README.md').split('/').map(encodeURIComponent).join('/');
 		return { status: 'beta', evidence: [{ text: lines[lineIndex].trim(), url: `${repoUrl}/blob/${branch}/${readmePath}#L${lineIndex + 1}` }] };
 	}
 	const releases = metadata.releases ?? [];
@@ -160,9 +161,9 @@ export async function syncStatusSuggestions(token, repository, suggestions, { ap
 async function main() {
 	const github = JSON.parse(fs.readFileSync(path.join(root, 'data/github.json'), 'utf8'));
 	const entries = readEntries();
-	const readmes = Object.fromEntries(entries.map(({ id }) => {
+	const readmes = Object.fromEntries(entries.map(({ id, record }) => {
 		const file = path.join(root, 'data/readme', `${id}.md`);
-		return [id, fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''];
+		return [id, readmeForEntry(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null, record.readme_path)];
 	}));
 	const suggestions = statusSuggestions(entries, github, readmes);
 	if (process.argv.includes('--dry-run')) {
