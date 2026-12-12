@@ -1,0 +1,21 @@
+name: M-Kraft Mixing Bundle
+description: >-
+  A mixing and mastering effects bundle with transient shaping, saturation, stereo widening,
+  vinyl texture, loudness, limiting and clipping. Runs as Knob FX on the MPC Sample; Vinyl and
+  Loudness are also available as a free pack.
+author: Masta Kraft
+website: https://mastakraft.teachable.com/p/mpcplugins
+tags: [knob-fx, effect, mixing, mastering]
+install: sd-card
+# Maker's V2 walkthrough demonstrates the bundle on the MPC Sample with stock Custom Plug-In Support.
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: paid
+source: closed
+downloads:
+  - label: Paid bundle and free Vinyl + Loudness pack
+    url: https://mastakraft.teachable.com/p/mpcplugins
+videos:
+  - title: Mix Your Beats Without a Computer — MPC Plugins Update
+    url: https://www.youtube.com/watch?v=1s8VxS7-nQ0
