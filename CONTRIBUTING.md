@@ -1,13 +1,17 @@
 # Contributing to Sample Mods
 
-You can suggest a project, correct a listing or report a boot result with a GitHub account. **You don’t need to edit code or install anything to use the forms.**
+## Recommended: Submit a pull request
+
+Use GitHub’s web editor to add or update a listing. There’s nothing to install, and **you’ll be credited as a contributor once your pull request (PR) is merged.**
+
+Prefer not to edit files? Use an issue form to suggest a project, report a correction or share a boot result. Both routes require a free GitHub account.
 
 | What you want to do | Where to start |
 | --- | --- |
+| **Open a pull request (recommended)** | [Submit a project](https://samplemods.com/submit/) or choose **Edit this entry on GitHub** on an existing listing |
 | Suggest an MPC Sample project | [Suggest a project](https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml) |
 | Correct a listing or report a broken link | [Fix or update a listing](https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml) |
 | Report whether a project started with a launcher | [Did it boot?](https://github.com/2wenty2wo/samplemods/issues/new?template=boot-report.yml) |
-| Add or edit a listing yourself | [Submit a project](https://samplemods.com/submit/) or choose **Edit this entry on GitHub** on its page |
 
 If a project itself crashes or needs support, contact its maker through the project’s repository. Use the forms above for changes to the catalog.
 
