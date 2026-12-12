@@ -11,7 +11,8 @@
 		FIRMWARE_FILTERS,
 		firmwareFilterLabel,
 		firmwareFilterGlow,
-		hiddenFilterCount
+		hiddenFilterCount,
+		SORT_OPTIONS
 	} from '$lib/categories.js';
 
 	/** @type {{
@@ -250,10 +251,9 @@
 		<div class="deck-field sort-field">
 			<label class="silk-label" for="mod-sort">SORT ORDER</label>
 			<select id="mod-sort" class="hw-select deck-sort-select" bind:value={sort}>
-				<option value="name">Name (A–Z)</option>
-				<option value="added">Newly added</option>
-				<option value="updated">Recently updated</option>
-				<option value="stars">GitHub stars (most first)</option>
+				{#each SORT_OPTIONS as option (option.value)}
+					<option value={option.value}>{option.label}</option>
+				{/each}
 			</select>
 		</div>
 		</div>
