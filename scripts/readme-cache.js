@@ -5,7 +5,8 @@
 /** Repo-relative Markdown path: no URL, no leading slash, no backslash, no `.` or `..` segment. */
 export const README_PATH_RE = /^(?!.*(?:^|\/)\.{1,2}(?:\/|$))(?!.*\/\/)[A-Za-z0-9._-][A-Za-z0-9._ \/-]*\.(?:md|MD|markdown)$/;
 
-const MARKER_RE = /^<!-- samplemods:readme_path=(.+?) -->\n/;
+// \r? because a Windows checkout of data/readme turns the marker's line ending into CRLF.
+const MARKER_RE = /^<!-- samplemods:readme_path=(.+?) -->\r?\n/;
 
 /** @param {string} readmePath @param {string} text */
 export function markReadme(readmePath, text) {

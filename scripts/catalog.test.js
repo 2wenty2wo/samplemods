@@ -742,3 +742,4 @@ assert.equal(readmeForEntry(portCopy, undefined), '', 'a leftover override copy 
 assert.equal(readmeForEntry('# Root\n', 'ports/x/README.md'), '', 'the root README is never served for a readme_path entry');
 assert.equal(readmeForEntry('# Root\n', undefined), '# Root\n', 'entries without readme_path read the cache unchanged');
 assert.equal(readmeForEntry(null, undefined), '');
+assert.equal(readmeForEntry('<!-- samplemods:readme_path=a.md -->\r\n# Port\r\n', 'a.md'), '# Port\r\n', 'a CRLF checkout of the cache still matches its marker');

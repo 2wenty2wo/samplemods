@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import { readmeForEntry } from './readme-cache.js';
 
 const SAMPLEBOOT_MATRIX = ['System', 'Firmware 1.3.0.12', 'Firmware 1.4.0.8', 'Checked by', 'Notes', 'From'];
 
@@ -200,7 +201,8 @@ export function updateCompat(dataDir, catalogEntries, now = new Date()) {
 	for (const [id, config] of Object.entries(COMPAT_LAUNCHERS)) {
 		const readme = path.join(dataDir, 'readme', config.readme);
 		if (!fs.existsSync(readme)) continue;
-		const parsed = parseEntries(fs.readFileSync(readme, 'utf8'), catalogEntries, id, config);
+		const record = catalogEntries.find((entry) => entry.id === id)?.record;
+		const parsed = parseEntries(readmeForEntry(fs.readFileSync(readme, 'utf8'), record?.readme_path), catalogEntries, id, config);
 		if (!parsed) continue;
 		if (!Object.keys(parsed.entries).length) {
 			const label = id === 'sampleboot' ? 'SampleBoot' : id;

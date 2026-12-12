@@ -170,7 +170,9 @@ for (const { id, dir, record } of entries) {
 	if (!record.repo) continue;
 	if (retainedRepos.has(record.repo)) {
 		const file = `${id}.md`;
-		if (fs.existsSync(path.join(readmeDir, file))) keep.add(file);
+		const cached = path.join(readmeDir, file);
+		// Keep the copy only if it is the file this entry asks for (the root README or its readme_path).
+		if (fs.existsSync(cached) && cachedReadmePath(fs.readFileSync(cached, 'utf8')) === (record.readme_path ?? null)) keep.add(file);
 		continue;
 	}
 	if (fs.existsSync(path.join(dir, 'about.md'))) continue;

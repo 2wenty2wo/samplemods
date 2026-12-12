@@ -63,6 +63,7 @@ The bot's section guess is wrong more often than anything else. Check it against
 - **`note`:** almost never. Only use it for a real gotcha the page doesn't show. Never repeat firmware, status or the description.
 - **Tags:** never add `ai`, even when the repo topics include it. Knob FX entries carry `knob-fx` and `effect`.
 - **Repo entries:** no `version` or `released`, and no local `about.md`. The README syncs from GitHub.
+- **`readme_path`:** when the repo's root README is for another device or product, point it at the right Markdown file in the repo (for example `readme_path: ports/mpc-sample/README.md`).
 - **Renames or moved repos:** move the slug, add `redirect_from`, and update every `compatible:` reference. Don't keep both entries.
 - **Maker files:** only facts the maker has published. Never invent a bio or a link.
 - **Contributor credit:** only for people who open the PR themselves. Never set a maker as `--author`.

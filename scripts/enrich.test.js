@@ -209,6 +209,17 @@ try {
 	assert.ok(!fs.existsSync(cache('a-port')), 'a copy of another file is not kept: About stays empty');
 	assert.ok(!fs.existsSync(cache('a-boot')), 'the root README is never kept for a readme_path entry');
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME', 'override failures leave other entries alone');
+
+	// A repo whose snapshot is kept after a 5xx keeps only copies of the file each entry asks for.
+	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml'), 'repo: owner/a\nrelease_prefix: v\nreadme_path: ports/mpc-sample/README.md\n');
+	fs.writeFileSync(cache('a-port'), marked('ports/mpc-sample/README.md').replace(/\n/g, '\r\n'));
+	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\nreadme_path: docs/y.md\n');
+	fs.writeFileSync(cache('a-boot'), '# A\nREADME');
+	const retained = run({ EXPECT_PREFIX: '1', FAIL_RELEASES_502: '1' });
+	assert.equal(retained.status, 0, retained.stderr);
+	assert.ok(fs.existsSync(cache('a-port')), 'a retained repo keeps the matching override copy, CRLF checkout included');
+	assert.ok(!fs.existsSync(cache('a-boot')), 'a retained repo drops a root README cached for a readme_path entry');
+	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME', 'a retained repo keeps the root README for entries without readme_path');
 	console.log('Enrichment checks passed: README/release caches, stats, auth, no-op writes, rate limits, 5xx retention, failure preservation, rename warning, shared-repo prefix fetch, about.md skip and per-entry readme_path.');
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });
