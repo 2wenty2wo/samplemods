@@ -4,7 +4,7 @@ SamplOS is a standalone sampling, sequencing, and arranging environment for the 
 
 [Latest GitHub release](https://github.com/AldanisVigo/SamplOS-Releases/releases/latest) · [SamplOS installer](https://mpcpluginlab.com/samplos) · [Plugin SDK ZIP](sdk/samplos-plugin-sdk-1.0%2Be80fbf2e.zip)
 
-Current installer **v0.1.0-beta.157-instruments.20.chopsave**.
+Current installer **v0.1.0-beta.157-instruments.22**.
 
 [Recording setup](#recording-and-input-setup) · [Expansions and Keygroups](#mpc-expansions-and-keygroups) · [Arranger](#arranger) · [Mixer](#mixers-and-routing) · [Insert FX](#inserts-and-effects)
 
@@ -21,9 +21,12 @@ Use SamplOS at your own risk. To the extent permitted by applicable law, the Sam
 Sign in on the SamplOS page to download the installer. Check the firmware and installation steps in the ZIP’s README.txt. Instruments and effects are available separately in the plugin catalog.
 
 ### Copy the install to the card
-Use the firmware and card specified in README.txt. Extract the ZIP and copy its autorun folder and any OpenSampl folder to the card root. Merge the OpenSampl folder on an existing card to keep your projects and recordings.
+Back up your microSD card. If the MPC Sample already reads it, keep its format and volume name. Extract the ZIP, then copy its entire autorun folder to the card root. On firmware 1.4.0.8, also copy the separate autorun.sh to the card root and follow the Developer Mode steps in README.txt. For an update, replace both startup items that apply to your firmware. Leave projects, recordings, expansions, and optional packs in place. SamplOS renames the legacy data folder to SamplOS when that name is available. If both folders exist, keep both.
 
 Eject the card from the computer. With the MPC powered off, insert the card and turn it on.
+
+### Use SamplOS with SampleBoot
+Keep the card's current volume name. With SampleBoot installed, copy the ZIP's autorun folder and separate autorun.sh into autorun/mods/SamplOS/ on the card. Keep SampleBoot's own startup files at the card root. Start the MPC and select SamplOS from SampleBoot's menu. Keep SamplOS and Expansions at the card root for projects, recordings and expansion samples. To update this installation, replace the SamplOS files inside its mod folder.
 
 ### Main screen
 ![The waveform and trim markers sit above the 16 pads. Sequence timing is on the left and CPU and memory are on the right.](manual-images/main.png)
@@ -44,6 +47,22 @@ Press SAMPLE to return to Main. Tap pads to choose and audition sounds. PAD BANK
 Q controls whether recording is quantized. TC shows whether a time-correction division is set. Full Level plays live pads at full velocity. CPU and MEM report device usage.
 
 ## Changelog
+
+### v0.1.0-beta.157-instruments.22
+
+- **Clearer setup.** Separate steps cover fresh cards, updates, firmware 1.4.0.8, and SampleBoot. Cards the MPC already reads can keep their current format and volume name.
+- **SamplOS data folder.** New installs use `SamplOS` for projects, recordings, sample edits, and optional audio packs. On launch, existing data moves to the new folder name only when it is available. Existing project references still resolve. If both folders already exist, both are preserved.
+
+### v0.1.0-beta.157-instruments.21
+
+- **Arranger Multi Copy.** Press SHIFT + PAD BANK to select several audio and pattern clips. B3 copies the group with its track placement and spacing intact. Occupied destinations cancel the copy, and one undo removes the whole group.
+- **Aligned track export.** In Arranger, press SHIFT + B3 and choose Aligned Tracks. Track WAVs include inserts and automation. Shared effects returns and a stereo reference mix are included, with every file starting at bar 1.
+- **Collect All and Save.** In Projects, press SHIFT + B1 to collect the editable project and its referenced samples, recordings, and imported keygroups into one folder you can move between cards.
+- **Project recovery.** SamplOS periodically saves a separate recovery snapshot while transport is stopped. At launch, Recover opens the snapshot as an unsaved project, and Discard clears it.
+- **Per-pad Sample Edit LFO.** Hold SHIFT in the Sample Edit grid and tap Pad 1. Each pad has its own LFO, with sine, triangle, and square shapes, pitch, level, pan, and cutoff targets, Hz or tempo-synced rates, and retrigger or free-running phase.
+- **Flatten Pad.** Print trim, pitch, varispeed, reverse, fades, gain, pan, envelope, EQ, and LFO into a new WAV. Baked controls reset to neutral so another layer of processing can be added.
+- **Chop and timing fixes.** The last Manual Chop slice keeps its Tune pitch when you return to Chop or resume adding markers. Sample pitch edits also follow through to sequence playback. The Arranger click follows the playing pattern clip’s time signature.
+- **Plug-in editor artwork.** Plug-in editors can display packaged raster artwork, including updated Channel Strip skins when the plug-in is installed.
 
 ### v0.1.0-beta.157-instruments.20.chopsave
 
@@ -156,7 +175,7 @@ On the IN strip, press **PAD FX** to add or edit input effects. Use **B1** to re
 1. In Arranger, hold **SHIFT** and turn the encoder to select a **Mix** or **Audio** track. Turn without SHIFT to cue the start bar. For a dedicated audio row, select an empty track, hold **SHIFT** and push the encoder, turn to **Audio**, then push to apply.
 2. With transport stopped, press **SAMPLE REC** to show **Headphones Recommended**. Press **SAMPLE REC** again or **B3** to start. **SHIFT + Pad 4** toggles Count-In. With Count-In on, wait through four clicks. With it off, recording begins immediately. **B1** opens lyrics at **REC READY** and **B2** cancels.
 3. To start during playback, press **SAMPLE REC** at the bar where you want the take to begin. Watch for **RECORDING AUDIO**. Press **STOP** or **SAMPLE REC** to finish and wait for the save.
-4. Play back the new clip. The WAV is in **OpenSampl / Recordings** on the SD card. Save the project to keep the clip's placement and any edits.
+4. Play back the new clip. The WAV is in **SamplOS / Recordings** on the SD card. Save the project to keep the clip's placement and any edits.
 
 ### Find a take or troubleshoot the input
 If a Drum or Instrument track was selected, SamplOS looks for the first Mix or Audio track. If neither exists, it looks for an empty row and uses it for audio. Select the destination explicitly when placement matters. **NO TRACK AVAILABLE FOR AUDIO** means you need a compatible or empty row.
@@ -218,7 +237,7 @@ In Arranger, an audio-track browser loads an audio clip to the timeline. Elsewhe
 
 ### Generate a one-shot
 
-The offline generator requires the separate AI runtime in OpenSampl/AI on the SD card.
+The offline generator requires the separate AI runtime in SamplOS/AI on the SD card.
 With transport stopped, tap the destination pad on the main screen, then press
 **SHIFT + KNOB FX**. You can also open **SHIFT + Pad 8 > Generate Sample**.
 Type a short prompt with the phone keypad. Use **K3** to pick
@@ -239,9 +258,12 @@ The sample generator runs Stable Audio Open Small offline on the MPC. See the AI
 ![The grid matches the hardware. Trim is Pad 13 and Chop is Pad 14.](manual-images/sample-tools.png)
 
 ### Open the tool grid
-Tap the source sample pad on Main, then press SHIFT + CHOP. Tap a lit pad to open its tool. The pad number on the tile is the shortcut. The source pad and sample name are shown above the grid.
+Tap the source sample pad on Main, then press SHIFT + CHOP. Tap a lit pad to open its tool. The pad number on the tile is the shortcut. The source pad and sample name are shown above the grid. Hold SHIFT while the grid is open to see a second bank. Pad 1 opens LFO. Release SHIFT to return to the main bank.
 
 Press SHIFT + CHOP from an editor to reopen the grid. Press SAMPLE without SHIFT to go back to Main. In the original editors, B1 and B2 also move between neighboring tabs.
+
+### Shifted Sample Edit grid
+![The shifted Sample Edit bank opens LFO on Pad 1.](manual-images/sample-tools-shift.png)
 
 ### Sample Edit pad map
 Top row, Pads 13–16: Trim, Chop, Pad and Tune.
@@ -257,7 +279,7 @@ Turn or push the encoder to select a field. Use the fader or SHIFT + encoder to 
 ### Set and commit a trim
 On Main, choose a sample pad. K1 moves Start and K2 moves End. Hold SHIFT while turning either knob to nudge its marker by individual sample frames. The frame positions appear under the waveform. SHIFT + CHOP, then Pad 13, opens the full Trim editor.
 
-On Main, press SHIFT + Pad 13 to crop the selected pad at those markers. A new WAV goes into OpenSampl/Trimmed on the SD card. The pad switches to it and the markers reset. The original WAV remains available. SHIFT + minus restores the old pad and markers.
+On Main, press SHIFT + Pad 13 to crop the selected pad at those markers. A new WAV goes into SamplOS/Trimmed on the SD card. The pad switches to it and the markers reset. The original WAV remains available. SHIFT + minus restores the old pad and markers.
 
 ### Zoom in Trim
 
@@ -270,11 +292,15 @@ Tap a sample pad and press SHIFT + LOOP on Main or in Sample Edit to toggle Reve
 On the Pad tab, turn K1 for Fade In and K2 for Fade Out. The percentages refer to the trimmed sample length. Fades follow the playback direction and save with the pad. SHIFT + Minus undoes the edit and SHIFT + Plus redoes it.
 
 ### Bit Reduce
-Tap Pad 7 in the tool grid. Turn the encoder or move the fader to choose 4–16 bits. A lower bit depth gives a rougher sound. Press B3 Apply and play the source pad to hear the result. The edited WAV is saved under OpenSampl/Edited and assigned to that pad.
+Tap Pad 7 in the tool grid. Turn the encoder or move the fader to choose 4–16 bits. A lower bit depth gives a rougher sound. Press B3 Apply and play the source pad to hear the result. The edited WAV is saved under SamplOS/Edited and assigned to that pad.
+
+### Flatten Pad confirmation
+![Flatten Pad prints the active sample edits to a new WAV.](manual-images/flatten-pad.png)
 
 ### Flatten Pad
+Stop transport, select the pad, and press SHIFT + CHOP to open Sample Edit. Tap Pad 2, then press B1 to flatten or B3 to cancel. Flatten writes a new WAV to the SD card and keeps the same pad and sequence notes. It bakes trim, pitch and fine tune, varispeed, reverse, fades, gain, pan, the envelope, EQ and the active LFO. The baked controls reset to neutral after a successful render, so you can set a new LFO target and flatten again. Pan movement produces a stereo WAV, including when the source was mono.
 
-Stop transport, select the pad, and press SHIFT + CHOP to open Sample Edit. Tap Pad 2, then press B1 to flatten or B3 to cancel. Flatten writes a new WAV to the SD card and keeps the same pad and sequence notes. It bakes the current trim, pitch and fine tune, varispeed, reverse and fades. Any edits already written into the source, such as Normalize or a completed time stretch, carry through as audio.
+Flatten prints one pass of a single-sample pad. Free-running LFOs start from the same phase on each render. Synced LFOs use the sequence tempo at render time. Loop and trigger behavior, pad links, and mixer inserts remain live. For BPM, key or length stretch, render the Stretch tool adjustment first. That audio carries through to Flatten along with edits such as Normalize.
 
 Pad gain, envelope, EQ, modulation, play mode, inserts and routing remain adjustable. Other pads using the source still play the original. Press SHIFT + Minus to restore the previous sample and settings, or SHIFT + Plus to redo the flatten. Save the project to keep the new sample assignment.
 
@@ -310,7 +336,7 @@ From the Pad tab, press B3 Mute Targets. Tap each pad the source should cut off 
 Tap Pad 1 in the tool grid. Retrigger restarts the sample at the selected beat division. Hold Stutter repeats a short slice while you hold a pad live, up to Max Hits. Velocity Repeat uses the incoming strike strength to choose how many repeats to play. Set Mode, Hits per Beat and Max Hits with the encoder and fader. Choose Off for standard playback.
 
 ### Normalize a sample
-Open Sample Edit and select Trim. Press B3 Normalize to open the confirmation. Press B1 to normalize or B3 to cancel. Confirming scales both channels together so the loudest peak reaches -0.1 dBFS. This measures the whole sample and keeps the pad's trim markers and volume settings. SamplOS puts a new WAV in OpenSampl/Normalized on the SD card and switches the selected pad to that copy. The original audio file stays available. Use SHIFT + Minus to restore the previous sample.
+Open Sample Edit and select Trim. Press B3 Normalize to open the confirmation. Press B1 to normalize or B3 to cancel. Confirming scales both channels together so the loudest peak reaches -0.1 dBFS. This measures the whole sample and keeps the pad's trim markers and volume settings. SamplOS puts a new WAV in SamplOS/Normalized on the SD card and switches the selected pad to that copy. The original audio file stays available. Use SHIFT + Minus to restore the previous sample.
 
 ### Layer samples with one-way pad links
 Tap the source pad and open Sample Edit. Go to the Pad tab and select Link To. Use the fader to choose a destination across banks A–H, or hold SHIFT and turn the encoder to step through individual pads. Choose Off to clear the link. The source and destination play together at the source hit's velocity, with each pad's own sample settings. Hitting the destination only plays that pad unless you set a link on it too. Links are one hop per hit and are saved with the sequence's Sample Kit. Recorded source hits use the current link on playback.
@@ -333,7 +359,7 @@ Select MUTE GROUP and choose OFF or a group from 1 to 16. Set the same group on 
 ### TUNE — Pitch, reverse and fine-tune
 Select PITCH, then hold SHIFT and turn the encoder right to raise the sample in semitones or left to lower it. The range is −24 to +24. Set +12 for an octave up, −12 for an octave down, or 0 for the original pitch setting.
 
-Use FINE for smaller changes in cents. For a backward swell, select REVERSE and turn it ON. Press B3 to render the pitch change at the original duration. Leaving TUNE for an adjacent tab also applies the edit before switching. The processed audio is saved to OpenSampl/Stretched and assigned to the pad, so chops made afterward use the new pitch. The original WAV stays on the card.
+Use FINE for smaller changes in cents. For a backward swell, select REVERSE and turn it ON. Press B3 to render the pitch change at the original duration. Leaving TUNE for an adjacent tab also applies the edit before switching. The processed audio is saved to SamplOS/Stretched and assigned to the pad, so chops made afterward use the new pitch. The original WAV stays on the card.
 
 ### TUNE — Detect key and tempo
 Set the trim markers around the part you want analyzed, then press SHIFT + B3 in TUNE. Read the result in KEY / BPM. A drum break can show a BPM even when its key is unknown. For an untrimmed factory break with a tempo in its filename, SamplOS uses that tempo if the file length fits the beat grid. A question mark means SamplOS couldn't identify that value reliably. Try a longer musical phrase for key or a steady loop for tempo. Use those results to guide your pitch and speed adjustments.
@@ -346,16 +372,25 @@ For a punchy hit, start with a fast attack and shorten decay. For a soft texture
 ### EQ — Shape the pad with EQ6
 The EQ tab shows the six-band EQ6 response and the live spectrum of the selected pad. Play the pad to see the analyzer move. Turn the encoder to move through each band’s Frequency, Gain and Q. The Curve control follows Q on bands 1 and 6. Move the fader or hold SHIFT and turn the encoder to adjust it. The EQ belongs to the pad and runs before Pad Mixer inserts. It saves with the Sample Kit. Projects from earlier builds keep their existing three-band EQ settings.
 
-### MOD — Add pitch movement with the LFO
-LFO RATE sets how many times per second the pitch moves back and forth. DEPTH sets the size of that swing in semitones. Start with a low depth and try a slow rate on a held sample. Raise the rate for a faster vibrato. Set DEPTH to 0 to remove the modulation.
+### Sample Edit LFO controls
+![The LFO page shows Rate, Depth, Shape and Target.](manual-images/sample-lfo.png)
+
+### LFO — Modulate a sample pad
+Open the Sample Edit grid, hold **SHIFT**, then tap **Pad 1** to open **LFO**. Turn the encoder to select **Rate**, **Depth**, **Shape**, or **Target**. Move the fader or hold **SHIFT** and turn the encoder to edit the field.
+
+Choose **Sine**, **Triangle**, or **Square**, and target **Pitch**, **Level**, **Pan**, or **Cutoff**. Cutoff sweeps a low-pass filter. Pitch depth is in semitones. The other targets use percentages. Set Depth to zero to turn the LFO off.
+
+Press **B3 Timing** to choose between **Hz** and **Sync**, and between **Retrigger** and **Free**. Retrigger starts a new LFO cycle for each note. Free starts a clock on the first strike of each pad and keeps it running between strikes on that pad. With Sync selected, press **B3 LFO** and choose a rhythmic division under Rate. Save the project to retain the pad settings.
+
+### Stretch Length screen
+![Length mode shows the Stretch tab, the length percentage and the B3 Render action.](manual-images/stretch-large.png)
 
 ### STRETCH — Match tempo and pitch separately
-![Length mode shows the Stretch tab, the length percentage and the B3 Render action.](manual-images/stretch-large.png)
 Stretch opens in Length mode. Turn the encoder or K1 to shorten or lengthen the sample. 100% is its current length. Hold SHIFT and turn the encoder for 1% adjustments. Press B3 Render to save the new audio to the pad. Lengthening lowers its pitch and shortening raises it. Chop and Tune use the rendered audio.
 
 Push the encoder to switch between Length and BPM/Key. In BPM/Key, turn it to select a field and use the fader or SHIFT + encoder to change it. Set From BPM to Auto to detect tempo in the trimmed region, or enter the original BPM. Set To BPM to Project, a BPM you enter, or Keep for pitch-only changes. Set From Key to Auto or enter the original root. Set To Key to Keep, a root you choose, or Scale to use the current 16 Levels root. Transposing shifts the whole sample and keeps its original mode and intervals.
 
-Press SHIFT + B3 to check the detected tempo and key. Press B3 Render to process the sample in the background. The new WAV goes into OpenSampl/Stretched and is assigned to the pad. The original WAV remains available. If detection is inconclusive, enter the source BPM or root manually. The rendered WAV and pad settings save with the kit. Use SHIFT + Minus to restore the previous audio.
+Press SHIFT + B3 to check the detected tempo and key. Press B3 Render to process the sample in the background. The new WAV goes into SamplOS/Stretched and is assigned to the pad. The original WAV remains available. If detection is inconclusive, enter the source BPM or root manually. The rendered WAV and pad settings save with the kit. Use SHIFT + Minus to restore the previous audio.
 
 Press SHIFT + B2 to cycle through Length, BPM/Key and Varispeed. In Varispeed, use Speed to change pitch and tempo together, from 0.25x to 4.00x.
 
@@ -414,7 +449,7 @@ PLAY auditions the entire source WAV, STOP ends audition, and B2 plays just the 
 ### Separate and assign stems
 In Sample Edit, choose STEMS. Turn the wheel to focus a stem, push to include or exclude it, and use minus or plus to change its destination. SHIFT + a pad assigns that physical pad in the active bank.
 
-B3 starts separation. Follow the progress message and use B3 again to cancel while working. The finished files go to OpenSampl/Stems. If models are missing, install the separate stem runtime under OpenSampl/StemRuntime on the card.
+B3 starts separation. Follow the progress message and use B3 again to cancel while working. The finished files go to SamplOS/Stems. If models are missing, install the separate stem runtime under SamplOS/StemRuntime on the card.
 
 ## Sequences and timing
 
@@ -423,7 +458,7 @@ On Main, the sequence grid, or the Arranger, hold TAP TEMPO for about a
 second to open Project Timing. Turn the encoder to adjust BPM. Press it to
 select Time Signature, then turn it to choose a meter. Press B2 to apply
 or B1 to cancel. The project meter sets Arranger bars and count-in.
-Individual sequences keep their own time signatures.
+Individual sequences keep their own time signatures. In Arranger, the metronome follows the playing pattern clip’s meter and accents its downbeat. The Arranger ruler continues to use the project meter.
 
 ### Sequence timing
 ![Sequence Timing edits tempo and meter for one sequence. A sequence can follow the project tempo.](manual-images/timing.png)
@@ -505,10 +540,10 @@ In the Drum Grid or Piano Roll, hold **SHIFT** and turn **K1** to choose **Selec
 To snap existing notes to the grid, select them and press **SHIFT + Pad 14**. Press **B1 Apply** to Time Correct their starts or **B3 Cancel**. If TC is off, the prompt uses the last enabled division. Pitch, velocity and duration stay as recorded. Note Repeat records at its own division and applies real-time swing during playback.
 
 
-### Pan selected notes
+### Piano Roll Pan tool
 ![The Piano Roll Pan tool shows the selected notes and their pan value.](manual-images/grid-note-pan.png)
 
-
+### Pan selected notes
 Select the notes in Piano Roll or Drum Grid, then use SHIFT + K1 to choose **Pan**. Turn K1 to set an absolute pan or turn the wheel to adjust the selected notes relative to their current positions. The grid shows the selected pan or **Mixed**. For a value you can confirm before applying, press B1 to open the pan dialog, then use B3 to apply or B1 to cancel. The note offset works with the pad and mixer pan settings. New notes can be as short as 1/128. When you open Piano Roll, it jumps to the earliest bar with notes and centers on the pitch range with the most notes in that bar.
 
 ### Select a range, shape velocity, or apply legato
@@ -553,21 +588,24 @@ Select a sound pad, then press SHIFT + 16 LEVELS to enter the performance page. 
 
 In Scales, K1 sets the key, K2 selects the scale, and K3 shifts the octave. Turn the wheel to step through scales or hold SHIFT and turn it to step through keys. Pad 1 plays the root.
 
-### Note Repeat and triplets
+### Triplet Note Repeat controls
 ![With triplet Note Repeat active, the Main screen labels B1–B3 with triplet divisions.](manual-images/note-repeat-triplets.png)
 
+### Note Repeat and triplets
 Tap NOTE REPEAT to latch it. Tap again to turn it off. Hold NOTE REPEAT for momentary use. With Note Repeat active, hold a pad to repeat it. Rolls follow the transport and swing during playback. When recording, individual hits land on the repeat subdivision.
 
 Press SHIFT + NOTE REPEAT to turn on triplet timing at the corresponding rate. B1–B3 select the displayed rates. Turn the wheel to cycle through straight and triplet rates from 1/8 to 1/64. A T next to the rate marks a triplet.
 
-### Ratchet with Note Repeat
+### Ratchet screen
 ![The Ratchet screen shows the selected triplet division and the number of hits assigned to each pad.](manual-images/ratchet.png)
 
+### Ratchet with Note Repeat
 In 16 Levels, cycle to Ratchet and enable Note Repeat. With the transport running, Pad 1 uses the selected repeat rate. Higher pads add faster subdivisions. A pad pressed mid-beat joins the shared grid, and rolls follow swing. Release the pad to stop adding hits. Recorded hits keep the same timing.
 
-### Arpeggiator
+### Arpeggiator screen
 ![The Arpeggiator shows its root, scale, octave, and selected triplet division.](manual-images/arpeggiator.png)
 
+### Arpeggiator
 Press SHIFT + 16 LEVELS until **Arpeggiator** appears. Hold several pads to cycle through their scale notes from low to high. K1 sets the root, K2 selects the scale, and K3 sets the octave. Turn the wheel to choose a straight or triplet rate.
 
 Start playback to follow the transport and swing. Arm sequence recording to capture each arpeggio note on the grid. Release the pads to stop adding notes.
@@ -589,7 +627,7 @@ Turn the encoder to move through the editor and use K1, K2 and K3 to change the 
 
 With an instrument editor open, hold SHIFT and press B3 to open User Instrument Presets. Press B2 SAVE AS, enter a name using the pads, and press B3 to save to the SD card. The preset includes the instrument, its edited parameters and the slider output level. Saving a name again creates a numbered copy.
 
-To recall a preset, stop the transport, open User Instrument Presets from any instrument editor, select a name with the encoder, and push the encoder or press B3 LOAD. The preset selects its own instrument. Press B2 from the instrument editor to browse the factory bank. User presets are stored in OpenSampl/Instrument Presets on the SD card. XLand! presets store the factory sound reference and the edited layer controls. Keep the XLand! library on the card to recall those presets.
+To recall a preset, stop the transport, open User Instrument Presets from any instrument editor, select a name with the encoder, and push the encoder or press B3 LOAD. The preset selects its own instrument. Press B2 from the instrument editor to browse the factory bank. User presets are stored in SamplOS/Instrument Presets on the SD card. XLand! presets store the factory sound reference and the edited layer controls. Keep the XLand! library on the card to recall those presets.
 
 ### Trappezoid
 Trappezoid and Trappezoid FM each have 42 factory presets. Press B2 in the editor to browse them. Try Southside Sub for a sustained bass, Blacktop Bell for a melody, Blue Hour Keys for chords or 808 Wire for a brighter bass that cuts through a mix. Play from the editor or switch to 16 Levels Pitch to perform and record.
@@ -743,7 +781,7 @@ Turn the encoder to change pages. On page one, Profile chooses the bell body, Br
 ![XLand! factory presets with Full Strings highlighted.](manual-images/xland-browser.png)
 
 ### Load a factory preset
-Extract the XLand! G2 library ZIP to the root of the SamplOS SD card. It creates `OpenSampl/Instruments/XLand` with the instrument maps, audio and factory preset data. Keep that folder on the card when opening projects that use XLand!.
+Extract the XLand! G2 library ZIP to the root of the SamplOS SD card. It creates `SamplOS/Instruments/XLand` with the instrument maps, audio and factory preset data. Keep that folder on the card when opening projects that use XLand!.
 
 From Main, the sequence grid or a pattern track in the Arranger, hold **SHIFT** and press **Sample Select**. Select **XLand!** and push the encoder. In the preset list, turn the encoder to browse and push it or press **B3** to load. Wait for the four-part screen before playing. **B2** reopens the list. The 290 presets include split-keyboard sounds and layered multisamples such as Low End Theory, Rooftop Ensemble and Ice in the Glass. Presets preload their sample attacks in the background and stream longer tails from the SD card during playback. The instrument balances quiet factory presets automatically. XLand! uses SamplOS playback and mixing, so its effects and tone can differ from the original MPC plug-in.
 
@@ -769,7 +807,7 @@ Cue the next open bar and add another sequence or copy a clip using **B3 Copy**.
 ### Edit, listen, and finish a song
 Turn the encoder to a clip and push to select it. Open a MIDI clip's note grid with **SEQ**. Use **K3** and **SHIFT + K3** to adjust a selected clip's edges. Use **K1** and **SHIFT + K1** for audio fades. Press **SHIFT + Pad 12** to return to Arranger after editing notes.
 
-Use **SHIFT + PLAY** to listen from the edit cursor. Set a loop with **SHIFT + LOOP** for repeated edits. Label song sections with **SHIFT + Pad 5**. Open the track mixer with **SHIFT + MUTE** to set levels and add effects. Save from **SHIFT + Pad 16**, then **B3** in Projects. Stop in Arranger and press **SHIFT + B3** to export a stereo mix.
+Use **SHIFT + PLAY** to listen from the edit cursor. Set a loop with **SHIFT + LOOP** for repeated edits. Label song sections with **SHIFT + Pad 5**. Open the track mixer with **SHIFT + MUTE** to set levels and add effects. Save from **SHIFT + Pad 16**, then **B3** in Projects. Stop in Arranger and press **SHIFT + B3**, then **B1 Stereo Mix** to export a stereo mix.
 
 ### Zoom and follow playback
 Move the fader to change how many tracks are visible at once. Hold SHIFT and move the fader to zoom the timeline horizontally. Use a wide view for the song structure and a close view for edits.
@@ -812,6 +850,14 @@ Move the cursor to the track and bar you want to edit, then push the encoder to 
 Push over a clip to select it. Press B2 to grab it, then turn the encoder to change bars or hold SHIFT and turn to move to a compatible track. Press B2 or push to drop. Minus and Plus nudge in smaller steps using TC, or 1/16 when TC is off.
 
 To repeat a clip, select it, move the cursor to the destination bar and press B3 (Copy). Press ERASE or SHIFT + B1 to delete the selected clip. SHIFT + Minus and SHIFT + Plus undo and redo edits.
+
+### Arranger Multi Copy screen
+![Multi Copy highlights selected clips across tracks.](manual-images/arranger-multicopy.png)
+
+### Copy multiple clips
+In Arranger, press **SHIFT + PAD BANK** to enter Multi Copy. Turn the encoder to move between bars, and hold **SHIFT** while turning it to move between tracks. Push the encoder to add or remove a clip from the selection. If clips share a bar, press **B2 Next Clip** to cycle through them before pushing the encoder.
+
+Move the cursor to the destination bar and press **B3 Copy**. The earliest selected clip starts at that bar, and the copies keep their original tracks and spacing. Pattern clips and audio clips can be copied together. If a destination is occupied on any of those tracks, the Arranger leaves the selection in place so you can pick a different bar. **SHIFT + Minus** undoes the whole copy. Press **B1 Back** to leave Multi Copy.
 
 ### Trim or fade a clip
 Select a clip. K3 moves its right edge and SHIFT + K3 moves its left edge. Use the clip edges to remove unwanted audio or shorten the playable part of a sequence clip. The source remains available for other edits.
@@ -918,7 +964,7 @@ In the Automation Editor, push the encoder to add a point between the selected p
 ### Mute, mix, bounce and export
 MUTE toggles the focused track. Muted tracks and clips appear dimmed. SHIFT + MUTE opens the mixer for volume, pan, solo, inserts, routing and sends. In the mixer, SHIFT + B2 on a track opens the Bounce dialog with options to mute or remove the original track.
 
-From Arranger, stop and press SHIFT + B3 to render a stereo WAV and MP3 to Exported on the SD card. STOP cancels a render. Save the project to keep the editable arrangement.
+From Arranger, stop and press SHIFT + B3, then B1 Stereo Mix to render a stereo WAV and MP3 to Exported on the SD card. STOP cancels a render. Save the project to keep the editable arrangement.
 
 ## Song Mode
 
@@ -1097,7 +1143,7 @@ Press B1 to return from lyrics to the timeline. The new audio clip is
 selected on the destination track. Play it back and check the beginning
 and end. You can trim or fade the clip from Arranger.
 
-The WAV is stored in SD Card / OpenSampl / Recordings. Save the project via
+The WAV is stored in SD Card / SamplOS / Recordings. Save the project via
 SHIFT + Pad 16, then B3, to keep the clip placement and lyrics together.
 Keep the recording WAVs with the project when moving or backing it up.
 
@@ -1231,7 +1277,7 @@ Each Pad and Arranger channel has eight slots. Turn the encoder past slot 4 to s
 ### Save and recall channel presets
 Select an Arranger Mixer track, IN, submix, return or master. Press SHIFT + SAMPLE SELECT to open Channel Presets. Turn the encoder to browse factory chains or presets saved on the SD card.
 
-Press B3 and name the preset with the pad keypad, then press B3 again to save it in OpenSampl / Mixer Presets. The preset stores all eight insert slots in order, including bypass, mix and parameter values.
+Press B3 and name the preset with the pad keypad, then press B3 again to save it in SamplOS / Mixer Presets. The preset stores all eight insert slots in order, including bypass, mix and parameter values.
 
 Stop playback before recalling. Highlight a preset, push the encoder or press B2, then confirm with B2 to replace the selected channel’s eight slots. Channel faders, routing and automation stay with the project.
 
@@ -1405,7 +1451,7 @@ Play the part you want, then press SHIFT + Pad 11 as soon as it ends. The shortc
 ### Save the resample to pads
 Tap one or more pads to select destinations. Use PAD BANK to reach another bank. Press B1 to cancel or B2 to assign. If a destination already has a sound, press B2 again to confirm the overwrite or B3 to return to pad selection.
 
-SamplOS saves a stereo WAV in OpenSampl/Recordings and assigns it to the selected pads. Audition a destination pad and use Sample Edit > Trim to remove any extra audio before or after the phrase.
+SamplOS saves a stereo WAV in SamplOS/Recordings and assigns it to the selected pads. Audition a destination pad and use Sample Edit > Trim to remove any extra audio before or after the phrase.
 
 ### Choose the right recording workflow
 Use Rolling Capture for the recent stereo mix and a new pad sample. Use Arranger track bounce to render one track and choose whether to mute or replace the original. Use Sample Record with an audio track selected to record your chosen input into the Arranger.
@@ -1421,7 +1467,13 @@ Save projects from the Projects screen. Open it with B2 from Main, or SHIFT + Pa
 
 SHIFT + Pad 16 opens Projects. B1 returns to the previous screen. B3 saves to the highlighted project, or to the open project when a folder is highlighted. Press B3 again to confirm an overwrite. The progress bar shows the project write and preview render. Wait for the save result before leaving Projects. SHIFT + B3 opens Save As. Enter a name with the pad keyboard and press B3 to save or B1 to go back. SHIFT + B3 displays name presets in the name editor.
 
-Save before returning to stock or shutting down. Keep the sample files and recordings at their project paths so they can be found on reopen.
+Save before returning to stock or shutting down. Keep the sample files and recordings at their project paths so they can be found on reopen. Projects saved with the new LFO or collected-media settings require a build that supports those settings.
+
+### Recover unsaved work
+
+SamplOS checks for changed work about every 30 seconds while playback and recording are stopped. It writes a separate recovery snapshot on the SD card. To finish recording or exporting, stop and wait for the operation to complete before the next recovery check.
+
+If a snapshot is available at startup, press **B1 Recover** to open it as an unsaved project, or **B3 Discard** to remove it. Save the recovered project from Projects. The recovery snapshot is separate from your last named save.
 
 ### Open and preview safely
 Choosing another project or confirming a new project brings up a warning if the current project has unsaved changes. Choose **B1 Save & Continue** to save the current project before switching. If it has no saved file, finish naming and saving it first. Choose **B2 Discard** to switch without saving the current changes, or **B3 Cancel** to keep working in the current project. Opening a saved project also requires confirmation when the current project is clean.
@@ -1435,10 +1487,24 @@ Project files keep the arrangement, samples and markers, instrument settings, mi
 ### Name entry
 ![Project names use the phone-style pad keyboard with the controls shown beside the letters.](manual-images/name-project.png)
 
+### Collect All and Save
+
+Stop playback and recording. Open Projects and press **SHIFT + B1 Collect**. SamplOS creates a new **Collected** folder under Projects with an editable project and its media. Copy the whole folder to the other card, then open the .osampl file inside it.
+
+Collection includes pad samples and layers, Arranger audio and recordings, Flexer scratch audio, and the imported keygroup programs and WAVs used by the project. Install any required plug-ins and their own content on the destination card. Collection leaves the open session and its original project file in place.
+
 ### Export a finished mix
-Stop on Arranger and press SHIFT + B3. SamplOS renders a stereo WAV and a 320 kbps MP3 to Exported at the SD root. The saved project name becomes the base filename. Exports with the same name get numbered.
+Stop on Arranger and press SHIFT + B3, then B1 Stereo Mix. SamplOS renders a stereo WAV and a 320 kbps MP3 to Exported at the SD root. The saved project name becomes the base filename. Exports with the same name get numbered.
 
 STOP cancels export in progress. Play the exported file from the computer to check the mix before publishing.
+
+### Arranger export menu
+![The Arranger export menu offers Stereo Mix and Aligned Tracks.](manual-images/arranger-export.png)
+
+### Export aligned track WAVs
+Stop in Arranger, press **SHIFT + B3**, then choose **B2 Aligned Tracks**. SamplOS writes a numbered folder under **Exported** containing stereo 32-bit float WAVs for tracks with clips, shared effect returns with inserts, and a **Stereo Reference** mix. Drop the files at the same start position in your DAW. They all start at Arranger bar 1, retain any leading silence, and end at the same frame.
+
+Track files include track inserts and automation and follow Arranger mute and solo. They are captured before submix and master processing. Shared returns are separate files, and the Stereo Reference includes submix and master processing. Use the reference for comparison when importing the individual files. Press **STOP** to cancel.
 
 ## Looper
 
@@ -1448,9 +1514,10 @@ Hold LOOP for about a second to open the Looper. Before the first take, use K2 t
 ### Play along with the Arranger
 Cue the Arranger cursor where you want the loop to begin. In the Looper, press SHIFT + B2 until **ARRANGER ON** appears, then press SAMPLE REC. The backing and the take start together after the count-in if it is enabled. The take keeps its original Arranger start position for export.
 
-### Resample and overdub instruments
+### Looper monitoring screen
 ![The Looper is ready to record the active instrument while monitoring the Arranger.](manual-images/looper.png)
 
+### Resample and overdub instruments
 With an instrument selected, turn K3 to **RESAMPLE ACTIVE INSTRUMENT** before recording. Play the pads and press SAMPLE REC to start the take. The Looper captures the instrument you play before its mixer inserts. The Looper input rack can print effects into the take.
 
 When the take finishes, press B1 to leave the Looper and select another instrument. Hold LOOP to return, then press SAMPLE REC to queue an overdub for the next loop boundary. K1 enables automatic overdub. SHIFT + Minus undoes the last overdub.
@@ -1463,9 +1530,10 @@ After recording a complete loop, press STOP, then press SHIFT + B3. Choose **Arr
 ### Settings
 ![Settings groups performance toggles, USB options and this manual.](manual-images/settings.png)
 
-### Text Size
+### Large Text settings
 ![The Text Size setting shows Large selected, with bigger labels and brighter text.](manual-images/text-size-large.png)
 
+### Text Size
 Hold SHIFT and press Pad 8 to open Settings. Scroll to Text Size and press B2 or push the encoder to switch between Standard and Large. Large uses bigger text and higher contrast in dense readouts. Look for the button or knob ID below its action. Hold SHIFT to bring alternate commands into the main row. Large is the default. SamplOS saves your choice on the SD card. The on-board manual uses a consistent reading size in both modes. Turn the encoder or press B2 and B3 to move through continuation pages. On an illustrated page, push the encoder to fit the whole image to the screen. Press B1 or push again to return.
 
 ### Find the settings

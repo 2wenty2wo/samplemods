@@ -1,19 +1,20 @@
 # hdslave Synths & Drum Machines
 
-**Work in progress.** Ten instruments and one stereo effect for **MPC Sample**, **macOS** and **Windows**. Slink, Reverie, Anvil and Cortex Filter also run on the **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS).
+**Work in progress.** Eleven instruments and one stereo effect across four platforms.
+
+- **MPC Sample**, **macOS** and **Windows** each have ten instruments and one stereo effect.
+- **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS) runs five plug-ins — Slink, Reverie, Anvil, Cortex Filter and the SP-16 exclusive [Kerf](#kerf).
 
 **[Downloads & control guides](#downloads--control-guides)** · [Installation & source](#installation--source) · [Donate](#donate)
 
 <table>
   <tr>
-    <th scope="col" width="23%">MPC</th>
-    <th scope="col" width="44%">SP-16</th>
-    <th scope="col" width="33%">Desktop</th>
+    <th scope="col" width="22%"><a href="docs/previews/index/mpc.webp">MPC</a></th>
+    <th scope="col" width="45%"><a href="docs/previews/index/sp-16.webp">SP-16</a></th>
+    <th scope="col" width="33%"><a href="docs/previews/index/desktop.webp">Desktop</a></th>
   </tr>
   <tr>
-    <td align="center"><a href="docs/previews/index/mpc.webp"><img src="docs/previews/index/mpc.webp" width="100%" alt="Home screens of all eleven MPC Sample plug-ins"></a></td>
-    <td align="center"><a href="docs/previews/index/sp-16.webp"><img src="docs/previews/index/sp-16.webp" width="100%" alt="SP-16 home screens for Reverie, Anvil, Cortex Filter and Slink"></a></td>
-    <td align="center"><a href="docs/previews/index/desktop.webp"><img src="docs/previews/index/desktop.webp" width="100%" alt="Home screens of all eleven macOS and Windows plug-ins"></a></td>
+    <td colspan="3" align="center"><a href="docs/previews/index/home.webp"><img src="docs/previews/index/home.webp" width="100%" alt="MPC and desktop show the same plug-in on the left and right. The SP-16 cycles through its five home screens in the center."></a></td>
   </tr>
 </table>
 
@@ -61,6 +62,15 @@ Each pad plays a voiced chord. Pick one of 46 original progressions or 18 Mood s
 <p>
   <strong>SP-16</strong> · Chord pads, Mood sets, oscillators, effects and the sound browser<br>
   <a href="docs/previews/sp-16/reverie.webp"><img src="docs/previews/sp-16/reverie.webp" width="744" alt="Reverie on SP-16. Chord pads, Mood sets, oscillators, effects and the sound browser."></a>
+</p>
+
+### [Kerf](https://github.com/hdslave/kerf)
+
+Build a bass or lead from two oscillators, a sub and noise. On Play, tap a waveform to change it, sweep cutoff and resonance together on the filter graph, or drag the envelope points. Switch to Edit for nine banks of six controls mapped to the SP-16 encoders.
+
+<p>
+  <strong>SP-16 only</strong> · Play and Edit views of the monophonic synth<br>
+  <a href="docs/previews/sp-16/kerf.webp"><img src="docs/previews/sp-16/kerf.webp" width="744" alt="Kerf on SP-16. Play shows the oscillators, filter and amp envelope. Edit shows the Sound bank and its six encoder assignments."></a>
 </p>
 
 ### [Psychic](https://github.com/hdslave/hdslave-Psychic-Synth)
@@ -215,6 +225,7 @@ Select a version for the ZIP or **Guide** for labeled controls. Some guides show
 | --- | --- | --- |
 | [Slink](#slink) | [0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-MPC-Sample.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16-control-map.webp) |
 | [Reverie](#reverie) | [0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.9/Reverie-0.6.9-MPC-Sample.zip) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.9/docs/control-guides/mpc/README.md) | [0.4.4-sp16.29](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/sp16-v0.4.4-sp16.29/Reverie-0.4.4-sp16.29-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.29/docs/control-guides/sp16/README.md) |
+| [Kerf](#kerf) | — | [0.6.4](https://github.com/hdslave/kerf/releases/download/v0.6.4/hdslave-Kerf-0.6.4-SP16.zip) · [Guide](https://github.com/hdslave/kerf/blob/v0.6.4/README.md#encoders) |
 | [Psychic](#psychic) | [0.3.1](https://github.com/hdslave/hdslave-Psychic-Synth/releases/download/v0.3.1/hdslave-Psychic-MPC-Sample-v0.3.1.zip) · [Guide](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
 | [Machine](#machine) | [0.2.1](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.1/hdslave-Machine-MPC-Sample-v0.2.1.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/main/docs/control-guides/mpc/README.md) | — |
 | [Nexus](#nexus) | [0.1.9](https://github.com/hdslave/hdslave-Nexus-Synth/releases/download/v0.1.9/hdslave-Nexus-MPC-Sample-v0.1.9.zip) · [Guide](https://github.com/hdslave/hdslave-Nexus-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
@@ -249,7 +260,7 @@ Choose CLAP or VST3 for your host. The macOS builds support Apple Silicon and In
 
 **macOS and Windows** — See the [desktop guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) for installation paths.
 
-**Source** — The eleven plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
+**Source** — The twelve plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
 
 ```sh
 git clone --recurse-submodules https://github.com/hdslave/hdslave-Synths-and-Drum-Machines.git
@@ -275,4 +286,6 @@ If you'd like to support the work on these plug-ins, you can donate at [ko-fi.co
 
 ## hdslave plug-in license
 
-You may use these plug-ins to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses. [Full plug-in license](LICENSE-hdslave-plugins.txt).
+Kerf’s code is MIT licensed. See [Kerf’s licenses and third-party notices](https://github.com/hdslave/kerf/blob/v0.6.4/release-docs/LICENSES.txt).
+
+The other eleven plug-ins use the [hdslave Plug-in License](LICENSE-hdslave-plugins.txt). You may use them to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses.
