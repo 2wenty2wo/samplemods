@@ -292,7 +292,9 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		? matchingVideos(watchRule, watchState[youtubeWatchKey(watchRule.channel)])
 		: [];
 	const videos = mergeVideos(manualVideos, automaticVideos, watchState);
+	const controls = Object.values(gh.inspections?.[id] ?? {}).map(item => item.controls).filter(Boolean);
 	details[id] = {
+		...(controls.length && raw.status !== 'removed' ? { plugin_controls: controls } : {}),
 		readme_html: fs.existsSync(readmePath) ? renderMarkdown(fs.readFileSync(readmePath, 'utf8'), markdownOptions) : '',
 		readme_from_repo: readmePath === mirroredReadmePath,
 		...(videos.length ? { videos } : {}),

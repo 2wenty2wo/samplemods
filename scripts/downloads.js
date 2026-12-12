@@ -18,7 +18,8 @@ function select(repo, { release_prefix: tag, asset_pattern }, releases) {
 	if (matches.length !== 1) return null;
 	const [asset] = matches;
 	const url = `https://github.com/${repo}/releases/download/${tag}${version}/${asset.name}`;
-	return asset.state === 'uploaded' && asset.size > 0 && asset.browser_download_url === url ? { version, url } : null;
+	return asset.state === 'uploaded' && asset.size > 0 && asset.browser_download_url === url
+		? { version, url, fingerprint: asset.digest || `${asset.id}:${asset.updated_at}` } : null;
 }
 
 function selectFile(repo, path, { files = [], sha } = {}) {
@@ -31,7 +32,7 @@ function selectFile(repo, path, { files = [], sha } = {}) {
 	if (!candidates.length || candidates[0].version === candidates[1]?.version) return null;
 	const { file, version } = candidates[0];
 	const url = `https://raw.githubusercontent.com/${repo}/${sha}/downloads/${file.name}`;
-	return file.type === 'file' && file.size > 0 && file.download_url === url ? { version, url } : null;
+	return file.type === 'file' && file.size > 0 && file.download_url === url ? { version, url, fingerprint: file.sha } : null;
 }
 
 export function resolvePackages(repo, rows, previous, releases, directory, warn = console.warn) {

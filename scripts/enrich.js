@@ -1,3 +1,4 @@
+import { inspectControls, runInspections } from './plugin-controls.js';
 import { resolvePackages } from './downloads.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -80,10 +81,12 @@ function keepPreviousSnapshot(repo, status) {
 	retainedRepos.add(repo);
 	if (status === 404) missingRepos.add(repo);
 }
+const inspectionBudget = { left: 12, queue: [] };
 for (const repo of repos) {
 	if (!GITHUB_REPO_RE.test(repo)) throw new Error(`Invalid GitHub repository: ${repo}`);
 	const releaseLimit = prefixRepos.has(repo) ? 10 : 3;
-	const rows = entries.filter(({ record }) => record.repo === repo && record.status !== 'removed')
+	const projects = entries.filter(({ record }) => record.repo === repo && record.status !== 'removed');
+	const rows = projects
 		.flatMap(({ record }) => record.downloads ?? []).filter(row => !row.url);
 	try {
 		const { data: metadata } = await request(repo);
@@ -105,6 +108,8 @@ for (const repo of repos) {
 			readmes.set(repo, Buffer.from(readme.data.content, 'base64').toString('utf8').replace(/\r\n/g, '\n'));
 		}
 		const fullName = metadata.full_name ?? repo;
+		const packages = resolvePackages(repo, rows, previous[repo]?.packages, releases?.data ?? [], directory);
+		const inspections = await inspectControls(projects, packages, release, previous[repo]?.inspections, inspectionBudget);
 		github[repo] = {
 			full_name: fullName,
 			database_id: metadata.id ?? null,
@@ -127,7 +132,8 @@ for (const repo of repos) {
 				return { tag: item.tag_name, name: item.name, prerelease: item.prerelease, published_at: item.published_at, html_url: item.html_url,
 					body: body.slice(0, end > limit / 2 ? end : limit), truncated: body.length > limit };
 			}),
-			...(rows.length ? { packages: resolvePackages(repo, rows, previous[repo]?.packages, releases?.data ?? [], directory) } : {}),
+			...(rows.length ? { packages } : {}),
+			...(Object.keys(inspections).length ? { inspections } : {}),
 			archived: metadata.archived
 		};
 		if (fullName.toLowerCase() !== repo.toLowerCase()) {
@@ -149,6 +155,7 @@ for (const repo of repos) {
 	}
 }
 
+await runInspections(inspectionBudget);
 const { data: catalogRepo } = await request(CATALOG_REPO);
 const catalogContributors = await fetchCatalogContributors();
 console.log(`Fetched ${catalogContributors.length} catalog contributor(s); ★${catalogRepo.stargazers_count}.`);

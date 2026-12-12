@@ -107,6 +107,12 @@ Enrichment checks the highest stable `X.Y.Z` tag after the prefix among the late
 
 Until the first successful sync, unresolved buttons are omitted. Later failures keep the previous link and emit an Actions warning. This checks metadata, not ZIP contents or hardware compatibility.
 
+### Knob FX controls
+
+The metadata refresh reads `plugin.json` from automatic MPC ZIPs or one unambiguous `-MPC.zip`, `-MPC-Sample.zip` or `-mpc-sdk.zip` on the latest stable release. It skips fixed downloads, ambiguous builds and unconfigured product prefixes. No binaries are run. The Controls section shows the manifest labels in order, ARM build files present, and label changes since the previous inspected package. It is not evidence of hardware testing.
+
+The inspector uses Python 3’s standard library and existing release metadata. It processes up to 12 changed packages per refresh (8 MiB per ZIP, 64 KiB per manifest). Unchanged files are not fetched again. Actions warnings identify unreadable packages. No ZIPs are committed.
+
 ## Add images
 
 | Entry-relative path | Purpose |
