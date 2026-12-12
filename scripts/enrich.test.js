@@ -30,6 +30,11 @@ globalThis.fetch = async (url, { headers }) => {
   const absent = url.includes('/z/');
   const release = { tag_name: 'v1', name: 'First release', prerelease: false, published_at: '2026-01-01T00:00:00Z', html_url: 'https://github.com/owner/a/releases/tag/v1', body: '**Changes**' + 'x'.repeat(13000) };
   if (url.endsWith('/releases/latest')) return reply(release, absent ? 404 : 200);
+  if (url.includes('/a/releases?') && process.env.PACKAGE) {
+    const name = 'Fx-1.10.0-mpc.zip';
+    const asset = { name, state: 'uploaded', size: 42, browser_download_url: 'https://github.com/owner/a/releases/download/Fx-v1.10.0/' + name };
+    return reply([{ ...release, tag_name: 'Fx-v1.10.0', assets: process.env.PACKAGE === 'missing' ? [] : [asset] }]);
+  }
   if (url.includes('/releases?')) {
     if (url.includes('owner/a') && process.env.EXPECT_PREFIX) assert.match(url, /per_page=10/);
     if (url.includes('owner/z') || (url.includes('owner/a') && !process.env.EXPECT_PREFIX)) assert.match(url, /per_page=3/);
@@ -55,7 +60,7 @@ try {
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'gone'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'apps', 'z'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'external'), { recursive: true });
-	for (const file of ['enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js']) {
+	for (const file of ['downloads.js', 'enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'z', 'app.yaml'), 'repo: owner/z\n');
@@ -168,6 +173,16 @@ try {
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME');
 	assert.ok(!fs.existsSync(path.join(fixture, 'data/readme/a-boot.md')), 'about.md entries skip README mirroring');
 	console.log('Enrichment checks passed: README/release caches, stats, auth, no-op writes, rate limits, 5xx retention, failure preservation, rename warning, shared-repo prefix fetch and about.md skip.');
+	const fallback = 'https://github.com/owner/a/releases/download/Fx-v1.9.0/Fx-1.9.0-mpc.zip';
+	fs.writeFileSync(path.join(fixture, 'data/mods/a/mod.yaml'), `repo: owner/a\ndownloads:\n  - label: FX\n    url: ${fallback}\n    auto_update: true\n`);
+	const updated = run({ PACKAGE: 'ok' });
+	assert.equal(updated.status, 0, updated.stderr);
+	const cached = () => JSON.parse(fs.readFileSync(output, 'utf8'))['owner/a'].packages?.[fallback];
+	assert.equal(cached()?.url, fallback.replaceAll('1.9.0', '1.10.0'));
+	const held = run({ PACKAGE: 'missing' });
+	assert.equal(held.status, 0, held.stderr);
+	assert.match(held.stderr, /::warning::.*FX/);
+	assert.equal(cached().url, fallback.replaceAll('1.9.0', '1.10.0'));
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });
 }

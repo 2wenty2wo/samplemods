@@ -333,6 +333,9 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		id,
 		section,
 		...raw,
+		...(raw.downloads && { downloads: raw.downloads.map(({ label, url, auto_update }) => ({
+			label, url: auto_update ? gh.packages?.[url]?.url ?? url : url
+		})) }),
 		...fwMeta,
 		...(raw.hosts?.length
 			? { host_names: raw.hosts.map((hostId) => entryNames.get(hostId) ?? hostId) }

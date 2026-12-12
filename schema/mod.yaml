@@ -208,6 +208,9 @@ properties:
           type: string
           minLength: 1
           maxLength: 80
+        auto_update:
+          type: boolean
+          description: Track stable MPC ZIP versions using url as the template and fallback.
         url:
           type: string
           pattern: ^https?://

@@ -208,7 +208,7 @@
 					{/if}
 
 					{#if mod.status !== 'removed' && mod.downloads?.length}
-						{#each mod.downloads as download (download.url)}
+						{#each mod.downloads as download}
 							<a
 								class="hw-action-btn orange"
 								href={download.url}

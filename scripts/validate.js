@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
+import { packageRule } from './downloads.js';
 import { readEntries } from './catalog.js';
 import { normalizeCompatibleFirmware, pluginFirmwareError } from './build-data.js';
 import { readCompat } from './compat.js';
@@ -50,6 +51,12 @@ for (const { id, section, file, dir, record, media } of entries) {
 	if (!record.repo && !record.website) {
 		console.error(`${file}: website is required when repo is absent`);
 		failed = true;
+	}
+	for (const row of record.downloads ?? []) {
+		if (row.auto_update && (!record.repo || !packageRule(record.repo, row.url))) {
+			console.error(`${file}: auto_update requires a versioned MPC ZIP from the entry repo`);
+			failed = true;
+		}
 	}
 	if (record.watch_version) {
 		try {

@@ -1,3 +1,4 @@
+import { packageRule, resolvePackages } from './downloads.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,13 +83,22 @@ function keepPreviousSnapshot(repo, status) {
 for (const repo of repos) {
 	if (!GITHUB_REPO_RE.test(repo)) throw new Error(`Invalid GitHub repository: ${repo}`);
 	const releaseLimit = prefixRepos.has(repo) ? 10 : 3;
+	const rows = entries.filter(({ record }) => record.repo === repo && record.status !== 'removed')
+		.flatMap(({ record }) => record.downloads ?? []).filter(row => row.auto_update);
 	try {
 		const { data: metadata } = await request(repo);
+		const rules = rows.map(row => packageRule(repo, row.url));
 		const latest = await request(`${repo}/releases/latest`, true);
-		const releases = await request(`${repo}/releases?per_page=${releaseLimit}`, true);
+		const releases = await request(`${repo}/releases?per_page=${rules.some(rule => rule?.tag) ? 100 : releaseLimit}`, true);
 		const readme = await request(`${repo}/readme`, true);
 		const contributors = await request(`${repo}/contributors?anon=true&per_page=1`, true);
 		const commits = await request(`${repo}/commits?per_page=1`, true);
+		let directory;
+		const sha = commits?.data[0]?.sha;
+		if (rules.some(rule => rule?.raw) && metadata.default_branch === 'main' && /^[a-f0-9]{40}$/.test(sha)) {
+			const result = await request(`${repo}/contents/downloads?ref=${sha}`, true);
+			if (Array.isArray(result?.data)) directory = { sha, files: result.data };
+		}
 		const lastPage = contributors?.headers.get('link')?.match(/[?&]page=(\d+)[^>]*>; rel="last"/);
 		const release = latest?.data;
 		if (readme) {
@@ -118,6 +128,7 @@ for (const repo of repos) {
 				return { tag: item.tag_name, name: item.name, prerelease: item.prerelease, published_at: item.published_at, html_url: item.html_url,
 					body: body.slice(0, end > limit / 2 ? end : limit), truncated: body.length > limit };
 			}),
+			...(rows.length ? { packages: resolvePackages(repo, rows, previous[repo]?.packages, releases?.data ?? [], directory) } : {}),
 			archived: metadata.archived
 		};
 		if (fullName.toLowerCase() !== repo.toLowerCase()) {

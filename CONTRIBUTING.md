@@ -88,6 +88,24 @@ youtube_watch:
 
 3. Put optional media beside the YAML, credit its upstream source in `data/media-sources.json`, then run `npm test` and `npm run build` before opening a pull request.
 
+### Automatic MPC ZIP downloads
+
+Keep a working URL for the first build. Opt in per button:
+
+```yaml
+downloads:
+  - label: Echo — MPC ZIP
+    auto_update: true
+    url: https://github.com/owner/suite/releases/download/Echo-v1.2.3/Echo-1.2.3-mpc.zip
+```
+
+The entry's `repo` must match. Only stable numeric `X.Y.Z` versions change. The tag and filename
+prefixes stay exact. Enrichment checks the highest matching stable tag among the latest 100 releases
+for a nonempty uploaded asset. Alternatively use `https://raw.githubusercontent.com/owner/suite/main/downloads/echo-1.2.3-mpc.zip`
+for files committed to `downloads/` on the default `main` branch. Those links are pinned to the checked commit.
+Missing, ambiguous or older packages retain the last selection and emit an Actions warning. This checks
+GitHub metadata, not ZIP contents or device compatibility. Omit `auto_update` for a fixed URL.
+
 ## Add images
 
 | Entry-relative path | Purpose |
