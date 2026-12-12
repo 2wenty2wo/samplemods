@@ -577,3 +577,9 @@ globalThis.fetch = async (url, options = {}) => {
 console.log(
 	'Star-list checks passed: comparison, draft generation, PR idempotency, failed validation, permissions and cleanup, CLI dry-run.'
 );
+
+// readBody: responses with no stream (test doubles, some fetch shims) fall back to text() and keep the cap.
+const { readBody } = await import('./check-star-list.js');
+const textOnly = (text) => ({ headers: new Headers(), body: null, text: async () => text });
+assert.equal(await readBody(textOnly('héllo'), 10), 'héllo');
+await assert.rejects(readBody(textOnly('éééééé'), 10), /Body over 10 bytes/, 'cap counts bytes, not characters');
