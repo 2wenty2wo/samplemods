@@ -216,10 +216,10 @@
     "database_id": 1447460297,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-12T14:46:38Z",
+    "pushed_at": "2026-12-12T15:50:22Z",
     "last_commit_at": "2026-12-12T14:46:09Z",
     "contributors": 3,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "GPL-3.0",
     "description": "FM-STEP is a synth and sampler groovebox that runs on the MPC Sample from the SD card: eight synth tracks on instruments modelled on classic hardware, eight sample tracks, a step sequencer with a piano roll and song mode, live performance effects, and one shared room every track plays in. Nothing is flashed; the stock MPC is one exit away.",
     "default_branch": "main",
@@ -332,8 +332,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-12T06:44:47Z",
-    "last_commit_at": "2026-12-12T06:44:32Z",
+    "pushed_at": "2026-12-12T16:10:14Z",
+    "last_commit_at": "2026-12-12T16:09:57Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -395,7 +395,7 @@
   "GreasyCratez/Backspinz": {
     "full_name": "GreasyCratez/Backspinz",
     "database_id": 1491407915,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-10T14:21:43Z",
     "last_commit_at": "2026-12-10T14:21:29Z",
@@ -420,12 +420,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "backspinz": {
+        "latest": {
+          "fingerprint": "sha256:65f2111950343d8763b85bf7407aad567c54740be7d74712228729ffe01e3cbd",
+          "controls": {
+            "name": "Backspinz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Balance",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Feedback",
+              "Offset",
+              "Filter"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Bathhouse": {
     "full_name": "GreasyCratez/Bathhouse",
     "database_id": 1485002112,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:02Z",
     "last_commit_at": "2026-12-07T15:05:16Z",
@@ -459,12 +485,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "bathhouse": {
+        "latest": {
+          "fingerprint": "sha256:89df8e3da5e623292fbdbf09d807f34080f205f10b1fcaaff0609f0ef11eadf9",
+          "controls": {
+            "name": "Bathhouse",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "Regen",
+              "Int 1"
+            ],
+            "shiftKnobs": [
+              "LPF",
+              "Glide",
+              "Int 2"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/BipolarFeedback": {
     "full_name": "GreasyCratez/BipolarFeedback",
     "database_id": 1490478233,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:04Z",
     "last_commit_at": "2026-12-10T16:43:59Z",
@@ -498,12 +550,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "bipolarfeedback": {
+        "latest": {
+          "fingerprint": "sha256:812c14498f822d11ada9b10a5ef991a2d7b7aba0e0b8fab6aefb97696064802c",
+          "controls": {
+            "name": "Bipolar Feedback",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Feed",
+              "Amt 1",
+              "Wet"
+            ],
+            "shiftKnobs": [
+              "Dry",
+              "Feed +/-",
+              "Wet +/-"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Bitbratz": {
     "full_name": "GreasyCratez/Bitbratz",
     "database_id": 1490473780,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:06Z",
     "last_commit_at": "2026-12-10T16:44:02Z",
@@ -537,12 +615,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "bitbratz": {
+        "latest": {
+          "fingerprint": "sha256:6382ef1686661c1806282a0cdcb2e6b236f3339c2049c4489d28ede0cd778a48",
+          "controls": {
+            "name": "Bitbratz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "SmpRate",
+              "Bits",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Filter",
+              "Stutter",
+              "Seq"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Bugz": {
     "full_name": "GreasyCratez/Bugz",
     "database_id": 1491427838,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T14:37:57Z",
     "last_commit_at": "2026-12-10T14:37:42Z",
@@ -567,12 +671,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "bugz": {
+        "latest": {
+          "fingerprint": "sha256:06efc2e875156a1fafa60e57cee18c80d6dc63830568657dabdd5886663e54d5",
+          "controls": {
+            "name": "Bugz",
+            "version": "0.1.4",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mode",
+              "B",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "X",
+              "Y",
+              "Samp"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Choruz": {
     "full_name": "GreasyCratez/Choruz",
     "database_id": 1491874883,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T21:37:42Z",
     "last_commit_at": "2026-12-10T21:37:28Z",
@@ -597,12 +727,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "choruz": {
+        "latest": {
+          "fingerprint": "sha256:c1ec1bd8d4626ed5d72bd20882b195725d232fe4476220f7c86779ccab5f2de4",
+          "controls": {
+            "name": "Choruz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Depth",
+              "Rate",
+              "Level"
+            ],
+            "shiftKnobs": [
+              "Feedback",
+              "Dynamics",
+              "Algo"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Corruptz": {
     "full_name": "GreasyCratez/Corruptz",
     "database_id": 1491375000,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T13:54:49Z",
     "last_commit_at": "2026-12-10T13:54:36Z",
@@ -627,12 +783,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "corruptz": {
+        "latest": {
+          "fingerprint": "sha256:16ffffd52711c18f551c04a2cf9c0003b6ffce83d946b212704a83d002f2d7b4",
+          "controls": {
+            "name": "Corruptz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Harmony",
+              "Rate",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Sub",
+              "Sub Lvl",
+              "Mode"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/DeadStarz": {
     "full_name": "GreasyCratez/DeadStarz",
     "database_id": 1490469319,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:09Z",
     "last_commit_at": "2026-12-10T16:44:04Z",
@@ -666,12 +848,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "deadstarz": {
+        "latest": {
+          "fingerprint": "sha256:2ccf26fb9a7379daf2ab29ce1aaa96b8d4b5cf19baef66247bb0c978af3f05d3",
+          "controls": {
+            "name": "Dead Starz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Decay",
+              "Filter",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Pitch 1",
+              "Pitch 2",
+              "Crush"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/DownBad": {
     "full_name": "GreasyCratez/DownBad",
     "database_id": 1484982387,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:11Z",
     "last_commit_at": "2026-12-10T16:44:07Z",
@@ -705,12 +913,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "downbad": {
+        "latest": {
+          "fingerprint": "sha256:59336d11295f0c948913c9cb8dd6421f302b08050264735764c015f00cf13463",
+          "controls": {
+            "name": "DownBad",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Modify",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Clock",
+              "Glue",
+              "Mode"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/DualBank": {
     "full_name": "GreasyCratez/DualBank",
     "database_id": 1484993054,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:07:01Z",
     "last_commit_at": "2026-12-07T15:05:35Z",
@@ -758,7 +992,7 @@
   "GreasyCratez/FoundAndLost": {
     "full_name": "GreasyCratez/FoundAndLost",
     "database_id": 1484997472,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:13Z",
     "last_commit_at": "2026-12-07T15:05:20Z",
@@ -801,12 +1035,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "foundandlost": {
+        "latest": {
+          "fingerprint": "sha256:4224b0e78dd9bf39d3d64e00aa194d422721abbe7680ba6bf5912cb9510a6c99",
+          "controls": {
+            "name": "Found & Lost",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "L Modify",
+              "R Modify"
+            ],
+            "shiftKnobs": [
+              "L Time",
+              "Blend",
+              "R Time"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/GenLoss": {
     "full_name": "GreasyCratez/GenLoss",
     "database_id": 1485030325,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-08T02:04:44Z",
     "last_commit_at": "2026-12-08T02:04:41Z",
@@ -840,12 +1100,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "genloss": {
+        "latest": {
+          "fingerprint": "sha256:62c963aa9923bfa5bcced9072763f46ac1d878a0c859455300bf7e60918f4ec4",
+          "controls": {
+            "name": "GenLoss",
+            "version": "0.3.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Wow",
+              "Saturate",
+              "Volume"
+            ],
+            "shiftKnobs": [
+              "Flutter",
+              "Failure",
+              "Model"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Ghostz": {
     "full_name": "GreasyCratez/Ghostz",
     "database_id": 1491381301,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T14:00:05Z",
     "last_commit_at": "2026-12-10T13:59:52Z",
@@ -870,12 +1156,38 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "ghostz": {
+        "latest": {
+          "fingerprint": "sha256:2ba4929c9282c84d946e3021bea6b3423ca4d51914c0568c38f86e28900df364",
+          "controls": {
+            "name": "Ghostz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Zero",
+              "Rate",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Regen",
+              "Width",
+              "Shift"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Goldz": {
     "full_name": "GreasyCratez/Goldz",
     "database_id": 1491879117,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T21:42:47Z",
     "last_commit_at": "2026-12-10T21:37:52Z",
@@ -900,12 +1212,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "goldz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Grudgez": {
     "full_name": "GreasyCratez/Grudgez",
     "database_id": 1491401158,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T14:16:17Z",
     "last_commit_at": "2026-12-10T14:16:05Z",
@@ -930,12 +1249,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "grudgez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/HarmonicFet": {
     "full_name": "GreasyCratez/HarmonicFet",
     "database_id": 1488753461,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-08T17:21:46Z",
     "last_commit_at": "2026-12-08T17:21:42Z",
@@ -960,12 +1286,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "harmonicfet": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/HiddenMessagez": {
     "full_name": "GreasyCratez/HiddenMessagez",
     "database_id": 1486493837,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T05:53:20Z",
     "last_commit_at": "2026-12-07T05:52:39Z",
@@ -990,12 +1323,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "hiddenmessagez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Hybridz": {
     "full_name": "GreasyCratez/Hybridz",
     "database_id": 1491887681,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T21:52:59Z",
     "last_commit_at": "2026-12-10T21:48:03Z",
@@ -1025,7 +1365,7 @@
   "GreasyCratez/Knockz": {
     "full_name": "GreasyCratez/Knockz",
     "database_id": 1491387988,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T14:05:30Z",
     "last_commit_at": "2026-12-10T14:05:17Z",
@@ -1050,12 +1390,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "knockz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Linez": {
     "full_name": "GreasyCratez/Linez",
     "database_id": 1491595930,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:56:39Z",
     "last_commit_at": "2026-12-10T16:56:15Z",
@@ -1080,12 +1427,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "linez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Loopsy": {
     "full_name": "GreasyCratez/Loopsy",
     "database_id": 1484951742,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-07T05:53:24Z",
     "last_commit_at": "2026-12-07T05:52:40Z",
@@ -1110,17 +1464,24 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "loopsy": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/LostHabits": {
     "full_name": "GreasyCratez/LostHabits",
     "database_id": 1491414549,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-12T06:40:25Z",
-    "last_commit_at": "2026-12-12T06:30:19Z",
+    "pushed_at": "2026-12-12T16:35:20Z",
+    "last_commit_at": "2026-12-12T16:35:17Z",
     "contributors": 1,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": "MIT",
     "description": "Echo that forgets as it plays, with wandering playback heads and a dark twisted side.",
     "default_branch": "main",
@@ -1149,12 +1510,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "losthabits": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/MoodRing": {
     "full_name": "GreasyCratez/MoodRing",
     "database_id": 1474854725,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-08T15:57:13Z",
     "last_commit_at": "2026-12-08T15:57:00Z",
@@ -1197,12 +1565,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "moodring": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Moonwalkz": {
     "full_name": "GreasyCratez/Moonwalkz",
     "database_id": 1490496254,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:13Z",
     "last_commit_at": "2026-12-10T16:44:09Z",
@@ -1236,12 +1611,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "moonwalkz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/MurmurFX": {
     "full_name": "GreasyCratez/MurmurFX",
     "database_id": 1484953288,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:07:37Z",
     "last_commit_at": "2026-12-07T15:05:48Z",
@@ -1284,12 +1666,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "murmurfx": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Netherworld": {
     "full_name": "GreasyCratez/Netherworld",
     "database_id": 1484950425,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:18Z",
     "last_commit_at": "2026-12-07T15:05:21Z",
@@ -1323,12 +1712,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "netherworld": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/NightTerrorz": {
     "full_name": "GreasyCratez/NightTerrorz",
     "database_id": 1486477708,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T05:53:34Z",
     "last_commit_at": "2026-12-07T05:52:42Z",
@@ -1353,12 +1749,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "nightterrorz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Numbat": {
     "full_name": "GreasyCratez/Numbat",
     "database_id": 1491394632,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T14:10:55Z",
     "last_commit_at": "2026-12-10T14:10:41Z",
@@ -1383,12 +1786,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "numbat": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/OldHabits": {
     "full_name": "GreasyCratez/OldHabits",
     "database_id": 1484988802,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:56Z",
     "last_commit_at": "2026-12-07T15:05:34Z",
@@ -1422,12 +1832,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "oldhabits": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Overtimez": {
     "full_name": "GreasyCratez/Overtimez",
     "database_id": 1491434760,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T14:43:36Z",
     "last_commit_at": "2026-12-10T14:43:23Z",
@@ -1452,12 +1869,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "overtimez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Puddlez": {
     "full_name": "GreasyCratez/Puddlez",
     "database_id": 1488763827,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:16Z",
     "last_commit_at": "2026-12-10T16:44:12Z",
@@ -1491,12 +1915,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "puddlez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/QuadBank": {
     "full_name": "GreasyCratez/QuadBank",
     "database_id": 1484952300,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:45Z",
     "last_commit_at": "2026-12-07T15:05:30Z",
@@ -1535,7 +1966,7 @@
   "GreasyCratez/QuadDreamz": {
     "full_name": "GreasyCratez/QuadDreamz",
     "database_id": 1491586583,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:49:00Z",
     "last_commit_at": "2026-12-10T16:48:39Z",
@@ -1560,12 +1991,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "quaddreamz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/RainDropletz": {
     "full_name": "GreasyCratez/RainDropletz",
     "database_id": 1484986701,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:35Z",
     "last_commit_at": "2026-12-07T15:05:27Z",
@@ -1599,12 +2037,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "raindropletz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Relapse": {
     "full_name": "GreasyCratez/Relapse",
     "database_id": 1484950872,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:40Z",
     "last_commit_at": "2026-12-07T15:05:28Z",
@@ -1638,12 +2083,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "relapse": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Riftz": {
     "full_name": "GreasyCratez/Riftz",
     "database_id": 1486485922,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T15:07:32Z",
     "last_commit_at": "2026-12-07T15:05:46Z",
@@ -1677,12 +2129,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "riftz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/RodentDrive": {
     "full_name": "GreasyCratez/RodentDrive",
     "database_id": 1484951297,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-07T15:07:06Z",
     "last_commit_at": "2026-12-07T15:05:37Z",
@@ -1725,12 +2184,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "rodentdrive": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Scrubz": {
     "full_name": "GreasyCratez/Scrubz",
     "database_id": 1491892032,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T21:58:03Z",
     "last_commit_at": "2026-12-10T21:53:10Z",
@@ -1755,12 +2221,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "scrubz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Shadowz": {
     "full_name": "GreasyCratez/Shadowz",
     "database_id": 1490464654,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:18Z",
     "last_commit_at": "2026-12-10T16:44:14Z",
@@ -1794,12 +2267,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "shadowz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Skullcrushz": {
     "full_name": "GreasyCratez/Skullcrushz",
     "database_id": 1486473665,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T15:07:16Z",
     "last_commit_at": "2026-12-07T15:05:41Z",
@@ -1833,12 +2313,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "skullcrushz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Slicez": {
     "full_name": "GreasyCratez/Slicez",
     "database_id": 1490491918,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:20Z",
     "last_commit_at": "2026-12-10T16:44:16Z",
@@ -1872,6 +2359,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "slicez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Springz": {
@@ -1902,12 +2396,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "springz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Squashz": {
     "full_name": "GreasyCratez/Squashz",
     "database_id": 1491883459,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T21:47:52Z",
     "last_commit_at": "2026-12-10T21:42:57Z",
@@ -1932,12 +2433,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "squashz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Squealz": {
     "full_name": "GreasyCratez/Squealz",
     "database_id": 1490482772,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:23Z",
     "last_commit_at": "2026-12-10T16:44:18Z",
@@ -1971,12 +2479,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "squealz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Stutterz": {
     "full_name": "GreasyCratez/Stutterz",
     "database_id": 1486568567,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-09T21:00:18Z",
     "last_commit_at": "2026-12-09T21:00:16Z",
@@ -2001,12 +2516,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "stutterz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Tallyz": {
     "full_name": "GreasyCratez/Tallyz",
     "database_id": 1490487345,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:25Z",
     "last_commit_at": "2026-12-10T16:44:21Z",
@@ -2040,12 +2562,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "tallyz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Tapewormz": {
     "full_name": "GreasyCratez/Tapewormz",
     "database_id": 1486489867,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T05:53:56Z",
     "last_commit_at": "2026-12-07T05:52:46Z",
@@ -2070,12 +2599,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "tapewormz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/TheLostHertz": {
     "full_name": "GreasyCratez/TheLostHertz",
     "database_id": 1484947919,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-07T15:07:11Z",
     "last_commit_at": "2026-12-07T15:05:39Z",
@@ -2109,12 +2645,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "thelosthertz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/TireFirez": {
     "full_name": "GreasyCratez/TireFirez",
     "database_id": 1486497847,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T15:07:21Z",
     "last_commit_at": "2026-12-07T15:05:43Z",
@@ -2148,12 +2691,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "tirefirez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/TouchEQ-8": {
     "full_name": "GreasyCratez/TouchEQ-8",
     "database_id": 1465846473,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-08T15:57:18Z",
     "last_commit_at": "2026-12-08T15:57:00Z",
@@ -2187,12 +2737,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "toucheq-8": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Tralalaz": {
     "full_name": "GreasyCratez/Tralalaz",
     "database_id": 1491896059,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T22:03:09Z",
     "last_commit_at": "2026-12-10T21:58:12Z",
@@ -2217,12 +2774,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "tralalaz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Triadz": {
     "full_name": "GreasyCratez/Triadz",
     "database_id": 1491483055,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T15:22:22Z",
     "last_commit_at": "2026-12-10T14:48:48Z",
@@ -2247,12 +2811,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "triadz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Twinz": {
     "full_name": "GreasyCratez/Twinz",
     "database_id": 1484949801,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:29Z",
     "last_commit_at": "2026-12-07T15:05:25Z",
@@ -2286,12 +2857,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "twinz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Vinylz": {
     "full_name": "GreasyCratez/Vinylz",
     "database_id": 1484953713,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T15:06:23Z",
     "last_commit_at": "2026-12-07T15:05:23Z",
@@ -2325,12 +2903,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "vinylz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Vulturez": {
     "full_name": "GreasyCratez/Vulturez",
     "database_id": 1491421052,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T14:32:32Z",
     "last_commit_at": "2026-12-10T14:32:19Z",
@@ -2355,12 +2940,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "vulturez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Warpz": {
     "full_name": "GreasyCratez/Warpz",
     "database_id": 1490500397,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:27Z",
     "last_commit_at": "2026-12-10T16:44:23Z",
@@ -2394,12 +2986,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "warpz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Weepz": {
     "full_name": "GreasyCratez/Weepz",
     "database_id": 1486481825,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-07T15:07:27Z",
     "last_commit_at": "2026-12-07T15:05:44Z",
@@ -2433,12 +3032,19 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "weepz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Wobblez": {
     "full_name": "GreasyCratez/Wobblez",
     "database_id": 1490371831,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-10T16:44:29Z",
     "last_commit_at": "2026-12-10T16:44:25Z",
@@ -2472,6 +3078,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "wobblez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit": {
@@ -2683,8 +3296,8 @@
     "database_id": 1457053337,
     "stars": 27,
     "forks": 5,
-    "pushed_at": "2026-12-11T14:14:57Z",
-    "last_commit_at": "2026-12-11T14:14:53Z",
+    "pushed_at": "2026-12-12T20:21:20Z",
+    "last_commit_at": "2026-12-12T20:21:16Z",
     "contributors": 1,
     "open_issues": 30,
     "license": "MIT",
@@ -2692,10 +3305,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.2A",
-      "published_at": "2026-12-11T14:04:07Z"
+      "tag": "v2.2B",
+      "published_at": "2026-12-12T20:06:53Z"
     },
     "releases": [
+      {
+        "tag": "v2.2B",
+        "name": "LA Version 2.2B",
+        "prerelease": false,
+        "published_at": "2026-12-12T20:06:53Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2B",
+        "body": "## LA Version 2.2B\n\n- **Hear files on LOAD before you load them.** In LOAD's file list (Type ALL FILES shows samples and programs together), rest on a WAV or .SND and it plays.\n- **Try an .xpm kit on the pads before loading it.** Rest on an .xpm drum kit and its first pad plays. Then play the whole kit from the pads, with PAD BANK for its other banks. Your own program is not touched until you press Load.\n- **B2 (Prev On / PrevOff)** turns the preview on or off, the same as on Sample Select. It is on at power-on. Rename is now SHIFT + B1; Delete is still SHIFT + B2.\n- Manual updated.\n",
+        "truncated": false
+      },
       {
         "tag": "v2.2",
         "name": "LA Version 2.2",
@@ -2712,15 +3334,6 @@
         "published_at": "2026-12-11T14:04:07Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2A",
         "body": "## LA Version 2.2A\n\n- **Timing Correct: ALL TRACKS.** Turn Track left of track 1 and Move Existing corrects every track of the sequence at once.\n- **Grid: notes off the grid.** − and + now stop on any note that sits between two steps, and pick its row, so you can always get onto it.\n- **Grid: Nudge.** With a note selected, SHIFT + B2 opens a Nudge window: set the ticks with the wheel, − earlier, + later, B3 Do it.\n- **Grid: 8 pads.** SHIFT + B3 switches the Grid between 16 rows and 8 taller rows, and back.\n- **Track solo on the main page.** SHIFT + B1 solos the active track.\n- **Master tempo.** MIDI Settings has a new Tempo Source setting. SEQUENCE (the default) plays each sequence at its own BPM. MASTER plays every sequence at the Master BPM, which you can change while it plays. The main page shows (MST).\n- **ASR-10 effects in CLASSIC.** All 50 ASR-10 effects are now on the CLASSIC Input/Track/Pad effects and on Insert Effects (category ASR-10). Their controls show three at a time, and SHIFT + B2/B3 turns the page.\n- Manual updated.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v2.1C",
-        "name": "LA Version 2.1C",
-        "prerelease": false,
-        "published_at": "2026-12-09T04:14:17Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.1C",
-        "body": "## LA Version 2.1C\n\n- **Track Mute: recorded mutes and solos.** While the sequencer records (REC or OVERDUB), TRACK MUTE, TRACK SOLO, PAD MUTE and PAD SOLO presses on the Track Mute page (`<All Off>` and SHIFT + MUTE there too) go into the sequence on the Timing Correct grid and play back every pass. The first press of a mute or solo also records what it was at the start of the sequence, so each loop starts the way the take did. Only the Track Mute page records them; the Track Mixer and main page do not. Erasing a track clears them.\n- Help and manual updated.\n- **Main page: Now is a field.** Put the cursor on Now: stopped, the wheel moves it a beat (a tick turned fine), − and + a bar. PLAY still starts at the beginning; SHIFT + PLAY starts at Now, so with SEQ REC armed it records from anywhere in the sequence. A count-in drops in at Now.\n",
         "truncated": false
       }
     ],
@@ -3123,31 +3736,31 @@
     ],
     "archived": false
   },
-  "ZootedandRebooted/GRIDZILLA": {
-    "full_name": "ZootedandRebooted/GRIDZILLA",
-    "database_id": 1456880758,
+  "ZootedandRebooted/GRIDZILLA-1.4": {
+    "full_name": "ZootedandRebooted/GRIDZILLA-1.4",
+    "database_id": 1474080809,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-12T05:02:54Z",
-    "last_commit_at": "2026-12-12T05:02:53Z",
+    "pushed_at": "2026-12-12T05:02:58Z",
+    "last_commit_at": "2026-12-12T05:02:57Z",
     "contributors": 1,
-    "open_issues": 1,
-    "license": null,
+    "open_issues": 0,
+    "license": "Apache-2.0",
     "description": "Standalone beatmaking workstation for Akai MPC Sample: up to 128 pad tracks, advanced step editing, live looping, per-pad FX and Flex Beat automation.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "GRIDZILLA",
-      "published_at": "2026-11-13T17:13:41Z"
+      "tag": "v1.4.0",
+      "published_at": "2026-11-27T06:56:53Z"
     },
     "releases": [
       {
-        "tag": "GRIDZILLA",
-        "name": "GRIDZILLA — Firmware 1.3 (build 1.2.9)",
+        "tag": "v1.4.0",
+        "name": "GRIDZILLA 1.4 — Automatic Startup",
         "prerelease": false,
-        "published_at": "2026-11-13T17:13:41Z",
-        "html_url": "https://github.com/ZootedandRebooted/GRIDZILLA/releases/tag/GRIDZILLA",
-        "body": "## For MPC Sample firmware 1.3 only\r\n\r\nThis page contains **GRIDZILLA 1.2.9 for firmware 1.3**. Download **GRIDZILLA.zip** from the assets below.\r\n\r\nUsing firmware 1.4? Open the separate **[GRIDZILLA-1.4 repository](https://github.com/ZootedandRebooted/GRIDZILLA-1.4)**.\r\n\r\n## GRIDZILLA 1.2.9 — Stability Update\r\n\r\nGRIDZILLA adds instruments, MIDI editing, song arrangement, mixing and FX automation to the MPC Sample. It runs from the SD card without flashing Akai firmware.\r\n\r\nThis update adds a clean Master for new songs and brings the Henry Skillz FX collection, selected-pad Melodic editing, sequence looping in Grid and Melodic, a synchronized Loop light, and safer Mixer editing during project loading. The current release passed its hardware qualification, audio checks and normal reboot test on the MPC Sample.\r\n\r\n### Updated Mixer and FX\r\n\r\nOpen the Mixer with **SHIFT + Pad 5**. Select a pad or **MASTER**, open **Inserts**, and choose an empty slot.\r\n\r\n**Nine Henry Skillz effects are included:**\r\n\r\n- Heat\r\n- Pump\r\n- Bus Compressor\r\n- Channel Strip\r\n- Para EQ\r\n- Tube Strip\r\n- Bass Focus\r\n- Crush\r\n- Saturator\r\n\r\nHenry's effects are available on pad and Master inserts. **Flex Beat** is available on pad insert slots; Master inserts use the nine Henry effects. Open an occupied slot to edit it, and use **Next Page** for additional controls while playback continues.\r\n\r\n**New empty songs now start with four clear Master insert slots.** Native PAD FX stays available independently of those user slots. Empty slots stay empty after save/reload, and effects already saved in existing projects are preserved. The Flex editor also clears stale Master-effect references during project changes.\r\n\r\nThe Mixer provides four insert slots, colored meters, pad and Master faders, and SHIFT controls for mute and solo. Faders range from silence to +12 dB, with 0 dB at unity. Existing saved levels are retained.\r\n\r\nHenry Skillz's DSP is credited in the included **HENRY-FX-NOTICE.txt**, with its MIT license.\r\n\r\n### Loop the sequence you are editing\r\n\r\n- Open Grid with **SHIFT + SEQ**, then press **LOOP** to enable or disable looping for that sequence.\r\n- The same control works in **Melodic** mode.\r\n- With Loop enabled, **STOP → PLAY** restarts the sequence you are editing at its loop start.\r\n- **SHIFT + PLAY** retains the native resume behavior, and saved sequence loop boundaries are preserved.\r\n- The **Loop button lights up when looping is enabled** and stays synchronized across modes, including Grid, Melodic, Song, Mixer and Sample.\r\n- The Arranger keeps its own song/cycle loop range.\r\n\r\n### Melodic editing and transpose\r\n\r\nMelodic mode now shows **only the selected pad's notes**, including their per-note tuning. The pad label identifies what you are editing. Switching pads changes the displayed notes; an empty pad shows an empty view.\r\n\r\nChord selection and transposition apply only to that pad, even when other pads have notes at the same pitch or time. Return to **Grid** to see the complete pattern. Single-note and chord transpose, copy, Undo/Redo, and native save/reload were checked on hardware.\r\n\r\n### Instruments, arrangement and automation\r\n\r\n- **16 LEVELS** opens the instrument library and chord mode. Play single notes or one-pad chords from triads through 13ths.\r\n- Edit recorded notes in Melodic and change an existing instrument while the Song plays.\r\n- **SNAP** aligns newly recorded note starts to the selected grid; **SNAP OFF** preserves performed timing. Existing notes stay in place.\r\n- Use Grid and Melodic Tools, **ADD SEQUENCE**, and sequence-position controls to build and edit your arrangement.\r\n- Use **TOUCH, LATCH or WRITE** to record FX changes and **READ** to play them back. Flex Beat supports MIX automation and individual ON/OFF points on the grid.\r\n- The stopped-state “STOP” text has been removed from the Arranger bar.\r\n\r\n### Stability and hardware verification\r\n\r\nMixer insert, removal, Undo and Redo actions are temporarily unavailable while a project loads, then return when loading finishes. This addresses the identified Mixer load-readiness issue.\r\n\r\nRelease qualification covers:\r\n\r\n- Grid and Melodic Loop on/off, repeated loop playback, Stop/Play restart and cross-mode Loop-light checks.\r\n- Song-to-Grid handoff, repeated sequence occurrences, saved loop bounds and eight reload cycles.\r\n- Selected-pad display, pad switching, chord and single-note transpose, copy, Undo/Redo, and save/reload checks.\r\n- Audio timing and pitch checks.\r\n- Empty Master creation and save/reload, native PAD FX state and playback, and exact preservation of saved Master effects.\r\n- Flex Beat controls, bypass, audio playback, save/reload, removal and Undo/Redo, including use alongside custom Master inserts.\r\n- Ten Henry FX editor cycles, including all 41 Para EQ pages during playback, plus removal and Undo/Redo.\r\n- Normal startup and reboot, with the test device's existing project and musical events preserved.\r\n\r\nThe Loop, Melodic, controls and Arranger modules retain their previously qualified binaries. The new Master and Mixer changes passed the additional checks above.\r\n\r\n**No captured faults occurred in the successful release qualification runs.** Qualification covered the workflows listed above on the tested MPC Sample.\r\n\r\n### Firmware 1.3 download and installation\r\n\r\nDownload **[GRIDZILLA.zip](https://github.com/ZootedandRebooted/GRIDZILLA/releases/download/GRIDZILLA/GRIDZILLA.zip)** below. This is the tested 1.2.9 Stability Update for an existing supported GRIDZILLA installation on firmware 1.3.\r\n\r\nSave your project and back up your SD card before updating. Extract the complete package and follow **INSTALLATION GUIDE.txt** for installation and rollback. Keep `install.sh`, `autorun`, and `WaveGrid` together.\r\n\r\nThe illustrated **GRIDZILLA-User-Guide.pdf** and **GRIDZILLA-Video.mov** are separate release assets. Use the included installation guide for this update's current instructions.\r\n\r\nThe ZIP contains runtime files, installation scripts, documentation and license notices. **GRIDZILLA implementation source, development files, credentials and user projects are not included.**\r\n",
+        "published_at": "2026-11-27T06:56:53Z",
+        "html_url": "https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/tag/v1.4.0",
+        "body": "## GRIDZILLA: a complete beatmaking workstation on the MPC Sample\n\nKeep the pad-first feel of the MPC Sample and bring MPC Live III–style production tools to it. Build, play, arrange and mix a whole beat on the hardware, without a computer in the session.\n\nCompiled build for **Akai MPC Sample 1.4.0.8 (d87ac8c12e9)**, with the standalone automatic-startup installer included.\n\nDownload **GRIDZILLA-1.4.zip** below. Enable Developer Mode and Custom Plug-In Support, install once, and accept the initial Autorun installation prompt. The installer removes that prompt entry. Future restarts load Gridzilla automatically with the SD card inserted, without a Mac or another Yes press.\n\n- **Up to 128 pad tracks:** Arrange up to 128 pad lanes across banks A–H. These are individual pad lanes, not 128 independent drum programs.\n- **Advanced step editing and piano roll:** Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.\n- **Full-song Arranger and live looping:** Build a song from sequences, edit the timeline and loop a section live while you work.\n- **Plugin instruments and one-pad chords:** Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.\n- **Live mixing and per-pad inserts:** Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.\n- **FX and Flex Beat automation:** Record FX moves live or place individual Flex Beat on/off points where you want them in the song.\n- **Live articulation preview:** Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.\n\n[Installation and removal guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [GRIDZILLA gallery and HS plugin screenshots](https://github.com/ZootedandRebooted/GRIDZILLA-1.4#gridzilla-gallery)\n\n[New Mixer, Arranger, and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) · [Landing page](https://zootedandrebooted.github.io/GRIDZILLA/#latest-screens)\n\nThe December 11 ZIP matches the tested MPC build with live articulation preview. A freshly installed physical card boot of this specific ZIP was not rerun; see the attached verification report for what passed.\n\nThe package contains compiled application files, required runtime/install scripts, documentation and license notices. **No application source code is included.** GitHub’s automatic “Source code” links contain only the documentation/image repository.\n\nSHA-256 for GRIDZILLA-1.4.zip:\n```text\nb300a2459dbe93e155f9de682f46476bac6ae1a5d7df499d057e429e12f08180\n```\n\n### Prior package verification\n\nThe earlier startup installer passed physical install, removal and restart checks. The December 11 package passed archive, installer and clean/update directory checks. Its runtime was matched against the user-tested MPC build. See the attached verification report.\n",
         "truncated": false
       }
     ],
@@ -3219,19 +3832,39 @@
     "packages": {
       "Adept-v:*-mpc.zip": {
         "version": "1.4.1",
-        "url": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Adept-v1.4.1/Auxiox-Adept-1.4.1-mpc.zip"
+        "url": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Adept-v1.4.1/Auxiox-Adept-1.4.1-mpc.zip",
+        "fingerprint": "sha256:7f9ad82a59c0eeaf841252aed83824e6ee1facdbca4574287a69bee007a71064"
       },
       "Athanor-v:*-mpc.zip": {
         "version": "1.4.2",
-        "url": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Athanor-v1.4.2/Auxiox-Athanor-1.4.2-mpc.zip"
+        "url": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Athanor-v1.4.2/Auxiox-Athanor-1.4.2-mpc.zip",
+        "fingerprint": "sha256:95e73a3d5d03087b577dcbc05e90026b5cc3b068b84724f65b8ae62079556d3c"
       },
       "Azoth-v:*-mpc.zip": {
         "version": "1.4.1",
-        "url": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Azoth-v1.4.1/Auxiox-Azoth-1.4.1-mpc.zip"
+        "url": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Azoth-v1.4.1/Auxiox-Azoth-1.4.1-mpc.zip",
+        "fingerprint": "sha256:1f0fd789f9814282989de772d7177ee712a1cff42dcf5994237664b9465d4702"
       },
       "Calcinator-v:*-mpc.zip": {
         "version": "1.4.1",
-        "url": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Calcinator-v1.4.1/Auxiox-Calcinator-1.4.1-mpc.zip"
+        "url": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Calcinator-v1.4.1/Auxiox-Calcinator-1.4.1-mpc.zip",
+        "fingerprint": "sha256:5843471ef739f1eb7fe7ce11768e50cc803783809bf650d95d9cb78663279754"
+      }
+    },
+    "inspections": {
+      "auxiox-plugins": {
+        "Adept-v:*-mpc.zip": {
+          "attempts": 0
+        },
+        "Athanor-v:*-mpc.zip": {
+          "attempts": 0
+        },
+        "Azoth-v:*-mpc.zip": {
+          "attempts": 0
+        },
+        "Calcinator-v:*-mpc.zip": {
+          "attempts": 0
+        }
       }
     },
     "archived": false
@@ -3303,6 +3936,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "1604-drive": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "baktagurk/disco-pole": {
@@ -3333,6 +3973,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "disco-pole": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "ballantine70/multitrack": {
@@ -3380,6 +4027,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "echo84": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "bartvw/mpcrate": {
@@ -3436,6 +4090,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "tape90": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "bartvw/vinyl33": {
@@ -3443,8 +4104,8 @@
     "database_id": 1492350912,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-11T10:39:09Z",
-    "last_commit_at": "2026-12-11T10:30:19Z",
+    "pushed_at": "2026-12-12T19:24:27Z",
+    "last_commit_at": "2026-12-12T19:21:36Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3452,10 +4113,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.3.0",
-      "published_at": "2026-12-11T10:35:41Z"
+      "tag": "v1.4.0",
+      "published_at": "2026-12-12T19:26:08Z"
     },
     "releases": [
+      {
+        "tag": "v1.4.0",
+        "name": "Vinyl 33 1.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-12T19:26:08Z",
+        "html_url": "https://github.com/bartvw/vinyl33/releases/tag/v1.4.0",
+        "body": "# Vinyl 33 1.4.0\n\nA reworked **Press** compressor. Quiet passages, fades and tails are now lifted much more, and the knob behaves differently at low settings.\n\n> **This version sounds different from 1.3.0.** If you liked the 1.3.0 sound, keep using it: [Vinyl 33 1.3.0](https://github.com/bartvw/vinyl33/releases/tag/v1.3.0) stays available. Both versions use the same folder name on the card, so install only one of them at a time.\n\n## What changed\n\n- **Press curve:** the compressor now follows a separate curve at each of 21 points along the knob, blended in between, instead of three.\n  - Very quiet sound gets much more lift: about +12 dB at Press 0, up to about +36 dB at Press 100. Fades and reverb tails come up a lot more.\n  - Just above 0, loud sound is taken down a little (about 2 to 3 dB). From about 25 up, loud sound is lifted too.\n- **Timing:** the compressor now reacts more slowly to quiet sound than to loud sound, both when the level rises and when it falls.\n  - A sharp hit after silence is caught at once instead of getting the full lift.\n  - Low notes distort less than in 1.3.0.\n- **Stereo:** one gain for both channels, set from the left and right channels mixed together, so the stereo image stays put.\n- **Double stop:** after a double press on Stop, sound that resumes mid-song doesn't burst in at full lift.\n- **Lift meter:** the range now goes up to +40 dB.\n\nDust, Warp, Level, the Peak meter, the presets and the latency (about 11 ms) are unchanged.\n\n## Downloads\n\n- **Vinyl33-1.4.0-MPC.zip**: for the MPC Sample and the other standalone MPCs.\n- **Vinyl33-1.4.0-macOS-VST2.zip**: a VST2 plugin for macOS (Apple Silicon and Intel), for trying it in a desktop host.\n\n## Install on an MPC Sample\n\nNeeds firmware 1.4.0 or later.\n\n1. In **MIDI Config**, turn on **Dev Enhancements (Beta)** and **Custom Plug-In Support**.\n2. Enter **SD Card Access** mode. Copy the folder `uniqid - VST - Vinyl 33` from the zip into a folder named `VST2 Plugins` at the top of the microSD card (create it if needed). This replaces an earlier version.\n3. Eject the card on the computer, then leave SD Card Access mode. **Vinyl 33** is at the bottom of the FX Select list.\n\nOn the other standalone MPCs (MPC OS 3.10.1 or later): copy the same folder into `VST2 Plugins` on a drive, and turn on **Preferences → Enhancements (Beta) → Enable Enhancements** and **External Plugin Support**.\n\n## macOS\n\nCopy `Vinyl 33.vst` to `~/Library/Audio/Plug-Ins/VST/` and rescan plugins in a host that loads VST2 (for example Audacity or Reaper). The plugin is not notarized, so macOS may block it after downloading. If it does, run:\n\n    xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST/\"Vinyl 33.vst\"\n\n## Build details\n\nBuilt with the MPC Plugin Builder SDK 1.1 (commit c2a720c) and Zig 0.17.1.\nSHA-256 of `VST/vinyl-33-arm64.so`: `f4f10beee55b9fed01fd81397d835ebe11989e3ed36b164efd0ec2948401e925`\n\nMIT licensed. The compiled plugin includes the SDK's MIT-licensed framework; see THIRD_PARTY_NOTICES.md. Not affiliated with Akai Professional or inMusic.\n",
+        "truncated": false
+      },
       {
         "tag": "v1.3.0",
         "name": "Vinyl 33 1.3.0",
@@ -3466,6 +4136,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "vinyl33": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "billbiggah-sudo/top-10-boards-mpc": {
@@ -3759,19 +4436,39 @@
     "packages": {
       "downloads/dust-shot-*-mpc.zip": {
         "version": "1.4.0",
-        "url": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/dust-shot-1.4.0-mpc.zip"
+        "url": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/dust-shot-1.4.0-mpc.zip",
+        "fingerprint": "5f93710dd75f98fa610961e47cb45adc1a3d9541"
       },
       "downloads/xl-out-*-mpc.zip": {
         "version": "1.1.0",
-        "url": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/xl-out-1.1.0-mpc.zip"
+        "url": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/xl-out-1.1.0-mpc.zip",
+        "fingerprint": "19cf48e089136afd1e98f75da44b6060e94abaf0"
       },
       "downloads/horn-throw-*-mpc.zip": {
         "version": "1.0.0",
-        "url": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/horn-throw-1.0.0-mpc.zip"
+        "url": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/horn-throw-1.0.0-mpc.zip",
+        "fingerprint": "d07321d83e59ded268a0ad9bc8291c4fec0c7c77"
       },
       "downloads/tape-throw-*-mpc.zip": {
         "version": "1.1.0",
-        "url": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/tape-throw-1.1.0-mpc.zip"
+        "url": "https://raw.githubusercontent.com/drewphishes/mpc-plugins/a829b3ad40ca6c09bb93246892723f2f6e3a6011/downloads/tape-throw-1.1.0-mpc.zip",
+        "fingerprint": "5f5c4fe07cb64d41068eafddc91e94795c59dbab"
+      }
+    },
+    "inspections": {
+      "dberg-beats-mpc-plugins": {
+        "downloads/dust-shot-*-mpc.zip": {
+          "attempts": 0
+        },
+        "downloads/xl-out-*-mpc.zip": {
+          "attempts": 0
+        },
+        "downloads/horn-throw-*-mpc.zip": {
+          "attempts": 0
+        },
+        "downloads/tape-throw-*-mpc.zip": {
+          "attempts": 0
+        }
       }
     },
     "archived": false
@@ -4358,8 +5055,8 @@
     "database_id": 1466415567,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-07T17:33:06Z",
-    "last_commit_at": "2026-12-07T17:32:19Z",
+    "pushed_at": "2026-12-12T17:02:27Z",
+    "last_commit_at": "2026-12-12T17:01:07Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -4371,6 +5068,15 @@
       "published_at": "2026-12-05T03:55:15Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.2.1-sp16.4",
+        "name": "hdslave Machine 0.2.1-sp16.4 (SP-16)",
+        "prerelease": false,
+        "published_at": "2026-12-12T17:02:47Z",
+        "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/sp16-v0.2.1-sp16.4",
+        "body": "Machine brings 18 synth and percussion engines, 36 factory presets and an eight-slot kit to DriftOS. Tap the engine name to browse sounds, compare FM routings on the touchscreen, or drag the filter plot to adjust cutoff and resonance together.\n\n## SP-16\n\n| Download | SHA-256 |\n| --- | --- |\n| [Machine 0.2.1-sp16.4](https://github.com/hdslave/hdslave-Machine/releases/download/sp16-v0.2.1-sp16.4/Machine-0.2.1-sp16.4-SP-16.zip) | `43bc8bb5357a76408e39f41df1037aeea1871732073526fe7ca7dd93972f822e` |\n\nExtract the ZIP at the root of the USB stick. Keep a single copy of `Plugins/Machine.clap`. In DriftOS, choose **Track Type → Plugin → Select Plugin → hdslave Machine**, then **Open UI**.\n\n[Illustrated controls and volume settings](https://github.com/hdslave/hdslave-Machine/blob/sp16-v0.2.1-sp16.4/docs/control-guides/sp16/README.md) · [Checksums](https://github.com/hdslave/hdslave-Machine/releases/download/sp16-v0.2.1-sp16.4/SHA256SUMS.txt)\n\nMachine has no limiter. Leave headroom for chords and layered kit hits. The guide includes tested starting levels.\n\n### Verification\n\nThe ARM build passed all 43 SDK checks and matched 101 audio references under Cortex-A9 emulation. Testing included 60,000 mixed-size audio blocks, project recall after touch edits and both SP-16 screen interfaces. Timing, touch response and listening on physical SP-16 hardware remain unverified.\n\nMachine shares its engine with the MPC Sample edition for Melodee by Kerem Kiliç (Ellic Studio) and hdslaveOS. This release contains the SP-16 edition only.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.2.1",
         "name": "hdslave Machine 0.2.1 (MPC Sample)",
@@ -4387,15 +5093,6 @@
         "published_at": "2026-11-27T17:35:56Z",
         "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/v0.2.0",
         "body": "**hdslave Machine 0.2.0** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `432cca0`. The previous release was 0.1.7.\n\n### Changes\n\n- The plug-in now carries a drum map, so hdslaveOS (and Melodee) play its pads A01–A16 as keys 36–51 whatever the track's octave, key or scale. **−** / **+** then move the pad bank (B, C, D) instead of the octave, and the plug-in decides what each bank plays, so they can no longer shuffle or silence the pads ([hdslaveOS issue 1](https://github.com/hdslave/hdslaveOS/issues/1)). The Keys page shows the pads' names.\n- **KIT**: every key plays a slot. Pads 9–16, and the other banks, repeat slots 1–8; before, only keys 36–43 played.\n- Every other machine plays every key exactly as in 0.1.7.\n\n### Install\n\nUnzip `hdslave-Machine-MPC-Sample-v0.2.0.zip` at the root of the MPC Sample's SD card, so `hdslave Machine.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged. The [complete hdslaveOS installer](https://github.com/hdslave/hdslaveOS/releases/latest) carries this build too.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan. Sound fingerprints are unchanged except 2 of 101, KIT scenarios whose keys outside 36–43 now sound. The new pad behaviour has tests that fail on the previous release. It loaded and played in hdslaveOS's CLAP host, in software. It has not yet been run on MPC Sample hardware, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `hdslave-Machine-MPC-Sample-v0.2.0.zip`: `6a8abe7e44b79340a18962c6c321abea1b564c77145d7a7a36a9af3168d15b23`\n- `hdslave Machine.clap`: `555193fb2e2d13d5f07b55327febee978f2e66246ef5d21e72bb828c38c34d27`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Machine/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.7",
-        "name": "hdslave Machine 0.1.7 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-11-27T00:34:56Z",
-        "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/v0.1.7",
-        "body": "**hdslave Machine 0.1.7** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `96625ec`. The hdslaveOS release pack had 0.1.6.\n\n### Changes\n\n- Two hits of one key on one frame: the louder one plays.\n- A note pressed and let go within one block sounds, to the end of the 32-frame step it started in, then releases.\n- A note choked in the block it was struck stays silent instead of sounding for 3 ms.\n- On, off, on of one key on one frame plays the second note held, on the tonal machines and on KIT's VOX and PULSAR slots.\n\n### Install\n\nUnzip `hdslave-Machine-MPC-Sample-v0.1.7.zip` at the root of the MPC Sample's SD card, so `hdslave Machine.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged. The [complete hdslaveOS installer](https://github.com/hdslave/hdslaveOS/releases/latest) carries this build too.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan. All 101 sound fingerprints are unchanged. Every fix has a test that fails on the build before it. It loaded and played in hdslaveOS's CLAP host (hdslaveOS 0.8.3-hdslave.3 code), in software. It has not yet been run on MPC Sample hardware, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `hdslave-Machine-MPC-Sample-v0.1.7.zip`: `be8282b63a6dc5c9a07c5a28197b4b787412e0d2a3d25a6723ba64a3e6047a33`\n- `hdslave Machine.clap`: `977d4c943751c07cd86cf1f5dc8e65da305a9fce94810a2ce951cfc365b71766`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Machine/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
         "truncated": false
       }
     ],
@@ -4742,8 +5439,8 @@
     "database_id": 1466411311,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-12T10:24:34Z",
-    "last_commit_at": "2026-12-12T10:24:21Z",
+    "pushed_at": "2026-12-12T17:06:44Z",
+    "last_commit_at": "2026-12-12T17:06:36Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -4853,12 +5550,12 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 284,
+    "stars": 285,
     "forks": 73,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
-    "open_issues": 44,
+    "open_issues": 45,
     "license": null,
     "description": "Build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description, with an AI coding agent. You never have to read C++ if you do not want to.",
     "default_branch": "main",
@@ -5008,6 +5705,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "mpc-nam-player": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "jacob-sabella/mpc-addin-remote": {
@@ -5278,6 +5982,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "mpc-vst-tuner": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "jazzyrhythmer/mpc-sample-engine-ports": {
@@ -5422,6 +6133,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "mpc-guitar": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "jeffwebb-to/mpc-sample-doom": {
@@ -5547,6 +6265,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "mpc-plugins": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "jonmitten/marspad": {
@@ -5605,10 +6330,10 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 306,
+    "stars": 307,
     "forks": 35,
-    "pushed_at": "2026-12-12T13:21:38Z",
-    "last_commit_at": "2026-12-12T13:21:38Z",
+    "pushed_at": "2026-12-12T19:52:04Z",
+    "last_commit_at": "2026-12-12T19:52:02Z",
     "contributors": 4,
     "open_issues": 25,
     "license": "GPL-3.0",
@@ -5747,6 +6472,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "pitch-snap": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "kandl/peacock": {
@@ -5827,44 +6559,44 @@
     "database_id": 1453175677,
     "stars": 108,
     "forks": 20,
-    "pushed_at": "2026-12-12T13:29:51Z",
-    "last_commit_at": "2026-12-12T13:27:09Z",
-    "contributors": 6,
-    "open_issues": 38,
+    "pushed_at": "2026-12-12T23:26:19Z",
+    "last_commit_at": "2026-12-12T23:18:59Z",
+    "contributors": 7,
+    "open_issues": 30,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.15.0",
-      "published_at": "2026-12-12T13:30:51Z"
+      "tag": "v0.15.3",
+      "published_at": "2026-12-12T23:27:09Z"
     },
     "releases": [
       {
-        "tag": "v0.15.0",
-        "name": "Melodee 0.15.0",
+        "tag": "v0.15.3",
+        "name": "Melodee 0.15.3",
         "prerelease": false,
-        "published_at": "2026-12-12T13:30:51Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.15.0",
-        "body": "Melodee 0.15.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nPatterns are now called clips and sequences are called scenes. This release puts whole scenes into Song, and adds seven metronome sounds, Flex Beat recorded to Motion, a follow action that returns to the clip before, and eight layers on a pad. The tuner now finds the note of hummed and sung takes, and of the part of a sample a pad plays.\n\n## Update\n\n- **From 0.2.x to 0.14.2:** copy `Melodee-MPC-Sample-v0.15.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.15.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were, except that audio takes with **WARP** on **Stretch** now sound cleaner. A project with more than four layers on a pad, with Flex Beat recorded to Motion or with **FOLLOW** on **Return**, loses those parts when 0.14.2 or earlier opens and saves it.\n\n## New\n\n- **Put a whole scene into Song.** With Settings > **SEQ** > **Scenes** on, open Scenes, press a scene's pad, hold the encoder and push **INSERT INTO SONG**. Song opens with the scene in hand: a push of the encoder or **B3** (**PLACE**) places it at the cursor, on every track at once, and another push places it again. It brings its muted tracks, its name as a marker and its own tempo, and what comes after moves on to make room. On Song, hold the encoder and push **COPY PART** to copy the part at the cursor, from its marker to the next, without setting **LOOP** ([#129](https://github.com/keremimo/melodee-sample/issues/129)).\n- **Seven new metronome sounds.** Settings > **SEQ** > **Metronome** picks what the metronome and the count-in play: **Beep** (as before, the default), **Woodblock**, **Claves**, **Sticks**, **Side stick**, **Cowbell**, **Shaker** or **Pendulum**, a wind-up metronome with a bell on the bar. Each is heard once as you pick it, and the first beat of the bar stands out on all of them.\n- **Flex Beat records to Motion.** With **SEQ RECORD** on, the pads you press on Flex Beat and its mix go into the selected track's clip, on two new Motion lanes: **FLEX BEAT** and **FLEX MIX**. You can also draw, move and erase their points on Motion. Melodee 0.14.2 and earlier opens such a project without these two lanes, and saving it there removes them.\n- **Follow action Return.** A clip's **FOLLOW** can now be **Return**: after its bars or plays, the track goes back to the clip it played before, wherever that is. Set it on a drum fill and launch the fill from any clip. Fills launched one after another go back to the clip before them, and a track that was off goes silent again. Melodee 0.14.2 and earlier opens such a clip with **FOLLOW** Off ([#156](https://github.com/keremimo/melodee-sample/issues/156)).\n\n## Changed\n\n- **Patterns are now clips, and sequences are now scenes.** The pages, buttons, messages, settings and the manual use the new words: **PATTERNS** is **CLIPS**, **SEQUENCES** is **SCENES**, and **SEQ 3** is **SCENE 3**. On Song, **OWN PATTERN** is **OWN CLIP**. Nothing else about them changes, and your projects and settings open as before. The **SEQ** and **SEQ RECORD** buttons, **Double Seq** and **Half Seq** keep the names printed on the MPC.\n- **Roll writes notes only with SEQ RECORD on.** With **SEQ RECORD** off, a pad or a MIDI key on Roll now only plays its sound and moves the cursor to its row, stopped or playing, so you can play without adding notes. To write at the cursor, stop and press **SEQ RECORD** (its light flashes), then press the pads as before. A pad still picks the note that starts at the cursor. Step Edit works as before.\n- **Eight layers on a pad.** A kit pad holds up to eight samples (four before), as MPC 3's pads do. **K1** on **LAYERS** goes through all eight; the page shows four at a time. MPC 3 pads of five to eight layers now load as the pad's own layers, so you can set each layer's tune, level and velocities. Projects you have open as before. A project with more than four layers on a pad opens in 0.14.2 and earlier without layers 5 to 8, and saving it there removes them.\n- **Copied bars on Song are placed with PLACE too.** After **SHIFT** + **ERASE** on a loop range, **B3** is **PLACE** and **B1** is **CANCEL** until you put the bars down, and the header shows how many they are. With all tracks shown, the copy now brings its markers and tempo changes. A marker's name is shortened when the next marker is close.\n\n## Fixed\n\n- **An idle loop no longer blocks the mic.** A Looper loop set to a rear input kept Mic **IN USE** even when the loop was empty. A loop now holds its input only while it waits for, records or overdubs a take. If a loop does hold it, the notice names it: **L1 has Rear**. During a take from Mic, a loop on Rear does not start, and the other way round.\n- **The tuner shows the note of what you just recorded.** A take, a recalled or trimmed sample or a stem showed **No note** on **TUNE** however clear its pitch was, until another file was loaded. Hummed and sung notes are also found now when the pitch wanders, the take has pauses with room noise, or there is low rumble under it. A hummed melody still shows **No note**.\n- **The tuner reads the part of the sample the pad plays.** It read the whole file, so a pad trimmed to one sung word could show **No note** or the note of another part. It now reads from **START** to **END**, again each time you move them, and finds the note of short sung words. 16 Levels, chords and keygroup tracks play from it. A pad trimmed in an earlier version keeps its old pitch there until you move **START** or **END** or press **TUNE**.\n- **FOLLOW is kept on a clip without notes.** A one-bar clip of **Free** length with no notes lost its follow action when the project was saved and opened again ([#173](https://github.com/keremimo/melodee-sample/issues/173)).\n- **Every named scene shows its name.** A name too wide for its cell on Scenes was left out, even five letters such as `ARR-B`. It is now written in small letters (**Verse 1**), and a longer one is shortened with its last number kept (**Bri…12**). The selected scene's full name is beside the grid ([#165](https://github.com/keremimo/melodee-sample/issues/165)).\n- **Undo no longer skips changes and takes back an earlier edit instead.** An audio track's **CLIP**, **FADES** and **WARP** cards, a clip's length (to and from **Free** too) and its **Q** are now undo steps, one per turn of a knob. So are the clip length set with Loop on the Move and a note written with A on Roll. On Roll, moving marked notes an octave with **−** / **+** no longer leaves an extra step that undoes nothing ([#172](https://github.com/keremimo/melodee-sample/issues/172)).\n- **Stretched audio tracks sound as clean as stretched pads.** A take with **WARP** on **Stretch** smeared, doubled or moved its drum hits, made chords rough, and faded in the first 30 ms of every pass. It now stretches as a kit pad's Tones does: clear hits play once, whole and on time, the first one too. At its own tempo and pitch a take plays exactly as with **WARP** off. Projects with stretched takes sound different for it; kit pads sound as before ([#174](https://github.com/keremimo/melodee-sample/issues/174)).\n- **Settings survive a crash or power cut.** Melodee's settings could be back at their defaults after the MPC rebooted by itself or lost power. Settings and projects are now on the card before a save counts as done, and the old file stays until the new one is complete ([#170](https://github.com/keremimo/melodee-sample/issues/170)).\n- **USB HOST switches once.** Pressing **Minus** / **Plus** quickly on Settings > **SYSTEM** > **USB HOST** switched the USB-C port over and over, after which an MPC was reported to reboot. The port now switches a second after your last press, at least two seconds after the switch before, and not at all when it already is what you asked for ([#170](https://github.com/keremimo/melodee-sample/issues/170)).\n",
+        "published_at": "2026-12-12T23:27:09Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.15.3",
+        "body": "Melodee 0.15.3 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nWith this release you hear an audio track's effects while you play and record, not only when the take plays back.\n\n## Update\n\n- **From 0.2.x to 0.15.2:** copy `Melodee-MPC-Sample-v0.15.3.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.15.3?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Changed\n\n- **You hear an audio track's effects while you play and record.** The live input of an audio track now plays through the track: its effects, EQ and compressor, level, pan, mute, solo and sends. Before, you heard them only when the take played back. Takes are still recorded without the track's effects. The live input is now as loud as its take, which is 3 dB louder than before.\n\nVersion 0.15.2's changes: [Melodee 0.15.2](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.2).\n",
         "truncated": false
       },
       {
-        "tag": "v0.14.2",
-        "name": "Melodee 0.14.2",
+        "tag": "v0.15.2",
+        "name": "Melodee 0.15.2",
         "prerelease": false,
-        "published_at": "2026-12-10T22:47:03Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.14.2",
-        "body": "Melodee 0.14.2 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds SELECT to Roll: mark notes one at a time, wherever they are in the pattern.\n\n## Update\n\n- **From 0.2.x to 0.14.1:** copy `Melodee-MPC-Sample-v0.14.2.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.14.2?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n\n## Changed\n\n- **SELECT on Roll: mark notes one at a time.** Tap **SHIFT** twice quickly to turn **SELECT** on (the header shows **SELECT**). The encoder and **−** / **+** then move the cursor while the marked notes stay where they are, and a push of the encoder marks or unmarks the note under the cursor, so you can mark notes that are not next to each other. Tap **SHIFT** once to leave **SELECT**; the marked notes then move, nudge, mute, copy and erase together as before. Notes you had marked stay marked when **SELECT** starts.\n\nThe changes in 0.14.1 (select a pad's notes on Roll, NUDGE on marked notes, three fixes) are in the [0.14.1 notes](https://github.com/keremimo/melodee-sample/releases/tag/v0.14.1).\n",
+        "published_at": "2026-12-12T20:59:04Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.15.2",
+        "body": "Melodee 0.15.2 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds an effect chain to the mixer's Input channel, so you can play a guitar or a microphone live through effects and plug-ins. The keys and cards on every page now show their **SHIFT** jobs, pages and lights the same way.\n\n## Update\n\n- **From 0.2.x to 0.15.1:** copy `Melodee-MPC-Sample-v0.15.2.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.15.2?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **An effect chain on the input.** Play a guitar or a microphone through up to six effects and plug-ins. On the mixer's Input channel, press **B1** again for **FX**. **RECORD** on **INPUT** sets whether takes have the effects (**WET**) or not (**DRY**).\n\n## Changed\n\n- **Record's INPUT FX is now KNOB FX.** It puts Knob FX on the input, and now also turns Knob FX on if it is off. Its light is lit only while Knob FX is heard on the input.\n- **SHIFT** + **KNOB FX** on the mixer's Input channel opens its effect chain. It opened Record before; Record is still on **SHIFT** + **SAMPLE**.\n- **Keys show their SHIFT job.** A key on **B1**–**B3** with a second job has an up arrow after its name, as the cards have. With **SHIFT** held, the arrow is filled and the key names that job ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Three SHIFT jobs now have a name.** **SHIFT** + **B2** is **ALL** on Time Correct and on Knob FX, and **SHIFT** + **B3** is **OPTIONS** on the effect chains of tracks, submixes, buses, loops and the master. They worked before but were not on the screen ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **A bar over a key means where you are.** It marks the page, view, mode or value in use. Keys that do a job, such as **SAVE**, **OPEN** and **TO PADS**, no longer have one. On the effect chains, the bar is now over **FX** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Dots show a key's pages.** The page in view has a long dot. On Scenes, Clips, Roll, Motion, MOD and MACRO, every key with more than one page has dots ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **B2 on Roll reads TRIG while the TRIG cards are shown.** On the other **SEQ** pages it reads **TRIG** when a press opens those cards. The Menu on Roll has **TRIG CARDS** and **NOTE CARDS** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Lights for on and off.** **MUTE** on Song (**UNMUTE** before), **DRAW** on Motion, **AUTOSAVE** on Project and **Aa** on the Name sheet have a light that is lit while on ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **An arrow before a name means another place.** For example **INTERNAL** and **CARD** in the browser, **EDIT** on a MIDI track and **TRACKS** with **PAD BANK** held. **REST** on Step Edit no longer has one ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **An orange frame round the cards while Knob FX has the knobs** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Cards stay bright with SHIFT held** when they have no **SHIFT** job. Before, they dimmed although the knobs worked ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n\n## Fixed\n\n- **SHIFT** + **B1** tunes a keygroup of one sample on **TUNE**, as on a kit pad. The press did nothing on a keygroup ([#127](https://github.com/keremimo/melodee-sample/issues/127)).\n- **Shimmer** no longer gets louder by itself. With a low **SIZE**, or a high **DECAY** or **SHIMMER**, it fed back until the output was at full level.\n- **Tape echo** always dies away. With **FEEDBACK** above 83 it rang for ever. Above 75, its repeats are now a little quieter.\n- `device.py install-sd` works on a card with a space in its name, such as **MPC Sample**. It stopped with \"Expected one SD card in the MPC\".\n- The cards on **USB DEVICE** say **OUT TO**, **OUT LEVEL** and **IN GAIN** again. All three said **VALUE**.\n\nVersion 0.15.1's changes: [Melodee 0.15.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.1).\n",
         "truncated": false
       },
       {
-        "tag": "v0.14.1",
-        "name": "Melodee 0.14.1",
+        "tag": "v0.15.1",
+        "name": "Melodee 0.15.1",
         "prerelease": false,
-        "published_at": "2026-12-10T21:58:32Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.14.1",
-        "body": "Melodee 0.14.1 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release makes it easier to edit a kit on Roll: select every note of a pad, or of one slice of a chopped pad, and nudge them together off the grid. It also fixes three bugs.\n\n## Update\n\n- **From 0.2.x to 0.14.0:** copy `Melodee-MPC-Sample-v0.14.1.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.14.1?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n\n## Changed\n\n- **NUDGE moves all the marked notes on Roll.** With notes marked (**SHIFT** + wheel), **SHIFT** + **K1** (**NUDGE**) moves every marked note by the same number of ticks, off the grid, on kits and on synths. Before, it moved only the note in focus. The card shows how far the note in focus sits from its grid line, or the first marked note when the focus is not marked. When a note would leave the pattern or land on a note of its row, nothing moves and the screen says **No room to move**.\n\n## New\n\n- **Select a pad's notes on Roll** (#110). Hold one or more pads, then press **SHIFT**: every note of those pads in the pattern is selected, added to notes already selected. Do it again to take them out. The selected notes then move, nudge, mute, copy and erase together, and **K1**–**K3** set them all. With a chopped pad, when the note at the cursor plays a slice, the first **SHIFT** selects that slice's notes, the second all of the pad's notes, the third none. A pad pressed on an empty place writes no note when **SHIFT** follows while it is held. **SHIFT** + pad keeps its printed jobs.\n\n## Fixed\n\n- **STEMS left out buses and submixes that only pads feed** (#163). A bus got its file only when a track's own send went into it, and a submix only when a whole track played into it. A kit pad's send to a bus and a pad's **OUTPUT** to a submix now count too, so the bus's and the submix's files are written.\n- **A cleared track kept its mute** (#161). Clearing a muted or soloed track kept the mute or solo on the empty track, with no way to turn it off, so the new sound's preview was silent. A cleared track keeps its strip and colour as before, but not its mute or solo. Undo brings them back.\n- **A removed plug-in effect came back in the saved project.** Removing a VST2 or other plug-in from a chain left its plug-in, path and state in the project file, and the next save wrote them again. A project now saves only the plug-ins a track, a chain or the Knob FX insert plays. While the project is open, undo still brings a removed effect back with its state.\n",
+        "published_at": "2026-12-12T16:06:04Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.15.1",
+        "body": "Melodee 0.15.1 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis small release plays all the velocity layers of MPC kits with linked pads, passes program changes on to the instruments of MIDI tracks, and draws the waveform as loud as Normalize makes it.\n\n## Update\n\n- **From 0.2.x to 0.15.0:** copy `Melodee-MPC-Sample-v0.15.1.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.15.1?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Fixed\n\n- **MPC kits with linked pads play all their velocity layers.** Some MPC kits (`.xpm`) spread a sound's velocity layers over linked pads, and only the first pad's layers played. A linked pad in the same bank is now the pad's **Pad Link**, and linked pads in other banks give their layers to the first pad. Kits whose layers each name a slice of one shared WAV now play that slice ([#62](https://github.com/keremimo/melodee-sample/issues/62)). Contributed by dave (@davecosec) in #175 and keremimo/ellic-core#6.\n- **MIDI tracks pass program changes on.** A program change from a controller now goes to the MIDI track's instrument, on the track's port and channel, as notes and CCs do. With **Receive program change** on **Scene**, it launches the scene instead.\n- **The waveform follows Normalize.** After **SHIFT** + **B2** on Trim the sound got louder but its waveform stayed the same size, for loaded samples and recorded takes. It is now drawn as loud as the pad plays it on Trim, Chop, Pads and Step Edit, zoomed in too, so quiet parts are easier to see. **UNDO** brings both back.\n\nVersion 0.15.0's changes: [Melodee 0.15.0](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.0).\n",
         "truncated": false
       }
     ],
@@ -6055,8 +6787,8 @@
     "database_id": 1451223895,
     "stars": 6,
     "forks": 2,
-    "pushed_at": "2026-12-11T22:20:27Z",
-    "last_commit_at": "2026-12-11T18:18:53Z",
+    "pushed_at": "2026-12-12T20:58:05Z",
+    "last_commit_at": "2026-12-12T20:35:08Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -6152,6 +6884,13 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "triphase-chorus": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "mattaereal/awesome-mpc-sample": {
@@ -6350,11 +7089,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 242,
-    "forks": 139,
-    "pushed_at": "2026-12-12T12:36:17Z",
-    "last_commit_at": "2026-12-12T12:36:17Z",
+    "forks": 140,
+    "pushed_at": "2026-12-12T22:09:25Z",
+    "last_commit_at": "2026-12-12T22:09:25Z",
     "contributors": 116,
-    "open_issues": 18,
+    "open_issues": 22,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -6399,8 +7138,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-12T13:01:48Z",
-    "last_commit_at": "2026-12-12T13:01:45Z",
+    "pushed_at": "2026-12-12T22:55:04Z",
+    "last_commit_at": "2026-12-12T22:55:01Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -6559,8 +7298,8 @@
     "database_id": 1444685037,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-12T13:59:25Z",
-    "last_commit_at": "2026-12-12T13:59:24Z",
+    "pushed_at": "2026-12-12T16:46:01Z",
+    "last_commit_at": "2026-12-12T16:45:59Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -6654,8 +7393,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-09T22:06:18Z",
-    "last_commit_at": "2026-12-09T22:06:16Z",
+    "pushed_at": "2026-12-12T17:06:23Z",
+    "last_commit_at": "2026-12-12T17:06:21Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -6671,10 +7410,10 @@
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-11T22:42:17Z",
-    "last_commit_at": "2026-12-11T22:42:10Z",
+    "pushed_at": "2026-12-12T21:11:35Z",
+    "last_commit_at": "2026-12-12T21:11:32Z",
     "contributors": 4,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "AGPL-3.0",
     "description": null,
     "default_branch": "main",
@@ -6764,12 +7503,12 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 151,
+    "stars": 152,
     "forks": 11,
     "pushed_at": "2026-12-12T09:20:07Z",
     "last_commit_at": "2026-12-12T09:20:07Z",
     "contributors": 1,
-    "open_issues": 42,
+    "open_issues": 40,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",

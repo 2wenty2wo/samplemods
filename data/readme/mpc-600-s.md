@@ -14,16 +14,16 @@ The full video manual on YouTube (53 min, in chapters): installation, sequencing
 
 | | |
 |---|---|
-| **[⬇ OS v2.2A (MPC-600-S-OS-v2.2A.zip)](../../releases/latest/download/MPC-600-S-OS-v2.2A.zip)** | SD-card package |
+| **[⬇ OS v2.2B (MPC-600-S-OS-v2.2B.zip)](../../releases/latest/download/MPC-600-S-OS-v2.2B.zip)** | SD-card package |
 | **[⬇ Quick Start (PDF)](../../releases/latest/download/MPC-600-S-Quick-Start.pdf)** | Installation, 3 pages |
-| **[⬇ Operator's Manual v2.2A (PDF)](../../releases/latest/download/MPC-600-S-Manual-v2.2A.pdf)** | Full reference |
+| **[⬇ Operator's Manual v2.2B (PDF)](../../releases/latest/download/MPC-600-S-Manual-v2.2B.pdf)** | Full reference |
 | [⬇ Stems models (107 MB, optional)](../../releases/latest/download/MPC600S-stems.zip) | Required only by the Stems page |
 
 Links resolve to the latest release. Earlier versions: [Releases](../../releases).
 
 ## Install
 
-1. Extract **MPC-600-S-OS-v2.2A.zip**. Copy the `autorun` folder to the SD card root (FAT32 or exFAT). Do not rename or edit its files: the stock runner verifies `autorun.check` (SHA-256) before execution.
+1. Extract **MPC-600-S-OS-v2.2B.zip**. Copy the `autorun` folder to the SD card root (FAT32 or exFAT). Do not rename or edit its files: the stock runner verifies `autorun.check` (SHA-256) before execution.
 2. Power on with the card inserted. The stock OS boots; the MPC 600 S stops it and takes over the display and panel within 45 s of power-on.
 3. Stock OS: power off, remove the card. Update: replace the `autorun` folder. User data in `MPC600S/` is not touched.
 
@@ -46,7 +46,7 @@ Help for the current page: **SHIFT + SAMPLE REC**. Procedure and troubleshooting
 | Stem separation | Open-Unmix UMX-HQ on device: drums, bass, vocals, music; up to 20 s per sound |
 | Effects | V2.2 Effects page: three send effects (A, B, C on the mixer's K1–K3), 8 inserts on any track or pad, an input chain; all 50 effects of the Ensoniq ASR-10 (also on the CLASSIC pages; ES5510 programs converted to C, bit-exact with the chip, 196 factory variations) plus our own reverbs, delays, modulation, drives, amps, cabinets and EQs; no fixed effect limit, a CPU meter that warns at 75%; track mixer with EQ; master EQ and compression |
 | Storage | Save/Load to any folder on the card; one sequence on its own; WAV export of tracks, mixes and mixdowns |
-| Modern MPC kits | Drum programs (.xpm) of MPC Software 2/3, MPC Beats, MPC One / Live / X / Key, Force and their expansions: load, with chain WAVs cut into their hits and each pad's layer chosen (loudest, by number, or all mixed at their tuning, level and pan); save, as .xpm with 24-bit WAVs |
+| Modern MPC kits | Drum programs (.xpm) of MPC Software 2/3, MPC Beats, MPC One / Live / X / Key, Force and their expansions: hear a kit on the pads before loading it; load, with chain WAVs cut into their hits and each pad's layer chosen (loudest, by number, or all mixed at their tuning, level and pan); save, as .xpm with 24-bit WAVs |
 | Other machines | MIDI files (tracks chosen, onto empty tracks); MPC 1000 / 2500 / 500 sequences (.ALL, .SEQ), programs (.PGM with WAVs, start and end points) and projects (.PRJ); saving as an MPC 2500 project (.PRJ, .ALL, .PGM, WAVs) |
 | Controls | Knob Mode: CATCH, JUMP or SCALE for K1–K3 and the slider |
 | USB audio | Out: the full master mix (after Master FX, before the main volume) to a computer, 44.1 kHz stereo, through the device's USB audio gadget; follows the computer's clock |

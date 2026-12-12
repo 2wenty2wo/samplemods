@@ -3,7 +3,7 @@
 **Work in progress.** Eleven instruments and one stereo effect across four platforms.
 
 - **MPC Sample**, **macOS** and **Windows** each have ten instruments and one stereo effect.
-- **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS) runs five plug-ins — Slink, Reverie, Anvil, Cortex Filter and the SP-16 exclusive [Kerf](#kerf).
+- **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS) runs six plug-ins, including [Machine](#machine), Slink, Reverie, Anvil, Cortex Filter and the SP-16 exclusive [Kerf](#kerf).
 
 **[Downloads & control guides](#downloads--control-guides)** · [Installation & source](#installation--source) · [Donate](#donate)
 
@@ -14,7 +14,7 @@
     <th scope="col" width="33%"><a href="docs/previews/index/desktop.webp">Desktop</a></th>
   </tr>
   <tr>
-    <td colspan="3" align="center"><a href="docs/previews/index/home.webp"><img src="docs/previews/index/home.webp" width="100%" alt="MPC and desktop show the same plug-in on the left and right. The SP-16 cycles through its five home screens in the center."></a></td>
+    <td colspan="3" align="center"><a href="docs/previews/index/home.webp"><img src="docs/previews/index/home.webp" width="100%" alt="MPC and desktop show the same plug-in on the left and right. The SP-16 cycles through its six home screens in the center."></a></td>
   </tr>
 </table>
 
@@ -100,6 +100,11 @@ Switch among 18 engines, from four-operator FM and an eight-slot drum kit to plu
   <tr><td align="center"><a href="docs/previews/desktop/machine.webp"><img src="docs/previews/desktop/machine.webp" width="400" alt="Machine on macOS and Windows. Four-operator FM controls and the output scope."></a></td></tr>
 </table>
 <br clear="all">
+
+<p>
+  <strong>SP-16</strong> · Machine picker, FM routing, touch controls and the eight-slot kit mixer<br>
+  <a href="docs/previews/sp-16/machine.webp"><img src="docs/previews/sp-16/machine.webp" width="744" alt="Machine on SP-16. Select a voice, choose an FM algorithm, shape the filter and mix a kit."></a>
+</p>
 
 ### [Nexus](https://github.com/hdslave/hdslave-Nexus-Synth)
 
@@ -225,9 +230,9 @@ Select a version for the ZIP or **Guide** for labeled controls. Some guides show
 | --- | --- | --- |
 | [Slink](#slink) | [0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-MPC-Sample.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-sp16-control-map.webp) |
 | [Reverie](#reverie) | [0.6.9](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.9/Reverie-0.6.9-MPC-Sample.zip) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.9/docs/control-guides/mpc/README.md) | [0.4.4-sp16.29](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/sp16-v0.4.4-sp16.29/Reverie-0.4.4-sp16.29-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.29/docs/control-guides/sp16/README.md) |
-| [Kerf](#kerf) | — | [0.6.4](https://github.com/hdslave/kerf/releases/download/v0.6.4/hdslave-Kerf-0.6.4-SP16.zip) · [Guide](https://github.com/hdslave/kerf/blob/v0.6.4/README.md#encoders) |
+| [Kerf](#kerf) | — | [0.6.6](https://github.com/hdslave/kerf/releases/download/v0.6.6/hdslave-Kerf-0.6.6-SP16.zip) · [Guide](https://github.com/hdslave/kerf/blob/v0.6.6/README.md#encoders) |
 | [Psychic](#psychic) | [0.3.1](https://github.com/hdslave/hdslave-Psychic-Synth/releases/download/v0.3.1/hdslave-Psychic-MPC-Sample-v0.3.1.zip) · [Guide](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
-| [Machine](#machine) | [0.2.1](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.1/hdslave-Machine-MPC-Sample-v0.2.1.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/main/docs/control-guides/mpc/README.md) | — |
+| [Machine](#machine) | [0.2.1](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.1/hdslave-Machine-MPC-Sample-v0.2.1.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/main/docs/control-guides/mpc/README.md) | [0.2.1-sp16.4](https://github.com/hdslave/hdslave-Machine/releases/download/sp16-v0.2.1-sp16.4/Machine-0.2.1-sp16.4-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/sp16-v0.2.1-sp16.4/docs/control-guides/sp16/README.md) |
 | [Nexus](#nexus) | [0.1.9](https://github.com/hdslave/hdslave-Nexus-Synth/releases/download/v0.1.9/hdslave-Nexus-MPC-Sample-v0.1.9.zip) · [Guide](https://github.com/hdslave/hdslave-Nexus-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
 | [Necrono&shy;micon](#necronomicon) | [0.3.1](https://github.com/hdslave/hdslave-Necronomicon-Synth/releases/download/v0.3.1/hdslave-Necronomicon-MPC-Sample-v0.3.1.zip) · [Guide](https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
 | [Anvil](#anvil) | [0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/v0.11.5/hdslave-Anvil-MPC-Sample-v0.11.5.zip) · [Guide](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/mpc/README.md) | [0.11.5](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/v0.11.5/hdslave-Anvil-freesp16-0.11.5.zip) · [Guide](https://github.com/hdslave/hdslave-Anvil-Synth/blob/main/docs/control-guides/sp16/README.md) |
@@ -286,6 +291,6 @@ If you'd like to support the work on these plug-ins, you can donate at [ko-fi.co
 
 ## hdslave plug-in license
 
-Kerf’s code is MIT licensed. See [Kerf’s licenses and third-party notices](https://github.com/hdslave/kerf/blob/v0.6.4/release-docs/LICENSES.txt).
+Kerf’s code is MIT licensed. See [Kerf’s licenses and third-party notices](https://github.com/hdslave/kerf/blob/v0.6.6/release-docs/LICENSES.txt).
 
 The other eleven plug-ins use the [hdslave Plug-in License](LICENSE-hdslave-plugins.txt). You may use them to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses.

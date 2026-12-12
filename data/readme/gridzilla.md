@@ -10,63 +10,70 @@ Keep the pad-first feel of the MPC Sample and bring MPC Live III–style product
 > **Firmware 1.4 is ready.** The download includes the automatic-startup installer and all nine Henry Skillz effects.
 > [Open the 1.4 repository](https://github.com/ZootedandRebooted/GRIDZILLA-1.4) · [Read the 1.4 installation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md)
 
-| Firmware | Repository | Download |
+![GRIDZILLA](gridzilla-logo.png)
+
+**Gridzilla for Akai MPC Sample firmware 1.4.0.8 (d87ac8c12e9), with standalone automatic startup.**
+
+Download the compiled package from [Releases](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest). Install once, restart with the SD card inserted, and Gridzilla loads automatically—no Mac connection and no recurring Autorun confirmation.
+
+## Workstation features
+
+- **Up to 128 pad tracks:** Arrange up to 128 pad lanes across banks A–H. These are individual pad lanes, not 128 independent drum programs.
+- **Advanced step editing and piano roll:** Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.
+- **Full-song Arranger and live looping:** Build a song from sequences, edit the timeline and loop a section live while you work.
+- **Plugin instruments and one-pad chords:** Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.
+- **Live mixing and per-pad inserts:** Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.
+- **FX and Flex Beat automation:** Record FX moves live or place individual Flex Beat on/off points where you want them in the song.
+- **Live articulation preview:** Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.
+
+The download includes the standalone startup installer and removal tool. New songs start with empty master insert slots.
+
+**Installation requires one initial Autorun Yes confirmation.** That installer removes itself from the SD root after success. Later restarts need no confirmation. Enable Developer Mode and Custom Plug-In Support before installation. Read the [installation and recovery guide](INSTALLATION.md).
+
+This repository contains documentation and images. Release downloads contain compiled runtime files and the scripts needed to install and launch them. **Application source code is not included.** GitHub's automatically generated “Source code” archives contain only this documentation repository; download `GRIDZILLA-1.4.zip` for the application.
+
+## New Mixer, Arranger and Articulation Preview
+
+The December 11 public ZIP matches the tested MPC build, including live articulation preview. Screens below illustrate the controls; some labels may reflect an earlier test build.
+
+| Full-screen Arranger | Mixer |
+| --- | --- |
+| ![Full-screen Arranger with larger color-coded pad lanes](screens/arranger.png) | ![Mixer with rounded channels, level meters and centered controls](screens/mixer.png) |
+| Insert folders | Articulation Preview |
+| ![Insert picker with only FX and Articulation](screens/insert-folders.png) | ![Articulation browser with Preview above the right button](screens/articulation-preview.png) |
+
+The physical fader adjusts the selected channel. In Articulation, play the focused pad to hear the highlighted preset; click the encoder to apply, or back out to restore the original. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
+
+## Gridzilla gallery
+
+These screens show the interfaces carried forward from the firmware 1.3 release into the current public 1.4 download.
+
+| Grid | Arranger |
+| --- | --- |
+| ![Grid](grid.png) | ![Arranger](arranger.png) |
+| Mixer | Inserts |
+| ![Mixer](mixer.png) | ![Inserts](inserts.png) |
+| Melodic | Instruments |
+| ![Melodic](melodic.png) | ![Instruments](instruments.png) |
+
+## Henry Skillz plugins
+
+Open **SHIFT + PAD 5 → pad or MASTER → Inserts**. The three knobs edit the displayed controls; the middle soft button changes pages and the right button toggles bypass.
+
+These HS images come from the existing Gridzilla integration: seven MPC screen captures, plus the Saturator and Bass Focus rendered editor frames. They show the editors carried forward into 1.4.
+
+| Heat | Pump | Bus Compressor |
 | --- | --- | --- |
-| **1.4** | **[GRIDZILLA-1.4](https://github.com/ZootedandRebooted/GRIDZILLA-1.4)** | [Download for firmware 1.4](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest) |
-| **1.3** | **GRIDZILLA — this repository** | [Download for firmware 1.3](https://github.com/ZootedandRebooted/GRIDZILLA/releases/tag/GRIDZILLA) |
+| ![HS Heat](hs-heat.png) | ![HS Pump](hs-pump.png) | ![HS Bus Compressor](hs-bus-compressor.png) |
+| Channel Strip | Para EQ | Tube Strip |
+| ![HS Channel Strip](hs-channel-strip.png) | ![HS Para EQ](hs-para-eq.png) | ![HS Tube Strip](hs-tube-strip.png) |
+| Bass Focus | Crush | Saturator |
+| ![HS Bass Focus](hs-bass-focus.png) | ![HS Crush](hs-crush.png) | ![HS Saturator](hs-saturator.png) |
 
-The two builds have separate downloads and installation instructions. The firmware 1.4 build includes automatic startup.
+Henry Skillz's DSP is credited under its included MIT notice. Roboto Mono notices and license are also included in the download.
 
-[See the new Mixer, Arranger, and Articulation demo screens](https://zootedandrebooted.github.io/GRIDZILLA/#latest-screens) · [Illustrated 1.4 Mixer guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md)
+## Verification
 
-The current public 1.4 ZIP includes the December 11 tested build with live articulation preview. See the [current workstation feature list](https://github.com/ZootedandRebooted/GRIDZILLA-1.4#workstation-features). The separate firmware 1.3 package below remains unchanged.
+The 1.4 runtime passed native MPC qualification covering editing, Undo/Redo, save/reload, instruments, routing, Flex Beat, all nine Henry effects, audio checks and orderly shutdown. Standalone automatic startup was verified through full restarts, including a physical restart disconnected from the Mac. Checksums accompany the downloadable package.
 
----
-
-# GRIDZILLA for firmware 1.3
-
-Everything below describes the **firmware 1.3** build. Its application version is **1.2.9**.
-
-## Fixed in 1.2.9
-
-- Melodic mode displays recorded notes at their actual pitches immediately, without pressing Transpose.
-- Removed the stopped-state “STOP” text from the Arranger bar.
-- Includes the existing Transpose and Arranger improvements.
-
-Verified on the MPC Sample, including startup and preservation of the current session.
-
-This repository distributes the end-user installation package, documentation, and media. Gridzilla implementation source and development files are not included.
-
-## What’s included
-
-
-- **GRIDZILLA.zip** — the `autorun` and `WaveGrid` installation folders, PDF guide and video.
-- **GRIDZILLA-User-Guide.pdf** — a 23-page illustrated walkthrough covering installation, controls, recording, editing, arranging, mixing and automation.
-- **GRIDZILLA-Video.mov** — the video walkthrough.
-
-
-## Make the whole track
-
-
-- Play virtual instruments and one-pad chords, from triads through 13ths.
-- Edit notes in the pad grid or Melodic piano roll. Use recording SNAP to place new notes on the selected grid.
-- Build songs from sequences in Arranger.
-- Mix while the song plays, with pad faders, MUTE, SOLO, meters and a MASTER channel.
-- Add EQ, Saturation, Delay, Reverb, Limiter, compressor and Flex Beat inserts.
-- Record effect automation or place individual Flex Beat ON/OFF points with Undo.
-
-
-## Install
-
-
-1. Save your project and back up your SD card.
-2. Power off the MPC before removing the card.
-3. Unzip the download and follow the PDF’s first-install or update steps. Keep your existing projects and samples.
-4. Safely eject the card, put it back in the MPC and start up.
-
-
-Stem export is not included in this release.
-
-
-Built by **TechMasterFlex / The Sound Factory NJ**.
-
+The previous firmware 1.3 release remains available in the [original GRIDZILLA repository](https://github.com/ZootedandRebooted/GRIDZILLA).
