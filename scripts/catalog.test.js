@@ -404,7 +404,7 @@ try {
   - label: Manual
     url: https://example.org/manual
 `);
-	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/player': { packages: { 'FX-v:*-mpc.zip': { url: currentZip } }, default_branch: 'develop', readme_path: 'docs/README.md',
+	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/tube': { inspections: { tube: { latest: { controls: { name: 'Tube', knobs: ['Mix'] } } } } }, 'owner/player': { packages: { 'FX-v:*-mpc.zip': { url: currentZip } }, default_branch: 'develop', readme_path: 'docs/README.md',
 		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' }, releases: [{ tag: 'v1', body: '**New**<iframe>unsafe</iframe>', html_url: 'https://github.com/owner/player/releases/tag/v1' }] } }));
 	let result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);
@@ -437,6 +437,7 @@ try {
 	assert.equal(external.contributors, null);
 	assert.deepEqual(external.latest_release, { tag: '0.15.2', published_at: '2026-11-07', html_url: 'https://example.com/project', label: '0.15.2' });
 	const details = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
+	assert.deepEqual(details.tube.plugin_controls, [{ name: 'Tube', knobs: ['Mix'] }]);
 	assert.equal(details.external.release_history.length, 1, 'non-GitHub entries expose cached release history');
 	assert.equal(details.player.release_history[0].tag, 'v1', 'current releases remain available without git history');
 	const playerVideos = [

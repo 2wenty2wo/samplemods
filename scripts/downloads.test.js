@@ -6,10 +6,11 @@ const base = `https://raw.githubusercontent.com/${repo}/`;
 const sha = 'a'.repeat(40);
 const path = 'downloads/delay-*-mpc.zip';
 const rows = [{ label: 'Delay', path }];
-const file = version => ({ type: 'file', size: 42, name: `delay-${version}-mpc.zip`,
+const file = version => ({ sha: 'b'.repeat(40), type: 'file', size: 42, name: `delay-${version}-mpc.zip`,
 	download_url: `${base}${sha}/downloads/delay-${version}-mpc.zip` });
 const pick = (files, previous) => resolvePackages(repo, rows, previous, [], { files, sha }, () => {});
 const first = pick([file('1.9.0'), file('1.10.0'), file('2.0.0-beta'), file('1.0.0')]);
+assert.equal(first[path].fingerprint, 'b'.repeat(40));
 assert.equal(first[path].url, file('1.10.0').download_url);
 for (const files of [[], [file('1.0.0')], [file('2.0.0'), file('2.0.0')],
 	[{ ...file('2.0.0'), download_url: 'https://example.org/other' }], [{ ...file('2.0.0'), size: 0 }]]) {
@@ -19,9 +20,10 @@ for (const files of [[], [file('1.0.0')], [file('2.0.0'), file('2.0.0')],
 }
 assert.deepEqual(pick([]), {});
 const zip = `https://github.com/${repo}/releases/download/Fx-v1.10.0/Fx-1.10.0-mpc.zip`;
-const asset = { state: 'uploaded', size: 50, name: 'Fx-1.10.0-mpc.zip', browser_download_url: zip };
+const asset = { digest: 'sha256:test', state: 'uploaded', size: 50, name: 'Fx-1.10.0-mpc.zip', browser_download_url: zip };
 const release = { tag_name: 'Fx-v1.10.0', assets: [asset] };
 const resolve = (releases, asset_pattern = '*-mpc.zip') => resolvePackages(repo, [{ label: 'Fx', release_prefix: 'Fx-v', asset_pattern }], {}, releases, undefined, () => {})[`Fx-v:${asset_pattern}`];
+assert.equal(resolve([release]).fingerprint, asset.digest);
 const overlap = { ...asset, name: 'Fx-mpc.zip', browser_download_url: zip.replace(asset.name, 'Fx-mpc.zip') };
 assert.equal(resolve([{ ...release, assets: [overlap] }], 'Fx-*-mpc.zip'), undefined);
 assert.equal(resolve([{ ...release, assets: [overlap, asset] }], 'Fx-*-mpc.zip').url, zip);

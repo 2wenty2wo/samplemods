@@ -24,6 +24,7 @@
 	import ScreenshotGallery from '$lib/components/ScreenshotGallery.svelte';
 	import VideoGallery from '$lib/components/VideoGallery.svelte';
 	import AboutReadme from '$lib/components/AboutReadme.svelte';
+	import PluginControls from '$lib/components/PluginControls.svelte';
 	import ReleasesList from '$lib/components/ReleasesList.svelte';
 	import Comments from '$lib/components/Comments.svelte';
 	import EntryLightbox from '$lib/components/EntryLightbox.svelte';
@@ -295,6 +296,9 @@
 		<div class="wrap detail-grid">
 			<!-- DOM: main before side so Tab reaches content first; CSS grid keeps side on the right / below main on small screens -->
 			<div class="detail-main-col">
+				{#if mod.section === 'knob-fx'}
+					<PluginControls controls={mod.plugin_controls} />
+				{/if}
 				<AboutReadme
 					{mod}
 					{isLongReadme}
@@ -426,6 +430,7 @@
 			order: 3;
 		}
 
+.detail-grid :global(#controls),
 .detail-grid :global(#about) {
 			order: 4;
 		}

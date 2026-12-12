@@ -299,7 +299,9 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		? matchingVideos(watchRule, watchState[youtubeWatchKey(watchRule.channel)])
 		: [];
 	const videos = mergeVideos(manualVideos, automaticVideos, watchState);
+	const controls = Object.values(gh.inspections?.[id] ?? {}).map(item => item.controls).filter(Boolean);
 	details[id] = {
+		...(controls.length && raw.status !== 'removed' ? { plugin_controls: controls } : {}),
 		readme_html: readmeText ? renderMarkdown(readmeText, markdownOptions) : '',
 		readme_from_repo: fromRepo,
 		// The About footer links to the file actually shown, not the root README.
