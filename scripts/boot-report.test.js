@@ -60,8 +60,8 @@ function fixture({ issueBody = body(), text = source, pulls = [], branch = false
 		if (method === 'GET' && url.includes('/comments?')) return comments;
 		if (method === 'GET' && url.includes('/issues?')) {
 			assert.match(url, /state=all&labels=boot-report&creator=reporter&/);
-			if (typeof earlier === 'function') return earlier(Number(url.match(/page=(\d+)/)[1]));
-			return url.endsWith('page=1') ? [...earlier, issue] : [];
+			if (typeof earlier === 'function') return earlier(Number(url.match(/&page=(\d+)/)[1]));
+			return url.endsWith("&page=1") ? [...earlier, issue] : [];
 		}
 		if (method === 'GET' && url.includes('/pulls?')) return pulls;
 		if (method === 'GET' && url.endsWith('/git/ref/heads/auto/boot-report-10')) {
