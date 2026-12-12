@@ -46,6 +46,16 @@ globalThis.fetch = async (url, { headers }) => {
     if (url.includes('owner/z') || (url.includes('owner/a') && !process.env.EXPECT_PREFIX)) assert.match(url, /per_page=3/);
     return reply(absent ? [] : [release, { ...release, tag_name: 'v0.9', prerelease: true, body: null }]);
   }
+  if (url.includes('/contents/')) {
+    const target = new URL(url);
+    assert.equal(target.searchParams.get('ref'), 'develop', 'readme_path is read from the default branch');
+    const file = target.pathname.split('/contents/')[1];
+    assert.ok(!/[ ]/.test(file), 'readme_path segments are URL-encoded');
+    const name = decodeURIComponent(file);
+    if (name.includes('missing')) return reply({ message: 'Not Found' }, 404);
+    if (name.includes('503')) return reply({}, 503);
+    return reply({ type: 'file', encoding: 'base64', path: name, content: Buffer.from('# ' + name + '\\r\\nOverride').toString('base64') });
+  }
   if (url.endsWith('/readme')) return reply({ encoding: 'base64', path: 'docs/README.md', content: Buffer.from('# A\\r\\nREADME').toString('base64') }, absent || process.env.NO_README ? 404 : 200);
   if (url.includes('/contributors?')) return reply(absent ? [] : [{ login: 'one' }], absent ? 204 : 200, absent ? {} : { link: '<https://api.github.com/repos/owner/a/contributors?anon=true&per_page=1&page=7>; rel="last"' });
   if (url.includes('/commits?')) return reply(absent ? {} : [{ sha: 'a'.repeat(40), commit: { committer: { date: '2026-01-02T00:00:00Z' } } }], absent ? 409 : 200);
@@ -66,7 +76,7 @@ try {
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'gone'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'apps', 'z'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'external'), { recursive: true });
-	for (const file of ['downloads.js', 'enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js']) {
+	for (const file of ['downloads.js', 'enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js', 'readme-cache.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'z', 'app.yaml'), 'repo: owner/z\n');
@@ -178,7 +188,50 @@ try {
 	assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(output, 'utf8'))), ['owner/a', 'owner/gone', 'owner/z'], 'shared repo fetched once');
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME');
 	assert.ok(!fs.existsSync(path.join(fixture, 'data/readme/a-boot.md')), 'about.md entries skip README mirroring');
-	console.log('Enrichment checks passed: README/release caches, stats, auth, no-op writes, rate limits, 5xx retention, failure preservation, rename warning, shared-repo prefix fetch and about.md skip.');
+
+	// readme_path: per-entry files from one shared repo, the default left alone, and safe failures.
+	const cache = (id) => path.join(fixture, 'data', 'readme', `${id}.md`);
+	const marked = (file) => `<!-- samplemods:readme_path=${file} -->\n# ${file}\nOverride`;
+	fs.unlinkSync(path.join(fixture, 'data', 'tools', 'a-boot', 'about.md'));
+	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\nreadme_path: docs/Boot Guide.md\n');
+	fs.mkdirSync(path.join(fixture, 'data', 'apps', 'a-port'), { recursive: true });
+	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml'), 'repo: owner/a\nrelease_prefix: v\nreadme_path: ports/mpc-sample/README.md\n');
+	const perEntry = run({ EXPECT_PREFIX: '1' });
+	assert.equal(perEntry.status, 0, perEntry.stderr);
+	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME', 'entries without readme_path keep the root README');
+	assert.equal(fs.readFileSync(cache('a-boot'), 'utf8'), marked('docs/Boot Guide.md'));
+	assert.equal(fs.readFileSync(cache('a-port'), 'utf8'), marked('ports/mpc-sample/README.md'), 'two entries sharing a repo get different READMEs');
+	assert.equal(JSON.parse(fs.readFileSync(output, 'utf8'))['owner/a'].readme_path, 'docs/README.md', 'the repo snapshot still records the root README');
+
+	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml'), 'repo: owner/a\nrelease_prefix: v\nreadme_path: ports/mpc-sample/missing.md\n');
+	fs.writeFileSync(cache('a-port'), marked('ports/mpc-sample/missing.md'));
+	const keptGood = run({ EXPECT_PREFIX: '1' });
+	assert.equal(keptGood.status, 0, keptGood.stderr);
+	assert.match(keptGood.stderr, /::warning::a-port: could not fetch readme_path ports\/mpc-sample\/missing\.md from owner\/a/);
+	assert.equal(fs.readFileSync(cache('a-port'), 'utf8'), marked('ports/mpc-sample/missing.md'), 'a failed fetch keeps the last good copy of that file');
+
+	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml'), 'repo: owner/a\nrelease_prefix: v\nreadme_path: docs/missing-new.md\n');
+	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\nreadme_path: docs/x503.md\n');
+	fs.writeFileSync(cache('a-boot'), '# A\nREADME');
+	const noGood = run({ EXPECT_PREFIX: '1' });
+	assert.equal(noGood.status, 0, noGood.stderr);
+	assert.match(noGood.stderr, /::warning::a-port: could not fetch readme_path docs\/missing-new\.md/);
+	assert.match(noGood.stderr, /::warning::a-boot: could not fetch readme_path docs\/x503\.md from owner\/a \(GitHub owner\/a\/contents\/docs\/x503\.md\?ref=develop: HTTP 503/);
+	assert.ok(!fs.existsSync(cache('a-port')), 'a copy of another file is not kept: About stays empty');
+	assert.ok(!fs.existsSync(cache('a-boot')), 'the root README is never kept for a readme_path entry');
+	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME', 'override failures leave other entries alone');
+
+	// A repo whose snapshot is kept after a 5xx keeps only copies of the file each entry asks for.
+	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml'), 'repo: owner/a\nrelease_prefix: v\nreadme_path: ports/mpc-sample/README.md\n');
+	fs.writeFileSync(cache('a-port'), marked('ports/mpc-sample/README.md').replace(/\n/g, '\r\n'));
+	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\nreadme_path: docs/y.md\n');
+	fs.writeFileSync(cache('a-boot'), '# A\nREADME');
+	const retained = run({ EXPECT_PREFIX: '1', FAIL_RELEASES_502: '1' });
+	assert.equal(retained.status, 0, retained.stderr);
+	assert.ok(fs.existsSync(cache('a-port')), 'a retained repo keeps the matching override copy, CRLF checkout included');
+	assert.ok(!fs.existsSync(cache('a-boot')), 'a retained repo drops a root README cached for a readme_path entry');
+	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME', 'a retained repo keeps the root README for entries without readme_path');
+	console.log('Enrichment checks passed: README/release caches, stats, auth, no-op writes, rate limits, 5xx retention, failure preservation, rename warning, shared-repo prefix fetch, about.md skip and per-entry readme_path.');
 	const zip = 'https://github.com/owner/a/releases/download/Fx-v1.10.0/Fx-1.10.0-mpc.zip';
 	fs.writeFileSync(path.join(fixture, 'data/mods/a/mod.yaml'), `repo: owner/a
 downloads:

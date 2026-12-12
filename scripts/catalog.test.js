@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
 import { GITHUB_REPO_RE, readEntries } from './catalog.js';
+import { README_PATH_RE, cachedReadmePath, markReadme, readmeForEntry } from './readme-cache.js';
 import { deriveVersionFromTitle } from './watch.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 import {
@@ -201,7 +202,7 @@ try {
 	assert.throws(() => readEntries(dataDir), /missing mod.yaml/);
 	fs.renameSync(path.join(dataDir, 'mods/host/app.yaml'), path.join(dataDir, 'mods/host/mod.yaml'));
 	fs.mkdirSync(path.join(fixture, 'scripts'));
-	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'downloads.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'youtube.js']) {
+	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'downloads.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'youtube.js', 'readme-cache.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
@@ -496,10 +497,41 @@ try {
 	assert.equal(details.host.readme_from_repo, false);
 	assert.equal(details.external.readme_from_repo, false);
 	assert.equal(details.player.readme_from_repo, true);
+	assert.equal(details.player.readme_url, null, 'entries without readme_path keep the #readme footer link');
 	assert.match(details.player.readme_html, /blob\/develop\/docs\/guide.md/);
 	assert.doesNotMatch(details.player.readme_html, /<script|<h1/);
 	assert.match(details.player.releases[0].body_html, /<strong>New<\/strong>/);
 	assert.doesNotMatch(details.player.releases[0].body_html, /iframe|unsafe/);
+
+	// readme_path: About comes from the chosen file, links and images resolve from its folder,
+	// and a cached copy of any other file (the root README) is never shown.
+	const forkRecord = 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n';
+	write('apps/fork/app.yaml', forkRecord + 'readme_path: ports/mpc-sample/README.md\n');
+	write('readme/fork.md', '<!-- samplemods:readme_path=ports/mpc-sample/README.md -->\n# Fork on the MPC Sample\n\n[core](../core) [tool](src/main.cpp) [root](/LICENSE)\n\n![controls](../../docs/controls.svg)\n');
+	assert.equal(validate().status, 0, 'readme_path must validate');
+	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
+	let forkHtml = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).fork.readme_html;
+	assert.match(forkHtml, /Fork on the MPC Sample/);
+	assert.doesNotMatch(forkHtml, /samplemods:readme_path/, 'the cache marker never reaches the page');
+	assert.equal(JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).fork.readme_url, 'https://github.com/owner/fork/blob/main/ports/mpc-sample/README.md', 'the About footer links to the readme_path file');
+	assert.match(forkHtml, /href="https:\/\/github.com\/owner\/fork\/blob\/main\/ports\/core"/);
+	assert.match(forkHtml, /href="https:\/\/github.com\/owner\/fork\/blob\/main\/ports\/mpc-sample\/src\/main.cpp"/);
+	assert.match(forkHtml, /href="https:\/\/github.com\/owner\/fork\/blob\/main\/LICENSE"/);
+	assert.match(forkHtml, /src="https:\/\/raw.githubusercontent.com\/owner\/fork\/main\/docs\/controls.svg"/);
+	write('readme/fork.md', '# Root README for another device\n');
+	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
+	forkHtml = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).fork.readme_html;
+	assert.equal(forkHtml, '', 'a root README cached for a readme_path entry leaves About empty');
+	for (const bad of ['https://evil.test/a.md', '/abs.md', '../a.md', 'docs/../a.md', 'a//b.md', 'notes.txt']) {
+		write('apps/fork/app.yaml', forkRecord + `readme_path: "${bad}"\n`);
+		assert.match(validate().stderr, /schema validation failed/, `readme_path ${bad} must fail validation`);
+	}
+	write('mods/nopath/mod.yaml', 'name: No repo\ndescription: x\nauthor: owner\nwebsite: https://example.com\nreadme_path: README.md\n');
+	assert.match(validate().stderr, /schema validation failed/, 'readme_path needs repo');
+	fs.rmSync(path.join(dataDir, 'mods/nopath'), { recursive: true });
+	write('apps/fork/app.yaml', forkRecord);
+	fs.unlinkSync(path.join(dataDir, 'readme/fork.md'));
+	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
 	for (const catalogPath of ['src/lib/data.json', 'static/catalog.json']) {
 		const text = fs.readFileSync(path.join(fixture, catalogPath), 'utf8');
 		assert.doesNotMatch(text, /readme_html|body_html|"releases"|release_history|readme_from_repo/, 'detail content must stay out of the public catalog and homepage import');
@@ -751,3 +783,18 @@ const repoPattern = yaml.load(fs.readFileSync(new URL('../schema/mod.yaml', impo
 assert.equal(repoPattern, GITHUB_REPO_RE.source, 'schema and enrich use the same repo pattern');
 for (const ok of ['2wenty2wo/samplemods', 'a-b/c.d_e-f', 'owner/.github', 'owner/a..b']) assert.ok(GITHUB_REPO_RE.test(ok), ok);
 for (const bad of ['../orgs', 'owner/..', 'owner/.', 'a/b?x=1', 'a/b#x', 'a/b%2e', 'a/b)', 'a_b/c', 'a/b/c', ' a/b']) assert.ok(!GITHUB_REPO_RE.test(bad), bad);
+
+// readme_path: one pattern in schema and code, and a cache copy is only served for the file it came from.
+const schemaProps = yaml.load(fs.readFileSync(new URL('../schema/mod.yaml', import.meta.url), 'utf8')).properties;
+assert.equal(schemaProps.readme_path.pattern, README_PATH_RE.source, 'schema and readme-cache use the same readme_path pattern');
+for (const ok of ['README.md', 'ports/mpc-sample/README.md', 'docs/Boot Guide.md', 'GUIDE.MD', 'a/..md']) assert.ok(README_PATH_RE.test(ok), ok);
+for (const bad of ['https://x.test/a.md', 'file:a.md', '/a.md', '../a.md', 'a/../b.md', './a.md', 'a/./b.md', 'a//b.md', 'a\\b.md', '%2e%2e/a.md', 'a.md?x', 'a.txt', 'docs/']) assert.ok(!README_PATH_RE.test(bad), bad);
+const portCopy = markReadme('ports/x/README.md', '# Port\n');
+assert.equal(cachedReadmePath(portCopy), 'ports/x/README.md');
+assert.equal(readmeForEntry(portCopy, 'ports/x/README.md'), '# Port\n');
+assert.equal(readmeForEntry(portCopy, 'other/README.md'), '', 'a copy of another file is never served');
+assert.equal(readmeForEntry(portCopy, undefined), '', 'a leftover override copy is not served once readme_path is removed');
+assert.equal(readmeForEntry('# Root\n', 'ports/x/README.md'), '', 'the root README is never served for a readme_path entry');
+assert.equal(readmeForEntry('# Root\n', undefined), '# Root\n', 'entries without readme_path read the cache unchanged');
+assert.equal(readmeForEntry(null, undefined), '');
+assert.equal(readmeForEntry('<!-- samplemods:readme_path=a.md -->\r\n# Port\r\n', 'a.md'), '# Port\r\n', 'a CRLF checkout of the cache still matches its marker');

@@ -29,6 +29,9 @@ assert.equal(extractRepoField('description: repo: not this\n'), '');
 assert.equal(repoFieldChanged('repo: a/b\n', 'repo: a/c\n'), true);
 assert.equal(repoFieldChanged('repo: a/b\n', 'repo: a/b\n'), false);
 assert.equal(repoFieldChanged('', 'repo: a/b\n'), true);
+assert.equal(repoFieldChanged('repo: a/b\n', 'repo: a/b\nreadme_path: ports/x/README.md\n'), true, 'adding readme_path refreshes the README cache');
+assert.equal(repoFieldChanged('repo: a/b\nreadme_path: a.md\n', 'repo: a/b\nreadme_path: b.md\n'), true);
+assert.equal(repoFieldChanged('repo: a/b\nreadme_path: a.md\nname: X\n', 'repo: a/b\nreadme_path: a.md\nname: Y\n'), false);
 
 assert.equal(
 	shouldEnrichOnPush({
