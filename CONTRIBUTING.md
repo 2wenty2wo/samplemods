@@ -90,21 +90,20 @@ youtube_watch:
 
 ### Automatic MPC ZIP downloads
 
-Keep a working URL for the first build. Opt in per button:
+For entries with a `repo`, select a release attachment or a file in the default branch’s `downloads/` folder. Use `url` instead for a fixed button.
 
 ```yaml
 downloads:
   - label: Echo — MPC ZIP
-    auto_update: true
-    url: https://github.com/owner/suite/releases/download/Echo-v1.2.3/Echo-1.2.3-mpc.zip
+    release_prefix: Echo-v
+    asset_pattern: "*-mpc.zip"
+  - label: Delay — MPC ZIP
+    path: downloads/delay-*-mpc.zip
 ```
 
-The entry's `repo` must match. Only stable numeric `X.Y.Z` versions change. The tag and filename
-prefixes stay exact. Enrichment checks the highest matching stable tag among the latest 100 releases
-for a nonempty uploaded asset. Alternatively use `https://raw.githubusercontent.com/owner/suite/main/downloads/echo-1.2.3-mpc.zip`
-for files committed to `downloads/` on the default `main` branch. Those links are pinned to the checked commit.
-Missing, ambiguous or older packages retain the last selection and emit an Actions warning. This checks
-GitHub metadata, not ZIP contents or device compatibility. Omit `auto_update` for a fixed URL.
+Enrichment checks the highest stable `X.Y.Z` tag after the prefix among the latest 100 releases. Exactly one uploaded, nonempty MPC ZIP must match. Narrow `asset_pattern` with a literal prefix if needed. For `path`, `*` is the version and the selected URL is pinned to the checked commit.
+
+Until the first successful sync, unresolved buttons are omitted. Later failures keep the previous link and emit an Actions warning. This checks metadata, not ZIP contents or hardware compatibility.
 
 ## Add images
 

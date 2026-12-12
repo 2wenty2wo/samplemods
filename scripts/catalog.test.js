@@ -201,7 +201,7 @@ try {
 	assert.throws(() => readEntries(dataDir), /missing mod.yaml/);
 	fs.renameSync(path.join(dataDir, 'mods/host/app.yaml'), path.join(dataDir, 'mods/host/mod.yaml'));
 	fs.mkdirSync(path.join(fixture, 'scripts'));
-	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'youtube.js']) {
+	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'downloads.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'youtube.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
@@ -356,12 +356,13 @@ try {
 		}
 	}));
 	write('apps/fork/app.yaml', 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n');
-	const originalZip = 'https://github.com/owner/player/releases/download/FX-v1.0.0/FX-1.0.0-mpc.zip';
-	const currentZip = originalZip.replaceAll('1.0.0', '1.1.0');
+	const currentZip = 'https://github.com/owner/player/releases/download/FX-v1.1.0/FX-1.1.0-mpc.zip';
 	write('apps/player/app.yaml', playerBase + playerYoutubeRule + `downloads:
   - label: FX
-    url: ${originalZip}
-    auto_update: true
+    release_prefix: FX-v
+    asset_pattern: "*-mpc.zip"
+  - label: Not synced
+    path: downloads/pending-*-mpc.zip
   - label: Delay
     url: ${currentZip}
   - label: Reverb
@@ -369,7 +370,7 @@ try {
   - label: Manual
     url: https://example.org/manual
 `);
-	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/player': { packages: { [originalZip]: { url: currentZip } }, default_branch: 'develop', readme_path: 'docs/README.md',
+	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/player': { packages: { 'FX-v:*-mpc.zip': { url: currentZip } }, default_branch: 'develop', readme_path: 'docs/README.md',
 		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' }, releases: [{ tag: 'v1', body: '**New**<iframe>unsafe</iframe>', html_url: 'https://github.com/owner/player/releases/tag/v1' }] } }));
 	let result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);

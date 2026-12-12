@@ -1,4 +1,4 @@
-import { packageRule, resolvePackages } from './downloads.js';
+import { resolvePackages } from './downloads.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -84,18 +84,17 @@ for (const repo of repos) {
 	if (!GITHUB_REPO_RE.test(repo)) throw new Error(`Invalid GitHub repository: ${repo}`);
 	const releaseLimit = prefixRepos.has(repo) ? 10 : 3;
 	const rows = entries.filter(({ record }) => record.repo === repo && record.status !== 'removed')
-		.flatMap(({ record }) => record.downloads ?? []).filter(row => row.auto_update);
+		.flatMap(({ record }) => record.downloads ?? []).filter(row => !row.url);
 	try {
 		const { data: metadata } = await request(repo);
-		const rules = rows.map(row => packageRule(repo, row.url));
 		const latest = await request(`${repo}/releases/latest`, true);
-		const releases = await request(`${repo}/releases?per_page=${rules.some(rule => rule?.tag) ? 100 : releaseLimit}`, true);
+		const releases = await request(`${repo}/releases?per_page=${rows.some(row => row.release_prefix) ? 100 : releaseLimit}`, true);
 		const readme = await request(`${repo}/readme`, true);
 		const contributors = await request(`${repo}/contributors?anon=true&per_page=1`, true);
 		const commits = await request(`${repo}/commits?per_page=1`, true);
 		let directory;
 		const sha = commits?.data[0]?.sha;
-		if (rules.some(rule => rule?.raw) && metadata.default_branch === 'main' && /^[a-f0-9]{40}$/.test(sha)) {
+		if (rows.some(row => row.path) && /^[a-f0-9]{40}$/.test(sha)) {
 			const result = await request(`${repo}/contents/downloads?ref=${sha}`, true);
 			if (Array.isArray(result?.data)) directory = { sha, files: result.data };
 		}
