@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import childProcess from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
 import { inspectControls, runInspections } from './plugin-controls.js';
 import { packageKey, resolvePackages } from './downloads.js';
 const repo = 'owner/demo';
@@ -45,6 +47,45 @@ try {
 } finally {
 	globalThis.fetch = fetch;
 	process.env.PATH = PATH;
+}
+// Exercise the real ZIP reader through GitHub's release redirect, without network I/O.
+const zip = childProcess.execFileSync('python3', ['-B', '-c', `
+from test_plugin import archive
+import sys
+sys.stdout.buffer.write(archive(dict(name='Demo', version='2', file32='VST/demo.so',
+    knobs=[dict(label='Tone')], shiftKnobs=[dict(label='Gain')])))
+`], { cwd: import.meta.dirname });
+const target = 'https://release-assets.githubusercontent.com/demo.zip';
+const requests = [];
+const { spawnSync } = childProcess;
+try {
+	let location = 'https://release-assets.githubusercontent.com.example.org/demo.zip';
+	globalThis.fetch = async (url, options) => {
+		requests.push([String(url), options.redirect]);
+		return String(url) === asset.browser_download_url ? Response.redirect(location, 302) : new Response(zip);
+	};
+	const inspect = previous => inspectControls([entry], {}, release, previous, { left: 1 });
+	const rejected = await inspect();
+	assert.deepEqual(requests, [[asset.browser_download_url, 'manual']]);
+	assert.equal(rejected.demo.latest.controls, undefined);
+
+	// Even parseable output from a failed process must be discarded, not cached.
+	location = target;
+	childProcess.spawnSync = () => ({ status: 1, stdout: JSON.stringify(first.demo.latest.controls) });
+	syncBuiltinESMExports();
+	const retryable = await inspect(rejected);
+	assert.equal(retryable.demo.latest.controls, undefined);
+	childProcess.spawnSync = spawnSync;
+	syncBuiltinESMExports();
+	requests.length = 0;
+	const verified = await inspect(retryable);
+	assert.deepEqual(requests, [[asset.browser_download_url, 'manual'], [target, 'error']]);
+	assert.deepEqual(verified.demo.latest.controls, { name: 'Demo', version: '2', architectures: ['ARM32'],
+		knobs: ['Tone'], shiftKnobs: ['Gain'], changes: [] });
+} finally {
+	globalThis.fetch = fetch;
+	childProcess.spawnSync = spawnSync;
+	syncBuiltinESMExports();
 }
 // Separate repositories share one budget. Even the last failure gets another turn.
 const attempts = Array(26).fill(0);
