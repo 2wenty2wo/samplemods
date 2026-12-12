@@ -1,0 +1,24 @@
+name: dBerg Beats MPC plugins
+description: >-
+  Four Knob FX for the MPC Sample: Dust Shot adds dusty sampler colour, XL Out adds MPC-style output colour,
+  Horn Throw echoes horn stabs, and Tape Throw adds tape echo with ducking.
+  Normal / Shift controls: Dust Shot — Model, Tone, Verb / Drive, Room, Swirl;
+  XL Out — XL only, with no Shift assignments; Horn Throw and Tape Throw — Time, Feedback, Mix / Age, Wobble, Duck.
+repo: drewphishes/mpc-plugins
+author: drewphishes
+status: experimental # The README documents Sample installation but does not report a Sample hardware test.
+tags: [knob-fx, effect, sampler-colour, delay]
+install: sd-card
+firmware: 1.4.0+ # README: "MPC Sample (firmware 1.4.0 or later)"
+runs_on: [device]
+audience: [musician]
+price: free
+downloads:
+  - label: Dust Shot — MPC ZIP
+    url: https://raw.githubusercontent.com/drewphishes/mpc-plugins/main/downloads/dust-shot-1.4.0-mpc.zip
+  - label: XL Out — MPC ZIP
+    url: https://raw.githubusercontent.com/drewphishes/mpc-plugins/main/downloads/xl-out-1.1.0-mpc.zip
+  - label: Horn Throw — MPC ZIP
+    url: https://raw.githubusercontent.com/drewphishes/mpc-plugins/main/downloads/horn-throw-1.0.0-mpc.zip
+  - label: Tape Throw — MPC ZIP
+    url: https://raw.githubusercontent.com/drewphishes/mpc-plugins/main/downloads/tape-throw-1.1.0-mpc.zip

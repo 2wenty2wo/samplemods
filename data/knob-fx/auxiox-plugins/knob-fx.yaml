@@ -1,0 +1,28 @@
+name: Auxiox Plugins
+description: >-
+  Four Knob FX for the MPC Sample: Adept for EQ and mastering, Athanor for delay and reverb,
+  Azoth for drum punch, and Calcinator for vintage colour.
+  Normal / Shift controls: Adept — Low, High, Output / Mid, Drive, Ceiling;
+  Athanor — Time, Fbk, Mix / Decay, PreDly, Damp;
+  Azoth — Attack, Sustain, Mix / Att Sens, Att Dur, Sus Dur;
+  Calcinator — Amount, Crackle, Mix / Wow, Flux, Hiss.
+repo: ayhamthemayhem/auxiox-plugins
+author: ayhamthemayhem
+website: https://auxiox.com/plugins
+status: experimental # The README documents Sample installation but does not report a Sample hardware test.
+tags: [knob-fx, effect, mixing, delay, reverb]
+install: sd-card
+firmware: 1.4.0+ # README: "On an MPC Sample, every Auxiox plugin runs as a Knob FX (firmware 1.4.0 or later"
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT for the MPC source.
+downloads:
+  - label: Adept — MPC ZIP
+    url: https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Adept-v1.4.1/Auxiox-Adept-1.4.1-mpc.zip
+  - label: Athanor — MPC ZIP
+    url: https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Athanor-v1.4.2/Auxiox-Athanor-1.4.2-mpc.zip
+  - label: Azoth — MPC ZIP
+    url: https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Azoth-v1.4.1/Auxiox-Azoth-1.4.1-mpc.zip
+  - label: Calcinator — MPC ZIP
+    url: https://github.com/ayhamthemayhem/auxiox-plugins/releases/download/Calcinator-v1.4.1/Auxiox-Calcinator-1.4.1-mpc.zip

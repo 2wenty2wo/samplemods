@@ -1,0 +1,15 @@
+name: Echo 84
+description: >-
+  A tempo-synced echo with ping-pong repeats that can be filtered on each pass.
+  Runs as a Knob FX on the MPC Sample, with Time, Feedback and Send on the knobs and Low Damp,
+  Hi Damp and Mode on Shift.
+repo: bartvw/echo84
+author: bartvw
+status: experimental # The README and v1.0.0 release notes document Sample installation but no hardware test.
+tags: [knob-fx, effect, delay]
+install: sd-card
+firmware: 1.4.0+ # README: "Needs firmware 1.4.0 or later."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
