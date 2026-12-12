@@ -5,6 +5,8 @@ description: >-
 repo: juanjiant-bit/JIANT
 release_prefix: ports-V # The current MPC Sample tags; other standalones use ports-live-.
 author: juanjiant-bit
+# ports/mpc-sample/README: "It runs in place of the stock app, started from the microSD card, on [sample-base](https://github.com/keremimo/sample-base)"
+based_on: [sample-base]
 tags: [synth, drums, sampler, granular]
 install: sd-card
 firmware: 1.3.0.12 # MPC Sample preview release: "MPC Sample on firmware 1.3.0.12"
