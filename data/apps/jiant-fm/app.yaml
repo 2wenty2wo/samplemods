@@ -1,0 +1,17 @@
+name: JIANT FM
+description: >-
+  A standalone instrument with synth, drum, sample and granular engines. This MPC Sample preview
+  starts from microSD and takes over the screen; press the wheel to return to the stock app.
+repo: juanjiant-bit/JIANT
+release_prefix: ports-V # The current MPC Sample tags; other standalones use ports-live-.
+author: juanjiant-bit
+# ports/mpc-sample/README: "It runs in place of the stock app, started from the microSD card, on [sample-base](https://github.com/keremimo/sample-base)"
+based_on: [sample-base]
+tags: [synth, drums, sampler, granular]
+install: sd-card
+firmware: 1.3.0.12 # MPC Sample preview release: "MPC Sample on firmware 1.3.0.12"
+status: experimental # Preview release: "Not yet tried on an MPC Sample: testers welcome."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # GPL-3.0
