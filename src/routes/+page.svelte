@@ -16,8 +16,7 @@
 		firmwareFromParam,
 		firmwareFilterParam,
 		matchesFirmwareFilter,
-		newestFirst,
-		updatedAt
+		sortEntries
 	} from '$lib/categories.js';
 	import HomeHero from '$lib/components/HomeHero.svelte';
 	import LatestReleasesStrip from '$lib/components/LatestReleasesStrip.svelte';
@@ -156,20 +155,7 @@
 			return hay.includes(q);
 		});
 
-		list = [...list].sort((a, b) => {
-			if (sort === 'stars') {
-				return (b.stars ?? -1) - (a.stars ?? -1) || a.name.localeCompare(b.name);
-			}
-			if (sort === 'added') {
-				return newestFirst(a.added, b.added) || a.name.localeCompare(b.name);
-			}
-			if (sort === 'updated') {
-				return newestFirst(updatedAt(a), updatedAt(b)) || a.name.localeCompare(b.name);
-			}
-			return a.name.localeCompare(b.name);
-		});
-
-		return list;
+		return sortEntries(list, sort);
 	});
 
 	/** @param {Event} e @param {string | null} src */

@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { sectionLabel, initials } from '$lib/categories.js';
+	import { sectionLabel, initials, SORT_OPTIONS, sortEntries } from '$lib/categories.js';
 	import { formatCatalogDate } from '$lib/format-date.js';
 	import EntryCard from '$lib/components/EntryCard.svelte';
 	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
@@ -13,6 +13,7 @@
 	let { data } = $props();
 	const maker = $derived(data.maker);
 	let section = $state('');
+	let sort = $state('name');
 	let showAll = $state(false);
 	/** @type {Record<string, boolean>} */
 	let pixelatedUrls = $state({});
@@ -20,10 +21,16 @@
 	$effect(() => {
 		data.maker.id;
 		section = '';
+		sort = 'name';
 		showAll = false;
 	});
 
-	const projects = $derived(data.projects.filter((entry) => !section || entry.section === section));
+	const projects = $derived(
+		sortEntries(
+			data.projects.filter((entry) => !section || entry.section === section),
+			sort
+		)
+	);
 	const activity = $derived(showAll ? maker.releases : maker.releases.slice(0, 5));
 
 	/** @param {string[]} sections */
@@ -129,6 +136,16 @@
 					layout="compact"
 					ariaLabel="Filter projects by section"
 				/>
+			{/if}
+			{#if data.projects.length > 1}
+				<div class="sort-field">
+					<label class="silk-label" for="maker-sort">SORT ORDER</label>
+					<select id="maker-sort" class="hw-select sort-select" bind:value={sort}>
+						{#each SORT_OPTIONS as option (option.value)}
+							<option value={option.value}>{option.label}</option>
+						{/each}
+					</select>
+				</div>
 			{/if}
 		</div>
 
@@ -262,6 +279,21 @@
 		letter-spacing: 0.09em;
 	}
 
+	.sort-field {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	/* Same size as the catalog's sort dropdown. */
+	.sort-select {
+		width: auto;
+		min-width: 175px;
+		min-height: 36px;
+		padding: 0.38rem 0.65rem;
+		font-size: 0.82rem;
+	}
+
 	.projects-sub {
 		color: var(--mpc-silkscreen-muted);
 		font-weight: 600;
@@ -356,6 +388,35 @@
 		.card-grid {
 			grid-template-columns: 1fr;
 			gap: 0.65rem;
+		}
+
+		/* Phones: heading, then the section buttons as an even 2-up grid, then a full-width sort. */
+		.projects-bar {
+			display: grid;
+			gap: 0.7rem;
+		}
+
+		.projects-bar :global(.section-filter-group) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.projects-bar :global(.section-filter-group .hw-btn) {
+			width: 100%;
+			justify-content: center;
+		}
+
+		.projects-bar :global(.section-filter-group .hw-btn:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+
+		.sort-field {
+			display: grid;
+			gap: 0.35rem;
+		}
+
+		.sort-select {
+			width: 100%;
 		}
 	}
 </style>

@@ -17,6 +17,8 @@ import {
   hiddenFilterCount,
   newestFirst,
   updatedAt,
+  sortEntries,
+  SORT_OPTIONS,
   hostnameOf,
   humanizeRepoName,
   initials,
@@ -468,4 +470,21 @@ assert.match(
   assert.equal(updatedAt({ latest_release: null, last_commit_at: "2026-12-09", pushed_at: "2026-12-10" }), "2026-12-09");
   assert.equal(updatedAt({ pushed_at: "2026-12-10" }), "2026-12-10");
   assert.equal(updatedAt({}), null);
+}
+
+// sortEntries: every dropdown option sorts as labelled, ties and unknown sorts fall back to name.
+{
+  const list = [
+    { name: "B", stars: 5, added: "2026-01-01", latest_release: { published_at: "2026-03-01" } },
+    { name: "A", stars: 9, added: "2026-02-01", last_commit_at: "2026-01-15" },
+    { name: "C", stars: null, added: null }
+  ];
+  const names = (sort) => sortEntries(list, sort).map((e) => e.name).join("");
+  assert.equal(names("name"), "ABC");
+  assert.equal(names("stars"), "ABC");
+  assert.equal(names("added"), "ABC");
+  assert.equal(names("updated"), "BAC");
+  assert.equal(names("bogus"), "ABC");
+  assert.equal(list[0].name, "B", "sortEntries does not reorder its input");
+  assert.deepEqual(SORT_OPTIONS.map((o) => o.value), ["name", "added", "updated", "stars"]);
 }

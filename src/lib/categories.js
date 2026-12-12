@@ -176,6 +176,31 @@ export function updatedAt(entry) {
   return entry.latest_release?.published_at || entry.last_commit_at || entry.pushed_at || null;
 }
 
+/** The sort dropdown on the catalog and maker pages. */
+export const SORT_OPTIONS = [
+  { value: "name", label: "Name (A–Z)" },
+  { value: "added", label: "Newly added" },
+  { value: "updated", label: "Recently updated" },
+  { value: "stars", label: "GitHub stars (most first)" }
+];
+
+/**
+ * A sorted copy of `entries` for a SORT_OPTIONS value; anything else sorts by name.
+ * @template {{ name: string, stars?: number | null, added?: string | null }} T
+ * @param {T[]} entries
+ * @param {string} sort
+ * @returns {T[]}
+ */
+export function sortEntries(entries, sort) {
+  const byName = (/** @type {T} */ a, /** @type {T} */ b) => a.name.localeCompare(b.name);
+  return [...entries].sort((a, b) => {
+    if (sort === "stars") return (b.stars ?? -1) - (a.stars ?? -1) || byName(a, b);
+    if (sort === "added") return newestFirst(a.added, b.added) || byName(a, b);
+    if (sort === "updated") return newestFirst(updatedAt(a), updatedAt(b)) || byName(a, b);
+    return byName(a, b);
+  });
+}
+
 /**
  * Sort comparator for two date strings, newest first. Missing or unparseable dates go last.
  * @param {string | null | undefined} a
