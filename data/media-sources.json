@@ -2991,11 +2991,11 @@
       "note": "MPC Sample Knob FX screen supplied as WebP by the project author in Sample Mods PR #145."
     }
   ],
-  "pixelpop": [
+  "pixel-pop-mpc-vst": [
     {
       "file": "screenshots/01-pixelpop.webp",
-      "source": "https://github.com/Echoscape/PixelPop/blob/b56f4ba7129c5419488aea623732b9297ed0546b/download/pixel-pop-1.0.0-mpc.zip",
-      "repo": "Echoscape/PixelPop",
+      "source": "https://github.com/Echoscape/PIXEL-POP-MPC-VST/blob/b56f4ba7129c5419488aea623732b9297ed0546b/download/pixel-pop-1.0.0-mpc.zip",
+      "repo": "Echoscape/PIXEL-POP-MPC-VST",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
