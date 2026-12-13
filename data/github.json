@@ -1215,7 +1215,26 @@
     "inspections": {
       "goldz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:ce1d3cc6ef26b384f0a11aba071c64923772a4682d9c6cd0c2783d02559daf18",
+          "controls": {
+            "name": "Goldz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Gain",
+              "Treble",
+              "Output"
+            ],
+            "shiftKnobs": [
+              "Voice",
+              "Clip",
+              "Bass"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1252,7 +1271,26 @@
     "inspections": {
       "grudgez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:eee64c0109fc9de9db1364583172d8b0cbc3475e0042da5e5733ec0da501ceb0",
+          "controls": {
+            "name": "Grudgez",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Freq",
+              "LPF",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Range",
+              "Wave",
+              "Width"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1289,7 +1327,26 @@
     "inspections": {
       "harmonicfet": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:f48e68691a054df69c393f4f2e0fd90171d61155dcab0872ae4680f172fcaa88",
+          "controls": {
+            "name": "HarmonicFet",
+            "version": "1.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "2 Drive",
+              "3 Drive",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "2 Shape",
+              "3 Shape",
+              "Input"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1326,7 +1383,26 @@
     "inspections": {
       "hiddenmessagez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:40ce47c071f6874c1811b7af2c4dec856ff6388cf531b61163569995622048dd",
+          "controls": {
+            "name": "Hidden Messagez",
+            "version": "0.3.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Size",
+              "Chaos",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Feedback",
+              "Tone",
+              "Smear"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1393,7 +1469,26 @@
     "inspections": {
       "knockz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:f5ad5d79db507e6dd3ff7f6d93b94922cbced8a85c9657a9badf56316ccae147",
+          "controls": {
+            "name": "Knockz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Attack",
+              "Sustain",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Focus",
+              "Speed",
+              "Limit"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1430,7 +1525,26 @@
     "inspections": {
       "linez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:e3d8430a2d3070eae13344b633ef3223ab8db646f030fe516ceedea118bde0a9",
+          "controls": {
+            "name": "Linez",
+            "version": "1.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Feedback",
+              "Shift Hz",
+              "Line"
+            ],
+            "shiftKnobs": [
+              "Jitter",
+              "2nd Dist",
+              "Mix"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1467,7 +1581,26 @@
     "inspections": {
       "loopsy": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:c6727d311ba5ff199c4f5b6ffee0381042c14a728ab26e12871247897414be44",
+          "controls": {
+            "name": "Loopsy",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Rec Dub",
+              "Mod A",
+              "Stabilty"
+            ],
+            "shiftKnobs": [
+              "Play Stp",
+              "Mod B",
+              "Repeats"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1513,7 +1646,26 @@
     "inspections": {
       "losthabits": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:56440ad9ee39433d6debe039fce04b5aaf64639afa10ba58a4a07420e0e5e280",
+          "controls": {
+            "name": "Lost Habits",
+            "version": "0.2.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Repeats",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Skip",
+              "Reverse",
+              "Loss"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1568,7 +1720,26 @@
     "inspections": {
       "moodring": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:78a1144a9dd31d768d3c5b2b327326f3d796bcd6eb1d31bc2b57effe0810843c",
+          "controls": {
+            "name": "MoodRing",
+            "version": "0.3.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Modify",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Wet",
+              "Mode",
+              "Loop"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1614,7 +1785,26 @@
     "inspections": {
       "moonwalkz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:9820eb7ee34beacbbb8a9e68b4a7786d1b205b2502b7ee0cd7cf3194d0f94e15",
+          "controls": {
+            "name": "Moonwalkz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Feedback",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Multiply",
+              "Dimens",
+              "Dynamics"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1669,7 +1859,26 @@
     "inspections": {
       "murmurfx": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:7b6f55f6a84d0d61bb176c6270061e08fc19a84b7d448990a0dda246ac9a64e9",
+          "controls": {
+            "name": "Murmur FX",
+            "version": "0.3.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "Size",
+              "Density"
+            ],
+            "shiftKnobs": [
+              "Pitch",
+              "Spray",
+              "Feedback"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -1715,7 +1924,26 @@
     "inspections": {
       "netherworld": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:97403dc90e1e9ccc1fd5e0d2c3c3bd82e6b673335a69d9de790f0251535820ef",
+          "controls": {
+            "name": "Netherworld",
+            "version": "0.1.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "Dwell",
+              "Decay"
+            ],
+            "shiftKnobs": [
+              "Dark",
+              "Modify",
+              "Tone"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -6332,8 +6560,8 @@
     "database_id": 1410436897,
     "stars": 307,
     "forks": 35,
-    "pushed_at": "2026-12-12T19:52:04Z",
-    "last_commit_at": "2026-12-12T19:52:02Z",
+    "pushed_at": "2026-12-13T00:08:15Z",
+    "last_commit_at": "2026-12-13T00:05:19Z",
     "contributors": 4,
     "open_issues": 25,
     "license": "GPL-3.0",
@@ -7090,8 +7318,8 @@
     "database_id": 1383422545,
     "stars": 242,
     "forks": 140,
-    "pushed_at": "2026-12-12T22:09:25Z",
-    "last_commit_at": "2026-12-12T22:09:25Z",
+    "pushed_at": "2026-12-13T00:15:52Z",
+    "last_commit_at": "2026-12-13T00:15:52Z",
     "contributors": 116,
     "open_issues": 22,
     "license": null,
@@ -7103,6 +7331,15 @@
       "published_at": "2026-12-12T09:10:33Z"
     },
     "releases": [
+      {
+        "tag": "g2-stick-v2.4.0",
+        "name": "Plugin Manager stick for MPC OS 3.9.1 v2.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-13T00:12:00Z",
+        "html_url": "https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v2.4.0",
+        "body": "**Plugin Manager 2.4.0**\n\n- **MPC X and X SE:** the screen shown while installing was upside down. It should now be the right way up.\n- Everything new in Plugin Manager since 2.3.1: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-g2-v2.4.0\n\nThe stick itself has not been tried on hardware for this release.\n\n**This download: the USB stick for MPC OS 3.x up to 3.9.1 (MPC and Force).** Put the files on an empty USB stick, plug it in and confirm the prompt: it installs Plugin Manager 2.4.0 and restarts MPC. No SSH, no network. Not for MPC OS 3.10.1 (no stick prompt): use the folder zip. The Install page can write the stick: https://open-mpc.github.io/install.html\n",
+        "truncated": false
+      },
       {
         "tag": "desktop-v2.0.2",
         "name": "MPC plugin installer v2.0.2",
@@ -7120,15 +7357,6 @@
         "html_url": "https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v2.3.1",
         "body": "**Plugin Manager 2.3.1**\n\nReplaces the withdrawn 2.3.0 stick.\n\n- **Full-drive fixes:** an update without enough space now stops before copying anything, and a failed one cleans up after itself.\n- **APPLY pressed while the list is refreshing** is no longer lost.\n- Everything new in Plugin Manager since 2.2.0: https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-g2-v2.3.1\n\nThe stick itself has not been tried on hardware for this release.\n\n**This download: the USB stick for MPC OS 3.x up to 3.9.1 (MPC and Force).** Put the files on an empty USB stick, plug it in and confirm the prompt: it installs Plugin Manager 2.3.1 and restarts MPC. No SSH, no network. Not for MPC OS 3.10.1 (no stick prompt): use the folder zip. The Install page can write the stick: https://open-mpc.github.io/install.html\n\n",
         "truncated": false
-      },
-      {
-        "tag": "g2-stick-v2.0.0",
-        "name": "Plugin Manager stick for MPC OS 3.9.1 v2.0.0",
-        "prerelease": false,
-        "published_at": "2026-11-22T08:51:56Z",
-        "html_url": "https://github.com/open-mpc/mpc-vst-plugins/releases/tag/g2-stick-v2.0.0",
-        "body": "**The Plugin Manager stick for MPC OS 3.x up to 2.0.0 (MPC and Force).** Put these files on an empty USB stick, plug it in and confirm the prompt:\nit installs OpenMPC Plugin Manager 2.0.0 and restarts MPC. No SSH, no network. MPC OS 2.x is refused (the Plugin Manager needs 3.x).\n\nEasiest: the Install page writes the stick for you (https://open-mpc.github.io/install.html), or use the installer app.\nNot for MPC OS 2.0.0 (it has no stick prompt): there, use the Plugin Manager's folder zip.\n\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -7138,8 +7366,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-12T22:55:04Z",
-    "last_commit_at": "2026-12-12T22:55:01Z",
+    "pushed_at": "2026-12-13T00:07:22Z",
+    "last_commit_at": "2026-12-13T00:07:19Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
