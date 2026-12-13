@@ -42,8 +42,12 @@ export function render(entries, github, state, readme, old = '') {
 			if (GITHUB_REPO_RE.test(meta.full_name) && meta.full_name.toLowerCase() !== repo.toLowerCase()) {
 				flag(1, `Repository renamed to \`${meta.full_name}\``);
 			}
+		}
+		const failure = state.failed?.[id];
+		const failed = record.readme_path && failure?.repo === repo && failure?.path === record.readme_path;
+		if (meta && (failed || !seen || seen === 'returned')) {
 			if (!readme(id, record, section).trim()) flag(record.readme_path ? 1 : 2, 'Missing README content', record.readme_path);
-			else if (record.readme_path && state.failed?.[id] === record.readme_path) flag(1, 'README refresh failed; check the configured path', record.readme_path);
+			else if (failed) flag(1, 'README refresh failed; check the configured path', record.readme_path);
 		}
 		const sources = new Set();
 		if (repo && !record.downloads?.length) sources.add(JSON.stringify([repo.toLowerCase(), record.release_prefix, record.readme_path]));

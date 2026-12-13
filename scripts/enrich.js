@@ -228,7 +228,15 @@ if (process.env.CATALOG_HEALTH === '1') {
 	const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 	const repos = repoState(entries, missingRepos, retainedRepos, old.repos);
 	const downloads = await checkDownloads(entries, github, old.downloads);
-	const failed = Object.fromEntries(entries.filter(e => overrides.get(e.id) === null).map(e => [e.id, e.record.readme_path]));
+	const failed = {};
+	for (const { id, record: { repo, readme_path } } of entries) {
+		if (!repo || !readme_path) continue;
+		// A skipped request is not a recovery. Only retain evidence for the same source.
+		const prior = old.failed?.[id];
+		if (overrides.get(id) === null || (retainedRepos.has(repo) && prior?.repo === repo && prior.path === readme_path)) {
+			failed[id] = { repo, path: readme_path };
+		}
+	}
 	writeIfChanged(file, JSON.stringify({ repos, downloads, failed }, null, 2) + '\n');
 }
 if (process.env.ENRICH_404_PATH) {

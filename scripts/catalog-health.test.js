@@ -73,7 +73,9 @@ assert.match(writes.pop().data.body, /No current/);
 
 const fixed = 'https://github.com/Maker/App/releases/latest';
 const link = { ...a, record: { repo: 'Maker/App', downloads: [{ url: fixed }], readme_path: 'docs/app.md' } };
-const links = count => health.render([link], gh, { downloads: { [fixed]: count }, failed: { demo: 'docs/app.md' } }, () => 'cached');
+const links = (count, repo = 'Maker/App', old = '') => health.render([link], gh, { repos: { 'Maker/App': count }, downloads: { [fixed]: count }, failed: { demo: { repo, path: 'docs/app.md' } } }, () => 'cached', old);
+assert.doesNotMatch(links(1, 'Maker/Old'), /README refresh failed/);
+assert.match(links(2, 'Maker/App', links(0).replaceAll('[ ]', '[x]')), /\[x\].*README refresh failed/);
 assert.match(links(2), /404 or 410/);
 assert.doesNotMatch(links(1), /404 or 410/);
 assert.match(links(1), /README refresh failed/);
