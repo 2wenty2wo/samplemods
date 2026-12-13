@@ -120,6 +120,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Propose verified download repairs
+        if: github.ref == 'refs/heads/main' && github.event_name != 'push' && steps.health.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/download-repairs.js --sync
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
       - name: Sync firmware watch issue
         continue-on-error: true
         run: node scripts/firmware-watch.js

@@ -1,6 +1,7 @@
 import io
 import json
 import pathlib
+import struct
 import subprocess
 import sys
 import unittest
@@ -24,12 +25,48 @@ def bundle(entries):
     return out.getvalue()
 
 
-def inspect(data):
-    return subprocess.run([sys.executable, '-I', pathlib.Path(__file__).with_name('inspect-plugin.py')],
+def inspect(data, *args):
+    return subprocess.run([sys.executable, '-I', pathlib.Path(__file__).with_name('inspect-plugin.py'), *args],
                           input=data, capture_output=True)
 
 
+ARM64 = struct.pack('<16sHHI28xH10x', b'\x7fELF\x02\x01\x01', 3, 183, 1, 64)
+
+
 class Inspector(unittest.TestCase):
+    def test_repair_rejects_unsafe_members(self):
+        for base, name, link in [('Demo/', '../evil.so', False), ('../Demo/', 'a.so', False),
+                                 ('', '/a.so', False), ('', 'C:/a.so', False),
+                                 ('', '..\\a.so', False), ('Demo/', 'a.so', True)]:
+            with self.subTest(base=base, name=name, link=link):
+                binary = zipfile.ZipInfo(base + name)
+                if link:
+                    binary.external_attr = 0o120777 << 16
+                manifest = dict(effect('Demo'), file64=name)
+                data = bundle([(base + 'plugin.json', json.dumps(manifest)), (binary, ARM64)])
+                self.assertEqual(inspect(data, '--repair').returncode, 65)
+                self.assertEqual(inspect(data).returncode, 0)
+
+    def test_repair_requires_arm64_shared_object(self):
+        header = ARM64
+        manifest = dict(effect('Demo'), file64='VST/arm64.so', file32='VST/demo.so')
+
+        def check(binary):
+            return inspect(bundle([('Demo/plugin.json', json.dumps(manifest)),
+                                   ('Demo/VST/arm64.so', binary)]), '--repair')
+
+        for bad in (b'not ELF', header[:-1], bytes(64)):
+            self.assertEqual(check(bad).returncode, 65)
+        for offset, value in [(0, 0), (4, 1), (5, 2), (6, 0), (16, 2), (18, 62), (20, 0), (52, 0)]:
+            with self.subTest(offset=offset):
+                bad = bytearray(header)
+                bad[offset] = value
+                self.assertEqual(check(bad).returncode, 65)
+        self.assertEqual(json.loads(check(header + bytes(100000)).stdout)['architectures'], ['ARM64'])
+        for name in ('plugin.json', 'missing.so', 'VST/demo.so'):
+            data = archive(dict(manifest, file64=name))
+            self.assertEqual(inspect(data, '--repair').returncode, 65)
+
     def test_controls(self):
         data = dict(name='Demo', version='1.0', file32='VST/demo.so', file64='not-present.so',
                     knobs=[dict(label='Tone', parameter=0), None, dict(label='Meter', readOnly=True)], shiftKnobs=[])
