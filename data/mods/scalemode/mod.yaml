@@ -4,6 +4,7 @@ description: >-
   screen for choosing the scale, root and octave.
 repo: jacob-sabella/mpc-addin-sample-scalemode
 author: jacob-sabella
+status: archived
 tags:
   - scales
   - pitch
