@@ -4,7 +4,7 @@ SamplOS is a standalone sampling, sequencing, and arranging environment for the 
 
 [Latest GitHub release](https://github.com/AldanisVigo/SamplOS-Releases/releases/latest) · [SamplOS installer](https://mpcpluginlab.com/samplos) · [Plugin SDK ZIP](sdk/samplos-plugin-sdk-1.0%2Be80fbf2e.zip)
 
-Current installer **v0.1.0-beta.157-instruments.23**.
+Current installer **v0.1.0-beta.157-instruments.24**.
 
 [AI Sample Generation](#ai-sample-generation) · [Recording setup](#recording-and-input-setup) · [Expansions and Keygroups](#mpc-expansions-and-keygroups) · [Arranger](#arranger) · [Mixer](#mixers-and-routing) · [Insert FX](#inserts-and-effects)
 
@@ -18,7 +18,7 @@ There is still a risk of device damage, including bricking, especially if you us
 Use SamplOS at your own risk. To the extent permitted by applicable law, the SamplOS developers and distributors assume no responsibility for any bricked or damaged MPC Sample device resulting from the installation or use of the software.
 
 ### Choose an install ZIP
-Sign in on the SamplOS page to download the installer. Check the firmware and installation steps in the ZIP’s README.txt. Instruments and effects are available separately in the plugin catalog.
+Open Downloads on the SamplOS page and choose Download ZIP. The installer is available without an account. Check the firmware and installation steps in the ZIP’s README.txt. Instruments and effects are available separately in the plugin catalog.
 
 ### Copy the install to the card
 Back up your microSD card. If the MPC Sample already reads it, keep its format and volume name. Extract the ZIP, then copy its entire autorun folder to the card root. On firmware 1.4.0.8, also copy the separate autorun.sh to the card root and follow the Developer Mode steps in README.txt. For an update, replace both startup items that apply to your firmware. Leave projects, recordings, expansions, and optional packs in place. SamplOS renames the legacy data folder to SamplOS when that name is available. If both folders exist, keep both.
@@ -49,6 +49,13 @@ During playback, Main and the sequence grid flash the pads hit by the selected s
 Q controls whether recording is quantized. TC shows whether a time-correction division is set. Full Level plays live pads at full velocity. CPU and MEM report device usage.
 
 ## Changelog
+
+### v0.1.0-beta.157-instruments.24
+
+- **Copy Automation.** In the Arranger, press B3 to copy a clip or a multi-clip selection. When the clips overlap mixer or insert automation on their tracks, choose which lanes to copy. The footer shows B3 Copy while a clip and an automation lane are selected.
+- **Triplet Record Quantize.** In the Sequencer, B3 cycles through straight and triplet divisions. Triplets are marked T, from 1/4T through 1/128T. Projects saved with a triplet division require this release or later.
+- **Ratchet recording.** Opening 16 Levels from Main keeps rolls on the selected sequence and source pad when you arm recording, even in a project with an Arranger timeline.
+- **Pad and audition playback.** Sample starts and retriggers use a short smoothing ramp to reduce clicks and pops.
 
 ### v0.1.0-beta.157-instruments.23
 
@@ -496,7 +503,7 @@ K3 on Main adjusts swing without rewriting notes. Tap TAP TEMPO at least three t
 ### Record cleanly
 SEQ REC arms recording. PLAY starts transport and STOP ends the take. Enable Count-in with SHIFT + Pad 4. SHIFT + TAP TEMPO toggles the click.
 
-Use B3 in the grid to pick the time-correction division. SHIFT + B3 or SHIFT + Pad 10 toggles Record Quantize. SHIFT + Pad 14 toggles TC and remembers the last division. Recording with Q off preserves the original timing.
+Use B3 in the grid to pick the time-correction division. The T options are triplets from 1/4T to 1/128T. Projects saved with a triplet division require a build with triplet Record Quantize support. SHIFT + B3 or SHIFT + Pad 10 toggles Record Quantize. SHIFT + Pad 14 toggles TC and remembers the last division. Recording with Q off preserves the original timing.
 
 ## Drum grid and piano roll
 
@@ -618,6 +625,8 @@ Press SHIFT + NOTE REPEAT to turn on triplet timing at the corresponding rate. B
 ![The Ratchet screen shows the selected triplet division and the number of hits assigned to each pad.](manual-images/ratchet.png)
 
 ### Ratchet with Note Repeat
+When you open 16 Levels from Main, arm SEQ REC to record rolls to the selected sequence and pad. Open 16 Levels from the Arranger to record into the timeline.
+
 In 16 Levels, cycle to Ratchet and enable Note Repeat. With the transport running, Pad 1 uses the selected repeat rate. Higher pads add faster subdivisions. A pad pressed mid-beat joins the shared grid, and rolls follow swing. Release the pad to stop adding hits. Recorded hits keep the same timing.
 
 ### Arpeggiator screen
@@ -867,7 +876,7 @@ Move the cursor to the track and bar you want to edit, then push the encoder to 
 ### Move, nudge, copy and delete clips
 Push over a clip to select it. Press B2 to grab it, then turn the encoder to change bars or hold SHIFT and turn to move to a compatible track. Press B2 or push to drop. Minus and Plus nudge in smaller steps using TC, or 1/16 when TC is off.
 
-To repeat a clip, select it, move the cursor to the destination bar and press B3 (Copy). Press ERASE or SHIFT + B1 to delete the selected clip. SHIFT + Minus and SHIFT + Plus undo and redo edits.
+To repeat a clip, select it, move the cursor to the destination bar and press B3 (Copy). When automation on the same track overlaps the clip, B3 opens **Copy Automation**. Turn the encoder to highlight a lane, then push it to toggle that lane. **B2** selects or clears all lanes. **B3** copies the clip with the checked lanes, or the clip alone if none are checked. **B1** cancels. The copy includes the portion of each selected lane that falls within the source clip. If a checked lane already has automation at the destination, uncheck that lane or cancel and choose another destination. This also works in Multi Copy. The footer shows B3 Copy while a clip and one of its automation lanes are selected. Press ERASE or SHIFT + B1 to delete the selected clip. SHIFT + Minus and SHIFT + Plus undo and redo edits.
 
 ### Arranger Multi Copy screen
 ![Multi Copy highlights selected clips across tracks.](manual-images/arranger-multicopy.png)

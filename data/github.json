@@ -52,8 +52,8 @@
     "database_id": 1486300159,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:30:19Z",
-    "last_commit_at": "2026-12-13T04:29:13Z",
+    "pushed_at": "2026-12-13T08:49:38Z",
+    "last_commit_at": "2026-12-13T08:49:32Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -61,10 +61,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0-beta.157-instruments.23",
-      "published_at": "2026-12-13T04:30:20Z"
+      "tag": "v0.1.0-beta.157-instruments.24",
+      "published_at": "2026-12-13T08:49:39Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.0-beta.157-instruments.24",
+        "name": "SamplOS v0.1.0-beta.157-instruments.24",
+        "prerelease": false,
+        "published_at": "2026-12-13T08:49:39Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.24",
+        "body": "- **Copy Automation.** In the Arranger, press B3 to copy a clip or a multi-clip selection. When the clips overlap mixer or insert automation on their tracks, choose which lanes to copy. The footer shows B3 Copy while a clip and an automation lane are selected.\n- **Triplet Record Quantize.** In the Sequencer, B3 cycles through straight and triplet divisions. Triplets are marked T, from 1/4T through 1/128T. Projects saved with a triplet division require this release or later.\n- **Ratchet recording.** Opening 16 Levels from Main keeps rolls on the selected sequence and source pad when you arm recording, even in a project with an Arranger timeline.\n- **Pad and audition playback.** Sample starts and retriggers use a short smoothing ramp to reduce clicks and pops.\n\n[Setup and installer](https://mpcpluginlab.com/samplos#os-zips) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0-beta.157-instruments.23",
         "name": "SamplOS for MPC Sample beta .23",
@@ -81,15 +90,6 @@
         "published_at": "2026-12-12T10:55:49Z",
         "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.22",
         "body": "- **Clearer setup.** Separate steps cover fresh cards, updates, firmware 1.4.0.8, and SampleBoot. Cards the MPC already reads can keep their current format and volume name.\n- **SamplOS data folder.** New installs use `SamplOS` for projects, recordings, sample edits, and optional audio packs. On launch, existing data moves to the new folder name only when it is available. Existing project references still resolve. If both folders already exist, both are preserved.\n\n[Setup guide](https://mpcpluginlab.com/samplos#os-install) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0-beta.157-instruments.21",
-        "name": "SamplOS v0.1.0-beta.157-instruments.21",
-        "prerelease": false,
-        "published_at": "2026-12-12T10:42:50Z",
-        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.21",
-        "body": "SamplOS for the Akai MPC Sample. This beta adds Arranger Multi Copy, aligned WAV export with separate effects returns, Collect All and Save, recoverable autosave, and per-pad tempo-synced LFOs. Flatten Pad can print sample edits, EQ, and LFO into a new WAV. The update also fixes the final Manual Chop slice’s Tune playback and makes the Arranger metronome follow the playing pattern clip’s meter.\n\nProjects using new LFO or collected-media settings require a compatible build. Keep a backup of your projects before updating. See the [illustrated manual and changelog](https://github.com/AldanisVigo/SamplOS-Releases#readme) and [installation instructions](https://mpcpluginlab.com/samplos#os-install).\n",
         "truncated": false
       }
     ],
@@ -4704,8 +4704,8 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-12T12:15:50Z",
-    "last_commit_at": "2026-12-12T12:15:49Z",
+    "pushed_at": "2026-12-13T08:32:11Z",
+    "last_commit_at": "2026-12-13T08:32:10Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -5661,6 +5661,387 @@
     ],
     "archived": false
   },
+  "bounyotm/Broland-995": {
+    "full_name": "bounyotm/Broland-995",
+    "database_id": 1493845365,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-12T11:54:21Z",
+    "last_commit_at": "2026-12-12T11:50:12Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "18 MPC Sample VST2 effects: 17 SP-606-inspired effects plus the Roland 995 sampler coloration effect.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0-alpha",
+      "published_at": "2026-12-12T11:54:21Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0-alpha",
+        "name": "BRoland 995 Alpha 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-12T11:54:21Z",
+        "html_url": "https://github.com/bounyotm/Broland-995/releases/tag/v0.1.0-alpha",
+        "body": "Roland 995 Alpha 0.1.0 includes 18 separate MPC Sample effects:\r\nthe Roland 995 sampler coloration effect and 17 SP-606-inspired effects.\r\n\r\nRequires MPC Sample firmware 1.4.0 or later and Custom Plug-In Support.\r\nTested on SampQOL 0.5.0\r\nSampQOL 0.5.0 also lists the effects in Insert FX.\r\n\r\nThe DSP is an original approximation, not a bit-exact emulation.\r\nThis project is not affiliated with Roland.\r\n\r\nSee the included INSTALL.txt for installation steps. This is an alpha release;\r\ntest it in a copied project before relying on it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "broland-995": {
+        "latest": {
+          "fingerprint": "sha256:9593cb73bce944eb9aceef7ed07d53200e37c9919cbb6ec0481811987983b3fd",
+          "controls": [
+            {
+              "name": "Roland 995",
+              "version": "1.1.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Model",
+                "Drive",
+                "Rate"
+              ],
+              "shiftKnobs": [
+                "Tone",
+                "Glue",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Compressor",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Thresh",
+                "Ratio",
+                "Mix"
+              ],
+              "shiftKnobs": [
+                "Attack",
+                "Release",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Delay",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Time",
+                "Feedbk",
+                "Mix"
+              ],
+              "shiftKnobs": [
+                "P.Pong",
+                "Damp",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Enhancer",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Amount",
+                "Focus",
+                "Mix"
+              ],
+              "shiftKnobs": [
+                "Air",
+                "Satur",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Equalizer",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Low",
+                "Mid",
+                "High"
+              ],
+              "shiftKnobs": [
+                "Low F",
+                "High F",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Filter Drive",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Cutoff",
+                "Reso",
+                "Drive"
+              ],
+              "shiftKnobs": [
+                "Level",
+                null,
+                null
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Gate",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Thresh",
+                "Depth",
+                "Release"
+              ],
+              "shiftKnobs": [
+                "Attack",
+                "Mode",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Guitar Amp Sim",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Drive",
+                "Tone",
+                "Cab"
+              ],
+              "shiftKnobs": [
+                "Bass",
+                "Presenc",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Isolator",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Low",
+                "Mid",
+                "High"
+              ],
+              "shiftKnobs": [
+                "Low F",
+                "High F",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Lo-Fi",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Rate",
+                "Bits",
+                "Filter"
+              ],
+              "shiftKnobs": [
+                "Level",
+                null,
+                null
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Low Boost",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Boost",
+                "Freq",
+                "Mix"
+              ],
+              "shiftKnobs": [
+                "Drive",
+                "Tight",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Noise Generator",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Noise",
+                "Color",
+                "Crackle"
+              ],
+              "shiftKnobs": [
+                "Mix",
+                "Type",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Overdrive",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Drive",
+                "Tone",
+                "Mix"
+              ],
+              "shiftKnobs": [
+                "Bias",
+                "Body",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Pitch Shifter",
+              "version": "1.1.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Pitch",
+                "Fine",
+                "Mix"
+              ],
+              "shiftKnobs": [
+                "Window",
+                "Spread",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Radio Tuning",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Tune",
+                "Width",
+                "Static"
+              ],
+              "shiftKnobs": [
+                "Drift",
+                "Color",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Reverb",
+              "version": "1.0.1",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Rev Time",
+                "HF Damp",
+                "E.Level"
+              ],
+              "shiftKnobs": [
+                "Level",
+                null,
+                null
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Tape Echo",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Time",
+                "Feedbk",
+                "Mix"
+              ],
+              "shiftKnobs": [
+                "Wow",
+                "Age",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "SP-606 Vinyl Simulator",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Noise",
+                "Wow",
+                "Crackle"
+              ],
+              "shiftKnobs": [
+                "Wear",
+                "Drive",
+                "Level"
+              ],
+              "changes": []
+            }
+          ]
+        }
+      }
+    },
+    "archived": false
+  },
   "briwil/console-mpc": {
     "full_name": "briwil/console-mpc",
     "database_id": 1453118236,
@@ -5896,16 +6277,86 @@
     "inspections": {
       "dberg-beats-mpc-plugins": {
         "downloads/dust-shot-*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "5f93710dd75f98fa610961e47cb45adc1a3d9541",
+          "controls": {
+            "name": "Dust Shot",
+            "version": "1.4.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Model",
+              "Tone",
+              "Verb"
+            ],
+            "shiftKnobs": [
+              "Drive",
+              "Room",
+              "Swirl"
+            ],
+            "changes": []
+          }
         },
         "downloads/xl-out-*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "19cf48e089136afd1e98f75da44b6060e94abaf0",
+          "controls": {
+            "name": "XL Out",
+            "version": "1.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "XL"
+            ],
+            "shiftKnobs": [],
+            "changes": []
+          }
         },
         "downloads/horn-throw-*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "d07321d83e59ded268a0ad9bc8291c4fec0c7c77",
+          "controls": {
+            "name": "Horn Throw",
+            "version": "1.0.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Feedback",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Age",
+              "Wobble",
+              "Duck"
+            ],
+            "changes": []
+          }
         },
         "downloads/tape-throw-*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "5f5c4fe07cb64d41068eafddc91e94795c59dbab",
+          "controls": {
+            "name": "Tape Throw",
+            "version": "1.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Feedback",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Age",
+              "Wobble",
+              "Duck"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -7146,7 +7597,26 @@
     "inspections": {
       "mpc-nam-player": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:df11f5a74b2ef9c83a54c5722a3f042208e374a4304d8e6fea8674ce819a9cd7",
+          "controls": {
+            "name": "NAM Player",
+            "version": "1.0.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Model",
+              "Drive",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Folder",
+              "Tone",
+              "Level"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -7423,7 +7893,21 @@
     "inspections": {
       "mpc-vst-tuner": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:55ecd4084405635643e4f55bdd0655cb438543e4a9ad590ce6d282042947b519",
+          "controls": {
+            "name": "Tuner",
+            "version": "1.1.4",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Ref",
+              "Mute"
+            ],
+            "shiftKnobs": [],
+            "changes": []
+          }
         }
       }
     },
@@ -7706,7 +8190,25 @@
     "inspections": {
       "mpc-plugins": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:10c84c588c1d9b7ce6bb15636e51d49fcb67bc5e1a72113d49cbc1ef0d59ab6b",
+          "controls": {
+            "name": "DJ Effects",
+            "version": "1.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Macro",
+              "Charactr",
+              "Mode"
+            ],
+            "shiftKnobs": [
+              "Volume",
+              "Beat"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -7913,7 +8415,26 @@
     "inspections": {
       "pitch-snap": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:57df6a07bf87cb23e9dbe1987b75249f400887b804ee5776ce98ad49e768f58e",
+          "controls": {
+            "name": "Pitch Snap",
+            "version": "1.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Scale",
+              "Key",
+              "Formant"
+            ],
+            "shiftKnobs": [
+              "Thresh",
+              "Speed",
+              "Input"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -8325,7 +8846,26 @@
     "inspections": {
       "triphase-chorus": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:1e11c00cb0bf3b940b3507642b3293bc3083f335851d62da6126aa39092daaf2",
+          "controls": {
+            "name": "TriPhase Chorus",
+            "version": "1.0.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Depth",
+              "Rate",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Vibrato",
+              "Delay",
+              "Drive"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -8946,7 +9486,7 @@
     "pushed_at": "2026-12-12T09:20:07Z",
     "last_commit_at": "2026-12-12T09:20:07Z",
     "contributors": 1,
-    "open_issues": 40,
+    "open_issues": 41,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
