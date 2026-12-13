@@ -88,16 +88,23 @@ export function render(entries, github, state, readme, old = '') {
 	return lines.length === 1 ? '' : body;
 }
 
-export async function sync(repository, makeBody, api) {
+const title = 'Catalog Health Report';
+const trusted = issue => !issue.pull_request && issue.state === 'open' && issue.title === title && issue.user?.login === 'samplemods-bot[bot]';
+
+export async function findHealth(repository, api) {
 	const base = `repos/${repository}/issues`;
-	const title = 'Catalog Health Report';
-	const trusted = issue => !issue.pull_request && issue.state === 'open' && issue.title === title && issue.user?.login === 'samplemods-bot[bot]';
 	let issue;
 	for (let page = 1; ; page++) {
 		const batch = await api(`${base}?state=open&per_page=100&page=${page}`);
 		issue = batch.find(trusted);
 		if (issue || batch.length < 100) break;
 	}
+	return issue;
+}
+
+export async function sync(repository, makeBody, api) {
+	const base = `repos/${repository}/issues`;
+	const issue = await findHealth(repository, api);
 	const body = makeBody(issue?.body ?? '');
 	if (!issue) {
 		if (body) await api(base, 'POST', { title, body });
