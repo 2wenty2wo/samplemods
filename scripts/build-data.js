@@ -299,7 +299,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		? matchingVideos(watchRule, watchState[youtubeWatchKey(watchRule.channel)])
 		: [];
 	const videos = mergeVideos(manualVideos, automaticVideos, watchState);
-	const controls = Object.values(gh.inspections?.[id] ?? {}).map(item => item.controls).filter(Boolean);
+	const controls = Object.values(gh.inspections?.[id] ?? {}).flatMap(item => item.controls ?? []);
 	details[id] = {
 		...(controls.length && raw.status !== 'removed' ? { plugin_controls: controls } : {}),
 		readme_html: readmeText ? renderMarkdown(readmeText, markdownOptions) : '',

@@ -71,9 +71,14 @@ try {
 
 	// Even parseable output from a failed process must be discarded, not cached.
 	location = target;
-	childProcess.spawnSync = () => ({ status: 1, stdout: JSON.stringify(first.demo.latest.controls) });
+	let maxBuffer;
+	childProcess.spawnSync = (_, args, options) => {
+		maxBuffer = options.maxBuffer;
+		return { status: 1, stdout: JSON.stringify(first.demo.latest.controls) };
+	};
 	syncBuiltinESMExports();
 	const retryable = await inspect(rejected);
+	assert.equal(maxBuffer, 256 * 1024);
 	assert.equal(retryable.demo.latest.controls, undefined);
 	childProcess.spawnSync = spawnSync;
 	syncBuiltinESMExports();
@@ -147,6 +152,67 @@ for (const count of [0, 2]) {
 	const resumed = await inspectControls([bundle], resolve('3.0.0', held), null, hidden, budget, loadC);
 	assert.deepEqual(resumed.demo[key].controls.changes, ['Normal 1: A → C']);
 }
+// Follow each effect by name through expansion, reordering and contraction.
+const effect = (name, label) => ({ name, knobs: [label], shiftKnobs: [] });
+const pair = await scan(first, async () => [effect('Echo', 'Time'), effect('Demo', 'B')]);
+assert.deepEqual(pair.demo.latest.controls.map(p => p.changes), [[], ['Normal 1: A → B']]);
+asset.id++;
+const reordered = await scan(pair, async () => [effect('Demo', 'C'), effect('Echo', 'Mix')]);
+assert.deepEqual(reordered.demo.latest.controls.map(p => p.changes), [['Normal 1: B → C'], ['Normal 1: Time → Mix']]);
+asset.id++;
+const single = await scan(reordered, async () => effect('Echo', 'Wet'));
+assert.deepEqual(single.demo.latest.controls.changes, ['Normal 1: Mix → Wet']);
+// Only legacy negative results need another inspection with the bundle reader.
+const legacy = { demo: { latest: { fingerprint: single.demo.latest.fingerprint, controls: null, baseline: pair.demo.latest.controls } } };
+let retries = 0;
+const reject = async () => { retries++; return null; };
+const checked = await scan(legacy, reject);
+assert.equal(retries, 1);
+assert.deepEqual(checked.demo.latest.baseline, legacy.demo.latest.baseline);
+assert.deepEqual(await scan(JSON.parse(JSON.stringify(checked)), reject), checked);
+assert.deepEqual(await scan(single, reject), single);
+assert.equal(retries, 1);
+// A sole generic ZIP needs explicit release evidence, not just a Knob FX listing.
+const file = name => ({ ...asset, name, browser_download_url: `https://github.com/${repo}/releases/download/v1/${name}` });
+const suite = file('Roland-995-Alpha-0.1.0.zip');
+const notes = { ...release, body: 'Roland 995 Alpha 0.1.0 includes 18 separate MPC Sample effects:',
+	assets: [suite, file('README.txt')] };
+const urls = [];
+const probe = (overrides = {}, cache, reader = async url => {
+	urls.push(url);
+	return [effect('One', 'Tone'), effect('Two', 'Time')];
+}) => inspectControls([entry], {}, { ...notes, ...overrides }, cache, { left: 1 }, reader);
+for (const overrides of [{ body: null }, { body: 'MPC Sample demo' }, { draft: true }, { prerelease: true },
+	{ assets: [suite, file('Other.ZIP')] }, { assets: [asset, asset] }, { assets: [file('../unsafe.zip')] },
+	{ assets: [{ ...suite, browser_download_url: 'https://example.com/file.zip' }] }]) {
+	assert.deepEqual(await probe(overrides), {});
+}
+const inspected = await probe();
+assert.deepEqual(urls, [suite.browser_download_url]);
+assert.deepEqual(inspected.demo.latest.controls.map(p => p.name), ['One', 'Two']);
+assert.deepEqual(await probe({}, inspected), inspected);
+await probe({ assets: [suite, asset] });
+assert.deepEqual(urls, [suite.browser_download_url, asset.browser_download_url]);
+// A generic ZIP must never publish a single manifest, even on a digest cache hit.
+const unrelated = await probe({}, undefined, loadC);
+assert.equal(unrelated.demo.latest.controls, null);
+assert.deepEqual(await probe({}, unrelated), unrelated);
+const hiddenSingle = await probe({}, single);
+assert.equal(hiddenSingle.demo.latest.controls, null);
+assert.deepEqual(urls, [suite.browser_download_url, asset.browser_download_url]);
+// The same digest can be renamed back to a standard MPC ZIP.
+assert.deepEqual(await scan(hiddenSingle, reject), single);
+assert.equal(retries, 1);
+// Do not retain unrelated labels from a fallback inspection in the public cache.
+assert.doesNotMatch(JSON.stringify(unrelated), /Demo/);
+for (const count of [0, 1, 33]) {
+	const invalid = await probe({}, undefined, async () => Array.from({ length: count }, (_, i) => effect(String(i), 'A')));
+	assert.equal(invalid.demo.latest.controls, null);
+}
+const standard = await scan(unrelated, loadC);
+assert.equal(standard.demo.latest.controls.name, 'Demo');
+const full = await probe({}, undefined, async () => Array.from({ length: 32 }, (_, i) => effect(String(i), 'A')));
+assert.equal(full.demo.latest.controls.length, 32);
 release.assets.push(asset);
 assert.deepEqual(await scan(), {});
 release.assets = [{ ...asset, browser_download_url: 'https://example.com/Demo-MPC.zip' }];
