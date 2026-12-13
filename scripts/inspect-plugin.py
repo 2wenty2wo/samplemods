@@ -1,4 +1,4 @@
-"""Read only a bounded plugin.json. Never extract the archive or load its binaries."""
+"""Read only bounded plugin.json manifests. Never extract the archive or load its binaries."""
 import io
 import json
 import sys
@@ -33,13 +33,28 @@ def controls(items):
 def inspect(z):
     entries = z.infolist()
     manifests = [i for i in entries if i.filename.split('/')[-1] == 'plugin.json']
-    if len(entries) > 2048 or len(manifests) != 1:
-        raise ValueError('expected one plugin.json')
-    entry = manifests[0]
+    if len(entries) > 2048 or not 1 <= len(manifests) <= 32:
+        raise ValueError('invalid archive')
+    if len({i.filename for i in entries}) != len(entries):
+        raise ValueError('duplicate path')
+    if sum(i.file_size for i in manifests) > 512 * 1024:
+        raise ValueError('manifest budget exceeded')
+    files = {i.filename for i in entries if i.file_size > 0 and not i.is_dir()}
+    effects = [read_effect(z, entry, files) for entry in manifests]
+    if len({effect['name'].casefold() for effect in effects}) != len(effects):
+        raise ValueError('duplicate effect name')
+    return effects[0] if len(effects) == 1 else effects
+
+
+def invalid_constant(value):
+    raise ValueError('invalid JSON number')
+
+
+def read_effect(z, entry, files):
     if entry.flag_bits & 1 or entry.file_size > 65536 or entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
         raise ValueError('unsupported manifest')
     with z.open(entry) as stream:
-        m = json.loads(stream.read(65537).decode('utf-8-sig'))
+        m = json.loads(stream.read(65537).decode('utf-8-sig'), parse_constant=invalid_constant)
     if not isinstance(m, dict) or 'name' not in m or 'version' not in m:
         raise ValueError('invalid manifest')
     normal = controls(m.get('knobs', []))
@@ -47,7 +62,6 @@ def inspect(z):
     if not any(normal + shift):
         raise ValueError('no labelled controls')
     base = entry.filename[:-len('plugin.json')]
-    files = {i.filename for i in entries if i.file_size > 0 and not i.is_dir()}
     builds = ['ARM' + bits for bits in ('32', '64') if m.get('file' + bits)
               and base + text(m['file' + bits]) in files]
     return dict(name=text(m['name']), version=text(m['version']), architectures=builds,
@@ -57,6 +71,9 @@ def inspect(z):
 if __name__ == '__main__':
     try:
         with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(8 * 1024 * 1024))) as package:
-            print(json.dumps(inspect(package)))
-    except (zipfile.BadZipFile, zlib.error, ValueError, NotImplementedError, EOFError):
+            output = (json.dumps(inspect(package)) + '\n').encode('ascii')
+            if len(output) > 256 * 1024:
+                raise ValueError('output budget exceeded')
+            sys.stdout.buffer.write(output)
+    except (zipfile.BadZipFile, zlib.error, ValueError, RuntimeError, OSError, EOFError):
         sys.exit(65)
