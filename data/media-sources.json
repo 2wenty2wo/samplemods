@@ -2849,17 +2849,17 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
-  "capsule-mpc": [
+  "capsule-mpc-vst": [
     {
       "file": "screenshots/01-capsule-mpc.webp",
-      "source": "https://github.com/Echoscape/capsule-mpc/blob/5765b38f52479524f43841e68dbb3c03f4f1b80f/download/capsule-1.0.0-mpc.zip",
-      "repo": "Echoscape/capsule-mpc",
+      "source": "https://github.com/Echoscape/CAPSULE-MPC-VST/blob/5765b38f52479524f43841e68dbb3c03f4f1b80f/download/capsule-1.0.0-mpc.zip",
+      "repo": "Echoscape/CAPSULE-MPC-VST",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     },
     {
       "file": "screenshots/02-capsule-mpc-shift.webp",
-      "source": "https://github.com/Echoscape/capsule-mpc/blob/5765b38f52479524f43841e68dbb3c03f4f1b80f/download/capsule-1.0.0-mpc.zip",
-      "repo": "Echoscape/capsule-mpc",
+      "source": "https://github.com/Echoscape/CAPSULE-MPC-VST/blob/5765b38f52479524f43841e68dbb3c03f4f1b80f/download/capsule-1.0.0-mpc.zip",
+      "repo": "Echoscape/CAPSULE-MPC-VST",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],

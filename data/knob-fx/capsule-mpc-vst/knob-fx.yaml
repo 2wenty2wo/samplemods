@@ -1,6 +1,6 @@
 name: Capsule
 description: IR Loader + Mixer for Akai Mpc.
-repo: Echoscape/capsule-mpc
+repo: Echoscape/CAPSULE-MPC-VST
 author: Echoscape
 runs_on:
   - device
@@ -8,3 +8,4 @@ install: sd-card
 firmware: 1.4.0+
 audience:
   - musician
+redirect_from: [capsule-mpc]
