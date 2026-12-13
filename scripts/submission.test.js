@@ -53,6 +53,16 @@ assert.equal(app.record.install, 'sd-card');
 assert.equal(app.record.firmware, '1.4.0+');
 assert.match(app.review.join(' '), /download/i);
 assert.match((await prepare('Other for MPC Sample / Melodee.', null)).hold, /support/);
+for (const example of [`~~~text\n${good}\n~~~`, `    ${good}`, `- Example:\n\n      ${good}`]) {
+	assert.match((await prepare(example)).hold, /support/i);
+	assert.match((await prepare('', { ...release, body: example })).hold, /support/i);
+}
+assert.equal((await prepare(`~~~\nexample\n~~~\n${good}`)).section, 'knob-fx');
+for (const submit of [text => prepare(text), body => prepare('', { ...release, body })]) {
+	assert.match((await submit(`> Example:\n> ${good}`)).hold, /support/i);
+	assert.match((await submit(`${good}\n> MPC Sample is unsupported.`)).hold, /support/i);
+	assert.equal((await submit(`${good}\n> ~~~\n> MPC Sample is unsupported.\n> ~~~`)).section, 'knob-fx');
+}
 assert.match((await prepare('# Runs on MPC Sample as a Knob FX')).hold, /support/i);
 assert.equal((await prepare('- Runs on MPC Sample as a Knob FX')).section, 'knob-fx');
 assert.match((await prepare('## Credits\n- Runs on MPC Sample as a Knob FX')).hold, /support/i);

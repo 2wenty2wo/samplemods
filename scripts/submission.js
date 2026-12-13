@@ -13,6 +13,8 @@ const knobHeading = /^mpc sample \(knob fx\)$/i;
 function claimText(markdown) {
 	function blocks(tokens) {
 		return tokens.map(token => {
+			if (token.type === 'code') return '\n';
+			if (token.type === 'blockquote') return blocks(token.tokens).replace(/^/gm, '> ') + '\n';
 			if (token.type === 'heading') return `# ${token.text.replace(/\n/g, ' ')}\n`;
 			if (token.type === 'list') return token.items.map(item => blocks(item.tokens)).join('\n') + '\n';
 			return token.raw;
