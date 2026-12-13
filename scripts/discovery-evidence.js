@@ -5,7 +5,7 @@ export async function assess(repo, get, fetchImpl = globalThis.fetch) {
 	if (release?.draft !== false || release.prerelease !== false) return 'Waiting — no stable release';
 	const readme = doc?.encoding === 'base64' && typeof doc.content === 'string'
 		? Buffer.from(doc.content, 'base64').toString('utf8') : '';
-	if (!supportsSample([readme, release.body ?? ''], repo.split('/')[1])) return 'Waiting — MPC Sample support unclear';
+	if (!sampleClaims([readme, release.body ?? ''], repo.split('/')[1]).length) return 'Waiting — MPC Sample support unclear';
 	const url = deviceZip(repo, release);
 	if (!url) return 'Waiting — no unambiguous MPC ZIP';
 	return await probe(url, fetchImpl)
@@ -13,7 +13,7 @@ export async function assess(repo, get, fetchImpl = globalThis.fetch) {
 		: 'Waiting — ZIP signature not confirmed';
 }
 
-async function probe(url, fetchImpl) {
+export async function probe(url, fetchImpl) {
 	const options = {
 		credentials: 'omit', redirect: 'manual', headers: { Range: 'bytes=0-3' },
 		signal: AbortSignal.timeout(5000)
@@ -49,33 +49,34 @@ async function probe(url, fetchImpl) {
 }
 
 // Require a direct statement, not a keyword inside a quote, credit or comparison.
-function supportsSample(documents, project) {
+export function sampleClaims(documents, project, extraClaim = () => false) {
 	const statement = /^(?:this (?:plugin|app|mod|tool|release) |it )?(?:supports|adds support for|runs on|works on|(?:is )?(?:compatible with|tested on|(?:built|made|designed) for))$/i;
 	const product = /^(?:an? )?(?:synth|plugin|app|mod|knob fx|effect|instrument) for$/i;
-	let found = false;
-	for (const text of documents) {
+	const claims = [];
+	for (const [index, text] of documents.entries()) {
 		let excluded = false;
 		const prose = text.replace(/```[\s\S]*?(?:```|$)|<!--[\s\S]*?(?:-->|$)/g, '\n');
 		for (const raw of prose.split('\n')) {
 			const line = raw.replaceAll('**', '').trim().replace(/^(?:#{1,6}|[-*])\s+/, '');
-			if (/^#/.test(raw.trim())) excluded = false;
+			const heading = /^#/.test(raw.trim());
+			if (heading) excluded = false;
 			if (/^(?:credits|thanks|acknowledgements?|acknowledgments?|warnings?|roadmap|todo|references|fork(?:ed)?)\b/i.test(line)) excluded = true;
 			if (!/\bmpc sample\b/i.test(line)) continue;
-			if (/\b(?:not|never|no|unsupported|incompatible|untested|warning|cannot|doesn't|planned|might|may)\b|\?/i.test(line)) return false;
-			if (/\b(?:drop(?:s|ped|ping)?|remov(?:es?|ed|ing|al)|withdraw(?:s|n|ing|al)?|withdrew|discontinu(?:es?|ed|ing|ation)|end(?:s|ed|ing)?|deprecat(?:es?|ed|ing|ion)|revok(?:es?|ed|ing)|revocation)\b/i.test(line)) return false;
+			if (/\b(?:not|never|no|unsupported|incompatible|untested|warning|cannot|doesn't|planned|might|may)\b|\?/i.test(line)) return [];
+			if (/\b(?:drop(?:s|ped|ping)?|remov(?:es?|ed|ing|al)|withdraw(?:s|n|ing|al)?|withdrew|discontinu(?:es?|ed|ing|ation)|end(?:s|ed|ing)?|deprecat(?:es?|ed|ing|ion)|revok(?:es?|ed|ing)|revocation)\b/i.test(line)) return [];
 			if (excluded) continue;
 			const prefix = line.match(/^(.+?) (?:the )?(?:akai )?mpc sample[.!]?$/i)?.[1];
 			const subject = line.match(/^([\w.-]+) (?:also )?runs on (?:the )?(?:akai )?mpc sample as (?:a )?knob fx[.!]/i)?.[1];
-			if (subject?.toLowerCase() === project.toLowerCase() ||
+			if (extraClaim(line, index) || subject?.toLowerCase() === project.toLowerCase() ||
 				/^an? (?:[\w-]+ ){0,3}effect for (?:the )?(?:akai )?mpc sample \(as a knob fx\)(?: and |[.!]|$)/i.test(line) ||
 				statement.test(prefix) || product.test(prefix) ||
-				/^(?:the )?(?:akai )?mpc sample(?: is|:) supported[.!]?$/i.test(line)) found = true;
+				/^(?:the )?(?:akai )?mpc sample(?: is|:) supported[.!]?$/i.test(line)) claims.push({ line, index, heading });
 		}
 	}
-	return found;
+	return claims;
 }
 
-function deviceZip(repo, { tag_name: tag, assets }) {
+export function deviceZip(repo, { tag_name: tag, assets }) {
 	if (!Array.isArray(assets) || typeof tag !== 'string' || !/^[\w-][\w.-]*$/.test(tag)) return;
 	const unstable = /(?:^|[-_.])(?:alpha|beta|rc|nightly|preview)\d*(?:[-_.]|$)/i;
 	const desktop = /(?:desktop|source|src|macos|darwin|osx|windows|linux|x64|x86|amd64|intel|vst|standalone|(?:^|[-_.])(?:mac|win)\d*(?:[-_.]|$))/i;

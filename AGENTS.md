@@ -28,6 +28,7 @@ House rules for AI agents working on samplemods.com, a community catalog of MPC 
 | Before every push | `git diff --stat origin/main` lists only the files you meant to change |
 | Site code or new media | `npm run build` too |
 | Preview star-list drafts | `node scripts/check-star-list.js --dry-run` |
+| Compare experimental drafts (read-only, no PR or issue writes) | `node scripts/check-star-list.js --preview-submissions` checks the latest stable release for each missing project and probes eligible Knob FX ZIPs. Held means insufficient evidence, not unsupported. |
 
 ## What gets in
 

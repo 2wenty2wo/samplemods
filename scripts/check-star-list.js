@@ -4,6 +4,7 @@ import os from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
 import yaml from 'js-yaml';
 import { readEntries, SECTION_FILES } from './catalog.js';
 
@@ -266,11 +267,11 @@ export function guessFields(metadata, readme, section, knownTags = null) {
 	return { fields, evidence };
 }
 
-export function draftEntry(metadata, readme = '', existingIds = new Set(), catalogEntries = []) {
+export function draftEntry(metadata, readme = '', existingIds = new Set(), catalogEntries = [], classification) {
 	const [author, repositoryName] = metadata.full_name.split('/');
 	const id = repoId(repositoryName);
 	if (!id || existingIds.has(id)) return null;
-	const guess = guessSection(metadata.description, metadata.topics, readme, metadata.homepage);
+	const guess = classification ?? guessSection(metadata.description, metadata.topics, readme, metadata.homepage);
 	const { name, reason: nameReason } = guessName(metadata, readme);
 	const text = metadata.description?.replace(/\s+/g, ' ').trim();
 	const fromReadme = !text ? descriptionFromReadme(readme) : null;
@@ -299,10 +300,11 @@ export function draftEntry(metadata, readme = '', existingIds = new Set(), catal
 
 export function formatPullRequestBody(draft, listUrl, validation = null) {
 	const fields = ['section', 'name', 'description', 'install', 'runs_on', 'audience', 'tags'];
-	for (const extra of ['firmware', 'price', 'source', 'based_on']) {
+	for (const extra of ['firmware', 'price', 'source', 'based_on', 'hosts', 'requires', 'status']) {
 		if (draft.record[extra]) fields.push(extra);
 	}
 	const lines = [`Draft catalog entry for [${draft.record.repo}](https://github.com/${draft.record.repo}), found in the [star list](${listUrl}).`, '',
+		...(draft.review ? [...draft.review.map(line => `- ${markdownText(line)}`), ''] : []),
 		'Each inferred field below is a **GUESS** to check.', '',
 		...fields.map((field) => {
 			const value = field === 'section' ? draft.section : draft.record[field];
@@ -582,8 +584,13 @@ export function httpUrl(value, base) {
 	return null;
 }
 
+function terminalText(text) {
+	return stripVTControlCharacters(String(text)).replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f]/g, '');
+}
+
 export function markdownText(text) {
-	return String(text ?? 'No description provided.').replace(/\s+/g, ' ')
+	// Strip escape sequences before Markdown escapes their brackets.
+	return stripVTControlCharacters(String(text ?? 'No description provided.')).replace(/\s+/g, ' ')
 		.replace(/[\\`*_{}\[\]<>#|~]/g, '\\$&').replaceAll('@', '&#64;');
 }
 
@@ -628,7 +635,9 @@ export async function syncIssue(token, repository, { missing }, body) {
 }
 
 async function main() {
-	const dryRun = process.argv.includes('--dry-run');
+	const log = text => console.log(terminalText(text));
+	const preview = process.argv.includes('--preview-submissions');
+	const dryRun = preview || process.argv.includes('--dry-run');
 	const user = process.env.STAR_LIST_USER || '2wenty2wo';
 	const slug = process.env.STAR_LIST_SLUG || 'mpc-sample';
 	let token = process.env.STAR_LIST_TOKEN || process.env.GITHUB_TOKEN;
@@ -649,32 +658,39 @@ async function main() {
 		github
 	);
 	console.log(`missing: ${result.missing.length}\nextra: ${result.extra.length}`);
-	for (const mod of result.extra) console.log(`Extra (info only): ${mod.repo}`);
+	for (const mod of result.extra) log(`Extra (info only): ${mod.repo}`);
 	const listUrl = `https://github.com/stars/${encodeURIComponent(user)}/lists/${encodeURIComponent(slug)}`;
 	const pulls = {};
 	let failed = false;
 	for (const repo of result.missing) {
 		const id = repoId(repo.nameWithOwner);
-		if (!id || ids.has(id)) { console.log(`Skipped ${repo.nameWithOwner}: id "${id}" is unavailable or already in the catalog.`); continue; }
+		if (!id || ids.has(id)) { log(`Skipped ${repo.nameWithOwner}: id "${id}" is unavailable or already in the catalog.`); continue; }
 		try {
 			if (!/^[\w.-]+\/[\w.-]+$/.test(repo.nameWithOwner)) throw new Error(`Invalid GitHub repository: ${repo.nameWithOwner}`);
 			const metadata = await request(`repos/${repo.nameWithOwner}`, token);
 			const readme = await optionalRequest(`repos/${repo.nameWithOwner}/readme`, token);
-			const draft = draftEntry(metadata, readme ? Buffer.from(readme.content, 'base64').toString('utf8') : '', ids, entries);
-			if (!draft) { console.log(`Skipped ${metadata.full_name}: id already exists or cannot be generated.`); continue; }
+			const text = readme ? Buffer.from(readme.content, 'base64').toString('utf8') : '';
+			let draft;
+			if (preview) {
+				const { prepareSubmission } = await import('./submission.js');
+				const release = await optionalRequest(`repos/${repo.nameWithOwner}/releases/latest`, token);
+				draft = await prepareSubmission(metadata, text, release, ids, entries);
+				if (draft.hold) { log(`Held ${repo.nameWithOwner}: ${draft.hold}`); continue; }
+			} else draft = draftEntry(metadata, text, ids, entries);
+			if (!draft) { log(`Skipped ${metadata.full_name}: id already exists or cannot be generated.`); continue; }
 			ids.add(draft.id);
 			if (dryRun) {
-				console.log(`\nWould open PR: Add ${draft.record.name} (${draft.section})\nBranch: ${draft.branch}\nFile: ${draft.path}\n\n${draft.yaml}\n${formatPullRequestBody(draft, listUrl)}`);
+				log(`\nWould open PR: Add ${draft.record.name} (${draft.section})\nBranch: ${draft.branch}\nFile: ${draft.path}\n\n${draft.yaml}\n${formatPullRequestBody(draft, listUrl)}`);
 			} else {
 				const url = await syncPullRequest(process.env.GITHUB_TOKEN, repository, draft, listUrl);
 				pulls[repo.nameWithOwner.toLowerCase()] = url;
-				console.log(`${repo.nameWithOwner}: ${url}`);
+				log(`${repo.nameWithOwner}: ${url}`);
 			}
-		} catch (error) { failed = true; console.error(`${repo.nameWithOwner}: ${error.message}`); }
+		} catch (error) { failed = true; console.error(terminalText(`${repo.nameWithOwner}: ${error.message}`)); }
 	}
 	const body = formatIssueBody(result, listUrl, pulls);
 	if (dryRun) {
-		if (result.missing.length) console.log(`\n${TITLE}\n\n${body}`);
+		if (result.missing.length) log(`\n${TITLE}\n\n${body}`);
 		console.log('Dry run: no branch, PR or issue changes.');
 	} else {
 		await syncIssue(process.env.GITHUB_TOKEN, repository, result, body);
@@ -683,5 +699,5 @@ async function main() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-	main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+	main().catch((error) => { console.error(terminalText(error.message)); process.exitCode = 1; });
 }
