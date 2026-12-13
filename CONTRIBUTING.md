@@ -129,4 +129,4 @@ Use Node.js 24, npm and Python 3. From the repository root, run `npm ci` once to
 
 For UI changes, follow the [theme guide](docs/theme-spec.md) and include desktop and 390px-wide previews in the PR.
 
-**Commit source files only.** Don’t edit synced files (`data/github.json`, `data/readme/`, `data/contributors.json`, `data/watch.json`, `data/compat.json`) or commit build output (`src/lib/data.json`, `src/lib/server/details.json`, `static/catalog.json`, `static/media/`). If those appear in your changes, leave them out of the PR.
+**Commit source files only.** Don’t edit synced files (`data/github.json`, `data/health.json`, `data/readme/`, `data/contributors.json`, `data/watch.json`, `data/compat.json`) or commit build output (`src/lib/data.json`, `src/lib/server/details.json`, `static/catalog.json`, `static/media/`). If those appear in your changes, leave them out of the PR.

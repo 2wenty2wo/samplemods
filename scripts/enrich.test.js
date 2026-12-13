@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { render } from './catalog-health.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -52,7 +53,7 @@ globalThis.fetch = async (url, { headers }) => {
     const file = target.pathname.split('/contents/')[1];
     assert.ok(!/[ ]/.test(file), 'readme_path segments are URL-encoded');
     const name = decodeURIComponent(file);
-    if (name.includes('missing')) return reply({ message: 'Not Found' }, 404);
+    if (name.includes('missing') && !process.env.RECOVER_OVERRIDE) return reply({ message: 'Not Found' }, 404);
     if (name.includes('503')) return reply({}, 503);
     return reply({ type: 'file', encoding: 'base64', path: name, content: Buffer.from('# ' + name + '\\r\\nOverride').toString('base64') });
   }
@@ -76,7 +77,7 @@ try {
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'gone'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'apps', 'z'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'external'), { recursive: true });
-	for (const file of ['downloads.js', 'plugin-controls.js', 'enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js', 'readme-cache.js']) {
+	for (const file of ['catalog-health.js', 'health-downloads.js', 'downloads.js', 'plugin-controls.js', 'enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js', 'readme-cache.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'z', 'app.yaml'), 'repo: owner/z\n');
@@ -157,9 +158,10 @@ try {
 	const limited = run({ RATE_LIMIT: '1' });
 	assert.notEqual(limited.status, 0);
 	assert.match(limited.stderr, /rate limited.*retry.*GITHUB_TOKEN/);
-	const missing = run({ GONE_404: '1', ENRICH_404_PATH: report404 });
+	const missing = run({ CATALOG_HEALTH: '1', GONE_404: '1', ENRICH_404_PATH: report404 });
 	assert.equal(missing.status, 0, missing.stderr || missing.stdout);
 	assert.match(`${missing.stdout}\n${missing.stderr}`, /::warning::GitHub owner\/gone: 404, keeping previous snapshot/);
+	assert.equal(JSON.parse(fs.readFileSync(path.join(fixture, 'data/health.json'))).repos['owner/gone'], 1);
 	const afterMissing = JSON.parse(fs.readFileSync(output, 'utf8'));
 	assert.equal(afterMissing['owner/a'].stars, 99, 'other repos must still update when one repo 404s');
 	assert.deepEqual(afterMissing['owner/gone'], goneSnapshot, '404 repo must keep previous github.json entry');
@@ -205,15 +207,27 @@ try {
 
 	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml'), 'repo: owner/a\nrelease_prefix: v\nreadme_path: ports/mpc-sample/missing.md\n');
 	fs.writeFileSync(cache('a-port'), marked('ports/mpc-sample/missing.md'));
-	const keptGood = run({ EXPECT_PREFIX: '1' });
+	const healthEnv = { EXPECT_PREFIX: '1', CATALOG_HEALTH: '1' };
+	const keptGood = run(healthEnv);
 	assert.equal(keptGood.status, 0, keptGood.stderr);
 	assert.match(keptGood.stderr, /::warning::a-port: could not fetch readme_path ports\/mpc-sample\/missing\.md from owner\/a/);
 	assert.equal(fs.readFileSync(cache('a-port'), 'utf8'), marked('ports/mpc-sample/missing.md'), 'a failed fetch keeps the last good copy of that file');
+	const health = () => JSON.parse(fs.readFileSync(path.join(fixture, 'data/health.json'), 'utf8'));
+	const port = { id: 'a-port', section: 'apps', media: [], record: { repo: 'owner/a', readme_path: 'ports/mpc-sample/missing.md' } };
+	const report = old => render([port], JSON.parse(fs.readFileSync(output)), health(), () => fs.readFileSync(cache('a-port'), 'utf8'), old);
+	const ticked = report().replace('[ ]', '[x]');
+	assert.match(ticked, /\[x\].*README refresh failed/);
+	const skipped = run({ ...healthEnv, FAIL_RELEASES_502: '1' });
+	assert.equal(skipped.status, 0, skipped.stderr);
+	assert.equal(report(ticked), ticked, 'skipping the override preserves the warning and acknowledgement');
+	const recovered = run({ ...healthEnv, RECOVER_OVERRIDE: '1' });
+	assert.equal(recovered.status, 0, recovered.stderr);
+	assert.doesNotMatch(report(ticked), /README refresh failed/);
 
 	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml'), 'repo: owner/a\nrelease_prefix: v\nreadme_path: docs/missing-new.md\n');
 	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\nreadme_path: docs/x503.md\n');
 	fs.writeFileSync(cache('a-boot'), '# A\nREADME');
-	const noGood = run({ EXPECT_PREFIX: '1' });
+	const noGood = run(healthEnv);
 	assert.equal(noGood.status, 0, noGood.stderr);
 	assert.match(noGood.stderr, /::warning::a-port: could not fetch readme_path docs\/missing-new\.md/);
 	assert.match(noGood.stderr, /::warning::a-boot: could not fetch readme_path docs\/x503\.md from owner\/a \(GitHub owner\/a\/contents\/docs\/x503\.md\?ref=develop: HTTP 503/);
@@ -226,8 +240,9 @@ try {
 	fs.writeFileSync(cache('a-port'), marked('ports/mpc-sample/README.md').replace(/\n/g, '\r\n'));
 	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\nreadme_path: docs/y.md\n');
 	fs.writeFileSync(cache('a-boot'), '# A\nREADME');
-	const retained = run({ EXPECT_PREFIX: '1', FAIL_RELEASES_502: '1' });
+	const retained = run({ ...healthEnv, FAIL_RELEASES_502: '1' });
 	assert.equal(retained.status, 0, retained.stderr);
+	assert.deepEqual(health().failed, {}, 'changed paths discard stale warnings even during an outage');
 	assert.ok(fs.existsSync(cache('a-port')), 'a retained repo keeps the matching override copy, CRLF checkout included');
 	assert.ok(!fs.existsSync(cache('a-boot')), 'a retained repo drops a root README cached for a readme_path entry');
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME', 'a retained repo keeps the root README for entries without readme_path');
