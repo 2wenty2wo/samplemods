@@ -88,14 +88,7 @@ for (const { id, section, file, dir, record, media } of entries) {
 			failed = true;
 		}
 	}
-	if (record.firmware_ignore) {
-		for (const build of record.firmware_ignore) {
-			if (typeof build !== 'string' || !/^1\.[3-9]\.\d+\.\d+$/.test(build)) {
-				console.error(`${file}: firmware_ignore entry must be a firmware build like 1.4.0.7 (got ${JSON.stringify(build)})`);
-				failed = true;
-			}
-		}
-	}
+
 	const pluginError = pluginFirmwareError({ section, record, file });
 	if (pluginError) {
 		console.error(pluginError);

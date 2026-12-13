@@ -125,10 +125,12 @@ properties:
   firmware_ignore:
     type: array
     uniqueItems: true
-    description: Firmware builds mentioned upstream that should not be flagged for review
+    description: >-
+      Exact firmware watch labels to exclude permanently. Quote each value, e.g.
+      "1.4", "1.4+", "1.4.0+" or "1.4.0.8". A line does not suppress individual builds.
     items:
       type: string
-      pattern: '^1\.[3-9]\.\d+\.\d+$'
+      pattern: '^1\.[3-9](?:\.\d+\.\d+|(?:\.\d+)?\+)?$'
   install:
     type: string
     enum:
