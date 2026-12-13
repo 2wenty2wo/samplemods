@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import childProcess from 'node:child_process';
 import { syncBuiltinESMExports } from 'node:module';
-import { inspectControls, runInspections } from './plugin-controls.js';
+import { inspectControls, readZip, runInspections } from './plugin-controls.js';
 import { packageKey, resolvePackages } from './downloads.js';
 const repo = 'owner/demo';
 const entry = { id: 'demo', section: 'knob-fx', record: { repo } };
@@ -55,6 +55,7 @@ import sys
 sys.stdout.buffer.write(archive(dict(name='Demo', version='2', file32='VST/demo.so',
     knobs=[dict(label='Tone')], shiftKnobs=[dict(label='Gain')])))
 `], { cwd: import.meta.dirname });
+assert.equal(await readZip(asset.browser_download_url, async () => new Response(zip), true), null);
 const target = 'https://release-assets.githubusercontent.com/demo.zip';
 const requests = [];
 const { spawnSync } = childProcess;

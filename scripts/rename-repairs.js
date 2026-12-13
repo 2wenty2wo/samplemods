@@ -1,15 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { findHealth } from './catalog-health.js';
+import { git, publishRepairs } from './publish-repairs.js';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 import yaml from 'js-yaml';
 import { readEntries, GITHUB_REPO_RE, SECTION_FILES } from './catalog.js';
 import { repoId, cataloguedRepoNames, request } from './check-star-list.js';
 
-const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).trim();
 const json = (root, name) => JSON.parse(fs.readFileSync(path.join(root, 'data', name), 'utf8'));
 
 // A refreshed snapshot alone cannot prove identity: the old name may have been reused.
@@ -91,49 +89,25 @@ export function prepare(root, { id, section, repo, target, slug }) {
 	return tree;
 }
 
-function branchFor(item) {
+function branchFor({ id, section, repo, target, number, slug }) {
+	const item = { id, section, repo, target, number, slug };
 	const key = createHash('sha256').update(JSON.stringify(item)).digest('hex').slice(0, 16);
 	return `auto/rename-${item.number}-${key}`;
 }
 
 export async function propose(root, repository, api, fetcher = fetch) {
-	const base = `repos/${repository}`;
-	if (git(root, 'status', '--porcelain', '--', 'data')) throw Error('Refusing uncommitted catalog changes');
-	const head = git(root, 'rev-parse', 'HEAD');
-	const [owner] = repository.split('/');
-	const readReport = async () => (await findHealth(repository, api))?.body ?? '';
 	const unchecked = (body, item) => body.split('\n').some(line => line.startsWith(`- [ ] [${item.id}](`) &&
 		line.includes(` — Repository renamed to \`${item.target}\``));
-	let report;
-	const skip = async item => {
-		report ??= await readReport();
-		if (!unchecked(report, item)) return true;
-		const branch = branchFor(item);
-		const history = await api(`${base}/pulls?state=all&head=${owner}:${branch}&per_page=100`);
-		if (history.length) return true;
-		try { await api(`${base}/git/ref/heads/${branch}`); }
-		catch (error) { if (error.status !== 404) throw error; return false; }
-		console.warn(`::warning::Branch ${branch} exists without PR history. Inspect it manually; left untouched.`);
-		return true;
-	};
-	const items = await repairs(root, { fetcher, skip });
-	let created = 0;
-	for (const item of items) {
-		const tree = prepare(root, item);
-		if ((await api(`${base}/git/ref/heads/main`)).object.sha !== head) throw Error('main changed; retry next refresh');
-		const branch = branchFor(item);
-		const title = `Update ${item.id} after repository rename`;
-		const body = `\`${item.repo}\` → \`${item.target}\` (GitHub repository ID ${item.number}).\n\n` +
-			`History, the old URL redirect and the current public repository agree. Redirect \`${item.id}\` to \`${item.slug}\`. ` +
-			'Check the upstream downloads and listing before approving. Closing this proposal suppresses the same rename.';
-		if (!unchecked(await readReport(), item)) continue;
-		const next = await api(`${base}/git/trees`, 'POST', { base_tree: git(root, 'rev-parse', 'HEAD^{tree}'), tree });
-		const commit = await api(`${base}/git/commits`, 'POST', { message: title, tree: next.sha, parents: [head] });
-		await api(`${base}/git/refs`, 'POST', { ref: `refs/heads/${branch}`, sha: commit.sha });
-		await api(`${base}/pulls`, 'POST', { head: branch, base: 'main', title, body, draft: true });
-		created++;
-	}
-	return created;
+	return publishRepairs(root, repository, api, async skip => {
+		const items = await repairs(root, { fetcher, skip });
+		return items.map(item => {
+			const title = `Update ${item.id} after repository rename`;
+			const body = `\`${item.repo}\` → \`${item.target}\` (GitHub repository ID ${item.number}).\n\n` +
+				`History, the old URL redirect and the current public repository agree. Redirect \`${item.id}\` to \`${item.slug}\`. ` +
+				'Check the upstream downloads and listing before approving. Closing this proposal suppresses the same rename.';
+			return { ...item, title, body, tree: prepare(root, item) };
+		});
+	}, unchecked, branchFor);
 }
 
 export async function main(root, publish, env, api = request, fetcher = fetch) {

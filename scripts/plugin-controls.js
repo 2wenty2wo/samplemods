@@ -5,13 +5,13 @@ import { packageKey } from './downloads.js';
 const limit = 8 * 1024 * 1024;
 const inspectorVersion = 2;
 
-async function readZip(url) {
+export async function readZip(url, fetcher = fetch, repair = false) {
 	const signal = AbortSignal.timeout(20000);
-	let response = await fetch(url, { signal, redirect: 'manual' });
+	let response = await fetcher(url, { signal, redirect: 'manual' });
 	if (response.status === 302) {
 		const target = new URL(response.headers.get('location'));
 		if (target.origin !== 'https://release-assets.githubusercontent.com') throw new Error('redirect');
-		response = await fetch(target, { signal, redirect: 'error' });
+		response = await fetcher(target, { signal, redirect: 'error' });
 	}
 	if (!response.ok || Number(response.headers.get('content-length')) > limit) throw new Error('download');
 	const chunks = [];
@@ -22,7 +22,9 @@ async function readZip(url) {
 		chunks.push(part);
 	}
 	const script = fileURLToPath(new URL('./inspect-plugin.py', import.meta.url));
-	const result = spawnSync('python3', ['-I', script], { input: Buffer.concat(chunks), timeout: 5000, maxBuffer: 256 * 1024, env: { PATH: process.env.PATH } });
+	const args = ['-I', script];
+	if (repair) args.push('--repair');
+	const result = spawnSync('python3', args, { input: Buffer.concat(chunks), timeout: 5000, maxBuffer: 256 * 1024, env: { PATH: process.env.PATH } });
 	if (result.error) throw result.error;
 	if (result.status === 65) return null; // Invalid package, not a failed inspector.
 	if (result.status !== 0) throw new Error('inspector failed');
