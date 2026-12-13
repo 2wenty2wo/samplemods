@@ -41,7 +41,7 @@ export const SECTION_EXPLAINERS = {
   plugins:
     "Instruments and effects that load inside a host app such as Melodee or hdslaveOS.",
   "knob-fx":
-    "Third-party effects that stock firmware 1.4 loads into Knob FX and Input FX, no app needed.",
+    "On stock MPC Sample firmware 1.4+, use these effects as Knob FX during playback or as Input FX to process incoming audio while sampling.",
   games: "Games and game runtimes playable directly on the MPC Sample.",
   tools:
     "Launchers, emulators and computer or browser companions for the MPC Sample.",
