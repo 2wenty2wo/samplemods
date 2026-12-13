@@ -1,0 +1,15 @@
+name: BRoland 995
+description: >-
+  A pack of 18 Knob FX for MPC Sample: Roland 995 adds sampler coloration, and 17
+  SP-606-inspired effects include tape echo, vinyl simulation and pitch shifting.
+  SampQOL 0.5.0 also lists them as mixer inserts.
+repo: bounyotm/Broland-995
+author: Digger Secrets by Bogda
+status: experimental # Release notes: "Tested on SampQOL 0.5.0". No separate stock test reported.
+firmware: 1.4.0+ # Release notes: "Requires MPC Sample firmware 1.4.0 or later and Custom Plug-In Support."
+install: sd-card
+runs_on: [device]
+audience: [musician]
+tags: [knob-fx, effect, lo-fi, delay, reverb]
+price: free
+source: closed # Maker's submission; the public repo contains the README and license, not the DSP source.
