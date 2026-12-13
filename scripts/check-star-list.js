@@ -304,7 +304,8 @@ export function formatPullRequestBody(draft, listUrl, validation = null) {
 		if (draft.record[extra]) fields.push(extra);
 	}
 	const lines = [`Draft catalog entry for [${draft.record.repo}](https://github.com/${draft.record.repo}), found in the [star list](${listUrl}).`, '',
-		...(draft.review ? [...draft.review.map(line => `- ${markdownText(line)}`), ''] : []),
+		...(draft.review?.length ? ['### Evidence for review (verify against upstream)', '',
+			...draft.review.map(line => `- ${markdownText(terminalText(line))}`), ''] : []),
 		'Each inferred field below is a **GUESS** to check.', '',
 		...fields.map((field) => {
 			const value = field === 'section' ? draft.section : draft.record[field];
@@ -340,10 +341,30 @@ export function runGh(args, token) {
 	return execFileSync('gh', args, { encoding: 'utf8', env: { ...process.env, GH_TOKEN: token, GITHUB_TOKEN: token }, maxBuffer: 1024 * 1024 });
 }
 
-export async function syncPullRequest(token, repository, draft, listUrl, { gh = runGh, validate = validateDraft } = {}) {
+// Advisory only. A held preview must not suppress a starred project or change its YAML.
+export async function submissionReview(metadata, readme, ids, entries, getRelease) {
+	if (metadata.private !== false) return [];
+	try {
+		const { prepareSubmission, sourceExcerpt } = await import('./submission.js');
+		const release = await getRelease();
+		const preview = await prepareSubmission(metadata, readme, release, ids, entries);
+		const stable = release?.draft === false && release.prerelease === false;
+		const channel = stable ? `Latest stable release: ${release.tag_name}` : 'No stable release found';
+		if (preview.hold) return [`Manual review: ${preview.hold}`, channel,
+			sourceExcerpt('README', readme), stable && sourceExcerpt('Release notes', release.body)].filter(Boolean);
+		const fields = ['install', 'firmware', 'hosts', 'requires', 'tags'].filter(key => preview.record[key])
+			.map(key => `${key}: ${preview.record[key]}`);
+		return [`Suggested section: ${preview.section}`, channel, ...fields, ...preview.review];
+	} catch {
+		return ['Evidence unavailable — verify upstream manually.'];
+	}
+}
+
+export async function syncPullRequest(token, repository, draft, listUrl, { gh = runGh, validate = validateDraft, review } = {}) {
 	if (draft.branch !== `auto/add-${draft.id}` || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(draft.id)) throw new Error('Refusing to write outside auto/add-<id>.');
 	const existing = JSON.parse(gh(['pr', 'list', '--repo', repository, '--state', 'open', '--head', draft.branch, '--json', 'url', '--limit', '1'], token));
 	if (existing.length) return existing[0].url;
+	if (review) draft = { ...draft, review: await review() };
 	const base = `repos/${repository}`;
 	const branch = await optionalRequest(`${base}/git/ref/heads/${draft.branch}`, token);
 	let candidate = draft;
@@ -678,11 +699,15 @@ async function main() {
 				if (draft.hold) { log(`Held ${repo.nameWithOwner}: ${draft.hold}`); continue; }
 			} else draft = draftEntry(metadata, text, ids, entries);
 			if (!draft) { log(`Skipped ${metadata.full_name}: id already exists or cannot be generated.`); continue; }
+			const previousIds = new Set(ids);
 			ids.add(draft.id);
 			if (dryRun) {
 				log(`\nWould open PR: Add ${draft.record.name} (${draft.section})\nBranch: ${draft.branch}\nFile: ${draft.path}\n\n${draft.yaml}\n${formatPullRequestBody(draft, listUrl)}`);
 			} else {
-				const url = await syncPullRequest(process.env.GITHUB_TOKEN, repository, draft, listUrl);
+				const url = await syncPullRequest(process.env.GITHUB_TOKEN, repository, draft, listUrl, {
+						review: () => submissionReview(metadata, text, previousIds, entries,
+							() => optionalRequest(`repos/${repo.nameWithOwner}/releases/latest`, token))
+					});
 				pulls[repo.nameWithOwner.toLowerCase()] = url;
 				log(`${repo.nameWithOwner}: ${url}`);
 			}

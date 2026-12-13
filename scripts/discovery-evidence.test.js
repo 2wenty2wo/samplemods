@@ -171,3 +171,8 @@ test('device-specific project descriptions count, unlike examples or attribution
 		assert.match(await check(readme(text), stable, zip), /^Ready — /, text);
 	}
 });
+
+test('submission evidence exceptions do not affect scheduled discovery', async () => {
+	assert.match(await check(readme(support), { ...stable, assets: [asset('Echo-mpc-sdk.zip')] }), /no unambiguous MPC ZIP/);
+	assert.match(await check(readme(`${support}\nThe MPC Sample has no screen.`), stable), /support unclear/);
+});

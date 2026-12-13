@@ -7,6 +7,23 @@ import { sampleClaims, deviceZip, probe } from './discovery-evidence.js';
 const sdApp = /^an? (?:(?:mod )?tracker|synth|app|sequencer|sampler) for (?:the )?(?:akai )?mpc sample, run from an sd card[.!]?$/i;
 const hostClaim = /^([\w -]+) for (?:the )?(?:akai )?mpc sample \/ ([\w -]+?)(?:,|\.|$)/i;
 const knobClaim = /^(?:also )?runs on (?:the )?(?:akai )?mpc sample as (?:a )?knob fx\b/i;
+const knobSetup = /^(?:mpc sample \(knob fx\): firmware 1\.4\.0 or later, (?:midi config > dev enhancements \(beta\) > )?custom plug-in support[.!]?$|requires mpc sample firmware 1\.4\.0 or later with custom plug-in support enabled\.)/i;
+const osRequirement = /^needs mpc os \d+(?:\.\d+)*(?: or later)?(?:,? with (?:preferences > enhancements \(beta\) > )?external plugin support on(?: \(preferences > enhancements \(beta\)\))?)?\. /i;
+const sampleFx = /^(?:external plugin support\)\. )?(?:on the mpc sample it runs as|it (?:also )?runs on the mpc sample as) (?:a )?knob fx\b/i;
+const untested = /\bnot tested on (?:a 64-bit mpc or )?(?:on )?(?:an? |the )?(?:akai )?mpc sample\b/i;
+
+// Mask only narrow non-compatibility phrases, leaving the original quote and any withdrawal intact.
+function vetoText(line) {
+	return line.replace(/\brecover an mpc sample that fails to boot\b/gi, '')
+		.replace(/^fixed crashes on the mpc sample\b/i, '')
+		.replace(/\b(?:doesn['’]t|isn['’]t|won['’]t|future release|coming soon|cancelled|canceled|disabled|broken|fails?|crashes|can[’']t)\b/gi, 'not')
+		.replace(/\bno (?:plugin screen|screen|skin|midi in or out)\b/gi, '')
+		.replace(/\bnot (?:affiliated with|endorsed by|made, endorsed or supported by) (?:akai|inmusic)\b/gi, '')
+		.replace(/\bnot on a knob\b|^no change to\b|\bcpu usage have not been measured\b/gi, '')
+		.replace(/\bcpu use (?:on the mpc )?was not measured\b/gi, '')
+		.replace(untested, '');
+}
+
 const knobHeading = /^mpc sample \(knob fx\)$/i;
 
 // Give underlined and hash headings the same provenance in the line-based scanner.
@@ -20,7 +37,13 @@ function claimText(markdown) {
 			return token.raw;
 		}).join('');
 	}
-	return blocks(Lexer.lex(markdown));
+	return blocks(Lexer.lex(markdown)).replace(/(on the mpc sample it)\n[ \t]*(runs as (?:a )?knob fx)/gi, '$1 $2');
+}
+
+export function sourceExcerpt(label, markdown) {
+	const line = claimText(markdown ?? '').replace(/<!--[\s\S]*?(?:-->|$)/g, '\n')
+		.split('\n').find(line => /\bmpc sample\b/i.test(line));
+	return line && `${label}: ${line.trim().slice(0, 220)}`;
 }
 
 function copyToCard(step) {
@@ -40,11 +63,22 @@ export async function prepareSubmission(metadata, readme, release, ids, catalog,
 	const stable = release?.draft === false && release.prerelease === false;
 	const notes = stable ? release.body ?? '' : '';
 	const project = repo.split('/')[1];
-	const claims = sampleClaims([readme, notes].map(claimText), project, line => {
+	const architectures = new Set();
+	const documents = [readme, notes].map(claimText);
+	const mentions = new Map();
+	const claims = sampleClaims(documents, project, (line, index, heading) => {
+		if (!heading && !line.startsWith('>') && untested.test(line)) {
+			const start = Math.max(0, line.search(untested) - 60);
+			mentions.set(index ? 'Release notes' : 'README', line.slice(start, start + 220));
+		}
+		const target = line.match(/^mpc sample: use the `?-mpc-(aarch64|armv7)\.zip`? build\.?$/i);
+		if (target && !heading) architectures.add(target[1].toLowerCase());
+		const subject = line.match(/^([\w &.-]+?) (?:also )?runs on the mpc sample as (?:a )?knob fx[.!:]/i)?.[1];
+		if (subject && repoId(subject.replaceAll('&', 'and')).replaceAll('-', '') === repoId(project).replaceAll('-', '')) return true;
 		const name = line.match(hostClaim)?.[1];
 		if (name) return repoId(name) === repoId(project).replace(/-sample$/, '');
-		return knobClaim.test(line) || knobHeading.test(line) || sdApp.test(line);
-	});
+		return knobClaim.test(line) || knobHeading.test(line) || sdApp.test(line) || knobSetup.test(line) || sampleFx.test(line.replace(osRequirement, ''));
+	}, vetoText);
 	// A format heading can refine support, but cannot establish it.
 	if (!claims.some(({ line, heading }) => !heading && !knobHeading.test(line))) return { hold: 'MPC Sample support unclear or contradicted' };
 	const types = new Map();
@@ -52,13 +86,15 @@ export async function prepareSubmission(metadata, readme, release, ids, catalog,
 		const host = claim.line.match(hostClaim)?.[2];
 		if (host) types.set(`host:${host.toLowerCase()}`, claim);
 		else if (sdApp.test(claim.line)) types.set('apps', claim);
-		else if (/\bknob fx\b/i.test(claim.line)) types.set('knob-fx', claim);
+		else if (knobSetup.test(claim.line) || /\bknob fx\b/i.test(claim.line)) {
+			if (!types.has('knob-fx') || (!claim.heading && !knobHeading.test(claim.line))) types.set('knob-fx', claim);
+		}
 	}
 	if (types.size > 1) return { hold: 'Conflicting project types' };
 	const { line, index } = types.values().next().value ?? claims[0];
 	const source = index ? 'Release notes' : 'README';
 	const host = line.match(hostClaim)?.[2];
-	const section = sdApp.test(line) ? 'apps' : host ? 'plugins' : /\bknob fx\b/i.test(line) ? 'knob-fx' : null;
+	const section = sdApp.test(line) ? 'apps' : host ? 'plugins' : types.has('knob-fx') ? 'knob-fx' : null;
 	const draft = draftEntry(metadata, readme, ids, catalog, section && { section, reason: `${source}: ${line.slice(0, 180)}` });
 	if (!draft) return { hold: 'Catalog ID unavailable' };
 	if (draft.section === 'mods' && draft.reason.startsWith('No matching')) return { hold: 'Catalog section unclear' };
@@ -67,9 +103,20 @@ export async function prepareSubmission(metadata, readme, release, ids, catalog,
 	delete record.price;
 	delete evidence.price;
 	const review = [`${source}: ${line.slice(0, 220)}`];
+	for (const [origin, excerpt] of mentions) review.push(`Possible untested hardware mention — verify (${origin}): ${excerpt}`);
 	if (draft.section === 'knob-fx') {
 		if (!stable) return { hold: 'No stable release' };
-		const url = deviceZip(repo, release);
+		if (architectures.has('armv7')) return { hold: 'Check conflicting MPC Sample architecture' };
+		const explicitFx = types.has('knob-fx') && !knobHeading.test(line) && !types.get('knob-fx').heading;
+		const url = deviceZip(repo, release, { allowSdk: explicitFx, aarch64: architectures.has('aarch64') });
+		// A collection's latest release can be a different product from the one described.
+		const product = url?.split('/').at(-1).match(/^(.+?)(?:-v?\d+(?:\.\d+)*)?-mpc-(?:sdk|aarch64)\.zip$/i)?.[1];
+		if (product && repoId(product).replaceAll('-', '') !== repoId(project).replaceAll('-', '')) {
+			return { hold: 'Check ZIP product against repository' };
+		}
+		if (!url && Array.isArray(release.assets) && release.assets.some(a => /-mpc-(?:armv7|aarch64)\.zip$/i.test(a?.name))) {
+			return { hold: 'No unambiguous MPC ZIP; check architecture-specific builds' };
+		}
 		if (!url || !await probe(url, fetcher)) return { hold: 'No verified MPC ZIP' };
 		review.push(`Latest stable release: ${url.split('/').at(-1)} — ZIP signature checked, not hardware tested.`,
 			'Capture Normal and Shift screenshots; skip Shift if identical.');
