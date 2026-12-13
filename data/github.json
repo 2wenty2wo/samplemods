@@ -1980,7 +1980,26 @@
     "inspections": {
       "nightterrorz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:d2a41c824966df0c7b4e91014eeda7220b595fd73dadd5ab733db6088f84340d",
+          "controls": {
+            "name": "Night Terrorz",
+            "version": "0.3.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Feedback",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Drift",
+              "Nebula",
+              "Dark"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2017,7 +2036,26 @@
     "inspections": {
       "numbat": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:4df5a0e2c3db828c266a25246ca8dd0530111b9120255c0e5211e3d6ec52017c",
+          "controls": {
+            "name": "Numbat",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Rate",
+              "Feed",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Depth",
+              "Form",
+              "Stages"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2063,7 +2101,26 @@
     "inspections": {
       "oldhabits": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:a1bd5c8640c07fc753b1f184ea5162fb7293442eaacf70903477ed8556483c95",
+          "controls": {
+            "name": "Old Habits",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Level",
+              "Repeats",
+              "Size"
+            ],
+            "shiftKnobs": [
+              "Modify",
+              "Spread",
+              "Scan"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2100,7 +2157,26 @@
     "inspections": {
       "overtimez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:b61d95344f9759d03f1260cf4a2cd9a37ff21b0124d4a5b7ab0bea93d1a71db6",
+          "controls": {
+            "name": "Overtimez",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Feedbk",
+              "Wet"
+            ],
+            "shiftKnobs": [
+              "Cluster",
+              "Color",
+              "Tilt"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2146,7 +2222,26 @@
     "inspections": {
       "puddlez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:91be862ae40d4c1fab29a36dce911a278de1034b5442b71c556c7dbb8c3e2297",
+          "controls": {
+            "name": "Puddlez",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Depth",
+              "Rate",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Damp",
+              "LPG",
+              "Delay"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2222,7 +2317,26 @@
     "inspections": {
       "quaddreamz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:395c32f2645cc9b40351ed850eb2df94496518d767c7157643e48d334e590cb9",
+          "controls": {
+            "name": "Quad Dreamz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Decay",
+              "Time",
+              "Effects"
+            ],
+            "shiftKnobs": [
+              "Config",
+              "Rev Type",
+              "Feedbk"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2268,7 +2382,26 @@
     "inspections": {
       "raindropletz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:0943db330e69a56efbc4a19faa87564d3409c3ea7a39910d26600429c4e00055",
+          "controls": {
+            "name": "RainDropletz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Feedback",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Control",
+              "Algo",
+              "Low Pass"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2314,7 +2447,26 @@
     "inspections": {
       "relapse": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:e55a996ae6b24e71572279101b742ccff3effdd45e1e75a1f7f13a06fcfcc070",
+          "controls": {
+            "name": "Relapse",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Regen",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Tone",
+              "Depth",
+              "Rate"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2360,7 +2512,26 @@
     "inspections": {
       "riftz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:0f5334e8b19ecd275b8b18de4331ec5c4c9f2b2a455e2ce64f55d0ce693eba86",
+          "controls": {
+            "name": "Riftz",
+            "version": "0.3.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Halo",
+              "Destroy",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Size",
+              "Nutrient",
+              "Tube X"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2415,7 +2586,26 @@
     "inspections": {
       "rodentdrive": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:daa4e840470486e4f823f12105647184ddbe7de82a73a23535c948240261deb8",
+          "controls": {
+            "name": "Rodent Drive",
+            "version": "1.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Dist",
+              "Filter",
+              "Volume"
+            ],
+            "shiftKnobs": [
+              "Mix",
+              "Tight",
+              "Clip"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2452,7 +2642,26 @@
     "inspections": {
       "scrubz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:b19656ab9296ad3413df69f97e35fb1d66243b0b13a9a1865f93de43cb6117da",
+          "controls": {
+            "name": "Scrubz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Dynamics",
+              "Sens",
+              "Wet"
+            ],
+            "shiftKnobs": [
+              "Attack",
+              "EQ",
+              "Dry"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -2498,7 +2707,26 @@
     "inspections": {
       "shadowz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:a14bc484f1bb595584a0e095df277f52293f307d938fa62c67e6035b0cd53693",
+          "controls": {
+            "name": "Shadowz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Span",
+              "Filter"
+            ],
+            "shiftKnobs": [
+              "Mode",
+              "Width",
+              "Sync"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3522,7 +3750,7 @@
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
-    "stars": 27,
+    "stars": 28,
     "forks": 5,
     "pushed_at": "2026-12-12T20:21:20Z",
     "last_commit_at": "2026-12-12T20:21:16Z",
@@ -6320,8 +6548,8 @@
     "database_id": 1481550216,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-10T02:15:02Z",
-    "last_commit_at": "2026-12-07T01:52:51Z",
+    "pushed_at": "2026-12-13T01:42:11Z",
+    "last_commit_at": "2026-12-13T01:41:12Z",
     "contributors": 3,
     "open_issues": 3,
     "license": "Apache-2.0",
@@ -6329,10 +6557,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.8.1",
-      "published_at": "2026-12-06T20:27:39Z"
+      "tag": "v1.9.1",
+      "published_at": "2026-12-13T01:42:12Z"
     },
     "releases": [
+      {
+        "tag": "v1.9.1",
+        "name": "v1.9.1",
+        "prerelease": false,
+        "published_at": "2026-12-13T01:42:12Z",
+        "html_url": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.9.1",
+        "body": "## MPC Guitar v1.9.1\r\n\r\n### Dark Theme & New Skin\r\n- **New dark abstract background**: Replaced the parchment skin with a low-key, softly abstract guitar-neck background designed to keep controls clearly readable on the MPC touchscreen without visual distraction.\r\n- **Dark UI palette**: Updated `TUI.json` with high-contrast warm off-white primary labels, muted stone secondary hints/units, and luminous crimson active values/readouts that pair with the knob arcs.\r\n- **Updated signal-chain controls**: Redesigned the Chain tab stage/order buttons as dark translucent charcoal cards with crimson active borders and recolored the routing arrows (`chain_paths.png`) for the dark backdrop.\r\n\r\n### Sound Quality & DSP Improvements\r\n- **Cleaner driven highs**: The split-band Drive clipper now runs at 2x oversampling to reduce aliasing, with the clean bands delay-aligned to match and a 15 Hz high-pass applied only to the clipper output to strip DC offset.\r\n- **More even cabinet CPU usage**: Spread cabinet convolution tail work across partitions to smooth out per-block CPU spikes on MPC hardware.\r\n- **Smoother parameter automation**: `Gain` and `Mix` use a consistent 10 ms smoothing time constant at every sample rate, `Tone` sweeps follow host automation per sample, and `Tone` at 100% cleanly bypasses the low-pass filter.\r\n- **Smarter Trem Position switching**: Skips the momentary mute when switching `Trem Position` if both tremolo and reverse echo are idle.\r\n- **Denormal flushing**: Audio processing now flushes denormal floats on both ARM and x86 to prevent CPU spikes on decaying tails.\r\n\r\n### Build & Developer Tooling\r\n- **Clean build target**: Added `make clean` to `Makefile` to remove `build/`, `dist/`, and `dsp/target/` artifacts while keeping the pinned SDK intact.\r\n- **DSP measurement harness**: Added an offline measurement suite (`plugins/MPC Guitar/dsp/examples/measure`) and `docs/sound-quality.md` documenting level, distortion, latency, and CPU benchmarks.\r\n\r\n### Install\r\nDownload `mpc-guitar-1.9.1-mpc.zip`, unzip it, and copy the `MPC Guitar Project - VST - MPC Guitar` folder into `VST2 Plugins` on your MPC drive (see `INSTALL.txt` inside the archive for details).\r\n\r\n## What's Changed\r\n* Audit MPC Guitar sound quality and add a measurement harness by @jbrisbin in https://github.com/jbrisbin/mpc-guitar/pull/4\r\n* Flush denormals and smooth gain, mix, and tone by @jbrisbin in https://github.com/jbrisbin/mpc-guitar/pull/5\r\n* Smooth driven highs and spread cabinet CPU work by @jbrisbin in https://github.com/jbrisbin/mpc-guitar/pull/7\r\n\r\n\r\n**Full Changelog**: https://github.com/jbrisbin/mpc-guitar/compare/v1.8.1...v1.9.1",
+        "truncated": false
+      },
       {
         "tag": "v1.8.1",
         "name": "MPC Guitar 1.8.1",
@@ -6349,15 +6586,6 @@
         "published_at": "2026-12-05T18:53:16Z",
         "html_url": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.6.3",
         "body": "MPC Guitar 1.6.3 adds a **CHAIN** page and a **Before/After echo tremolo order control**, while keeping existing projects on their original signal path. It also includes clearer CHAIN text and MPC-confirmed fixes for missing headings and unreliable card taps.\n\n## See the signal path, without changing how tabs work\n\nOpen **CHAIN** on the fifth function key to see the wet signal path:\n\n**Touch Wah → Cab IR → Gain / Tone → Tremolo → Reverse → Mix / Out**\n\nThe original dry input bypasses those effects and joins the wet result at MAIN's global Mix. The overview shows live parameter values; tap a stage for its explanation and editing page, or tap Cab to see the full selected IR name.\n\n**Stage cards select details; they do not enable or bypass effects.** MAIN, WAH, TREM and REVERSE remain editing pages, not routing slots. Switching tabs never changes the audio path.\n\n## Choose what tremolo pulses\n\n**Trem Position** offers two useful orders:\n\n- **Before echo · original:** the 1.5.0 order. Tremolo pulses the phrase before reverse captures it, so the backwards swells and feedback contain the recorded pulse.\n- **After echo · pulse tails:** reverse captures the unpulsed wet phrase, then tremolo pulses the live wet audio and audible echo tails together.\n\nTo hear the difference, turn up TREM Depth and REVERSE Echo Level, play a chord, and leave space for its reversed swells. Compare the two orders between phrases. With Depth Off, or Echo Level Off and no audible echoes, the settled orders sound the same.\n\nOnly tremolo and reverse exchange places; this is not freely draggable pedal ordering. The choice is also assigned to CHAIN's Screen-mode **Q-Link 13**; focus it for the data wheel, or press Enter for the editor.\n\n### Switching is a setup choice, not a seamless morph\n\nA running order change fades the wet output down over 10 ms, discards old reverse history at silence, swaps the stages, then fades back up over 10 ms. **Changing order clears echo tails**, even with Depth Off. The original dry contribution remains unchanged. Avoid using order automation as a rhythmic effect.\n\nWah and reverse ducking still detect the original input. Tremolo Sync still follows playing transport, BPM and PPQ position; reverse Sync sets duration from BPM, even while stopped, without playhead alignment. Global Mix remains last.\n\n## MPC editor fixes\n\n- Corrected custom-component handle bindings that could leave the editor blank.\n- Restored page headings and other static labels.\n- Made CHAIN easier to read with wider two-row stage cards and larger, darker text.\n- Added full-card touch targets above the text on stage cards and both order choices, eliminating the patchy tapping reported during device testing.\n\n**On-device confirmation:** headings render, whole cards respond reliably, and both order buttons work on the tested MPC. Hardware focus/Q-Link/Enter behavior, project save/reload, audio switching under load and ARM CPU performance still merit device testing; the UI confirmation is not a claim that every hardware audio scenario was tested.\n\n## Compatibility and upgrading\n\n- UID **JGZ1**, all existing parameter identities/order and previous hardware mappings are preserved. Trem Position is appended at parameter index **12**.\n- Older projects and all Clean, Warm and Dark factory programs use **Before echo**. New saved states retain either order.\n- The MPC Sample's six knobs remain **Gain / Tone / Mix**, with SHIFT **Cab / Sens / Sweep**. It has no CHAIN editor and cannot edit order, tremolo or reverse.\n- Factory cabinets and user IR support are retained. **Back up projects and `Content/IRs/` before updating.** Preserve or restore your custom IRs, replace the existing plugin folder rather than installing a duplicate with the same UID, and restart the MPC to reload the plugin and skins.\n\n## Install\n\nDownload **mpc-guitar-1.6.3-mpc.zip** below. It contains both **ARM32 and ARM64** libraries, skins, a README and installation instructions.\n\n1. Requires **MPC OS 3.10.1+**, with Preferences → Enhancements (Beta) → **Enable Enhancements** and **External Plugin Support** enabled.\n2. Unzip and copy **MPC Guitar Project - VST - MPC Guitar** into **VST2 Plugins** at the root of an MPC drive, SD card or USB drive.\n3. Add **MPC Guitar** from **External Plugins** to an insert slot.\n\nFor **MPC Sample firmware 1.4.0+**, enable **Custom Plug-In Support** under Dev Enhancements and install through the microSD card in SD Card Access mode.\n\n## Verification\n\n- Full pre-push `make package`: **15 Rust tests, 14 native host/skin tests and 20 SDK host-simulator checks passed**; native, ARM32 and ARM64 builds succeeded.\n- `make validate`: **0 errors, 0 warnings**.\n- Native tests cover both orders, feedback and ducking, partial Mix, 44.1/48 kHz, variable/in-place buffers, switching and discarded tails, and legacy state compatibility.\n- The release ZIP passes archive-integrity checks and matches the built files and committed skins. Its installed plugin payload is identical to the 1.6.3 ZIP tested on MPC; only the bundled README was updated afterward.\n- GitHub reported no CI checks for the release commit; the results above are local checks, not GitHub CI results.\n\nThird-party plugins run inside the MPC process. Save your work, start at low monitoring volume and leave headroom: this plugin is **not an output limiter**.\n\n[Changes since 1.5.0](https://github.com/jbrisbin/mpc-guitar/compare/v1.5.0...v1.6.3) · [Factory IR credits and licenses](https://github.com/jbrisbin/mpc-guitar/blob/v1.6.3/plugins/MPC%20Guitar/irs/CREDITS.md)\n\n**SHA-256** (`mpc-guitar-1.6.3-mpc.zip`):\n\n`938ee7f24f4458d73ec70068c4b834a8ad8bce4ae6d0ac8966459cc10078464c`\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.5.0",
-        "name": "MPC Guitar 1.5.0",
-        "prerelease": false,
-        "published_at": "2026-12-05T14:56:16Z",
-        "html_url": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.5.0",
-        "body": "MPC Guitar 1.5.0 adds **ducked reverse echo** on a new **REVERSE** tab, plus the **TREM** page introduced since the previous published release, 1.3.2. Both are part of MPC Guitar, not separate plugins. The original MAIN and WAH pages remain unchanged.\n\n## What's new\n\n### REVERSE: play a phrase, leave some space\n\n- **Time:** 50–2000 ms choices, plus half-, quarter-, eighth- and sixteenth-note divisions, each straight, dotted (**D**) or triplet (**T**).\n- **Repeats:** dark, 3.5 kHz low-pass-filtered feedback, capped at 75% to keep repeats decaying.\n- **Duck:** your incoming guitar suppresses the echoes while you play, letting them bloom between phrases. Detection is stereo-linked and driven by the original input, with no external sidechain.\n- **Echo Level:** adds reversed echoes to the wet path; defaults **Off**.\n\nReverse echo sits **after tremolo and before MAIN's global dry/wet Mix**. The immediate signal is not delayed to wait for a reverse slice. Time changes use a 20 ms crossfade; Echo Level, Repeats and Duck changes are smoothed.\n\nReverse sync sets **slice duration from BPM, not bar alignment or playhead position**. It works while stopped when the host supplies valid tempo. Missing or invalid timing retains the last valid duration, or 450 ms before any valid timing. All durations are bounded to 50–2000 ms, including synced values at extreme tempos. For example, **1/8D Sync at 100 BPM = 450 ms**.\n\nOpen REVERSE on the fourth function key; Screen mode Q-Links 13–16 control Time, Repeats, Duck and Echo Level. No pitch shifting, freeze, pad/MIDI triggering or slice editor is included.\n\n### TREM: free or playhead-synced tremolo\n\n- **Rate:** 12 free-running speeds from 0.25–16 Hz, plus 1/1, 1/2, 1/4, 1/8, 1/8T, 1/16, 1/16T and 1/32 Sync divisions.\n- **Depth:** stereo-linked wet-path volume modulation; defaults **Off**.\n- Synced tremolo follows reported tempo and PPQ playhead position each audio block, including seeks and loop wraps. Unlike reverse-duration sync, it requires valid playing transport, tempo and position; otherwise it smoothly bypasses. Use a free Hz rate to pulse while stopped.\n\nOpen TREM on the third function key; Screen mode Q-Links 13–14 control Rate and Depth.\n\n## Try it\n\nStart at low monitoring volume with **Time 1/8D Sync**, **Repeats 35**, **Duck 50**, and **Echo Level 35**. At 100 BPM, play a short phrase and leave a gap for the reversed swells. MAIN Mix blends the whole wet chain with your original dry guitar. Select **450 ms** if no host tempo is available.\n\nLeave headroom: echoes, resonant wah and positive Gain can raise peaks. This is **not an output limiter**.\n\n## Compatibility and upgrading\n\n- UID **JGZ1** and all existing parameter identities/order are preserved. New controls append after the old ones.\n- Projects saved before 1.5.0 and all Clean, Warm and Dark programs load with **Echo Level Off**. Older projects without tremolo load with **Depth Off**; projects that already contain tremolo retain it. New projects save all four reverse controls.\n- Existing MAIN/WAH/TREM layouts, their Q-Link mappings, Program-mode Q-Links and all six MPC Sample assignments are unchanged.\n- MPC Sample's knobs remain **Gain / Tone / Mix**, with SHIFT **Cab / Sens / Sweep**. It has no plugin tab editor, so it cannot edit tremolo or reverse controls; those effects default Off in factory programs.\n- The six factory cabinets and user IR support are retained. Back up your projects and **Content/IRs/** before updating. Restore your own IRs after copying the update, then restart the MPC to reload the plugin and skins. Do not leave duplicate plugin folders with the same UID installed.\n\n## Install\n\nDownload **mpc-guitar-1.5.0-mpc.zip** below. It contains both **ARM32 and ARM64** libraries, touchscreen/Q-Link skins and installation instructions.\n\n1. Requires **MPC OS 3.10.1+** with Preferences → Enhancements (Beta) → **Enable Enhancements** and **External Plugin Support** enabled.\n2. Unzip and copy the whole **MPC Guitar Project - VST - MPC Guitar** folder into **VST2 Plugins** at the root of an MPC drive, SD card or USB drive.\n3. Add **MPC Guitar** from **External Plugins** to an insert slot.\n\nFor **MPC Sample firmware 1.4.0+**, enable **Custom Plug-In Support** under Dev Enhancements and install through the microSD card in SD Card Access mode.\n\n## Verification and remaining hardware checks\n\n- Native, ARM32 and ARM64 builds passed. Package validation reported **0 errors and 0 warnings**.\n- **15 Rust DSP tests, 9 native integration tests and 20 SDK host-simulator checks passed** in the full pre-push `make package` run.\n- With Echo Level Off, audio is **bit-identical to the 1.4.0 baseline across 18 asymmetric stereo cabinet/Mix/sample-rate cases**, including active wah and tremolo.\n- An authentic 1.4.0 saved-state chunk retains all eight existing parameter values and disables an already-active echo when loaded.\n- Tests cover reversed sample order after tremolo, windowing/dark filtering, all 12 reverse sync choices, timing loss/invalid timing, tempo changes, duration bounds, stereo-linked ducking, feedback decay, duration/level automation, reset, in-place processing and varying block sizes at 44.1/48 kHz. Existing tremolo transport tests also pass.\n- Skin previews were inspected using source bounds, artwork and live parameter text in a browser approximation. **These are not MPC screenshots or touchscreen tests.**\n\n**On-device verification is still required:** actual MPC tempo/transport reporting at different insert locations, sound and automation quality, touch/edit/focus/Q-Link behavior, project loading, and ARM CPU/headroom with long IRs. No hardware installation or device verification was performed for this release. Third-party plugins run inside the MPC process; save your work before testing and begin at low volume.\n\nFactory IR credits and license details: [`irs/CREDITS.md`](https://github.com/jbrisbin/mpc-guitar/blob/v1.5.0/plugins/MPC%20Guitar/irs/CREDITS.md).\n\n**SHA-256** (`mpc-guitar-1.5.0-mpc.zip`):\n\n`a7f01eb791385e0db80b11762c4b3cabf5d30dcdac2c0ce5b42750d06ce2693f`\n",
         "truncated": false
       }
     ],
@@ -7317,11 +7545,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 242,
-    "forks": 140,
-    "pushed_at": "2026-12-13T00:15:52Z",
-    "last_commit_at": "2026-12-13T00:15:52Z",
+    "forks": 141,
+    "pushed_at": "2026-12-13T01:28:36Z",
+    "last_commit_at": "2026-12-13T01:28:35Z",
     "contributors": 116,
-    "open_issues": 22,
+    "open_issues": 23,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -7638,8 +7866,8 @@
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-12T21:11:35Z",
-    "last_commit_at": "2026-12-12T21:11:32Z",
+    "pushed_at": "2026-12-13T01:10:27Z",
+    "last_commit_at": "2026-12-13T01:10:26Z",
     "contributors": 4,
     "open_issues": 1,
     "license": "AGPL-3.0",
@@ -7731,7 +7959,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 152,
+    "stars": 151,
     "forks": 11,
     "pushed_at": "2026-12-12T09:20:07Z",
     "last_commit_at": "2026-12-12T09:20:07Z",
