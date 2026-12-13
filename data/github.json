@@ -4181,7 +4181,26 @@
     "inspections": {
       "warpz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:ed395ce231b9686fe0443252f690d1e18a0f087eb532e832896060e60fc7a93e",
+          "controls": {
+            "name": "Warpz",
+            "version": "0.1.4",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Speed",
+              "Time",
+              "Blend"
+            ],
+            "shiftKnobs": [
+              "Pitch",
+              "Rand",
+              "Hold"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -4236,7 +4255,26 @@
     "inspections": {
       "weepz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:387c954de618f72948dfc4d8741bdb30c7a82a507b00fdf01cda0edbd74bf039",
+          "controls": {
+            "name": "Weepz",
+            "version": "0.3.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Depth",
+              "Sorrow",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Rate",
+              "Wobble",
+              "Tone"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -4291,7 +4329,26 @@
     "inspections": {
       "wobblez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:55cc2281c5c7c8aa161970ecb35b3304a1fc480d158d343d5137a984f937e650",
+          "controls": {
+            "name": "Wobblez",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Depth",
+              "Rate",
+              "Tone"
+            ],
+            "shiftKnobs": [
+              "Sway",
+              "S B H",
+              "Steps"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5064,16 +5121,92 @@
     "inspections": {
       "auxiox-plugins": {
         "Adept-v:*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "sha256:7f9ad82a59c0eeaf841252aed83824e6ee1facdbca4574287a69bee007a71064",
+          "controls": {
+            "name": "Adept",
+            "version": "1.4.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Low",
+              "High",
+              "Output"
+            ],
+            "shiftKnobs": [
+              "Mid",
+              "Drive",
+              "Ceiling"
+            ],
+            "changes": []
+          }
         },
         "Athanor-v:*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "sha256:95e73a3d5d03087b577dcbc05e90026b5cc3b068b84724f65b8ae62079556d3c",
+          "controls": {
+            "name": "Athanor",
+            "version": "1.4.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Fbk",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Decay",
+              "PreDly",
+              "Damp"
+            ],
+            "changes": []
+          }
         },
         "Azoth-v:*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "sha256:1f0fd789f9814282989de772d7177ee712a1cff42dcf5994237664b9465d4702",
+          "controls": {
+            "name": "Azoth",
+            "version": "1.4.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Attack",
+              "Sustain",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Att Sens",
+              "Att Dur",
+              "Sus Dur"
+            ],
+            "changes": []
+          }
         },
         "Calcinator-v:*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "sha256:5843471ef739f1eb7fe7ce11768e50cc803783809bf650d95d9cb78663279754",
+          "controls": {
+            "name": "Calcinator",
+            "version": "1.4.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Amount",
+              "Crackle",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Wow",
+              "Flux",
+              "Hiss"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5149,7 +5282,26 @@
     "inspections": {
       "1604-drive": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:5e62d470dc73602b8501d00ceb69c879bdb9fe07284905a992a2515e290054c7",
+          "controls": {
+            "name": "1604 Drive",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Drive",
+              "Output",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Low",
+              "Mid",
+              "High"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5186,7 +5338,26 @@
     "inspections": {
       "disco-pole": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:fd6bf5843dbd64cf4881c1afaaabd91b215a53864f480424923199e7f4c92964",
+          "controls": {
+            "name": "Disco Pole",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Cutoff",
+              "Reso",
+              "Env Amt"
+            ],
+            "shiftKnobs": [
+              "Drive",
+              "Env Time",
+              "Mod"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5240,7 +5411,26 @@
     "inspections": {
       "echo84": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:dfceeb2737fb2780aca81e5430a47a4aaa951dd9848670af49b6c075e8e937ef",
+          "controls": {
+            "name": "Echo 84",
+            "version": "1.0.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Feedback",
+              "Send"
+            ],
+            "shiftKnobs": [
+              "Low Damp",
+              "Hi Damp",
+              "Mode"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5303,7 +5493,26 @@
     "inspections": {
       "tape90": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:8e8f2aa5d7da3d48df042fd13463376847107330af3b22c4892af10fe4654001",
+          "controls": {
+            "name": "Tape 90",
+            "version": "1.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Tone",
+              "Wear",
+              "Drive"
+            ],
+            "shiftKnobs": [
+              "Level",
+              "Peak",
+              "Sat"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5349,7 +5558,26 @@
     "inspections": {
       "vinyl33": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:1d19e704d82b2171070a1b62b3c0f608cc4a25299060c3babb90190c94822dbe",
+          "controls": {
+            "name": "Vinyl 33",
+            "version": "1.4.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Press",
+              "Dust",
+              "Warp"
+            ],
+            "shiftKnobs": [
+              "Level",
+              "Peak",
+              "Lift"
+            ],
+            "changes": []
+          }
         }
       }
     },
