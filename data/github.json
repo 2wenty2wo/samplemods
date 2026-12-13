@@ -276,6 +276,23 @@
     "releases": [],
     "archived": false
   },
+  "Echoscape/CAPSULE-MPC-VST": {
+    "full_name": "Echoscape/CAPSULE-MPC-VST",
+    "database_id": 1488180402,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-11T19:25:30Z",
+    "last_commit_at": "2026-12-11T19:25:28Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "IR Loader + Mixer for Akai Mpc",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
+    "archived": false
+  },
   "Echoscape/Drop-Zone-MPC": {
     "full_name": "Echoscape/Drop-Zone-MPC-VST",
     "database_id": 1488337159,
@@ -293,7 +310,7 @@
     "releases": [],
     "archived": false
   },
-  "Echoscape/PixelPop": {
+  "Echoscape/PIXEL-POP-MPC-VST": {
     "full_name": "Echoscape/PIXEL-POP-MPC-VST",
     "database_id": 1488178842,
     "stars": 1,
@@ -304,23 +321,6 @@
     "open_issues": 0,
     "license": null,
     "description": "MPC Glitch2 FX",
-    "default_branch": "main",
-    "readme_path": "README.md",
-    "latest_release": null,
-    "releases": [],
-    "archived": false
-  },
-  "Echoscape/capsule-mpc": {
-    "full_name": "Echoscape/CAPSULE-MPC-VST",
-    "database_id": 1488180402,
-    "stars": 1,
-    "forks": 0,
-    "pushed_at": "2026-12-11T19:25:30Z",
-    "last_commit_at": "2026-12-11T19:25:28Z",
-    "contributors": 1,
-    "open_issues": 0,
-    "license": null,
-    "description": "IR Loader + Mixer for Akai Mpc",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": null,
@@ -3338,7 +3338,26 @@
     "inspections": {
       "squealz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:7cc2bdcd0a9d8ab01a318cecc2da90ec076226ac3f3e72d2b9cbfd4ef78627db",
+          "controls": {
+            "name": "Squealz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Gate",
+              "Comp",
+              "Drive"
+            ],
+            "shiftKnobs": [
+              "Stab",
+              "Subs",
+              "Mix"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3384,7 +3403,26 @@
     "inspections": {
       "stutterz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:991161e8679f56d64dd17bda8439b9b2e4d3727bbc6ca754832a402c15dc4968",
+          "controls": {
+            "name": "Stutterz",
+            "version": "0.1.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Size",
+              "Mix",
+              "Error"
+            ],
+            "shiftKnobs": [
+              "Sustain",
+              "Octave",
+              "Texture"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3439,7 +3477,26 @@
     "inspections": {
       "tallyz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:e39b8bfd443dbab51c2a8bdbf28bfb6867f9574023cc07e39931a49763212d04",
+          "controls": {
+            "name": "Tallyz",
+            "version": "0.1.4",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Speed",
+              "Time",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Fbk",
+              "Mode",
+              "Quant"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3485,7 +3542,26 @@
     "inspections": {
       "tapewormz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:10e33b21e38bc88ca00852cc43bdf35424661c1f4d68f069b9fbf148a8f71e76",
+          "controls": {
+            "name": "Tapewormz",
+            "version": "0.3.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Abuse",
+              "Age",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Speed",
+              "Saturate",
+              "Collar"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3540,7 +3616,26 @@
     "inspections": {
       "thelosthertz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:8d85439eaea7a0afd77b05795189fb98bcdb91761451a4da01976a9b4591d25a",
+          "controls": {
+            "name": "The Lost Hertz",
+            "version": "1.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Loss",
+              "Bitrate",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Speed",
+              "Filter",
+              "Verb"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3595,7 +3690,26 @@
     "inspections": {
       "tirefirez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:f52d53d50732cbce6b7bb6b85c5de84f5bf4b3ff3e08e58299fa8dfd34d25cfd",
+          "controls": {
+            "name": "Tire Firez",
+            "version": "0.3.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Shift",
+              "Night",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Smolder",
+              "Stink",
+              "Level"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3650,7 +3764,26 @@
     "inspections": {
       "toucheq-8": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:10c3ffffa1fcb30806c47b9922a57632e00b0bfc1de4c61d3ef8cd8867741411",
+          "controls": {
+            "name": "TouchEQ 8",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Low",
+              "Mid",
+              "High"
+            ],
+            "shiftKnobs": [
+              "Mid Freq",
+              "Mid Q",
+              "Scale"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3696,7 +3829,26 @@
     "inspections": {
       "tralalaz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:21d9035ebed9dc19714b8f534e4e12b0ac920c53f2999b3c9a12e24552a52d7b",
+          "controls": {
+            "name": "Tralalaz",
+            "version": "0.1.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mode",
+              "Divide",
+              "Wet"
+            ],
+            "shiftKnobs": [
+              "Scale",
+              "Option",
+              "Envelope"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3742,7 +3894,26 @@
     "inspections": {
       "triadz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:db998458d1f221324217af87ccafcdbbf797e1a984928c7fbefeb59ad069f8bb",
+          "controls": {
+            "name": "Triadz",
+            "version": "0.1.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pitch 1",
+              "Pitch 2",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Pitch 3",
+              "Key",
+              "Feedbk"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3797,7 +3968,26 @@
     "inspections": {
       "twinz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:06abdad2636f985638ea6add9c93719e6163996801b436edd4505150cef5ae5c",
+          "controls": {
+            "name": "Twinz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Gain",
+              "Tone",
+              "Volume"
+            ],
+            "shiftKnobs": [
+              "Mode",
+              "Boost",
+              "Treble"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3852,7 +4042,26 @@
     "inspections": {
       "vinylz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:ac9d67f002fea968dcd13aad57f90a4e26142275e6aa38a21de0fd33a33b3381",
+          "controls": {
+            "name": "Vinylz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "RPM",
+              "Depth"
+            ],
+            "shiftKnobs": [
+              "Warp",
+              "Lag",
+              "Tone"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3898,7 +4107,26 @@
     "inspections": {
       "vulturez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:219cd5aca06af9aa05d784f75db1547abb97113edf2439bb4509ff1ea4af0f20",
+          "controls": {
+            "name": "Vulturez",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Freq",
+              "Mids",
+              "LPF"
+            ],
+            "shiftKnobs": [
+              "Gain",
+              "Bass",
+              "Drive"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -4371,8 +4599,8 @@
     "database_id": 1456339402,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-11T23:02:32Z",
-    "last_commit_at": "2026-12-11T23:02:31Z",
+    "pushed_at": "2026-12-13T08:11:33Z",
+    "last_commit_at": "2026-12-13T08:11:32Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
