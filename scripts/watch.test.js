@@ -327,6 +327,72 @@ assert.ok(
 );
 assert.equal(pageWatchStateKey('sampleboot', 'https://sampleboot.com/#works-with'), 'page:sampleboot:https://sampleboot.com/#works-with');
 
+// A curated website version must be compared even on the first successful fetch.
+{
+	const url = 'https://maker.example/#download';
+	const record = { name:'Example', version:'0.3.0 Beta', watch_pages:[url], watch_release_after:'The download is a later build,' };
+	const entry = { id:'demo', section:'apps', record };
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'release-page-'));
+	const statePath = path.join(dir, 'watch.json');
+	const key = pageWatchStateKey(entry.id,url);
+	const original = globalThis.fetch;
+	const alerts = [];
+	let fail = false;
+	globalThis.fetch = async (target, options) => {
+		if (target.includes('/labels/')) return Response.json({name:'release-watch'});
+		if (target.includes('search/issues')) return Response.json({items:[]});
+		assert.ok(target.endsWith('/issues'));
+		if (fail) return new Response('',{status:503});
+		alerts.push(JSON.parse(options.body).body);
+		return Response.json({number:1});
+	};
+	const run = (text, dryRun=false) => runWatch({entries:[entry],statePath,token:'fixture',repository:'owner/catalog',dryRun,
+		fetchImpl:async () => new Response(`<p>V9.9.9</p><section id="download">${text}</section>`)});
+	const notes = 'Notes for V.0.2.0. The download is a later build, V.0.3.51: details';
+	try {
+		await run(notes,true);
+		assert.equal(fs.existsSync(statePath),false);
+		assert.equal(alerts.length,0);
+		const offline = await runWatch({entries:[entry],statePath,token:'',repository:'',fetchImpl:async()=>new Response(`<section id="download">${notes}</section>`)});
+		assert.equal(offline.state[key],undefined);
+		const first = await run(notes);
+		assert.equal(alerts.length,1);
+		assert.match(alerts[0],/0\.3\.0 Beta.*0\.3\.51/);
+		assert.match(alerts[0],/The download is a later build/);
+		record.version = '0.3.0';
+		assert.equal((await run(notes)).results[0].decision.action, 'unchanged');
+		assert.equal(alerts.length, 1);
+		const repeat = await run(notes+'<p>Donate today</p>');
+		assert.deepEqual(repeat.state,first.state);
+		assert.equal(alerts.length,1);
+		fail=true;
+		const newer = notes.replace('51','52');
+		assert.deepEqual((await run(newer)).state,first.state);
+		fail=false;
+		await run(newer);assert.equal(alerts.length,2);
+		assert.match(alerts[1],/0\.3\.52/);
+		record.watch_release_after='PUBLIC BETA';record.version='0.4.0.01';
+		const card='<p>PUBLIC BETA</p><p>V0.4.0.01</p><p>FW 1.4.0.8</p>';
+		const legacy = JSON.stringify({[key]:{url,text:'legacy',fingerprint:'old'}});
+		fs.writeFileSync(statePath, legacy);
+		await run(card);assert.equal(alerts.length,2);
+		fs.writeFileSync(statePath, legacy);
+		await run(card.replace('01','02'));assert.match(alerts[2],/0\.4\.0\.02/);
+		await run(card+card);assert.match(alerts[3],/cannot identify/i);
+		await run('FW 1.4.0.8');assert.equal(alerts.length,4);
+		await run(card);assert.equal(alerts.length,4);
+		await run(card.replace('0.4.0.01','0.3.0.99'));assert.match(alerts[4],/older/i);
+		for (const separator of [' / ', ', ', ' or ', ' and ', ' | ', ' ']) {
+			const clear = await run('PUBLIC BETA V0.4.0.01, previous release V0.3.0.99');
+			assert.equal(clear.results[0].decision.action, 'baseline');
+			const before = alerts.length;
+			await run(`PUBLIC BETA V0.4.0.01${separator}V0.4.0.02`);
+			assert.equal(alerts.length, before + 1, separator);
+			assert.match(alerts.at(-1), /cannot identify/i);
+		}
+	} finally { globalThis.fetch=original; fs.rmSync(dir,{recursive:true,force:true}); }
+}
+
 const pageEntry = {
 	id: 'sampleboot',
 	section: 'tools',
