@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { Lexer } from 'marked';
 import { evidenceKey, preserveReviews } from './firmware-decisions.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +30,12 @@ const clauses = /(?:[.!;]|\s+[–—])\s+|\s+\(on (?:another|other) firmware\b|,
 const versions = /\b(1\.[3-9]\.\d+\.\d+)\b|\bfirmware\s+v?(1\.[3-9](?:\.\d+)?)\b(?!\.\d)(\+|\s+or (?:newer|later|higher)\b)|\b(?:not compatible with |not supported on |incompatible with )(?:firmware )?(1\.[3-9])\b(?!\.\d)|\bfirmware (1\.[3-9])(?= (?:is )?(?:not supported|incompatible|unsupported|no longer supported)\b)/gi;
 
 function evidenceKind(line) {
-	if (INCOMPATIBILITY.test(line) || WITHDRAWAL.test(line)) return WARNING;
+	// Remove only the negated failure, not a separate warning in the same sentence.
+	const warnings = line
+		.replace(/\b(?:no(?: more| longer)?|zero|without(?: any)?|never) (?:crashes|fail(?:s|ed)? to (?:boot|load|run))\b/gi, '')
+		// A standalone count is different from “preset 0 crashes”.
+		.replace(/(?:^|[:,(])\s*0 crashes(?=$|[.,!;)])/gi, ' ');
+	if (INCOMPATIBILITY.test(warnings) || WITHDRAWAL.test(warnings)) return WARNING;
 	if (/\?|\b(?:untested|not yet|(?:not|never)(?: been)? (?:tested|verified|confirmed)|no (?:\w+ ){0,3}tests?|no (?:\w+ ){0,3}tested|planned|might|may|should|could|todo|simulator|example|pending|failed|try|unverified)\b/i.test(line)) return 'Needs review';
 	const emulator = /\b(?:emulat(?:or|ors|ed|ion)|qemu|virtual mpc sample)\b/i.test(line);
 	const test = /\b(?:tested|verified|passed|booted|loaded as inserts|confirmed working)\b/i.test(line);
@@ -43,6 +49,11 @@ function evidenceKind(line) {
 	return 'Needs review';
 }
 
+// Keep visible Markdown labels, not versions embedded in link destinations.
+function visibleText(tokens) {
+	return tokens.map(token => token.tokens ? visibleText(token.tokens) : token.raw).join('');
+}
+
 // Keep paths, example commands and product versions out of the evidence. Classify
 // before clipping so a warning at the end of a long sentence is not lost.
 function firmwareMentions(text) {
@@ -52,7 +63,8 @@ function firmwareMentions(text) {
 		const marker = raw.trim().match(/^(`{3,}|~{3,})/)?.[1];
 		if (marker) fence = fence === marker ? null : fence ?? marker;
 		if (marker || fence) continue;
-		const clean = raw.replace(/[*`]/g, '').replace(/(\b1\.\d+\.\d+\.\d+)\/(?=1\.\d+\.\d+\.\d+\b)/g, '$1, ')
+		const visible = raw.includes('](') ? visibleText(Lexer.lexInline(raw)) : raw;
+		const clean = visible.replace(/[*`]/g, '').replace(/(\b1\.\d+\.\d+\.\d+)\/(?=1\.\d+\.\d+\.\d+\b)/g, '$1, ')
 			.split(/\s+/).map(word => /\/|\.(?:zip|so|img|bin|txt|md)\b/i.test(word) ? word.match(/[.!;]$/)?.[0] ?? '' : word).join(' ').trim();
 		for (const line of clean.split(clauses)) {
 			const kind = evidenceKind(line);

@@ -129,6 +129,24 @@ assert.match(formatIssueBody(incompatibility, '2wenty2wo/samplemods'), /Possible
 assert.equal(TITLE, 'Firmware mentions to review');
 
 const classify = (readme, entry = base) => scanEntry(entry, { readme }).map(f => [f.build, f.kind]);
+const linked = 'Tested on [firmware 1.4.0.8](https://example.org/fw).';
+const stableHardware = 'Tested on hardware with firmware 1.4.0.8, no crashes.';
+assert.deepEqual([classify(linked), classify(stableHardware)], [
+	[['1.4.0.8', 'Tested']], [['1.4.0.8', 'Hardware tested']]
+]);
+assert.deepEqual(classify(stableHardware, { ...base, record: { firmware: '1.4.0.8' } }), []);
+assert.deepEqual(classify('Tested on firmware [**1.4.0.8**](../docs/(1.5.0.1)) in QEMU without crashes.'), [['1.4.0.8', 'Emulator tested']]);
+assert.deepEqual(classify('Firmware [details](https://example.org/1.4.0.8) and [notes](firmware-1.5.0.1).'), []);
+assert.deepEqual(classify('Firmware 1.4.0.8: zero crashes, but fails to boot.'), [['1.4.0.8', 'Possible incompatibility']]);
+assert.deepEqual(classify('Firmware 1.4.0.8 crashes on launch.'), [['1.4.0.8', 'Possible incompatibility']]);
+assert.deepEqual(classify('Firmware 1.4.0.0 crashes on launch.'), [['1.4.0.0', 'Possible incompatibility']]);
+assert.deepEqual(classify('Firmware 1.4.0.8: loading preset 0 crashes the app.'), [['1.4.0.8', 'Possible incompatibility']]);
+assert.deepEqual(classify('Firmware 1.4.0.8: pad 0 crashes.'), [['1.4.0.8', 'Possible incompatibility']]);
+assert.deepEqual(classify('Verified on firmware 1.4.0.8: no more crashes.'), [['1.4.0.8', 'Tested']]);
+assert.deepEqual(classify('Verified on firmware 1.4.0.8: no longer crashes.'), [['1.4.0.8', 'Tested']]);
+assert.deepEqual(classify('Verified on firmware 1.4.0.8: never crashes.'), [['1.4.0.8', 'Tested']]);
+assert.deepEqual(classify('Verified on firmware 1.4.0.8: 0 crashes.'), [['1.4.0.8', 'Tested']]);
+assert.deepEqual(classify('Verified on firmware 1.4.0.8: no longer fails to load.'), [['1.4.0.8', 'Tested']]);
 for (const [sentence, kind] of [
 	['Tested working on firmware 1.4.0.8.', 'Tested'],
 	['Verified on physical MPC Sample hardware with firmware 1.4.0.8.', 'Hardware tested'],
