@@ -2835,6 +2835,14 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "broland-995": [
+    {
+      "file": "screenshots/01-artwork.webp",
+      "source": "https://github.com/user-attachments/assets/3de2a9b6-fa3e-46f5-87b4-ac7d5ac148f7",
+      "repo": "bounyotm/Broland-995",
+      "note": "Cover artwork by Digger Secrets by Bogda (bounyotm), submitted in issue #431. Not a device screenshot."
+    }
+  ],
   "bugz": [
     {
       "file": "screenshots/01-knob-fx.webp",
