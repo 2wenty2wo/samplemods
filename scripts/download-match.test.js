@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { findReplacement } from './download-match.js';
 
@@ -146,5 +148,111 @@ test('allows a new release filename separator, but never changes to a conflictin
 test('rejects stale path evidence from a different product or repository', async () => {
 	for (const url of [file('Other-', '1.9.0').download_url, input.old.url.replace(repo, 'other/fx')]) {
 		await reject({ ...input, old: { ...input.old, url } });
+	}
+});
+
+test('matches a reordered bundle by exact name and stable per-effect version', async () => {
+	const echo = { ...baseline, name: 'Echo', version: '2.0.0' };
+	const bundle = { ...input, section: 'knob-fx', baseline: [baseline, echo] };
+	assert.equal((await match(bundle, [next], [echo, current])).result?.url, next.download_url);
+	for (const controls of [current, [current, current], [current, echo, { ...echo, name: 'Extra' }],
+		[current, { ...echo, name: 'ECHO' }], [current, { ...echo, architectures: ['ARM32'] }],
+		[current, { ...echo, version: '1.99.0' }], [current, { ...echo, version: '2.1.0-rc' }]]) {
+		assert.equal((await match(bundle, [next], controls)).result, null);
+	}
+	for (const invalid of [[baseline, baseline], [baseline, { ...echo, version: '2.0.0-beta' }], []]) {
+		assert.deepEqual((await match({ ...bundle, baseline: invalid })).urls, []);
+	}
+});
+
+const bytes = Buffer.from('PK\x03\x04archive');
+const digest = data => `sha256:${createHash('sha256').update(data).digest('hex')}`;
+const blob = data => createHash('sha1').update(`blob ${data.length}\0`).update(data).digest('hex');
+const moved = file('TapeFX-', input.old.version);
+const retagged = release('TapeFX-v', input.old.version);
+
+async function move(section, data, source, fingerprint, download = () => new Response(bytes)) {
+	const requests = [];
+	let inspected = false;
+	const fetcher = async (url, options) => {
+		if (url === api) return Response.json(metadata);
+		if (url === `${api}/commits?per_page=1`) return Response.json([{ sha }]);
+		if (url === `${api}/contents/downloads?ref=${sha}` || url === `${api}/releases?per_page=100`) return Response.json([source]);
+		requests.push({ url: String(url), options });
+		return download(requests.length);
+	};
+	const result = await findReplacement({ ...data, section, baseline: null, old: { ...data.old, fingerprint } },
+		fetcher, () => { inspected = true; });
+	assert.equal(inspected, false);
+	for (const { options } of requests) {
+		assert.equal(options.credentials, 'omit');
+		assert.equal(new Headers(options.headers).has('authorization'), false);
+		assert.ok(options.signal instanceof AbortSignal);
+	}
+	return { result, requests };
+}
+
+test('non-FX moves verify the actual Git blob or release ZIP, without plugin inspection', async () => {
+	for (const section of ['apps', 'games', 'mods', 'plugins', 'tools']) {
+		const path = await move(section, input, { ...moved, sha: blob(bytes) }, blob(bytes));
+		assert.equal(path.result?.url, moved.download_url);
+		assert.deepEqual(path.requests.map(r => r.url), [moved.download_url]);
+	}
+	const target = 'https://release-assets.githubusercontent.com/asset';
+	const asset = await move('tools', tagged, retagged, digest(bytes),
+		n => n === 1 ? Response.redirect(target, 302) : new Response(bytes));
+	assert.equal(asset.result?.url, retagged.assets[0].browser_download_url);
+	assert.deepEqual(asset.requests.map(r => [r.url, r.options.redirect]), [[asset.result.url, 'manual'], [target, 'error']]);
+});
+
+test('rejects conflicting candidate metadata, unsupported sections, weak fingerprints and version changes before download', async () => {
+	const conflict = { ...retagged, assets: [{ ...retagged.assets[0], digest: digest(Buffer.from('other')) }] };
+	for (const args of [['tools', input, { ...moved, sha }, blob(bytes)], ['tools', tagged, conflict, digest(bytes)],
+		['other', input, moved, blob(bytes)], ['apps', tagged, retagged, '123:date'], ['games', input, moved, undefined],
+		['mods', input, moved, digest(bytes)], ['plugins', tagged, retagged, blob(bytes)],
+		['tools', input, next, blob(bytes)], ['apps', tagged, release(), digest(bytes)],
+		['tools', input, { ...moved, download_url: 'https://other.invalid/file' }, blob(bytes)]]) {
+		assert.deepEqual(await move(...args), { result: null, requests: [] });
+	}
+});
+
+test('never trusts metadata alone, raw SHA1, or a matching digest on a non-ZIP', async () => {
+	const fake = Buffer.from('PK-not-a-zip');
+	const raw = createHash('sha1').update(bytes).digest('hex');
+	for (const args of [[input, moved, raw], [input, { ...moved, sha: blob(fake) }, blob(fake)],
+		[tagged, retagged, digest(fake)], [tagged, retagged, digest(fake), () => new Response(fake)]]) {
+		const check = await move('tools', ...args);
+		assert.equal(check.requests.length, 1);
+		assert.equal(check.result, null);
+	}
+});
+
+test('rejects untrusted or credentialed redirects, failed requests and oversized bodies', async () => {
+	for (const response of [Response.redirect('https://user@release-assets.githubusercontent.com/file', 302),
+		Response.redirect('https://other.invalid/file', 302), new Response(null, { status: 404 }),
+		new Response(bytes, { headers: { 'content-length': '8388609' } }), new Response(Buffer.alloc(8388609))]) {
+		const check = await move('apps', tagged, retagged, digest(bytes), n => n === 1 ? response : new Response(bytes));
+		assert.equal(check.result, null);
+		assert.equal(check.requests.length, 1);
+	}
+});
+
+test('the repair reader checks the ARM64 header of every bundle member', async () => {
+	const data = { ...input, baseline: [baseline, { ...baseline, name: 'Echo' }] };
+	for (const mode of ['valid', 'invalid']) {
+		const archive = execFileSync('python3', ['-B', '-c', `
+from test_plugin import ARM64, bundle, effect, json, sys
+entries = []
+for name in ['Echo', 'Tape FX']:
+    manifest = dict(effect(name), version='1.10.0')
+    entries.append((name + '/plugin.json', json.dumps(manifest)))
+    binary = b'not ELF' if name == 'Tape FX' and sys.argv[1] == 'invalid' else ARM64
+    entries.append((name + '/VST/demo.so', binary))
+sys.stdout.buffer.write(bundle(entries))`, mode], { cwd: new URL('.', import.meta.url) });
+		const result = await findReplacement(data, async url => {
+			if (url === next.download_url) return new Response(archive);
+			return Response.json(url === api ? metadata : url === `${api}/commits?per_page=1` ? [{ sha }] : [next]);
+		});
+		assert.equal(result?.url ?? null, mode === 'valid' ? next.download_url : null);
 	}
 });

@@ -92,7 +92,21 @@ for (const repo of repos) {
 	try {
 		const { data: metadata } = await request(repo);
 		const latest = await request(`${repo}/releases/latest`, true);
-		const releases = await request(`${repo}/releases?per_page=${rows.some(row => row.release_prefix) ? 100 : releaseLimit}`, true);
+		const releases = await request(`${repo}/releases?per_page=${prefixRepos.has(repo) || rows.some(row => row.release_prefix) ? 100 : releaseLimit}`, true);
+		// A busy sibling project can push a valid download out of the first ten releases.
+		const listed = (releases?.data ?? []).filter(item => !item.draft);
+		const retained = new Set(listed.slice(0, releaseLimit));
+		for (const { record } of projects) {
+			if (!record.release_prefix) continue;
+			const matches = listed.filter(r => r.tag_name.startsWith(record.release_prefix));
+			matches.sort((a, b) => {
+				const aTime = Date.parse(a.published_at ?? '');
+				const bTime = Date.parse(b.published_at ?? '');
+				if (!Number.isFinite(aTime)) return Number.isFinite(bTime) ? 1 : 0;
+				return Number.isFinite(bTime) ? bTime - aTime : -1;
+			});
+			for (const item of matches.slice(0, 3)) retained.add(item);
+		}
 		const readme = await request(`${repo}/readme`, true);
 		const contributors = await request(`${repo}/contributors?anon=true&per_page=1`, true);
 		const commits = await request(`${repo}/commits?per_page=1`, true);
@@ -126,7 +140,7 @@ for (const repo of repos) {
 			default_branch: metadata.default_branch,
 			readme_path: readme?.data.path ?? null,
 			latest_release: release ? { tag: release.tag_name, published_at: release.published_at } : null,
-			releases: (releases?.data ?? []).filter((item) => !item.draft).slice(0, releaseLimit).map((item) => {
+			releases: listed.filter(item => retained.has(item)).map((item) => {
 				const body = item.body ?? '';
 				const limit = 12000;
 				const end = body.length > limit ? body.lastIndexOf('\n\n', limit) : body.length;

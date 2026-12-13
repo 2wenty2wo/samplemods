@@ -1,6 +1,7 @@
+import { createHash } from 'node:crypto';
 import { GITHUB_REPO_RE } from './catalog.js';
 import { packageKey, resolvePackages } from './downloads.js';
-import { readZip } from './plugin-controls.js';
+import { downloadZip, readZip } from './plugin-controls.js';
 
 const order = new Intl.Collator('en', { numeric: true });
 const stable = /^(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}$/;
@@ -39,7 +40,7 @@ function released(repo, row, old, releases) {
 	if (!prefix.startsWith(literal) && best.assets.some(a => a.name.startsWith(literal) && a.name.endsWith('-mpc.zip'))) return null;
 	const asset_pattern = prefix.startsWith(literal) ? row.asset_pattern : `${prefix}*-mpc.zip`;
 	return { updated: { ...row, release_prefix: best.prefix, asset_pattern }, version: best.version,
-		url: file.browser_download_url, releases };
+		url: file.browser_download_url, fingerprint: file.digest, releases };
 }
 
 async function committed(repo, row, old, get) {
@@ -53,13 +54,43 @@ async function committed(repo, row, old, get) {
 	const best = latest(files.map(zip).filter(item => item?.prefix.endsWith('-')), stem, old.version);
 	if (!best) return null;
 	return { updated: { ...row, path: `downloads/${best.prefix}*-mpc.zip` }, version: best.version,
-		url: best.file.download_url, directory: { files, sha } };
+		url: best.file.download_url, fingerprint: best.file.sha, directory: { files, sha } };
 }
 
-export async function findReplacement({ repo, number, row, old, baseline }, fetcher = fetch, inspect = readZip) {
+function effects(value) {
+	const bundle = Array.isArray(value);
+	if (bundle && (value.length < 2 || value.length > 32)) return null;
+	const members = new Map();
+	for (const plugin of bundle ? value : [value]) {
+		if (!plugin?.name?.trim() || members.has(plugin.name)
+			|| (bundle && (typeof plugin.version !== 'string' || !stable.test(plugin.version)))) return null;
+		members.set(plugin.name, plugin);
+	}
+	return members;
+}
+
+function sameEffects(before, after, version) {
+	if (before.size !== after?.size) return false;
+	for (const [name, plugin] of after) {
+		if (!before.has(name) || !Array.isArray(plugin.architectures) || !plugin.architectures.includes('ARM64')) return false;
+		if (after.size === 1 ? plugin.version !== version : order.compare(plugin.version, before.get(name).version) < 0) return false;
+	}
+	return true;
+}
+
+async function identicalZip(url, fetcher, path, fingerprint) {
+	const bytes = await downloadZip(url, fetcher);
+	if (bytes.subarray(0, 4).toString('latin1') !== 'PK\x03\x04') return false;
+	const actual = path
+		? createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
+		: `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
+	return actual === fingerprint;
+}
+
+export async function findReplacement({ repo, number, row, old, baseline, section = 'knob-fx' }, fetcher = fetch, inspect = readZip) {
 	async function get(path) {
 		const response = await fetcher(`https://api.github.com/repos/${repo}${path}`, {
-			redirect: 'error', signal: AbortSignal.timeout(15000)
+			credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(15000)
 		});
 		if (!response.ok) throw new Error('GitHub lookup failed');
 		return response.json();
@@ -67,7 +98,14 @@ export async function findReplacement({ repo, number, row, old, baseline }, fetc
 	try {
 		if (!GITHUB_REPO_RE.test(repo) || !Number.isSafeInteger(number) || number <= 0 || row.url
 			|| (row.path ? row.release_prefix || row.asset_pattern : !row.release_prefix || !row.asset_pattern)
-			|| !old?.url || !stable.test(old.version) || !baseline?.name?.trim() || Array.isArray(baseline)) return null;
+			|| !old?.url || !stable.test(old.version)) return null;
+		const fx = section === 'knob-fx';
+		const before = fx && effects(baseline);
+		if (fx && !before) return null;
+		if (!fx) {
+			const format = row.path ? /^[a-f0-9]{40}$/ : /^sha256:[a-f0-9]{64}$/;
+			if (!['mods', 'apps', 'plugins', 'games', 'tools'].includes(section) || !format.test(old.fingerprint)) return null;
+		}
 		const info = await get('');
 		if (info.id !== number || info.full_name !== repo || info.private !== false
 			|| (info.visibility && info.visibility !== 'public') || info.disabled !== false || info.archived !== false) return null;
@@ -78,9 +116,12 @@ export async function findReplacement({ repo, number, row, old, baseline }, fetc
 		if (packageKey(updated) === packageKey(row) || url === old.url) return null;
 		const resolved = resolvePackages(repo, [updated], {}, releases, directory, () => {})[packageKey(updated)];
 		if (!resolved || resolved.url !== url || resolved.version !== version) return null;
-		const plugin = await inspect(url, fetcher, true);
-		if (Array.isArray(plugin) || plugin?.name !== baseline.name || plugin.version !== version
-			|| !Array.isArray(plugin.architectures) || !plugin.architectures.includes('ARM64')) return null;
+		if (fx) {
+			if (!sameEffects(before, effects(await inspect(url, fetcher, true)), version)) return null;
+		} else {
+			if (version !== old.version || (candidate.fingerprint != null && candidate.fingerprint !== old.fingerprint)) return null;
+			if (!await identicalZip(url, fetcher, row.path, old.fingerprint)) return null;
+		}
 		return { row: updated, url, version };
 	} catch {
 		return null;

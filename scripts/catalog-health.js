@@ -43,6 +43,10 @@ export function render(entries, github, state, readme, old = '') {
 				flag(1, `Repository renamed to \`${meta.full_name}\``);
 			}
 		}
+		if (record.release_prefix && !record.downloads?.length && Array.isArray(meta?.releases) &&
+			!meta.releases.some(r => r.tag.startsWith(record.release_prefix))) {
+			flag(1, 'Release prefix has no matching cached release; check the download', record.release_prefix);
+		}
 		const failure = state.failed?.[id];
 		const failed = record.readme_path && failure?.repo === repo && failure?.path === record.readme_path;
 		if (meta && (failed || !seen || seen === 'returned')) {

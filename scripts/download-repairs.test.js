@@ -107,6 +107,47 @@ try {
 	assert.deepEqual(seen,['A','B','C','D']);
 	const release = await main(root,false,env,api,async ({row})=>({row:{...row,release_prefix:'A-v.'},url:'https://example.org/zip'}),0);
 	assert.equal(release.length,1);
+	const bundle = [baseline, {...baseline,name:'Delay'}];
+	write(file,text);old.held=false;
+	meta.inspections.demo[key]={controls:bundle,fingerprint:old.url};save();
+	old.held=true;meta.inspections.demo[key]={baseline:bundle};save();
+	const moved = async input => ({row:{...input.row,path:next},url:old.url.replace('echo-','Echo-')});
+	assert.equal((await run(false,moved)).length,1);
+	meta.inspections.demo[key]={baseline:[baseline]};save();
+	assert.deepEqual(await run(false,moved),[]);
+	fs.rmSync(path.join(root,'data/knob-fx'),{recursive:true});
+	const app='data/apps/demo/app.yaml';
+	fs.mkdirSync(path.dirname(path.join(root,app)),{recursive:true});
+	delete meta.inspections;write(app,text);
+	old.fingerprint='b'.repeat(40);old.held=false;save();old.held=true;save();
+	const generic = await run(false,input => input.section === 'apps' && moved(input));
+	assert.match(generic[0].body,/identical ZIP/);
+	write(app,`version: '1.0.0'\n${text}`);save();assert.deepEqual(await run(false,moved),[]);
+	write(app,text);save();
+	old.fingerprint='c'.repeat(40);save();assert.deepEqual(await run(false,moved),[]);
+	const scoped=`name: Demo\nrepo: ${repo}\nrelease_prefix: "demo-v" # preserve\n`;
+	write(app,scoped);meta.releases=[{tag:'demo-v1.2.3'}];save();writes.length=0;
+	assert.deepEqual(await run(false,moved),[]);
+	meta.releases=[{tag:'Demo-v1.2.3'}];save();
+	const candidate=async()=>({prefix:'Demo-v',url:'https://github.com/Maker/Suite/releases/tag/Demo-v1.2.3'});
+	const repair = (fn=candidate)=>main(root,true,env,api,moved,0,fn);
+	assert.equal(await repair(async()=>null),0);
+	assert.equal(await repair(),1);
+	assert.equal(writes[0][1].tree[0].content,scoped.replace('demo-v','Demo-v'));
+	report=report.replaceAll('[ ]','[x]');assert.equal(await repair(),0);
+	write(app,scoped.replace('release_prefix:', '"release_prefix":'));save();assert.equal(await repair(),0);
+	write(app,scoped);
+	fs.mkdirSync(path.join(root,'data/apps/other'));
+	write('data/apps/other/app.yaml', scoped.replace('demo-v','Demo-'));save();assert.equal(await repair(),0);
+	write('data/apps/other/app.yaml', `name: Other
+repo: ${repo}
+downloads:
+  - label: Other
+    release_prefix: Demo-v2
+    asset_pattern: "*-mpc.zip"
+`);
+	save();
+	assert.equal(await repair(), 0, 'a sibling download already uses a narrower release prefix');
 	const offline = 'globalThis.fetch = async () => { throw Error("offline"); };';
 	const dry = execFileSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(offline)}`,
 		'scripts/download-repairs.js', '--dry-run'], { encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: '' } });
