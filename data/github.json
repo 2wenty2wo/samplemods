@@ -50,7 +50,7 @@
   "AldanisVigo/SamplOS-Releases": {
     "full_name": "AldanisVigo/SamplOS-Releases",
     "database_id": 1486300159,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-13T04:30:19Z",
     "last_commit_at": "2026-12-13T04:29:13Z",
@@ -332,8 +332,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:37:58Z",
-    "last_commit_at": "2026-12-13T04:37:58Z",
+    "pushed_at": "2026-12-13T06:32:17Z",
+    "last_commit_at": "2026-12-13T06:32:12Z",
     "contributors": 1,
     "open_issues": 1,
     "license": null,
@@ -2373,10 +2373,10 @@
     "inspections": {
       "overtimez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:618fa27898757fab4d289f45ce4b67fd369125ee27a8b0bf840d009ddb059a41",
+          "controls": {
             "name": "Overtimez",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2447,10 +2447,10 @@
     "inspections": {
       "puddlez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:1fed80ff4e536cc7e1c893a8a17b7d4e1b921f21b5975e12493cbfb9028c0597",
+          "controls": {
             "name": "Puddlez",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2625,10 +2625,10 @@
     "inspections": {
       "raindropletz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:d41ecf957fd2e0bb6c2ed33f0112c5c6a467585da14a68b5cfa0f18ba8fe45bd",
+          "controls": {
             "name": "RainDropletz",
-            "version": "0.1.1",
+            "version": "0.1.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2699,10 +2699,10 @@
     "inspections": {
       "relapse": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:f210e611366afe9056df1c7a100ab77c572d5d21536b642c00498074b835e385",
+          "controls": {
             "name": "Relapse",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2773,10 +2773,10 @@
     "inspections": {
       "riftz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:ed278ffa0fc12c209c7001d40cad8984a2bd1cbaeb4fc39c45d87b2a9b414e88",
+          "controls": {
             "name": "Riftz",
-            "version": "0.3.1",
+            "version": "0.3.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2847,10 +2847,10 @@
     "inspections": {
       "rodentdrive": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:a84d14d6a4eefce7066442f25e157c17912ba1c1d7b7f49bf6fa4231380932f6",
+          "controls": {
             "name": "Rodent Drive",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2912,10 +2912,10 @@
     "inspections": {
       "scrubz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:a58a0aa29a4b28a0dcd6398fcbf8a54e7eb82b86cc42949d189c0db008c1ae07",
+          "controls": {
             "name": "Scrubz",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2986,10 +2986,10 @@
     "inspections": {
       "shadowz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:24826f4756797e658e09cfa424df7cee91a66154b0482bbe234c0f002e088330",
+          "controls": {
             "name": "Shadowz",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3060,7 +3060,26 @@
     "inspections": {
       "skullcrushz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:8802f6ab22a7e88e524350d5502ea072f713ada242a1586f90ab249b2ffcbbe0",
+          "controls": {
+            "name": "Skullcrushz",
+            "version": "0.3.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Smash",
+              "Tone",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Body",
+              "Gate",
+              "Level"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3115,7 +3134,26 @@
     "inspections": {
       "slicez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:ad718d5ec2909537c4b5bd30c568c03364a6a17b306b94646da965e52d2915cf",
+          "controls": {
+            "name": "Slicez",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pattern",
+              "Duty",
+              "Balance"
+            ],
+            "shiftKnobs": [
+              "Type",
+              "Attack",
+              "Speed"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3161,7 +3199,26 @@
     "inspections": {
       "springz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:d9dc0f97d71a2fadf7625ea19287c884d5f3bf0c81538189f4cc5c018459f874",
+          "controls": {
+            "name": "Springz",
+            "version": "1.4.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Decay",
+              "Tension",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Dwell",
+              "Shake",
+              "Tank"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3207,7 +3264,26 @@
     "inspections": {
       "squashz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:ba55fcc0f1fd954674f2cddd603627a46b9292e62c11e87e65efa8d2108b20bd",
+          "controls": {
+            "name": "Squashz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Squash",
+              "Output",
+              "Blend"
+            ],
+            "shiftKnobs": [
+              "Opto",
+              "Release",
+              "Bright"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -6345,8 +6421,8 @@
     "database_id": 1466411311,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T03:38:37Z",
-    "last_commit_at": "2026-12-13T03:38:34Z",
+    "pushed_at": "2026-12-13T06:13:10Z",
+    "last_commit_at": "2026-12-13T06:13:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -7236,7 +7312,7 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 307,
+    "stars": 308,
     "forks": 35,
     "pushed_at": "2026-12-13T01:50:24Z",
     "last_commit_at": "2026-12-13T01:50:24Z",
@@ -7463,7 +7539,7 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 108,
+    "stars": 109,
     "forks": 20,
     "pushed_at": "2026-12-12T23:26:19Z",
     "last_commit_at": "2026-12-12T23:18:59Z",
@@ -8616,10 +8692,10 @@
     "database_id": 1485758855,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-11T21:18:03Z",
+    "pushed_at": "2026-12-13T05:22:23Z",
     "last_commit_at": "2026-12-09T00:46:23Z",
     "contributors": 1,
-    "open_issues": 17,
+    "open_issues": 19,
     "license": "MIT",
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
