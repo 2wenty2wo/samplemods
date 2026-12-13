@@ -66,6 +66,11 @@ for (const { id, section, file, dir, record, media } of entries) {
 		console.error(`${file}: automatic downloads require repo`);
 		failed = true;
 	}
+	if (record.watch_release_after && (record.repo || record.watch || record.compatible ||
+		record.watch_pages?.length !== 1 || !/^\d{1,8}(?:\.\d{1,8}){2,3}(?: [a-z]+)?$/i.test(record.version))) {
+		console.error(`${file}: watch_release_after requires one website-only page, a numeric version and no compatibility or feed watch`);
+		failed = true;
+	}
 	if (record.watch_version) {
 		try {
 			if (!record.watch) throw new Error('watch_version requires watch');

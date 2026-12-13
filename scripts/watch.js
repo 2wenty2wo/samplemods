@@ -589,6 +589,30 @@ function formatDiffBlock(label, lines) {
 	return [fence, ...shown, fence].join('\n') + more;
 }
 
+// Opt-in literal marker, scoped to the existing watch. Never rank all numbers on a page:
+// a firmware requirement or a historical heading can be higher than the download.
+function releaseSignal(record, text) {
+	const marker = record.watch_release_after;
+	const start = text.indexOf(marker);
+	const after = start + marker.length;
+	const match = start < 0 || text.indexOf(marker, after) !== -1 ? null :
+		/^\s*v\.?\s*(\d{1,8}(?:\.\d{1,8}){2,3})(?=$|[\s:;,]|\.(?:\s|$))/i.exec(text.slice(after));
+	// Only follow list separators, not firmware labels or later prose.
+	const adjacent = /^[\s,:;/|&+–—-]*(?:(?:and|or)\s+)?(?:v\.?\s*)?\d+(?:\.\d+){2,}/i;
+	if (!match || adjacent.test(text.slice(after + match[0].length))) {
+		return { matches: false, text: 'Cannot identify a unique download version. Check the page and release marker.' };
+	}
+	const version = match[1];
+	const current = record.version.split(' ')[0];
+	const order = version.localeCompare(current, 'en', { numeric: true });
+	const status = version === current ? 'matches catalog' : order < 0 ? 'older; do not downgrade' : 'verify change';
+	return {
+		matches: version === current,
+		fingerprint: pageWatchFingerprint(`${current}:${version}`),
+		text: `Catalog ${record.version} → website ${version} (${status})\nMarker: ${marker}`
+	};
+}
+
 export function pageWatchIssueBody(entry, watchUrl, previousText, nextText) {
 	const page = entryPageUrl(entry.section, entry.id);
 	const { added, removed } = diffPageWatchLines(previousText, nextText);
@@ -895,9 +919,15 @@ export async function runWatch(options = {}) {
 					});
 					continue;
 				}
+				const release = entry.record.watch_release_after && releaseSignal(entry.record, text);
+				if (release) text = release.text;
 				const capped = capPageWatchText(text);
-				const fp = pageWatchFingerprint(text);
+				const fp = release?.fingerprint ?? pageWatchFingerprint(text);
 				const decision = decideWatchUpdate({ previous, url, fingerprint: fp });
+				// Compare against the catalog even on first fetch or migration from a full-page hash.
+				if (release && decision.action !== 'unchanged') {
+					decision.action = release.matches ? 'baseline' : 'changed';
+				}
 				results.push({
 					id: entry.id,
 					name: entry.record.name,
@@ -927,6 +957,7 @@ export async function runWatch(options = {}) {
 					} else {
 						console.log(`Would open issue: ${issueTitle}`);
 						console.log(pageWatchIssueBody(entry, url, previous?.text ?? '', capped));
+						if (release && !dryRun) continue; // Retry when issue credentials return.
 					}
 				} else {
 					console.log(`${stateKey}: ${decision.action === 'baseline' ? 'baseline recorded' : 'watch URL changed; re-baselined'}`);

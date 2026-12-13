@@ -10,6 +10,7 @@ downloads:
     url: https://www.algorythmsounds.com/#download
 watch_pages:
   - https://www.algorythmsounds.com/#download
+watch_release_after: PUBLIC BETA
 version: "0.4.0.01"
 status: beta
 firmware: 1.4.0.8 # Official changelog: "DAW edition for MPC Sample firmware 1.4.0.8"

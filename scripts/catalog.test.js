@@ -288,6 +288,14 @@ try {
 	assert.match(firmwareWatch.stdout, /`external` \(mods\).*`1\.4\.0\.7`/);
 	assert.doesNotMatch(firmwareWatch.stdout, /1\.4\.0\.8/);
 	assert.doesNotMatch(firmwareWatch.stdout, /`1\.4\+?`|`1\.5\.0\+`/);
+	const markedEntry = externalRecord + 'watch_release_after: Current build\nversion: "1.2.3 Beta"\n';
+	write('mods/external/mod.yaml', markedEntry);
+	assert.match(validate().stderr, /watch_release_after requires/);
+	const releasePage = 'watch_pages: [https://example.com/page]\n';
+	write('mods/external/mod.yaml', markedEntry + releasePage);
+	assert.equal(validate().status, 0);
+	write('mods/external/mod.yaml', markedEntry.replace('1.2.3 Beta','latest') + releasePage);
+	assert.match(validate().stderr, /watch_release_after requires/);
 	write('mods/external/mod.yaml', externalRecord + "watch_version: '(v.+)'\n");
 	assert.match(validate().stderr, /watch_version requires watch/);
 	const watchRecord = externalRecord + 'watch: https://example.com/project/feed\n';
