@@ -332,8 +332,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-12T16:10:14Z",
-    "last_commit_at": "2026-12-12T16:09:57Z",
+    "pushed_at": "2026-12-13T04:37:58Z",
+    "last_commit_at": "2026-12-13T04:37:58Z",
     "contributors": 1,
     "open_issues": 1,
     "license": null,
@@ -1379,10 +1379,10 @@
     "inspections": {
       "grudgez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:bed216198319a02f76625860d08fa008f28325a25604d39a2962705390b38062",
+          "controls": {
             "name": "Grudgez",
-            "version": "0.1.1",
+            "version": "0.1.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1444,10 +1444,10 @@
     "inspections": {
       "harmonicfet": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:7e97a078137135876d113a53c27a16193326369314447c11e2e0daae233934b7",
+          "controls": {
             "name": "HarmonicFet",
-            "version": "1.2.0",
+            "version": "1.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1509,10 +1509,10 @@
     "inspections": {
       "hiddenmessagez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:8ba489436207eadc87f6e9548c9fbd52c3dca87450212ee041321c76815a779b",
+          "controls": {
             "name": "Hidden Messagez",
-            "version": "0.3.0",
+            "version": "0.3.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1613,10 +1613,10 @@
     "inspections": {
       "knockz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:e5a7fdb391dde0357abc333bb6d55f79856c704e2205f71886406f3e3384fb16",
+          "controls": {
             "name": "Knockz",
-            "version": "0.1.1",
+            "version": "0.1.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1678,10 +1678,10 @@
     "inspections": {
       "linez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:78700b53a07a348b65c179159b1ae01897f64e1b1526ee1dd1f4b432e9159112",
+          "controls": {
             "name": "Linez",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1743,10 +1743,10 @@
     "inspections": {
       "loopsy": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:abf31a55bf8cf856e53730432e67ecf5c27ec2a5b6e95736e78a2d0e2cede847",
+          "controls": {
             "name": "Loopsy",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1882,10 +1882,10 @@
     "inspections": {
       "moodring": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:787f4fd4303aac1489793179da1f4c6ac6453b54309d0df497a69583aa525d18",
+          "controls": {
             "name": "MoodRing",
-            "version": "0.3.0",
+            "version": "0.3.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1956,10 +1956,10 @@
     "inspections": {
       "moonwalkz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:22410d97452d48239ae659fa4f0b21b66759f0833a1b76dfc2b9eac7a8a9931a",
+          "controls": {
             "name": "Moonwalkz",
-            "version": "0.2.1",
+            "version": "0.2.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2104,10 +2104,10 @@
     "inspections": {
       "netherworld": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:19d29a4b2f519a374efd8876c196a8aa34cdb8b9d9513b97de905410b578cd1e",
+          "controls": {
             "name": "Netherworld",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2169,10 +2169,10 @@
     "inspections": {
       "nightterrorz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:9cea020735a44225c2fb04b67459e658ebe0572c9945aaa9769425f2f7137538",
+          "controls": {
             "name": "Night Terrorz",
-            "version": "0.3.0",
+            "version": "0.3.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2234,10 +2234,10 @@
     "inspections": {
       "numbat": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:d6d691879dad227a3942157ae1b67598aa0b86b2077687c93d7461a1c4b05537",
+          "controls": {
             "name": "Numbat",
-            "version": "0.2.1",
+            "version": "0.2.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2308,10 +2308,10 @@
     "inspections": {
       "oldhabits": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:41c6d14316df964e94fccbbe56ced48f8a6b64519b7628e3b46d175edc960dad",
+          "controls": {
             "name": "Old Habits",
-            "version": "0.2.1",
+            "version": "0.2.2",
             "architectures": [
               "ARM32",
               "ARM64"
