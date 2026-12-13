@@ -2116,6 +2116,23 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12); SXL sample Trim page"
     }
   ],
+  "synthple": [
+    {
+      "file": "screenshots/01-main-menu.webp",
+      "source": "https://www.algorythmsounds.com/assets/fw14/source.png",
+      "note": "SYNTHPLE main menu, rendered by the release simulator. Source: Algorythm Sounds."
+    },
+    {
+      "file": "screenshots/02-fm-keys.webp",
+      "source": "https://www.algorythmsounds.com/assets/fw14/synth-5-0-0.png",
+      "note": "SYNTHPLE FM Keys oscillator, rendered by the release simulator. Source: Algorythm Sounds."
+    },
+    {
+      "file": "screenshots/03-daw-arrangement.webp",
+      "source": "https://www.algorythmsounds.com/assets/daw040/arrangement.png",
+      "note": "SYNTHPLE DAW arrangement, rendered by the release simulator. Source: Algorythm Sounds."
+    }
+  ],
   "tallyz": [
     {
       "file": "screenshots/01-knob-fx.webp",
