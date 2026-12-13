@@ -87,9 +87,9 @@
   },
   "page:synthple:https://www.algorythmsounds.com/#download": {
     "url": "https://www.algorythmsounds.com/#download",
-    "fingerprint": "8a9f2fca1870b0ea8ff61b1aba27b1a2f7bdeb6abf954a48e130791e139cf133",
-    "text": "OFFICIAL DOWNLOAD\nYour next idea\nstarts here.\nFree to explore.\nSupported by you.\nDeveloped by John A. · Published by Sintelium\nSYNTHPLE is free. No payment is required to download or use it. Everyone receives the same software, features and license.\nPlease share this page’s link—not the ZIP.\nSharing terms ↓\nINDEPENDENT DEVELOPMENT\nHelp keep SYNTHPLE growing.\nYour contribution supports the hours of coding, testing and fine-tuning behind SYNTHPLE—and helps make new sounds, improvements and future updates possible.\nSYNTHPLE\nPUBLIC BETA\nV0.4.0.01\nMPC Sample / FW 1.4.0.8 ZIP · 6.60 MB\nDownload Free ↓ No payment required. Same software for everyone.\nOPTIONAL SUPPORT / USD\n$2 $5 $10 $20 $50\nDonate to support development · $5 ↗ Optional support · Secure checkout with PayPal.\nManual ↗ Release notes ↗ Contribution terms\nBeta software. Back up your SD card, projects and extension data before installing.\nMade something with SYNTHPLE?\nIf you share a demo, jam or review, send us the link at john@sintelium.com . We’d love to feature your video here, with credit and a link to your channel.",
-    "checked_at": "2026-12-13T04:52:42.656Z"
+    "fingerprint": "ea2a10afa37ed5a19c048819c6ffe345bcda2152c4182402cc4962fb8465be63",
+    "text": "Cannot identify a unique download version. Check the page and release marker.",
+    "checked_at": "2026-12-13T21:52:39.899Z"
   },
   "youtube-video:2x9qFt9j9TE": {
     "url": "https://www.youtube.com/watch?v=2x9qFt9j9TE",
@@ -182,6 +182,11 @@
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSMl4d2sT1vxCc6sCldOxxw",
     "videos": [
       {
+        "id": "ru3CSJojUns",
+        "title": "AM Mod BIG Update! Firmware 1.4 Support, 16 Henry Skillz FX & MPC Mix Integration",
+        "published_at": "2026-12-13T18:32:57.000Z"
+      },
+      {
         "id": "UlmFtZq57BI",
         "title": "🎛️🔥 New Am MOD Release for the Akai MPC Sample!",
         "published_at": "2026-11-30T19:10:57.000Z"
@@ -207,7 +212,7 @@
         "published_at": "2026-11-19T21:32:58.000Z"
       }
     ],
-    "checked_at": "2026-12-07T03:52:44.357Z"
+    "checked_at": "2026-12-13T21:52:40.018Z"
   },
   "youtube:UCuJ9BbutHrMuYXZr_j-nDhw": {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuJ9BbutHrMuYXZr_j-nDhw",

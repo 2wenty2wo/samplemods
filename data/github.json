@@ -50,10 +50,10 @@
   "AldanisVigo/SamplOS-Releases": {
     "full_name": "AldanisVigo/SamplOS-Releases",
     "database_id": 1486300159,
-    "stars": 3,
+    "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-12-13T08:49:38Z",
-    "last_commit_at": "2026-12-13T08:49:32Z",
+    "pushed_at": "2026-12-13T11:37:44Z",
+    "last_commit_at": "2026-12-13T11:36:05Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -61,10 +61,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0-beta.157-instruments.24",
-      "published_at": "2026-12-13T08:49:39Z"
+      "tag": "v0.1.0-beta.157-instruments.25",
+      "published_at": "2026-12-13T11:37:44Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.0-beta.157-instruments.25",
+        "name": "SamplOS v0.1.0-beta.157-instruments.25",
+        "prerelease": false,
+        "published_at": "2026-12-13T11:37:44Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.25",
+        "body": "- **USB MIDI and DAW sync.** Play and record notes or chords from a computer over USB-C. Follow the DAW’s MIDI clock and transport, or send sequenced notes to USB-C or TRS MIDI Out.\n- **Live MIDI Out.** Play DAW instruments from the pads and 16 Levels, including chords, progressions, ratchets, and arpeggios. Pitch mode follows the selected octave, key, and scale.\n- **Arranger MIDI output.** Set a destination and channel per track. Explicitly routed tracks play together as the transport runs. Choose local playback, external playback, or both.\n- **Arranger MIDI input.** Give each sequence track its own input port and channel, turn monitoring on or off, and arm multiple tracks for the same take. Recording follows the armed tracks as you move the cursor.\n- **MIDI Settings.** Expand MIDI in Settings with B2 or an encoder press to find Clock In, Out, Out Channel, and Live MIDI Out together.\n- **Live MIDI sample playback.** Incoming notes use a short fade on abrupt sample starts to reduce clicks.\n\n[Setup and installer](https://mpcpluginlab.com/samplos#os-zips) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0-beta.157-instruments.24",
         "name": "SamplOS v0.1.0-beta.157-instruments.24",
@@ -81,15 +90,6 @@
         "published_at": "2026-12-13T04:30:20Z",
         "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.23",
         "body": "- **Chop and Tune.** Chop follows the tapped pad in the selected sequence. Manual markers and unrecorded slice tuning save with the project. Retuning a recorded slice updates matching hits. Marker gestures can be undone in one step.\n- **Arranger time edits.** Ripple Insert and Ripple Delete add or remove bars across all tracks. Duplicate and Insert and Move Section share the same range editor.\n- **Playback pad lights.** Main and the sequence grid show hits from the selected sequence. Arranger shows hits from every playing sequence.\n- **User manual.** Added clearer AI sample generation setup and a Match Samples walkthrough. Updated recording instructions for the USB-C computer connection, rear inputs and built-in mic.\n\n[Setup guide](https://mpcpluginlab.com/samplos#os-install) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0-beta.157-instruments.22",
-        "name": "SamplOS for MPC Sample beta .22",
-        "prerelease": false,
-        "published_at": "2026-12-12T10:55:49Z",
-        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.22",
-        "body": "- **Clearer setup.** Separate steps cover fresh cards, updates, firmware 1.4.0.8, and SampleBoot. Cards the MPC already reads can keep their current format and volume name.\n- **SamplOS data folder.** New installs use `SamplOS` for projects, recordings, sample edits, and optional audio packs. On launch, existing data moves to the new folder name only when it is available. Existing project references still resolve. If both folders already exist, both are preserved.\n\n[Setup guide](https://mpcpluginlab.com/samplos#os-install) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
         "truncated": false
       }
     ],
@@ -115,10 +115,10 @@
   "AlekseyMalykh/am-mod": {
     "full_name": "AlekseyMalykh/am-mod",
     "database_id": 1440989235,
-    "stars": 26,
-    "forks": 1,
-    "pushed_at": "2026-12-11T20:57:03Z",
-    "last_commit_at": "2026-12-11T20:54:19Z",
+    "stars": 27,
+    "forks": 2,
+    "pushed_at": "2026-12-13T17:01:55Z",
+    "last_commit_at": "2026-12-13T17:01:51Z",
     "contributors": 5,
     "open_issues": 3,
     "license": "MIT",
@@ -131,30 +131,30 @@
     },
     "releases": [
       {
+        "tag": "r33a_1.4",
+        "name": "Am MOD r33a · FW 1.4",
+        "prerelease": true,
+        "published_at": "2026-12-13T16:59:56Z",
+        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r33a_1.4",
+        "body": "# Am MOD r33a_1.4\r\n\r\n**MPC Sample firmware 1.4.0.8. Pre-release.**\r\n\r\n# Am MOD r33a — release notes\r\n\r\n**Two builds: r33a_1.3 for OS 1.3.0.12; r33a_1.4 for OS 1.4.0.8.** Both retain the mixer, original effects and 16 Henry Skillz effects.\r\n\r\n- OS 1.4 startup/USB support through a compatible Legacy 1.3 application; OS 1.3 is still supported separately.\r\n- MPC Mix bridge: USB IPv4 setup/recovery, Sample-page updates and MAIN VOLUME observations, retained application sandbox and USB18 exclusivity. Huge thanks to [orrpunk-art](https://github.com/orrpunk-art): [MPC Mix app and guide](https://github.com/orrpunk-art/altstore).\r\n- Arrange block-length preview, adjacent MIDI joins, paste extension, Piano Roll trim/repeat/offset; source assignments and supported parallel Pads/audio recording.\r\n- Export: Mixdown, Stems without FX and Stems with FX first. Sequence, MIDI song and MIDI sequence moved to the bottom, disabled, labelled **Available in future releases**.\r\n- Naming: Pads remains the default; **Input (K1): Pads / DATA** footer, native DATA ownership, full-field cursor repaint to remove the old caret residue.\r\n- Step Edit B3 confirmation and startup handoff/splash improvements.\r\n- Firmware-free public ZIPs and installer **1.7.0** with verified local firmware extraction. Boot title **Am MOD r33a · FW 1.3 / FW 1.4**.\r\n\r\n**Verification:** six ARM naming/Song checks (normal/UBSan), four arrangement suites, full preload constructor on both rootfs profiles, host/kernel/profile acceptance and refusal, HTTP/WebSocket and systemd service checks. The OS 1.3 VM boots the actual MPC application; default Pads, K1 DATA/Pads and dry/wet naming stability were checked with the actual name dialog visible. User confirmed connection, audio and control with FIX3 on physical OS 1.4. Latest r33a cursor changes and the full physical regression matrix remain unconfirmed; save/load roundtrip was not part of this VM check. Public packaging and installer checks are recorded in the attached verification file.\r\n\r\n**Limits:** pre-release; Arrange/recording beta; no variable-tempo export, seamless new-pass playback, native application-1.4 port, 8789/project-store or remote Chop navigation. Keep an older working version and project backups.\r\n\r\n[Install](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL.md) · [USB / MPC Mix](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/USB_GUIDE.md) · [Full overview](https://github.com/AlekseyMalykh/am-mod/blob/main/README.md) · [Henry Skillz](https://github.com/Holla-Back-Entertainment/hs-mpc-plugins) · [Video](https://www.youtube.com/shorts/jNHb4EHNuc0)\r\n\r\n---\r\n\r\n# Am MOD r33a — notas\r\n\r\n**Dos compilaciones: r33a_1.3 para OS 1.3.0.12 y r33a_1.4 para OS 1.4.0.8.** Se conservan el mezclador, los efectos propios y los 16 efectos de Henry Skillz.\r\n\r\n- Inicio y USB en OS 1.4 mediante la aplicación compatible 1.3 Legacy; se mantiene OS 1.3 por separado.\r\n- MPC Mix: configuración/recuperación IPv4 USB, datos de Sample y MAIN VOLUME, sandbox conservado y exclusión con USB18. ¡Muchísimas gracias a [orrpunk-art](https://github.com/orrpunk-art)! [Aplicación MPC Mix y guía](https://github.com/orrpunk-art/altstore).\r\n- Arrange: vista previa de duración MIDI, unión de patrones adyacentes, extensión al pegar, trim/repeat/offset en Piano Roll; fuentes independientes y grabación compatible de Pads/audio.\r\n- Export: Mixdown y Stems without/with FX primero. Sequence, MIDI song y MIDI sequence al final, desactivados, con **Available in future releases**.\r\n- Nombres: Pads por defecto, etiqueta **Input (K1): Pads / DATA**, prioridad de DATA y redibujado completo para quitar restos del cursor original.\r\n- Confirmación B3 en Step Edit, transferencia de inicio y pantalla inicial.\r\n- ZIP públicos sin aplicación Akai; instalador **1.7.0** con extracción verificada del archivo local del propietario. Títulos **Am MOD r33a · FW 1.3 / FW 1.4**.\r\n\r\n**Pruebas:** seis comprobaciones ARM naming/Song con UBSan, cuatro suites Arrange, preload completo con ambos rootfs, aceptación/rechazo de OS/kernel/perfiles USB, HTTP/WebSocket y systemd. La VM OS 1.3 ejecuta la aplicación MPC real; se comprobaron Pads por defecto, K1 DATA/Pads y estabilidad dry/wet con el diálogo de nombre visible. El usuario confirmó conexión, audio y control de FIX3 en OS 1.4 físico. Los últimos cambios de cursor r33a y la regresión física completa siguen pendientes; la prueba VM no incluyó guardar/cargar. Se adjunta verificación de paquetes públicos e instalador.\r\n\r\n**Límites:** versión preliminar; Arrange/grabación beta. Sin exportación con tempo variable, reproducción continua de pases nuevos, port nativo de aplicación 1.4, 8789/project-store ni navegación remota Chop. Conserva la versión anterior y copias de proyectos.\r\n\r\n[Instalación](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL.es.md) · [USB / MPC Mix](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/USB_GUIDE.es.md) · [Descripción completa](https://github.com/AlekseyMalykh/am-mod/blob/main/README.es.md) · [Henry Skillz](https://github.com/Holla-Back-Entertainment/hs-mpc-plugins) · [Vídeo](https://www.youtube.com/shorts/jNHb4EHNuc0)\r\n\r\n---\r\n\r\n# Am MOD r33a — изменения\r\n\r\n**Две сборки: r33a_1.3 для ОС 1.3.0.12 и r33a_1.4 для ОС 1.4.0.8.** Микшер, собственные эффекты и 16 эффектов Henry Skillz сохранены.\r\n\r\n- Поддержка запуска и USB ОС 1.4 через совместимое приложение 1.3 Legacy; отдельная поддержка ОС 1.3 сохранена.\r\n- MPC Mix: настройка/восстановление USB IPv4, данные Sample и MAIN VOLUME, сохранение sandbox приложения, исключение одновременного USB18. Огромное спасибо [orrpunk-art](https://github.com/orrpunk-art)! [Приложение MPC Mix и инструкция](https://github.com/orrpunk-art/altstore).\r\n- Arrange: длина MIDI-блока на сетке, склейка соседних паттернов, расширение при вставке, trim/repeat/offset в Piano Roll; независимые источники и поддерживаемая совместная запись Pads/аудио.\r\n- Export: Mixdown и Stems without/with FX первыми. Sequence, MIDI song и MIDI sequence внизу, отключены, с подписью **Available in future releases**.\r\n- Имена: Pads по умолчанию, видимая подпись **Input (K1): Pads / DATA**, приоритет окна имени для DATA, полная перерисовка поля для удаления остатков штатного курсора.\r\n- Подтверждение B3 в Step Edit, передача запуска и заставка.\r\n- Публичные ZIP без приложения Akai; установщик **1.7.0** проверяет локальный файл владельца. Подпись загрузчика **Am MOD r33a · FW 1.3 / FW 1.4**.\r\n\r\n**Проверка:** шесть ARM-проверок naming/Song с UBSan, четыре набора Arrange, полный preload на обоих rootfs, матрица принятия/отказа ОС/ядра/USB, HTTP/WebSocket и systemd. В полной VM ОС 1.3 запущено настоящее приложение MPC, проверены Pads по умолчанию, K1 DATA/Pads и стабильность dry/wet с открытым окном имени. Пользователь подтвердил подключение, звук и управление FIX3 на физической ОС 1.4. Последние изменения курсора r33a и полная аппаратная регрессия ещё не подтверждены. Save/load roundtrip в эту VM-проверку не входил. Проверки публичных пакетов и установщика приложены в verification.\r\n\r\n**Ограничения:** предрелиз; Arrange/запись — бета. Нет экспорта переменного BPM, бесшовных новых проходов, native port приложения 1.4, 8789/project-store и удалённой навигации Chop. Сохраните рабочую старую версию и копии проектов.\r\n\r\n[Установка](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL.ru.md) · [USB / MPC Mix](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/USB_GUIDE.ru.md) · [Полное описание](https://github.com/AlekseyMalykh/am-mod/blob/main/README.ru.md) · [Henry Skillz](https://github.com/Holla-Back-Entertainment/hs-mpc-plugins) · [Видео](https://www.youtube.com/shorts/jNHb4EHNuc0)\r\n\r\n---\r\n\r\n[Full page / Página completa / Полное описание](https://github.com/AlekseyMalykh/am-mod)\r\n\r\n[![MPC Mix video](https://img.youtube.com/vi/jNHb4EHNuc0/hqdefault.jpg)](https://www.youtube.com/shorts/jNHb4EHNuc0)\r\n",
+        "truncated": false
+      },
+      {
+        "tag": "r33a_1.3",
+        "name": "Am MOD r33a · FW 1.3",
+        "prerelease": true,
+        "published_at": "2026-12-13T16:59:55Z",
+        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r33a_1.3",
+        "body": "# Am MOD r33a_1.3\r\n\r\n**MPC Sample firmware 1.3.0.12. Pre-release.**\r\n\r\n# Am MOD r33a — release notes\r\n\r\n**Two builds: r33a_1.3 for OS 1.3.0.12; r33a_1.4 for OS 1.4.0.8.** Both retain the mixer, original effects and 16 Henry Skillz effects.\r\n\r\n- OS 1.4 startup/USB support through a compatible Legacy 1.3 application; OS 1.3 is still supported separately.\r\n- MPC Mix bridge: USB IPv4 setup/recovery, Sample-page updates and MAIN VOLUME observations, retained application sandbox and USB18 exclusivity. Huge thanks to [orrpunk-art](https://github.com/orrpunk-art): [MPC Mix app and guide](https://github.com/orrpunk-art/altstore).\r\n- Arrange block-length preview, adjacent MIDI joins, paste extension, Piano Roll trim/repeat/offset; source assignments and supported parallel Pads/audio recording.\r\n- Export: Mixdown, Stems without FX and Stems with FX first. Sequence, MIDI song and MIDI sequence moved to the bottom, disabled, labelled **Available in future releases**.\r\n- Naming: Pads remains the default; **Input (K1): Pads / DATA** footer, native DATA ownership, full-field cursor repaint to remove the old caret residue.\r\n- Step Edit B3 confirmation and startup handoff/splash improvements.\r\n- Firmware-free public ZIPs and installer **1.7.0** with verified local firmware extraction. Boot title **Am MOD r33a · FW 1.3 / FW 1.4**.\r\n\r\n**Verification:** six ARM naming/Song checks (normal/UBSan), four arrangement suites, full preload constructor on both rootfs profiles, host/kernel/profile acceptance and refusal, HTTP/WebSocket and systemd service checks. The OS 1.3 VM boots the actual MPC application; default Pads, K1 DATA/Pads and dry/wet naming stability were checked with the actual name dialog visible. User confirmed connection, audio and control with FIX3 on physical OS 1.4. Latest r33a cursor changes and the full physical regression matrix remain unconfirmed; save/load roundtrip was not part of this VM check. Public packaging and installer checks are recorded in the attached verification file.\r\n\r\n**Limits:** pre-release; Arrange/recording beta; no variable-tempo export, seamless new-pass playback, native application-1.4 port, 8789/project-store or remote Chop navigation. Keep an older working version and project backups.\r\n\r\n[Install](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL.md) · [USB / MPC Mix](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/USB_GUIDE.md) · [Full overview](https://github.com/AlekseyMalykh/am-mod/blob/main/README.md) · [Henry Skillz](https://github.com/Holla-Back-Entertainment/hs-mpc-plugins) · [Video](https://www.youtube.com/shorts/jNHb4EHNuc0)\r\n\r\n---\r\n\r\n# Am MOD r33a — notas\r\n\r\n**Dos compilaciones: r33a_1.3 para OS 1.3.0.12 y r33a_1.4 para OS 1.4.0.8.** Se conservan el mezclador, los efectos propios y los 16 efectos de Henry Skillz.\r\n\r\n- Inicio y USB en OS 1.4 mediante la aplicación compatible 1.3 Legacy; se mantiene OS 1.3 por separado.\r\n- MPC Mix: configuración/recuperación IPv4 USB, datos de Sample y MAIN VOLUME, sandbox conservado y exclusión con USB18. ¡Muchísimas gracias a [orrpunk-art](https://github.com/orrpunk-art)! [Aplicación MPC Mix y guía](https://github.com/orrpunk-art/altstore).\r\n- Arrange: vista previa de duración MIDI, unión de patrones adyacentes, extensión al pegar, trim/repeat/offset en Piano Roll; fuentes independientes y grabación compatible de Pads/audio.\r\n- Export: Mixdown y Stems without/with FX primero. Sequence, MIDI song y MIDI sequence al final, desactivados, con **Available in future releases**.\r\n- Nombres: Pads por defecto, etiqueta **Input (K1): Pads / DATA**, prioridad de DATA y redibujado completo para quitar restos del cursor original.\r\n- Confirmación B3 en Step Edit, transferencia de inicio y pantalla inicial.\r\n- ZIP públicos sin aplicación Akai; instalador **1.7.0** con extracción verificada del archivo local del propietario. Títulos **Am MOD r33a · FW 1.3 / FW 1.4**.\r\n\r\n**Pruebas:** seis comprobaciones ARM naming/Song con UBSan, cuatro suites Arrange, preload completo con ambos rootfs, aceptación/rechazo de OS/kernel/perfiles USB, HTTP/WebSocket y systemd. La VM OS 1.3 ejecuta la aplicación MPC real; se comprobaron Pads por defecto, K1 DATA/Pads y estabilidad dry/wet con el diálogo de nombre visible. El usuario confirmó conexión, audio y control de FIX3 en OS 1.4 físico. Los últimos cambios de cursor r33a y la regresión física completa siguen pendientes; la prueba VM no incluyó guardar/cargar. Se adjunta verificación de paquetes públicos e instalador.\r\n\r\n**Límites:** versión preliminar; Arrange/grabación beta. Sin exportación con tempo variable, reproducción continua de pases nuevos, port nativo de aplicación 1.4, 8789/project-store ni navegación remota Chop. Conserva la versión anterior y copias de proyectos.\r\n\r\n[Instalación](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL.es.md) · [USB / MPC Mix](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/USB_GUIDE.es.md) · [Descripción completa](https://github.com/AlekseyMalykh/am-mod/blob/main/README.es.md) · [Henry Skillz](https://github.com/Holla-Back-Entertainment/hs-mpc-plugins) · [Vídeo](https://www.youtube.com/shorts/jNHb4EHNuc0)\r\n\r\n---\r\n\r\n# Am MOD r33a — изменения\r\n\r\n**Две сборки: r33a_1.3 для ОС 1.3.0.12 и r33a_1.4 для ОС 1.4.0.8.** Микшер, собственные эффекты и 16 эффектов Henry Skillz сохранены.\r\n\r\n- Поддержка запуска и USB ОС 1.4 через совместимое приложение 1.3 Legacy; отдельная поддержка ОС 1.3 сохранена.\r\n- MPC Mix: настройка/восстановление USB IPv4, данные Sample и MAIN VOLUME, сохранение sandbox приложения, исключение одновременного USB18. Огромное спасибо [orrpunk-art](https://github.com/orrpunk-art)! [Приложение MPC Mix и инструкция](https://github.com/orrpunk-art/altstore).\r\n- Arrange: длина MIDI-блока на сетке, склейка соседних паттернов, расширение при вставке, trim/repeat/offset в Piano Roll; независимые источники и поддерживаемая совместная запись Pads/аудио.\r\n- Export: Mixdown и Stems without/with FX первыми. Sequence, MIDI song и MIDI sequence внизу, отключены, с подписью **Available in future releases**.\r\n- Имена: Pads по умолчанию, видимая подпись **Input (K1): Pads / DATA**, приоритет окна имени для DATA, полная перерисовка поля для удаления остатков штатного курсора.\r\n- Подтверждение B3 в Step Edit, передача запуска и заставка.\r\n- Публичные ZIP без приложения Akai; установщик **1.7.0** проверяет локальный файл владельца. Подпись загрузчика **Am MOD r33a · FW 1.3 / FW 1.4**.\r\n\r\n**Проверка:** шесть ARM-проверок naming/Song с UBSan, четыре набора Arrange, полный preload на обоих rootfs, матрица принятия/отказа ОС/ядра/USB, HTTP/WebSocket и systemd. В полной VM ОС 1.3 запущено настоящее приложение MPC, проверены Pads по умолчанию, K1 DATA/Pads и стабильность dry/wet с открытым окном имени. Пользователь подтвердил подключение, звук и управление FIX3 на физической ОС 1.4. Последние изменения курсора r33a и полная аппаратная регрессия ещё не подтверждены. Save/load roundtrip в эту VM-проверку не входил. Проверки публичных пакетов и установщика приложены в verification.\r\n\r\n**Ограничения:** предрелиз; Arrange/запись — бета. Нет экспорта переменного BPM, бесшовных новых проходов, native port приложения 1.4, 8789/project-store и удалённой навигации Chop. Сохраните рабочую старую версию и копии проектов.\r\n\r\n[Установка](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL.ru.md) · [USB / MPC Mix](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/USB_GUIDE.ru.md) · [Полное описание](https://github.com/AlekseyMalykh/am-mod/blob/main/README.ru.md) · [Henry Skillz](https://github.com/Holla-Back-Entertainment/hs-mpc-plugins) · [Видео](https://www.youtube.com/shorts/jNHb4EHNuc0)\r\n\r\n---\r\n\r\n[Full page / Página completa / Полное описание](https://github.com/AlekseyMalykh/am-mod)\r\n\r\n[![MPC Mix video](https://img.youtube.com/vi/jNHb4EHNuc0/hqdefault.jpg)](https://www.youtube.com/shorts/jNHb4EHNuc0)\r\n",
+        "truncated": false
+      },
+      {
         "tag": "r32e1",
         "name": "Am MOD r32e1",
         "prerelease": false,
         "published_at": "2026-12-11T20:57:35Z",
         "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32e1",
         "body": "Am MOD r32e1 for MPC Sample firmware **1.3.0.12**.\r\n\r\n- **Four new Guitar pedals:** Tide chorus, Orbit phaser, Echo delay and Coil spring-style reverb. Ten Guitar pedals in total.\r\n- **Radio:** Telephone, Walkie and Radio voices, each with its own illustration. Noise is off by default.\r\n- **Project metronome volume:** 80% for new/legacy projects; your saved project restores its selected level, including 0% and 100%.\r\n- **Arrange recording:** supported MIDI/audio capture, Count-in and Loop Record use Arrange's own timeline with Step/Linear tempo maps.\r\n\r\n**Arrange remains beta:** new passes and recording Undo become audible after Stop and a new Play. Combined MIDI+audio Loop and variable-tempo export remain unavailable. Linear crackle and Save/USB EIO are not claimed fixed. Software checks passed; physical acceptance of the final release remains pending. The MPC Mix bridge is not included.\r\n\r\nChoose one ZIP: `am-mod-r32e1.zip` for direct launch, `sampleboot-r32e1.zip` for SampleBoot, or `dsb-r32e1.zip` for D.S.B. Use the installer; keep project/WAV backups. Reusing the attached installer preserves the version already shipped with r32e.\r\n\r\n[English notes](https://github.com/AlekseyMalykh/am-mod/blob/r32e1/docs/RELEASE_NOTES-r32e1.md) · [Guide](https://github.com/AlekseyMalykh/am-mod/blob/r32e1/docs/USER_GUIDE-r32e1.md) · [Español](https://github.com/AlekseyMalykh/am-mod/blob/r32e1/docs/RELEASE_NOTES-r32e1.es.md)\r\n\r\n---\r\n\r\nПо-русски\r\n\r\n- **Tide, Orbit, Echo, Coil** завершают набор из десяти Guitar FX.\r\n- **Radio**: Telephone, Walkie и Radio с разным звуком и рисунком. Шум по умолчанию выключен.\r\n- **Метроном**: начальные 80%, затем уровень из сохранённого проекта.\r\n- **Arrange**: MIDI/audio-запись, Count-in и Loop Record на собственной временной шкале с Step/Linear tempo map.\r\n\r\n**Ограничение Loop Record:** новые проходы слышны после Stop и нового Play. Совместный MIDI+audio Loop и экспорт с переменным BPM пока недоступны. Хрипы Linear и Save/USB EIO не объявляются исправленными. Аппаратная приёмка релизной сборки впереди. Мост MPC Mix не встроен.\r\n\r\n[Изменения и ограничения](https://github.com/AlekseyMalykh/am-mod/blob/r32e1/docs/RELEASE_NOTES-r32e1.ru.md) · [Инструкция](https://github.com/AlekseyMalykh/am-mod/blob/r32e1/docs/USER_GUIDE-r32e1.ru.md)\r\n",
-        "truncated": false
-      },
-      {
-        "tag": "r32e",
-        "name": "Am MOD r32e",
-        "prerelease": false,
-        "published_at": "2026-12-11T14:27:12Z",
-        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32e",
-        "body": "## Am MOD r32e\r\n\r\nFor Akai MPC Sample firmware **1.3.0.12**. Runs from SD in RAM; no firmware flashing.\r\n\r\n- Arrange tempo maps: **Step / Linear**, saved points and Undo; hold Tempo to edit.\r\n- Independent playback for supported Pads/Synth/WAV arrangements; fixed Stop, repeat Play and transport handoffs. **Shift+Play** continues from inside Loop.\r\n- Six original Guitar pedals: **AM Hush, Squeeze, Lift, Copper, Gravel, Wool**.\r\n- Steps: stable pad colours, circular time, **Stop+DATA** edges and Chop/16 Levels insertion with Write Off.\r\n- Steps **K1**: 1/2/4/8…128 bars; **Shift+K1**: exact 1…128. Seq **Shift+K1** restores Bars; colour moves to **Shift+K3**. Metronome volume moves to Mod Settings → Quick; fixed “Unavailable”.\r\n- Steps/Events **Stop+Play** audition and optional stopped-cursor Step preview; green position strip follows the edit cursor.\r\n\r\n[Full release notes](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/RELEASE_NOTES-r32e.md) · [User guide](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/USER_GUIDE-r32e.md)\r\n\r\n### По-русски\r\n\r\nКарта темпа Arrange, самостоятельное воспроизведение, продолжение внутри Loop и шесть гитарных педалей. Исправлены мерцание Steps, прокрутка времени, вставка чопов, длина секвенции и громкость метронома. Обновлены сочетания клавиш, главная страница и инструкция.\r\n\r\n[Все изменения](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/RELEASE_NOTES-r32e.ru.md) · [Инструкция r32e](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/USER_GUIDE-r32e.ru.md)\r\n\r\n### Install / Установка\r\n\r\nBack up projects and the card. Use **am-mod-r32e.zip** with **MPC-Sample-Mod-Installer.exe** (Windows) or **mpc_mod_installer.py** (macOS/Linux). The installer detects supported card/bootloader layouts. The SampleBoot and D.S.B ZIPs are alternative layouts; do not install all three archives together. Safely eject and restart.\r\n\r\nСохраните копии проектов и карты. Выберите **am-mod-r32e.zip** и карту в установщике. SampleBoot/D.S.B архивы — альтернативные раскладки. Не заменяйте корневой autorun загрузочного меню вручную. Безопасно извлеките карту и перезагрузите MPC.\r\n\r\nArrange/recording remain beta. **Variable-tempo export is not available**; recording/count-in/export still retain the legacy backend. WAV keeps its original speed/pitch. See the release notes for remaining limits.\r\n\r\nArrange и его запись остаются бета; экспорт переменного темпа пока недоступен. Полный список ограничений — в описании выше.\r\n\r\nAll 16 Henry Skillz effects remain bundled with permission. **Thank you Henry Skillz!** Author DSP is unchanged; private sources are not published. See [NOTICE](https://github.com/AlekseyMalykh/am-mod/blob/r32e/NOTICE.md). Checksums: **SHA256SUMS.txt**.\r\n",
-        "truncated": false
-      },
-      {
-        "tag": "r32c",
-        "name": "Am MOD r32c",
-        "prerelease": false,
-        "published_at": "2026-12-02T18:35:28Z",
-        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32c",
-        "body": "Am MOD r32c for Akai MPC Sample firmware **1.3.0.12**.\n\n- Arrange: independent new MIDI copies, live mute/move/trim, direct WAV regions, PM marks for muted pad rows, colour swatches and safer track editing.\n- Piano Roll: saved pitch/duration previews, pad audition, shared selection gestures and Shift+Play from the yellow cursor.\n- Recorder: simultaneous Synth MIDI + Mic/Rear/USB audio, common Count-in, existing-track destinations and improved monitoring/transitions.\n- 16 Levels: teal K panels for Transpose/Key/Scale and Shift Layout/Role/Colour, including Arrange. Pad 12 Caps Lock and momentary Shift for text entry.\n- Four Am MOD DSP effects, all three Multiband thresholds, and **16 Henry Skillz FX** with distinct displays and corrected K pages. Thank you Henry Skillz for permission to include your effects; author DSP is unchanged.\n\n[English notes](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/RELEASE_NOTES-r32c.md) · [Изменения и инструкция](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/RELEASE_NOTES-r32c.ru.md) · [Español](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/RELEASE_NOTES-r32c.es.md) · [Arrange guide](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/ARRANGE_GUIDE.md) · [Roadmap](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/ROADMAP.md).\n\n![Henry Skillz FX](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r32c/docs/media/r32c/henry-skillz-fx.png)\n\n**Installation:** use `am-mod-r32c.zip` with the installer. It detects SampleBoot/D.S.B and preserves the boot menu. `sampleboot-r32c.zip` and `dsb-r32c.zip` are the corresponding pre-nested manual layouts. Safely eject the card before removal. Source and validation manifests are included in each ZIP.\n\nHost, ARM/QEMU, UBSan, full preload-constructor and production input-route checks passed. Arrange remains beta; final r32c hardware validation and a complete final Mixdown/Stems VM run are pending. Instrument settings remain shared; independent Synth instances, instrument routing, existing-clip overdub, automation and VST hosting are future work.\n",
         "truncated": false
       }
     ],
@@ -214,7 +214,7 @@
   "DarrenAlexanderCole/fm-step": {
     "full_name": "DarrenAlexanderCole/fm-step",
     "database_id": 1447460297,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-12T15:50:22Z",
     "last_commit_at": "2026-12-12T14:46:09Z",
@@ -332,10 +332,10 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T06:32:17Z",
-    "last_commit_at": "2026-12-13T06:32:12Z",
+    "pushed_at": "2026-12-13T16:26:05Z",
+    "last_commit_at": "2026-12-13T16:25:57Z",
     "contributors": 1,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": null,
     "description": "MPC Sample finger drumming practice and USB MIDI monitor",
     "default_branch": "main",
@@ -4461,6 +4461,15 @@
         "html_url": "https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/v0.7.0",
         "body": "**Install:** open the [installer page](https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/install/), or download `henryskillz-mpc-sample-installer.html` below and open it offline. You need SampQOL OS 0.2.0 from Snare Bes's official page first.\n\n**Hardware tested.** Every item on the v0.7 checklist passed on a real MPC Sample on 15 Nov 2026, including a power-off cold boot.\n\n**Fixed in v0.7.0**\n- **No more flicker:** HS effect editors and the graphic Ch. Mixer / Pad Mixer stay steady while a pad or sequence plays.\n- **HS Heat** loads near unity instead of about +6 dB hot.\n- **HS Bus Compressor** plays the ratio its label shows.\n- **MOD:** the target knob turns with the modulated value.\n- **EQ grid** shows on the pad EQ page.\n- **Crush presets** saved before the rename are moved across.\n- **Browser tag:** short one-shots now show their note.\n\n**New in v0.7.0**\n- **KICK** and **BASSLINE** track chains (HS Tube Strip).\n\nProjects saved on v0.6.x open as before.\n\n**Not on SampQOL?** The HS Tools card for stock firmware 1.3.0 is unchanged; get `henryskillz-mpc-sample-hs-tools.zip` from [v0.6.1](https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/v0.6.1).\n\nCheck your download against `SHA256SUMS.txt`.",
         "truncated": false
+      },
+      {
+        "tag": "v0.6.1",
+        "name": "v0.6.1",
+        "prerelease": false,
+        "published_at": "2026-11-14T06:45:21Z",
+        "html_url": "https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit/releases/tag/v0.6.1",
+        "body": "**Install:** open the [installer page](https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/install/), or download `henryskillz-mpc-sample-installer.html` below and open it offline. You need SampQOL OS 0.2.0 from Snare Bes's official page first.\n\n**Fixed in v0.6.1**\n- **Effect names in the insert list:** HS effects now show as HS Heat, HS Bus Compressor and so on, not `hs_heat`, `hs_bus_comp`.\n- **HS Bass Focus page title:** shows HS Bass Focus, with knobs labelled Crossover, Bass and Mono Bass.\n\nProjects saved on v0.6.0 open as before. Hardware tested: the HS Tools card booted on a real MPC Sample (firmware 1.3.0.12) on 15 Nov 2026, with the SEQ desk, meters, browser tags and Stems all working.\n\n**Not on SampQOL?** `henryskillz-mpc-sample-hs-tools.zip` is a card for stock firmware 1.3.0 with on-device stems, browser key and BPM tags, and the SEQ desk with LUFS meters. Unzip it to an exFAT SD card and power on.\n\nCheck your download against `SHA256SUMS.txt`.\n\n",
+        "truncated": false
       }
     ],
     "archived": false
@@ -4562,45 +4571,45 @@
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
     "stars": 28,
-    "forks": 5,
-    "pushed_at": "2026-12-12T20:21:20Z",
-    "last_commit_at": "2026-12-12T20:21:16Z",
-    "contributors": 1,
-    "open_issues": 31,
+    "forks": 6,
+    "pushed_at": "2026-12-13T21:46:24Z",
+    "last_commit_at": "2026-12-13T21:46:15Z",
+    "contributors": 2,
+    "open_issues": 26,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.2B",
-      "published_at": "2026-12-12T20:06:53Z"
+      "tag": "v2.2H",
+      "published_at": "2026-12-13T21:46:40Z"
     },
     "releases": [
       {
-        "tag": "v2.2B",
-        "name": "LA Version 2.2B",
+        "tag": "v2.2H",
+        "name": "LA Version 2.2H",
         "prerelease": false,
-        "published_at": "2026-12-12T20:06:53Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2B",
-        "body": "## LA Version 2.2B\n\n- **Hear files on LOAD before you load them.** In LOAD's file list (Type ALL FILES shows samples and programs together), rest on a WAV or .SND and it plays.\n- **Try an .xpm kit on the pads before loading it.** Rest on an .xpm drum kit and its first pad plays. Then play the whole kit from the pads, with PAD BANK for its other banks. Your own program is not touched until you press Load.\n- **B2 (Prev On / PrevOff)** turns the preview on or off, the same as on Sample Select. It is on at power-on. Rename is now SHIFT + B1; Delete is still SHIFT + B2.\n- Manual updated.\n",
+        "published_at": "2026-12-13T21:46:40Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2H",
+        "body": "Loading an .xpm kit: after <Yes> to \"Load into Program 01?\" the screen now says \"Loading XPM program / Please wait...\" instead of a stray \"Replace PROJECT01?\" that stayed up through the load. Loading a kit (or any non-sound file) from Sample Select no longer leaves the screen blank while it loads, and goes back to Sample Select when done.",
         "truncated": false
       },
       {
-        "tag": "v2.2",
-        "name": "LA Version 2.2",
+        "tag": "v2.2G",
+        "name": "MPC 600 S v2.2G",
         "prerelease": false,
-        "published_at": "2026-12-11T05:06:19Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2",
-        "body": "## LA Version 2.2\n\n- **All 50 Ensoniq ASR-10 effects.** A new ASR-10 category holds every ASR-10 effect, from ROM-01 HALL REVERB to ROM-50 VAN DER POL, with their own controls and all 196 factory variations. Each one is the ASR-10's own ES5510 program converted to C and checked sample for sample against the chip: all bit-exact. The manual tells how they were made.\n- **New Effects page (FX Routing: V2.2).** KNOB FX opens one page with three views: TRACK/SEND (sends A, B, C on the mixer's K1–K3), INSERT (8 rows on any track or pad, MODE: TO TRACK / TO PAD) and INPUT. The top half picks effects; the bottom half sets the picked row's controls. B2 switches halves (PARAMETERS / EFFECT SELECT), and K1–K3 take you to the controls.\n- **CATEGORY is a filter.** It sits at the top of every view and on Print Effects, and never changes an effect already chosen, so each row can use an effect from a different category.\n- **No effect limit.** Use as many effects as you like. The CPU meter shows HIGH when the load goes over 75%.\n- CLEAR asks first and names the effect. The ASR-10's letters are used for effect names and values, with small letters for labels. Print Effects is less cluttered.\n- The wheel no longer skips fields on fast turns.\n- Settings: \"Recording Preferences\"; FX Routing reads V2.2 or CLASSIC. Mixer EQ shows LO/MID/HI and the frequencies in small letters.\n- Manual updated: the Effects page, and how the ASR-10 effects were analyzed and made.\n",
+        "published_at": "2026-12-13T21:10:34Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2G",
+        "body": "Loading an .xpm kit never asks \"Clear all, then load?\" any more, whatever Clear all is set to: it goes straight to which program it loads into, and only that program is replaced.",
         "truncated": false
       },
       {
-        "tag": "v2.2A",
-        "name": "LA Version 2.2A",
+        "tag": "v2.2F",
+        "name": "LA Version 2.2F",
         "prerelease": false,
-        "published_at": "2026-12-11T14:04:07Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2A",
-        "body": "## LA Version 2.2A\n\n- **Timing Correct: ALL TRACKS.** Turn Track left of track 1 and Move Existing corrects every track of the sequence at once.\n- **Grid: notes off the grid.** − and + now stop on any note that sits between two steps, and pick its row, so you can always get onto it.\n- **Grid: Nudge.** With a note selected, SHIFT + B2 opens a Nudge window: set the ticks with the wheel, − earlier, + later, B3 Do it.\n- **Grid: 8 pads.** SHIFT + B3 switches the Grid between 16 rows and 8 taller rows, and back.\n- **Track solo on the main page.** SHIFT + B1 solos the active track.\n- **Master tempo.** MIDI Settings has a new Tempo Source setting. SEQUENCE (the default) plays each sequence at its own BPM. MASTER plays every sequence at the Master BPM, which you can change while it plays. The main page shows (MST).\n- **ASR-10 effects in CLASSIC.** All 50 ASR-10 effects are now on the CLASSIC Input/Track/Pad effects and on Insert Effects (category ASR-10). Their controls show three at a time, and SHIFT + B2/B3 turns the page.\n- Manual updated.\n",
+        "published_at": "2026-12-13T20:58:14Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2F",
+        "body": "## LA Version 2.2F\n\n- **Loading an .xpm no longer has to clear everything.** An .xpm kit loads like any program: with **Clear all: NO** on the LOAD page it asks which program to load into, and only that program is replaced. If **Clear all** was left on YES, the question \"Clear all, then load?\" had only Yes (clear everything) or No (which cancelled the load). It now has **B2 &lt;No Clear&gt;**, which loads the file with nothing else cleared (a program file then asks which program). **B1** is now **&lt;Cancel&gt;**.\n\n**Install:** unzip MPC-600-S-OS-v2.2F.zip and replace the `autorun` folder on the SD card. Your `MPC600S` folder is not touched.\n",
         "truncated": false
       }
     ],
@@ -4760,8 +4769,8 @@
     "database_id": 1456587114,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-08T15:53:11Z",
-    "last_commit_at": "2026-12-08T15:53:10Z",
+    "pushed_at": "2026-12-13T10:35:07Z",
+    "last_commit_at": "2026-12-13T10:34:45Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -4773,6 +4782,15 @@
       "published_at": "2026-11-21T15:39:40Z"
     },
     "releases": [
+      {
+        "tag": "ion-drum/v0.3.4",
+        "name": "ION DRUM 0.3.4",
+        "prerelease": true,
+        "published_at": "2026-12-13T10:35:07Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/ion-drum/v0.3.4",
+        "body": "ION DRUM is a 16-pad, six-operator FM percussion instrument for standalone MPC. This first public preview includes the A15 impact sound in Glass Room and Elastic, interactive FM routing diagrams, separate sound and rhythm Dice, and XPM, WAV and MIDI export. Pattern timing follows the grid and Swing.\n\nThe download contains ARM32 and ARM64 builds. Use MPC OS 3.10.1 or later and enable Enhancements and External Plugin Support. Follow INSTALL.txt in the ZIP.\n\nThe 0.3.4 SDK and desktop tests passed. Earlier MPC XL checks covered FM routing on 0.3.0 and pattern playback and XPM loading on 0.2.0. Physical control and worst-case CPU validation for this release remain open.\n\nThe separate audio demo is an original 160 BPM halftime pattern rendered on a computer with ION DRUM. The plugin includes no sample library.\n\n[Product page and manual](https://kimswork.app/plugins/ion-drum/)\n",
+        "truncated": false
+      },
       {
         "tag": "crate-dice/v0.9.1",
         "name": "Crate Dice 0.9.1",
@@ -4855,12 +4873,30 @@
         "truncated": false
       },
       {
-        "tag": "crate-dice/v0.6.3",
-        "name": "Crate Dice 0.6.3 — public preview",
+        "tag": "loop-club/v0.14.5",
+        "name": "Loop Club 0.14.5 — Source-loading maintenance",
         "prerelease": true,
-        "published_at": "2026-12-07T01:56:00Z",
-        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.3",
-        "body": "# Crate Dice 0.6.3 — public preview\n\nShape individual drums, finish the mix and export the sound you built.\n\n- MAIN A: **Level / Tune / Decay / Pad Dist**. Independent distortion for all 16 pads.\n- Per-pad non-destructive Normalize, Pan, low-pass Filter and Room Send.\n- Master Compress, Distortion, Dust, Room reverb, Clipper and Output.\n- Export menu on MAIN/PATTERN: processed XPM kit, MIDI rhythm or full-FX pattern WAV.\n- XPM prints Decay/Normalize/Filter/pad Distortion; native Level/Pan/Tune/choke remain editable. Room Send and master FX require WAV export. Printed FX capture full-velocity timbre; later native tuning/velocity act afterward.\n- WAV prints one full active 1/2/4-bar cycle plus a bounded tail as stereo 44.1 kHz PCM24.\n- Humanized notes retain logical step addresses for display/erasure, and the cursor uses an audio-derived bar/step snapshot.\n- Fixed PATTERN export dialogs being covered by MAIN. Individual sound/rhythm Dice and independent locks remain.\n\nRequires MPC OS3.10.1+ with Enable Enhancements and External Plugin Support. Both ARM32/ARM64 binaries are included. Permanent UID/parameter order preserved; kits v1–4 remain readable. Back up and preserve the installed Content folder, personal kits, exports and library configuration when upgrading.\n\nNative suite, both ARM builds and SDK validation passed. Host simulator:18 PASS/1 known extra-state normalization WARN/0 FAIL. Actual MPC XL OS3.10.1.12 touch checks cover pad/master FX, processed XPM, full-FX WAV, step alignment and modal export flows. Actual dry/wet XPM dependency comparisons passed; 13 unchanged drums were byte-identical and the processed kick matched reference within2.38419e−7.\n\nPhysical Q-Link rotation, held Repeat, native project recall, native re-import/performance of the new XPM and worst-case device CPU are not certified. Other models are untested. This remains a public preview. No sample library, private kit, QA log or device credential is bundled.\n\n[Manual](https://kimswork.app/plugins/crate-dice/manual/) · [Source](https://github.com/Sunghyun23/kimswork/tree/crate-dice/v0.6.3/mpc-software/plugins/public/CrateDice)\n",
+        "published_at": "2026-11-24T22:31:59Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.14.5",
+        "body": "# Loop Club 0.14.5 — source-loading maintenance\n\nPublic preview for MPC Sample firmware1.3.0.12. An SD preload mod, not flashed firmware or an MPC OS plugin.\n\n- Empty Turntable sources initialize through the background file worker. A configured user default WAV takes priority, without replacing audio already stored in a project.\n- User content lives outside autorun and remains in place during app upgrades. Invalid configured WAV files report an error; prior source audio remains protected.\n- Existing recording alignment, two-stage STOP, chord voice leading, MIDI timing and project-format12 compatibility are retained. The app still reads formats1–11; older versions cannot read new format12 saves.\n\n459 native tests, strict Clippy, ARM64 build and8 launcher checks passed. The exact ZIP library was installed on MPC Sample and its USB output checked: finite audio peak0.26518, no USB status flags.20SD boot files read back,20previous files preserved. Remote queued controls and actual DRM/USB are verified separately from physical fingers, analog latency, power-cycle recovery and maximum/long-session CPU.\n\nSave work and back up autorun and projects before upgrading. Replace the complete autorun directory; preserve LoopClub/Projects, optional banks and configured user files. USB is stereo, not individual stems.32shared Synth/Drum voices and16sampler voices remain bounded. Existing videos and earlier release assets are unchanged. Application source/SDK are MIT; bundled audio has separate provenance/status documented in SCRATCH-SOURCE-NOTICE.txt and assets/scratch/source.json, and is not covered by that MIT grant. An original-rightsholder redistribution grant has not been independently verified.\n\n[Manual](https://kimswork.app/mods/loop-club/manual/)\n",
+        "truncated": false
+      },
+      {
+        "tag": "loop-club/v0.14.4",
+        "name": "Loop Club 0.14.4 — Aligned recording and top-note voicing",
+        "prerelease": true,
+        "published_at": "2026-11-24T15:04:59Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.14.4",
+        "body": "# Loop Club 0.14.4 — aligned recording and smoother chords\n\nPublic preview for MPC Sample firmware1.3.0.12. SD preload mod; not flashed firmware or an MPC OS plugin.\n\n- Additional recording waits for the first beat of the longest currently playing loop, without a second preroll. From stopped transport, completed loops wait through count-in and launch together with capture. Independent loop lengths stay unchanged.\n- Optional TOP NOTE chord voice leading prioritizes minimal highest-note movement. PLAY SETTINGS → CHORD: SHIFT+B3 cycles VOICE OFF / SMOOTH / TOP NOTE. Existing SMOOTH defaults and recorded MIDI remain intact.\n- Recording STOP1 commits the last musical bar while other loops continue; the next STOP stops and rewinds. Empty takes preserve the old clip. MIDI timing stays intact; Audio trims trailing silent bars using a fixed -60dBFS threshold. Very quiet wanted tails below that threshold do not extend the take.\n- Drum REPLACE suppresses the old sequence and keeps only new hits. OVERDUB retains prior material. SHIFT+pad records only; explicit DRUM PLAY B2 generates a pattern, SHIFT+B2 undoes it. Later-bar drum events display/edit correctly.\n- Empty Turntable sources can load an original procedural AHH. Deep views provide BACK; successful New/Open/Save/Save a Copy return to LOOP. One-bar stopped preroll has four clicks.\n\n455 native tests,39 focused optimized tests, strict Clippy, normal/QA ARM64 builds and8 launcher checks passed. Actual isolated USB MIDI/audio and active-DRM checks verify recording alignment, STOP, original scratch playback, navigation, optional chord voicing and save/restart recall. The exact public ZIP is integrity checked; its library was rebuilt from the verified source. A new unsaved owner project prevented restarting into that exact packaged image, so its separate device smoke remains unperformed. The installed0.14.4 feature image was USB-smoked and persisted with20file readbacks/20priorfiles preserved.\n\nFormat12 reads1–11; older versions cannot read newly saved format12 projects. Physical-finger controls, calibrated analog latency, power-cycle recovery and maximum/long-session CPU remain separate. Earlier scheduler-inclusive deadline crossings remain a limit, not unlimited CPU headroom. USB is stereo, not individual stems.32shared Synth/Drum voices and16sampler voices remain bounded.\n\nSave work and back up autorun/projects before installation. Replace the complete autorun directory; keep LoopClub/Projects and optional packs. No personal bank, commercial sample/MIDI, firmware or QA management agent is in this ZIP. Built-in sounds are original. Existing videos and prior release assets are unchanged. MIT source/dependency notices bundled. [Manual](https://kimswork.app/mods/loop-club/manual/).\n",
+        "truncated": false
+      },
+      {
+        "tag": "loop-club/v0.14.1",
+        "name": "Loop Club 0.14.1 — DATA project menu",
+        "prerelease": true,
+        "published_at": "2026-11-24T11:22:32Z",
+        "html_url": "https://github.com/Sunghyun23/kimswork/releases/tag/loop-club/v0.14.1",
+        "body": "# Loop Club 0.14.1 — DATA project menu\n\nPublic preview for MPC Sample firmware1.3.0.12. This is an SD preload mod, not flashed firmware or an MPC OS plugin.\n\n- SHIFT+SEQ opens a separate PROJECT menu. Turn DATA and press to choose New Project, Open Project, Save or Save a Copy. The upper buttons are Back/Select/Loop.\n- New/Open use the same DATA confirmation list, initially highlighting Cancel. Failed saves/invalid files retain the current live project. Stop transport and release notes/tails before saving or replacement.\n- Numbered projects embed source audio, kits/layers, MIDI, sound and FX settings. Atomic saves retain a previous copy. Save a Copy does not overwrite the old file. Existing Session stays in the list; the last saved/opened project restores stopped on LOOP.\n- Project changes reset UI and external-MIDI selection consistently. Pending sample/kit imports finish before replacement. No DSP or project-format change: format12 reads1–11; older versions reject12.\n\nNative regression, strict Clippy, ARM64 normal/QA builds and launcher integrity checks are recorded in release-0.14.1.json. Actual Sample remote controls/DRM verify the menu, confirmations, save/copy/open and stopped app-restart recall. Public package and installed feature-candidate library hashes are recorded separately. Existing owner16tracks/BPM and previous SD files are retained; tests save only in isolated QA storage.\n\nPhysical fingers, analog latency, power-cycle recovery and maximum/long-session CPU remain separately unverified.32shared Synth/Drum voices,16sampler voices, stereo USB, first64grid events and bounded Warp/XPM limits remain unchanged. Automatic numbered project names have no text rename editor; the project list is limited to256 entries. Each embedded copy consumes storage.\n\nInstall the complete autorun folder after saving work and backing up the old boot and projects. User project/expansion directories are outside autorun and are not part of this update. No private bank, raw third-party sample/MIDI, firmware or QA agent is included. Original procedural drums remain built in. Existing videos and earlier release assets are unchanged. Source MIT and dependency notices are bundled. Manual: https://kimswork.app/mods/loop-club/manual/\n",
         "truncated": false
       }
     ],
@@ -5383,7 +5419,7 @@
   "bartvw/echo84": {
     "full_name": "bartvw/echo84",
     "database_id": 1493297566,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-11T23:34:01Z",
     "last_commit_at": "2026-12-11T23:32:42Z",
@@ -5456,7 +5492,7 @@
   "bartvw/tape90": {
     "full_name": "bartvw/tape90",
     "database_id": 1492501427,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-11T16:08:35Z",
     "last_commit_at": "2026-12-11T16:08:23Z",
@@ -5521,7 +5557,7 @@
   "bartvw/vinyl33": {
     "full_name": "bartvw/vinyl33",
     "database_id": 1492350912,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-12T19:24:27Z",
     "last_commit_at": "2026-12-12T19:21:36Z",
@@ -6143,8 +6179,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-13T03:59:23Z",
-    "last_commit_at": "2026-12-13T03:57:10Z",
+    "pushed_at": "2026-12-13T17:51:56Z",
+    "last_commit_at": "2026-12-13T17:51:55Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -6461,7 +6497,7 @@
   "drose030/beat-train-mpc-sample": {
     "full_name": "drose030/beat-train-mpc-sample",
     "database_id": 1444742920,
-    "stars": 6,
+    "stars": 8,
     "forks": 0,
     "pushed_at": "2026-11-07T23:18:08Z",
     "last_commit_at": "2026-11-07T23:17:39Z",
@@ -7422,7 +7458,7 @@
   "hdslave/hdslave-Synths-and-Drum-Machines": {
     "full_name": "hdslave/hdslave-Synths-and-Drum-Machines",
     "database_id": 1466411311,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-13T06:13:10Z",
     "last_commit_at": "2026-12-13T06:13:10Z",
@@ -7518,7 +7554,7 @@
   "inmusic-software/az0x-open-source": {
     "full_name": "inmusic-software/az0x-open-source",
     "database_id": 1445866743,
-    "stars": 256,
+    "stars": 257,
     "forks": 28,
     "pushed_at": "2026-11-25T14:00:03Z",
     "last_commit_at": "2026-11-24T19:23:57Z",
@@ -7897,12 +7933,12 @@
     "database_id": 1448671824,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-11-15T21:42:15Z",
-    "last_commit_at": "2026-11-15T13:26:55Z",
+    "pushed_at": "2026-12-13T14:28:59Z",
+    "last_commit_at": "2026-12-13T14:28:59Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "MPC Sample addin: hold 16 Levels to play the 16 slots in a scale, set on a SCALE page",
+    "description": "[No longer supported] MPC Sample addin: hold 16 Levels to play the 16 slots in a scale. Akai added a built-in scale mode for 16 Levels.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
@@ -7938,7 +7974,7 @@
         "truncated": false
       }
     ],
-    "archived": false
+    "archived": true
   },
   "jacob-sabella/mpc-vst-tuner": {
     "full_name": "jacob-sabella/mpc-vst-tuner",
@@ -8366,10 +8402,10 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 308,
-    "forks": 35,
-    "pushed_at": "2026-12-13T01:50:24Z",
-    "last_commit_at": "2026-12-13T01:50:24Z",
+    "stars": 309,
+    "forks": 36,
+    "pushed_at": "2026-12-13T19:21:31Z",
+    "last_commit_at": "2026-12-13T19:21:31Z",
     "contributors": 4,
     "open_issues": 25,
     "license": "GPL-3.0",
@@ -8614,19 +8650,28 @@
     "database_id": 1453175677,
     "stars": 109,
     "forks": 20,
-    "pushed_at": "2026-12-12T23:26:19Z",
-    "last_commit_at": "2026-12-12T23:18:59Z",
+    "pushed_at": "2026-12-13T16:24:00Z",
+    "last_commit_at": "2026-12-13T15:59:37Z",
     "contributors": 7,
-    "open_issues": 30,
+    "open_issues": 15,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.15.3",
-      "published_at": "2026-12-12T23:27:09Z"
+      "tag": "v0.16.0",
+      "published_at": "2026-12-13T16:24:47Z"
     },
     "releases": [
+      {
+        "tag": "v0.16.0",
+        "name": "Melodee 0.16.0",
+        "prerelease": false,
+        "published_at": "2026-12-13T16:24:47Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.16.0",
+        "body": "Melodee 0.16.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release records track mutes, works the Looper from foot pedals, keeps a kit's send effects with the kit, and opens the input's effects from Record.\n\n## Update\n\n- **From 0.2.x to 0.15.3:** copy `Melodee-MPC-Sample-v0.16.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.16.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **Record track mutes.** With **SEQ RECORD** on, hold **MUTE** on the mixer and press a track's pad. The mute goes into the clip that track plays, on any kind of track, and shows on Motion as **TRACK MUTE** ([#179](https://github.com/keremimo/melodee-sample/issues/179)).\n- **Foot pedals for the Looper.** **MIDI** has four new rows: **Remote loop record CC**, **Remote loop play CC**, **Remote loop undo CC** and **Remote next loop CC**. The pedals work on every page. A CC that you learn now leaves the row that had it ([#151](https://github.com/keremimo/melodee-sample/issues/151)).\n- **A kit brings its send effects.** A kit from another project or from a bank file comes with the buses and submixes its pads use. **B2** (**SEND FX**) on **LOAD KIT** leaves them out. Bank files have the effects if you save them with this version or later ([#109](https://github.com/keremimo/melodee-sample/issues/109)).\n- **SAVE AS picks the folder.** **K3** (**FOLDER**) sets where a project is saved, or makes a new folder ([#168](https://github.com/keremimo/melodee-sample/issues/168)).\n- **Find a project by name.** Press **SHIFT** + **B2** (**FIND**) in the project list and type a part of the name on the pads ([#94](https://github.com/keremimo/melodee-sample/issues/94)).\n- **STEMS makes only what you need.** **K1** (**MAKE**) sets it: four stems, vocals and an instrumental, only one of those two, or the drums and the rest ([#144](https://github.com/keremimo/melodee-sample/issues/144)).\n\n## Changed\n\n- **The input's effects open from Record.** Press **B2** (**FX**) on Record. Before, they were only on the mixer's Input channel. Its light is lit while the input has effects ([#176](https://github.com/keremimo/melodee-sample/issues/176)).\n- **MONITOR and REC WET are on the input's effects.** **B2** is **MONITOR**, **B3** (**REC WET**) records takes with the effects, and **B1** goes back to Record or to the mixer, where you came from. Monitor's Auto is now heard on this page too.\n- **Record's KNOB FX is now on SHIFT + B2.** It was on **B2**.\n- **The Name sheet types like a phone.** Tap each key once for each letter, and Melodee finds the word. Pads 1 and 3 step through the other choices. Melodee keeps the words of the names you save and shows them first the next time.\n- **The project list opens on the project you loaded last** ([#178](https://github.com/keremimo/melodee-sample/issues/178)).\n\n## Fixed\n\n- **A Motion move recorded over an older one replaces it.** Before, the old and new points mixed ([#123](https://github.com/keremimo/melodee-sample/issues/123)).\n- **SD card access works with audio tracks and frozen tracks.** Melodee closes their files before the computer gets the card. If a file is still open after 5 seconds, the page says **IN USE**.\n\n## Faster\n\n- **Expansions open faster in the browser.** Their rows show before their folders are read.\n\nVersion 0.15.3's changes: [Melodee 0.15.3](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.3).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.15.3",
         "name": "Melodee 0.15.3",
@@ -8643,15 +8688,6 @@
         "published_at": "2026-12-12T20:59:04Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.15.2",
         "body": "Melodee 0.15.2 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds an effect chain to the mixer's Input channel, so you can play a guitar or a microphone live through effects and plug-ins. The keys and cards on every page now show their **SHIFT** jobs, pages and lights the same way.\n\n## Update\n\n- **From 0.2.x to 0.15.1:** copy `Melodee-MPC-Sample-v0.15.2.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.15.2?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **An effect chain on the input.** Play a guitar or a microphone through up to six effects and plug-ins. On the mixer's Input channel, press **B1** again for **FX**. **RECORD** on **INPUT** sets whether takes have the effects (**WET**) or not (**DRY**).\n\n## Changed\n\n- **Record's INPUT FX is now KNOB FX.** It puts Knob FX on the input, and now also turns Knob FX on if it is off. Its light is lit only while Knob FX is heard on the input.\n- **SHIFT** + **KNOB FX** on the mixer's Input channel opens its effect chain. It opened Record before; Record is still on **SHIFT** + **SAMPLE**.\n- **Keys show their SHIFT job.** A key on **B1**–**B3** with a second job has an up arrow after its name, as the cards have. With **SHIFT** held, the arrow is filled and the key names that job ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Three SHIFT jobs now have a name.** **SHIFT** + **B2** is **ALL** on Time Correct and on Knob FX, and **SHIFT** + **B3** is **OPTIONS** on the effect chains of tracks, submixes, buses, loops and the master. They worked before but were not on the screen ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **A bar over a key means where you are.** It marks the page, view, mode or value in use. Keys that do a job, such as **SAVE**, **OPEN** and **TO PADS**, no longer have one. On the effect chains, the bar is now over **FX** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Dots show a key's pages.** The page in view has a long dot. On Scenes, Clips, Roll, Motion, MOD and MACRO, every key with more than one page has dots ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **B2 on Roll reads TRIG while the TRIG cards are shown.** On the other **SEQ** pages it reads **TRIG** when a press opens those cards. The Menu on Roll has **TRIG CARDS** and **NOTE CARDS** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Lights for on and off.** **MUTE** on Song (**UNMUTE** before), **DRAW** on Motion, **AUTOSAVE** on Project and **Aa** on the Name sheet have a light that is lit while on ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **An arrow before a name means another place.** For example **INTERNAL** and **CARD** in the browser, **EDIT** on a MIDI track and **TRACKS** with **PAD BANK** held. **REST** on Step Edit no longer has one ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **An orange frame round the cards while Knob FX has the knobs** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Cards stay bright with SHIFT held** when they have no **SHIFT** job. Before, they dimmed although the knobs worked ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n\n## Fixed\n\n- **SHIFT** + **B1** tunes a keygroup of one sample on **TUNE**, as on a kit pad. The press did nothing on a keygroup ([#127](https://github.com/keremimo/melodee-sample/issues/127)).\n- **Shimmer** no longer gets louder by itself. With a low **SIZE**, or a high **DECAY** or **SHIMMER**, it fed back until the output was at full level.\n- **Tape echo** always dies away. With **FEEDBACK** above 83 it rang for ever. Above 75, its repeats are now a little quieter.\n- `device.py install-sd` works on a card with a space in its name, such as **MPC Sample**. It stopped with \"Expected one SD card in the MPC\".\n- The cards on **USB DEVICE** say **OUT TO**, **OUT LEVEL** and **IN GAIN** again. All three said **VALUE**.\n\nVersion 0.15.1's changes: [Melodee 0.15.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.1).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.15.1",
-        "name": "Melodee 0.15.1",
-        "prerelease": false,
-        "published_at": "2026-12-12T16:06:04Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.15.1",
-        "body": "Melodee 0.15.1 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis small release plays all the velocity layers of MPC kits with linked pads, passes program changes on to the instruments of MIDI tracks, and draws the waveform as loud as Normalize makes it.\n\n## Update\n\n- **From 0.2.x to 0.15.0:** copy `Melodee-MPC-Sample-v0.15.1.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.15.1?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Fixed\n\n- **MPC kits with linked pads play all their velocity layers.** Some MPC kits (`.xpm`) spread a sound's velocity layers over linked pads, and only the first pad's layers played. A linked pad in the same bank is now the pad's **Pad Link**, and linked pads in other banks give their layers to the first pad. Kits whose layers each name a slice of one shared WAV now play that slice ([#62](https://github.com/keremimo/melodee-sample/issues/62)). Contributed by dave (@davecosec) in #175 and keremimo/ellic-core#6.\n- **MIDI tracks pass program changes on.** A program change from a controller now goes to the MIDI track's instrument, on the track's port and channel, as notes and CCs do. With **Receive program change** on **Scene**, it launches the scene instead.\n- **The waveform follows Normalize.** After **SHIFT** + **B2** on Trim the sound got louder but its waveform stayed the same size, for loaded samples and recorded takes. It is now drawn as loud as the pad plays it on Trim, Chop, Pads and Step Edit, zoomed in too, so quiet parts are easier to see. **UNDO** brings both back.\n\nVersion 0.15.0's changes: [Melodee 0.15.0](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.0).\n",
         "truncated": false
       }
     ],
@@ -8842,8 +8878,8 @@
     "database_id": 1451223895,
     "stars": 6,
     "forks": 2,
-    "pushed_at": "2026-12-12T20:58:05Z",
-    "last_commit_at": "2026-12-12T20:35:08Z",
+    "pushed_at": "2026-12-13T16:23:51Z",
+    "last_commit_at": "2026-12-13T13:18:46Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -9163,11 +9199,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 243,
-    "forks": 141,
-    "pushed_at": "2026-12-13T01:28:36Z",
-    "last_commit_at": "2026-12-13T01:28:35Z",
-    "contributors": 116,
-    "open_issues": 24,
+    "forks": 143,
+    "pushed_at": "2026-12-13T21:17:18Z",
+    "last_commit_at": "2026-12-13T21:17:18Z",
+    "contributors": 118,
+    "open_issues": 21,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -9212,8 +9248,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-13T02:11:03Z",
-    "last_commit_at": "2026-12-13T02:10:53Z",
+    "pushed_at": "2026-12-13T21:45:39Z",
+    "last_commit_at": "2026-12-13T21:45:36Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -9322,7 +9358,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 44,
+    "stars": 45,
     "forks": 3,
     "pushed_at": "2026-12-10T23:42:22Z",
     "last_commit_at": "2026-12-10T23:42:18Z",
@@ -9467,8 +9503,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-12T17:06:23Z",
-    "last_commit_at": "2026-12-12T17:06:21Z",
+    "pushed_at": "2026-12-13T21:06:59Z",
+    "last_commit_at": "2026-12-13T21:06:57Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -9577,12 +9613,12 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 151,
+    "stars": 153,
     "forks": 11,
-    "pushed_at": "2026-12-12T09:20:07Z",
-    "last_commit_at": "2026-12-12T09:20:07Z",
+    "pushed_at": "2026-12-13T17:00:46Z",
+    "last_commit_at": "2026-12-13T17:00:45Z",
     "contributors": 1,
-    "open_issues": 41,
+    "open_issues": 37,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
@@ -9664,7 +9700,7 @@
   "sunskiefer/FM1EXXLSAMPLE": {
     "full_name": "sunskiefer/FM1EXXLSAMPLE",
     "database_id": 1486241100,
-    "stars": 5,
+    "stars": 6,
     "forks": 0,
     "pushed_at": "2026-12-06T22:22:56Z",
     "last_commit_at": "2026-12-06T22:19:41Z",
