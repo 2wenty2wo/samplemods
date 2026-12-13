@@ -9,12 +9,12 @@
 
 <table>
   <tr>
+    <th scope="col" width="33%"><a href="docs/previews/index/desktop.webp">Desktop</a></th>
     <th scope="col" width="22%"><a href="docs/previews/index/mpc.webp">MPC</a></th>
     <th scope="col" width="45%"><a href="docs/previews/index/sp-16.webp">SP-16</a></th>
-    <th scope="col" width="33%"><a href="docs/previews/index/desktop.webp">Desktop</a></th>
   </tr>
   <tr>
-    <td colspan="3" align="center"><a href="docs/previews/index/home.webp"><img src="docs/previews/index/home.webp" width="100%" alt="MPC and desktop show the same plug-in on the left and right. The SP-16 cycles through its six home screens in the center."></a></td>
+    <td colspan="3" align="center"><a href="docs/previews/index/home.webp"><img src="docs/previews/index/home.webp" width="100%" alt="Desktop and MPC Sample show the same plug-in on the left and in the center. The SP-16 cycles through its six home screens on the right."></a></td>
   </tr>
 </table>
 

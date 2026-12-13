@@ -76,6 +76,7 @@ are used for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.1.3** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.2** (2026-12-10): Skin only: a bypass lamp beside the wordmark, and status LEDs that glow when on. First public release.
 * **0.1.1** (2026-12-10): The three voices are in tune on steady notes: a new shifter that splices by correlation replaces the
   two-tap one, which was off by up to 34 cents (-12 st on 147 Hz). Now within 5 cents on 147 / 220 / 330 Hz sines from -24 to +24.
