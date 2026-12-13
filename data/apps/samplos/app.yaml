@@ -1,8 +1,8 @@
 name: SamplOS
 description: >-
   A standalone sampler, sequencer, arranger, and mixer for the Akai MPC Sample.
-  Save manual chops with their tuning, ripple-edit bars across Arranger tracks,
-  and export aligned WAVs.
+  Play and record over USB-C MIDI, route individual Arranger tracks by channel,
+  and send pads and 16 Levels performances to a DAW.
 repo: AldanisVigo/SamplOS-Releases
 website: https://mpcpluginlab.com/samplos
 author: AldanisVigo
