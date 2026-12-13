@@ -40,6 +40,9 @@ assert.doesNotMatch(report({}, checked, { 'Maker/App': { full_name: 'demo\n@ever
 const suite = { ...a, record: { repo: 'Maker/App', downloads: [{ path: 'downloads/a-*-mpc.zip' }] } };
 const copy = { ...suite, id: 'copy' };
 const other = { ...a, id: 'separate', record: { repo: 'maker/app', release_prefix: 'other-' } };
+const scoped = releases => health.render([other], { 'maker/app': { releases } }, {}, () => 'ok');
+assert.match(scoped([{tag:'new-1'}]), /Release prefix/);
+assert.doesNotMatch(scoped([{tag:'other-1'}]), /Release prefix/);
 const suiteReport = packages => health.render([suite, copy, other], { 'Maker/App': { packages } }, {}, () => 'ok');
 assert.match(suiteReport({}), /button omitted/);
 assert.match(suiteReport({}), /overlap.*demo/);

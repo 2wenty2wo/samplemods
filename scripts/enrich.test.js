@@ -43,7 +43,14 @@ globalThis.fetch = async (url, { headers }) => {
     return reply([{ ...release, tag_name: 'Fx-v1.10.0', assets: process.env.PACKAGE === 'missing' ? [] : [asset] }]);
   }
   if (url.includes('/releases?')) {
-    if (url.includes('owner/a') && process.env.EXPECT_PREFIX) assert.match(url, /per_page=10/);
+    if (url.includes('owner/a') && process.env.EXPECT_PREFIX) assert.match(url, /per_page=100$/);
+    if (process.env.BUSY && url.includes('owner/a')) return reply([
+      ...Array.from({length: 13}, (_,i) => ({...release,tag_name:'other-'+i})),
+      { ...release, tag_name: 'boot-invalid', published_at: 'invalid' },
+      { ...release, tag_name: 'boot-3' },
+      { ...release, tag_name: 'boot-2' },
+      { ...release, tag_name: 'boot-4', published_at: '2026-02-01T00:00:00Z' },
+      { ...release, tag_name: 'boot-1' }]);
     if (url.includes('owner/z') || (url.includes('owner/a') && !process.env.EXPECT_PREFIX)) assert.match(url, /per_page=3/);
     return reply(absent ? [] : [release, { ...release, tag_name: 'v0.9', prerelease: true, body: null }]);
   }
@@ -185,8 +192,10 @@ try {
 	fs.writeFileSync(path.join(fixture, 'data', 'mods', 'a', 'mod.yaml'), 'repo: owner/a\nrelease_prefix: v\n');
 	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\n');
 	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'about.md'), '# Boot about');
-	const shared = run({ EXPECT_PREFIX: '1' });
+	const shared = run({ EXPECT_PREFIX: '1', BUSY: '1' });
 	assert.equal(shared.status, 0, shared.stderr);
+	const tags = JSON.parse(fs.readFileSync(output))['owner/a'].releases.map(r => r.tag);
+	assert.deepEqual(tags.slice(10), ['boot-3', 'boot-2', 'boot-4'], 'retain the newest three in original API order');
 	assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(output, 'utf8'))), ['owner/a', 'owner/gone', 'owner/z'], 'shared repo fetched once');
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME');
 	assert.ok(!fs.existsSync(path.join(fixture, 'data/readme/a-boot.md')), 'about.md entries skip README mirroring');

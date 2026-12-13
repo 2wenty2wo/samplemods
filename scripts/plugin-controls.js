@@ -5,13 +5,13 @@ import { packageKey } from './downloads.js';
 const limit = 8 * 1024 * 1024;
 const inspectorVersion = 2;
 
-export async function readZip(url, fetcher = fetch, repair = false) {
+export async function downloadZip(url, fetcher) {
 	const signal = AbortSignal.timeout(20000);
-	let response = await fetcher(url, { signal, redirect: 'manual' });
+	let response = await fetcher(url, { signal, credentials: 'omit', redirect: 'manual' });
 	if (response.status === 302) {
 		const target = new URL(response.headers.get('location'));
-		if (target.origin !== 'https://release-assets.githubusercontent.com') throw new Error('redirect');
-		response = await fetcher(target, { signal, redirect: 'error' });
+		if (target.username || target.password || target.origin !== 'https://release-assets.githubusercontent.com') throw new Error('redirect');
+		response = await fetcher(target, { signal, credentials: 'omit', redirect: 'error' });
 	}
 	if (!response.ok || Number(response.headers.get('content-length')) > limit) throw new Error('download');
 	const chunks = [];
@@ -21,10 +21,15 @@ export async function readZip(url, fetcher = fetch, repair = false) {
 		if (bytes > limit) throw new Error('size');
 		chunks.push(part);
 	}
+	return Buffer.concat(chunks);
+}
+
+export async function readZip(url, fetcher = fetch, repair = false) {
+	const input = await downloadZip(url, fetcher);
 	const script = fileURLToPath(new URL('./inspect-plugin.py', import.meta.url));
 	const args = ['-I', script];
 	if (repair) args.push('--repair');
-	const result = spawnSync('python3', args, { input: Buffer.concat(chunks), timeout: 5000, maxBuffer: 256 * 1024, env: { PATH: process.env.PATH } });
+	const result = spawnSync('python3', args, { input, timeout: 5000, maxBuffer: 256 * 1024, env: { PATH: process.env.PATH } });
 	if (result.error) throw result.error;
 	if (result.status === 65) return null; // Invalid package, not a failed inspector.
 	if (result.status !== 0) throw new Error('inspector failed');
