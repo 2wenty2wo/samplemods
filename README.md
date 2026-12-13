@@ -7,21 +7,21 @@
 
 [![Sample Mods: mods, apps, games & tools for the Akai MPC Sample](static/og-default.png)](https://samplemods.com)
 
-**[samplemods.com](https://samplemods.com)** is an independent, community-maintained catalog of mods, apps, games, tools, guides and developer resources for the Akai MPC Sample.
+**[samplemods.com](https://samplemods.com)** is an independent, community-maintained catalog of mods, apps, Knob FX, plugins, games, tools, guides and developer resources for the Akai MPC Sample.
 
 Not affiliated with or endorsed by Akai Professional / inMusic Brands.
 
 ## Contribute
 
-The best way to contribute is a pull request made in GitHub's web editor. You don't need to install anything, and you're credited as a contributor once it's merged.
+Use GitHub’s web editor to open a pull request. There’s nothing to install. Sample Mods credits you as a contributor when your pull request is merged.
 
 | I want to… | Do this |
 |---|---|
-| Add a project | On the [Submit page](https://samplemods.com/submit/), pick a section and fill in the starter template |
-| Fix, update or remove a listing | Use **Edit on GitHub** at the bottom of the entry page |
-| Skip the pull request | Use the ["Suggest a project"](https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml) or ["Fix or update a listing"](https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml) form, and a maintainer adds it for you |
+| Add a project | On the [Submit page](https://samplemods.com/submit/), paste the project URL, choose a section and open the pre-filled file on GitHub |
+| Correct a listing | Open the listing and choose **Edit this page** |
+| Ask a maintainer to review a suggestion | [Suggest a project](https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml) or [request a correction or removal](https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml) |
 
-Both routes need a free GitHub account. Issue forms don't count as contributions on GitHub. For entry fields, images and local edits, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Both routes require a free GitHub account. Filing an issue alone won’t add you to the Sample Mods contributor list. See the [contribution guide](CONTRIBUTING.md) for entry fields, screenshots and local checks.
 
 [Code of Conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [Accessibility](ACCESSIBILITY.md) · [Licence](LICENSE)
 

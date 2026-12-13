@@ -8,9 +8,9 @@ Prefer not to edit files? Use an issue form to suggest a project, report a corre
 
 | What you want to do | Where to start |
 | --- | --- |
-| **Open a pull request (recommended)** | [Submit a project](https://samplemods.com/submit/) or choose **Edit this entry on GitHub** on an existing listing |
+| **Open a pull request (recommended)** | [Submit a project](https://samplemods.com/submit/) or choose **Edit this page** on an existing listing |
 | Suggest an MPC Sample project | [Suggest a project](https://github.com/2wenty2wo/samplemods/issues/new?template=new-entry.yml) |
-| Correct a listing or report a broken link | [Fix or update a listing](https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml) |
+| Request a correction or removal, or report a broken link | [Fix or update a listing](https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml) |
 | Report whether a project started with a launcher | [Did it boot?](https://github.com/2wenty2wo/samplemods/issues/new?template=boot-report.yml) |
 
 If a project itself crashes or needs support, contact its maker through the project’s repository. Use the forms above for changes to the catalog.
@@ -19,7 +19,7 @@ If a project itself crashes or needs support, contact its maker through the proj
 
 1. **Check for an existing listing.** Search [Sample Mods](https://samplemods.com/) and [open pull requests](https://github.com/2wenty2wo/samplemods/pulls) by project name and repository. Check the download links too. If a listing already covers the project, suggest an update instead of a second entry.
 2. **Show how it relates to the MPC Sample.** Link to the maker’s README or release notes and quote the line naming the MPC Sample or its firmware. “MPC standalone” alone isn’t enough. For a guide or tool, link to the part that explains how to use it with the Sample.
-3. **Separate support from testing.** Say what was tested on an actual MPC Sample and which versions were used. A download, emulator run or test on a different MPC doesn’t confirm hardware compatibility. If you’re unsure, say so.
+3. **Separate support from testing.** Tell us what you tested and which versions you used. If you used an emulator, name it and say what worked. Only describe a project as tested on MPC Sample hardware if it ran on the device.
 
 Free, paid and closed-source projects are welcome. Choose either an issue form or a pull request (PR) for the same change, not both.
 
@@ -48,9 +48,9 @@ Use `no_boot` for a confirmed failure on a specific firmware line for an already
 
 ## Add or edit a listing on GitHub
 
-1. On the [Submit page](https://samplemods.com/submit/), paste the project URL and pick a section. You can also pick a blank template. For a correction, open the existing listing’s GitHub edit link instead.
-2. Check the proposed filename and fill in the YAML. Replace `your-id` with a short, unique ID using lowercase letters, numbers and hyphens, such as `beat-clock`. Keep an existing ID when correcting a listing.
-3. Preview the changes, choose **Propose changes** and open a PR against `main`. Describe the change and link to the evidence. Check the **Catalog PR checks** result on the PR. If you used the web editor, say which checks you left to GitHub.
+1. On the [Submit page](https://samplemods.com/submit/), paste the project URL and pick a section. You can also pick a blank template. For a correction, choose **Edit this page** on the existing listing.
+2. Check the proposed filename and fill in the YAML. If the filename contains `your-id`, replace it with a short, unique ID using lowercase letters, numbers and hyphens, such as `beat-clock`. Keep an existing ID when correcting a listing.
+3. Preview the changes, choose **Propose changes** and open a PR against `main`. Describe the change and link to the evidence. Check the **Catalog PR checks** result on the PR. If you used the web editor, write “Edited on GitHub; checks left to CI” in the PR description. Leave any local test box unchecked unless you ran the tests yourself.
 
 ### Choose a section
 
@@ -124,9 +124,9 @@ Use Node.js 24, npm and Python 3. From the repository root, run `npm ci` once to
 | Change | Checks to run |
 | --- | --- |
 | Catalog data | `npm run validate` |
-| Every PR | `npm test` |
+| Every PR prepared locally | `npm test` |
 | Site code or new media | `npm run build` as well |
 
 For UI changes, follow the [theme guide](docs/theme-spec.md) and include desktop and 390px-wide previews in the PR.
 
-**Commit source files only.** Don’t edit synced files (`data/github.json`, `data/health.json`, `data/readme/`, `data/contributors.json`, `data/watch.json`, `data/compat.json`) or commit build output (`src/lib/data.json`, `src/lib/server/details.json`, `static/catalog.json`, `static/media/`). If those appear in your changes, leave them out of the PR.
+**Commit source files only.** Don’t edit synced files (`data/github.json`, `data/health.json`, `data/readme/`, `data/contributors.json`, `data/watch.json`, `data/compat.json`) or commit build output (`src/lib/catalog-meta.json`, `src/lib/data.json`, `src/lib/server/details.json`, `static/catalog.json`, `static/media/`). If those appear in your changes, leave them out of the PR.
