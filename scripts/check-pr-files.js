@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const generatedFiles = new Set([
 	'data/github.json',
+	'data/health.json',
 	'data/contributors.json',
 	'data/watch.json',
 	'data/compat.json',

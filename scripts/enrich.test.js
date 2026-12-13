@@ -76,7 +76,7 @@ try {
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'gone'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'apps', 'z'), { recursive: true });
 	fs.mkdirSync(path.join(fixture, 'data', 'mods', 'external'), { recursive: true });
-	for (const file of ['downloads.js', 'plugin-controls.js', 'enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js', 'readme-cache.js']) {
+	for (const file of ['catalog-health.js', 'health-downloads.js', 'downloads.js', 'plugin-controls.js', 'enrich.js', 'enrich-404-issue.js', 'check-star-list.js', 'catalog.js', 'catalog-contributors.js', 'compat.js', 'readme-cache.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'z', 'app.yaml'), 'repo: owner/z\n');
@@ -157,9 +157,10 @@ try {
 	const limited = run({ RATE_LIMIT: '1' });
 	assert.notEqual(limited.status, 0);
 	assert.match(limited.stderr, /rate limited.*retry.*GITHUB_TOKEN/);
-	const missing = run({ GONE_404: '1', ENRICH_404_PATH: report404 });
+	const missing = run({ CATALOG_HEALTH: '1', GONE_404: '1', ENRICH_404_PATH: report404 });
 	assert.equal(missing.status, 0, missing.stderr || missing.stdout);
 	assert.match(`${missing.stdout}\n${missing.stderr}`, /::warning::GitHub owner\/gone: 404, keeping previous snapshot/);
+	assert.equal(JSON.parse(fs.readFileSync(path.join(fixture, 'data/health.json'))).repos['owner/gone'], 1);
 	const afterMissing = JSON.parse(fs.readFileSync(output, 'utf8'));
 	assert.equal(afterMissing['owner/a'].stars, 99, 'other repos must still update when one repo 404s');
 	assert.deepEqual(afterMissing['owner/gone'], goneSnapshot, '404 repo must keep previous github.json entry');

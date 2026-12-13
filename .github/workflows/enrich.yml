@@ -68,7 +68,7 @@ jobs:
       - run: node scripts/enrich.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ENRICH_404_PATH: ${{ runner.temp }}/enrich-404.json
+          CATALOG_HEALTH: '1'
       - name: Create bot token
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -86,7 +86,7 @@ jobs:
       - name: Commit refreshed metadata
         id: commit
         run: |
-          git add data/github.json data/readme/ data/contributors.json data/watch.json
+          git add data/github.json data/health.json data/readme/ data/contributors.json data/watch.json
           if [ -f data/compat.json ]; then
             git add data/compat.json
           fi
@@ -105,13 +105,12 @@ jobs:
         run: gh workflow run deploy.yml --ref main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Sync 404 repo tracking issue
+      - name: Sync catalog health report
         continue-on-error: true
-        run: node scripts/enrich-404-issue.js
+        run: node scripts/catalog-health.js --sync
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          ENRICH_404_PATH: ${{ runner.temp }}/enrich-404.json
       - name: Sync firmware watch issue
         continue-on-error: true
         run: node scripts/firmware-watch.js

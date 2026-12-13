@@ -221,6 +221,16 @@ writeIfChanged(contributorsOutput, JSON.stringify({
 	stars: catalogRepo.stargazers_count,
 	contributors: catalogContributors
 }, null, 2) + '\n');
+if (process.env.CATALOG_HEALTH === '1') {
+	const { repoState } = await import('./catalog-health.js');
+	const { checkDownloads } = await import('./health-downloads.js');
+	const file = path.join(root, 'data', 'health.json');
+	const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+	const repos = repoState(entries, missingRepos, retainedRepos, old.repos);
+	const downloads = await checkDownloads(entries, github, old.downloads);
+	const failed = Object.fromEntries(entries.filter(e => overrides.get(e.id) === null).map(e => [e.id, e.record.readme_path]));
+	writeIfChanged(file, JSON.stringify({ repos, downloads, failed }, null, 2) + '\n');
+}
 if (process.env.ENRICH_404_PATH) {
 	const rows = open404Entries(entries, missingRepos);
 	fs.mkdirSync(path.dirname(process.env.ENRICH_404_PATH), { recursive: true });
