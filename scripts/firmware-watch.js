@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { evidenceKey, preserveReviews } from './firmware-decisions.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readEntries, SECTION_FILES } from './catalog.js';
@@ -9,11 +10,11 @@ export const TITLE = 'Firmware mentions to review';
 export const LABEL = 'firmware-watch';
 
 const CLOSE_COMMENT = 'No firmware mentions to review.';
-const GUIDANCE =
-	'Confirm the maker states support (not a \'does not work\' warning), then add the build to `firmware` as `1.x.x.x (vX+)`, keeping the builds already listed (a new build never replaces 1.3.0.12). False alarm? Add it to `firmware_ignore`.';
+const GUIDANCE = 'Confirm the maker states support before changing `firmware`. Keep previous builds. Successful emulator tests count; identify them as emulator tests, not hardware tests. Do not treat requirements or install notes as test results. Tick to acknowledge unchanged evidence. Use `firmware_ignore` for permanent exclusions.';
 const BUILD_RE = () => /\b(1\.[3-9]\.\d+\.\d+)\b/g;
-const BUILD_CONTEXT = /\b(?:MPC\s+Sample|OS|(?:works?|runs?|starts?|boots?|tested)\s+on)(?:\s+(?:version|build))?[\s:*_`(]*(?:1\.\d+\.\d+\.\d+[\s*_`)]*(?:,\s*(?:and\s+|or\s+)?|\band\b|\bor\b)[\s*_`(]*)*$/i;
-const INCOMPATIBILITY = /\b(?:(?:does not|doesn['’]t|will not|won['’]t|cannot|can['’]t)\s+(?:work|run|start|boot)|not supported|not compatible|incompatible|unsupported)\b/i;
+const BUILD_CONTEXT = /\b(?:MPC\s+Sample|OS|(?:works?|runs?|starts?|boots?|supported|tested(?: working)?)\s+on)(?:\s+(?:version|build))?[\s:*_`(]*(?:1\.\d+\.\d+\.\d+[\s*_`)]*(?:,\s*(?:and\s+|or\s+)?|\band\b|\bor\b)[\s*_`(]*)*$/i;
+const WITHDRAWAL = /\b(?:no longer (?:works?|supported|compatible)|(?:dropped|removed|withdrawn|discontinued) support|support (?:has been |was |is )?(?:dropped|removed|withdrawn|discontinued)|fails? to (?:boot|load|run)|failed to (?:boot|load|run)|crashes|not working|broken on|does not support|doesn['’]t support)\b/i;
+const INCOMPATIBILITY = /\b(?:(?:did not|didn['’]t|does not|doesn['’]t|will not|won['’]t|cannot|can['’]t)\s+(?:work|run|start|boot|pass|load)|not supported|not compatible|incompatible|unsupported)\b/i;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Builds already declared on the entry's firmware string. */
@@ -22,87 +23,81 @@ export function parseListedBuilds(firmware) {
 	return [...String(firmware).matchAll(BUILD_RE())].map((match) => match[1]);
 }
 
-function trimQuote(line) {
-	const text = line.trim().replace(/\s+/g, ' ');
-	return text.length > 200 ? `${text.slice(0, 197)}...` : text;
+const WARNING = 'Possible incompatibility';
+const priority = ['Needs review', 'Installation note', 'Requirement', 'Support stated', 'Tested', 'Emulator tested', 'Hardware tested', WARNING];
+const clauses = /(?:[.!;]|\s+[–—])\s+|\s+\(on (?:another|other) firmware\b|,?\s+but\s+(?=firmware\b)|,\s+(?=not tested on hardware|not (?:supported on|compatible with) (?:firmware )?1\.)/i;
+const versions = /\b(1\.[3-9]\.\d+\.\d+)\b|\bfirmware\s+v?(1\.[3-9](?:\.\d+)?)\b(?!\.\d)(\+|\s+or (?:newer|later|higher)\b)|\b(?:not compatible with |not supported on |incompatible with )(?:firmware )?(1\.[3-9])\b(?!\.\d)|\bfirmware (1\.[3-9])(?= (?:is )?(?:not supported|incompatible|unsupported|no longer supported)\b)/gi;
+
+function evidenceKind(line) {
+	if (INCOMPATIBILITY.test(line) || WITHDRAWAL.test(line)) return WARNING;
+	if (/\?|\b(?:untested|not yet|(?:not|never)(?: been)? (?:tested|verified|confirmed)|no (?:\w+ ){0,3}tests?|no (?:\w+ ){0,3}tested|planned|might|may|should|could|todo|simulator|example|pending|failed|try|unverified)\b/i.test(line)) return 'Needs review';
+	const emulator = /\b(?:emulat(?:or|ors|ed|ion)|qemu|virtual mpc sample)\b/i.test(line);
+	const test = /\b(?:tested|verified|passed|booted|loaded as inserts|confirmed working)\b/i.test(line);
+	const works = /\b(?:works|runs|boots)\b/i.test(line);
+	if (emulator && (test || works)) return 'Emulator tested';
+	if (test && /\b(?:physical|hardware|real (?:unit|device)|on[ -]device)\b/i.test(line)) return 'Hardware tested';
+	if (test) return 'Tested';
+	if (/\b(?:requires?|required|requiring|needs?|minimum|or (?:later|newer|higher))\b/i.test(line)) return 'Requirement';
+	if (/\b(?:install(?:ing|ation|er)?|sampqol|sampleboot|mp selector|hs boot)\b/i.test(line)) return 'Installation note';
+	if (!emulator && (works || /\b(?:supports?|supported|compatible with)\b/i.test(line))) return 'Support stated';
+	return 'Needs review';
 }
 
-function buildsOnFirmwareLines(text) {
+// Keep paths, example commands and product versions out of the evidence. Classify
+// before clipping so a warning at the end of a long sentence is not lost.
+function firmwareMentions(text) {
 	const hits = [];
-	if (!text) return hits;
-	for (const raw of String(text).split(/\r?\n/)) {
-		const mentionsFirmware = /firmware/i.test(raw);
-		for (const match of raw.matchAll(BUILD_RE())) {
-			if (!mentionsFirmware && !BUILD_CONTEXT.test(raw.slice(0, match.index))) continue;
-			hits.push({ build: match[1], quote: trimQuote(raw) });
+	let fence;
+	for (const raw of text.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+		const marker = raw.trim().match(/^(`{3,}|~{3,})/)?.[1];
+		if (marker) fence = fence === marker ? null : fence ?? marker;
+		if (marker || fence) continue;
+		const clean = raw.replace(/[*`]/g, '').replace(/(\b1\.\d+\.\d+\.\d+)\/(?=1\.\d+\.\d+\.\d+\b)/g, '$1, ')
+			.split(/\s+/).map(word => /\/|\.(?:zip|so|img|bin|txt|md)\b/i.test(word) ? word.match(/[.!;]$/)?.[0] ?? '' : word).join(' ').trim();
+		for (const line of clean.split(clauses)) {
+			const kind = evidenceKind(line);
+			for (const match of line.matchAll(versions)) {
+				const before = line.slice(0, match.index);
+				if (match[1] && !/firmware/i.test(line) && !BUILD_CONTEXT.test(before)) continue;
+				if (/\bversion $/i.test(before) && !/\b(?:firmware|os|mpc sample) version $/i.test(before)) continue;
+				const build = match[1] ?? match[4] ?? match[5] ?? `${match[2]}+`;
+				const start = Math.max(0, match.index - 110);
+				hits.push({ build, kind, line, quote: line.slice(start, start + 200).trim() });
+			}
 		}
 	}
 	return hits;
 }
 
-function earliestReleaseForBuild(releases, build) {
-	const matches = [];
-	for (const release of releases ?? []) {
-		const hits = buildsOnFirmwareLines(release.body ?? '');
-		if (hits.some((hit) => hit.build === build)) {
-			matches.push(release);
-		}
-	}
-	if (!matches.length) return null;
-	return matches.sort((a, b) => String(a.published_at ?? '').localeCompare(String(b.published_at ?? '')))[0];
-}
-
-/** Scan one entry's cached README + release bodies for missing firmware builds. */
+/** Preserve all evidence for review decisions, displaying warnings before successes. */
 export function scanEntry(entry, { readme = '', releases = [] } = {}) {
 	const { id, section, record } = entry;
-	// Unannotated guides can mention builds for the projects they document.
-	if (section === 'guides' && !record.firmware) return [];
+	if (['removed', 'archived'].includes(record.status)) return [];
+	if ((section === 'guides' && !record.firmware) || (section === 'plugins' && record.hosts)) return [];
 	const listed = new Set(parseListedBuilds(record.firmware));
-	const ignored = new Set(record.firmware_ignore ?? []);
 	const byBuild = new Map();
-
-	for (const hit of buildsOnFirmwareLines(readme)) {
-		if (listed.has(hit.build) || ignored.has(hit.build)) continue;
-		if (!byBuild.has(hit.build)) {
-			byBuild.set(hit.build, {
-				id,
-				section,
-				build: hit.build,
-				quote: hit.quote,
-				source: { type: 'readme' },
-				earliestRelease: null
-			});
-		}
-	}
-
-	for (const release of releases) {
-		for (const hit of buildsOnFirmwareLines(release.body ?? '')) {
-			if (listed.has(hit.build) || ignored.has(hit.build)) continue;
-			if (!byBuild.has(hit.build)) {
-				byBuild.set(hit.build, {
-					id,
-					section,
-					build: hit.build,
-					quote: hit.quote,
-					source: { type: 'release', tag: release.tag, html_url: release.html_url },
-					earliestRelease: null
-				});
+	function collect(text, source) {
+		for (const { build, kind, line, quote } of firmwareMentions(text)) {
+			if (record.firmware_ignore?.includes(build)) continue;
+			const flag = byBuild.get(build) ?? { id, section, build, evidence: [], earliestRelease: null };
+			flag.evidence.push([kind, line, source.type, source.tag]);
+			if (priority.indexOf(kind) > priority.indexOf(flag.kind)) Object.assign(flag, { kind, quote, source });
+			if (source.type === 'release' && (!flag.earliestRelease || source.published_at < flag.earliestRelease.published_at)) {
+				flag.earliestRelease = source;
 			}
+			byBuild.set(build, flag);
 		}
 	}
-
-	for (const flag of byBuild.values()) {
-		const earliest = earliestReleaseForBuild(releases, flag.build);
-		if (earliest) {
-			flag.earliestRelease = {
-				tag: earliest.tag,
-				html_url: earliest.html_url,
-				published_at: earliest.published_at ?? null
-			};
-		}
+	collect(readme, { type: 'readme' });
+	for (const { tag, body, html_url, published_at } of releases) {
+		if (record.release_prefix && !tag?.startsWith(record.release_prefix)) continue;
+		collect(body ?? '', { type: 'release', tag, html_url, published_at });
 	}
-
-	return [...byBuild.values()].sort((a, b) => a.build.localeCompare(b.build));
+	return [...byBuild.values()].filter(({ build, kind }) => {
+		if (kind === WARNING) return true;
+		if (build.endsWith('+')) return !String(record.firmware).replace(/(1\.[3-9])\.0\+/g, '$1+').includes(build.replace('.0+', '+'));
+		return !listed.has(build);
+	}).sort((a, b) => a.build.localeCompare(b.build));
 }
 
 /** Scan all catalog entries using a sources map keyed by entry id. */
@@ -115,7 +110,7 @@ export function scanFlags(entries, sourcesById) {
 }
 
 export function formatIssueBody(flags, repository) {
-	const lines = ['Firmware builds mentioned upstream that are not yet listed on the catalog entry:', ''];
+	const lines = ['Firmware builds mentioned upstream that need review:', ''];
 	for (const flag of flags) {
 		const yaml = `https://github.com/${repository}/blob/main/data/${flag.section}/${flag.id}/${SECTION_FILES[flag.section]}`;
 		const source = flag.source.type === 'readme'
@@ -124,8 +119,9 @@ export function formatIssueBody(flags, repository) {
 		const earliest = flag.earliestRelease
 			? ` · earliest release: [${flag.earliestRelease.tag}](${flag.earliestRelease.html_url})`
 			: '';
-		const caveat = INCOMPATIBILITY.test(flag.quote) ? ' · Possible incompatibility' : '';
-		lines.push(`- [ ] \`${flag.id}\` (${flag.section}) — \`${flag.build}\`${caveat} · [entry YAML](${yaml})`);
+		const conflict = flag.kind === WARNING && flag.evidence.some(([kind]) => priority.indexOf(kind) >= priority.indexOf('Support stated') && kind !== WARNING);
+		const caveat = ` · **${flag.kind}**${conflict ? ' (conflicting evidence)' : ''}`;
+		lines.push(`- [ ] \`${flag.id}\` (${flag.section}) — \`${flag.build}\`${caveat} · [entry YAML](${yaml}) <!-- fw:${evidenceKey(flag)} -->`);
 		lines.push(`  > ${markdownText(flag.quote)}`);
 		lines.push(`  Source: ${source}${earliest}`);
 		lines.push('');
@@ -152,7 +148,7 @@ export async function syncFirmwareIssue(token, repository, flags, body) {
 	let issue;
 	do {
 		issues = await request(`${base}/issues?state=open&per_page=100&page=${page++}`, token);
-		issue = issues.find((entry) => !entry.pull_request && entry.title === TITLE);
+		issue = issues.find((entry) => !entry.pull_request && entry.title === TITLE && entry.user?.login === 'samplemods-bot[bot]');
 	} while (!issue && issues.length === 100);
 
 	if (!flags.length) {
@@ -168,6 +164,7 @@ export async function syncFirmwareIssue(token, repository, flags, body) {
 		await request(`${base}/issues`, token, 'POST', { title: TITLE, body, labels: [LABEL] });
 		return;
 	}
+	body = preserveReviews(body, issue.body);
 	const labels = issue.labels.map((label) => label.name);
 	if (issue.body !== body || !labels.includes(LABEL)) {
 		await request(`${base}/issues/${issue.number}`, token, 'PATCH', {

@@ -202,7 +202,7 @@ try {
 	assert.throws(() => readEntries(dataDir), /missing mod.yaml/);
 	fs.renameSync(path.join(dataDir, 'mods/host/app.yaml'), path.join(dataDir, 'mods/host/mod.yaml'));
 	fs.mkdirSync(path.join(fixture, 'scripts'));
-	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'downloads.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'youtube.js', 'readme-cache.js']) {
+	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'downloads.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'firmware-decisions.js', 'youtube.js', 'readme-cache.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
@@ -274,13 +274,20 @@ try {
 	assert.equal(validate().status, 0, 'fixed downloads do not require a repository');
 	write('mods/external/mod.yaml', externalRecord);
 	assert.equal(validate().status, 0, 'repo-less entry with a website must validate');
-	write('mods/external/mod.yaml', externalRecord + 'firmware_ignore: ["1.4.0.8"]\n');
-	assert.equal(validate().status, 0, 'entry can ignore a firmware build without declaring support');
-	write('readme/external.md', 'Works on 1.4.0.7\nWorks on 1.4.0.8\n');
+	for (const bad of ['1.4', '"1.4.0"', '"1.4.0.8+"', '"1.4++"', '"1.2"']) {
+		write('mods/external/mod.yaml', externalRecord + `firmware_ignore: [${bad}]\n`);
+		const invalid = validate();
+		assert.notEqual(invalid.status, 0, bad);
+		assert.match(invalid.stderr, /firmware_ignore/);
+	}
+	write('mods/external/mod.yaml', externalRecord + 'firmware_ignore: ["1.4.0.8", "1.4", "1.4+", "1.5.0+"]\n');
+	assert.equal(validate().status, 0, 'ignore exact builds, lines and ranges without declaring support');
+	write('readme/external.md', 'Works on 1.4.0.7\nWorks on 1.4.0.8\nFirmware 1.4 is unsupported\nNeeds firmware 1.4 or later\nRequires firmware 1.5.0+\n');
 	const firmwareWatch = spawnSync(process.execPath, [path.join(fixture, 'scripts/firmware-watch.js'), '--dry-run'], { encoding: 'utf8' });
 	assert.equal(firmwareWatch.status, 0, firmwareWatch.stderr);
 	assert.match(firmwareWatch.stdout, /`external` \(mods\).*`1\.4\.0\.7`/);
 	assert.doesNotMatch(firmwareWatch.stdout, /1\.4\.0\.8/);
+	assert.doesNotMatch(firmwareWatch.stdout, /`1\.4\+?`|`1\.5\.0\+`/);
 	write('mods/external/mod.yaml', externalRecord + "watch_version: '(v.+)'\n");
 	assert.match(validate().stderr, /watch_version requires watch/);
 	const watchRecord = externalRecord + 'watch: https://example.com/project/feed\n';
