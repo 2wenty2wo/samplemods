@@ -6042,6 +6042,102 @@
     },
     "archived": false
   },
+  "bounyotm/CompCombo": {
+    "full_name": "bounyotm/CompCombo",
+    "database_id": 1493837051,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-12T11:43:23Z",
+    "last_commit_at": "2026-12-12T11:40:08Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Three MPC Sample VST2 effects: LA-2A-style, 1176 FET-style, and CL 1B-style compressors.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0-alpha",
+      "published_at": "2026-12-12T11:43:24Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0-alpha",
+        "name": "CompCombo Alpha 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-12T11:43:24Z",
+        "html_url": "https://github.com/bounyotm/CompCombo/releases/tag/v0.1.0-alpha",
+        "body": "CompCombo Alpha 0.1.0 contains three separate MPC Sample effects:\r\nLA-2A Style Leveler, 1176 FET Compressor, and CL 1B Opto Compressor.\r\n\r\nRequires MPC Sample firmware 1.4.0 or later and Custom Plug-In Support.\r\nTested on SampQOL 0.5.0\r\nSampQOL 0.5.0 also lists the effects in Insert FX.\r\n\r\nThe DSP is an original approximation, not a bit-exact emulation.\r\nThe project is not affiliated with Teletronix, Universal Audio, or TUBE-TECH.\r\n\r\nSee the included INSTALL.txt for installation steps. This is an alpha release;\r\ntest it in a copied project before relying on it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "compcombo": {
+        "latest": {
+          "fingerprint": "sha256:16b870ba5965e0acdb2641b23662f1940ec6702698ec5d7dcfaeef2465ec0142",
+          "controls": [
+            {
+              "name": "LA-2A Style Leveler",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Peak Red",
+                "Gain",
+                "Mix"
+              ],
+              "shiftKnobs": [
+                "Mode",
+                "TubeClr",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "1176 FET Compressor",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Input",
+                "Attack",
+                "Release"
+              ],
+              "shiftKnobs": [
+                "Ratio",
+                "Output",
+                "Level"
+              ],
+              "changes": []
+            },
+            {
+              "name": "CL 1B Opto Compressor",
+              "version": "1.0.0",
+              "architectures": [
+                "ARM32",
+                "ARM64"
+              ],
+              "knobs": [
+                "Thresh",
+                "Ratio",
+                "Attack"
+              ],
+              "shiftKnobs": [
+                "Release",
+                "A/R Mode",
+                "Level"
+              ],
+              "changes": []
+            }
+          ]
+        }
+      }
+    },
+    "archived": false
+  },
   "briwil/console-mpc": {
     "full_name": "briwil/console-mpc",
     "database_id": 1453118236,
