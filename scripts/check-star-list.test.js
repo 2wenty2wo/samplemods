@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { readEntries } from './catalog.js';
-import { compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, catalogTagVocabulary, draftEntry, descriptionFromReadme, guessBasedOn, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
+import { submissionReview, compareRepositories, formatIssueBody, readStarList, syncIssue, repoId, guessSection, guessName, guessFields, catalogTagVocabulary, draftEntry, descriptionFromReadme, guessBasedOn, formatPullRequestBody, syncPullRequest, validateDraft } from './check-star-list.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const starListScript = path.join(root, 'scripts', 'check-star-list.js');
@@ -385,10 +385,26 @@ try {
 }
 
 try {
+	const publicMeta = { ...metadata, private: false };
+	const source = 'A synth for MPC Sample, run from an SD card.';
+	const inspect = (md, release, meta = publicMeta) => submissionReview(meta, md, new Set(), [], release);
+	const stable = async () => ({ tag_name: 'v1', draft: false, prerelease: false, body: 'Not tested on the MPC Sample.' });
+	const report = (await inspect(source, stable)).join(' ');
+	assert.match(report, /Suggested section: apps/);
+	assert.match(report, /Release notes.*Not tested on the MPC Sample/);
+	assert.match(report, /v1/);
+	assert.match(report, /sd-card/);
+	const unclear = (await inspect('MPC Sample support planned.', async () => null)).join(' ');
+	assert.match(unclear, /Manual review.*support unclear/);
+	assert.match(unclear, /README: MPC Sample support planned/);
+	assert.match(unclear, /No stable release/);
+	assert.deepEqual(await inspect(source, async () => { throw Error('sensitive failure'); }), ['Evidence unavailable — verify upstream manually.']);
+	assert.deepEqual(await inspect(source, stable, { ...metadata, private: true }), []);
 	let branch = false;
 	let content = null;
 	let pull = null;
 	let validationCount = 0;
+	let reviewCount = 0;
 	let passed = true;
 	let forbidden = false;
 	const mutations = [];
@@ -416,6 +432,10 @@ try {
 		throw new Error(`Unexpected API call: ${url}`);
 	};
 	const hooks = {
+		review: async () => {
+			reviewCount++;
+			return ['Verify: @example <img>'];
+		},
 		validate: (candidate) => {
 			validationCount++;
 			assert.equal(candidate.yaml, content ?? draft.yaml);
@@ -433,6 +453,7 @@ try {
 			lastBodyFile = args[args.indexOf('--body-file') + 1];
 			const text = fs.readFileSync(lastBodyFile, 'utf8');
 			assert.match(text, /\*\*GUESS\*\*/);
+			assert.match(text, /Verify: &#64;example \\<img\\>/);
 			if (!passed) assert.match(text, /schema &lt;bad&gt; &amp; invalid/);
 			if (forbidden) throw Object.assign(new Error('HTTP 403'), { stderr: 'GitHub Actions is not permitted to create pull requests.' });
 			pull = 'https://github.com/owner/catalog/pull/9';
@@ -445,6 +466,8 @@ try {
 	assert.ok(!fs.existsSync(lastBodyFile), 'temporary PR body must be removed');
 	await syncPullRequest('write-token', 'owner/catalog', draft, 'https://example.com/list', hooks);
 	assert.equal(ghCalls.filter((args) => args[1] === 'create').length, 1, 'open PR must not be duplicated');
+	assert.equal(reviewCount, 1, 'existing PR must not repeat evidence requests');
+	assert.equal(content, draft.yaml);
 	assert.equal(validationCount, 1, 'existing PR must not rerun validation or overwrite reviewed content');
 	assert.equal(mutations.length, 2);
 	pull = null;
@@ -526,7 +549,7 @@ globalThis.fetch = async (url, options = {}) => {
   }
   if (href.endsWith('/repos/${missingRepo}')) {
     return reply({
-      full_name: ${JSON.stringify(missingRepo)},
+      full_name: ${JSON.stringify(missingRepo)}, private: false,
       description: 'A launcher tool for the Akai MPC Sample' + (mode ? ' Draft ' + ansi : ''),
       topics: ['mpc-sample'],
       homepage: null
@@ -601,6 +624,54 @@ syncBuiltinESMExports();
 	assert.ok(existing.stdout.includes(`${missingRepo}: https://github.com/owner/catalog/pull/7\n`), existing.stderr);
 	assert.equal(existing.status, 1, 'offline mock stops at issue sync');
 	assert.match(existing.stderr, /Unexpected star-list CLI fetch: .*\/issues\?/);
+
+	// Mock GitHub for both a retry and a new branch; capture the actual YAML upload.
+	const creationMock = fetchMock + `
+import childProcess from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
+import fs from 'node:fs';
+const baseFetch = globalThis.fetch;
+let releases = 0;
+globalThis.fetch = async (url, options) => {
+  if (!process.env.PREVIEW_CASE) {
+    const reply = (data, status = 200) => ({ok: status === 200, status, json: async () => data});
+    if (options.method === 'GET' && url.includes('/git/ref/heads/auto/')) return reply({}, 404);
+    if (options.method === 'GET' && url.endsWith('/git/ref/heads/main')) return reply({object: {sha: 'main-sha'}});
+    if (options.method === 'POST' && url.endsWith('/git/refs')) return reply({});
+    if (options.method === 'PUT' && url.includes('/contents/')) {
+      console.log('Uploaded YAML: ' + JSON.parse(options.body).content);
+      return reply({});
+    }
+  }
+  if (options.method === 'GET') {
+    if (url.endsWith('/releases/latest')) releases++;
+    if (url.includes('/git/ref/') || url.includes('/contents/') || url.endsWith('/labels/star-list'))
+      return {ok:true, json: async () => ({content: Buffer.from('reviewed').toString('base64')})};
+  }
+  return baseFetch(url, options);
+};
+childProcess.spawnSync = () => ({status:0, stdout:'ok'});
+childProcess.execFileSync = (cmd, args) => {
+  if (cmd === 'gh' && args[1] === 'list') return '[]';
+  if (cmd !== 'gh' || args[1] !== 'create' || releases !== 1) throw Error('Unexpected creation path');
+  console.log(fs.readFileSync(args[args.indexOf('--body-file')+1], 'utf8'));
+  return 'https://github.com/owner/catalog/pull/8';
+};
+syncBuiltinESMExports();
+`;
+	const runCreation = mode => spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(creationMock)}`, starListScript], {
+		encoding: 'utf8', cwd: root, env: { ...process.env, PREVIEW_CASE: mode, STAR_LIST_TOKEN: 'tok', GITHUB_TOKEN: 'tok', GITHUB_REPOSITORY: 'owner/catalog' }
+	});
+	const created = runCreation('accepted');
+	assert.match(created.stdout, /Evidence for review.*Suggested section: apps/s, created.stderr);
+	assert.match(created.stderr, /Unexpected star-list CLI fetch: .*\/issues\?/);
+	const held = runCreation('');
+	assert.match(held.stdout, /Evidence for review.*Manual review: MPC Sample support unclear/s, held.stderr);
+	assert.match(held.stdout, /owner\/catalog\/pull\/8/);
+	assert.match(held.stderr, /Unexpected star-list CLI fetch: .*\/issues\?/);
+	const original = draftEntry({ full_name: missingRepo, description: 'A launcher tool for the Akai MPC Sample',
+		topics: ['mpc-sample'], homepage: null, private: false }, '', new Set(), liveEntries);
+	assert.deepEqual(held.stdout.match(/^Uploaded YAML: .*$/gm), [`Uploaded YAML: ${Buffer.from(original.yaml).toString('base64')}`]);
 
 	const noToken = spawnSync(process.execPath, [starListScript], {
 		encoding: 'utf8',

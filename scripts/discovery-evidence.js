@@ -49,7 +49,7 @@ export async function probe(url, fetchImpl) {
 }
 
 // Require a direct statement, not a keyword inside a quote, credit or comparison.
-export function sampleClaims(documents, project, extraClaim = () => false) {
+export function sampleClaims(documents, project, extraClaim = () => false, vetoText = line => line) {
 	const statement = /^(?:this (?:plugin|app|mod|tool|release) |it )?(?:supports|adds support for|runs on|works on|(?:is )?(?:compatible with|tested on|(?:built|made|designed) for))$/i;
 	const product = /^(?:an? )?(?:synth|plugin|app|mod|knob fx|effect|instrument) for$/i;
 	const claims = [];
@@ -62,12 +62,13 @@ export function sampleClaims(documents, project, extraClaim = () => false) {
 			if (heading) excluded = false;
 			if (/^(?:credits|thanks|acknowledgements?|acknowledgments?|warnings?|roadmap|todo|references|fork(?:ed)?)\b/i.test(line)) excluded = true;
 			if (!/\bmpc sample\b/i.test(line)) continue;
-			if (/\b(?:not|never|no|unsupported|incompatible|untested|warning|cannot|doesn't|planned|might|may)\b|\?/i.test(line)) return [];
-			if (/\b(?:drop(?:s|ped|ping)?|remov(?:es?|ed|ing|al)|withdraw(?:s|n|ing|al)?|withdrew|discontinu(?:es?|ed|ing|ation)|end(?:s|ed|ing)?|deprecat(?:es?|ed|ing|ion)|revok(?:es?|ed|ing)|revocation)\b/i.test(line)) return [];
+			const check = vetoText(line);
+			if (/\b(?:not|never|no|unsupported|incompatible|untested|warning|cannot|doesn't|planned|might|may)\b|\?/i.test(check)) return [];
+			if (/\b(?:drop(?:s|ped|ping)?|remov(?:es?|ed|ing|al)|withdraw(?:s|n|ing|al)?|withdrew|discontinu(?:es?|ed|ing|ation)|end(?:s|ed|ing)?|deprecat(?:es?|ed|ing|ion)|revok(?:es?|ed|ing)|revocation)\b/i.test(check)) return [];
 			if (excluded) continue;
 			const prefix = line.match(/^(.+?) (?:the )?(?:akai )?mpc sample[.!]?$/i)?.[1];
 			const subject = line.match(/^([\w.-]+) (?:also )?runs on (?:the )?(?:akai )?mpc sample as (?:a )?knob fx[.!]/i)?.[1];
-			if (extraClaim(line, index) || subject?.toLowerCase() === project.toLowerCase() ||
+			if (extraClaim(line, index, heading) || subject?.toLowerCase() === project.toLowerCase() ||
 				/^an? (?:[\w-]+ ){0,3}effect for (?:the )?(?:akai )?mpc sample \(as a knob fx\)(?: and |[.!]|$)/i.test(line) ||
 				statement.test(prefix) || product.test(prefix) ||
 				/^(?:the )?(?:akai )?mpc sample(?: is|:) supported[.!]?$/i.test(line)) claims.push({ line, index, heading });
@@ -76,12 +77,13 @@ export function sampleClaims(documents, project, extraClaim = () => false) {
 	return claims;
 }
 
-export function deviceZip(repo, { tag_name: tag, assets }) {
+export function deviceZip(repo, { tag_name: tag, assets }, { allowSdk = false, aarch64 = false } = {}) {
 	if (!Array.isArray(assets) || typeof tag !== 'string' || !/^[\w-][\w.-]*$/.test(tag)) return;
 	const unstable = /(?:^|[-_.])(?:alpha|beta|rc|nightly|preview)\d*(?:[-_.]|$)/i;
 	const desktop = /(?:desktop|source|src|macos|darwin|osx|windows|linux|x64|x86|amd64|intel|vst|standalone|(?:^|[-_.])(?:mac|win)\d*(?:[-_.]|$))/i;
-	const matches = assets.filter(a => /^[\w-][\w.-]*\.zip$/i.test(a?.name) &&
-		/(?:^|[-_.])mpc(?:[-_.]?sample)?(?:[-_.]v\d+(?:\.\d+)*)?\.zip$/i.test(a.name) && !desktop.test(a.name));
+	const target = aarch64 ? /-mpc-aarch64\.zip$/i : /(?:^|[-_.])mpc(?:[-_.]?sample)?(?:[-_.]v\d+(?:\.\d+)*)?\.zip$/i;
+	const matches = assets.filter(a => /^[\w-][\w.-]*\.zip$/i.test(a?.name) && !desktop.test(a.name) &&
+		(target.test(a.name) || (allowSdk && !aarch64 && /-mpc-sdk\.zip$/i.test(a.name))));
 	if (matches.length !== 1 || unstable.test(tag)) return;
 	const [file] = matches;
 	if (file.state !== 'uploaded' || !Number.isSafeInteger(file.size) || file.size < 4 || unstable.test(file.name)) return;
