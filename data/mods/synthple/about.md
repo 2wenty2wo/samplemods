@@ -10,4 +10,6 @@ Back up the SD card, including your projects, samples, `SYNTHPLE14` and any `Syn
 
 Follow the [installation guide](https://www.algorythmsounds.com/#install) rather than combining launcher files from different extensions. To return to the stock OS, shut down fully, remove the card and restart.
 
+SYNTHPLE was developed by John A. and published by Sintelium.
+
 [Illustrated manual](https://www.algorythmsounds.com/synthple/manual/) · [Release notes](https://www.algorythmsounds.com/downloads/CHANGELOG.txt) · [Maker’s demo and discussion](https://www.reddit.com/r/mpcsample/comments/1yjjmfw/i_made_synthple_a_free_synth_extension_for_the/)
