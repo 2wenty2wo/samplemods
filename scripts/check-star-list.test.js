@@ -483,6 +483,12 @@ try {
 globalThis.fetch = async (url, options = {}) => {
   const body = options.body ? JSON.parse(options.body) : null;
   const href = String(url);
+  const mode = process.env.PREVIEW_CASE;
+  const ansi = '\\x1b[31mRed\\x1b[0m\\x07\\x9c';
+  if (options.method !== 'GET' && !(href.endsWith('/graphql') && /^query\\b/.test(body?.query))) {
+    throw new Error('Unexpected write: ' + href);
+  }
+  if (mode === 'list-error' || (mode === 'repo-error' && href.endsWith('/repos/${missingRepo}'))) throw new Error('Failed ' + ansi);
   const reply = (data, status = 200) => ({
     ok: status < 400,
     status,
@@ -509,7 +515,7 @@ globalThis.fetch = async (url, options = {}) => {
             nodes: [{
               databaseId: 42,
               nameWithOwner: ${JSON.stringify(missingRepo)},
-              description: 'A launcher tool for the Akai MPC Sample',
+              description: 'A launcher tool for the Akai MPC Sample' + (mode ? ' Issue ' + ansi : ''),
               stargazerCount: 5
             }],
             pageInfo: { hasNextPage: false, endCursor: null }
@@ -521,12 +527,15 @@ globalThis.fetch = async (url, options = {}) => {
   if (href.endsWith('/repos/${missingRepo}')) {
     return reply({
       full_name: ${JSON.stringify(missingRepo)},
-      description: 'A launcher tool for the Akai MPC Sample',
+      description: 'A launcher tool for the Akai MPC Sample' + (mode ? ' Draft ' + ansi : ''),
       topics: ['mpc-sample'],
       homepage: null
     });
   }
-  if (href.includes('/repos/${missingRepo}/readme')) {
+  if (mode === 'accepted' && href.endsWith('/readme')) {
+    return reply({ content: Buffer.from('# Example ' + ansi + '\\nA synth for MPC Sample, run from an SD card.\\nFirmware 1.4.0.8 crashes ' + ansi).toString('base64') });
+  }
+  if (href.includes('/repos/${missingRepo}/readme') || href.endsWith('/releases/latest')) {
     return reply({}, 404);
   }
   throw new Error('Unexpected star-list CLI fetch: ' + href);
@@ -555,6 +564,43 @@ globalThis.fetch = async (url, options = {}) => {
 	assert.match(dry.stdout, /repo: Owner\/Brand-New-Sample-Tool/);
 	assert.match(dry.stdout, /\*\*GUESS\*\*/);
 	assert.match(dry.stdout, /Dry run: no branch, PR or issue changes/);
+
+	const runPreview = mode => spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(fetchMock)}`, starListScript, '--preview-submissions'], {
+		encoding: 'utf8', cwd: root, env: { ...process.env, PREVIEW_CASE: mode, STAR_LIST_TOKEN: 'tok', GITHUB_TOKEN: 'tok', GITHUB_REPOSITORY: 'owner/catalog' }
+	});
+	const preview = runPreview('');
+	assert.equal(preview.status, 0, preview.stderr);
+	assert.match(preview.stdout, /Held .*support unclear/);
+	assert.doesNotMatch(preview.stdout, /Would open PR/);
+	assert.match(preview.stdout, /Dry run: no branch/);
+	const accepted = runPreview('accepted');
+	assert.equal(accepted.status, 0, accepted.stderr);
+	assert.match(accepted.stdout, /Would open PR: Add .*\(apps\)/);
+	assert.match(accepted.stdout, /Dry run: no branch, PR or issue changes/);
+	assert.doesNotMatch(accepted.stdout, /[\x00-\x09\x0b-\x1f\x7f-\x9f]/);
+	for (const phrase of ['Issue Red', 'Draft Red', 'crashes Red']) assert.ok(accepted.stdout.includes(phrase), phrase);
+	for (const mode of ['repo-error', 'list-error']) {
+		const failed = runPreview(mode);
+		assert.equal(failed.status, 1);
+		assert.equal(failed.stderr, (mode === 'repo-error' ? `${missingRepo}: ` : '') + 'Failed Red\n');
+	}
+
+	// Exercise the existing-PR log without a real gh executable or any GitHub writes.
+	const existingMock = fetchMock + `
+import childProcess from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
+childProcess.execFileSync = (cmd, args) => {
+  if (cmd !== 'gh' || args.slice(0, 2).join(' ') !== 'pr list') throw new Error('Unexpected command');
+  return JSON.stringify([{ url: 'https://github.com/owner/catalog/pull/7\\x1b[2J' }]);
+};
+syncBuiltinESMExports();
+`;
+	const existing = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(existingMock)}`, starListScript], {
+		encoding: 'utf8', cwd: root, env: { ...process.env, PREVIEW_CASE: '', STAR_LIST_TOKEN: 'tok', GITHUB_TOKEN: 'tok', GITHUB_REPOSITORY: 'owner/catalog' }
+	});
+	assert.ok(existing.stdout.includes(`${missingRepo}: https://github.com/owner/catalog/pull/7\n`), existing.stderr);
+	assert.equal(existing.status, 1, 'offline mock stops at issue sync');
+	assert.match(existing.stderr, /Unexpected star-list CLI fetch: .*\/issues\?/);
 
 	const noToken = spawnSync(process.execPath, [starListScript], {
 		encoding: 'utf8',
