@@ -5,7 +5,7 @@ description: >-
   and Tone, Glue and Level on Shift.
 note: SampQOL 0.5.0 also lists these effects in Mixer > Insert FX.
 repo: bounyotm/Broland-995
-author: bounyotm
+author: Bogda
 status: experimental # Release notes: "Tested on SampQOL 0.5.0". No separate stock test reported.
 firmware: 1.4.0+ # Release notes: "Requires MPC Sample firmware 1.4.0 or later and Custom Plug-In Support."
 install: sd-card
