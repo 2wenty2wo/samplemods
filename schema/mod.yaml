@@ -177,6 +177,8 @@ properties:
     description: >-
       For one website-only watch, replace full-text alerts with numeric download version
       alerts. Use the exact visible label immediately before a unique V or V. version.
+      A numbered revision between the label and version (e.g. · FIX 6 V1.2.3)
+      is tracked as part of the catalog version (1.2.3 Fix 6).
       Missing or ambiguous evidence needs manual review. Do not use for compatibility watches.
   watch_pages:
     type: array
