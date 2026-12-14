@@ -1,8 +1,8 @@
 # AGENTS.md
 
-House rules for AI agents working on samplemods.com, a community catalog of MPC Sample mods. These are standing maintainer decisions. Follow them without asking. Ask only when a case doesn't fit.
+These rules apply to changes to Sample Mods, the community catalog for the Akai MPC Sample. Ask a maintainer when a case falls outside them.
 
-`CONTRIBUTING.md` has the full how-to: adding entries, images, boot reports and star-list PRs. This file covers the rules and the mistakes that keep coming up.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for catalog entries, screenshots and boot reports. This file also covers repository checks and automated drafts.
 
 ## Where things are
 
@@ -17,7 +17,7 @@ House rules for AI agents working on samplemods.com, a community catalog of MPC 
 | `src/` | The SvelteKit site |
 | `docs/theme-spec.md` | Palette, contrast and components. Read it before any UI work |
 
-**Bot-owned, never edit:** `data/github.json`, `data/health.json`, `data/readme/**`, `data/contributors.json`, `data/watch.json` and `data/compat.json`. **Generated, never commit:** `src/lib/data.json`, `src/lib/server/details.json`, `static/catalog.json` and `static/media/**`.
+**Bot-owned, never edit:** `data/github.json`, `data/health.json`, `data/readme/**`, `data/contributors.json`, `data/watch.json` and `data/compat.json`. **Generated, never commit:** `src/lib/data.json`, `src/lib/catalog-meta.json`, `src/lib/server/details.json`, `static/catalog.json` and `static/media/**`.
 
 ## Commands
 
@@ -51,7 +51,7 @@ New star-list PRs include advisory evidence from public upstream projects. A hol
 - **Tools:** device add-ons you use from a browser on another device, desktop helpers, and launchers.
 - **Dev:** SDKs and libraries, named plainly.
 
-The bot's section guess is wrong more often than anything else. Check it against the README every time.
+Verify the suggested section against the maker’s README before accepting a draft.
 
 ## Entry fields
 
@@ -71,15 +71,21 @@ The bot's section guess is wrong more often than anything else. Check it against
 - **Maker files:** only facts the maker has published. Never invent a bio or a link.
 - **Contributor credit:** only for people who open the PR themselves. Never set a maker as `--author`.
 
+## Catalog architecture and consistency
+
+- Keep each fact in one authoritative source. Correct an isolated error in the entry.
+- If a rule or feature applies to multiple entries or sections, implement it once in shared code. Check every affected view and export.
+- Test shared behavior with a second applicable example and with missing or inapplicable data.
+
 ## Generated data
 
-Never hand-edit generated output, and never add an entry-specific special case to a generator. Fix the source YAML or drop the correction.
+Never hand-edit generated output or add an entry-specific special case to a generator. If the source YAML is wrong, correct it there or leave the change out. If the generator misinterprets valid data, fix the shared rule and add a regression test.
 
-Compatibility must stay a one-line YAML edit that a stranger can make in GitHub's web editor and CI can validate.
+Keep compatibility updates to a one-line YAML edit that contributors can make in GitHub’s web editor and CI can validate.
 
 ## Screenshots
 
-- Catalog screenshots are **WebP only**, never PNG, even though `CONTRIBUTING.md` lists other formats. Use lossless WebP when it stays small; the guideline is 500 KB or less.
+- Catalog screenshots are **WebP only**. Prefer lossless compression when the image stays within the 500 KB guideline.
 - Use real 320×240 MPC Sample screen captures. Don't use images of the big MPC's touchscreen, mockups or cropped video frames.
 - Only show publicly released builds.
 - **Knob FX:** show the normal page and the SHIFT page (`01-knob-fx.webp`, `02-shift-controls.webp`). Skip the SHIFT shot when it's identical.
@@ -92,7 +98,7 @@ Tests use fixtures and invariants. Never assert live catalog facts like entry co
 
 ## Site copy and design
 
-- Use plain words, No jargon, evidence tiers or launcher names in labels. What a maker has made is called "Projects".
+- Use plain language. Omit jargon, evidence tiers and launcher names from labels. Label a maker’s work “Projects”.
 - Never name a maintainer in site copy. Say "a maintainer".
 - Keep the palette in `docs/theme-spec.md`. Accents are only black, white, MPC orange `#ff8a1e` and MPC blue `#008cc1`. One approved exception: the pad sweep on the logo and mascots (pink `#ff4d7d`, amber `#f8b800`, cyan `#38b6e8`, set in `LogoMark.svelte` and `src/lib/mascots/`). Mock up any colour change before building it.
 - Icons are Phosphor **Fill** SVGs copied into small Svelte components. No icon package.
