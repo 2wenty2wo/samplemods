@@ -332,10 +332,10 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T16:26:05Z",
+    "pushed_at": "2026-12-14T15:55:21Z",
     "last_commit_at": "2026-12-13T16:25:57Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 2,
     "license": null,
     "description": "MPC Sample finger drumming practice and USB MIDI monitor",
     "default_branch": "main",
@@ -610,7 +610,7 @@
     "database_id": 1490473780,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:31:11Z",
+    "pushed_at": "2026-12-14T20:29:09Z",
     "last_commit_at": "2026-12-13T04:06:28Z",
     "contributors": 1,
     "open_issues": 1,
@@ -619,10 +619,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:06:35Z"
+      "tag": "v0.1.4",
+      "published_at": "2026-12-14T20:29:11Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.4",
+        "name": "Bitbratz 0.1.4",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:29:11Z",
+        "html_url": "https://github.com/GreasyCratez/Bitbratz/releases/tag/v0.1.4",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Bitbratz 0.1.3",
@@ -640,24 +649,15 @@
         "html_url": "https://github.com/GreasyCratez/Bitbratz/releases/tag/v0.1.2",
         "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "Bitbratz 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-09T21:31:41Z",
-        "html_url": "https://github.com/GreasyCratez/Bitbratz/releases/tag/v0.1.1",
-        "body": "First release. A bit and sample-rate crusher for Akai MPC standalones with a ladder low-pass, a pick-triggered stutter and a six-step sequencer that steps pitch, sample rate or filter, with tap and MPC tempo sync and a BENT page of circuit bends.\n\n- `Bitbratz-0.1.1-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Bitbratz-0.1.1-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Bitbratz-0.1.1-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: SmpRate, Bits, Mix; SHIFT: Filter, Stutter, Seq.\n\nBuilt and tested on the computer. Not yet tested on MPC hardware: reports welcome.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "bitbratz": {
         "latest": {
-          "fingerprint": "sha256:a12dc1f42121114dd6a97e3df331a35d455c86d127e42d7bd951c2955f681c3d",
+          "fingerprint": "sha256:eec377fd2805a3ee9a6fb5eecff567c98e1f9a0a0882ffb7928d6c8dd0e64ca1",
           "controls": {
             "name": "Bitbratz",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -874,12 +874,68 @@
     },
     "archived": false
   },
+  "GreasyCratez/Crushz": {
+    "full_name": "GreasyCratez/Crushz",
+    "database_id": 1496646549,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T17:02:10Z",
+    "last_commit_at": "2026-12-14T17:01:58Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A four-module crusher: tube and mech distortion, resonant low-pass, one-knob compressor and a master with mix.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.2",
+      "published_at": "2026-12-14T17:02:18Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "Crushz 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:02:18Z",
+        "html_url": "https://github.com/GreasyCratez/Crushz/releases/tag/v0.1.2",
+        "body": "First public release. Tube and mech distortion, resonant low-pass, one-knob compressor with PHAT, 29 programs, Low Keep, stereo width and a BENT page. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1+; also runs on the MPC Sample as Knob FX.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "crushz": {
+        "latest": {
+          "fingerprint": "sha256:48bf0c723c32e6060f598497355c21f0ca802435cb8555714ab804c0da3ec64a",
+          "controls": {
+            "name": "Crushz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Tube",
+              "Amount",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Mech",
+              "Cutoff",
+              "Phat"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/DeadStarz": {
     "full_name": "GreasyCratez/DeadStarz",
     "database_id": 1490469319,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:31:16Z",
+    "pushed_at": "2026-12-14T20:34:52Z",
     "last_commit_at": "2026-12-13T04:07:19Z",
     "contributors": 1,
     "open_issues": 1,
@@ -888,10 +944,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:07:25Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-14T20:34:55Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Dead Starz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:34:55Z",
+        "html_url": "https://github.com/GreasyCratez/DeadStarz/releases/tag/v0.2.0",
+        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Dead Starz 0.1.3",
@@ -909,24 +974,15 @@
         "html_url": "https://github.com/GreasyCratez/DeadStarz/releases/tag/v0.1.2",
         "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "Dead Starz 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-09T21:26:33Z",
-        "html_url": "https://github.com/GreasyCratez/DeadStarz/releases/tag/v0.1.1",
-        "body": "First release. A stereo pad reverb for Akai MPC standalones with a pitch shifter inside each side of the tank, lag, multiply, crush, filter and spread, three preset slots, expression and a BENT page of circuit bends. 20 programs.\n\n- `Dead-Starz-0.1.1-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Dead-Starz-0.1.1-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Dead-Starz-0.1.1-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Decay, Filter, Mix; SHIFT: Pitch 1, Pitch 2, Crush.\n\nBuilt and tested on the computer. Not yet tested on MPC hardware: reports welcome.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "deadstarz": {
         "latest": {
-          "fingerprint": "sha256:4bd6b4b8a19daaaa86a0a89be97c4516e377bc5647c5abb80c18f50f22ff7022",
+          "fingerprint": "sha256:7820367b9009a19eff770154838eb87ab07607509a65c047a0c04981a947cf94",
           "controls": {
             "name": "Dead Starz",
-            "version": "0.1.3",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -953,8 +1009,8 @@
     "database_id": 1484982387,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T02:45:24Z",
-    "last_commit_at": "2026-12-14T02:45:19Z",
+    "pushed_at": "2026-12-14T17:05:27Z",
+    "last_commit_at": "2026-12-14T17:05:24Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -962,17 +1018,26 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.1",
-      "published_at": "2026-12-14T02:45:26Z"
+      "tag": "v0.2.2",
+      "published_at": "2026-12-14T17:05:31Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.2",
+        "name": "DownBad 0.2.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:05:31Z",
+        "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.2.2",
+        "body": "The effect is never louder than the input: the two MIX legs are now equal power and a wet-level governor holds the effect at or below the level you played (not applied while BENT HOWL is up). The BENT page carries the Greasy.wtf mark. Saved projects get a little quieter at noon MIX and on the loudest wet settings. Tested on MPC Key 61 (firmware 3.10.1.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.1",
         "name": "DownBad 0.2.1",
         "prerelease": false,
         "published_at": "2026-12-14T02:45:26Z",
         "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.2.1",
-        "body": "0.2.0: Soup Step Rate (new parameter 60, MIDI page, Q-Link bank 2) sets how fast Soup's synthetic half steps its spectrum. Auto (the default) keeps the old behaviour, so saved projects sound the same. 0.2.1: Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. 0.2.0 was tested on an MPC Key 61 (2026-12-10); 0.2.1 is built and checked on a computer only.",
+        "body": "0.2.0: Soup Step Rate (new parameter 60, MIDI page, Q-Link bank 2) sets how fast Soup's synthetic half steps its spectrum. Auto (the default) keeps the old behaviour, so saved projects sound the same. 0.2.1: Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. 0.2.1 tested on an MPC Key 61 (2026-12-14).",
         "truncated": false
       },
       {
@@ -983,24 +1048,15 @@
         "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.1.2",
         "body": "DownBad 0.1.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.0:\r\n\r\n* **0.1.2** (2026-12-06): Soup fix. The resynthesis half of Soup played 12 fixed pitches, so from about MODIFY 15 up every key sounded the same chord. Each band's oscillator now follows the pitch it hears, so Soup plays the notes you play. Level unchanged (within 0.3 dB); Soup costs about 0.5 % more CPU.\r\n* **0.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (mix law: dry and wet both unity at noon MIX, so default Volume is now 46 instead of 64; with DRY GLUE the Volume knob now also trims the glued output, so Stereo Crusher can be levelled; Volume 64 is unchanged there). Programs Synth Broth, Grumpy Pad, Relay Pile-Up, Bent: Bad Wiring and Stereo Crusher carry their own Volume. Bent: Feedback Fever is a howl program and exempt.\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.0",
-        "name": "DownBad 0.1.0",
-        "prerelease": false,
-        "published_at": "2026-12-05T18:23:48Z",
-        "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.1.0",
-        "body": "DownBad 0.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "downbad": {
         "latest": {
-          "fingerprint": "sha256:366810240263edc5aa17bd43ddfc61674a46588284ab44792dc21fa523f67400",
+          "fingerprint": "sha256:2db0490c4e2242614b20b2e46bb779cf7da0fe26366903972b2e0eb4aa0e9c0d",
           "controls": {
             "name": "DownBad",
-            "version": "0.2.1",
+            "version": "0.2.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1027,8 +1083,8 @@
     "database_id": 1484993054,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:31:19Z",
-    "last_commit_at": "2026-12-14T02:45:26Z",
+    "pushed_at": "2026-12-14T20:38:09Z",
+    "last_commit_at": "2026-12-14T14:31:48Z",
     "contributors": 1,
     "open_issues": 1,
     "license": "MIT",
@@ -1036,10 +1092,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "dualbank-sc-send-v0.1.3",
-      "published_at": "2026-12-14T02:45:37Z"
+      "tag": "dualbank-2-v0.3.4",
+      "published_at": "2026-12-14T20:38:12Z"
     },
     "releases": [
+      {
+        "tag": "dualbank-sc-send-v0.1.4",
+        "name": "DualBank SC Send 0.1.4",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:38:14Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-sc-send-v0.1.4",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "dualbank-sc-send-v0.1.3",
         "name": "DualBank SC Send 0.1.3",
@@ -1050,12 +1115,21 @@
         "truncated": false
       },
       {
+        "tag": "dualbank-2-v0.3.4",
+        "name": "DualBank 2 0.3.4",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:38:12Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.4",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
+      {
         "tag": "dualbank-2-v0.3.3",
         "name": "DualBank 2 0.3.3",
         "prerelease": false,
         "published_at": "2026-12-14T02:45:35Z",
         "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Not yet tested on an MPC.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Tested on an MPC Key 61 (2026-12-14).",
         "truncated": false
       },
       {
@@ -1154,6 +1228,118 @@
               "L Time",
               "Blend",
               "R Time"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Foxhole": {
+    "full_name": "GreasyCratez/Foxhole",
+    "database_id": 1496648962,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T17:04:14Z",
+    "last_commit_at": "2026-12-14T17:04:02Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A buffer and granular repeat pedal: grabs a grain of what you play and repeats it with pitch moves.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.2",
+      "published_at": "2026-12-14T17:04:17Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "Foxhole 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:04:17Z",
+        "html_url": "https://github.com/GreasyCratez/Foxhole/releases/tag/v0.1.2",
+        "body": "First public release of Foxhole 0.1.2. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "foxhole": {
+        "latest": {
+          "fingerprint": "sha256:43779a443b17ed5a6d04ab6943210ff0745056b0585c4fa7cb36b61d4d9efd68",
+          "controls": {
+            "name": "Foxhole",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Duration",
+              "Size",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Pitch",
+              "Thresh",
+              "Preamp"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Gatez": {
+    "full_name": "GreasyCratez/Gatez",
+    "database_id": 1496680021,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T19:48:06Z",
+    "last_commit_at": "2026-12-14T19:48:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A digital reverb pedal with the 80s gated sound as its hero, plus rooms, halls, plate and a ping-pong delay.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.3",
+      "published_at": "2026-12-14T17:30:18Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Gatez 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:30:18Z",
+        "html_url": "https://github.com/GreasyCratez/Gatez/releases/tag/v0.1.3",
+        "body": "First public release of Gatez 0.1.3. Tested on an MPC Key 61 (MPC OS 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "gatez": {
+        "latest": {
+          "fingerprint": "sha256:a509383c1f9960900cd16721116461b98d82f72550fa81ddc022ec658bd51f8d",
+          "controls": {
+            "name": "Gatez",
+            "version": "0.1.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Mode",
+              "E.Level"
+            ],
+            "shiftKnobs": [
+              "Pre EQ",
+              "Shape",
+              "Hold"
             ],
             "changes": []
           }
@@ -1436,7 +1622,7 @@
     "database_id": 1488753461,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:30:58Z",
+    "pushed_at": "2026-12-14T20:29:36Z",
     "last_commit_at": "2026-12-13T04:08:28Z",
     "contributors": 1,
     "open_issues": 1,
@@ -1445,10 +1631,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.2.1",
-      "published_at": "2026-12-13T04:08:34Z"
+      "tag": "v1.2.2",
+      "published_at": "2026-12-14T20:29:41Z"
     },
     "releases": [
+      {
+        "tag": "v1.2.2",
+        "name": "HarmonicFet 1.2.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:29:41Z",
+        "html_url": "https://github.com/GreasyCratez/HarmonicFet/releases/tag/v1.2.2",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v1.2.1",
         "name": "HarmonicFet 1.2.1",
@@ -1471,10 +1666,10 @@
     "inspections": {
       "harmonicfet": {
         "latest": {
-          "fingerprint": "sha256:7e97a078137135876d113a53c27a16193326369314447c11e2e0daae233934b7",
+          "fingerprint": "sha256:f05cec5c5e162ac5b8244c4cdd6461bf5a3048e0d27fe9efb02d4a546fae1e99",
           "controls": {
             "name": "HarmonicFet",
-            "version": "1.2.1",
+            "version": "1.2.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1605,8 +1800,8 @@
     "database_id": 1491387988,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:30:46Z",
-    "last_commit_at": "2026-12-13T04:05:28Z",
+    "pushed_at": "2026-12-14T17:04:17Z",
+    "last_commit_at": "2026-12-14T17:04:10Z",
     "contributors": 1,
     "open_issues": 1,
     "license": "MIT",
@@ -1614,10 +1809,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.2",
-      "published_at": "2026-12-13T04:05:35Z"
+      "tag": "v0.1.3",
+      "published_at": "2026-12-14T17:04:20Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Knockz 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:04:20Z",
+        "html_url": "https://github.com/GreasyCratez/Knockz/releases/tag/v0.1.3",
+        "body": "The Greasy.wtf mark replaces the crate icon on the panel. Skin only; sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.2",
         "name": "Knockz 0.1.2",
@@ -1640,10 +1844,10 @@
     "inspections": {
       "knockz": {
         "latest": {
-          "fingerprint": "sha256:e5a7fdb391dde0357abc333bb6d55f79856c704e2205f71886406f3e3384fb16",
+          "fingerprint": "sha256:a60cd6b9c4305808c0ed1a4ddad52d5313ab9f07f16556d02a9dad854cf838fd",
           "controls": {
             "name": "Knockz",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1670,7 +1874,7 @@
     "database_id": 1491595930,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:31:04Z",
+    "pushed_at": "2026-12-14T20:30:17Z",
     "last_commit_at": "2026-12-13T04:09:01Z",
     "contributors": 1,
     "open_issues": 1,
@@ -1679,10 +1883,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.1.2",
-      "published_at": "2026-12-13T04:09:07Z"
+      "tag": "v1.1.3",
+      "published_at": "2026-12-14T20:30:20Z"
     },
     "releases": [
+      {
+        "tag": "v1.1.3",
+        "name": "Linez 1.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:30:20Z",
+        "html_url": "https://github.com/GreasyCratez/Linez/releases/tag/v1.1.3",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v1.1.2",
         "name": "Linez 1.1.2",
@@ -1705,10 +1918,10 @@
     "inspections": {
       "linez": {
         "latest": {
-          "fingerprint": "sha256:78700b53a07a348b65c179159b1ae01897f64e1b1526ee1dd1f4b432e9159112",
+          "fingerprint": "sha256:290ffe6a5e9cf9fb18517022dde8bd5925a0f31dd6f1a0dccf56a0bdbe451dd0",
           "controls": {
             "name": "Linez",
-            "version": "1.1.2",
+            "version": "1.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1800,7 +2013,7 @@
     "database_id": 1491414549,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:31:01Z",
+    "pushed_at": "2026-12-14T20:33:04Z",
     "last_commit_at": "2026-12-12T16:35:17Z",
     "contributors": 1,
     "open_issues": 1,
@@ -1809,10 +2022,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.3",
-      "published_at": "2026-12-12T06:40:25Z"
+      "tag": "v0.2.4",
+      "published_at": "2026-12-14T20:33:09Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.4",
+        "name": "Lost Habits 0.2.4",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:33:09Z",
+        "html_url": "https://github.com/GreasyCratez/LostHabits/releases/tag/v0.2.4",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.2.3",
         "name": "Lost Habits 0.2.3",
@@ -1835,10 +2057,10 @@
     "inspections": {
       "losthabits": {
         "latest": {
-          "fingerprint": "sha256:56440ad9ee39433d6debe039fce04b5aaf64639afa10ba58a4a07420e0e5e280",
+          "fingerprint": "sha256:8db9deed92bbe72b028411f0c8ce30e146b36d830e1371e26b1eb454e6836ce4",
           "controls": {
             "name": "Lost Habits",
-            "version": "0.2.3",
+            "version": "0.2.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1852,6 +2074,62 @@
               "Skip",
               "Reverse",
               "Loss"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Minicosm": {
+    "full_name": "GreasyCratez/Minicosm",
+    "database_id": 1496673421,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T17:24:34Z",
+    "last_commit_at": "2026-12-14T17:24:22Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Granular looper and glitch effect: eleven effects, a hold sampler, reverb, filter and a 60-second phrase looper.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.1",
+      "published_at": "2026-12-14T17:24:38Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.1",
+        "name": "Minicosm 1.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:24:38Z",
+        "html_url": "https://github.com/GreasyCratez/Minicosm/releases/tag/v1.2.1",
+        "body": "First public release of Minicosm 1.2.1. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "minicosm": {
+        "latest": {
+          "fingerprint": "sha256:c8bc1ab11a0d3ca3f808e09fa17d7ebd8fa4f5ad19a46e156342bdcdbf696c35",
+          "controls": {
+            "name": "Minicosm",
+            "version": "1.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Activity",
+              "Repeats",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Effect",
+              "Shape",
+              "Space"
             ],
             "changes": []
           }
@@ -2013,8 +2291,8 @@
     "database_id": 1484953288,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T02:45:53Z",
-    "last_commit_at": "2026-12-14T02:45:49Z",
+    "pushed_at": "2026-12-14T14:32:01Z",
+    "last_commit_at": "2026-12-14T14:31:58Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2032,7 +2310,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T02:45:55Z",
         "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Not yet tested on an MPC.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Tested on an MPC Key 61 (2026-12-14).",
         "truncated": false
       },
       {
@@ -2425,6 +2703,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Phatz": {
+    "full_name": "GreasyCratez/Phatz",
+    "database_id": 1496658471,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T17:11:57Z",
+    "last_commit_at": "2026-12-14T17:11:44Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A fattening multi-effect: distortions, a 33-type filter, flanger, bass EQ and compressor, with 419 patches.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-14T17:12:00Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Phatz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:12:00Z",
+        "html_url": "https://github.com/GreasyCratez/Phatz/releases/tag/v0.1.1",
+        "body": "First public release of Phatz 0.1.1. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "phatz": {
+        "latest": {
+          "fingerprint": "sha256:4e00332e19e334c824dd97521bb5bdec3717abcb51b9a516ba2ab4e3e497c7a5",
+          "controls": {
+            "name": "Phatz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Tube",
+              "EQ",
+              "Comp"
+            ],
+            "shiftKnobs": [
+              "Mech",
+              "Cutoff",
+              "Mix"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Puddlez": {
     "full_name": "GreasyCratez/Puddlez",
     "database_id": 1488763827,
@@ -2504,7 +2838,7 @@
     "database_id": 1484952300,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:31:23Z",
+    "pushed_at": "2026-12-14T20:31:01Z",
     "last_commit_at": "2026-12-13T04:15:36Z",
     "contributors": 1,
     "open_issues": 1,
@@ -2513,10 +2847,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:15:43Z"
+      "tag": "v0.1.4",
+      "published_at": "2026-12-14T20:31:04Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.4",
+        "name": "QuadBank 0.1.4",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:31:04Z",
+        "html_url": "https://github.com/GreasyCratez/QuadBank/releases/tag/v0.1.4",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "QuadBank 0.1.3",
@@ -2534,15 +2877,6 @@
         "html_url": "https://github.com/GreasyCratez/QuadBank/releases/tag/v0.1.2",
         "body": "QuadBank 0.1.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.1:\r\n\r\n* **0.1.2** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (Volume set in the loud programs).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "QuadBank 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-05T17:47:54Z",
-        "html_url": "https://github.com/GreasyCratez/QuadBank/releases/tag/v0.1.1",
-        "body": "QuadBank 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -2552,8 +2886,8 @@
     "database_id": 1491586583,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T04:27:46Z",
-    "last_commit_at": "2026-12-14T02:46:08Z",
+    "pushed_at": "2026-12-14T14:32:04Z",
+    "last_commit_at": "2026-12-14T14:32:01Z",
     "contributors": 1,
     "open_issues": 1,
     "license": "MIT",
@@ -2571,7 +2905,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T02:46:16Z",
         "html_url": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.2",
-        "body": "0.2.1: fixes the sound occasionally panning left. The chorus and flange wet is now high-passed at 150 Hz so the bass stays centred; level trims redone. New Init program first in the list and as the start state, so factory programs now start at program 1 and a project that remembers a program by number lands one earlier. 0.2.2: Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. 0.2.0 was tested on an MPC Key 61 (2026-12-10); 0.2.1 and 0.2.2 are built and checked on a computer only.",
+        "body": "0.2.1: fixes the sound occasionally panning left. The chorus and flange wet is now high-passed at 150 Hz so the bass stays centred; level trims redone. New Init program first in the list and as the start state, so factory programs now start at program 1 and a project that remembers a program by number lands one earlier. 0.2.2: Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. 0.2.2 tested on an MPC Key 61 (2026-12-14).",
         "truncated": false
       },
       {
@@ -2617,7 +2951,7 @@
     "database_id": 1484986701,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:30:51Z",
+    "pushed_at": "2026-12-14T20:31:36Z",
     "last_commit_at": "2026-12-13T04:15:48Z",
     "contributors": 1,
     "open_issues": 1,
@@ -2626,10 +2960,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.2",
-      "published_at": "2026-12-13T04:15:55Z"
+      "tag": "v0.1.3",
+      "published_at": "2026-12-14T20:31:38Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "RainDropletz 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:31:38Z",
+        "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.3",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.2",
         "name": "RainDropletz 0.1.2",
@@ -2647,22 +2990,13 @@
         "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.1",
         "body": "RainDropletz 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.0:\r\n\r\n* **0.1.1 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (default LEVEL -1 dB; LEVEL set in Rising Mist, Cathedral Storm, Neon Rainwash, Bent: Flooded Basement, Bent: Broken Umbrella; Endless Cloudburst left as exempt).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.0",
-        "name": "RainDropletz 0.1.0",
-        "prerelease": false,
-        "published_at": "2026-12-05T18:28:44Z",
-        "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.0",
-        "body": "RainDropletz 0.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "raindropletz": {
         "latest": {
-          "fingerprint": "sha256:d41ecf957fd2e0bb6c2ed33f0112c5c6a467585da14a68b5cfa0f18ba8fe45bd",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "RainDropletz",
             "version": "0.1.2",
             "architectures": [
@@ -3047,6 +3381,43 @@
     },
     "archived": false
   },
+  "GreasyCratez/Sinewz": {
+    "full_name": "GreasyCratez/Sinewz",
+    "database_id": 1496665217,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T19:48:04Z",
+    "last_commit_at": "2026-12-14T19:48:01Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "One LFO into a dirty scanning band-pass or a through-zero chop, from slow throb to audio-rate ring.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-14T17:17:47Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Sinewz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:17:47Z",
+        "html_url": "https://github.com/GreasyCratez/Sinewz/releases/tag/v0.2.0",
+        "body": "First public release of Sinewz 0.2.0. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "sinewz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Skullcrushz": {
     "full_name": "GreasyCratez/Skullcrushz",
     "database_id": 1486473665,
@@ -3126,8 +3497,8 @@
     "database_id": 1490491918,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:11:09Z",
-    "last_commit_at": "2026-12-13T04:11:05Z",
+    "pushed_at": "2026-12-14T17:06:03Z",
+    "last_commit_at": "2026-12-14T17:05:59Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3135,10 +3506,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.2",
-      "published_at": "2026-12-13T04:11:11Z"
+      "tag": "v0.1.3",
+      "published_at": "2026-12-14T17:06:06Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Slicez 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:06:06Z",
+        "html_url": "https://github.com/GreasyCratez/Slicez/releases/tag/v0.1.3",
+        "body": "Skin only: the stomp pad carries the Greasy.wtf mark in place of the old crate icon and lettering. No parameter, Q-Link or sound change.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.2",
         "name": "Slicez 0.1.2",
@@ -3156,22 +3536,13 @@
         "html_url": "https://github.com/GreasyCratez/Slicez/releases/tag/v0.1.1",
         "body": "Skin only. The CHECK lamp now lights only when the pedal is on (it used to be green when bypassed, so it read as on both ways), and it glows so the state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.0",
-        "name": "Slicez 0.1.0",
-        "prerelease": false,
-        "published_at": "2026-12-09T21:52:19Z",
-        "html_url": "https://github.com/GreasyCratez/Slicez/releases/tag/v0.1.0",
-        "body": "First release. A pattern slicer for Akai MPC standalones: 88 one-bar patterns (gates, stereo pairs, tremolo, pitched and glitch steps) locked to the MPC's tempo and bar, with balance, attack, duty, seven output modes, swing, half / double speed, tap tempo and a BENT page of circuit bends. 27 programs.\n\n- `Slicez-0.1.0-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Slicez-0.1.0-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Slicez-0.1.0-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Pattern, Duty, Balance; SHIFT: Type, Attack, Speed.\n\nBuilt and tested on the computer. Not yet tested on MPC hardware: reports welcome.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "slicez": {
         "latest": {
-          "fingerprint": "sha256:ad718d5ec2909537c4b5bd30c568c03364a6a17b306b94646da965e52d2915cf",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Slicez",
             "version": "0.1.2",
             "architectures": [
@@ -3200,7 +3571,7 @@
     "database_id": 1488799052,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:31:13Z",
+    "pushed_at": "2026-12-14T20:32:08Z",
     "last_commit_at": "2026-12-13T04:11:18Z",
     "contributors": 1,
     "open_issues": 1,
@@ -3209,10 +3580,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.4.1",
-      "published_at": "2026-12-13T04:11:24Z"
+      "tag": "v1.4.2",
+      "published_at": "2026-12-14T20:32:10Z"
     },
     "releases": [
+      {
+        "tag": "v1.4.2",
+        "name": "Springz 1.4.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:32:10Z",
+        "html_url": "https://github.com/GreasyCratez/Springz/releases/tag/v1.4.2",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v1.4.1",
         "name": "Springz 1.4.1",
@@ -3235,8 +3615,8 @@
     "inspections": {
       "springz": {
         "latest": {
-          "fingerprint": "sha256:d9dc0f97d71a2fadf7625ea19287c884d5f3bf0c81538189f4cc5c018459f874",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Springz",
             "version": "1.4.1",
             "architectures": [
@@ -3265,7 +3645,7 @@
     "database_id": 1491883459,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:30:44Z",
+    "pushed_at": "2026-12-14T20:35:19Z",
     "last_commit_at": "2026-12-13T04:11:30Z",
     "contributors": 1,
     "open_issues": 1,
@@ -3274,10 +3654,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.2",
-      "published_at": "2026-12-13T04:11:37Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-14T20:35:21Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Squashz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:35:21Z",
+        "html_url": "https://github.com/GreasyCratez/Squashz/releases/tag/v0.2.0",
+        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.2",
         "name": "Squashz 0.1.2",
@@ -3300,8 +3689,8 @@
     "inspections": {
       "squashz": {
         "latest": {
-          "fingerprint": "sha256:ba55fcc0f1fd954674f2cddd603627a46b9292e62c11e87e65efa8d2108b20bd",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Squashz",
             "version": "0.1.2",
             "architectures": [
@@ -3330,7 +3719,7 @@
     "database_id": 1490482772,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:30:49Z",
+    "pushed_at": "2026-12-14T20:28:09Z",
     "last_commit_at": "2026-12-13T04:11:43Z",
     "contributors": 1,
     "open_issues": 1,
@@ -3339,10 +3728,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.2",
-      "published_at": "2026-12-13T04:11:50Z"
+      "tag": "v0.1.3",
+      "published_at": "2026-12-14T20:28:11Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Squealz 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:28:11Z",
+        "html_url": "https://github.com/GreasyCratez/Squealz/releases/tag/v0.1.3",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.2",
         "name": "Squealz 0.1.2",
@@ -3360,22 +3758,13 @@
         "html_url": "https://github.com/GreasyCratez/Squealz/releases/tag/v0.1.1",
         "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.0",
-        "name": "Squealz 0.1.0",
-        "prerelease": false,
-        "published_at": "2026-12-09T21:42:02Z",
-        "html_url": "https://github.com/GreasyCratez/Squealz/releases/tag/v0.1.0",
-        "body": "First release. A gated, sputtering fuzz for Akai MPC standalones that squeals and oscillates on its own. Vol, Gate, Comp, Drive and Stab fight each other; a Subs voicing, Tone, Mix and a BENT page of circuit bends. 16 programs. Some programs oscillate with no input on purpose: start with the level low.\n\n- `Squealz-0.1.0-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Squealz-0.1.0-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Squealz-0.1.0-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Gate, Comp, Drive; SHIFT: Stab, Subs, Mix.\n\nBuilt and tested on the computer. Not yet tested on MPC hardware: reports welcome.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "squealz": {
         "latest": {
-          "fingerprint": "sha256:7cc2bdcd0a9d8ab01a318cecc2da90ec076226ac3f3e72d2b9cbfd4ef78627db",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Squealz",
             "version": "0.1.2",
             "architectures": [
@@ -3459,6 +3848,43 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Swellz": {
+    "full_name": "GreasyCratez/Swellz",
+    "database_id": 1495800539,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T19:46:48Z",
+    "last_commit_at": "2026-12-14T19:46:45Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A magnetic-drum echo: four heads at musical ratios, twelve combinations, Echo / Repeat / Swell.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.2",
+      "published_at": "2026-12-14T17:04:08Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.2",
+        "name": "Swellz 0.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:04:08Z",
+        "html_url": "https://github.com/GreasyCratez/Swellz/releases/tag/v0.1.2",
+        "body": "First public release of Swellz 0.1.2. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Also runs on the MPC Sample as Knob FX. Details in the README.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "swellz": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -3960,7 +4386,7 @@
     "database_id": 1484949801,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T04:27:44Z",
+    "pushed_at": "2026-12-14T20:34:12Z",
     "last_commit_at": "2026-12-13T04:17:45Z",
     "contributors": 1,
     "open_issues": 1,
@@ -3969,10 +4395,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.2",
-      "published_at": "2026-12-13T04:17:52Z"
+      "tag": "v0.1.3",
+      "published_at": "2026-12-14T20:34:16Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Twinz 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:34:16Z",
+        "html_url": "https://github.com/GreasyCratez/Twinz/releases/tag/v0.1.3",
+        "body": "stops the bent squeal loop running away to NaN (stress-tested); the Greasy.wtf mark replaces the old logo.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.2",
         "name": "Twinz 0.1.2",
@@ -3990,22 +4425,13 @@
         "html_url": "https://github.com/GreasyCratez/Twinz/releases/tag/v0.1.1",
         "body": "Twinz 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.0:\r\n\r\n* **0.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (default Level -1 dB; Boost Into Drive, Drive Lifter and Synth Sheen carry their own Level). Bent: Feedback Howl is a howl program and exempt.\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.0",
-        "name": "Twinz 0.1.0",
-        "prerelease": false,
-        "published_at": "2026-12-05T17:45:18Z",
-        "html_url": "https://github.com/GreasyCratez/Twinz/releases/tag/v0.1.0",
-        "body": "Twinz 0.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "twinz": {
         "latest": {
-          "fingerprint": "sha256:06abdad2636f985638ea6add9c93719e6163996801b436edd4505150cef5ae5c",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Twinz",
             "version": "0.1.2",
             "architectures": [
@@ -4173,7 +4599,7 @@
     "database_id": 1490500397,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:30:54Z",
+    "pushed_at": "2026-12-14T20:36:10Z",
     "last_commit_at": "2026-12-13T04:13:08Z",
     "contributors": 1,
     "open_issues": 1,
@@ -4182,10 +4608,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.4",
-      "published_at": "2026-12-13T04:13:16Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-14T20:36:13Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Warpz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:36:13Z",
+        "html_url": "https://github.com/GreasyCratez/Warpz/releases/tag/v0.2.0",
+        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.4",
         "name": "Warpz 0.1.4",
@@ -4203,22 +4638,13 @@
         "html_url": "https://github.com/GreasyCratez/Warpz/releases/tag/v0.1.3",
         "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.2",
-        "name": "Warpz 0.1.2",
-        "prerelease": false,
-        "published_at": "2026-12-09T22:02:39Z",
-        "html_url": "https://github.com/GreasyCratez/Warpz/releases/tag/v0.1.2",
-        "body": "First release. A tape-style time warp for Akai MPC standalones: live tape stop, rewind and reverse, time stretch and pitch shift of what you play, hold loops (record, overdub, next), random glitches and stutters, MPC tempo sync and a BENT page of circuit bends. 18 programs.\n\n- `Warpz-0.1.2-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Warpz-0.1.2-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Warpz-0.1.2-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Speed, Time, Blend; SHIFT: Pitch, Rand, Hold.\n\nBuilt and tested on the computer. Not yet tested on MPC hardware: reports welcome.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "warpz": {
         "latest": {
-          "fingerprint": "sha256:ed395ce231b9686fe0443252f690d1e18a0f087eb532e832896060e60fc7a93e",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Warpz",
             "version": "0.1.4",
             "architectures": [
@@ -4247,8 +4673,8 @@
     "database_id": 1486481825,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:18:13Z",
-    "last_commit_at": "2026-12-13T04:18:09Z",
+    "pushed_at": "2026-12-14T20:36:53Z",
+    "last_commit_at": "2026-12-14T20:36:45Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4256,10 +4682,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.2",
-      "published_at": "2026-12-13T04:18:16Z"
+      "tag": "v0.4.0",
+      "published_at": "2026-12-14T20:36:56Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "Weepz 0.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-14T20:36:56Z",
+        "html_url": "https://github.com/GreasyCratez/Weepz/releases/tag/v0.4.0",
+        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.3.2",
         "name": "Weepz 0.3.2",
@@ -4277,22 +4712,13 @@
         "html_url": "https://github.com/GreasyCratez/Weepz/releases/tag/v0.3.1",
         "body": "Weepz 0.3.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.3.0:\r\n\r\n* **0.3.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (Bent: Hollow Vibrato Level +2 dB).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.3.0",
-        "name": "Weepz 0.3.0",
-        "prerelease": false,
-        "published_at": "2026-12-07T03:15:31Z",
-        "html_url": "https://github.com/GreasyCratez/Weepz/releases/tag/v0.3.0",
-        "body": "First public release. Multi-voice chorus that cries: 2, 4 or 6 voices with Rate, Depth, Sorrow (the voices sag flat), Wobble, Spread, Tone and Mix. Tested on the MPC Key 61 (MPC OS 3.10.1.12). Install: copy the folder from the -mpc-sdk.zip into VST2 Plugins on an MPC drive (MPC OS 3.10.1 or later, Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support), or use the OpenMPC Plugin Manager once the catalog lists it. Effects also run on the MPC Sample as Knob FX (firmware 1.4.0 or later).",
-        "truncated": false
       }
     ],
     "inspections": {
       "weepz": {
         "latest": {
-          "fingerprint": "sha256:387c954de618f72948dfc4d8741bdb30c7a82a507b00fdf01cda0edbd74bf039",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Weepz",
             "version": "0.3.2",
             "architectures": [
@@ -4311,6 +4737,43 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Widez": {
+    "full_name": "GreasyCratez/Widez",
+    "database_id": 1496686518,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T19:48:08Z",
+    "last_commit_at": "2026-12-14T19:48:05Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A stereo widener after a four-button 1980s pedal: antiphase BBD-style delays, plus a mid/side utility.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.3",
+      "published_at": "2026-12-14T17:35:55Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Widez 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:35:55Z",
+        "html_url": "https://github.com/GreasyCratez/Widez/releases/tag/v0.1.3",
+        "body": "First public release of Widez 0.1.3. Tested on an MPC Key 61 (MPC OS 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "widez": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -4611,7 +5074,7 @@
     "pushed_at": "2026-12-14T02:52:32Z",
     "last_commit_at": "2026-12-14T02:52:27Z",
     "contributors": 3,
-    "open_issues": 26,
+    "open_issues": 31,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -5167,8 +5630,8 @@
     "database_id": 1474080809,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-12T05:02:58Z",
-    "last_commit_at": "2026-12-12T05:02:57Z",
+    "pushed_at": "2026-12-14T19:29:57Z",
+    "last_commit_at": "2026-12-14T19:29:56Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "Apache-2.0",
@@ -7199,7 +7662,7 @@
     "database_id": 1466415567,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-12T17:02:27Z",
+    "pushed_at": "2026-12-14T17:16:20Z",
     "last_commit_at": "2026-12-12T17:01:07Z",
     "contributors": 1,
     "open_issues": 0,
@@ -8525,10 +8988,10 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 310,
+    "stars": 311,
     "forks": 36,
-    "pushed_at": "2026-12-14T14:14:11Z",
-    "last_commit_at": "2026-12-14T14:14:11Z",
+    "pushed_at": "2026-12-14T19:57:22Z",
+    "last_commit_at": "2026-12-14T16:28:52Z",
     "contributors": 4,
     "open_issues": 26,
     "license": "GPL-3.0",
@@ -8624,7 +9087,7 @@
   "justinknight93/pitchsnap": {
     "full_name": "justinknight93/pitchsnap",
     "database_id": 1479713165,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-02T20:06:24Z",
     "last_commit_at": "2026-12-02T20:05:55Z",
@@ -8771,21 +9234,39 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 109,
+    "stars": 110,
     "forks": 20,
-    "pushed_at": "2026-12-14T04:39:04Z",
-    "last_commit_at": "2026-12-14T01:42:24Z",
+    "pushed_at": "2026-12-14T21:35:09Z",
+    "last_commit_at": "2026-12-14T21:23:28Z",
     "contributors": 7,
-    "open_issues": 19,
+    "open_issues": 17,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.16.0",
-      "published_at": "2026-12-13T16:24:47Z"
+      "tag": "v0.17.1",
+      "published_at": "2026-12-14T21:35:57Z"
     },
     "releases": [
+      {
+        "tag": "v0.17.1",
+        "name": "Melodee 0.17.1",
+        "prerelease": false,
+        "published_at": "2026-12-14T21:35:57Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.17.1",
+        "body": "Melodee 0.17.1 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release brings MIDI FX to kits, and fixes frozen tracks, renamed projects and plug-ins in a Song loop.\n\n## Update\n\n- **From 0.2.x to 0.17.0:** copy `Melodee-MPC-Sample-v0.17.1.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.17.1?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **MIDI FX on kits.** A kit's Stage has a **MIDI FX** page, the last one on **B2**. Its chain is the whole kit's, with **STRUM**, **ECHO**, **RANDOM** and MIDI FX plug-ins.\n  - Pads A01 to F12 go through the chain, and a plug-in can play them with notes 36 to 127. Pads F13 to H16 play past it.\n  - **STRUM**, **ECHO** and **RANDOM** keep a hit's pitch, filter, slice and step sound. On a kit **ECHO** has no **PITCH**, **RANDOM** has no **OCTAVE** and **RANGE**, and there is no **SCALE**.\n  - A song's stems also have the pads that only a plug-in plays. They can take longer to write.\n  - Melodee 0.17.0 and earlier opens such a project without the kit's MIDI FX, and saving it there removes them.\n- **An example MIDI FX for kits.** Plug-in makers: [MIDI FX](https://github.com/keremimo/sample-plugin-sdk/blob/main/docs/midi-fx.md) in the Sample Plugin SDK has a third example, Drum Euclid, a drum sequencer with three lanes.\n\n## Changed\n\n- **A track that becomes a kit loses its MIDI FX.** Before, they stayed in the project and did nothing.\n\n## Fixed\n\n- **Renaming the open project to a name another project has no longer overwrites that project.** The rename was refused, but the next save, also an automatic one, went into the other project's file. Now the open project keeps its name and its file. A save right after a rename or a move, and two projects saved under one name in quick succession, also keep to their own files.\n- **A frozen track keeps its prints when the project's samples move.** A save copies the samples into the project's folder, and the next load then made every print again. A deep-frozen track with a missing plug-in went silent. This works for prints made from now on.\n- **A print made right after a project opens waits for its samples.** Before, it could be made without those still loading.\n- **A renamed project keeps its own loops and samples.** A rename while the Looper's loops were still being written left some of them under the old name. And a renamed or duplicated project not saved since could open with the samples of another project that has the old name.\n- **A deep-frozen track plays a MIDI FX plug-in's own notes in clips without notes too.** Before, those clips were silent. A project from 0.17.0 gets the missing prints after you open it.\n- **Changing any clip of a deep-frozen track asks Unfreeze track N? first.** Before, notes you added to a clip without a print stayed silent until you froze the track again, and nothing said so.\n- **A track copied onto a deep-frozen one plays all its clips.** Before, the clips the frozen track had no print of stayed silent. Undo brings back the track and its prints. A track that cannot be frozen, such as a MIDI track, plays live there.\n- **PLAY with SEQ RECORD armed asks Unfreeze track N? on a frozen track.** Before, when you armed **SEQ RECORD** on another track first, it looked like it recorded but kept no notes. Now the clips play, and nothing is recorded until you unfreeze the track.\n- **A sequencer plug-in can keep its beat 1 in a Song loop.** Plug-ins now get the loop's start and end (CLAP, VST2 and VST3). Before, they numbered the step on the loop's end as the one after it, so Drum Euclid lost beat 1 from the second pass when **STEPS** did not fit the loop. The plug-in must read the loop for this: build Drum Euclid again from the SDK.\n- **SHIFT** + **K1**–**K3** now turn a MIDI FX plug-in's second values, on its strip and its full page. Before, they turned nothing there. A plug-in with no second values keeps its knobs, as on an instrument track.\n- **A project's samples folder no longer fills up with earlier trims.** Each save also copied the files that only **UNDO** could bring back, so every trim of a sample stayed in `<name> Samples`. Now a save copies only what the project plays ([#185](https://github.com/keremimo/melodee-sample/issues/185)).\n- **MPC projects keep each sequence's time signature with a global tempo too.** Before, every clip took the first sequence's. When the sequences differ, **BPM per clip** is now on, with every clip at the global tempo ([#159](https://github.com/keremimo/melodee-sample/issues/159)).\n\nVersion 0.17.0's changes: [Melodee 0.17.0](https://github.com/keremimo/melodee-sample/releases/tag/v0.17.0).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.17.0",
+        "name": "Melodee 0.17.0",
+        "prerelease": false,
+        "published_at": "2026-12-14T15:09:59Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.17.0",
+        "body": "Melodee 0.17.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds MIDI FX: up to four effects that change a track's notes as they play. Strum, Echo, Scale and Random are built in, and a slot can also hold a plug-in.\n\n## Update\n\n- **From 0.2.x to 0.16.0:** copy `Melodee-MPC-Sample-v0.17.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.17.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **MIDI FX.** A plug-in, keygroup or MIDI track can have a chain of up to four effects that change its notes as they play, from clips, pads and MIDI in. Press **B2** on Stage until **MIDI FX** shows, then push the encoder on the **+**. Kits have no MIDI FX.\n  - **STRUM** plays a chord's notes one after another. **DIR** at Alternate also turns on single notes.\n  - **ECHO** repeats notes at the tempo, softer by **DECAY**, and can move each repeat in pitch.\n  - **SCALE** plays the track in another key and scale. In **Steps** each key plays the next note of the scale. **Convert** takes notes from the project's key and scale to another. **Nearest**, **Up**, **Down** and **Drop** change only the notes that are not in the scale. **MOVE** goes along the scale. On the Drums layout it does nothing.\n  - **RANDOM** changes velocity and octave at random, and can leave notes out.\n  - MIDI FX never change a clip, and **SEQ RECORD** writes the notes before MIDI FX, with those of **ARP** and **NOTE REPEAT**. MIDI file, Live Set and MPC exports write notes without MIDI FX. A plug-in track's prints in a Live Set or MPC export have the sound with MIDI FX. A frozen track has the sound with them.\n  - MIDI out sends the result of the chain. On a MIDI track with MIDI FX, a note you play by hand goes out up to 3 ms later.\n  - Melodee 0.16.0 and earlier opens such a project without MIDI FX, and saving it there removes them.\n- **MIDI FX plug-ins.** A slot can also hold a CLAP or 64-bit VST2 plug-in that changes notes or plays its own. On **MIDI FX**, push the encoder on the **+** and pick **Plug-ins**. VST3, LV2 and 32-bit VST2 plug-ins do not work there yet.\n  - The list has the plug-ins that say they are MIDI FX. **ALL PLUG-INS** opens the `Plugins` folder, and one you pick there is added to the list with a pin. **ERASE** takes it off the list again and keeps the file.\n  - A plug-in that draws its own screen shows it under the slots. Any other shows its parameters. Push opens its full page, and its sheet has **PRESETS** and **TRANSPORT**.\n  - A plug-in that sends no notes silences the track. One that is not on the card lets the notes through and keeps its settings.\n  - Plug-in makers: [MIDI FX](https://github.com/keremimo/sample-plugin-sdk/blob/main/docs/midi-fx.md) in the Sample Plugin SDK has two examples.\n\n## Changed\n\n- **The plug-in lists remember what they found.** Melodee opens each plug-in once to see what it is and keeps the result on the card. A plug-in that stops Melodee while a list looks at it says **Stopped Melodee** and is not opened again until you pick it.\n\n## Fixed\n\n- **Replacing a plug-in on a track could crash Melodee.**\n- **Adding a plug-in effect is one undo step.** Before, it could take two.\n- **The plug-in list for an effect closes when you select another track.** Before, it stayed open, and the plug-in went to the track you came from.\n- **The plug-in list shows only the folder you opened.** Before, the old rows stayed until the new ones were read, and a second push acted on them.\n\nVersion 0.16.0's changes: [Melodee 0.16.0](https://github.com/keremimo/melodee-sample/releases/tag/v0.16.0).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.16.0",
         "name": "Melodee 0.16.0",
@@ -8793,24 +9274,6 @@
         "published_at": "2026-12-13T16:24:47Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.16.0",
         "body": "Melodee 0.16.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release records track mutes, works the Looper from foot pedals, keeps a kit's send effects with the kit, and opens the input's effects from Record.\n\n## Update\n\n- **From 0.2.x to 0.15.3:** copy `Melodee-MPC-Sample-v0.16.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.16.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **Record track mutes.** With **SEQ RECORD** on, hold **MUTE** on the mixer and press a track's pad. The mute goes into the clip that track plays, on any kind of track, and shows on Motion as **TRACK MUTE** ([#179](https://github.com/keremimo/melodee-sample/issues/179)).\n- **Foot pedals for the Looper.** **MIDI** has four new rows: **Remote loop record CC**, **Remote loop play CC**, **Remote loop undo CC** and **Remote next loop CC**. The pedals work on every page. A CC that you learn now leaves the row that had it ([#151](https://github.com/keremimo/melodee-sample/issues/151)).\n- **A kit brings its send effects.** A kit from another project or from a bank file comes with the buses and submixes its pads use. **B2** (**SEND FX**) on **LOAD KIT** leaves them out. Bank files have the effects if you save them with this version or later ([#109](https://github.com/keremimo/melodee-sample/issues/109)).\n- **SAVE AS picks the folder.** **K3** (**FOLDER**) sets where a project is saved, or makes a new folder ([#168](https://github.com/keremimo/melodee-sample/issues/168)).\n- **Find a project by name.** Press **SHIFT** + **B2** (**FIND**) in the project list and type a part of the name on the pads ([#94](https://github.com/keremimo/melodee-sample/issues/94)).\n- **STEMS makes only what you need.** **K1** (**MAKE**) sets it: four stems, vocals and an instrumental, only one of those two, or the drums and the rest ([#144](https://github.com/keremimo/melodee-sample/issues/144)).\n\n## Changed\n\n- **The input's effects open from Record.** Press **B2** (**FX**) on Record. Before, they were only on the mixer's Input channel. Its light is lit while the input has effects ([#176](https://github.com/keremimo/melodee-sample/issues/176)).\n- **MONITOR and REC WET are on the input's effects.** **B2** is **MONITOR**, **B3** (**REC WET**) records takes with the effects, and **B1** goes back to Record or to the mixer, where you came from. Monitor's Auto is now heard on this page too.\n- **Record's KNOB FX is now on SHIFT + B2.** It was on **B2**.\n- **The Name sheet types like a phone.** Tap each key once for each letter, and Melodee finds the word. Pads 1 and 3 step through the other choices. Melodee keeps the words of the names you save and shows them first the next time.\n- **The project list opens on the project you loaded last** ([#178](https://github.com/keremimo/melodee-sample/issues/178)).\n\n## Fixed\n\n- **A Motion move recorded over an older one replaces it.** Before, the old and new points mixed ([#123](https://github.com/keremimo/melodee-sample/issues/123)).\n- **SD card access works with audio tracks and frozen tracks.** Melodee closes their files before the computer gets the card. If a file is still open after 5 seconds, the page says **IN USE**.\n\n## Faster\n\n- **Expansions open faster in the browser.** Their rows show before their folders are read.\n\nVersion 0.15.3's changes: [Melodee 0.15.3](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.3).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.15.3",
-        "name": "Melodee 0.15.3",
-        "prerelease": false,
-        "published_at": "2026-12-12T23:27:09Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.15.3",
-        "body": "Melodee 0.15.3 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nWith this release you hear an audio track's effects while you play and record, not only when the take plays back.\n\n## Update\n\n- **From 0.2.x to 0.15.2:** copy `Melodee-MPC-Sample-v0.15.3.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.15.3?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Changed\n\n- **You hear an audio track's effects while you play and record.** The live input of an audio track now plays through the track: its effects, EQ and compressor, level, pan, mute, solo and sends. Before, you heard them only when the take played back. Takes are still recorded without the track's effects. The live input is now as loud as its take, which is 3 dB louder than before.\n\nVersion 0.15.2's changes: [Melodee 0.15.2](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.2).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.15.2",
-        "name": "Melodee 0.15.2",
-        "prerelease": false,
-        "published_at": "2026-12-12T20:59:04Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.15.2",
-        "body": "Melodee 0.15.2 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds an effect chain to the mixer's Input channel, so you can play a guitar or a microphone live through effects and plug-ins. The keys and cards on every page now show their **SHIFT** jobs, pages and lights the same way.\n\n## Update\n\n- **From 0.2.x to 0.15.1:** copy `Melodee-MPC-Sample-v0.15.2.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.15.2?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **An effect chain on the input.** Play a guitar or a microphone through up to six effects and plug-ins. On the mixer's Input channel, press **B1** again for **FX**. **RECORD** on **INPUT** sets whether takes have the effects (**WET**) or not (**DRY**).\n\n## Changed\n\n- **Record's INPUT FX is now KNOB FX.** It puts Knob FX on the input, and now also turns Knob FX on if it is off. Its light is lit only while Knob FX is heard on the input.\n- **SHIFT** + **KNOB FX** on the mixer's Input channel opens its effect chain. It opened Record before; Record is still on **SHIFT** + **SAMPLE**.\n- **Keys show their SHIFT job.** A key on **B1**–**B3** with a second job has an up arrow after its name, as the cards have. With **SHIFT** held, the arrow is filled and the key names that job ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Three SHIFT jobs now have a name.** **SHIFT** + **B2** is **ALL** on Time Correct and on Knob FX, and **SHIFT** + **B3** is **OPTIONS** on the effect chains of tracks, submixes, buses, loops and the master. They worked before but were not on the screen ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **A bar over a key means where you are.** It marks the page, view, mode or value in use. Keys that do a job, such as **SAVE**, **OPEN** and **TO PADS**, no longer have one. On the effect chains, the bar is now over **FX** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Dots show a key's pages.** The page in view has a long dot. On Scenes, Clips, Roll, Motion, MOD and MACRO, every key with more than one page has dots ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **B2 on Roll reads TRIG while the TRIG cards are shown.** On the other **SEQ** pages it reads **TRIG** when a press opens those cards. The Menu on Roll has **TRIG CARDS** and **NOTE CARDS** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Lights for on and off.** **MUTE** on Song (**UNMUTE** before), **DRAW** on Motion, **AUTOSAVE** on Project and **Aa** on the Name sheet have a light that is lit while on ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **An arrow before a name means another place.** For example **INTERNAL** and **CARD** in the browser, **EDIT** on a MIDI track and **TRACKS** with **PAD BANK** held. **REST** on Step Edit no longer has one ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **An orange frame round the cards while Knob FX has the knobs** ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n- **Cards stay bright with SHIFT held** when they have no **SHIFT** job. Before, they dimmed although the knobs worked ([#120](https://github.com/keremimo/melodee-sample/issues/120)).\n\n## Fixed\n\n- **SHIFT** + **B1** tunes a keygroup of one sample on **TUNE**, as on a kit pad. The press did nothing on a keygroup ([#127](https://github.com/keremimo/melodee-sample/issues/127)).\n- **Shimmer** no longer gets louder by itself. With a low **SIZE**, or a high **DECAY** or **SHIMMER**, it fed back until the output was at full level.\n- **Tape echo** always dies away. With **FEEDBACK** above 83 it rang for ever. Above 75, its repeats are now a little quieter.\n- `device.py install-sd` works on a card with a space in its name, such as **MPC Sample**. It stopped with \"Expected one SD card in the MPC\".\n- The cards on **USB DEVICE** say **OUT TO**, **OUT LEVEL** and **IN GAIN** again. All three said **VALUE**.\n\nVersion 0.15.1's changes: [Melodee 0.15.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.1).\n",
         "truncated": false
       }
     ],
@@ -9031,8 +9494,8 @@
     "database_id": 1479812966,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-06T10:03:55Z",
-    "last_commit_at": "2026-12-06T07:23:34Z",
+    "pushed_at": "2026-12-14T21:35:00Z",
+    "last_commit_at": "2026-12-14T20:27:32Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -9206,7 +9669,7 @@
   "micknoise/mpc-sample-kit": {
     "full_name": "micknoise/mpc-sample-kit",
     "database_id": 1327702542,
-    "stars": 8,
+    "stars": 9,
     "forks": 0,
     "pushed_at": "2026-08-28T01:39:40Z",
     "last_commit_at": "2026-08-08T19:11:51Z",
@@ -9352,11 +9815,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 243,
-    "forks": 145,
+    "forks": 147,
     "pushed_at": "2026-12-14T12:15:52Z",
     "last_commit_at": "2026-12-14T12:15:52Z",
     "contributors": 120,
-    "open_issues": 33,
+    "open_issues": 57,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -9401,8 +9864,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-14T13:48:10Z",
-    "last_commit_at": "2026-12-14T13:48:06Z",
+    "pushed_at": "2026-12-14T19:59:14Z",
+    "last_commit_at": "2026-12-14T19:59:11Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -9511,7 +9974,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 45,
+    "stars": 46,
     "forks": 3,
     "pushed_at": "2026-12-13T23:33:00Z",
     "last_commit_at": "2026-12-10T23:42:18Z",
@@ -9561,8 +10024,8 @@
     "database_id": 1444685037,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T03:58:06Z",
-    "last_commit_at": "2026-12-13T03:58:04Z",
+    "pushed_at": "2026-12-14T21:21:27Z",
+    "last_commit_at": "2026-12-14T21:21:25Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -9656,8 +10119,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:50:38Z",
-    "last_commit_at": "2026-12-14T05:50:36Z",
+    "pushed_at": "2026-12-14T16:58:11Z",
+    "last_commit_at": "2026-12-14T16:58:09Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -9676,7 +10139,7 @@
     "pushed_at": "2026-12-14T14:05:20Z",
     "last_commit_at": "2026-12-14T14:05:13Z",
     "contributors": 4,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": "AGPL-3.0",
     "description": null,
     "default_branch": "main",
@@ -9766,12 +10229,12 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 154,
+    "stars": 158,
     "forks": 11,
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
     "contributors": 1,
-    "open_issues": 37,
+    "open_issues": 38,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
