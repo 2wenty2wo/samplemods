@@ -2,7 +2,7 @@
 	import { base } from '$app/paths';
 	import ExternalIcon from '$lib/ExternalIcon.svelte';
 	import InstallIcon from '$lib/InstallIcon.svelte';
-	import { entryPath, priceFact, sourceFact } from '$lib/categories.js';
+	import { EDIT_ENTRY_LABEL, entryPath, priceFact, sourceFact } from '$lib/categories.js';
 	import { formatQuickFactsFirmware } from '$lib/firmware.js';
 
 	/** @type {{
@@ -138,7 +138,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					<span class="quick-facts-edit-cta">Edit this page&nbsp;<ExternalIcon /></span>
+					<span class="quick-facts-edit-cta">{EDIT_ENTRY_LABEL}&nbsp;<ExternalIcon /></span>
 				</a>
 			{/if}
 			{#if reportProblemUrl}

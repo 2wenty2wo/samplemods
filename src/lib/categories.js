@@ -241,18 +241,7 @@ export const SECTION_YAML_FILES = {
 };
 
 export const CATALOG_GITHUB_REPO = "2wenty2wo/samplemods";
-
-const STARTER_YAML = `name: My Project
-description: A concise description of what the project does and where it runs.
-repo: owner/repository
-# Or omit repo and set website instead:
-# website: https://example.com/project
-author: owner
-install: sd-card
-runs_on: [device]
-audience: [musician]
-# tags: [example]
-`;
+export const EDIT_ENTRY_LABEL = "Edit this page";
 
 /** @param {string} section */
 export function sectionYamlFile(section) {
@@ -467,8 +456,7 @@ function yamlScalar(value) {
 }
 
 /**
- * Build pre-filled starter YAML for a GitHub repo or external website URL and catalog section.
- * Mirrors section defaults in scripts/check-star-list.js.
+ * Build a section starter, optionally filled in from a GitHub repo or website.
  * @param {{ owner?: string, repo?: string, website?: string, name?: string, section: string }} opts
  */
 export function buildNewEntryYaml({
@@ -481,8 +469,7 @@ export function buildNewEntryYaml({
   const name =
     givenName || humanizeRepoName(repo ?? "") || repo || "My Project";
   const isGuides = section === "guides";
-  const install = isGuides ? "none" : "sd-card";
-  const runsOn = isGuides ? "[docs]" : "[device]";
+  const hasRepo = owner && repo;
   const audience =
     section === "dev"
       ? "[developer]"
@@ -495,24 +482,41 @@ export function buildNewEntryYaml({
     `name: ${yamlScalar(name)}`,
     "description: # required: one sentence on what it does",
   ];
-  if (owner && repo) {
-    lines.push(`repo: ${owner}/${repo}`, `author: ${yamlScalar(owner)}`);
+  if (hasRepo) {
+    lines.push(`repo: ${owner}/${repo}`);
   } else if (website) {
     lines.push(
       `website: ${website}`,
       "# repo: owner/name   # add if there's a GitHub repo",
-      "author: your-name",
+    );
+  } else {
+    lines.push(
+      "repo: owner/repository",
+      "# No GitHub repo? Replace the repo line with the project website:",
+      "# website: https://example.com/project",
     );
   }
-  lines.push(`install: ${install}`);
+  lines.push(
+    hasRepo ? `author: ${yamlScalar(owner)}` : "author: # required: maker’s public name or handle",
+  );
+  if (isGuides) {
+    lines.push("install: none", "runs_on: [docs]");
+  } else if (section === "tools" || section === "dev") {
+    lines.push(
+      `# install: choose one of ${Object.keys(INSTALL_LABELS).join(", ")}`,
+      `# runs_on: use brackets and choose from ${Object.keys(RUNS_ON_LABELS).join(", ")}`,
+    );
+  } else {
+    lines.push("install: sd-card", "runs_on: [device]");
+  }
   if (section === "knob-fx") {
     lines.push("firmware: 1.4.0+");
   }
-  lines.push(`runs_on: ${runsOn}`, `audience: ${audience}`);
+  lines.push(`audience: ${audience}`);
   if (section === "plugins") {
     lines.push("# hosts: [melodee-sample]   # required for plugins");
   }
-  lines.push("# tags: [example]");
+  lines.push(section === "knob-fx" ? "tags: [knob-fx, effect]" : "# tags: [example]");
   return `${lines.join("\n")}\n`;
 }
 
@@ -520,23 +524,19 @@ export function buildNewEntryYaml({
  * GitHub "Create new file" URL with starter YAML for a catalog section.
  * @param {string} section
  * @param {string} [entryId='your-id']
- * @param {string} [yaml=STARTER_YAML]
+ * @param {string} [yaml]
  */
-export function githubNewEntryUrl(
-  section,
-  entryId = "your-id",
-  yaml = STARTER_YAML,
-) {
+export function githubNewEntryUrl(section, entryId = "your-id", yaml) {
   const file = sectionYamlFile(section);
   const id = String(entryId || "your-id").trim() || "your-id";
   const params = new URLSearchParams({
     filename: `${id}/${file}`,
-    value: yaml ?? STARTER_YAML,
+    value: yaml ?? buildNewEntryYaml({ section }),
   });
   return `https://github.com/${CATALOG_GITHUB_REPO}/new/main/data/${section}?${params}`;
 }
 
-/** Issue form for people who cannot open a PR (no GitHub account / prefer a form). */
+/** Issue form for contributors who prefer not to edit a file. */
 export function githubChangeEntryIssueUrl(entryUrl = "") {
   const params = new URLSearchParams({ template: "change-entry.yml" });
   if (entryUrl) params.set("entry", entryUrl);

@@ -96,6 +96,15 @@ const hasFreshBuild =
 if (requireBuild || hasFreshBuild) {
 	assert.ok(fs.existsSync(homeHtml), 'build/index.html missing — run npm run build first');
 	const home = fs.readFileSync(homeHtml, 'utf8');
+	for (const route of ['submit', 'about']) {
+		const html = fs.readFileSync(path.join(root, 'build', route, 'index.html'), 'utf8');
+		assert.ok(html.includes('Edit this page'), `${route}: use the project edit link label`);
+		if (route === 'submit') {
+			const menu = html.match(/<select\b[^>]*id="entry-section-select"[^>]*>(.*?)<\/select>/s);
+			assert.ok(menu, 'project section menu');
+			assert.match(menu[1], /<option\b[^>]*value=""[^>]*\bselected\b/, 'no section chosen by default');
+		}
+	}
 	assert.ok(fs.existsSync(path.join(root, 'build', 'makers', 'index.html')));
 	for (const author of new Set(mods.map((entry) => entry.author))) {
 		assert.ok(fs.existsSync(path.join(root, 'build', 'maker', makerId(author), 'index.html')), author);
@@ -105,6 +114,7 @@ if (requireBuild || hasFreshBuild) {
 	const byId = new Map(mods.map((entry) => [entry.id, entry]));
 	for (const entry of mods) {
 		const html = fs.readFileSync(path.join(root, 'build', entryPath(entry), 'index.html'), 'utf8');
+		assert.ok(html.includes('Edit this page'), `${entry.id}: project edit link label`);
 		assert.match(html, /property="og:image"\s+content="https:\/\/samplemods\.com\/[^"]+"/);
 		const title = `${entry.name} · ${SITE_NAME}`.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 		assert.ok(html.includes(`property="og:title" content="${title}"`), `${entry.id}: title follows the current entry name`);

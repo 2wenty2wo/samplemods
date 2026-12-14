@@ -13,7 +13,7 @@ Prefer not to edit files? Use an issue form to suggest a project, report a corre
 | Request a correction or removal, or report a broken link | [Fix or update a listing](https://github.com/2wenty2wo/samplemods/issues/new?template=change-entry.yml) |
 | Report whether a project started with a launcher | [Did it boot?](https://github.com/2wenty2wo/samplemods/issues/new?template=boot-report.yml) |
 
-If a project itself crashes or needs support, contact its maker through the project’s repository. Use the forms above for changes to the catalog.
+If a project itself crashes or needs support, contact its maker through the project’s website or repository. Use the forms above for changes to the catalog.
 
 ## Before you submit a project
 
@@ -63,11 +63,11 @@ Use `no_boot` for a confirmed failure on a specific firmware line for an already
 | Games | Games and game runtimes | `data/games/<id>/game.yaml` |
 | Tools | Launchers, converters and companion utilities | `data/tools/<id>/tool.yaml` |
 | Guides | Tutorials and references for the MPC Sample | `data/guides/<id>/guide.yaml` |
-| Developers | SDKs, libraries and platform sources | `data/dev/<id>/dev.yaml` |
+| Developer | SDKs, libraries and platform sources | `data/dev/<id>/dev.yaml` |
 
 ### Write the entry
 
-The folder supplies the ID and section. Don’t put `id`, `section` or `category` in the YAML. Here’s an example for a mod. Replace the example details with the maker’s information.
+The folder supplies the ID and section. Don’t put `id`, `section` or `category` in the YAML. Use the starter for the section you chose. This example is for a Mod:
 
 ```yaml
 name: Beat Clock
@@ -82,6 +82,7 @@ status: experimental
 - **Name and author:** Use the product name and credit its maker, even if you’re submitting it for someone else. Describe what it does in one or two sentences. For maker profiles, see [Maker profiles](docs/makers.md).
 - **Project link:** Use `repo: owner/repository` for GitHub or `website` with the full project URL if there’s no repository. For GitHub projects, the README and releases sync automatically. Use `readme_path: ports/mpc-sample/README.md` if the relevant guide lives elsewhere in the repository. Without a repository, you can add `about.md` beside the YAML and supply `version` and `released` as quoted strings.
 - **Price and source:** Set `price` to `free`, `paid` or `pay-what-you-want`. Set `source: closed` if a public repository only hosts downloads or documentation for closed-source software.
+- **Installation and platform:** Check `install` and `runs_on` against the maker’s instructions. For example, a browser tool that needs no installation uses `install: none` and `runs_on: [browser]`. Leave out either field if you’re unsure.
 - **Hardware and firmware:** Use `status: experimental` for device software without a documented MPC Sample hardware test. Only list firmware the maker supports. Quote the source in a YAML comment. Use `install: sd-card` for files copied to the card, even if a browser helps install them.
 - **Related projects:** Use `requires` for another project that must be installed and `based_on` for a fork that runs instead of the original. Both take lists of catalog IDs. Reserve `compatible` for launchers.
 

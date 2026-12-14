@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { load } from "js-yaml";
+import { SECTION_FILES } from "./catalog.js";
 import {
   audienceLabel,
   BOOTABLE_SECTIONS,
@@ -29,6 +32,7 @@ import {
   priceBadge,
   priceFact,
   runsOnLabel,
+  SECTIONS,
   sectionExplainer,
   sectionFromParam,
   sectionGlow,
@@ -212,7 +216,7 @@ assert.match(
   /^# repo: owner\/name\s+# add if there's a GitHub repo$/m,
 );
 assert.doesNotMatch(websiteYaml, /^repo:/m);
-assert.match(websiteYaml, /^author: your-name$/m);
+assert.match(websiteYaml, /^author: # required: .*maker/m);
 assert.match(websiteYaml, /^firmware: 1\.4\.0\+$/m);
 
 const guideYaml = buildNewEntryYaml({
@@ -258,6 +262,62 @@ assert.equal(
   "echo-box/knob-fx.yaml",
 );
 assert.equal(customNewUrl.searchParams.get("value"), knobFxYaml);
+
+const form = load(
+  readFileSync(new URL("../.github/ISSUE_TEMPLATE/new-entry.yml", import.meta.url), "utf8"),
+);
+const sectionField = form.body.find((field) => field.id === "section");
+assert.deepEqual(sectionField.attributes.options, [
+  ...SECTIONS.map(sectionLabel),
+  "Not sure",
+]);
+
+// The prompt appears before a section has been chosen.
+const prompt = sectionField.attributes.description;
+for (const section of SECTIONS) {
+  assert.ok(!prompt.toLowerCase().includes(sectionLabel(section).toLowerCase()), section);
+}
+assert.match(prompt, /Not sure/);
+
+const guideRows = readFileSync(new URL("../CONTRIBUTING.md", import.meta.url), "utf8").split("\n");
+for (const section of SECTIONS) {
+  const file = `data/${section}/<id>/${SECTION_FILES[section]}`;
+  const row = guideRows.find((line) => line.includes(file));
+  assert.equal(row?.split("|")[1].trim(), sectionLabel(section), file);
+}
+
+// Starting without a URL should change the project fields, not the section rules.
+function starterDefaults(text) {
+  const { name, author, repo, website, description, ...fields } = load(text);
+  return fields;
+}
+
+for (const section of SECTIONS) {
+  const blank = new URL(githubNewEntryUrl(section)).searchParams;
+  assert.equal(blank.get("filename"), `your-id/${SECTION_FILES[section]}`);
+  const starter = blank.get("value");
+  const fields = load(starter);
+  assert.equal(fields.repo, "owner/repository");
+  assert.equal(fields.firmware, section === "knob-fx" ? "1.4.0+" : undefined);
+  if (section === "tools" || section === "dev") {
+    assert.equal(fields.install, undefined, section);
+    assert.equal(fields.runs_on, undefined, section);
+  } else if (section !== "guides") {
+    assert.equal(fields.install, "sd-card", section);
+    assert.deepEqual(fields.runs_on, ["device"], section);
+  }
+  assert.equal(fields.author, null);
+  assert.match(starter, /^# website: https:\/\//m);
+  for (const url of ["https://github.com/example/echo", "https://example.org/echo"]) {
+    const project = parseProjectUrl(url);
+    const yaml = buildNewEntryYaml({ ...project, section });
+    assert.equal(load(yaml).author, project.owner ?? null, url);
+    assert.deepEqual(starterDefaults(starter), starterDefaults(yaml), `${section}: ${url}`);
+    assert.equal(/^# hosts:/m.test(yaml), section === "plugins");
+  }
+  assert.equal(/^# hosts:/m.test(starter), section === "plugins", section);
+  if (section === "knob-fx") assert.deepEqual(fields.tags, ["knob-fx", "effect"]);
+}
 
 assert.equal(
   githubChangeEntryIssueUrl(),

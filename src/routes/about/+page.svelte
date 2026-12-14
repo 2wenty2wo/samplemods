@@ -6,13 +6,13 @@
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { githubChangeEntryIssueUrl } from '$lib/categories.js';
+	import { EDIT_ENTRY_LABEL, githubChangeEntryIssueUrl } from '$lib/categories.js';
 
 	let { data } = $props();
 	const counts = $derived(data.counts);
 
 	const title = `About · ${SITE_NAME}`;
-	const description = `About ${SITE_NAME}: an unofficial community index of mods, apps, games, and tools — mostly open source on GitHub, with some independent or paid releases.`;
+	const description = `About ${SITE_NAME}: an independent community catalog of projects and resources for the Akai MPC Sample.`;
 	const changeEntryIssueUrl = githubChangeEntryIssueUrl();
 </script>
 
@@ -36,8 +36,7 @@
 			<p class="mpc-hero-kicker">ABOUT THIS PROJECT</p>
 			<h1 class="mpc-hero-title">About {SITE_NAME}</h1>
 			<p class="mpc-hero-lead">
-				A community catalog of custom firmware mods, apps, plugins, Knob FX, games, tools and guides
-				for the Akai MPC Sample.
+				A community catalog of projects and resources for Akai MPC Sample users and developers.
 			</p>
 		</div>
 	</div>
@@ -66,11 +65,10 @@
 	<article class="info-card mpc-panel">
 		<h2>For makers — edits &amp; takedowns</h2>
 		<p>
-			Made one of these projects? Want your listing, description or images changed or removed? Use
-			<strong>Edit on GitHub</strong> at the bottom of your project page (opens a pull request),
-			check your <a href="{base}/makers/">maker page</a>, or
-			<a href={changeEntryIssueUrl} target="_blank" rel="noopener noreferrer">open an issue</a>
-			and we’ll apply it.
+			To correct a listing, choose <strong>{EDIT_ENTRY_LABEL}</strong> under Quick facts on the
+			project page. GitHub opens the file so you can propose a pull request.
+			You can also <a href={changeEntryIssueUrl} target="_blank" rel="noopener noreferrer">open an issue</a>
+			to request a correction, an image change or removal of a listing.
 		</p>
 		<div class="info-actions">
 			<a class="hw-action-btn orange" href="{base}/submit/">Submit or edit a project</a>
@@ -106,9 +104,8 @@
 				maker listed here.
 			</li>
 			<li>
-				<strong>Not a recommendation:</strong> We don’t make, test, host or support the mods, apps,
-				games and tools in the catalog. Links go to sites run by others, and we’re not responsible
-				for their content.
+				<strong>Not a recommendation:</strong> We don’t make, test, host or support the projects listed here.
+				Links go to sites run by others, and we’re not responsible for their content.
 			</li>
 			<li>
 				<strong>Install at your own risk:</strong> Installing mods or custom firmware can void your

@@ -9,6 +9,7 @@
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 	import {
+		EDIT_ENTRY_LABEL,
 		SECTIONS,
 		sectionLabel,
 		sectionExplainer,
@@ -20,25 +21,22 @@
 	} from '$lib/categories.js';
 
 	const title = `Submit a Project · ${SITE_NAME}`;
-	const description = `Add or update a catalog project on GitHub. Your change becomes a pull request and you're credited as a contributor once it's merged.`;
+	const description = `Add or update a catalog project on GitHub. Open a pull request or suggest a change using an issue form.`;
 	const newEntryIssueUrl = githubNewEntryIssueUrl();
 	const changeEntryIssueUrl = githubChangeEntryIssueUrl();
 
 	let projectUrlInput = $state('');
-	let selectedSection = $state('mods');
+	let selectedSection = $state('');
 
 	const parsedProject = $derived(parseProjectUrl(projectUrlInput));
 	const hasInput = $derived(projectUrlInput.trim().length > 0);
 	const urlInvalid = $derived(hasInput && !parsedProject);
 	const isWebsiteUrl = $derived(parsedProject?.kind === 'website');
+	const starterYaml = $derived(
+		selectedSection ? buildNewEntryYaml({ ...parsedProject, section: selectedSection }) : ''
+	);
 	const prefilledUrl = $derived(
-		parsedProject
-			? githubNewEntryUrl(
-					selectedSection,
-					parsedProject.id,
-					buildNewEntryYaml({ ...parsedProject, section: selectedSection })
-				)
-			: ''
+		parsedProject && starterYaml ? githubNewEntryUrl(selectedSection, parsedProject.id, starterYaml) : ''
 	);
 
 	/** @param {SubmitEvent} event */
@@ -48,25 +46,6 @@
 			window.open(prefilledUrl, '_blank', 'noopener,noreferrer');
 		}
 	}
-
-	const exampleYaml = `name: My Project
-description: A concise description of what the project does and where it runs.
-repo: owner/repository
-# Or omit repo and set website instead:
-# website: https://example.com/project
-author: owner
-install: sd-card
-runs_on: [device]
-audience: [musician]
-
-# Optional fields makers commonly use:
-# firmware: 1.3.0.12, 1.4.0.8
-# status: beta              # stable | beta | experimental | archived | concept
-# tags: [synth, sequencer]
-# hosts: [melodee-sample]   # required for plugins (host app IDs); omit for knob-fx
-# downloads:                # replaces the auto "Download latest release" button
-#   - label: Download for FW 1.4
-#     url: https://github.com/owner/repository/releases/latest`;
 </script>
 
 <SeoHead
@@ -89,8 +68,7 @@ audience: [musician]
 			<p class="mpc-hero-kicker">CONTRIBUTING GUIDE</p>
 			<h1 class="mpc-hero-title">Add or update a project</h1>
 			<p class="mpc-hero-lead">
-				You need a free GitHub account to submit changes for review. You're credited as a contributor
-				when your changes are accepted.
+				Use a free GitHub account to propose a change. You’ll get contributor credit when your pull request is merged.
 			</p>
 		</div>
 	</div>
@@ -148,11 +126,14 @@ audience: [musician]
 						bind:value={selectedSection}
 						aria-describedby="entry-section-hint"
 					>
+						<option value="">Choose a section</option>
 						{#each SECTIONS as section (section)}
 							<option value={section}>{sectionLabel(section)}</option>
 						{/each}
 					</select>
-					<p id="entry-section-hint" class="builder-hint">{sectionExplainer(selectedSection)}</p>
+					<p id="entry-section-hint" class="builder-hint">
+						{selectedSection ? sectionExplainer(selectedSection) : 'Pick the closest match, or use the suggestion form below if you’re unsure.'}
+					</p>
 				</div>
 
 				<div class="card-actions">
@@ -178,8 +159,8 @@ audience: [musician]
 			<p class="choice-kicker">Option 2</p>
 			<h2>Update a project</h2>
 			<p>
-				Open a project page and press <strong>Edit on GitHub</strong> at the bottom. You can
-				update descriptions, firmware support, screenshots, or download links in one pull request.
+				Choose <strong>{EDIT_ENTRY_LABEL}</strong> under Quick facts on the project page.
+				GitHub opens the listing file. Make your changes and propose a pull request.
 			</p>
 			<div class="card-actions">
 				<a class="hw-action-btn blue" href="{base}/">Find a project</a>
@@ -226,11 +207,21 @@ audience: [musician]
 	<details class="info-card mpc-panel details-card">
 		<summary><CaretIcon /><span>What goes in the file?</span></summary>
 		<div class="details-body">
-			<pre class="code-screen"><code>{exampleYaml}</code></pre>
 			<p>
-				Screenshots go in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code> (sorted by
-				filename — <code>01-...</code> becomes the card image); optional <code>logo.*</code> beside
-				the YAML. Keep images under 500&nbsp;KB. Full notes in
+				Credit the project’s maker in <code>author</code>, even if you’re submitting on their behalf.
+				Check the installation method and where the project runs. Leave out either field if you’re unsure.
+			</p>
+			{#if starterYaml}
+				<p>Starter for <strong>{sectionLabel(selectedSection)}</strong>:</p>
+				<pre class="code-screen"><code>{starterYaml}</code></pre>
+			{:else}
+				<p>Choose a section in the menu above to see its starter file.</p>
+			{/if}
+			<p>
+				Only share screenshots you have permission to publish. Save 320×240 MPC Sample captures
+				as WebP files in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code>.
+				Number them in display order and credit each one in <code>data/media-sources.json</code>.
+				Aim for 500&nbsp;KB or less per image. See the optional fields and image guidelines in
 				<a
 					href="https://github.com/2wenty2wo/samplemods/blob/main/CONTRIBUTING.md"
 					target="_blank"
@@ -248,9 +239,7 @@ audience: [musician]
 				<li>Run <code>npm ci</code>.</li>
 				<li>
 					Create <code>data/&lt;section&gt;/&lt;your-id&gt;/&lt;type&gt;.yaml</code> (same fields as
-					the starter file); put images in
-					<code>data/&lt;section&gt;/&lt;your-id&gt;/screenshots/</code> (<code>logo.*</code>
-					optional), ≤500&nbsp;KB each.
+					the starter file). Follow the screenshot instructions above if you’re adding images.
 				</li>
 				<li>Run <code>npm test</code> (validates your YAML, ids and media).</li>
 				<li>
@@ -273,8 +262,8 @@ audience: [musician]
 	</details>
 
 	<p class="issue-fallback">
-		Rather not edit a file? Open an issue and we'll add it for you (still needs a GitHub account;
-		issues don't count as contributions).
+		Prefer a form? Use your GitHub account to send a suggestion for review.
+		Filing an issue alone won’t add you to the contributor list.
 		<a href={newEntryIssueUrl} target="_blank" rel="noopener noreferrer">Suggest a project</a>
 		·
 		<a href={changeEntryIssueUrl} target="_blank" rel="noopener noreferrer"

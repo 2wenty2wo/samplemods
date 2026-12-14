@@ -1,18 +1,17 @@
 name: Suggest a project
-description: Suggest a project for the catalog, and we'll add it for you.
+description: Suggest an MPC Sample project for review.
 title: "New entry: "
 labels: ["new-entry"]
 body:
   - type: markdown
     attributes:
       value: >-
-        **Bugs or support for a mod?** Go to that mod's own repo or the comments on its Sample Mods page, not here.
+        **Need help with a project?** Contact its maker through the project’s website or repository. Use this form for the catalog.
   - type: input
     id: name
     attributes:
       label: Project name
       description: The display name as it should appear in the catalog.
-      placeholder: SampQOL OS
     validations:
       required: true
   - type: input
@@ -27,15 +26,16 @@ body:
     id: section
     attributes:
       label: Section
-      description: Pick the closest match for what the project does.
+      description: Choose the section that best describes the project. If you’re unsure, select “Not sure”.
       options:
         - Mods
         - Apps
         - Plugins
+        - Knob FX
         - Games
         - Tools
         - Guides
-        - Developers
+        - Developer
         - Not sure
     validations:
       required: true
@@ -43,8 +43,7 @@ body:
     id: description
     attributes:
       label: Short description
-      description: One or two sentences on what it does and who it is for.
-      placeholder: Free SD-card mod that adds QoL features for the Akai MPC Sample.
+      description: What does the project do, and how does it relate to the MPC Sample?
     validations:
       required: true
   - type: checkboxes
@@ -52,14 +51,14 @@ body:
     attributes:
       label: Where it runs
       options:
-        - label: On the MPC
-        - label: Desktop app
+        - label: MPC Sample
+        - label: Desktop
         - label: Browser
-        - label: Docs only
+        - label: Documentation
   - type: dropdown
     id: install
     attributes:
-      label: Primary install route
+      label: Installation method
       options:
         - SD card
         - Boot Thingy
@@ -79,6 +78,7 @@ body:
         - Free
         - Paid
         - Pay what you want
+        - Not sure
     validations:
       required: true
   - type: dropdown
@@ -88,6 +88,7 @@ body:
       options:
         - Open source
         - Closed source
+        - Not applicable
         - Not sure
     validations:
       required: true
@@ -95,7 +96,7 @@ body:
     id: images
     attributes:
       label: Screenshots
-      description: Drag screenshots here — 4:3 or 320×240 screen captures look best. Keep files under 500 KB when you can.
+      description: If you have permission to share a 320×240 MPC Sample screenshot from a public release, attach it here. Tell us where each image came from or say if you captured it yourself.
   - type: checkboxes
     id: relationship
     attributes:
