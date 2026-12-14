@@ -6,9 +6,14 @@
   },
   "mpc-simple": {
     "url": "https://sourceforge.net/projects/mpcsimple/rss?path=/",
-    "fingerprint": "/MPC-Simple-1.0-Beta-16.zip | Tue, 08 Dec 2026 03:08:57 UT",
-    "checked_at": "2026-12-08T09:19:48.469Z",
+    "fingerprint": "/MPC-Simple-1.0-Beta-17.zip | Mon, 14 Dec 2026 03:01:10 UT",
+    "checked_at": "2026-12-14T10:30:21.763Z",
     "items": [
+      {
+        "title": "/MPC-Simple-1.0-Beta-17.zip",
+        "published_at": "2026-12-14T03:01:10.000Z",
+        "html_url": "https://sourceforge.net/projects/mpcsimple/files/MPC-Simple-1.0-Beta-17.zip/download"
+      },
       {
         "title": "/MPC-Simple-1.0-Beta-16.zip",
         "published_at": "2026-12-08T03:08:57.000Z",
@@ -53,11 +58,6 @@
         "title": "/MPC-Simple-1.0-Beta-8.zip",
         "published_at": "2026-11-22T05:04:07.000Z",
         "html_url": "https://sourceforge.net/projects/mpcsimple/files/MPC-Simple-1.0-Beta-8.zip/download"
-      },
-      {
-        "title": "/MPC-Simple-1.0-Beta-7.zip",
-        "published_at": "2026-11-21T03:56:20.000Z",
-        "html_url": "https://sourceforge.net/projects/mpcsimple/files/MPC-Simple-1.0-Beta-7.zip/download"
       }
     ]
   },
@@ -87,9 +87,9 @@
   },
   "page:synthple:https://www.algorythmsounds.com/#download": {
     "url": "https://www.algorythmsounds.com/#download",
-    "fingerprint": "ea2a10afa37ed5a19c048819c6ffe345bcda2152c4182402cc4962fb8465be63",
-    "text": "Cannot identify a unique download version. Check the page and release marker.",
-    "checked_at": "2026-12-13T21:52:39.899Z"
+    "fingerprint": "9a2b01a728f1cdcd76927060b8ecd139db7e5dd32819be6ab5e5807d23a620ff",
+    "text": "Catalog 0.4.0.01 Fix 6 → website 0.4.0.01 Fix 9 (verify change)\nMarker: PUBLIC BETA",
+    "checked_at": "2026-12-14T10:30:24.901Z"
   },
   "youtube-video:2x9qFt9j9TE": {
     "url": "https://www.youtube.com/watch?v=2x9qFt9j9TE",

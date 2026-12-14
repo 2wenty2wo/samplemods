@@ -216,19 +216,28 @@
     "database_id": 1447460297,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-12T15:50:22Z",
-    "last_commit_at": "2026-12-12T14:46:09Z",
-    "contributors": 3,
-    "open_issues": 1,
+    "pushed_at": "2026-12-14T07:52:49Z",
+    "last_commit_at": "2026-12-14T07:31:17Z",
+    "contributors": 4,
+    "open_issues": 0,
     "license": "GPL-3.0",
     "description": "FM-STEP is a synth and sampler groovebox that runs on the MPC Sample from the SD card: eight synth tracks on instruments modelled on classic hardware, eight sample tracks, a step sequencer with a piano roll and song mode, live performance effects, and one shared room every track plays in. Nothing is flashed; the stock MPC is one exit away.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.16.5",
-      "published_at": "2026-12-12T14:46:39Z"
+      "tag": "v0.18.4",
+      "published_at": "2026-12-14T07:52:49Z"
     },
     "releases": [
+      {
+        "tag": "v0.18.4",
+        "name": "FM-STEP 0.18.4",
+        "prerelease": false,
+        "published_at": "2026-12-14T07:52:49Z",
+        "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.18.4",
+        "body": "# FM-STEP 0.18.4\n\nTracks 1–8 can now play any engine, in three families picked with SHIFT + K1 on the INSTRUMENT page: **PLAITS** (Mutable Instruments' 24 models), **REDUX** (twenty instruments rebuilt from their originals' manuals, each with its own picture) and **OGFM** (FM-STEP's own synths, to come). Twelve instruments are new since 0.16.5, from the Juno-60 to the Super 6, alongside four drum machines. A pad's level can be automated, TRIM has a playhead, and the track colours stand apart. It has been played on the MPC Sample along the way.\n\nInstall: USB LINK → UPDATE with the zip, or copy it to the card (firmware 1.3.0.12). The boot menu is HS Boot by Henry Skillz, the same as in 0.16.5.\n\nFiles: `fm-step-0.18.4-experimental-mpc-sample-1.3.zip` and its `.sha256` (c308856c7fdca459d5365a1ef5f37560c76d040a3aa73a70da3bc2cd09154def).\n\n## Coming from 0.16.x\n- Your projects, pads, kits, sounds and MIXTAPE takes are all still there and play as before. The eight instruments keep their engine numbers, so saved tracks open on the same synth.\n- DRUM is now called **SM23** (the same instrument).\n- On CHOP › TRIM, DATA no longer nudges IN / OUT: it moves a playhead the pad plays from. K1 / K3 move IN / OUT, PUSH switches DATA to zoom, SHIFT + PUSH shows the whole sound (TRIM's FOLLOW is gone).\n- The 16 track colours have changed.\n\n## What's new, in short\n- **Engine families** (PLAITS · REDUX · OGFM) on SHIFT + K1; K1 runs through the family's engines, so all 24 Plaits models are reachable.\n- **Twelve new REDUX instruments:** JUNE (Juno-60, with its stereo chorus), SB37 (Subsequent 37), OPX8 (the MODX's FM-X: 8 operators), MFRK (MiniFreak), BS2 (Bass Station II, Classic and Acid filters), NYMF (Nymphes), REV2 (Prophet Rev2), SUP6 (Super 6), and the drum machines IMPAC (DrumBrute Impact), X999 (XBase 999), HEXD (HexDrums) and FARM (Drum Farm).\n- **Every instrument draws its own picture** on the VOICE page, moving gently while the track plays.\n- **SEQ RECORD puts each hit where it was played.**\n- **Pad LEVEL automation:** ride CHOP › TUNE K3 under SEQ RECORD.\n- **SAMPLE IN's pad** is purple while it waits and red only while it records.\n- **TRIM's playhead**, and **track colours** placed so neighbouring pads contrast.\n- **Credits:** `CREDITS.txt` names every instrument studied.\n\nThe full notes for each version are below.\n\n### 0.18.4 — Track colours that stand apart (14 Dec 2026)\n\n- The 16 track colours ran round the colour wheel in order, and tracks 9-16 were lighter copies\n  of 1-8, so pads next to each other looked alike. Now there are 16 different hues, placed so each\n  pad differs strongly from the ones beside, above and below it (at least a third of the way round\n  the wheel). Bottom row, tracks 1-4: orange, white, purple, lime; 5-8: blue, red, green, magenta;\n  9-12: yellow, sky, pink, mint; top row, 13-16: violet, amber, cyan, peach. The screen's track\n  colours and the sample banks A-H follow.\n\n### 0.18.3 — TRIM: DATA moves a playhead, not IN / OUT (14 Dec 2026)\n\n- On CHOP › TRIM the encoder used to nudge the IN or OUT you touched last, which made it easy to\n  undo a careful trim. Now **DATA moves a playhead** (a white line with ▶ and its time; SHIFT +\n  DATA: a sample at a time), the view scrolling to keep it in sight, and **the pad plays from the\n  playhead**: check any spot without touching IN or OUT. K1 and K3 still move IN and OUT, K2 zooms.\n- **PUSH** switches DATA to zooming the whole wave around the playhead (a ZOOM chip shows it);\n  PUSH again goes back. **SHIFT + PUSH** shows the whole sound (TRIM's FOLLOW is gone; the playhead\n  covers it). The CUT editor (RTS on a pad) is unchanged.\n\n### 0.18.2 — SAMPLE IN: purple while waiting, red while recording (14 Dec 2026)\n\n- The pad you sample onto was red whether it was only picked, armed and waiting for the first hit\n  or the bar, or really recording, so a waiting pad looked like a recording one. Now it's dim\n  purple when picked, bright purple when armed and waiting, and red only while the take records.\n  It changes the moment the take starts.\n\n### 0.18.1 — Every instrument's VOICE picture is its own (13 Dec 2026)\n\n- Twelve VOICE pictures were the same filter curve and the five drum machines the same decaying\n  wave. Each now draws what makes it that instrument: 99OB's two oscillators layered, THUD's fat\n  glowing wave, FBOX's three VCOs, MOD26's patch and S&H staircase, WAVY's wavetable waterfall,\n  JUNE's slider bank and chorus, SB37's signal flow with the feedback loop, OPX8's operators as\n  spectral bars, MFRK's oscillator-type icons and Cycling Envelope loop, BS2's acid scope, NYMF's\n  smoke, REV2's shape strip, SUP6's SUPER fan; SM23 a living cell, IMPAC its pad grid, X999 the\n  kick with its attack gate (a 909 step strip for the rest), HEXD a honeycomb, FARM its field.\n- They react to the knobs and move gently while the track plays (the mixer's level drives them),\n  and sit still when it's quiet. NERD and FM keep theirs. Each draws in about the time the old\n  one did.\n\n### 0.18.0 — Five more synths for REDUX: MFRK, BS2, NYMF, REV2, SUP6 (13 Dec 2026)\n\n- **MFRK**, after the Arturia MiniFreak (engine 39): two digital oscillators, each with 10 types\n  (BasicWaves, SuperWave, Harmo, KarplusStr, Waveshaper, Two Op FM, Formant, Chords, Noise,\n  Wavetable; Osc 2 also FM/RM, Multi Filter and Destroy), the 12 dB LP/BP/HP filter that sings,\n  and the Cycling Envelope (ENV, RUN, LOOP) into pitch, timbre, wave, cutoff and the VCA.\n- **BS2**, after the Novation Bass Station II (40): two oscillators and a locked sub, ring mod,\n  sync, the Classic filter (12/24 dB LP/BP/HP) and the Acid diode ladder, overdrive before the\n  filter and distortion after it, the Mod Env, glide.\n- **NYMF**, after the Dreadbox Nymphes (41): one oscillator with wave sweep, PW, sub and noise,\n  the 4-pole low-pass that self-oscillates in tune, the high-pass, the filter EG, LFO 1 with\n  delay, fade and one-shot. POLY and UNISON are the track's VOICES and UNISON.\n- **REV2**, after the Sequential Prophet Rev2 (42): two DCOs with shape and shape mod, sub, sync,\n  noise, slop, the Curtis filter in 2 or 4 poles, the filter and aux envelopes, glide.\n- **SUP6**, after the UDO Super 6 (43): two DDS oscillators with SUPER, cross mod and sync,\n  X-FADE, the 4-pole low-pass with its high-pass, ENV 1 with LOOP, LFO 1 to PWM / SUPER. FM-STEP's\n  voices are mono, so its binaural stereo isn't here.\n- REDUX now holds 20 instruments. Arpeggiators, sequencers, effects and mod matrices stay out;\n  where the manuals give no values, the ranges are ours. All sit within about 1.5x of 99OB on the\n  CPU (SUP6 with SUPER, an ALT wave and cross mod together: about 1.8x).\n\n### 0.17.2 — A pad's LEVEL can be automated (13 Dec 2026)\n\n- **CHOP › TUNE K3 (LEVEL) records under SEQ RECORD.** With SEQ RECORD on and the pattern\n  playing, turning a pad's LEVEL records the ride on each step it passes, like any other knob.\n  Play it back and the pad's volume follows: fades, swells, drops on one hit.\n- It's that pad's level only: other pads on the track keep theirs, and the pad's own LEVEL\n  stays where it was (the ride is the automation on top). A ride takes one of a step's four\n  locks; it shows as PAD LEVEL with the pad and level (A05 72). While you record, the knob shows\n  LEVEL ● and the ride's value.\n- The level glides between steps (about 2 ms), so a recorded ride doesn't click.\n- One pad per step per track: riding a second pad's LEVEL on the same step replaces the first.\n\n### 0.17.1 — DRUM is now SM23 (13 Dec 2026)\n\n- The Pulsar-23 instrument is renamed **SM23**, after the Soma Pulsar-23 its manual comes from,\n  in the same spirit as the other REDUX names. Its tracks, chips and pages show SM23. It's the\n  same engine (28), so projects and saved sounds that use it open as before.\n\n### 0.17.0 — Six more for REDUX: SB37, IMPAC, X999, HEXD, FARM, OPX8 (13 Dec 2026)\n\n- **SB37**, after the Moog Subsequent 37 (engine 33): two oscillators with a continuous wave,\n  a square sub, pink noise, a mixer that overdrives the filter past 5, a ladder with 6/12/18/24 dB\n  slopes that sings past RESONANCE 7, FEEDBACK, MultiDrive, its own filter EG, three glide types.\n- Four drum machines, each working like DRUM (the sound is the piece, the note tunes it, every hit\n  runs to its end):\n  - **IMPAC**, the Arturia DrumBrute Impact (34): kick, two snares, two toms, cymbal, cowbell, two\n    hats and the FM drum, each with its COLOR and an ACCENT; the distortion per hit.\n  - **X999**, the Jomox XBase 999 (35): its bass drum in detail (the attack gate of 0.5-4.5 ms,\n    harmonics, EQ 1-7, compress, LIN / SEM tuning), snare, toms; synthesised stand-ins for its\n    sample voices (hats, clap, rim, crash, ride, with their 909 / 808 / CR7 / JMX choices).\n  - **HEXD**, the Erica Synths x Hexinverter HexDrums (36): BD9 and 808-style kicks, the Mutant\n    Machine, snare, clap, rim, hats; the crash and ride are synthesised (the real one plays samples).\n  - **FARM**, Drum Farm (37): all sixteen of its models, with an FX layer (distort, fold, crush,\n    ring, dive, compress, DJ EQ).\n- **OPX8**, the FM-X engine of the Yamaha MODX (38): eight operators, 32 of its 88 algorithms\n  (the manual doesn't draw them: the set is ours), spectral forms ALL / ODD / RES, feedback, a\n  shared modulator envelope and a filter. Its sample engine (AWM2) isn't here.\n- REDUX now holds 15 instruments; the INSTRUMENT picture pages through them ten at a time.\n- Where a manual gives no circuit values (most don't), the ranges are ours. All are lighter on the\n  CPU than 99OB except SB37 (the same) and OPX8 (about twice FM).\n- Each new instrument lives in its own files (`dsp/inst_*.h`, `inst_*.go`); a test loads every\n  factory sound of every instrument and draws its pages.\n\n### 0.16.8 — JUNE: the Juno-60 joins REDUX (13 Dec 2026)\n\n- **JUNE**, written from the Roland Juno-60's owner's manual (engine 32, in REDUX; SHIFT + K1 on\n  INSTRUMENT, then K1 to the end). A DCO with the PULSE and SAW buttons, SUB (a square an octave\n  down) and NOISE; PWM by LFO, hand or ENV; the HPF's four positions; a 24 dB VCF up to\n  self-oscillation, with ENV (NORMAL or INVERT), LFO and KYBD; one LFO for the track, a triangle,\n  0.3-20 Hz, faded in by DELAY after a detached key; VCA ENV or GATE; and the **chorus I / II**,\n  in stereo, after the track's EQ.\n- **One envelope, as on the Juno:** the AMP page shapes the filter and the volume together.\n- Sliders read 0-10 like the panel. The nine factory sounds are the Juno's own patches from\n  its manual's charts: STRINGS, BRASS, ORGAN, BASS, MELLOW PIANO, PWM CHORUS, FUNK, SPACE HARP\n  and SYNTH DRUM (the filter alone, ringing).\n- The DCO doesn't drift and has no portamento, as the manual says. It gives no filter slope,\n  corner frequencies or chorus figures; the ladder, the HPF corners and the chorus's rates\n  (I 0.5 Hz, II 0.83 Hz) are our choices.\n- The INSTRUMENT picture shows up to ten chips at once (five a row), so all of REDUX fits.\n- About as heavy as 99OB on the CPU.\n\n### 0.16.7 — Three engine families: PLAITS, REDUX, OGFM (13 Dec 2026)",
+        "truncated": true
+      },
       {
         "tag": "v0.16.5",
         "name": "FM-STEP 0.16.5",
@@ -246,15 +255,6 @@
         "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.15.3",
         "body": "# FM-STEP 0.15.3\n\nA new line of FM-STEP: all eight instruments are redone, after real hardware. The MPC's four cores share the work, the analog stages are oversampled, and every track can play in one shared room. It has been played on the MPC Sample all along the way.\n\nInstall: USB LINK → UPDATE with the zip, or copy it to the card (firmware 1.3.0.12). The boot menu is HS Boot by Henry Skillz, the same as in 0.13.7.\n\nFiles: `fm-step-0.15.3-experimental-mpc-sample-1.3.zip` and its `.sha256` (7e49add15e27fc194ff2dd468049964072bc5a897e487807a94af3a6f12ecda3).\n\n## Coming from 0.13.x\n- Your projects, pads, kits and MIXTAPE takes are still there.\n- Tracks 1–8 now play the new instruments, and the old instrument sounds aren't converted, so a project's synth tracks will sound different. Pick new sounds on INSTRUMENT. Sample tracks play as before.\n\n## What's new, in short\n- **Eight new instruments:** THUD (after the Minitaur), MOD26 (ARP 2600), DRUM (Pulsar-23), FBOX (Fusebox), NERD (Nord Electro organs), 99OB (OB-X8), FM (DX7: 6 operators, 32 algorithms) and WAVY (3rd Wave).\n- **More voices:** up to 12 per track, with UNISON and SPREAD.\n- **The MPC's cores:** the voices render across three of the four cores, and USB LINK /sys shows what the processor is doing.\n- **Oversampling:** filters and drives run at 4×, without the high-end hiss and crackle. A governor steps down to 2× or 1× under load.\n- **One room:** each instrument track has a SPEAKER (DIRECT, COMBO 1X12, CAB 4X10, RADIO, ROTARY SLOW/FAST) and a place in one shared ROOM (RACK › GLOBAL › ROOM; MIXER SHIFT + K2/K3).\n- **MIXTAPE:** a take loaded onto a pad plays back at the level it was recorded.\n- **Power off:** SHIFT + STOP, then PLAY.\n\nThe full notes for each version are below.\n\n### 0.15.3 — MIXTAPE takes play back at the level they were recorded; GLOBAL ROOM has each track's SPEAKER (10 Dec 2026)\n\n- **A MIXTAPE take on a pad sounds as it was recorded.** A take is the mix after MASTER LEVEL and\n  the take's LEVEL; a pad plays at half and goes through MASTER LEVEL again. On 0.15.2 a take came\n  back about 4 dB quieter with MASTER LEVEL at +6 dB and the take's LEVEL at -2 dB, and about\n  14 dB quieter with both where they start. A take loaded onto a pad (or cut from one) now carries\n  a make-up gain for the MASTER LEVEL and take LEVEL of the moment; with the pad's and the track's\n  LEVEL where they start, it plays back at the recorded level. Offline, take -> pad -> take: the\n  same level, and the same within 0.01 dB from 200 Hz up.\n- **The fader's low pass is out of the mix when fully open.** At 20 kHz it lifted 16-20 kHz by\n  about 1.5 dB, once per pass, so a take played back through it got the lift twice. Now it fades\n  out (~10 ms) when open and back in when turned; below 8 kHz the mix is the same as 0.15.2.\n- **GLOBAL › ROOM: K2 is the selected track's SPEAKER, SHIFT + K2 where it stands.** They were\n  only on the MIXER (SHIFT + K3, SHIFT + K2), so the ROOM row's K2 looked dead.\n\n### 0.15.2 — IN THE ROOM and SPEAKER turn straight away; sample tracks start out of the room (10 Dec 2026)\n\n- **SHIFT + K2 and SHIFT + K3 on the MIXER turn straight away.** IN THE ROOM and SPEAKER move from\n  where they are, as far as the knob turns (0.15.1 used the pick-up, so the knob did nothing until\n  it passed the stored value: SPEAKER needed the knob all the way left first).\n- **CLOSE is out of the room.** IN THE ROOM at 0 sends nothing to the room (\"OUT OF THE ROOM\"),\n  and sample tracks start there, in new projects and in projects saved before. A take of the mix\n  already has its room in it; on 0.15.1 a sample track played it back 35% into the room, darker\n  and through the room a second time, so it sounded different from what was recorded.\n\n### 0.15.1 — One room: a SPEAKER per instrument track and one shared room for every track (10 Dec 2026)\n\n- **One room.** Every track now stands in one shared room (RACK › GLOBAL › **ROOM**: SIZE and\n  AMOUNT, saved with the project, OFF in a new one): early reflections off the walls into a short,\n  dark tail, all tracks in the same space, so they bleed into each other's air like a band in a\n  room. On the MIXER, **SHIFT + K2 IN THE ROOM** sets where a track stands: close is as before,\n  far is quieter, darker (down to 4 kHz) and more of the room.\n- **SPEAKER per instrument track (MIXER, SHIFT + K3)**: DIRECT (as before), COMBO 1X12 (open\n  back), CAB 4X10 (closed, deep), RADIO (small and nasal), ROTARY SLOW and ROTARY FAST (horn and\n  drum at their own speeds, the horn's doppler and beam, spinning up and down over a second or\n  two).\n- With ROOM off and every speaker on DIRECT the engine renders sample for sample as 0.15.0.\n  Offline, the room and six speakers cost a few percent of a block.\n\n### 0.15.0 — The instruments' analog stages 4x oversampled, with a governor that keeps it safe (10 Dec 2026)\n\n- **The analog stages at 4x.** The filters and the drives and output stages around them in\n  99OB, THUD, FBOX, MOD26 and WAVY, and NERD's tube drive, now run at 4x the rate (192 kHz)\n  and come back down through an 8-pole filter at 19 kHz. Pushed hard (high RESONANCE, drive,\n  high notes), the old 1x stages folded their top harmonics back down as tones that aren't in\n  the note: measured offline, the energy off the note's harmonics fell from about level with\n  the note to 6–9 dB under it (JUMP BRASS, 2600 LEAD, PPG SWEEP). At their factory settings\n  the sounds barely change (within 1 dB).\n- **A governor keeps it safe.** 4x costs about 1.6x the voice work, so the engine runs 4x while\n  a period renders in under 3 ms of its 5, steps to 2x and then 1x above that, and comes back up\n  after two quiet seconds. Between blocks, with the filters keeping their state.\n- DSP STATS `os=mode/rate/down` (down: how often the governor stepped down). The engine's\n  `OS 0` is the old 1x path, sample for sample 0.14.9; USB LINK `/sys?os=0` and `?os=1`\n  switch it until the next start, to compare on the MPC.\n\n### 0.14.9 — More voices: up to 12 per track, UNISON and SPREAD (9 Dec 2026)\n\n- **More voices.** The engine has 32 voices (was 12), and VOICES on INSTRUMENT goes to 12\n  notes per track (was 6). Measured on the MPC with 0.14.8, the cores take about three quarters\n  of the voice work, and the slowest blocks with several voices went from 3.1–3.5 ms to about\n  2 ms of the 5 ms.\n- **UNISON (INSTRUMENT, SHIFT + K3)**: each note on 1 to 4 voices, detuned evenly around it;\n  **SPREAD (SHIFT + K2)** sets how far, up to ±30 cents for the outer ones. The level stays the\n  same (each voice plays at 1/√n), the voices share one note-off, and VOICES still counts notes\n  (so 4 notes at UNISON 4 take 16 voices). Every sound starts at UNISON 1, which renders sample\n  for sample as 0.14.8.\n\n### 0.14.8 — The voices really use the MPC's other cores (9 Dec 2026)\n\n- **The helpers really use cpu2 and cpu3.** On 0.14.7 both helpers stayed on cpu1 next to the\n  audio thread and never took a job (`helped=0/…` all session): the engine's C library counts\n  only the cores a thread may run on, and a helper starts with the audio thread's (cpu1), so it\n  saw one core and skipped pinning itself. The cores are now counted once, before anything is\n  pinned.\n\n### 0.14.7 — The voices spread over the MPC's cores (9 Dec 2026)\n\n- **The voices over the cores.** The MPC Sample has four Cortex-A55s, and until now one thread\n  rendered every voice on one of them (12 voices: 4–5 ms of the 5 ms period). Each 12-frame\n  block's voices are now cut into one job per track, and the audio thread (cpu1) and two\n  helpers (cpu2, cpu3) take them; cpu0 keeps the interrupts and the screen. Every voice has its\n  own random stream for its drift, so the sound is the same sample for sample whichever core\n  plays it (checked offline: PAR on and off render identical files). The groundwork for more\n  voices, oversampled filters and drives, and the room.\n- DSP STATS: `render_avg_us`, `par`, `helpers`, `helped` (jobs the helpers took / all jobs).\n  USB LINK /sys shows the last ones, and `/sys?par=0` / `?par=1` switches the cores off and on\n  until the next start, to compare.\n\n### 0.14.6 — USB LINK shows the processor; MIXER: ERASE + pad resets a track's effects (9 Dec 2026)\n\n- USB LINK **/sys**: what the MPC's processor is doing, read only, as plain text. The cores and\n  their clocks (governor, range), each core's load and each thread's share over a second (as\n  /proc/stat and top -H: its core, policy, priority and the cores it may use), where the\n  interrupts land, memory, and /proc/cpuinfo. `?ms=` sets the window. For planning work across\n  the cores.\n- **MIXER: ERASE + pad resets that track's effects.** Its EQ goes flat and, on a sample\n  track, the TRACK effects go back to the start: FILTER open, MOD, DELAY and REVERB off.\n  Level, pan, sends and the pads' own effects stay; SHIFT + − undoes it. While ERASE is held\n  the mixer's bottom line says so. (Pads' effects: SHIFT + KNOB FX, as before.)\n\n### 0.14.5 — FM (after the DX7) and WAVY (after the 3rd Wave) (8 Dec 2026)\n\n- **FM**, the seventh (FM SYNTH redone), after the Yamaha DX7: six operators and the DX7's 32\n  algorithms (VOICE draws the one picked, carriers filled), FEEDBACK 0–7 (on the operator each\n  algorithm has it; 4 and 6 loop through two operators, as on the DX), VEL > BRIGHT, RATE\n  SCALING. Each operator: RATIO resting on the DX's coarse ratios (0.50, 1 … 31), LEVEL 0–99,\n  DECAY (up: held), DETUNE −7 … +7. Instruments can have six layers now (keys x40–x53).\n  Sounds: E.PIANO 1, TUB BELLS, FM BASS, DX BRASS, MARIMBA.\n- **WAVY**, the eighth (WAVETABLE redone), after the Groove Synthesis 3rd Wave: three wavetable\n  oscillators layered, each its own TABLE (ANALOG, RESO, VOCAL, ORGAN, GLASS, SYNC, PWM,\n  DIGITAL: 64 waves each, gliding), WAVE, LEVEL and PITCH. The wave envelope sweeps them\n  (SWEEP, LOOP, PING-PONG, STEPS: PPG-style wave stepping), and SPREAD sets each oscillator's\n  envelope a little slower and later than the one before, so the layers drift apart. MOD:\n  linear FM (OSC 2 into 1, 3 into 2), DETUNE, SATURATION into the filter, SYNC (band-limited).\n  Filter LP 24 (rings at the top), LP 12, BP, HP with its own ADSR. Sounds: LUSH LAYERS,\n  PPG SWEEP, VOX STEPS, DIGI BELLS, SYNC BASS, PWM STRINGS.\n- Every track 1–8 now shows its instrument's own name.\n\n### 0.14.4 — NERD (Nord Electro organs) and 99OB (after the OB-X8) (8 Dec 2026)",
         "truncated": true
-      },
-      {
-        "tag": "v0.13.7",
-        "name": "FM-STEP 0.13.7",
-        "prerelease": false,
-        "published_at": "2026-12-08T06:53:42Z",
-        "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.13.7",
-        "body": "# FM-STEP 0.13.7\r\n\r\nOne release for everything since 0.12.9. Install: USB LINK → UPDATE with the zip, or copy it to the card.\r\n\r\nFiles: `fm-step-0.13.7-experimental-mpc-sample-1.3.zip` and its `.sha256` (18d67c98ac1a0d686d9cb7dec1c015b6014b2a28622be108e0a7cdb5c4ff9c27).\r\n\r\n### 0.13.7 — 2026-12-07\r\n\r\n- SEQ RECORD double hits fixed (engine). A hit just before a step is played live and\r\n  the step is told not to play it again; that only covered the last note per track, so\r\n  with two pads (or a fast re-hit) the others played twice ~30 ms apart, re-triggering\r\n  the pad under itself. Every note played live onto a step is now covered.\r\n- Overdubbing a pad that is already on the step: a hit that lands just after the step\r\n  played it (within 90 ms) no longer re-triggers it; the step keeps the hit's velocity.\r\n\r\n### 0.13.6 — 2026-12-07\r\n\r\n- ENV's left edge: zooming on ATTACK holds the very start of the sound on the left edge\r\n  (it used to creep a few ms in and cut the onset off). The start of the sound is marked\r\n  with a line; when the view doesn't reach an end of the sound, that edge fades with an\r\n  arrow (more sound that way). Close up, the samples are cut exactly at the frame instead\r\n  of being drawn past it.\r\n\r\n### 0.13.5 — 2026-12-07\r\n\r\n- ENV draws the sound itself: from the pad's audio in memory (the same copy TRIM\r\n  uses), signed, with the body of the sound (RMS) brighter inside the peaks. Zoomed\r\n  in you see the real cycles of the wave instead of a mirrored block; closer still,\r\n  the samples as a line. Each envelope stage keeps its colour; the unshaped wave\r\n  stays faint behind.\r\n\r\n### 0.13.4 — 2026-12-07\r\n\r\n- DATA no longer scrolls from pad to pad in the sampler (CHOP pages and the PAD MAP):\r\n  pads pick the pad, so DATA is free for menus and control.\r\n- ENV zoom is by hand: DATA zooms in / out on the point of the knob turned last\r\n  (ATTACK, DECAY or RELEASE), which stays where it is on the screen; SHIFT + DATA moves\r\n  the view; PUSH shows the whole sound. The knobs no longer zoom by themselves, and the\r\n  glide is quick (about 80 ms). If a knob moves its point out of a zoomed view, the view\r\n  slides to keep it in sight.\r\n\r\n### 0.13.3 — 2026-12-07\r\n\r\n- ENV zoom is smooth: each pad keeps fine peaks, so the zoomed wave never shows as\r\n  stretched blocks while it moves; when the view is closer than those, the samples\r\n  are read and faded in at the same level (before, a quiet tail was scaled up).\r\n- The view holds still while you turn a knob: it frames the shaped point once and\r\n  only re-frames when the point nears an edge, gliding in zoom and position together.\r\n- The wave is drawn as smooth filled shapes with soft edges instead of a line per pixel.\r\n\r\n### 0.13.2 — 2026-12-07\r\n\r\n- MIDI IN: on the MPC the port-name query comes back empty, so FM-STEP now names\r\n  each port from /proc/asound/cards and reliably skips the MPC's own control surface.\r\n- MIDI IN: the first note from each port is written to the log (MIDI_IN_FIRST), so a\r\n  log check shows whether a controller (or the Midi Fighter via the bridge page) is arriving.\r\n\r\n### 0.13.1 — the freeze fixed; STEPS shows each chop's own steps; CHOP:ENV zooms; the playhead follows the sound (7 Dec 2026)\r\n- **The crash in today's jam is fixed.** The log showed FM-STEP's screen loop stuck for 1.6 s writing one line to app.log: that file is on the SD card, and a MIXTAPE take had just started writing to the card. The supervisor took the silence for a crash and restarted FM-STEP. The log now never holds the app up: lines go to a queue with a writer of its own, and if the card falls far behind a few lines are dropped and counted (LOG_DROPPED) rather than the app waiting. A project's sample pads are saved the same way now (they were written on the screen's loop).\r\n- **STEPS on a sample track shows which chop is where.**\r\n  - The step strip: a **solid dot** is a step with the chop you're placing; an **empty ring** is a step where only other chops play; a number shows how many chops play on a step.\r\n  - Under it, instead of the help card, a **lane for each chop** in the bar: \"PLACING A02\", then A01, A03… each with its own steps lit, so you can see the whole pattern pad by pad.\r\n  - The pads: steps with the chop you're placing light in the track's colour; steps with only other chops glow **dim white**.\r\n- **CHOP:ENV zooms onto what you're shaping.** Turning ATTACK or DECAY zooms the wave onto the start of the sound (down to single cycles, read from the file itself); RELEASE zooms onto the tail. Two seconds after you let go it eases back to the whole sound. The ends of the view show the time (0:00 · 84 MS).\r\n- **The playhead follows the real sound.** It was worked out from a clock, which drifted in LOOP and 1SHOT LOOP (a loop comes round to just after the start, to cross-fade its seam) and with pads played as notes, so it ran past the end. The engine now reports where the shown pad is playing (PPOS), about 60 times a second, and the screen draws that: loops wrap where the sound wraps, release tails and sequencer hits show too.\r\n- The engine (fmstep-dsp) changed, so this update replaces it too.\r\n\r\n### 0.13.0 — MIDI IN: play FM-STEP from a keyboard or pad controller, and MIDI LEARN (4 Dec 2026)\r\n- **MIDI IN.** Anything that sends MIDI plays the track you're on, instead of the pads:\r\n  - through the MPC's **MIDI IN jack** (3.5 mm TRS type A: a TRS-to-DIN adapter takes any keyboard with a 5-pin MIDI out, or a USB-MIDI host box for USB-only controllers), or\r\n  - over the **USB-C cable from a computer or iPad** (the MPC shows up there as a MIDI device), so a controller plugged into the computer can be routed to FM-STEP.\r\n  - Ports are found while FM-STEP runs: plug in and play. Log lines MIDI_IN_PORT / MIDI_IN_GONE.\r\n- **Notes**, on any channel: an instrument track plays the notes themselves (a keyboard plays real pitches); a sample track plays its pads, **C1 (note 36) = pad 1** of the bank shown, upward across the banks, as on an MPC. Recording, the hits display and the note STEPS uses next all work as from the pads.\r\n- **MIDI LEARN** (GLOBAL › **MIDI IN**, PUSH): move a knob, fader or button on the controller, then turn **K1, K2 or K3**, or press **PLAY, STOP, REC or SAMPLE RECORD**, and they're linked; move the next one, or PUSH to finish. A learned knob is a second hand on that knob of whatever page is up (with the same pick-up). Links are kept (midi.json); SHIFT + PUSH forgets them all. The row shows what's plugged in and how many links.\r\n- **tools/fmstep-midi-bridge.html**: for USB controllers (a Midi Fighter, keyboards, pads). The MPC's USB-C port connects to a computer and can't power or host a controller, so plug the controller into the computer and open this page in Chrome or Edge. It sends the controller to FM-STEP over the same cable.\r\n- The GLOBAL rows are a little slimmer to fit the new row.\r\n- The log now records whether the USB-C port could act as a USB host (IO_USB_ROLE), to see if a USB keyboard could one day plug straight in.\r\n\r\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -610,10 +610,10 @@
     "database_id": 1490473780,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:06:33Z",
+    "pushed_at": "2026-12-14T05:31:11Z",
     "last_commit_at": "2026-12-13T04:06:28Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Bit and sample-rate crusher with a stutter and a six-step sequencer.",
     "default_branch": "main",
@@ -684,10 +684,10 @@
     "database_id": 1491427838,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:06:45Z",
+    "pushed_at": "2026-12-14T04:27:42Z",
     "last_commit_at": "2026-12-13T04:06:40Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Glitch and mangling effect with six modes, a crusher, a pitch shifter and a step sequencer.",
     "default_branch": "main",
@@ -879,10 +879,10 @@
     "database_id": 1490469319,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:07:23Z",
+    "pushed_at": "2026-12-14T05:31:16Z",
     "last_commit_at": "2026-12-13T04:07:19Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Stereo pad reverb with a pitch shifter inside each side of the tank.",
     "default_branch": "main",
@@ -953,8 +953,8 @@
     "database_id": 1484982387,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-10T16:44:11Z",
-    "last_commit_at": "2026-12-10T16:44:07Z",
+    "pushed_at": "2026-12-14T02:45:24Z",
+    "last_commit_at": "2026-12-14T02:45:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -962,10 +962,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.2",
-      "published_at": "2026-12-07T15:06:10Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-14T02:45:26Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "DownBad 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-14T02:45:26Z",
+        "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.2.1",
+        "body": "0.2.0: Soup Step Rate (new parameter 60, MIDI page, Q-Link bank 2) sets how fast Soup's synthetic half steps its spectrum. Auto (the default) keeps the old behaviour, so saved projects sound the same. 0.2.1: Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. 0.2.0 was tested on an MPC Key 61 (2026-12-10); 0.2.1 is built and checked on a computer only.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.2",
         "name": "DownBad 0.1.2",
@@ -988,10 +997,10 @@
     "inspections": {
       "downbad": {
         "latest": {
-          "fingerprint": "sha256:59336d11295f0c948913c9cb8dd6421f302b08050264735764c015f00cf13463",
+          "fingerprint": "sha256:366810240263edc5aa17bd43ddfc61674a46588284ab44792dc21fa523f67400",
           "controls": {
             "name": "DownBad",
-            "version": "0.1.2",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1018,19 +1027,37 @@
     "database_id": 1484993054,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-07T15:07:01Z",
-    "last_commit_at": "2026-12-07T15:05:35Z",
+    "pushed_at": "2026-12-14T05:31:19Z",
+    "last_commit_at": "2026-12-14T02:45:26Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Dual analog-style filter bank for Akai MPC standalone, with a sidechain send companion. VST2, MPC OS 3.10.1+.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "dualbank-2-v0.3.2",
-      "published_at": "2026-12-07T15:07:04Z"
+      "tag": "dualbank-sc-send-v0.1.3",
+      "published_at": "2026-12-14T02:45:37Z"
     },
     "releases": [
+      {
+        "tag": "dualbank-sc-send-v0.1.3",
+        "name": "DualBank SC Send 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T02:45:37Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-sc-send-v0.1.3",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Not yet tested on an MPC.",
+        "truncated": false
+      },
+      {
+        "tag": "dualbank-2-v0.3.3",
+        "name": "DualBank 2 0.3.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T02:45:35Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.3",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Not yet tested on an MPC.",
+        "truncated": false
+      },
       {
         "tag": "dualbank-2-v0.3.2",
         "name": "DualBank 2 0.3.2",
@@ -1409,10 +1436,10 @@
     "database_id": 1488753461,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:08:32Z",
+    "pushed_at": "2026-12-14T05:30:58Z",
     "last_commit_at": "2026-12-13T04:08:28Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Dual harmonic generator: an even (2nd) and an odd (3rd) harmonic circuit blended under the dry signal, with a circuit-bent page.",
     "default_branch": "main",
@@ -1578,10 +1605,10 @@
     "database_id": 1491387988,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:05:32Z",
+    "pushed_at": "2026-12-14T05:30:46Z",
     "last_commit_at": "2026-12-13T04:05:28Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Level-independent transient shaper that punches up or softens the attack and sustain of drums.",
     "default_branch": "main",
@@ -1643,10 +1670,10 @@
     "database_id": 1491595930,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:09:05Z",
+    "pushed_at": "2026-12-14T05:31:04Z",
     "last_commit_at": "2026-12-13T04:09:01Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Telephone line effect and feedback synth: line filters, phase jitter, frequency shift, distortion, noise, pulses and bends.",
     "default_branch": "main",
@@ -1773,10 +1800,10 @@
     "database_id": 1491414549,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-12T16:35:20Z",
+    "pushed_at": "2026-12-14T05:31:01Z",
     "last_commit_at": "2026-12-12T16:35:17Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Echo that forgets as it plays, with wandering playback heads and a dark twisted side.",
     "default_branch": "main",
@@ -1986,8 +2013,8 @@
     "database_id": 1484953288,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-07T15:07:37Z",
-    "last_commit_at": "2026-12-07T15:05:48Z",
+    "pushed_at": "2026-12-14T02:45:53Z",
+    "last_commit_at": "2026-12-14T02:45:49Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1995,10 +2022,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.2",
-      "published_at": "2026-12-07T15:07:40Z"
+      "tag": "v0.3.3",
+      "published_at": "2026-12-14T02:45:55Z"
     },
     "releases": [
+      {
+        "tag": "v0.3.3",
+        "name": "Murmur FX 0.3.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T02:45:55Z",
+        "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.3",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Not yet tested on an MPC.",
+        "truncated": false
+      },
       {
         "tag": "v0.3.2",
         "name": "Murmur FX 0.3.2",
@@ -2016,24 +2052,15 @@
         "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.1",
         "body": "Murmur FX 0.3.1 for Akai MPC standalone (MPC OS 3.10.1 or later), and for the MPC Sample as Knob FX. Tested on the MPC Key 61.\n\nWhat changed since 0.2.0:\n* The drawn history picture is now a touch strip. A chip over it picks what it plays. Position (the default) reaches back in time, from \"now\" to 10 s ago, and moves the Position knob itself; any other target bends around its knob.\n* The orb is now the cloud pad (Spray across, Density up), framed like the strip.\n* The ribbon and the Steer / Bow switch are gone. Projects that used them still load and play.\n* Programs: Bow Scratch is now Scratch, Ribbon Pitch is now Strip Pitch.\n\nFiles:\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.2.0",
-        "name": "Murmur FX 0.2.0",
-        "prerelease": false,
-        "published_at": "2026-12-05T17:48:54Z",
-        "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.2.0",
-        "body": "Murmur FX 0.2.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "murmurfx": {
         "latest": {
-          "fingerprint": "sha256:7b6f55f6a84d0d61bb176c6270061e08fc19a84b7d448990a0dda246ac9a64e9",
+          "fingerprint": "sha256:3c862233d2834fea90a6bcd2427aaab02c8718b8d0c523ea9c3e27191b38c377",
           "controls": {
             "name": "Murmur FX",
-            "version": "0.3.2",
+            "version": "0.3.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2477,10 +2504,10 @@
     "database_id": 1484952300,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:15:40Z",
+    "pushed_at": "2026-12-14T05:31:23Z",
     "last_commit_at": "2026-12-13T04:15:36Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Four-bank analog-style filter for Akai MPC standalone, with sidechain. VST2, MPC OS 3.10.1+.",
     "default_branch": "main",
@@ -2525,19 +2552,28 @@
     "database_id": 1491586583,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-10T16:49:00Z",
-    "last_commit_at": "2026-12-10T16:48:39Z",
+    "pushed_at": "2026-12-14T04:27:46Z",
+    "last_commit_at": "2026-12-14T02:46:08Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Rack multi-effect: EQ, modulation, delay and reverb running at once in seven configurations, with 90 factory programs, ring mod, resonators and a BENT page.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-10T16:49:04Z"
+      "tag": "v0.2.2",
+      "published_at": "2026-12-14T02:46:16Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.2",
+        "name": "Quad Dreamz 0.2.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T02:46:16Z",
+        "html_url": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.2",
+        "body": "0.2.1: fixes the sound occasionally panning left. The chorus and flange wet is now high-passed at 150 Hz so the bass stays centred; level trims redone. New Init program first in the list and as the start state, so factory programs now start at program 1 and a project that remembers a program by number lands one earlier. 0.2.2: Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. 0.2.0 was tested on an MPC Key 61 (2026-12-10); 0.2.1 and 0.2.2 are built and checked on a computer only.",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "Quad Dreamz 0.2.0",
@@ -2551,10 +2587,10 @@
     "inspections": {
       "quaddreamz": {
         "latest": {
-          "fingerprint": "sha256:395c32f2645cc9b40351ed850eb2df94496518d767c7157643e48d334e590cb9",
+          "fingerprint": "sha256:5422bfe4ddeba47cdd9ccff3f7b2a8736b3b9a60d1424c3ded8374d090cf583f",
           "controls": {
             "name": "Quad Dreamz",
-            "version": "0.2.0",
+            "version": "0.2.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2581,10 +2617,10 @@
     "database_id": 1484986701,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:15:52Z",
+    "pushed_at": "2026-12-14T05:30:51Z",
     "last_commit_at": "2026-12-13T04:15:48Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Pitch-shifting delay and reverb for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
     "default_branch": "main",
@@ -2803,10 +2839,10 @@
     "database_id": 1484951297,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:16:27Z",
+    "pushed_at": "2026-12-14T05:30:56Z",
     "last_commit_at": "2026-12-13T04:16:23Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Op-amp distortion for Akai MPC standalone, modelled stage by stage, with drum-friendly extras. VST2, MPC OS 3.10.1+.",
     "default_branch": "main",
@@ -3164,10 +3200,10 @@
     "database_id": 1488799052,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:11:22Z",
+    "pushed_at": "2026-12-14T05:31:13Z",
     "last_commit_at": "2026-12-13T04:11:18Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Physically modelled spring reverb: eight tanks, dwell and tone, shake to crash the springs, modulation, and a circuit-bent page of spring abuse.",
     "default_branch": "main",
@@ -3229,10 +3265,10 @@
     "database_id": 1491883459,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:11:34Z",
+    "pushed_at": "2026-12-14T05:30:44Z",
     "last_commit_at": "2026-12-13T04:11:30Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "A squash compressor with an opto mode, parallel blend and a sidechain high-pass.",
     "default_branch": "main",
@@ -3294,10 +3330,10 @@
     "database_id": 1490482772,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:11:47Z",
+    "pushed_at": "2026-12-14T05:30:49Z",
     "last_commit_at": "2026-12-13T04:11:43Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Gated germanium fuzz that squeals and oscillates on its own.",
     "default_branch": "main",
@@ -3924,10 +3960,10 @@
     "database_id": 1484949801,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:17:49Z",
+    "pushed_at": "2026-12-14T04:27:44Z",
     "last_commit_at": "2026-12-13T04:17:45Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Two-channel overdrive with treble booster for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
     "default_branch": "main",
@@ -4137,10 +4173,10 @@
     "database_id": 1490500397,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:13:13Z",
+    "pushed_at": "2026-12-14T05:30:54Z",
     "last_commit_at": "2026-12-13T04:13:08Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Tape-style time warp: live tape stop, reverse, time stretch, pitch shift and loops.",
     "default_branch": "main",
@@ -4572,19 +4608,37 @@
     "database_id": 1457053337,
     "stars": 28,
     "forks": 6,
-    "pushed_at": "2026-12-13T21:46:24Z",
-    "last_commit_at": "2026-12-13T21:46:15Z",
-    "contributors": 2,
-    "open_issues": 26,
+    "pushed_at": "2026-12-14T02:52:32Z",
+    "last_commit_at": "2026-12-14T02:52:27Z",
+    "contributors": 3,
+    "open_issues": 27,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.2H",
-      "published_at": "2026-12-13T21:46:40Z"
+      "tag": "v2.2J",
+      "published_at": "2026-12-14T02:52:57Z"
     },
     "releases": [
+      {
+        "tag": "v2.2J",
+        "name": "MPC 600 S v2.2J",
+        "prerelease": false,
+        "published_at": "2026-12-14T02:52:57Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2J",
+        "body": "**WAV export plays like the unit, and all eight Insert FX rows load back.**\n\n- Exported WAVs no longer leave tiny gaps between back-to-back zones. The export now renders in the same small blocks as live playback, so zones end exactly where they do live.\n- A project with all eight Insert FX rows full (for example ASR-10 effects plus KLON, VINYL SIM and 3-BAND EQ) loads back with all eight. Before this fix, the rows after the first few came back blank. Projects saved on earlier versions kept every row in the file, so loading them on 2.2J brings the missing effects back.\n\nUpdate: replace the `autorun` folder on the card. Nothing else changes.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v2.2I",
+        "name": "LA Version 2.2I",
+        "prerelease": false,
+        "published_at": "2026-12-13T23:26:58Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2I",
+        "body": "**16 Levels now works on EXT MIDI out.**\n\n- On a MIDI track, 16 Levels Velocity sends the sound's note at 16 velocities (pad 1 softest, pad 16 hardest).\n- 16 Levels Tune sends that note moved a semitone a pad from the root, so the pads play it chromatically on your external gear.\n- Works live, recorded, with Note Repeat and Erase.\n- With Local Mode off, or a drum track sending MIDI, Tune now moves the pad's own note (it used to send a fixed note 60).\n\nFirmware 1.3 is fine; nothing to change there.\n",
+        "truncated": false
+      },
       {
         "tag": "v2.2H",
         "name": "LA Version 2.2H",
@@ -4592,24 +4646,6 @@
         "published_at": "2026-12-13T21:46:40Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2H",
         "body": "Loading an .xpm kit: after <Yes> to \"Load into Program 01?\" the screen now says \"Loading XPM program / Please wait...\" instead of a stray \"Replace PROJECT01?\" that stayed up through the load. Loading a kit (or any non-sound file) from Sample Select no longer leaves the screen blank while it loads, and goes back to Sample Select when done.",
-        "truncated": false
-      },
-      {
-        "tag": "v2.2G",
-        "name": "MPC 600 S v2.2G",
-        "prerelease": false,
-        "published_at": "2026-12-13T21:10:34Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2G",
-        "body": "Loading an .xpm kit never asks \"Clear all, then load?\" any more, whatever Clear all is set to: it goes straight to which program it loads into, and only that program is replaced.",
-        "truncated": false
-      },
-      {
-        "tag": "v2.2F",
-        "name": "LA Version 2.2F",
-        "prerelease": false,
-        "published_at": "2026-12-13T20:58:14Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2F",
-        "body": "## LA Version 2.2F\n\n- **Loading an .xpm no longer has to clear everything.** An .xpm kit loads like any program: with **Clear all: NO** on the LOAD page it asks which program to load into, and only that program is replaced. If **Clear all** was left on YES, the question \"Clear all, then load?\" had only Yes (clear everything) or No (which cancelled the load). It now has **B2 &lt;No Clear&gt;**, which loads the file with nothing else cleared (a program file then asks which program). **B1** is now **&lt;Cancel&gt;**.\n\n**Install:** unzip MPC-600-S-OS-v2.2F.zip and replace the `autorun` folder on the SD card. Your `MPC600S` folder is not touched.\n",
         "truncated": false
       }
     ],
@@ -4658,6 +4694,93 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "MeowMangler/MPC-Sample-Plugins-1.4": {
+    "full_name": "MeowMangler/MPC-Sample-Plugins-1.4",
+    "database_id": 1491013249,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-14T03:40:24Z",
+    "last_commit_at": "2026-12-14T03:40:22Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Collection of Plugins I am currently working on",
+    "default_branch": "main",
+    "readme_path": null,
+    "latest_release": null,
+    "releases": [],
+    "packages": {
+      "meowmangler-shred-*-copy-paste.zip": {
+        "version": "2.7.0",
+        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/meowmangler-shred-2.7.0-copy-paste.zip",
+        "fingerprint": "162882b9898fc6f5953fd12a0e9be19afc1cc17b"
+      },
+      "dark-lord-*-mpc.zip": {
+        "version": "1.0.0",
+        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/dark-lord-1.0.0-mpc.zip",
+        "fingerprint": "64d8bc2be6678a086130fe1df487b286a8ebb907"
+      },
+      "time-stretch-*-mpc.zip": {
+        "version": "1.6.0",
+        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/time-stretch-1.6.0-mpc.zip",
+        "fingerprint": "ac0857249adab82e8f3d05c4ae1259e6aaca35c2"
+      }
+    },
+    "inspections": {
+      "meowmangler-fx": {
+        "meowmangler-shred-*-copy-paste.zip": {
+          "fingerprint": "162882b9898fc6f5953fd12a0e9be19afc1cc17b",
+          "controls": null,
+          "inspectorVersion": 2
+        },
+        "dark-lord-*-mpc.zip": {
+          "fingerprint": "64d8bc2be6678a086130fe1df487b286a8ebb907",
+          "controls": {
+            "name": "Dark Lord",
+            "version": "1.0.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Voice",
+              "Possession",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Throat",
+              "Horde",
+              "Crypt"
+            ],
+            "changes": []
+          }
+        },
+        "time-stretch-*-mpc.zip": {
+          "fingerprint": "ac0857249adab82e8f3d05c4ae1259e6aaca35c2",
+          "controls": {
+            "name": "Time Stretch",
+            "version": "1.6.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Grain",
+              "Grab Division"
+            ],
+            "shiftKnobs": [
+              "Pitch",
+              "Gate",
+              "LFO"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "OSCILLUNE/ArpeggiGator": {
@@ -6179,8 +6302,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-13T17:51:56Z",
-    "last_commit_at": "2026-12-13T17:51:55Z",
+    "pushed_at": "2026-12-14T06:56:52Z",
+    "last_commit_at": "2026-12-14T06:56:51Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -6595,7 +6718,7 @@
     "database_id": 1290369582,
     "stars": 9,
     "forks": 0,
-    "pushed_at": "2026-12-07T21:51:26Z",
+    "pushed_at": "2026-12-14T02:46:09Z",
     "last_commit_at": "2026-12-07T21:51:26Z",
     "contributors": 3,
     "open_issues": 4,
@@ -7571,8 +7694,8 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 285,
-    "forks": 74,
+    "stars": 286,
+    "forks": 75,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
@@ -8371,7 +8494,7 @@
     "pushed_at": "2026-12-06T21:18:07Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
     "contributors": 1,
-    "open_issues": 20,
+    "open_issues": 21,
     "license": null,
     "description": "MPC SXL Releases",
     "default_branch": "main",
@@ -8402,12 +8525,12 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 309,
+    "stars": 310,
     "forks": 36,
-    "pushed_at": "2026-12-13T19:21:31Z",
-    "last_commit_at": "2026-12-13T19:21:31Z",
+    "pushed_at": "2026-12-14T02:55:16Z",
+    "last_commit_at": "2026-12-14T02:34:40Z",
     "contributors": 4,
-    "open_issues": 25,
+    "open_issues": 26,
     "license": "GPL-3.0",
     "description": "Custom firmware for M-VAVE FM-1",
     "default_branch": "main",
@@ -8650,10 +8773,10 @@
     "database_id": 1453175677,
     "stars": 109,
     "forks": 20,
-    "pushed_at": "2026-12-13T16:24:00Z",
-    "last_commit_at": "2026-12-13T15:59:37Z",
+    "pushed_at": "2026-12-14T04:39:04Z",
+    "last_commit_at": "2026-12-14T01:42:24Z",
     "contributors": 7,
-    "open_issues": 15,
+    "open_issues": 19,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -9199,11 +9322,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 243,
-    "forks": 143,
-    "pushed_at": "2026-12-13T21:17:18Z",
-    "last_commit_at": "2026-12-13T21:17:18Z",
+    "forks": 145,
+    "pushed_at": "2026-12-14T09:23:56Z",
+    "last_commit_at": "2026-12-14T09:23:56Z",
     "contributors": 118,
-    "open_issues": 21,
+    "open_issues": 35,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -9248,8 +9371,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-13T21:45:39Z",
-    "last_commit_at": "2026-12-13T21:45:36Z",
+    "pushed_at": "2026-12-14T10:11:49Z",
+    "last_commit_at": "2026-12-14T10:11:46Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -9360,7 +9483,7 @@
     "database_id": 1459432585,
     "stars": 45,
     "forks": 3,
-    "pushed_at": "2026-12-10T23:42:22Z",
+    "pushed_at": "2026-12-13T23:33:00Z",
     "last_commit_at": "2026-12-10T23:42:18Z",
     "contributors": 2,
     "open_issues": 3,
@@ -9503,8 +9626,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T21:06:59Z",
-    "last_commit_at": "2026-12-13T21:06:57Z",
+    "pushed_at": "2026-12-14T05:50:38Z",
+    "last_commit_at": "2026-12-14T05:50:36Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -9613,7 +9736,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 153,
+    "stars": 154,
     "forks": 11,
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
