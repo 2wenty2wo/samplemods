@@ -13,7 +13,6 @@ audience: [musician]
 price: free
 source: closed # The repository distributes binaries, not source code.
 tags: [knob-fx, effect, guitar, nam, convolution, vocal, pitch, granular, looper]
-note: Before updating Shred, move the old Shred or Non-Binary Shredder folder off the card and copy any custom Content/CabIR/User.wav to the new folder. Time Stretch writes a diagnostic log.
 downloads:
   # instruction.TXT: "Copy-and-paste install for Akai MPC Sample" and "In Knob FX, select Meow Shred."
   - label: Shred — MPC ZIP
