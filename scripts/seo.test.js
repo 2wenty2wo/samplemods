@@ -102,11 +102,15 @@ if (requireBuild || hasFreshBuild) {
 		assert.match(html, /<footer\b.*?href="\/privacy\/"[^>]*>Privacy<\/a>/s);
 	}
 	assert.ok(privacy.includes('href="https://samplemods.com/privacy/"'));
+	assert.match(privacy, /Last updated[^<]*<time datetime="\d{4}-\d{2}-\d{2}"/);
+	assert.match(privacy, /href="\/makers\/"[^>]*>maker profiles/i);
+	assert.match(privacy, /href="[^"]*issues\/new\?template=change-entry\.yml[^"]*"[^>]*>request a correction or removal/i);
+	assert.match(privacy, /repository history/i);
 	assert.match(privacy, /GitHub Pages.*?IP address/s);
 	assert.match(privacy, /Giscus.*?automatically/s);
 	assert.match(privacy, /YouTube.*?before.*?play/s);
 	assert.ok(privacy.includes('/discussions/categories/general"'));
-	assert.match(privacy, /public forum.*?private information/s);
+	assert.match(privacy, /issues and discussions are public.*?private information.*?request a correction or removal/s);
 	assert.doesNotMatch(privacy, /mailto:|giscus-mount|<iframe/);
 	for (const route of ['submit', 'about']) {
 		const html = fs.readFileSync(path.join(root, 'build', route, 'index.html'), 'utf8');

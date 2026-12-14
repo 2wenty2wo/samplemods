@@ -1,11 +1,13 @@
 <script>
 	import { base } from '$app/paths';
-	import { CATALOG_GITHUB_REPO } from '$lib/categories.js';
+	import { CATALOG_GITHUB_REPO, githubChangeEntryIssueUrl } from '$lib/categories.js';
+	import { formatCatalogDate } from '$lib/format-date.js';
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 
-	const description = `What your browser shares when you browse ${SITE_NAME}, watch videos or join a discussion.`;
+	const updated = '2026-12-14';
+	const description = `What ${SITE_NAME} publishes, what your browser shares and how to request a change.`;
 </script>
 
 <SeoHead
@@ -23,22 +25,44 @@
 		<div class="mpc-hero-screen">
 			<p class="mpc-hero-kicker">{SITE_NAME}</p>
 			<h1 class="mpc-hero-title">Privacy</h1>
-			<p class="mpc-hero-lead">{description}</p>
+			<p class="mpc-hero-lead">Last updated: <time datetime={updated}>{formatCatalogDate(updated, { month: 'long' })}</time></p>
 		</div>
 	</div>
 </section>
 
 <div class="wrap info-grid">
 	<article class="info-card mpc-panel">
+		<h2>Privacy at a glance</h2>
+		<p>
+			{SITE_NAME} is an independent community catalog for the Akai MPC Sample. You can browse
+			without an account. We don’t run visitor analytics or show targeted ads. Your browser
+			can still contact other sites to load images and comments, even if you don’t click anything.
+		</p>
+		<p>Looking for your own information? <a href="#requests">Check or change a listing</a>.</p>
+	</article>
+
+	<article class="info-card mpc-panel">
+		<h2>What we publish about makers</h2>
+		<p>
+			We use public project websites, GitHub repositories and community submissions to describe
+			projects and credit their creators. Listings and <a href="{base}/makers/">maker profiles</a>
+			can include names, usernames, profile images, links, screenshots and release notes.
+		</p>
+		<p>
+			Anyone can download the <a href="{base}/catalog.json">catalog data</a>, including maker names.
+			We refresh some details automatically, so a change at the source may also appear here.
+		</p>
+	</article>
+
+	<article class="info-card mpc-panel">
 		<h2>Browsing and searching</h2>
 		<p>
-			You can browse without an account. {SITE_NAME} doesn’t run visitor analytics.
 			<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>
 			hosts the site and logs your IP address for security, even when you’re signed out.
 		</p>
 		<p>
-			Catalog searches run in your browser. Your search appears in the page address after
-			<code>?q=</code>, so it can show up in your browser history and in links you share.
+			Catalog searches run in your browser. Search terms can appear in your history and in
+			links you share. To share a link without your search, clear the search box before copying it.
 		</p>
 	</article>
 
@@ -60,7 +84,7 @@
 		<p>
 			Project pages and the Launchers page load Giscus automatically to show comments from
 			GitHub Discussions. Even if you never post, Giscus can receive the page address,
-			including query parameters such as <code>?ref=example</code>.
+			including details after the question mark, such as <code>?ref=example</code>.
 		</p>
 		<p>
 			If you sign in with GitHub to comment, Giscus saves an encrypted token in your browser’s
@@ -89,12 +113,32 @@
 	</article>
 
 	<article class="info-card mpc-panel">
-		<h2>Questions about privacy</h2>
+		<h2>How long information stays available</h2>
+		<p>
+			Listings and contributions have no automatic expiry date. Removing a listing from the
+			current catalog doesn’t erase earlier versions in the public repository history,
+			GitHub discussions or copies others have saved. External services set their own
+			retention periods for logs and account information.
+		</p>
+	</article>
+
+	<article id="requests" class="info-card mpc-panel">
+		<h2>Check or change a listing</h2>
+		<p>
+			Find your project in the <a href="{base}/">catalog</a> to see what we publish about you.
+			<strong>Our GitHub issues and discussions are public.</strong> Don’t share private information there.
+		</p>
+		<p>
+			For a public listing or image, you can
+			<a href={githubChangeEntryIssueUrl()}>request a correction or removal</a> on GitHub.
+			Include the page link and describe what needs changing without repeating sensitive details.
+		</p>
 		<p>
 			For general questions, use
 			<a href="https://github.com/{CATALOG_GITHUB_REPO}/discussions/categories/general">GitHub Discussions</a>.
-			This is a public forum. Don’t share private information there.
+
 		</p>
+		<p>When our privacy practices change, we’ll update this page and the date at the top.</p>
 	</article>
 </div>
 
