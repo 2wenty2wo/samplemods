@@ -294,6 +294,12 @@ try {
 	const releasePage = 'watch_pages: [https://example.com/page]\n';
 	write('mods/external/mod.yaml', markedEntry + releasePage);
 	assert.equal(validate().status, 0);
+	write('mods/external/mod.yaml', markedEntry.replace('1.2.3 Beta', '1.2.3.04 Fix 6') + releasePage);
+	assert.equal(validate().status, 0);
+	for (const suffix of ['Fix 1.2', 'Fix 6 or 7', 'Fix 123456789', 'Beta 6']) {
+		write('mods/external/mod.yaml', markedEntry.replace('Beta', suffix) + releasePage);
+		assert.match(validate().stderr, /watch_release_after requires/);
+	}
 	write('mods/external/mod.yaml', markedEntry.replace('1.2.3 Beta','latest') + releasePage);
 	assert.match(validate().stderr, /watch_release_after requires/);
 	write('mods/external/mod.yaml', externalRecord + "watch_version: '(v.+)'\n");

@@ -390,6 +390,36 @@ assert.equal(pageWatchStateKey('sampleboot', 'https://sampleboot.com/#works-with
 			assert.equal(alerts.length, before + 1, separator);
 			assert.match(alerts.at(-1), /cannot identify/i);
 		}
+
+		// A numbered fix can change without the base version changing.
+		const fixed = (n) => card.replace('PUBLIC BETA', `PUBLIC BETA · FIX ${n}`);
+		record.version = '0.4.0.01 Fix 6';
+		const baseline = await run(fixed(6));
+		assert.equal(baseline.results[0].decision.action, 'baseline');
+		assert.match(baseline.state[key].text, /website 0\.4\.0\.01 Fix 6 \(matches catalog\)/);
+		const before = alerts.length;
+		await run(fixed(10));
+		assert.equal(alerts.length, before + 1);
+		assert.match(alerts.at(-1), /website 0\.4\.0\.01 Fix 10 \(verify change\)/);
+		assert.equal((await run(fixed(10) + '<p>Donate</p>')).results[0].decision.action, 'unchanged');
+		assert.equal(alerts.length, before + 1);
+		await run(fixed(5));
+		assert.match(alerts.at(-1), /Fix 5 \(older; do not downgrade\)/);
+		await run(card.replace('0.4.0.01', '0.4.0.02'));
+		assert.match(alerts.at(-1), /0\.4\.0\.02 \(verify change\)/);
+		await run(card);
+		assert.match(alerts.at(-1), /website 0\.4\.0\.01 \(older; do not downgrade\)/);
+		record.version = '0.4.0.01';
+		await run(fixed(6));
+		assert.match(alerts.at(-1), /Fix 6 \(verify change\)/);
+		for (const bad of [
+			fixed('six'), fixed('6 / 7'), fixed('6.1'), fixed(6) + fixed(7),
+			fixed(6).replace('01</p>', '01 or V0.4.0.02</p>'),
+			fixed(6).replace('01</p>', '01 · FIX 7 V0.4.0.02</p>'),
+			fixed(6).replace('01</p>', '01 · V0.4.0.02</p>')
+		]) {
+			assert.match((await run(bad)).state[key].text, /cannot identify/i);
+		}
 	} finally { globalThis.fetch=original; fs.rmSync(dir,{recursive:true,force:true}); }
 }
 

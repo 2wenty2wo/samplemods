@@ -596,15 +596,19 @@ function releaseSignal(record, text) {
 	const start = text.indexOf(marker);
 	const after = start + marker.length;
 	const match = start < 0 || text.indexOf(marker, after) !== -1 ? null :
-		/^\s*v\.?\s*(\d{1,8}(?:\.\d{1,8}){2,3})(?=$|[\s:;,]|\.(?:\s|$))/i.exec(text.slice(after));
+		/^\s*(?:·\s*fix\s+([1-9]\d{0,7})\s+(?=v))?v\.?\s*(\d{1,8}(?:\.\d{1,8}){2,3})(?=$|[\s:;,]|\.(?:\s|$))/i.exec(text.slice(after));
 	// Only follow list separators, not firmware labels or later prose.
-	const adjacent = /^[\s,:;/|&+–—-]*(?:(?:and|or)\s+)?(?:v\.?\s*)?\d+(?:\.\d+){2,}/i;
+	const adjacent = /^[\s,:;/|&+·–—-]*(?:(?:and|or)\s+)?(?:fix\s+\d+\b|(?:v\.?\s*)?\d+(?:\.\d+){2,})/i;
 	if (!match || adjacent.test(text.slice(after + match[0].length))) {
 		return { matches: false, text: 'Cannot identify a unique download version. Check the page and release marker.' };
 	}
-	const version = match[1];
-	const current = record.version.split(' ')[0];
-	const order = version.localeCompare(current, 'en', { numeric: true });
+	// Compare the base first: a new release may restart or drop the numbered fix.
+	const [, fix, base] = match;
+	const currentBase = record.version.split(' ')[0];
+	const currentFix = / Fix (\d+)$/i.exec(record.version)?.[1];
+	const version = fix ? `${base} Fix ${fix}` : base;
+	const current = currentFix ? `${currentBase} Fix ${currentFix}` : currentBase;
+	const order = base.localeCompare(currentBase, 'en', { numeric: true }) || Number(fix ?? 0) - Number(currentFix ?? 0);
 	const status = version === current ? 'matches catalog' : order < 0 ? 'older; do not downgrade' : 'verify change';
 	return {
 		matches: version === current,
