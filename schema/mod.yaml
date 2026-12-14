@@ -244,7 +244,7 @@ properties:
           pattern: '^[A-Za-z0-9_.-]*\*-mpc\.zip$'
         path:
           type: string
-          pattern: '^downloads/[A-Za-z0-9_.-]+-\*-mpc\.zip$'
+          pattern: '^(downloads\/)?([\w.-]+-)\*((?:-[\w-]+)?\.zip)$'
         pin_reason:
           type: string
           pattern: '\S'

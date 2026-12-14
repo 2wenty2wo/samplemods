@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import yaml from 'js-yaml';
-import { readEntries, SECTION_FILES } from './catalog.js';
+import { evidenceScope, matchesRelease, readEntries, SECTION_FILES } from './catalog.js';
 import { runGh, request, optionalRequest, markdownText } from './check-star-list.js';
 import { readmeForEntry } from './readme-cache.js';
 
@@ -21,9 +21,11 @@ export function suggestStatus(record, metadata = {}, readme = '') {
 		return { status: 'archived', evidence: [{ text: 'GitHub repository is archived', url: repoUrl }] };
 	}
 	if (Object.hasOwn(record, 'status')) return null;
-	if (record.repo.split('/').at(-1).toLowerCase().includes('beta')) {
+	const scope = evidenceScope(record);
+	if (scope.repoName && record.repo.split('/').at(-1).toLowerCase().includes('beta')) {
 		return { status: 'beta', evidence: [{ text: `Repository name: ${record.repo.split('/').at(-1)}`, url: repoUrl }] };
 	}
+	if (!scope.readme) readme = '';
 	let fence = '';
 	const lines = readme.replace(/<!--[\s\S]*?-->/g, comment => comment.replace(/[^\n]/g, '')).split(/\r?\n/).map(line => {
 		const delimiter = line.trim().match(/^(`{3,}|~{3,})/);
@@ -43,7 +45,7 @@ export function suggestStatus(record, metadata = {}, readme = '') {
 		const readmePath = (record.readme_path ?? metadata.readme_path ?? 'README.md').split('/').map(encodeURIComponent).join('/');
 		return { status: 'beta', evidence: [{ text: lines[lineIndex].trim(), url: `${repoUrl}/blob/${branch}/${readmePath}#L${lineIndex + 1}` }] };
 	}
-	const releases = metadata.releases ?? [];
+	const releases = (metadata.releases ?? []).filter(release => matchesRelease(record, release.tag));
 	if (releases.length && releases.every(release => release.prerelease === true)) {
 		return { status: 'beta', evidence: releases.map(release => ({ text: `Prerelease: ${release.tag ?? release.name ?? 'release'}`, url: release.html_url ?? `${repoUrl}/releases` })) };
 	}

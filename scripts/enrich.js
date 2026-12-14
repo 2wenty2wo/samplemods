@@ -1,9 +1,9 @@
 import { inspectControls, runInspections } from './plugin-controls.js';
-import { resolvePackages } from './downloads.js';
+import { contentsPath, PACKAGE_PATH, resolvePackages } from './downloads.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GITHUB_REPO_RE, readEntries } from './catalog.js';
+import { GITHUB_REPO_RE, matchesRelease, readEntries, releasePrefix } from './catalog.js';
 import { updateCompat } from './compat.js';
 import {
 	CATALOG_REPO,
@@ -97,8 +97,8 @@ for (const repo of repos) {
 		const listed = (releases?.data ?? []).filter(item => !item.draft);
 		const retained = new Set(listed.slice(0, releaseLimit));
 		for (const { record } of projects) {
-			if (!record.release_prefix) continue;
-			const matches = listed.filter(r => r.tag_name.startsWith(record.release_prefix));
+			if (!releasePrefix(record)) continue;
+			const matches = listed.filter(r => matchesRelease(record, r.tag_name));
 			matches.sort((a, b) => {
 				const aTime = Date.parse(a.published_at ?? '');
 				const bTime = Date.parse(b.published_at ?? '');
@@ -110,11 +110,15 @@ for (const repo of repos) {
 		const readme = await request(`${repo}/readme`, true);
 		const contributors = await request(`${repo}/contributors?anon=true&per_page=1`, true);
 		const commits = await request(`${repo}/commits?per_page=1`, true);
-		let directory;
+		const directories = {};
 		const sha = commits?.data[0]?.sha;
-		if (rows.some(row => row.path) && /^[a-f0-9]{40}$/.test(sha)) {
-			const result = await request(`${repo}/contents/downloads?ref=${sha}`, true);
-			if (Array.isArray(result?.data)) directory = { sha, files: result.data };
+		if (/^[a-f0-9]{40}$/.test(sha)) {
+			const folders = new Set(rows.filter(row => row.path && PACKAGE_PATH.test(row.path))
+				.map(row => row.path.startsWith('downloads/') ? 'downloads/' : ''));
+			for (const folder of folders) {
+				const result = await request(repo + contentsPath(folder, sha), true);
+				if (Array.isArray(result?.data)) directories[folder] = { sha, files: result.data };
+			}
 		}
 		const lastPage = contributors?.headers.get('link')?.match(/[?&]page=(\d+)[^>]*>; rel="last"/);
 		const release = latest?.data;
@@ -123,7 +127,7 @@ for (const repo of repos) {
 			readmes.set(repo, Buffer.from(readme.data.content, 'base64').toString('utf8').replace(/\r\n/g, '\n'));
 		}
 		const fullName = metadata.full_name ?? repo;
-		const packages = resolvePackages(repo, rows, previous[repo]?.packages, releases?.data ?? [], directory);
+		const packages = resolvePackages(repo, rows, previous[repo]?.packages, releases?.data ?? [], directories);
 		const inspections = await inspectControls(projects, packages, release, previous[repo]?.inspections, inspectionBudget);
 		github[repo] = {
 			full_name: fullName,

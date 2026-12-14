@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { suggestStatus, statusSuggestions, setStatus, formatStatusBody, syncStatusSuggestions } from './suggest-status.js';
+import { markReadme, readmeForEntry } from './readme-cache.js';
 
 const kaos = { name: 'KAOSAMPLE', repo: 'omarhuertasllc-ops/kaosample-beta', author: 'omarhuertasllc-ops' };
 const maia = { name: 'MaiaOS', repo: 'rosen-wav/MaiaOS---Mpc-Sample-CFW', author: 'rosen-wav' };
@@ -19,6 +20,32 @@ for (const releases of [[], [{ prerelease: false }], [{}], [{ prerelease: true }
  assert.equal(suggestStatus(normal, { releases }), null, 'unknown, empty and mixed releases must not imply beta');
 }
 assert.equal(suggestStatus(normal, { releases: [{ prerelease: true, html_url: 'https://github.com/owner/normal/releases/tag/v1' }] }).status, 'beta');
+const echo = { name: 'Echo', repo: 'maker/shared', downloads: [{ release_prefix: 'Echo-', asset_pattern: '*-mpc.zip' }] };
+const rootReadme = 'Echo Pro is beta. Echo Pro works on firmware 1.4.0.8.';
+const suite = { ...normal, downloads: [...echo.downloads, { path: 'delay-*-mpc.zip' }] };
+assert.equal(suggestStatus(suite, {}, rootReadme).status, 'beta');
+assert.equal(suggestStatus({ ...suite, repo: 'maker/beta-suite' }).status, 'beta');
+for (const product of [echo, { ...normal, release_prefix: 'Demo-' }, { ...normal, downloads: [{ path: 'delay-*-mpc.zip' }] }]) {
+ assert.equal(suggestStatus(product, { readme_path: 'README.md' }, rootReadme), null);
+ assert.equal(suggestStatus({ ...product, repo: 'maker/beta-suite' }), null);
+ assert.equal(suggestStatus(product, { archived: true }, rootReadme).status, 'archived');
+}
+const selected = { ...echo, repo: 'maker/beta-suite', readme_path: 'echo/README.md' };
+assert.equal(suggestStatus(selected, {}, readmeForEntry(rootReadme, selected.readme_path)), null);
+const cached = markReadme(selected.readme_path, 'Echo is beta.');
+assert.deepEqual(suggestStatus(selected, {}, readmeForEntry(cached, selected.readme_path)), {
+ status: 'beta', evidence: [{ text: 'Echo is beta.', url: 'https://github.com/maker/beta-suite/blob/HEAD/echo/README.md#L1' }]
+});
+const sibling = { tag: 'Echo-Pro-2.0.0', prerelease: true };
+const preview = { tag: 'Echo-1.0.0', prerelease: true, html_url: 'https://github.com/maker/shared/releases/tag/Echo-1.0.0' };
+assert.equal(suggestStatus({ ...normal, downloads: [{ path: 'delay-*-mpc.zip' }] }, { releases: [sibling] }), null);
+for (const release of [sibling, { prerelease: true }, { tag: 'Other-1.0.0', prerelease: true }]) {
+ assert.equal(suggestStatus(echo, { releases: [release] }), null);
+}
+assert.deepEqual(suggestStatus(echo, { releases: [sibling, preview, { tag: 'Other-1.0.0', prerelease: false }] }, rootReadme), {
+ status: 'beta', evidence: [{ text: 'Prerelease: Echo-1.0.0', url: preview.html_url }]
+});
+assert.equal(suggestStatus(echo, { releases: [preview, { tag: 'Echo-0.9.0', prerelease: false }] }), null);
 assert.equal(suggestStatus(normal, {}, '# Normal\nNo longer beta.'), null);
 assert.equal(suggestStatus(normal, {}, '# Normal\nNot a beta release.'), null);
 assert.equal(suggestStatus(normal, {}, '# Normal\nFirmware beta builds have not been verified.'), null);

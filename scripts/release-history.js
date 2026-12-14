@@ -1,5 +1,6 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
+import { matchesRelease } from './catalog.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 
 // Repository rename recorded in catalog commit b3b0bb0. Tags retain their case.
@@ -40,7 +41,7 @@ export function buildEntryReleaseHistories(entries, history, entryDetails = {}) 
 		const recorded = new Map();
 		const historic = entry.repo ? byRepo.get(canonicalRepo(entry.repo)) ?? [] : [];
 		for (const release of [...historic, ...(entryDetails[entry.id]?.releases ?? [])]) {
-			if (!release.tag || (entry.release_prefix && !String(release.tag).startsWith(entry.release_prefix))) continue;
+			if (!release.tag || !matchesRelease(entry, release.tag)) continue;
 			const previous = recorded.get(release.tag);
 			const name = release.name || previous?.name || null;
 			const published = release.published_at || previous?.published_at || null;

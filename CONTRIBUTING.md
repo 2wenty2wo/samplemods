@@ -18,8 +18,9 @@ If a project itself crashes or needs support, contact its maker through the proj
 ## Before you submit a project
 
 1. **Check for an existing listing.** Search [Sample Mods](https://samplemods.com/) and [open pull requests](https://github.com/2wenty2wo/samplemods/pulls) by project name and repository. Check the download links too. If a listing already covers the project, suggest an update instead of a second entry.
-2. **Show how it relates to the MPC Sample.** Link to the maker’s README or release notes and quote the line naming the MPC Sample or its firmware. “MPC standalone” alone isn’t enough. For a guide or tool, link to the part that explains how to use it with the Sample.
-3. **Separate support from testing.** Tell us what you tested and which versions you used. If you used an emulator, name it and say what worked. Only describe a project as tested on MPC Sample hardware if it ran on the device.
+2. **List each independently distributed product once.** If two products share a repository, give each a separate folder and ID. Keep a suite shipped as a single package together. Put firmware variants of the same product on one page.
+3. **Show how each product relates to the MPC Sample.** Quote the line naming the MPC Sample or its firmware and link to the maker’s README, release notes or packaged installation instructions. “MPC standalone” alone isn’t enough. For a guide or tool, link to the part that explains how to use it with the Sample.
+4. **Separate support from testing.** Tell us what you tested and which versions you used. If you used an emulator, name it and say what worked. Only describe a project as tested on MPC Sample hardware if it ran on the device.
 
 Free, paid and closed-source projects are welcome. Choose either an issue form or a pull request (PR) for the same change, not both.
 
@@ -49,7 +50,7 @@ Use `no_boot` for a confirmed failure on a specific firmware line for an already
 ## Add or edit a listing on GitHub
 
 1. On the [Submit page](https://samplemods.com/submit/), paste the project URL and pick a section. You can also pick a blank template. For a correction, choose **Edit this page** on the existing listing.
-2. Check the proposed filename and fill in the YAML. If the filename contains `your-id`, replace it with a short, unique ID using lowercase letters, numbers and hyphens, such as `beat-clock`. Keep an existing ID when correcting a listing.
+2. Check the proposed filename and fill in the YAML. If the filename contains `your-id`, replace it with a short, unique ID using lowercase letters, numbers and hyphens, such as `beat-clock`. For a new product in a shared repository, change the proposed folder ID and YAML `name` to match the product, even if the ID isn’t `your-id`. Keep an existing ID when correcting a listing.
 3. Preview the changes, choose **Propose changes** and open a PR against `main`. Describe the change and link to the evidence. Check the **Catalog PR checks** result on the PR. If you used the web editor, write “Edited on GitHub; checks left to CI” in the PR description. Leave any local test box unchecked unless you ran the tests yourself.
 
 ### Choose a section
@@ -94,20 +95,30 @@ See the [entry schema](schema/mod.yaml) for all fields. If a project moves or ch
 
 ### Downloads
 
-For a project with one GitHub release page, leave out `downloads`. The default button follows the synced release. Check that the maker actually provides the advertised file.
+When the repository’s latest GitHub release is the right download, omit `downloads`. If products share a repository, use the maker’s tag prefix or file name to select the right product. Check that the maker actually provides the advertised file.
 
-For separate products in one repository, give each button a label and choose **one** method: a release tag prefix and asset pattern, a file path under `downloads/`, or a fixed `url`. For example:
+For example, if Echo ships as a release named `Echo-v1.2.3`, its entry can select the one matching ZIP from that release:
 
 ```yaml
 downloads:
   - label: Echo — MPC ZIP
     release_prefix: Echo-v
     asset_pattern: "*-mpc.zip"
-  - label: Delay — MPC ZIP
-    path: downloads/delay-*-mpc.zip
 ```
 
-The first example selects one matching ZIP from a stable release such as `Echo-v1.2.3`. In the second, `*` stands for the version. Automatic buttons appear after the first successful sync. If a fixed GitHub link must point to a particular version, add `pin_reason` beside `url` explaining why.
+If Delay ships as a versioned file in the same repository, put this in **Delay’s own entry**:
+
+```yaml
+downloads:
+  - label: Delay — MPC ZIP
+    path: delay-*-portable.zip
+```
+
+Both automatic selectors require a three-part numeric version such as `1.2.3`. In a release tag, the version must come immediately after the prefix. For a file at the repository root or under `downloads/`, replace only the version in its path with `*` (for example, `downloads/delay-*-mpc.zip`). Automatic buttons appear after the first successful sync.
+
+A single automatic button also scopes the entry’s releases. A file path alone shows no GitHub releases. To select a different release channel or scope several buttons together, put `release_prefix` at the top level. For a fixed button, use `url` instead of a selector. Add `pin_reason` beside a versioned GitHub URL to explain why it must stay fixed.
+
+For a product selected by a single automatic button or a top-level `release_prefix`, set `readme_path` to the product’s own README if you want automatic firmware and beta checks to use it. Otherwise the default README still appears in About, but those checks ignore it.
 
 ## Add images or videos
 

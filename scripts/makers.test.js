@@ -41,6 +41,8 @@ assert.equal(makers[0].links.website, 'https://override.example/');
 assert.equal(makers[0].links.github, 'https://github.com/Maker');
 assert.equal(makers.find((maker) => maker.name === 'Someone Else').avatar, null, 'repository owner must match maker');
 assert.equal(makers.find((maker) => maker.name === 'No Repo').release_count, null, 'unknown is not zero');
+const scoped = buildMakers(projects.slice(0, 2), { releases: [{ repo: 'maker/shared', key: 'maker/shared:other', tag: 'other' }] });
+assert.deepEqual(scoped[0].releases, [], 'a tag with no matching product is not assigned to the first project');
 const withWatchedRelease = buildMakers(projects, { releases: [] }, {}, {
 	four: { releases: [{ tag: 'v1', published_at: null, html_url: 'https://example.com/' }, { tag: 'v1', published_at: null }] }
 }).find((maker) => maker.name === 'No Repo');

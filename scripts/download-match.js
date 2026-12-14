@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { GITHUB_REPO_RE } from './catalog.js';
-import { packageKey, resolvePackages } from './downloads.js';
+import { contentsPath, PACKAGE_PATH, packageKey, resolvePackages } from './downloads.js';
 import { downloadZip, readZip } from './plugin-controls.js';
 
 const order = new Intl.Collator('en', { numeric: true });
@@ -49,12 +49,16 @@ async function committed(repo, row, old, get) {
 	if (!/^[a-f0-9]{40}$/.test(ref) || old.url !== `${base}${ref}/${row.path.replace('*', old.version)}`) return null;
 	const sha = (await get('/commits?per_page=1'))[0]?.sha;
 	if (!/^[a-f0-9]{40}$/.test(sha)) return null;
-	const files = await get(`/contents/downloads?ref=${sha}`);
-	const stem = /^downloads\/([\w.-]+-)\*-mpc\.zip$/.exec(row.path)?.[1];
-	const best = latest(files.map(zip).filter(item => item?.prefix.endsWith('-')), stem, old.version);
+	const [, folder = '', stem, suffix] = PACKAGE_PATH.exec(row.path);
+	const files = await get(contentsPath(folder, sha));
+	const candidates = files.filter(f => f.name.endsWith(suffix)).map(file => {
+		const parts = /^([\w.-]+-)([\d.]+)$/.exec(file.name.slice(0, -suffix.length));
+		return parts && { prefix: parts[1], version: parts[2], file };
+	});
+	const best = latest(candidates, stem, old.version);
 	if (!best) return null;
-	return { updated: { ...row, path: `downloads/${best.prefix}*-mpc.zip` }, version: best.version,
-		url: best.file.download_url, fingerprint: best.file.sha, directory: { files, sha } };
+	return { updated: { ...row, path: `${folder}${best.prefix}*${suffix}` }, version: best.version,
+		url: best.file.download_url, fingerprint: best.file.sha, directories: { [folder]: { files, sha } } };
 }
 
 function effects(value) {
@@ -97,7 +101,7 @@ export async function findReplacement({ repo, number, row, old, baseline, sectio
 	}
 	try {
 		if (!GITHUB_REPO_RE.test(repo) || !Number.isSafeInteger(number) || number <= 0 || row.url
-			|| (row.path ? row.release_prefix || row.asset_pattern : !row.release_prefix || !row.asset_pattern)
+			|| (row.path ? !PACKAGE_PATH.test(row.path) || row.release_prefix || row.asset_pattern : !row.release_prefix || !row.asset_pattern)
 			|| !old?.url || !stable.test(old.version)) return null;
 		const fx = section === 'knob-fx';
 		const before = fx && effects(baseline);
@@ -112,9 +116,9 @@ export async function findReplacement({ repo, number, row, old, baseline, sectio
 		const candidate = row.path ? await committed(repo, row, old, get)
 			: released(repo, row, old, await get('/releases?per_page=100'));
 		if (!candidate) return null;
-		const { updated, url, version, releases, directory } = candidate;
+		const { updated, url, version, releases, directories } = candidate;
 		if (packageKey(updated) === packageKey(row) || url === old.url) return null;
-		const resolved = resolvePackages(repo, [updated], {}, releases, directory, () => {})[packageKey(updated)];
+		const resolved = resolvePackages(repo, [updated], {}, releases, directories, () => {})[packageKey(updated)];
 		if (!resolved || resolved.url !== url || resolved.version !== version) return null;
 		if (fx) {
 			if (!sameEffects(before, effects(await inspect(url, fetcher, true)), version)) return null;

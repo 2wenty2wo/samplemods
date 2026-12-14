@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { markReadme, readmeForEntry } from './readme-cache.js';
 import {
 	TITLE,
 	parseListedBuilds,
@@ -176,6 +177,24 @@ assert.equal(conflict[0].kind, 'Possible incompatibility');
 assert.equal(conflict[0].source.tag, 'r2');
 assert.match(formatIssueBody(conflict, 'owner/catalog'), /conflicting evidence/i);
 assert.match(formatIssueBody(scanEntry(base, { readme: 'Tested on firmware 1.4.0.8 in QEMU.' }), 'owner/catalog'), /Emulator tested/);
+const rootReadme = 'Echo Pro is beta. Echo Pro works on firmware 1.4.0.8.';
+const echo = { name: 'Echo', repo: 'maker/shared', downloads: [{ release_prefix: 'Echo-', asset_pattern: '*-mpc.zip' }] };
+const file = { ...base.record, downloads: [{ path: 'demo-*-mpc.zip' }] };
+const suite = { ...base.record, downloads: [...echo.downloads, ...file.downloads] };
+assert.deepEqual(classify(rootReadme, { ...base, record: suite }), [['1.4.0.8', 'Support stated']]);
+for (const record of [echo, file, { ...base.record, release_prefix: 'Demo-' }]) {
+	assert.deepEqual(scanEntry({ ...base, record }, { readme: rootReadme }), []);
+}
+for (const download of [{ path: 'demo-*-mpc.zip' }, { release_prefix: 'Demo-v', asset_pattern: '*-mpc.zip' }]) {
+	const record = { ...base.record, downloads: [download] };
+	const releases = ['Other-v1.0.0', 'Demo-voice-2.0.0', 'Demo-v1.0.0'].map(tag => ({ tag, body: 'Works on firmware 1.4.0.8' }));
+	const mentions = scanEntry({ ...base, record }, { readme: rootReadme, releases });
+	assert.deepEqual(mentions.flatMap(x => x.evidence.map(e => e[3])), download.path ? [] : ['Demo-v1.0.0']);
+}
+const selected = { ...base, record: { ...file, readme_path: 'demo/README.md' } };
+const cached = markReadme(selected.record.readme_path, 'Demo works on firmware 1.4.0.8.');
+assert.deepEqual(classify(readmeForEntry(cached, selected.record.readme_path), selected), [['1.4.0.8', 'Support stated']]);
+assert.deepEqual(classify(readmeForEntry(rootReadme, selected.record.readme_path), selected), []);
 assert.deepEqual(scanEntry({ ...base, record: { release_prefix: 'Demo-' } }, { releases: [{ tag: 'Other-1', body: 'Works on firmware 1.4.0.8' }] }), []);
 assert.match(scanEntry(base, {readme: 'word '.repeat(65) + 'firmware 1.4.0.8'})[0].quote, /1\.4\.0\.8/);
 
