@@ -12,7 +12,7 @@
 	const counts = $derived(data.counts);
 
 	const title = `About · ${SITE_NAME}`;
-	const description = `About ${SITE_NAME}: an unofficial community index of mods, apps, games, and tools — mostly open source on GitHub, with some independent or paid releases.`;
+	const description = `About ${SITE_NAME}: an independent community catalog of projects and resources for the Akai MPC Sample.`;
 	const changeEntryIssueUrl = githubChangeEntryIssueUrl();
 </script>
 
@@ -36,8 +36,7 @@
 			<p class="mpc-hero-kicker">ABOUT THIS PROJECT</p>
 			<h1 class="mpc-hero-title">About {SITE_NAME}</h1>
 			<p class="mpc-hero-lead">
-				A community catalog of custom firmware mods, apps, plugins, Knob FX, games, tools and guides
-				for the Akai MPC Sample.
+				A community catalog of projects and resources for Akai MPC Sample users and developers.
 			</p>
 		</div>
 	</div>
@@ -105,9 +104,8 @@
 				maker listed here.
 			</li>
 			<li>
-				<strong>Not a recommendation:</strong> We don’t make, test, host or support the mods, apps,
-				games and tools in the catalog. Links go to sites run by others, and we’re not responsible
-				for their content.
+				<strong>Not a recommendation:</strong> We don’t make, test, host or support the projects listed here.
+				Links go to sites run by others, and we’re not responsible for their content.
 			</li>
 			<li>
 				<strong>Install at your own risk:</strong> Installing mods or custom firmware can void your

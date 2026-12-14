@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: >-
-        **Bugs or support for a mod?** Go to that mod's own repo or the comments on its Sample Mods page, not here.
+        **Need help with a project?** Contact its maker through the project’s website or repository. Use this form for the catalog.
 
         For a new result, a bot can propose a change. A maintainer reviews it before the site changes.
         Conflicting reports need a maintainer's review; results already recorded need no PR.

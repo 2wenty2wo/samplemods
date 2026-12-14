@@ -99,6 +99,11 @@ if (requireBuild || hasFreshBuild) {
 	for (const route of ['submit', 'about']) {
 		const html = fs.readFileSync(path.join(root, 'build', route, 'index.html'), 'utf8');
 		assert.ok(html.includes('Edit this page'), `${route}: use the project edit link label`);
+		if (route === 'submit') {
+			const menu = html.match(/<select\b[^>]*id="entry-section-select"[^>]*>(.*?)<\/select>/s);
+			assert.ok(menu, 'project section menu');
+			assert.match(menu[1], /<option\b[^>]*value=""[^>]*\bselected\b/, 'no section chosen by default');
+		}
 	}
 	assert.ok(fs.existsSync(path.join(root, 'build', 'makers', 'index.html')));
 	for (const author of new Set(mods.map((entry) => entry.author))) {

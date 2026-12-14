@@ -469,8 +469,7 @@ export function buildNewEntryYaml({
   const name =
     givenName || humanizeRepoName(repo ?? "") || repo || "My Project";
   const isGuides = section === "guides";
-  const install = isGuides ? "none" : "sd-card";
-  const runsOn = isGuides ? "[docs]" : "[device]";
+  const hasRepo = owner && repo;
   const audience =
     section === "dev"
       ? "[developer]"
@@ -483,27 +482,37 @@ export function buildNewEntryYaml({
     `name: ${yamlScalar(name)}`,
     "description: # required: one sentence on what it does",
   ];
-  if (owner && repo) {
-    lines.push(`repo: ${owner}/${repo}`, `author: ${yamlScalar(owner)}`);
+  if (hasRepo) {
+    lines.push(`repo: ${owner}/${repo}`);
   } else if (website) {
     lines.push(
       `website: ${website}`,
       "# repo: owner/name   # add if there's a GitHub repo",
-      "author: your-name",
     );
   } else {
     lines.push(
       "repo: owner/repository",
-      "# No GitHub repo? Replace the repo line with your website:",
+      "# No GitHub repo? Replace the repo line with the project website:",
       "# website: https://example.com/project",
-      "author: owner",
     );
   }
-  lines.push(`install: ${install}`);
+  lines.push(
+    hasRepo ? `author: ${yamlScalar(owner)}` : "author: # required: maker’s public name or handle",
+  );
+  if (isGuides) {
+    lines.push("install: none", "runs_on: [docs]");
+  } else if (section === "tools" || section === "dev") {
+    lines.push(
+      `# install: choose one of ${Object.keys(INSTALL_LABELS).join(", ")}`,
+      `# runs_on: use brackets and choose from ${Object.keys(RUNS_ON_LABELS).join(", ")}`,
+    );
+  } else {
+    lines.push("install: sd-card", "runs_on: [device]");
+  }
   if (section === "knob-fx") {
     lines.push("firmware: 1.4.0+");
   }
-  lines.push(`runs_on: ${runsOn}`, `audience: ${audience}`);
+  lines.push(`audience: ${audience}`);
   if (section === "plugins") {
     lines.push("# hosts: [melodee-sample]   # required for plugins");
   }

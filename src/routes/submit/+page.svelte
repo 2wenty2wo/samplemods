@@ -21,20 +21,22 @@
 	} from '$lib/categories.js';
 
 	const title = `Submit a Project · ${SITE_NAME}`;
-	const description = `Add or update a catalog project on GitHub. Your change becomes a pull request and you're credited as a contributor once it's merged.`;
+	const description = `Add or update a catalog project on GitHub. Open a pull request or suggest a change using an issue form.`;
 	const newEntryIssueUrl = githubNewEntryIssueUrl();
 	const changeEntryIssueUrl = githubChangeEntryIssueUrl();
 
 	let projectUrlInput = $state('');
-	let selectedSection = $state('mods');
+	let selectedSection = $state('');
 
 	const parsedProject = $derived(parseProjectUrl(projectUrlInput));
 	const hasInput = $derived(projectUrlInput.trim().length > 0);
 	const urlInvalid = $derived(hasInput && !parsedProject);
 	const isWebsiteUrl = $derived(parsedProject?.kind === 'website');
-	const starterYaml = $derived(buildNewEntryYaml({ ...parsedProject, section: selectedSection }));
+	const starterYaml = $derived(
+		selectedSection ? buildNewEntryYaml({ ...parsedProject, section: selectedSection }) : ''
+	);
 	const prefilledUrl = $derived(
-		parsedProject ? githubNewEntryUrl(selectedSection, parsedProject.id, starterYaml) : ''
+		parsedProject && starterYaml ? githubNewEntryUrl(selectedSection, parsedProject.id, starterYaml) : ''
 	);
 
 	/** @param {SubmitEvent} event */
@@ -66,8 +68,7 @@
 			<p class="mpc-hero-kicker">CONTRIBUTING GUIDE</p>
 			<h1 class="mpc-hero-title">Add or update a project</h1>
 			<p class="mpc-hero-lead">
-				You need a free GitHub account to submit changes for review. You're credited as a contributor
-				when your changes are accepted.
+				Use a free GitHub account to propose a change. You’ll get contributor credit when your pull request is merged.
 			</p>
 		</div>
 	</div>
@@ -125,11 +126,14 @@
 						bind:value={selectedSection}
 						aria-describedby="entry-section-hint"
 					>
+						<option value="">Choose a section</option>
 						{#each SECTIONS as section (section)}
 							<option value={section}>{sectionLabel(section)}</option>
 						{/each}
 					</select>
-					<p id="entry-section-hint" class="builder-hint">{sectionExplainer(selectedSection)}</p>
+					<p id="entry-section-hint" class="builder-hint">
+						{selectedSection ? sectionExplainer(selectedSection) : 'Pick the closest match, or use the suggestion form below if you’re unsure.'}
+					</p>
 				</div>
 
 				<div class="card-actions">
@@ -204,12 +208,18 @@
 		<summary><CaretIcon /><span>What goes in the file?</span></summary>
 		<div class="details-body">
 			<p>
-				Starter for <strong>{sectionLabel(selectedSection)}</strong>. Use the Section menu above to
-				see another example. Check the install method and where the project runs before submitting.
+				Credit the project’s maker in <code>author</code>, even if you’re submitting on their behalf.
+				Check the installation method and where the project runs. Leave out either field if you’re unsure.
 			</p>
-			<pre class="code-screen"><code>{starterYaml}</code></pre>
+			{#if starterYaml}
+				<p>Starter for <strong>{sectionLabel(selectedSection)}</strong>:</p>
+				<pre class="code-screen"><code>{starterYaml}</code></pre>
+			{:else}
+				<p>Choose a section in the menu above to see its starter file.</p>
+			{/if}
 			<p>
-				Put WebP screenshots in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code>.
+				Only share screenshots you have permission to publish. Save 320×240 MPC Sample captures
+				as WebP files in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code>.
 				Number them in display order and credit each one in <code>data/media-sources.json</code>.
 				Aim for 500&nbsp;KB or less per image. See the optional fields and image guidelines in
 				<a
@@ -229,9 +239,7 @@
 				<li>Run <code>npm ci</code>.</li>
 				<li>
 					Create <code>data/&lt;section&gt;/&lt;your-id&gt;/&lt;type&gt;.yaml</code> (same fields as
-					the starter file); put images in
-					<code>data/&lt;section&gt;/&lt;your-id&gt;/screenshots/</code> (<code>logo.*</code>
-					optional), ≤500&nbsp;KB each.
+					the starter file). Follow the screenshot instructions above if you’re adding images.
 				</li>
 				<li>Run <code>npm test</code> (validates your YAML, ids and media).</li>
 				<li>
