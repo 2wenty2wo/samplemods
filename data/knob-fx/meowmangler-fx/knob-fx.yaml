@@ -1,18 +1,26 @@
 name: MeowMangler FX
 description: >-
-  MeowMangler Shred models guitar amps and cabinets and includes 168 presets.
-  In Knob FX, select Meow Shred, turn K1 to Preset1 or Preset2, then choose a bank with K2 and a preset with K3.
+  MeowMangler Shred models guitar amps and cabinets, Dark Lord transforms vocals with pitch and distortion,
+  and Time Stretch (Stretch Cue) captures audio and stretches loops up to 128 bars.
+  For Shred’s 168 presets, select Meow Shred, turn K1 to Preset1 or Preset2, then choose a bank with K2 and a preset with K3.
 repo: MeowMangler/MPC-Sample-Plugins-1.4
 author: MeowMangler
-status: experimental # Shred's installation guide does not report a hardware test.
-firmware: 1.4.0+ # Shred instruction.TXT: "Copy-and-paste install for Akai MPC Sample" and "In Knob FX, select Meow Shred."
+status: experimental # No documented MPC Sample hardware test for any of these downloads.
+firmware: 1.4.0+ # Stock Knob FX minimum, not a tested build. inMusic docs/knob-fx.md: "v1.4.0 or later".
 install: sd-card
 runs_on: [device]
 audience: [musician]
 price: free
 source: closed # The repository distributes binaries, not source code.
-tags: [knob-fx, effect, guitar, nam, convolution]
-note: When updating Shred, move the old Shred or Non-Binary Shredder folder off the card first. Copy any custom Content/CabIR/User.wav into the same location in the new folder.
+tags: [knob-fx, effect, guitar, nam, convolution, vocal, pitch, granular, looper]
+note: Before updating Shred, move the old Shred or Non-Binary Shredder folder off the card and copy any custom Content/CabIR/User.wav to the new folder. Time Stretch writes a diagnostic log.
 downloads:
+  # instruction.TXT: "Copy-and-paste install for Akai MPC Sample" and "In Knob FX, select Meow Shred."
   - label: Shred — MPC ZIP
     path: meowmangler-shred-*-copy-paste.zip
+  # Both effects below: MPC-Sample-Plugins-1.4, ARM64 file64 and custom knobs/shiftKnobs in each plugin.json.
+  - label: Dark Lord — MPC ZIP
+    path: dark-lord-*-mpc.zip
+  # README.md: "Knob FX hears the routed audio stream." The 3.10.1 line in INSTALL.txt matches the SDK template.
+  - label: Time Stretch — MPC ZIP
+    path: time-stretch-*-mpc.zip

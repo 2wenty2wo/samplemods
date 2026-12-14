@@ -34,10 +34,11 @@ New star-list PRs include advisory evidence from public upstream projects. A hol
 
 ## What gets in
 
-- **MPC Sample only.** The README, release notes or packaged installation instructions must name the MPC Sample or its firmware (1.3.0.12, 1.4.0.x). "Akai MPC standalone" is not enough. Quote the line in the PR. No explicit support means report it, don't add it.
+- **MPC Sample only.** Quote the maker's README, release notes or packaged installation instructions naming the MPC Sample or its firmware (1.3.0.12, 1.4.0.x) in the PR. "Akai MPC standalone" is not enough. Without explicit support, report it for review rather than adding it automatically.
+- For Knob FX without that statement, a maintainer may approve an experimental listing after checking the maker's Sample-specific distribution and each effect's ARM64 binary and custom knob mappings against the [inMusic guide](https://github.com/inmusic-software/mpc-plugin-builder-sdk/blob/main/docs/knob-fx.md). Cite the evidence in the PR. None of these checks alone suffices or proves hardware testing. Respect explicit exclusions.
 - For a mixed-device collection, don't list the whole set because one item mentions the Sample. Include only separately downloadable items with their own support evidence.
 - If a new repo is a port of an existing entry, update that entry. Check the existing downloads before adding a listing so the same project isn't listed twice.
-- Use one listing per project, not per download. Keep a collection together with labelled downloads for the items that document Sample support. Separate projects (an OS and a boot loader, say) can share a repository without sharing a listing.
+- Related downloads with the same installation and compatibility can share a listing with labelled buttons. Use separate listings when one description or compatibility record would mislead readers (an OS and a boot loader, say).
 - Skip guides that cover many devices with the Sample as one of them, and dev notes that only summarise entries already in the catalog.
 - Paid and closed-source entries are allowed (`price`, `source`).
 - When you close a candidate PR, take the repo off the star list too, or the bot drafts it again.
@@ -57,7 +58,7 @@ Verify the suggested section against the maker’s README before accepting a dra
 
 - **`name`:** the maker's project name, not a repository slug or tagline. If a collection has no published title, use the maker's name and a short description of the collection.
 - **`description`:** one or two plain sentences on what it does. For page-based controls, explain how to select a page. For fixed Knob FX controls, follow the house pattern: "Runs as a Knob FX on the MPC Sample, with A, B and C on the knobs and D, E and F on Shift."
-- **`firmware`:** only builds the maker states, with the quote as a YAML comment. A new build is added alongside 1.3.0.12, never replacing it. Websites and guides have no `firmware`.
+- **`firmware`:** cite the maker's statement in a YAML comment. For stock Knob FX, the 1.4.0+ minimum comes from the inMusic guide, not a test of the effect. Respect stricter maker requirements. A new build is added alongside 1.3.0.12, never replacing it. Websites and guides have no `firmware`.
 - **`firmware_ignore`:** for firmware mentions that aren't support claims. Example CLI output and "not supported" warnings go here, with the reason as a comment.
 - **`status: experimental`:** when the maker hasn't recorded a test on an MPC Sample, including a tested list that names only other devices. Quote the line.
 - **`based_on`:** when the README says "forked from" or "started from" another project. Quote it.

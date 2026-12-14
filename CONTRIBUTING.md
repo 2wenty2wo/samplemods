@@ -86,7 +86,9 @@ status: experimental
 - **Hardware and firmware:** Use `status: experimental` for device software without a documented MPC Sample hardware test. Only list firmware the maker supports. Quote the source in a YAML comment. Use `install: sd-card` for files copied to the card, even if a browser helps install them.
 - **Related projects:** Use `requires` for another project that must be installed and `based_on` for a fork that runs instead of the original. Both take lists of catalog IDs. Reserve `compatible` for launchers.
 
-**Knob FX** use `firmware: 1.4.0+`, `install: sd-card`, `runs_on: [device]` and tags including `knob-fx` and `effect`. Describe the normal and Shift controls when documented. The catalog can read control labels from supported ZIPs. You don’t need to upload a ZIP or type out a manifest.
+**Knob FX** use `install: sd-card`, `runs_on: [device]` and tags including `knob-fx` and `effect`. The stock minimum is `firmware: 1.4.0+` unless the maker requires a newer version. Describe the normal and Shift controls when documented. The catalog can read control labels from supported ZIPs. You don’t need to upload a ZIP or type out a manifest.
+
+If the maker distributes an effect for the Sample but the instructions don’t mention it, link the maker’s download for review. A maintainer can check the ARM64 effect and its [knob mappings](https://github.com/inmusic-software/mpc-plugin-builder-sdk/blob/main/docs/knob-fx.md) for an experimental listing. This is not a hardware test.
 
 **Plugins** list the host app IDs, for example `hosts: [melodee-sample]`. Leave `firmware` off the plugin. The host app lists the firmware it supports.
 
@@ -96,7 +98,7 @@ See the [entry schema](schema/mod.yaml) for all fields. If a project moves or ch
 
 For a project with one GitHub release page, leave out `downloads`. The default button follows the synced release. Check that the maker actually provides the advertised file.
 
-Keep a collection on one page. For each download with documented MPC Sample support, give the button a label and choose **one** method: a release tag prefix and asset pattern, a file path, or a fixed `url`. For example:
+Related downloads can share a page if they install the same way and have the same compatibility. Show how each one relates to the MPC Sample. Give each button a label and choose **one** method: a release tag prefix and asset pattern, a file path, or a fixed `url`. For example:
 
 ```yaml
 downloads:
