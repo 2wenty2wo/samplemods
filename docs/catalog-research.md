@@ -1,6 +1,6 @@
 # MPC Sample catalog research
 
-Research snapshot: **14 November 2026 (UTC)**. Research and recommendations only; no catalog, schema, code or routing changes made.
+> **Historical research · 14 November 2026 (UTC).** The five sections, file paths and URLs proposed here are not the current catalog structure. For current sections and file paths, see the [contribution guide](../CONTRIBUTING.md#choose-a-section).
 
 ## Recommendation
 
