@@ -1,0 +1,17 @@
+name: Crushz
+description: >-
+  A four-module crusher: tube and mech distortion, a resonant low-pass, a one-knob compressor with a PHAT switch, and a master with volume and mix. 29 programs, a Low Keep that spares the bass and stereo width. Runs as a Knob FX on the MPC Sample, with Tube, Amount and Mix on the knobs and Mech, Cutoff and Phat on Shift.
+repo: GreasyCratez/Crushz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - distortion
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

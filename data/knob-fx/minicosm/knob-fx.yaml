@@ -1,0 +1,17 @@
+name: Minicosm
+description: >-
+  Granular looper and glitch effect: eleven effects in four groups (micro loop, granules, glitch, multidelay) with four variations each, a hold sampler, pitch modulation, a four-mode reverb, a resonant filter and a 60-second stereo phrase looper. Runs as a Knob FX on the MPC Sample, with Activity, Repeats and Mix on the knobs and Effect, Shape and Space on Shift.
+repo: GreasyCratez/Minicosm
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - granular
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
