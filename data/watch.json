@@ -87,9 +87,9 @@
   },
   "page:synthple:https://www.algorythmsounds.com/#download": {
     "url": "https://www.algorythmsounds.com/#download",
-    "fingerprint": "9a2b01a728f1cdcd76927060b8ecd139db7e5dd32819be6ab5e5807d23a620ff",
-    "text": "Catalog 0.4.0.01 Fix 6 → website 0.4.0.01 Fix 9 (verify change)\nMarker: PUBLIC BETA",
-    "checked_at": "2026-12-14T10:30:24.901Z"
+    "fingerprint": "5f92840e6e72a49c9780bb57d0c14ca187a7839efe24fca5da57116fe28b346f",
+    "text": "Catalog 0.4.0.01 Fix 9 → website 0.4.0.01 Fix 9 (matches catalog)\nMarker: PUBLIC BETA",
+    "checked_at": "2026-12-14T12:02:31.904Z"
   },
   "youtube-video:2x9qFt9j9TE": {
     "url": "https://www.youtube.com/watch?v=2x9qFt9j9TE",

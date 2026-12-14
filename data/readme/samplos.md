@@ -4,7 +4,7 @@ SamplOS is a standalone sampling, sequencing, and arranging environment for the 
 
 [Latest GitHub release](https://github.com/AldanisVigo/SamplOS-Releases/releases/latest) · [SamplOS installer](https://mpcpluginlab.com/samplos) · [Plugin SDK ZIP](sdk/samplos-plugin-sdk-1.0%2Be80fbf2e.zip)
 
-Current installer **v0.1.0-beta.157-instruments.25**.
+Current installer **v0.1.0-beta.157-instruments.26**.
 
 [AI Sample Generation](#ai-sample-generation) · [External MIDI](#external-midi) · [Recording setup](#recording-and-input-setup) · [Expansions and Keygroups](#mpc-expansions-and-keygroups) · [Arranger](#arranger) · [Mixer](#mixers-and-routing) · [Insert FX](#inserts-and-effects)
 
@@ -49,6 +49,14 @@ During playback, Main and the sequence grid flash the pads hit by the selected s
 Q controls whether recording is quantized. TC shows whether a time-correction division is set. Full Level plays live pads at full velocity. CPU and MEM report device usage.
 
 ## Changelog
+
+### v0.1.0-beta.157-instruments.26
+
+- **Live pad erase.** While a sequence plays on Main, hold ERASE and a pad. SamplOS removes that pad’s hits as the playhead reaches them and stops when you release either control.
+- **Sample Edit and Trim.** Start and End show exact frames and times, and the waveform shades audio outside the playable range. Turn K1 or K3 to move a marker, hold SHIFT for single-frame movement, and press SHIFT + B3 to crop.
+- **Pad Tune and Chop.** Tune opened from the tool grid edits the pad. B3 renders pitch and SHIFT + B3 analyzes key and BPM. Chop keeps the source waveform in view, merges the selected edge, and explains common assignment failures.
+- **Background sample edits.** Crop, Normalize, Bit Reduce, and Channels write new WAVs in the background. A finished edit checks its original target before applying.
+- **Audio performance and recovery.** Reduced processing overhead for stereo USB and Arranger playback. Improved recovery from interrupted audio transfers and fixed bugs in recording, slice playback, and stereo echo.
 
 ### v0.1.0-beta.157-instruments.25
 
@@ -222,7 +230,7 @@ Highlight a drum kit and press **B2 Preview**. Turn **K1** to enable or disable 
 When you're ready, press **B3 Load kit**, check the target sequence, and press **B3** again. This replaces the mapped pads and their layers in that drum sequence. Existing sequence notes and unmapped pads stay in place. Press **SAMPLE** to play the loaded kit on Main. **SHIFT + Minus** undoes the import. Save the project when you're happy with the kit.
 
 ### Inspect the sounds and layers on a pad
-After loading a kit, choose a pad, press **SHIFT + CHOP**, and open the **Pad** tab. Press **SHIFT + B3 Layers**. Turn the encoder to pick a layer and press **B2** to hear it. Use **K1** and **K2** for its velocity range and **K3** for level. Push the encoder to mute or unmute it. Use **B3** to choose Velocity / Stack, Cycle or Random. A pad can have up to four imported drum layers.
+After loading a kit, choose a pad, press **SHIFT + CHOP**, and open the **Pad** tab. Press **SHIFT + B3 Layers**. Turn the encoder to pick a layer and press **B2** to hear it. Use **K1** and **K2** for its velocity range and **K3** for level from 0–200%, with 100% at the midpoint. Push the encoder to mute or unmute the selected layer. Use **B3** to choose Velocity / Stack, Cycle or Random for the whole pad. A pad can have up to four imported drum layers. For a keygroup, Layers shows the imported zone count and previews the first sample.
 
 ### Load and play a keygroup
 A keygroup places samples across notes and velocities, like a sampled piano or bass. Pick a destination pad before opening MPC Expansions. Highlight a **[KG]** program, press **B2** to hear its preview when available, then press **B3 Load keygroup** and confirm the pad shown. A keygroup occupies one destination pad.
@@ -313,11 +321,15 @@ Turn or push the encoder to select a field. Use the fader or SHIFT + encoder to 
 ### Set and commit a trim
 On Main, choose a sample pad. K1 moves Start and K2 moves End. Hold SHIFT while turning either knob to nudge its marker by individual sample frames. The frame positions appear under the waveform. SHIFT + CHOP, then Pad 13, opens the full Trim editor.
 
-On Main, press SHIFT + Pad 13 to crop the selected pad at those markers. A new WAV goes into SamplOS/Trimmed on the SD card. The pad switches to it and the markers reset. The original WAV remains available. SHIFT + minus restores the old pad and markers.
+In Trim, press SHIFT + B3 to crop the selected pad at those markers. On Main, use SHIFT + Pad 13. A new WAV goes into SamplOS/Trimmed on the SD card. The pad switches to it and the markers reset. SHIFT + Minus restores the previous WAV and markers.
 
 ### Zoom in Trim
 
-In Trim, turn K2 clockwise to magnify the waveform up to 16× or counterclockwise to return to 1×. Turn the encoder to select Start or End to focus the view on that edge. The Zoom field shows the current magnification.
+In Trim, turn K1 to move Start, K2 to zoom up to 16×, and K3 to move End. The waveform focuses on the last selected edge while you zoom. The shaded portion of the waveform is outside the playable region.
+
+### Erase a pad live on Main
+
+While a sequence plays on Main, hold ERASE and hold the pad you want to edit. SamplOS removes that pad’s hits as the playhead reaches them. Release either control to stop. Other pads keep playing.
 
 ### Reverse a sample
 Tap a sample pad and press SHIFT + LOOP on Main or in Sample Edit to toggle Reverse. Press the shortcut again to return to forward playback. The setting saves with the pad.
@@ -376,9 +388,7 @@ Open Sample Edit and select Trim. Press B3 Normalize to open the confirmation. P
 Tap the source pad and open Sample Edit. Go to the Pad tab and select Link To. Use the fader to choose a destination across banks A–H, or hold SHIFT and turn the encoder to step through individual pads. Choose Off to clear the link. The source and destination play together at the source hit's velocity, with each pad's own sample settings. Hitting the destination only plays that pad unless you set a link on it too. Links are one hop per hit and are saved with the sequence's Sample Kit. Recorded source hits use the current link on playback.
 
 ### Refine the trim inside Sample Edit
-On TRIM, select Start or End. Move the fader to place the boundary, or use SHIFT + encoder for a smaller adjustment. Select Zoom and raise it to inspect an edge. Listen to the start and tail before using the new region as a one-shot or loop.
-
-The markers define the playable region. Use the separate trim command on Main when you want to save that region as a new WAV.
+On Trim, select Start or End and move the fader to place the boundary. Hold SHIFT while turning K1, K3, or the encoder to move the active marker by individual frames. Each readout shows the time and exact frame. Tap the pad to audition the playable region.
 
 ### PAD — Choose how a pad plays
 Select VOICE MODE in the Pad tool and use the fader or SHIFT + encoder to choose **POLY** or **MONO**. Newly assigned samples default to Mono voice mode and retain their original stereo channels. Poly lets hits ring together. Mono cuts the previous hit from that pad, including when 16 Levels changes its pitch or Note Repeat triggers it. This is separate from mute groups, which can cut other pads.
@@ -399,9 +409,9 @@ Use FINE for smaller changes in cents. For a backward swell, select REVERSE and 
 Set the trim markers around the part you want analyzed, then press SHIFT + B3 in TUNE. Read the result in KEY / BPM. A drum break can show a BPM even when its key is unknown. For an untrimmed factory break with a tempo in its filename, SamplOS uses that tempo if the file length fits the beat grid. A question mark means SamplOS couldn't identify that value reliably. Try a longer musical phrase for key or a steady loop for tempo. Use those results to guide your pitch and speed adjustments.
 
 ### ENV — Shape the sample volume
-ATTACK is the time to fade in. DECAY is how long the level takes to fall to SUSTAIN. SUSTAIN is a level percentage. RELEASE sets how long the level fades after note-off. The graph shows the envelope as you change the fields.
+ATTACK is the time to fade in. DECAY is how long the level takes to fall to SUSTAIN. SUSTAIN is a level percentage. On a sample pad, RELEASE tapers the end of the trimmed audio. Turn Loop off to hear that taper. A PAD HOLD hit fades quickly when you lift the pad. On a keygroup, RELEASE sets the fade time after note-off. The graph updates as you edit.
 
-For a punchy hit, start with a fast attack and shorten decay. For a soft texture, increase attack and release. Use PAD HOLD to hear how release responds when you let go.
+For a punchy hit, start with a fast attack and shorten decay. For a soft texture, increase attack and release.
 
 ### EQ — Shape the pad with EQ6
 The EQ tab shows the six-band EQ6 response and the live spectrum of the selected pad. Play the pad to see the analyzer move. Turn the encoder to move through each band’s Frequency, Gain and Q. The Curve control follows Q on bands 1 and 6. Move the fader or hold SHIFT and turn the encoder to adjust it. The EQ belongs to the pad and runs before Pad Mixer inserts. It saves with the Sample Kit. Projects from earlier builds keep their existing three-band EQ settings.

@@ -52,19 +52,28 @@
     "database_id": 1486300159,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-12-13T11:37:44Z",
-    "last_commit_at": "2026-12-13T11:36:05Z",
-    "contributors": 3,
+    "pushed_at": "2026-12-14T11:39:20Z",
+    "last_commit_at": "2026-12-14T11:37:55Z",
+    "contributors": 4,
     "open_issues": 0,
     "license": null,
     "description": "SamplOS releases, illustrated manual, and Plugin SDK for the Akai MPC Sample",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0-beta.157-instruments.25",
-      "published_at": "2026-12-13T11:37:44Z"
+      "tag": "v0.1.0-beta.157-instruments.26",
+      "published_at": "2026-12-14T11:39:20Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.0-beta.157-instruments.26",
+        "name": "SamplOS v0.1.0-beta.157-instruments.26",
+        "prerelease": false,
+        "published_at": "2026-12-14T11:39:20Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.26",
+        "body": "- **Live pad erase.** While a sequence plays on Main, hold ERASE and a pad. SamplOS removes that pad’s hits as the playhead reaches them and stops when you release either control.\n- **Sample Edit and Trim.** Start and End show exact frames and times, and the waveform shades audio outside the playable range. Turn K1 or K3 to move a marker, hold SHIFT for single-frame movement, and press SHIFT + B3 to crop.\n- **Pad Tune and Chop.** Tune opened from the tool grid edits the pad. B3 renders pitch and SHIFT + B3 analyzes key and BPM. Chop keeps the source waveform in view, merges the selected edge, and explains common assignment failures.\n- **Background sample edits.** Crop, Normalize, Bit Reduce, and Channels write new WAVs in the background. A finished edit checks its original target before applying.\n- **Audio performance and recovery.** Reduced processing overhead for stereo USB and Arranger playback. Improved recovery from interrupted audio transfers and fixed bugs in recording, slice playback, and stereo echo.\n\n[Setup and installer](https://mpcpluginlab.com/samplos#os-zips) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0-beta.157-instruments.25",
         "name": "SamplOS v0.1.0-beta.157-instruments.25",
@@ -81,15 +90,6 @@
         "published_at": "2026-12-13T08:49:39Z",
         "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.24",
         "body": "- **Copy Automation.** In the Arranger, press B3 to copy a clip or a multi-clip selection. When the clips overlap mixer or insert automation on their tracks, choose which lanes to copy. The footer shows B3 Copy while a clip and an automation lane are selected.\n- **Triplet Record Quantize.** In the Sequencer, B3 cycles through straight and triplet divisions. Triplets are marked T, from 1/4T through 1/128T. Projects saved with a triplet division require this release or later.\n- **Ratchet recording.** Opening 16 Levels from Main keeps rolls on the selected sequence and source pad when you arm recording, even in a project with an Arranger timeline.\n- **Pad and audition playback.** Sample starts and retriggers use a short smoothing ramp to reduce clicks and pops.\n\n[Setup and installer](https://mpcpluginlab.com/samplos#os-zips) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0-beta.157-instruments.23",
-        "name": "SamplOS for MPC Sample beta .23",
-        "prerelease": false,
-        "published_at": "2026-12-13T04:30:20Z",
-        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.23",
-        "body": "- **Chop and Tune.** Chop follows the tapped pad in the selected sequence. Manual markers and unrecorded slice tuning save with the project. Retuning a recorded slice updates matching hits. Marker gestures can be undone in one step.\n- **Arranger time edits.** Ripple Insert and Ripple Delete add or remove bars across all tracks. Duplicate and Insert and Move Section share the same range editor.\n- **Playback pad lights.** Main and the sequence grid show hits from the selected sequence. Arranger shows hits from every playing sequence.\n- **User manual.** Added clearer AI sample generation setup and a Match Samples walkthrough. Updated recording instructions for the USB-C computer connection, rear inputs and built-in mic.\n\n[Setup guide](https://mpcpluginlab.com/samplos#os-install) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
         "truncated": false
       }
     ],
@@ -4611,7 +4611,7 @@
     "pushed_at": "2026-12-14T02:52:32Z",
     "last_commit_at": "2026-12-14T02:52:27Z",
     "contributors": 3,
-    "open_issues": 27,
+    "open_issues": 26,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -7694,7 +7694,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 286,
+    "stars": 287,
     "forks": 75,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
@@ -9070,6 +9070,36 @@
     ],
     "archived": false
   },
+  "m-brudi/rotomatic-mpc": {
+    "full_name": "m-brudi/rotomatic-mpc",
+    "database_id": 1495031693,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-13T14:25:06Z",
+    "last_commit_at": "2026-12-13T14:25:06Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Rotomatic plugin for MPC Sample running Melodee OS",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-13T14:10:44Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Rotomatic Clap",
+        "prerelease": false,
+        "published_at": "2026-12-13T14:10:44Z",
+        "html_url": "https://github.com/m-brudi/rotomatic-mpc/releases/tag/v0.1.0",
+        "body": "**v0.1.0**\r\n- rotomatic clap version\r\n- demo xpm program",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "mansj/triphase-chorus": {
     "full_name": "mansj/triphase-chorus",
     "database_id": 1480560001,
@@ -9326,7 +9356,7 @@
     "pushed_at": "2026-12-14T09:23:56Z",
     "last_commit_at": "2026-12-14T09:23:56Z",
     "contributors": 118,
-    "open_issues": 35,
+    "open_issues": 38,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
