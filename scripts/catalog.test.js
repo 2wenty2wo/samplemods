@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
 import { GITHUB_REPO_RE, readEntries } from './catalog.js';
+import { PACKAGE_PATH } from './downloads.js';
 import { README_PATH_RE, cachedReadmePath, markReadme, readmeForEntry } from './readme-cache.js';
 import { deriveVersionFromTitle } from './watch.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
@@ -223,6 +224,10 @@ try {
 	write('tools/old-boot/tool.yaml', 'name: Old Boot\ndescription: Archived launcher\nauthor: other\nwebsite: https://example.com/old-boot\nstatus: archived\ncompatible: [host]\n');
 	write('tools/other-boot/tool.yaml', 'name: Other Boot\ndescription: Active launcher\nauthor: other\nwebsite: https://example.com/other-boot\ncompatible: [host]\nredirect_from: [legacy-boot]\n');
 	assert.equal(validate().status, 0, 'requires must resolve across sections');
+	for (const selector of ['keys-*-portable.zip', 'kit-*.zip', 'downloads/field-*-mpc.zip']) {
+		write('apps/player/app.yaml', playerRecord + `downloads:\n  - label: ZIP\n    path: ${selector}\n`);
+		assert.equal(validate().status, 0, selector);
+	}
 	const download = (url, extra = '') => write('apps/player/app.yaml', playerRecord +
 		`downloads:\n  - label: Player\n    url: ${url}\n${extra}`);
 	const releases = 'https://github.com/owner/player/releases';
@@ -806,8 +811,12 @@ assert.equal(repoPattern, GITHUB_REPO_RE.source, 'schema and enrich use the same
 for (const ok of ['2wenty2wo/samplemods', 'a-b/c.d_e-f', 'owner/.github', 'owner/a..b']) assert.ok(GITHUB_REPO_RE.test(ok), ok);
 for (const bad of ['../orgs', 'owner/..', 'owner/.', 'a/b?x=1', 'a/b#x', 'a/b%2e', 'a/b)', 'a_b/c', 'a/b/c', ' a/b']) assert.ok(!GITHUB_REPO_RE.test(bad), bad);
 
-// readme_path: one pattern in schema and code, and a cache copy is only served for the file it came from.
+// Keep the schema and runtime path rules in sync.
 const schemaProps = yaml.load(fs.readFileSync(new URL('../schema/mod.yaml', import.meta.url), 'utf8')).properties;
+assert.equal(schemaProps.downloads.items.properties.path.pattern, PACKAGE_PATH.source);
+for (const bad of ['../echo-*.zip', 'dir/echo-*.zip', 'downloads//echo-*.zip', 'echo-*-*.zip', 'echo-*.zip?x', '*-mpc.zip']) {
+	assert.ok(!PACKAGE_PATH.test(bad), bad);
+}
 assert.equal(schemaProps.readme_path.pattern, README_PATH_RE.source, 'schema and readme-cache use the same readme_path pattern');
 for (const ok of ['README.md', 'ports/mpc-sample/README.md', 'docs/Boot Guide.md', 'GUIDE.MD', 'a/..md']) assert.ok(README_PATH_RE.test(ok), ok);
 for (const bad of ['https://x.test/a.md', 'file:a.md', '/a.md', '../a.md', 'a/../b.md', './a.md', 'a/./b.md', 'a//b.md', 'a\\b.md', '%2e%2e/a.md', 'a.md?x', 'a.txt', 'docs/']) assert.ok(!README_PATH_RE.test(bad), bad);

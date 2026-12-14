@@ -31,6 +31,15 @@ globalThis.fetch = async (url, { headers }) => {
   const absent = url.includes('/z/');
   const release = { tag_name: 'v1', name: 'First release', prerelease: false, published_at: '2026-01-01T00:00:00Z', html_url: 'https://github.com/owner/a/releases/tag/v1', body: '**Changes**' + 'x'.repeat(13000) };
   if (url.endsWith('/releases/latest')) return reply(release, absent ? 404 : 200);
+  if (url.includes('/a/contents?')) {
+    assert.ok(process.env.PACKAGE && !globalThis.fetchedRoot, 'only one root lookup for both ZIPs');
+    globalThis.fetchedRoot = true;
+    const sha = 'a'.repeat(40);
+    assert.ok(url.endsWith('?ref=' + sha));
+    return reply(['keys-2.0.0-portable.zip', 'organ-1.0.0-mpc.zip'].map(name => ({
+      name, type: 'file', size: 100, download_url: 'https://raw.githubusercontent.com/owner/a/' + sha + '/' + name
+    })), process.env.PACKAGE === 'missing' ? 404 : 200);
+  }
   if (url.includes('/a/contents/downloads?')) {
     const sha = 'a'.repeat(40);
     assert.ok(url.endsWith('?ref=' + sha));
@@ -264,6 +273,10 @@ downloads:
     asset_pattern: "*-mpc.zip"
   - label: Echo
     path: downloads/echo-*-mpc.zip
+  - label: Keys
+    path: keys-*-portable.zip
+  - label: Organ
+    path: organ-*-mpc.zip
 `);
 	const pinned = `https://raw.githubusercontent.com/owner/a/${'a'.repeat(40)}/downloads/echo-1.0.0-mpc.zip`;
 	for (const mode of ['ok', 'missing']) {
@@ -273,6 +286,9 @@ downloads:
 		const cached = JSON.parse(fs.readFileSync(output, 'utf8'))['owner/a'].packages;
 		assert.equal(cached['Fx-v:*-mpc.zip'].url, zip);
 		assert.equal(cached['downloads/echo-*-mpc.zip'].url, pinned);
+		assert.equal(cached['keys-*-portable.zip']?.url, pinned.replace('downloads/echo-1.0.0-mpc.zip', 'keys-2.0.0-portable.zip'));
+		assert.equal(cached['organ-*-mpc.zip'].version, '1.0.0');
+		assert.equal(!!cached['keys-*-portable.zip'].held, mode === 'missing');
 	}
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });

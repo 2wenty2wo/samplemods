@@ -1,5 +1,5 @@
 import { inspectControls, runInspections } from './plugin-controls.js';
-import { resolvePackages } from './downloads.js';
+import { contentsPath, PACKAGE_PATH, resolvePackages } from './downloads.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,11 +110,17 @@ for (const repo of repos) {
 		const readme = await request(`${repo}/readme`, true);
 		const contributors = await request(`${repo}/contributors?anon=true&per_page=1`, true);
 		const commits = await request(`${repo}/commits?per_page=1`, true);
-		let directory;
+		const directories = {};
 		const sha = commits?.data[0]?.sha;
-		if (rows.some(row => row.path) && /^[a-f0-9]{40}$/.test(sha)) {
-			const result = await request(`${repo}/contents/downloads?ref=${sha}`, true);
-			if (Array.isArray(result?.data)) directory = { sha, files: result.data };
+		if (/^[a-f0-9]{40}$/.test(sha)) {
+			for (const { path } of rows) {
+				const match = path && PACKAGE_PATH.exec(path);
+				if (!match) continue;
+				const folder = match[1] ?? '';
+				if (Object.hasOwn(directories, folder)) continue;
+				const result = await request(repo + contentsPath(folder, sha), true);
+				directories[folder] = Array.isArray(result?.data) ? { sha, files: result.data } : null;
+			}
 		}
 		const lastPage = contributors?.headers.get('link')?.match(/[?&]page=(\d+)[^>]*>; rel="last"/);
 		const release = latest?.data;
@@ -123,7 +129,7 @@ for (const repo of repos) {
 			readmes.set(repo, Buffer.from(readme.data.content, 'base64').toString('utf8').replace(/\r\n/g, '\n'));
 		}
 		const fullName = metadata.full_name ?? repo;
-		const packages = resolvePackages(repo, rows, previous[repo]?.packages, releases?.data ?? [], directory);
+		const packages = resolvePackages(repo, rows, previous[repo]?.packages, releases?.data ?? [], directories);
 		const inspections = await inspectControls(projects, packages, release, previous[repo]?.inspections, inspectionBudget);
 		github[repo] = {
 			full_name: fullName,

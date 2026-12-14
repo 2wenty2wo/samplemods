@@ -18,7 +18,7 @@ If a project itself crashes or needs support, contact its maker through the proj
 ## Before you submit a project
 
 1. **Check for an existing listing.** Search [Sample Mods](https://samplemods.com/) and [open pull requests](https://github.com/2wenty2wo/samplemods/pulls) by project name and repository. Check the download links too. If a listing already covers the project, suggest an update instead of a second entry.
-2. **Show how it relates to the MPC Sample.** Link to the maker’s README or release notes and quote the line naming the MPC Sample or its firmware. “MPC standalone” alone isn’t enough. For a guide or tool, link to the part that explains how to use it with the Sample.
+2. **Show how it relates to the MPC Sample.** Link to the maker’s README, release notes or installation instructions in the download and quote the line naming the MPC Sample or its firmware. “MPC standalone” alone isn’t enough. For a guide or tool, link to the part that explains how to use it with the Sample.
 3. **Separate support from testing.** Tell us what you tested and which versions you used. If you used an emulator, name it and say what worked. Only describe a project as tested on MPC Sample hardware if it ran on the device.
 
 Free, paid and closed-source projects are welcome. Choose either an issue form or a pull request (PR) for the same change, not both.
@@ -86,7 +86,9 @@ status: experimental
 - **Hardware and firmware:** Use `status: experimental` for device software without a documented MPC Sample hardware test. Only list firmware the maker supports. Quote the source in a YAML comment. Use `install: sd-card` for files copied to the card, even if a browser helps install them.
 - **Related projects:** Use `requires` for another project that must be installed and `based_on` for a fork that runs instead of the original. Both take lists of catalog IDs. Reserve `compatible` for launchers.
 
-**Knob FX** use `firmware: 1.4.0+`, `install: sd-card`, `runs_on: [device]` and tags including `knob-fx` and `effect`. Describe the normal and Shift controls when documented. The catalog can read control labels from supported ZIPs. You don’t need to upload a ZIP or type out a manifest.
+**Knob FX** use `install: sd-card`, `runs_on: [device]` and tags including `knob-fx` and `effect`. The stock minimum is `firmware: 1.4.0+` unless the maker requires a newer version. Describe the normal and Shift controls when documented. The catalog can read control labels from supported ZIPs. You don’t need to upload a ZIP or type out a manifest.
+
+If the maker distributes an effect for the Sample but the instructions don’t mention it, link the maker’s download for review. A maintainer can check the ARM64 effect and its [knob mappings](https://github.com/inmusic-software/mpc-plugin-builder-sdk/blob/main/docs/knob-fx.md) for an experimental listing. This is not a hardware test.
 
 **Plugins** list the host app IDs, for example `hosts: [melodee-sample]`. Leave `firmware` off the plugin. The host app lists the firmware it supports.
 
@@ -96,7 +98,7 @@ See the [entry schema](schema/mod.yaml) for all fields. If a project moves or ch
 
 For a project with one GitHub release page, leave out `downloads`. The default button follows the synced release. Check that the maker actually provides the advertised file.
 
-For separate products in one repository, give each button a label and choose **one** method: a release tag prefix and asset pattern, a file path under `downloads/`, or a fixed `url`. For example:
+Related downloads can share a page if they install the same way and have the same compatibility. Show how each one relates to the MPC Sample. Give each button a label and choose **one** method: a release tag prefix and asset pattern, a file path, or a fixed `url`. For example:
 
 ```yaml
 downloads:
@@ -107,7 +109,7 @@ downloads:
     path: downloads/delay-*-mpc.zip
 ```
 
-The first example selects one matching ZIP from a stable release such as `Echo-v1.2.3`. In the second, `*` stands for the version. Automatic buttons appear after the first successful sync. If a fixed GitHub link must point to a particular version, add `pin_reason` beside `url` explaining why.
+The first button selects one matching ZIP from a stable release such as `Echo-v1.2.3`. The second selects a ZIP in `downloads/`. For a ZIP at the repository root, use just the filename, such as `delay-*-portable.zip`. Replace only the three-part version (`1.2.3`) with `*`. Automatic buttons appear after the first successful sync. If a fixed GitHub link must point to a particular version, add `pin_reason` beside `url` explaining why.
 
 ## Add images or videos
 

@@ -44,6 +44,18 @@ test('pins the latest numeric version of one renamed path at HEAD', async () => 
 		url: next.download_url, version: '1.10.0' });
 });
 
+test('repair stays in the original folder and keeps the exact package suffix', async () => {
+	const rootFile = f => ({ ...f, name: f.name.replace('-mpc.zip', '-portable.zip'),
+		download_url: f.download_url.replace('/downloads/', '/').replace('-mpc.zip', '-portable.zip') });
+	const root = { ...input, row: { ...input.row, path: 'tape-fx-*-portable.zip' },
+		old: { ...input.old, url: rootFile({ ...next, download_url: input.old.url }).download_url } };
+	const { urls, result } = await match(root, [rootFile(next), file('TapeFX-', '4.0.0')]);
+	assert.equal(urls.at(-1), `${api}/contents?ref=${sha}`);
+	assert.equal(result?.row.path, 'TapeFX-*-portable.zip');
+	assert.equal(result.url, rootFile(next).download_url);
+	assert.equal((await match(root, [next])).result, null);
+});
+
 function release(tag = 'TapeFX-v', version = '1.10.0', stem = 'Maker-TapeFX-', assetVersion = version) {
 	const tag_name = tag + version;
 	const name = `${stem}${assetVersion}-mpc.zip`;
