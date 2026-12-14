@@ -1,0 +1,17 @@
+name: Gatez
+description: >-
+  A digital reverb pedal with the 80s gated sound as its hero: Room, two Halls, Plate, a ping-pong Delay and Gate, with four gate shapes (Gate, Nonlin, Reverse, Duck), hold, threshold, snap, pre-delay, width and lo cut. Runs as a Knob FX on the MPC Sample, with Time, Mode and E.Level on the knobs and Pre EQ, Shape and Hold on Shift.
+repo: GreasyCratez/Gatez
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - reverb
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

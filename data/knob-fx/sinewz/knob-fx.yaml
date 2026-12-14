@@ -1,0 +1,17 @@
+name: Sinewz
+description: >-
+  One LFO into a dirty scanning band-pass or a through-zero chop. Rate runs from a slow throb up into audio-rate ring; bias sets the centre or the grit, with selectable wave shapes, range and stereo. Runs as a Knob FX on the MPC Sample, with Freq, Depth and Mix on the knobs and Bias, Mode and Reso on Shift.
+repo: GreasyCratez/Sinewz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

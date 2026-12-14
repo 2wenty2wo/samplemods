@@ -1,0 +1,17 @@
+name: Foxhole
+description: >-
+  A buffer and granular repeat pedal: it grabs a grain of what you play (200-600 ms) and repeats it for 100 ms to 10 s, captured continuously, on a threshold or by hand, with stutter, rising, falling, wobbling or random pitch, a preamp you can clip and a filter. Runs as a Knob FX on the MPC Sample, with Duration, Size and Mix on the knobs and Pitch, Thresh and Preamp on Shift.
+repo: GreasyCratez/Foxhole
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - glitch
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
