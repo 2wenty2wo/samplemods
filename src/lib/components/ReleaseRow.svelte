@@ -281,7 +281,7 @@
 	}
 
 	.release-row.is-compact:hover {
-		background: rgb(27 28 32 / 0.04);
+		background: var(--mpc-row-hover);
 	}
 
 	.compact-grid {
@@ -465,7 +465,7 @@
 		margin: 0;
 		font-size: 0.84rem;
 		line-height: 1.4;
-		color: #2c2e36;
+		color: var(--mpc-pad-desc);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -496,7 +496,7 @@
 
 	@media (hover: hover) and (pointer: fine) {
 		.release-summary:hover {
-			background: #dedad3;
+			background: var(--mpc-summary-hover);
 			color: var(--mpc-pad-text);
 		}
 	}
@@ -508,7 +508,7 @@
 	}
 
 	.release-details[open] .release-summary {
-		border-bottom: 1px solid rgb(27 28 32 / 0.12);
+		border-bottom: 1px solid var(--mpc-divider-subtle);
 	}
 
 	.release-notes-box {
@@ -525,7 +525,7 @@
 		gap: 0.4rem;
 		padding: 0.45rem 0.85rem;
 		background: color-mix(in srgb, var(--mpc-body-mid) 40%, var(--mpc-body-light));
-		border-top: 1px solid rgb(27 28 32 / 0.12);
+		border-top: 1px solid var(--mpc-divider-subtle);
 		font-family: var(--font-mono);
 		font-size: 0.74rem;
 	}

@@ -171,7 +171,7 @@ import { hostnameOf } from '$lib/categories.js';
 
 @media (hover: hover) and (pointer: fine) {
 	.release-summary:hover {
-		background: #dedad3;
+		background: var(--mpc-summary-hover);
 		color: var(--mpc-pad-text);
 	}
 }
@@ -183,7 +183,7 @@ import { hostnameOf } from '$lib/categories.js';
 	}
 
 .release-details[open] .release-summary {
-		border-bottom: 1px solid rgb(27 28 32 / 0.12);
+		border-bottom: 1px solid var(--mpc-divider-subtle);
 	}
 
 .release-notes-box {
@@ -197,7 +197,7 @@ import { hostnameOf } from '$lib/categories.js';
 		margin: 0;
 		padding: 0.55rem 1rem;
 		background: color-mix(in srgb, var(--mpc-body-mid) 40%, var(--mpc-body-light));
-		border-top: 1px solid rgb(27 28 32 / 0.12);
+		border-top: 1px solid var(--mpc-divider-subtle);
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
 		font-weight: 600;

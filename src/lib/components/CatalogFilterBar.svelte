@@ -418,7 +418,7 @@
 		align-items: start;
 		gap: 0.75rem 0.85rem;
 		padding-top: 0.75rem;
-		border-top: 1px solid rgb(27 28 32 / 0.14);
+		border-top: 1px solid var(--mpc-divider);
 	}
 
 .deck-field {
@@ -589,7 +589,7 @@
 		padding: 0.13rem 0.3rem;
 		border-radius: 3px;
 		background: var(--mpc-btn-orange);
-		color: #1b1d24;
+		color: var(--mpc-btn-lit-ink);
 	}
 
 /* Phones: one sideways row of sections, search beside "More filters", firmware + sort folded away. */
@@ -665,10 +665,10 @@
 
 		.more-filters-btn[aria-expanded='true'] {
 			transform: translateY(1px);
-			background: linear-gradient(180deg, #4f535d 0%, #5d616c 100%);
+			background: linear-gradient(180deg, var(--mpc-btn-pressed-top) 0%, var(--mpc-btn-pressed-bot) 100%);
 			box-shadow:
 				inset 0 2px 3px rgb(0 0 0 / 0.3),
-				0 1px 0 var(--mpc-silkscreen);
+				0 1px 0 var(--mpc-btn-socket);
 		}
 
 		.more-caret {

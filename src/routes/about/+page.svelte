@@ -210,7 +210,7 @@
 
 	.info-card p {
 		margin: 0;
-		color: #25272e;
+		color: var(--mpc-copy-ink);
 		line-height: 1.55;
 		max-width: 74ch;
 	}
@@ -223,7 +223,7 @@
 	}
 
 	.info-card a:not(.hw-action-btn):hover {
-		color: #000;
+		color: var(--mpc-silkscreen-hover);
 		text-decoration: none;
 	}
 
@@ -233,7 +233,7 @@
 		font-weight: 700;
 		color: var(--mpc-silkscreen);
 		background: var(--mpc-body-light);
-		border: 1px solid rgb(27 28 32 / 0.16);
+		border: 1px solid var(--mpc-divider-strong);
 		border-radius: 5px;
 		padding: 0.45rem 0.75rem;
 		width: fit-content;
@@ -251,7 +251,7 @@
 		padding-left: 1.15rem;
 		display: grid;
 		gap: 0.5rem;
-		color: #25272e;
+		color: var(--mpc-copy-ink);
 		line-height: 1.5;
 		font-size: 0.92rem;
 		max-width: 76ch;

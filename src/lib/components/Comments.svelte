@@ -88,7 +88,7 @@
 		border-radius: 5px;
 		background: var(--mpc-body-light);
 		padding: 0.85rem;
-		border: 1px solid rgb(27 28 32 / 0.14);
+		border: 1px solid var(--mpc-divider);
 	}
 
 	.giscus-mount :global(.giscus),

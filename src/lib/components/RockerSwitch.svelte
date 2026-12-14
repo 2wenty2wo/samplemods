@@ -204,13 +204,13 @@
 	/* Static active fill until the sliding pill is measured (SSR / first paint). */
 	.rocker:not(.pill-ready) .rocker-btn[aria-pressed='true'] {
 		background: var(--btn-lit, var(--mpc-btn-orange));
-		color: var(--mpc-pad-text);
+		color: var(--mpc-btn-lit-ink);
 		box-shadow: 0 0 8px color-mix(in srgb, var(--btn-lit, var(--mpc-btn-orange)) 55%, transparent);
 	}
 
 	.rocker.pill-ready .rocker-btn[aria-pressed='true'] {
 		background: transparent;
-		color: var(--mpc-pad-text);
+		color: var(--mpc-btn-lit-ink);
 		box-shadow: none;
 	}
 
@@ -220,7 +220,7 @@
 
 	.rocker-btn[aria-pressed='true'] .r-count {
 		background: rgb(0 0 0 / 0.18);
-		color: var(--mpc-pad-text);
+		color: var(--mpc-btn-lit-ink);
 		opacity: 0.95;
 	}
 </style>

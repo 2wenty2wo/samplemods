@@ -130,7 +130,7 @@
 	}
 
 	.media-toggle-btn {
-		border: 1px solid rgb(27 28 32 / 0.24);
+		border: 1px solid var(--mpc-divider-strong);
 		border-radius: 4px;
 		background: var(--mpc-body-mid);
 		color: var(--mpc-silkscreen);
@@ -146,7 +146,7 @@
 
 	.media-toggle-btn:hover {
 		background: var(--mpc-pad-card-hover);
-		border-color: rgb(27 28 32 / 0.45);
+		border-color: var(--mpc-panel-border);
 	}
 
 	.shot-grid {

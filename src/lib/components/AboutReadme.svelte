@@ -139,14 +139,14 @@
 /* —— README / About Card & Prose Styles —— */
 
 .readme-card {
-		background: #f4f2ef;
-		color: #1c1e24;
-		border: 1.5px solid #282b34;
+		background: var(--mpc-prose-bg);
+		color: var(--mpc-prose-ink);
+		border: 1.5px solid var(--mpc-panel-border);
 		border-top: 4px solid var(--pad-glow, var(--mpc-btn-orange));
 		border-radius: var(--radius);
 		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.55),
-			0 2px 0 #1b1d24;
+			inset 0 1px 0 var(--mpc-panel-highlight),
+			0 2px 0 var(--mpc-panel-shadow);
 		overflow: hidden;
 		width: 100%;
 	}
@@ -195,7 +195,7 @@
 		position: absolute;
 		inset: auto 0 0 0;
 		height: 120px;
-		background: linear-gradient(180deg, rgb(244 242 239 / 0) 0%, #f4f2ef 90%);
+		background: linear-gradient(180deg, var(--mpc-prose-fade-from) 0%, var(--mpc-prose-bg) 90%);
 		pointer-events: none;
 		opacity: 1;
 		transition: opacity 180ms var(--ease-out);
@@ -219,7 +219,7 @@
 		display: flex;
 		justify-content: center;
 		padding: 0.25rem 1.5rem 1rem;
-		background: #f4f2ef;
+		background: var(--mpc-prose-bg);
 	}
 
 .readme-toggle-btn {
@@ -229,7 +229,7 @@
 .readme-footer {
 		padding: 0.65rem 1.5rem;
 		background: var(--mpc-body-mid);
-		border-top: 1px solid rgb(27 28 32 / 0.14);
+		border-top: 1px solid var(--mpc-divider);
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
 		display: flex;

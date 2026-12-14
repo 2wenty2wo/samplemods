@@ -12,7 +12,7 @@
 		font-family: var(--font-sans);
 		font-size: 0.94rem;
 		line-height: 1.62;
-		color: #1e2028;
+		color: var(--mpc-prose-ink);
 		overflow-wrap: anywhere;
 	}
 
@@ -32,7 +32,7 @@
 	.prose :global(h6) {
 		font-family: var(--font-display);
 		font-weight: 800;
-		color: #12141a;
+		color: var(--mpc-prose-heading);
 		line-height: 1.25;
 		margin: 1.35em 0 0.5em;
 	}
@@ -41,7 +41,7 @@
 	.prose :global(h2) {
 		font-size: 1.16rem;
 		padding-bottom: 0.25rem;
-		border-bottom: 1px solid #dad6d0;
+		border-bottom: 1px solid var(--mpc-prose-border);
 	}
 
 .prose :global(h3) {
@@ -75,8 +75,8 @@
 .prose :global(code) {
 		font-family: var(--font-mono);
 		font-size: 0.84em;
-		background: #e3dfd9;
-		color: #181a20;
+		background: var(--mpc-prose-code-bg);
+		color: var(--mpc-prose-code-ink);
 		padding: 0.14em 0.36em;
 		border-radius: 4px;
 	}
@@ -102,10 +102,10 @@
 
 .prose :global(blockquote) {
 		border-left: 3px solid var(--mpc-btn-orange);
-		background: #eae6e0;
+		background: var(--mpc-prose-quote-bg);
 		padding: 0.55rem 0.9rem;
 		border-radius: 0 5px 5px 0;
-		color: #2c2f3a;
+		color: var(--mpc-prose-quote-ink);
 	}
 
 .prose :global(img) {
@@ -126,23 +126,23 @@
 
 .prose :global(th),
 	.prose :global(td) {
-		border: 1px solid #c9c5be;
+		border: 1px solid var(--mpc-prose-table-border);
 		padding: 0.42rem 0.65rem;
 		text-align: left;
 	}
 
 .prose :global(th) {
-		background: #e3dfd9;
+		background: var(--mpc-prose-code-bg);
 		font-weight: 700;
 	}
 
 .prose :global(tr:nth-child(even) td) {
-		background: #ece9e4;
+		background: var(--mpc-prose-table-alt);
 	}
 
 .prose :global(hr) {
 		border: none;
-		border-top: 1px solid #d4d0c9;
+		border-top: 1px solid var(--mpc-prose-hr);
 		margin: 1.25rem 0;
 	}
 
