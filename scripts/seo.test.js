@@ -49,7 +49,7 @@ if (!fs.existsSync(dataFile)) {
 const mods = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
 assert.ok(mods.length > 0);
 const pages = buildSitemapEntries(mods, '');
-assert.equal(pages.length, mods.length + 6 + new Set(mods.map((m) => m.author)).size, 'homepage + releases + about + submit + makers + boots + each entry and maker');
+assert.equal(pages.length, mods.length + 7 + new Set(mods.map((m) => m.author)).size);
 assert.equal(pages[0].loc, 'https://samplemods.com/');
 assert.ok(pages.every((p) => p.loc.startsWith('https://samplemods.com/')));
 
@@ -57,6 +57,7 @@ const locs = new Set(pages.map((p) => p.loc));
 assert.ok(locs.has('https://samplemods.com/releases/'));
 assert.ok(locs.has('https://samplemods.com/makers/'));
 assert.ok(locs.has('https://samplemods.com/boots/'));
+assert.ok(locs.has('https://samplemods.com/privacy/'));
 for (const author of new Set(mods.map((entry) => entry.author))) {
 	assert.ok(locs.has(`https://samplemods.com${makerPath(author)}`), author);
 }
@@ -77,7 +78,7 @@ for (const entry of mods) {
 
 const xml = renderSitemapXml(pages);
 assert.match(xml, /<urlset /);
-assert.equal((xml.match(/<url>/g) ?? []).length, mods.length + 6 + new Set(mods.map((m) => m.author)).size);
+assert.equal((xml.match(/<url>/g) ?? []).length, pages.length);
 
 const og = path.join(root, 'static', 'og-default.png');
 assert.ok(fs.existsSync(og), 'static/og-default.png must exist');
@@ -96,6 +97,21 @@ const hasFreshBuild =
 if (requireBuild || hasFreshBuild) {
 	assert.ok(fs.existsSync(homeHtml), 'build/index.html missing — run npm run build first');
 	const home = fs.readFileSync(homeHtml, 'utf8');
+	const privacy = fs.readFileSync(path.join(root, 'build', 'privacy', 'index.html'), 'utf8');
+	for (const html of [home, privacy]) {
+		assert.match(html, /<footer\b.*?href="\/privacy\/"[^>]*>Privacy<\/a>/s);
+	}
+	assert.ok(privacy.includes('href="https://samplemods.com/privacy/"'));
+	assert.match(privacy, /Last updated[^<]*<time datetime="\d{4}-\d{2}-\d{2}"/);
+	assert.match(privacy, /href="\/makers\/"[^>]*>maker profiles/i);
+	assert.match(privacy, /href="[^"]*issues\/new\?template=change-entry\.yml[^"]*"[^>]*>request a correction or removal/i);
+	assert.match(privacy, /repository history/i);
+	assert.match(privacy, /GitHub Pages.*?IP address/s);
+	assert.match(privacy, /Giscus.*?automatically/s);
+	assert.match(privacy, /YouTube.*?before.*?play/s);
+	assert.ok(privacy.includes('/discussions/categories/general"'));
+	assert.match(privacy, /issues and discussions are public.*?private information.*?request a correction or removal/s);
+	assert.doesNotMatch(privacy, /mailto:|giscus-mount|<iframe/);
 	for (const route of ['submit', 'about']) {
 		const html = fs.readFileSync(path.join(root, 'build', route, 'index.html'), 'utf8');
 		assert.ok(html.includes('Edit this page'), `${route}: use the project edit link label`);
@@ -157,7 +173,8 @@ if (requireBuild || hasFreshBuild) {
 		}
 	}
 	const sitemap = fs.readFileSync(path.join(root, 'build', 'sitemap.xml'), 'utf8');
-	assert.equal((sitemap.match(/<url>/g) ?? []).length, mods.length + 6 + new Set(mods.map((m) => m.author)).size);
+	assert.ok(sitemap.includes('<loc>https://samplemods.com/privacy/</loc>'));
+	assert.equal((sitemap.match(/<url>/g) ?? []).length, pages.length);
 	console.log('SEO checks passed (including build/ HTML assertions).');
 } else {
 	console.log('SEO checks passed (build/ stale or absent — HTML assertions deferred to postbuild).');

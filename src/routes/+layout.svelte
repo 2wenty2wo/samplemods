@@ -150,6 +150,7 @@
 					<a href="{base}/scene/">Scene</a>
 					<a href="{base}/submit/">Submit</a>
 					<a href="{base}/about/">About</a>
+					<a href="{base}/privacy/">Privacy</a>
 				</nav>
 
 				<div class="footer-actions">

@@ -15,7 +15,7 @@ export function entryLastmod(entry) {
 }
 
 /**
- * Canonical sitemap URLs: home, releases, makers, boots, about, submit, and every entry (not legacy /mod/ stubs).
+ * Canonical sitemap URLs: home, releases, makers, boots, about, privacy, submit, and every entry (not legacy /mod/ stubs).
  * @param {Array<{ id: string, section: string, pushed_at?: string | null, released?: string | null, latest_release?: { published_at?: string | null } | null }>} entries
  * @param {string} [base='']
  */
@@ -27,6 +27,7 @@ export function buildSitemapEntries(entries, base = '') {
 		{ loc: absoluteUrl('/makers/', base) },
 		{ loc: absoluteUrl('/boots/', base) },
 		{ loc: absoluteUrl('/about/', base) },
+		{ loc: absoluteUrl('/privacy/', base) },
 		{ loc: absoluteUrl('/submit/', base) }
 	];
 
