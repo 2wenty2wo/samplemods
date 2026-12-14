@@ -35,9 +35,9 @@ New star-list PRs include advisory evidence from public upstream projects. A hol
 ## What gets in
 
 - **MPC Sample only.** The README, release notes or packaged installation instructions must name the MPC Sample or its firmware (1.3.0.12, 1.4.0.x). "Akai MPC standalone" is not enough. Quote the line in the PR. No explicit support means report it, don't add it.
-- List each independently distributed product once, even when several share a repository. Keep a suite shipped as one package together. List firmware variants on the same product page.
-- Check the actual product and download before calling it a duplicate. Update the existing entry for a port. Verify Sample support separately for each product; a shared repo or a sibling’s instructions aren’t evidence.
-- Give each product its own ID and scope its downloads and releases to that product. Discovery tracks repositories, so record unconfirmed siblings for follow-up before listing the first product.
+- For a mixed-device collection, don't list the whole set because one item mentions the Sample. Include only separately downloadable items with their own support evidence.
+- If a new repo is a port of an existing entry, update that entry. Check the existing downloads before adding a listing so the same project isn't listed twice.
+- Use one listing per project, not per download. Keep a collection together with labelled downloads for the items that document Sample support. Separate projects (an OS and a boot loader, say) can share a repository without sharing a listing.
 - Skip guides that cover many devices with the Sample as one of them, and dev notes that only summarise entries already in the catalog.
 - Paid and closed-source entries are allowed (`price`, `source`).
 - When you close a candidate PR, take the repo off the star list too, or the bot drafts it again.
@@ -55,8 +55,8 @@ Verify the suggested section against the maker’s README before accepting a dra
 
 ## Entry fields
 
-- **`name`:** the product name the README uses, as written. Never the repo slug, and never "Name: tagline".
-- **`description`:** one or two plain sentences on what it does. For page-based controls, explain how to choose a page. For fixed Knob FX controls, follow the house pattern: "Runs as a Knob FX on the MPC Sample, with A, B and C on the knobs and D, E and F on Shift."
+- **`name`:** the maker's project name, not a repository slug or tagline. If a collection has no published title, use the maker's name and a short description of the collection.
+- **`description`:** one or two plain sentences on what it does. For page-based controls, explain how to select a page. For fixed Knob FX controls, follow the house pattern: "Runs as a Knob FX on the MPC Sample, with A, B and C on the knobs and D, E and F on Shift."
 - **`firmware`:** only builds the maker states, with the quote as a YAML comment. A new build is added alongside 1.3.0.12, never replacing it. Websites and guides have no `firmware`.
 - **`firmware_ignore`:** for firmware mentions that aren't support claims. Example CLI output and "not supported" warnings go here, with the reason as a comment.
 - **`status: experimental`:** when the maker hasn't recorded a test on an MPC Sample, including a tested list that names only other devices. Quote the line.

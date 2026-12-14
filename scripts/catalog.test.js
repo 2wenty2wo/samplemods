@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
-import { GITHUB_REPO_RE, matchesRelease, readEntries } from './catalog.js';
+import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { PACKAGE_PATH } from './downloads.js';
 import { README_PATH_RE, cachedReadmePath, markReadme, readmeForEntry } from './readme-cache.js';
 import { deriveVersionFromTitle } from './watch.js';
@@ -27,16 +27,6 @@ assert.equal(releaseDisplayLabel('card-latest', 'Demo: SD card zip (built 2026-1
 assert.equal(releaseDisplayLabel('nightly', 'Demo rolling build'), 'nightly');
 assert.equal(releaseDisplayLabel('stable', 'Demo 1.2.3'), 'Demo 1.2.3');
 assert.equal(releaseDisplayLabel(null, null), '');
-
-const echo = { downloads: [{ release_prefix: 'Echo-', asset_pattern: '*-mpc.zip' }] };
-assert.equal(matchesRelease(echo, 'Echo-1.2.0'), true);
-for (const tag of ['Echo-Pro-2.0.0', 'Echo-1.2', 'Echo-1.2.0-rc', 'Echo-01.2.0', 'Room-1.2.0', undefined, null, 42]) {
-	assert.equal(matchesRelease(echo, tag), false, String(tag));
-}
-assert.equal(matchesRelease({ ...echo, release_prefix: 'Echo-' }, 'Echo-Pro-2.0.0'), true);
-assert.equal(matchesRelease({ release_prefix: 'Echo-' }, undefined), false);
-assert.equal(matchesRelease({}, undefined), true);
-assert.equal(matchesRelease({ downloads: [{ path: 'echo-*-mpc.zip' }] }, 'Echo-1.2.0'), false);
 
 // selectNewestCatalogEntries: newest-first order + limit + null added handling; may overlap Latest releases
 {
@@ -670,10 +660,6 @@ try {
 
 	write('tools/kit/tool.yaml', 'name: Kit\ndescription: Full kit\nrepo: owner/kit\nauthor: owner\nrelease_prefix: v\n');
 	write('tools/boot/tool.yaml', 'name: Boot\ndescription: Boot menu\nrepo: owner/kit\nauthor: owner\nrelease_prefix: boot-\n');
-	for (const [id, selector] of [['keys', 'path: keys-*-portable.zip'], ['organ', 'path: downloads/organ-*-mpc.zip'],
-		['card', 'release_prefix: card-\n    asset_pattern: "*-mpc.zip"']]) {
-		write(`apps/${id}/app.yaml`, `name: ${id}\ndescription: Demo\nrepo: owner/kit\nauthor: owner\ndownloads:\n  - label: ZIP\n    ${selector}\n`);
-	}
 	write('tools/boot/about.md', '# Boot about');
 	write('github.json', JSON.stringify({
 		'owner/player': {
@@ -693,29 +679,10 @@ try {
 			]
 		}
 	}));
-	const keysUrl = `https://raw.githubusercontent.com/owner/kit/${'a'.repeat(40)}/keys-1.0.0-portable.zip`;
-	const shared = JSON.parse(fs.readFileSync(path.join(dataDir, 'github.json')));
-	shared['owner/kit'].releases.push(
-		{ tag: 'card-1.0.0', published_at: '2026-01-15' },
-		{ tag: 'card-1.1.0', published_at: '2026-02-01' },
-		{ tag: 'card-pro-2.0.0', published_at: '2026-03-01' }
-	);
-	shared['owner/kit'].packages = { 'keys-*-portable.zip': { version: '1.0.0', url: keysUrl } };
-	write('github.json', JSON.stringify(shared));
 	assert.equal(validate().status, 0, 'shared-repo release_prefix entries must validate');
 	result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);
 	output = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/data.json'), 'utf8'));
-	const split = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
-	for (const id of ['keys', 'organ']) {
-		const product = output.find(entry => entry.id === id);
-		assert.equal(product.latest_release, null, 'committed files do not inherit a sibling release');
-		assert.deepEqual(product.downloads, id === 'keys' ? [{ label: 'ZIP', url: keysUrl }] : []);
-		assert.deepEqual(split[id].releases, []);
-		assert.deepEqual(split[id].release_history, []);
-	}
-	assert.equal(output.find(entry => entry.id === 'card').latest_release.tag, 'card-1.1.0');
-	assert.deepEqual(split.card.release_history.map(r => r.tag), ['card-1.1.0', 'card-1.0.0']);
 	const kit = output.find((entry) => entry.id === 'kit');
 	const boot = output.find((entry) => entry.id === 'boot');
 	assert.deepEqual(kit.latest_release, { tag: 'v2.0.0', published_at: '2026-02-01', label: 'v2.0.0' });
@@ -844,7 +811,7 @@ assert.equal(repoPattern, GITHUB_REPO_RE.source, 'schema and enrich use the same
 for (const ok of ['2wenty2wo/samplemods', 'a-b/c.d_e-f', 'owner/.github', 'owner/a..b']) assert.ok(GITHUB_REPO_RE.test(ok), ok);
 for (const bad of ['../orgs', 'owner/..', 'owner/.', 'a/b?x=1', 'a/b#x', 'a/b%2e', 'a/b)', 'a_b/c', 'a/b/c', ' a/b']) assert.ok(!GITHUB_REPO_RE.test(bad), bad);
 
-// readme_path: one pattern in schema and code, and a cache copy is only served for the file it came from.
+// Keep the schema and runtime path rules in sync.
 const schemaProps = yaml.load(fs.readFileSync(new URL('../schema/mod.yaml', import.meta.url), 'utf8')).properties;
 assert.equal(schemaProps.downloads.items.properties.path.pattern, PACKAGE_PATH.source);
 for (const bad of ['../echo-*.zip', 'dir/echo-*.zip', 'downloads//echo-*.zip', 'echo-*-*.zip', 'echo-*.zip?x', '*-mpc.zip']) {

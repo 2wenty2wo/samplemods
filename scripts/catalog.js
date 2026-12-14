@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
-import { STABLE_VERSION } from './downloads.js';
 
 /** GitHub owner/name with no `.` or `..` repo segment; must match `repo.pattern` in schema/mod.yaml. */
 export const GITHUB_REPO_RE = /^[A-Za-z0-9-]+\/(?!\.\.?$)[A-Za-z0-9._-]+$/;
@@ -19,27 +18,6 @@ export const SECTION_FILES = {
 };
 const IMAGE_EXTS = new Set(['.svg', '.png', '.webp', '.jpg', '.jpeg', '.gif']);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-
-// A single selector identifies the product. null means files only; undefined keeps repo-wide releases.
-export function releasePrefix(record) {
-	if (record.release_prefix || record.downloads?.length !== 1) return record.release_prefix;
-	const [row] = record.downloads;
-	return row.path ? null : row.release_prefix;
-}
-
-// A shared repository's name and default README can describe a different product.
-export function evidenceScope(record) {
-	const repoWide = releasePrefix(record) === undefined;
-	return { repoName: repoWide, readme: repoWide || !!record.readme_path };
-}
-
-export function matchesRelease(record, tag) {
-	const prefix = releasePrefix(record);
-	if (prefix === undefined) return true;
-	if (prefix === null || typeof tag !== 'string' || !tag.startsWith(prefix)) return false;
-	// Explicit channels accept any suffix; inferred products follow the download selector.
-	return !!record.release_prefix || STABLE_VERSION.test(tag.slice(prefix.length));
-}
 
 export function readEntries(dataDir = path.join(root, 'data')) {
 	const entries = [];

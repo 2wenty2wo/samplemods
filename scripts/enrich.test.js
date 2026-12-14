@@ -32,7 +32,7 @@ globalThis.fetch = async (url, { headers }) => {
   const release = { tag_name: 'v1', name: 'First release', prerelease: false, published_at: '2026-01-01T00:00:00Z', html_url: 'https://github.com/owner/a/releases/tag/v1', body: '**Changes**' + 'x'.repeat(13000) };
   if (url.endsWith('/releases/latest')) return reply(release, absent ? 404 : 200);
   if (url.includes('/a/contents?')) {
-    assert.ok(process.env.PACKAGE && !globalThis.fetchedRoot, 'one root lookup per repo, only when needed');
+    assert.ok(process.env.PACKAGE && !globalThis.fetchedRoot, 'only one root lookup for both ZIPs');
     globalThis.fetchedRoot = true;
     const sha = 'a'.repeat(40);
     assert.ok(url.endsWith('?ref=' + sha));
@@ -59,9 +59,7 @@ globalThis.fetch = async (url, { headers }) => {
       { ...release, tag_name: 'boot-3' },
       { ...release, tag_name: 'boot-2' },
       { ...release, tag_name: 'boot-4', published_at: '2026-02-01T00:00:00Z' },
-      { ...release, tag_name: 'boot-1' },
-      ...[3, 2, 1].map(n => ({ ...release, tag_name: 'Keys-Pro-' + n + '.0.0' })),
-      { ...release, tag_name: 'Keys-1.2.0', published_at: '2025-12-01T00:00:00Z' }]);
+      { ...release, tag_name: 'boot-1' }]);
     if (url.includes('owner/z') || (url.includes('owner/a') && !process.env.EXPECT_PREFIX)) assert.match(url, /per_page=3/);
     return reply(absent ? [] : [release, { ...release, tag_name: 'v0.9', prerelease: true, body: null }]);
   }
@@ -203,18 +201,10 @@ try {
 	fs.writeFileSync(path.join(fixture, 'data', 'mods', 'a', 'mod.yaml'), 'repo: owner/a\nrelease_prefix: v\n');
 	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\n');
 	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'about.md'), '# Boot about');
-	fs.mkdirSync(path.join(fixture, 'data/tools/keys'));
-	fs.writeFileSync(path.join(fixture, 'data/tools/keys/tool.yaml'), `repo: owner/a
-downloads:
-  - label: Keys
-    release_prefix: Keys-
-    asset_pattern: "*-mpc.zip"
-`);
 	const shared = run({ EXPECT_PREFIX: '1', BUSY: '1' });
 	assert.equal(shared.status, 0, shared.stderr);
 	const tags = JSON.parse(fs.readFileSync(output))['owner/a'].releases.map(r => r.tag);
-	assert.deepEqual(tags.slice(10), ['boot-3', 'boot-2', 'boot-4', 'Keys-1.2.0'], 'retain the newest three per product in original API order');
-	fs.rmSync(path.join(fixture, 'data/tools/keys'), { recursive: true });
+	assert.deepEqual(tags.slice(10), ['boot-3', 'boot-2', 'boot-4'], 'retain the newest three in original API order');
 	assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(output, 'utf8'))), ['owner/a', 'owner/gone', 'owner/z'], 'shared repo fetched once');
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME');
 	assert.ok(!fs.existsSync(path.join(fixture, 'data/readme/a-boot.md')), 'about.md entries skip README mirroring');
@@ -283,21 +273,22 @@ downloads:
     asset_pattern: "*-mpc.zip"
   - label: Echo
     path: downloads/echo-*-mpc.zip
+  - label: Keys
+    path: keys-*-portable.zip
+  - label: Organ
+    path: organ-*-mpc.zip
 `);
-	for (const [file, selector] of [['tools/a-boot/tool', 'keys-*-portable.zip'], ['apps/a-port/app', 'organ-*-mpc.zip']]) {
-		fs.writeFileSync(path.join(fixture, `data/${file}.yaml`), `repo: owner/a\ndownloads:\n  - label: ZIP\n    path: ${selector}\n`);
-	}
 	const pinned = `https://raw.githubusercontent.com/owner/a/${'a'.repeat(40)}/downloads/echo-1.0.0-mpc.zip`;
 	for (const mode of ['ok', 'missing']) {
 		const result = run({ PACKAGE: mode });
 		assert.equal(result.status, 0, result.stderr);
 		if (mode === 'missing') assert.match(result.stderr, /::warning::.*Fx-v/);
 		const cached = JSON.parse(fs.readFileSync(output, 'utf8'))['owner/a'].packages;
+		assert.equal(cached['Fx-v:*-mpc.zip'].url, zip);
+		assert.equal(cached['downloads/echo-*-mpc.zip'].url, pinned);
 		assert.equal(cached['keys-*-portable.zip']?.url, pinned.replace('downloads/echo-1.0.0-mpc.zip', 'keys-2.0.0-portable.zip'));
 		assert.equal(cached['organ-*-mpc.zip'].version, '1.0.0');
 		assert.equal(!!cached['keys-*-portable.zip'].held, mode === 'missing');
-		assert.equal(cached['Fx-v:*-mpc.zip'].url, zip);
-		assert.equal(cached['downloads/echo-*-mpc.zip'].url, pinned);
 	}
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });

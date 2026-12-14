@@ -3,7 +3,7 @@ import { Lexer } from 'marked';
 import { evidenceKey, preserveReviews } from './firmware-decisions.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evidenceScope, matchesRelease, readEntries, SECTION_FILES } from './catalog.js';
+import { readEntries, SECTION_FILES } from './catalog.js';
 import { markdownText, optionalRequest, request } from './check-star-list.js';
 import { readmeForEntry } from './readme-cache.js';
 
@@ -100,9 +100,9 @@ export function scanEntry(entry, { readme = '', releases = [] } = {}) {
 			byBuild.set(build, flag);
 		}
 	}
-	if (evidenceScope(record).readme) collect(readme, { type: 'readme' });
+	collect(readme, { type: 'readme' });
 	for (const { tag, body, html_url, published_at } of releases) {
-		if (!matchesRelease(record, tag)) continue;
+		if (record.release_prefix && !tag?.startsWith(record.release_prefix)) continue;
 		collect(body ?? '', { type: 'release', tag, html_url, published_at });
 	}
 	return [...byBuild.values()].filter(({ build, kind }) => {

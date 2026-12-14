@@ -3,7 +3,7 @@ import { contentsPath, PACKAGE_PATH, resolvePackages } from './downloads.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GITHUB_REPO_RE, matchesRelease, readEntries, releasePrefix } from './catalog.js';
+import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { updateCompat } from './compat.js';
 import {
 	CATALOG_REPO,
@@ -97,8 +97,8 @@ for (const repo of repos) {
 		const listed = (releases?.data ?? []).filter(item => !item.draft);
 		const retained = new Set(listed.slice(0, releaseLimit));
 		for (const { record } of projects) {
-			if (!releasePrefix(record)) continue;
-			const matches = listed.filter(r => matchesRelease(record, r.tag_name));
+			if (!record.release_prefix) continue;
+			const matches = listed.filter(r => r.tag_name.startsWith(record.release_prefix));
 			matches.sort((a, b) => {
 				const aTime = Date.parse(a.published_at ?? '');
 				const bTime = Date.parse(b.published_at ?? '');
@@ -113,11 +113,13 @@ for (const repo of repos) {
 		const directories = {};
 		const sha = commits?.data[0]?.sha;
 		if (/^[a-f0-9]{40}$/.test(sha)) {
-			const folders = new Set(rows.filter(row => row.path && PACKAGE_PATH.test(row.path))
-				.map(row => row.path.startsWith('downloads/') ? 'downloads/' : ''));
-			for (const folder of folders) {
+			for (const { path } of rows) {
+				const match = path && PACKAGE_PATH.exec(path);
+				if (!match) continue;
+				const folder = match[1] ?? '';
+				if (Object.hasOwn(directories, folder)) continue;
 				const result = await request(repo + contentsPath(folder, sha), true);
-				if (Array.isArray(result?.data)) directories[folder] = { sha, files: result.data };
+				directories[folder] = Array.isArray(result?.data) ? { sha, files: result.data } : null;
 			}
 		}
 		const lastPage = contributors?.headers.get('link')?.match(/[?&]page=(\d+)[^>]*>; rel="last"/);

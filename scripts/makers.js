@@ -3,7 +3,6 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { makerId } from '../src/lib/makers.js';
-import { matchesRelease, releasePrefix } from './catalog.js';
 import { canonicalRepo } from './release-history.js';
 import { entryPath } from '../src/lib/categories.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
@@ -58,14 +57,13 @@ export function buildMakers(entries, history, profiles = {}, entryDetails = {}) 
 				recorded.set(key, { ...release, key, repo: null, entryId: project.id });
 			}
 		}
-		const releases = [...recorded.values()].flatMap((release) => {
+		const releases = [...recorded.values()].map((release) => {
 			const candidates = projects.filter((entry) => release.repo
 				? entry.repo && canonicalRepo(entry.repo) === release.repo
 				: entry.id === release.entryId);
 			// A shared repository's more specific prefix wins; count each tag only once.
-			const project = candidates.filter(entry => matchesRelease(entry, release.tag))
-				.sort((a, b) => (releasePrefix(b)?.length ?? 0) - (releasePrefix(a)?.length ?? 0))[0];
-			if (!project) return [];
+			const project = candidates.filter((entry) => !entry.release_prefix || release.tag.startsWith(entry.release_prefix))
+				.sort((a, b) => (b.release_prefix?.length ?? 0) - (a.release_prefix?.length ?? 0))[0] ?? candidates[0];
 			return {
 				...release, author: name, entryId: project.id, entryName: project.name, entryPath: entryPath(project),
 				section: project.section, status: project.status ?? null,

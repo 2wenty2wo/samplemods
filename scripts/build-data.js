@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
-import { matchesRelease, readEntries, releasePrefix } from './catalog.js';
+import { readEntries } from './catalog.js';
 import { COMPAT_LAUNCHERS, readCompat } from './compat.js';
 import { parseListedBuilds } from './firmware-watch.js';
 import { renderMarkdown } from './render-markdown.js';
@@ -286,7 +286,9 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		if (bValid) return 1;
 		return 0;
 	});
-	const matchingReleases = ghReleases.filter(release => matchesRelease(raw, release.tag));
+	const matchingReleases = raw.release_prefix
+		? ghReleases.filter((release) => String(release.tag ?? '').startsWith(raw.release_prefix))
+		: ghReleases;
 	const shownReleases = matchingReleases.slice(0, 3);
 	const newestMatching = matchingReleases[0] ?? null;
 	// Manual titles win duplicates; all videos share one newest-first order from cached dates.
@@ -345,6 +347,10 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		id,
 		section,
 		...raw,
+		...(raw.downloads && { downloads: raw.downloads.flatMap(row => {
+			const url = row.url ?? gh.packages?.[packageKey(row)]?.url;
+			return url ? [{ label: row.label, url }] : [];
+		}) }),
 		...fwMeta,
 		...(raw.hosts?.length
 			? { host_names: raw.hosts.map((hostId) => entryNames.get(hostId) ?? hostId) }
@@ -375,7 +381,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 				};
 			};
 			if (raw.repo) {
-				if (releasePrefix(raw) !== undefined) {
+				if (raw.release_prefix) {
 					return newestMatching
 						? withLabel({ tag: newestMatching.tag, published_at: newestMatching.published_at, name: newestMatching.name })
 						: null;
@@ -440,6 +446,11 @@ for (const mod of mods) {
 
 mods.sort((a, b) => String(a.name).localeCompare(String(b.name)));
 
+const json = JSON.stringify(mods, null, 2) + '\n';
+fs.mkdirSync(path.dirname(outPath), { recursive: true });
+fs.writeFileSync(outPath, json);
+fs.mkdirSync(path.dirname(publicCatalogPath), { recursive: true });
+fs.writeFileSync(publicCatalogPath, json);
 fs.mkdirSync(path.dirname(detailsPath), { recursive: true });
 const history = await collectReleaseHistory(root, github);
 const entryHistories = buildEntryReleaseHistories(mods, history, details);
@@ -447,19 +458,6 @@ for (const mod of mods) details[mod.id].release_history = entryHistories[mod.id]
 fs.writeFileSync(detailsPath, JSON.stringify(details, null, 2) + '\n');
 const makers = buildMakers(mods, history, readMakerProfiles(path.join(root, 'data'), mods), details);
 fs.writeFileSync(path.join(root, 'src/lib/server/makers.json'), JSON.stringify({ makers, history: { complete: history.complete, snapshots: history.snapshots } }, null, 2) + '\n');
-// Resolve buttons after history and maker attribution, which need the original product selectors.
-for (const mod of mods) {
-	if (!mod.downloads) continue;
-	mod.downloads = mod.downloads.flatMap(row => {
-		const url = row.url ?? github[mod.repo]?.packages?.[packageKey(row)]?.url;
-		return url ? [{ label: row.label, url }] : [];
-	});
-}
-const json = JSON.stringify(mods, null, 2) + '\n';
-fs.mkdirSync(path.dirname(outPath), { recursive: true });
-fs.writeFileSync(outPath, json);
-fs.mkdirSync(path.dirname(publicCatalogPath), { recursive: true });
-fs.writeFileSync(publicCatalogPath, json);
 const asOf = new Date().toISOString();
 const catalogThrough = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date(asOf));
 const mediaSourcesPath = path.join(root, 'data/media-sources.json');

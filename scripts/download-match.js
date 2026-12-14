@@ -1,10 +1,9 @@
 import { createHash } from 'node:crypto';
 import { GITHUB_REPO_RE } from './catalog.js';
-import { contentsPath, PACKAGE_PATH, packageKey, resolvePackages } from './downloads.js';
+import { contentsPath, PACKAGE_PATH, packageKey, resolvePackages, STABLE_VERSION as stable } from './downloads.js';
 import { downloadZip, readZip } from './plugin-controls.js';
 
 const order = new Intl.Collator('en', { numeric: true });
-const stable = /^(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}$/;
 const identity = prefix => prefix.toLowerCase().replace(/[._-]/g, '');
 
 // Compare whole stems, not substrings. Never pick between competing channels.
