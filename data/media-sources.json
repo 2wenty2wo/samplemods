@@ -174,6 +174,44 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "compcombo": [
+    {
+      "file": "screenshots/01-1176.webp",
+      "source": "https://github.com/bounyotm/CompCombo/releases/tag/v0.1.0-alpha",
+      "repo": "bounyotm/CompCombo",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from CompCombo v0.1.0-alpha"
+    },
+    {
+      "file": "screenshots/02-1176-shift.webp",
+      "source": "https://github.com/bounyotm/CompCombo/releases/tag/v0.1.0-alpha",
+      "repo": "bounyotm/CompCombo",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from CompCombo v0.1.0-alpha"
+    },
+    {
+      "file": "screenshots/03-la-2a.webp",
+      "source": "https://github.com/bounyotm/CompCombo/releases/tag/v0.1.0-alpha",
+      "repo": "bounyotm/CompCombo",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from CompCombo v0.1.0-alpha"
+    },
+    {
+      "file": "screenshots/04-la-2a-shift.webp",
+      "source": "https://github.com/bounyotm/CompCombo/releases/tag/v0.1.0-alpha",
+      "repo": "bounyotm/CompCombo",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from CompCombo v0.1.0-alpha"
+    },
+    {
+      "file": "screenshots/05-cl-1b.webp",
+      "source": "https://github.com/bounyotm/CompCombo/releases/tag/v0.1.0-alpha",
+      "repo": "bounyotm/CompCombo",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from CompCombo v0.1.0-alpha"
+    },
+    {
+      "file": "screenshots/06-cl-1b-shift.webp",
+      "source": "https://github.com/bounyotm/CompCombo/releases/tag/v0.1.0-alpha",
+      "repo": "bounyotm/CompCombo",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from CompCombo v0.1.0-alpha"
+    }
+  ],
   "console-mpc": [
     {
       "file": "screenshots/01-welcome.webp",
