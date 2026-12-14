@@ -494,9 +494,9 @@
     },
     {
       "file": "screenshots/04-mixer.webp",
-      "source": "https://github.com/ZootedandRebooted/GRIDZILLA/releases/download/GRIDZILLA/GRIDZILLA-User-Guide.pdf",
-      "repo": "ZootedandRebooted/GRIDZILLA",
-      "note": "Original 320x240 UI image extracted without resizing from page 14 of the official user guide; also shown on the project website."
+      "source": "https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/ed7028f467aeb1e91cb603823ad2f23443425486/screens/mixer.png",
+      "repo": "ZootedandRebooted/GRIDZILLA-1.4",
+      "note": "Current full-screen GRIDZILLA 1.4 mixer. Original 320x240 MPC Sample capture converted to lossless WebP without resizing."
     },
     {
       "file": "screenshots/05-pad-note-grid.webp",
