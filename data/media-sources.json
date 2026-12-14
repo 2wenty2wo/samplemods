@@ -1039,6 +1039,44 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8); Melodee v0.14.2, Melodee Sample Engines v0.1.0"
     }
   ],
+  "meowmangler-fx": [
+    {
+      "file": "screenshots/01-shred.webp",
+      "source": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/meowmangler-shred-2.7.0-copy-paste.zip",
+      "repo": "MeowMangler/MPC-Sample-Plugins-1.4",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using meowmangler-shred-2.7.0-copy-paste.zip (v2.7.0)"
+    },
+    {
+      "file": "screenshots/02-shred-shift.webp",
+      "source": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/meowmangler-shred-2.7.0-copy-paste.zip",
+      "repo": "MeowMangler/MPC-Sample-Plugins-1.4",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using meowmangler-shred-2.7.0-copy-paste.zip (v2.7.0)"
+    },
+    {
+      "file": "screenshots/03-dark-lord.webp",
+      "source": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/dark-lord-1.0.0-mpc.zip",
+      "repo": "MeowMangler/MPC-Sample-Plugins-1.4",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using dark-lord-1.0.0-mpc.zip (v1.0.0)"
+    },
+    {
+      "file": "screenshots/04-dark-lord-shift.webp",
+      "source": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/dark-lord-1.0.0-mpc.zip",
+      "repo": "MeowMangler/MPC-Sample-Plugins-1.4",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using dark-lord-1.0.0-mpc.zip (v1.0.0)"
+    },
+    {
+      "file": "screenshots/05-time-stretch.webp",
+      "source": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/time-stretch-1.6.0-mpc.zip",
+      "repo": "MeowMangler/MPC-Sample-Plugins-1.4",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using time-stretch-1.6.0-mpc.zip (v1.6.0)"
+    },
+    {
+      "file": "screenshots/06-time-stretch-shift.webp",
+      "source": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/time-stretch-1.6.0-mpc.zip",
+      "repo": "MeowMangler/MPC-Sample-Plugins-1.4",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using time-stretch-1.6.0-mpc.zip (v1.6.0)"
+    }
+  ],
   "moodring-panel": [
     {
       "file": "screenshots/01-pedal.webp",
