@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { load } from "js-yaml";
+import { SECTION_FILES } from "./catalog.js";
 import {
   audienceLabel,
   BOOTABLE_SECTIONS,
@@ -29,6 +32,7 @@ import {
   priceBadge,
   priceFact,
   runsOnLabel,
+  SECTIONS,
   sectionExplainer,
   sectionFromParam,
   sectionGlow,
@@ -258,6 +262,39 @@ assert.equal(
   "echo-box/knob-fx.yaml",
 );
 assert.equal(customNewUrl.searchParams.get("value"), knobFxYaml);
+
+const form = load(
+  readFileSync(new URL("../.github/ISSUE_TEMPLATE/new-entry.yml", import.meta.url), "utf8"),
+);
+const sectionField = form.body.find((field) => field.id === "section");
+assert.deepEqual(sectionField.attributes.options, [
+  ...SECTIONS.map(sectionLabel),
+  "Not sure",
+]);
+
+// Starting without a URL should change the project fields, not the section rules.
+function starterDefaults(text) {
+  const { name, author, repo, website, description, ...fields } = load(text);
+  return fields;
+}
+
+for (const section of SECTIONS) {
+  const blank = new URL(githubNewEntryUrl(section)).searchParams;
+  assert.equal(blank.get("filename"), `your-id/${SECTION_FILES[section]}`);
+  const starter = blank.get("value");
+  const fields = load(starter);
+  assert.equal(fields.repo, "owner/repository");
+  assert.equal(fields.author, "owner");
+  assert.match(starter, /^# website: https:\/\//m);
+  for (const url of ["https://github.com/example/echo", "https://example.org/echo"]) {
+    const project = parseProjectUrl(url);
+    const yaml = buildNewEntryYaml({ ...project, section });
+    assert.deepEqual(starterDefaults(starter), starterDefaults(yaml), `${section}: ${url}`);
+    assert.equal(/^# hosts:/m.test(yaml), section === "plugins");
+  }
+  assert.equal(/^# hosts:/m.test(starter), section === "plugins", section);
+  if (section === "knob-fx") assert.deepEqual(fields.tags, ["knob-fx", "effect"]);
+}
 
 assert.equal(
   githubChangeEntryIssueUrl(),

@@ -241,18 +241,7 @@ export const SECTION_YAML_FILES = {
 };
 
 export const CATALOG_GITHUB_REPO = "2wenty2wo/samplemods";
-
-const STARTER_YAML = `name: My Project
-description: A concise description of what the project does and where it runs.
-repo: owner/repository
-# Or omit repo and set website instead:
-# website: https://example.com/project
-author: owner
-install: sd-card
-runs_on: [device]
-audience: [musician]
-# tags: [example]
-`;
+export const EDIT_ENTRY_LABEL = "Edit this page";
 
 /** @param {string} section */
 export function sectionYamlFile(section) {
@@ -467,8 +456,7 @@ function yamlScalar(value) {
 }
 
 /**
- * Build pre-filled starter YAML for a GitHub repo or external website URL and catalog section.
- * Mirrors section defaults in scripts/check-star-list.js.
+ * Build a section starter, optionally filled in from a GitHub repo or website.
  * @param {{ owner?: string, repo?: string, website?: string, name?: string, section: string }} opts
  */
 export function buildNewEntryYaml({
@@ -503,6 +491,13 @@ export function buildNewEntryYaml({
       "# repo: owner/name   # add if there's a GitHub repo",
       "author: your-name",
     );
+  } else {
+    lines.push(
+      "repo: owner/repository",
+      "# No GitHub repo? Replace the repo line with your website:",
+      "# website: https://example.com/project",
+      "author: owner",
+    );
   }
   lines.push(`install: ${install}`);
   if (section === "knob-fx") {
@@ -512,7 +507,7 @@ export function buildNewEntryYaml({
   if (section === "plugins") {
     lines.push("# hosts: [melodee-sample]   # required for plugins");
   }
-  lines.push("# tags: [example]");
+  lines.push(section === "knob-fx" ? "tags: [knob-fx, effect]" : "# tags: [example]");
   return `${lines.join("\n")}\n`;
 }
 
@@ -520,23 +515,19 @@ export function buildNewEntryYaml({
  * GitHub "Create new file" URL with starter YAML for a catalog section.
  * @param {string} section
  * @param {string} [entryId='your-id']
- * @param {string} [yaml=STARTER_YAML]
+ * @param {string} [yaml]
  */
-export function githubNewEntryUrl(
-  section,
-  entryId = "your-id",
-  yaml = STARTER_YAML,
-) {
+export function githubNewEntryUrl(section, entryId = "your-id", yaml) {
   const file = sectionYamlFile(section);
   const id = String(entryId || "your-id").trim() || "your-id";
   const params = new URLSearchParams({
     filename: `${id}/${file}`,
-    value: yaml ?? STARTER_YAML,
+    value: yaml ?? buildNewEntryYaml({ section }),
   });
   return `https://github.com/${CATALOG_GITHUB_REPO}/new/main/data/${section}?${params}`;
 }
 
-/** Issue form for people who cannot open a PR (no GitHub account / prefer a form). */
+/** Issue form for contributors who prefer not to edit a file. */
 export function githubChangeEntryIssueUrl(entryUrl = "") {
   const params = new URLSearchParams({ template: "change-entry.yml" });
   if (entryUrl) params.set("entry", entryUrl);

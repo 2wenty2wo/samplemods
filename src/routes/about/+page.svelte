@@ -6,7 +6,7 @@
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { githubChangeEntryIssueUrl } from '$lib/categories.js';
+	import { EDIT_ENTRY_LABEL, githubChangeEntryIssueUrl } from '$lib/categories.js';
 
 	let { data } = $props();
 	const counts = $derived(data.counts);
@@ -66,11 +66,10 @@
 	<article class="info-card mpc-panel">
 		<h2>For makers — edits &amp; takedowns</h2>
 		<p>
-			Made one of these projects? Want your listing, description or images changed or removed? Use
-			<strong>Edit on GitHub</strong> at the bottom of your project page (opens a pull request),
-			check your <a href="{base}/makers/">maker page</a>, or
-			<a href={changeEntryIssueUrl} target="_blank" rel="noopener noreferrer">open an issue</a>
-			and we’ll apply it.
+			To correct a listing, choose <strong>{EDIT_ENTRY_LABEL}</strong> under Quick facts on the
+			project page. GitHub opens the file so you can propose a pull request.
+			You can also <a href={changeEntryIssueUrl} target="_blank" rel="noopener noreferrer">open an issue</a>
+			to request a correction, an image change or removal of a listing.
 		</p>
 		<div class="info-actions">
 			<a class="hw-action-btn orange" href="{base}/submit/">Submit or edit a project</a>

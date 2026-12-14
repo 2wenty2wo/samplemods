@@ -9,6 +9,7 @@
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 	import {
+		EDIT_ENTRY_LABEL,
 		SECTIONS,
 		sectionLabel,
 		sectionExplainer,
@@ -31,14 +32,9 @@
 	const hasInput = $derived(projectUrlInput.trim().length > 0);
 	const urlInvalid = $derived(hasInput && !parsedProject);
 	const isWebsiteUrl = $derived(parsedProject?.kind === 'website');
+	const starterYaml = $derived(buildNewEntryYaml({ ...parsedProject, section: selectedSection }));
 	const prefilledUrl = $derived(
-		parsedProject
-			? githubNewEntryUrl(
-					selectedSection,
-					parsedProject.id,
-					buildNewEntryYaml({ ...parsedProject, section: selectedSection })
-				)
-			: ''
+		parsedProject ? githubNewEntryUrl(selectedSection, parsedProject.id, starterYaml) : ''
 	);
 
 	/** @param {SubmitEvent} event */
@@ -48,25 +44,6 @@
 			window.open(prefilledUrl, '_blank', 'noopener,noreferrer');
 		}
 	}
-
-	const exampleYaml = `name: My Project
-description: A concise description of what the project does and where it runs.
-repo: owner/repository
-# Or omit repo and set website instead:
-# website: https://example.com/project
-author: owner
-install: sd-card
-runs_on: [device]
-audience: [musician]
-
-# Optional fields makers commonly use:
-# firmware: 1.3.0.12, 1.4.0.8
-# status: beta              # stable | beta | experimental | archived | concept
-# tags: [synth, sequencer]
-# hosts: [melodee-sample]   # required for plugins (host app IDs); omit for knob-fx
-# downloads:                # replaces the auto "Download latest release" button
-#   - label: Download for FW 1.4
-#     url: https://github.com/owner/repository/releases/latest`;
 </script>
 
 <SeoHead
@@ -178,8 +155,8 @@ audience: [musician]
 			<p class="choice-kicker">Option 2</p>
 			<h2>Update a project</h2>
 			<p>
-				Open a project page and press <strong>Edit on GitHub</strong> at the bottom. You can
-				update descriptions, firmware support, screenshots, or download links in one pull request.
+				Choose <strong>{EDIT_ENTRY_LABEL}</strong> under Quick facts on the project page.
+				GitHub opens the listing file. Make your changes and propose a pull request.
 			</p>
 			<div class="card-actions">
 				<a class="hw-action-btn blue" href="{base}/">Find a project</a>
@@ -226,11 +203,15 @@ audience: [musician]
 	<details class="info-card mpc-panel details-card">
 		<summary><CaretIcon /><span>What goes in the file?</span></summary>
 		<div class="details-body">
-			<pre class="code-screen"><code>{exampleYaml}</code></pre>
 			<p>
-				Screenshots go in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code> (sorted by
-				filename — <code>01-...</code> becomes the card image); optional <code>logo.*</code> beside
-				the YAML. Keep images under 500&nbsp;KB. Full notes in
+				Starter for <strong>{sectionLabel(selectedSection)}</strong>. Use the Section menu above to
+				see another example. Check the install method and where the project runs before submitting.
+			</p>
+			<pre class="code-screen"><code>{starterYaml}</code></pre>
+			<p>
+				Put WebP screenshots in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code>.
+				Number them in display order and credit each one in <code>data/media-sources.json</code>.
+				Aim for 500&nbsp;KB or less per image. See the optional fields and image guidelines in
 				<a
 					href="https://github.com/2wenty2wo/samplemods/blob/main/CONTRIBUTING.md"
 					target="_blank"
@@ -273,8 +254,8 @@ audience: [musician]
 	</details>
 
 	<p class="issue-fallback">
-		Rather not edit a file? Open an issue and we'll add it for you (still needs a GitHub account;
-		issues don't count as contributions).
+		Prefer a form? Use your GitHub account to send a suggestion for review.
+		Filing an issue alone won’t add you to the contributor list.
 		<a href={newEntryIssueUrl} target="_blank" rel="noopener noreferrer">Suggest a project</a>
 		·
 		<a href={changeEntryIssueUrl} target="_blank" rel="noopener noreferrer"

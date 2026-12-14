@@ -1,5 +1,5 @@
 name: Suggest a project
-description: Suggest a project for the catalog, and we'll add it for you.
+description: Suggest an MPC Sample project for review.
 title: "New entry: "
 labels: ["new-entry"]
 body:
@@ -27,15 +27,16 @@ body:
     id: section
     attributes:
       label: Section
-      description: Pick the closest match for what the project does.
+      description: Choose Knob FX for stock effects or Plugins for instruments and effects that need a host app.
       options:
         - Mods
         - Apps
         - Plugins
+        - Knob FX
         - Games
         - Tools
         - Guides
-        - Developers
+        - Developer
         - Not sure
     validations:
       required: true
@@ -95,7 +96,7 @@ body:
     id: images
     attributes:
       label: Screenshots
-      description: Drag screenshots here — 4:3 or 320×240 screen captures look best. Keep files under 500 KB when you can.
+      description: Attach original 320×240 MPC Sample screenshots you have permission to share. Include a source link for each image so we can credit it.
   - type: checkboxes
     id: relationship
     attributes:
