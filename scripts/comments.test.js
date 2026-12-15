@@ -30,12 +30,17 @@ assert.equal(attrs['data-lang'], 'en');
 
 if (GISCUS.theme.endsWith('/giscus-theme.css')) {
 	const theme = fs.readFileSync(path.join(root, 'static', 'giscus-theme.css'), 'utf8');
-	const dark = theme.split('@media (prefers-color-scheme: dark) {')[1];
+	const [light, dark] = theme.split('@media (prefers-color-scheme: dark) {');
 	assert.ok(dark, 'custom comments theme supports dark mode');
 	// Code highlighting uses the chassis neutrals and the two MPC accents.
 	const palette = new Set(['#121317', '#191b20', '#eceae5', '#a8adb8', '#ff8a1e', '#008cc1']);
-	const syntax = [...dark.matchAll(/--color-prettylights-syntax-([\w-]+):\s*([^;]+);/g)];
+	const syntaxTokens = css => [...css.matchAll(/--color-prettylights-syntax-([\w-]+):\s*([^;]+);/g)];
+	const syntax = syntaxTokens(dark);
 	assert.ok(syntax.length > 0);
+	// Missing overrides would silently restore light-mode colours.
+	assert.deepEqual(new Set(syntax.map(m => m[1])), new Set(syntaxTokens(light).map(m => m[1])));
+	assert.match(dark, /--color-success-fg:\s*#008cc1;/i);
+	assert.match(dark, /--color-danger-fg:\s*#ff8a1e;/i);
 	for (const [, name, value] of syntax) {
 		assert.ok(palette.has(value.toLowerCase()), `unexpected dark syntax colour for ${name}: ${value}`);
 	}

@@ -176,13 +176,13 @@ main {
 		--color-accent-muted: #008cc166;
 		--color-accent-subtle: #008cc126;
 
-		--color-success-fg: #2ee65a;
+		--color-success-fg: #008cc1;
 		--color-attention-fg: #ff8a1e;
 		--color-attention-muted: #ff8a1e66;
 		--color-attention-subtle: #ff8a1e24;
-		--color-danger-fg: #ff6b6b;
-		--color-danger-muted: #ff6b6b66;
-		--color-danger-subtle: #3b181c;
+		--color-danger-fg: #ff8a1e;
+		--color-danger-muted: #ff8a1e66;
+		--color-danger-subtle: #ff8a1e24;
 
 		--color-primer-shadow-inset: inset 0 1px 0 #00000040;
 		--color-scale-gray-1: #23262e;

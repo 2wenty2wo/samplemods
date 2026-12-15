@@ -123,7 +123,7 @@ The light putty-grey chassis (`#E6E3DF`) remains the default (`color-scheme: lig
 | `--mpc-prose-code-bg` / `-ink` | `#E3DFD9` / `#181A20` | `#121317` / `#F0EEE9` | Inline code & table header cells |
 | `--mpc-prose-quote-bg` / `-ink` | `#EAE6E0` / `#2C2F3A` | `#15171C` / `#CFD3DC` | Blockquotes |
 | `--mpc-controls-head-bg` / `-knob-bg` | `#1B1C20` / `#3D404A` | `#0C0C0C` / `#2B2E38` | Knob FX controls table header & knob circles |
-| `--mpc-fw-ok` / `--mpc-fw-fail` | `#1F7A2E` / `#B83232` | `#2EE65A` / `#FF6B6B` | Boot compatibility check / fail icons |
+| `--mpc-fw-ok` / `--mpc-fw-fail` | `#1F7A2E` / `#B83232` | `#008CC1` / `#FF8A1E` | Boot compatibility check / fail icons |
 
 ### Dark Mode WCAG 2.1 Contrast Verification Table
 
@@ -136,7 +136,7 @@ The light putty-grey chassis (`#E6E3DF`) remains the default (`color-scheme: lig
 | `--mpc-prose-ink` (`#E4E3DF`) | `--mpc-prose-bg` (`#191B20`) | **13.41:1** | AAA | README body copy |
 | `--mpc-prose-code-ink` (`#F0EEE9`) | `--mpc-prose-code-bg` (`#121317`) | **16.01:1** | AAA | Inline code & prose table headers |
 | `--mpc-prose-quote-ink` (`#CFD3DC`) | `--mpc-prose-quote-bg` (`#15171C`) | **11.96:1** | AAA | Prose blockquotes |
-| `--mpc-fw-ok` (`#2EE65A`) | `--mpc-body-light` (`#121317`) | **11.12:1** | AAA | Boot verified checkmark |
+| `--mpc-fw-ok` (`#008CC1`) | `--mpc-body-light` (`#121317`) | **4.88:1** | AA | Boot verified checkmark |
 | `#FFFFFF` | `--mpc-btn-grey` (`#3D404A`) | **10.34:1** | AAA | Unpressed function button (bottom) |
 | `--mpc-pad-desc` (`#C4C8D2`) | `--mpc-pad-card-top` (`#232730`) | **8.93:1** | AAA | Entry card description (worst gradient stop) |
 | `--mpc-pad-author` (`#B5BAC6`) | `--mpc-pad-card` (`#1B1E25`) | **8.58:1** | AAA | Entry card maker link |
@@ -146,7 +146,7 @@ The light putty-grey chassis (`#E6E3DF`) remains the default (`color-scheme: lig
 | `--mpc-btn-lit-ink` (`#141518`) | `--mpc-btn-orange` (`#FF8A1E`) | **7.74:1** | AAA | Active / orange hardware button label |
 | `--mpc-silkscreen-muted` (`#A8ADB8`) | `--mpc-body-mid` (`#191B20`) | **7.66:1** | AAA | Muted labels on panels / footer |
 | `--mpc-btn-orange` (`#FF8A1E`) | `--mpc-body-mid` (`#191B20`) | **7.31:1** | AAA | Orange links & accents on panels |
-| `--mpc-fw-fail` (`#FF6B6B`) | `--mpc-body-light` (`#121317`) | **6.69:1** | AA | Boot failed icon |
+| `--mpc-fw-fail` (`#FF8A1E`) | `--mpc-body-light` (`#121317`) | **7.87:1** | AAA | Boot failed icon |
 | `--mpc-btn-blue` (`#008CC1`) | `--mpc-body-light` (`#121317`) | **4.88:1** | AA | Blue accents on page / trays |
 | `--mpc-btn-blue` (`#008CC1`) | `--mpc-body-mid` (`#191B20`) | **4.53:1** | AA | Blue accents on panels |
 | `#FFFFFF` | `--mpc-btn-blue` (`#008CC1`) | **3.80:1** | AA Large/UI | Blue hardware action button (matches light mode) |

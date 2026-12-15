@@ -175,9 +175,9 @@
 		--mpc-scene-card-bg: #191b20;
 
 		/* Boot compatibility status & validation (WCAG AA on dark) */
-		--mpc-fw-ok: #2ee65a;
-		--mpc-fw-fail: #ff6b6b;
-		--mpc-danger-ink: #ff6b6b;
+		--mpc-fw-ok: var(--mpc-btn-blue);
+		--mpc-fw-fail: var(--mpc-btn-orange);
+		--mpc-danger-ink: var(--mpc-btn-orange);
 
 		/* Accents: black, white, MPC orange #ff8a1e and MPC blue #008cc1 */
 		--mpc-accent-red: #ff8a1e;
