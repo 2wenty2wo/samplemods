@@ -93,7 +93,7 @@ main {
 	--color-social-reaction-bg-reacted-hover: var(--color-scale-blue-1);
 }
 
-/* Dark MPC chassis palette (matches @media (prefers-color-scheme: dark) in src/app.css). */
+/* Dark MPC chassis palette (matches static/dark.css). */
 @media (prefers-color-scheme: dark) {
 	main {
 		color-scheme: dark;

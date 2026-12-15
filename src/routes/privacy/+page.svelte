@@ -105,6 +105,11 @@
 	<article class="info-card mpc-panel">
 		<h2>Links, downloads and cookies</h2>
 		<p>
+			The site follows your device’s light or dark mode by default. If you use the sun or moon
+			button, your browser saves that choice in local storage. Clear site data to follow your
+			device again.
+		</p>
+		<p>
 			When you follow a project link or download a file, the destination site receives your
 			request and applies its own privacy policy. Other sites and embedded services may use
 			cookies or browser storage. You can block cookies or clear site data in your browser

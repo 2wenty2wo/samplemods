@@ -6,6 +6,9 @@
 	import catalogMeta from '$lib/catalog-meta.json';
 	import LogoMark from '$lib/LogoMark.svelte';
 	import { padSweep } from '$lib/padSweep.js';
+	import { onMount } from 'svelte';
+	import MoonIcon from '$lib/MoonIcon.svelte';
+	import SunIcon from '$lib/SunIcon.svelte';
 	import GithubLogo from '$lib/GithubLogo.svelte';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
@@ -55,6 +58,28 @@
 	];
 
 	let menuOpen = $state(false);
+	let dark = $state(false);
+	let ready = $state(false);
+
+	onMount(() => {
+		const sheet = document.querySelector('link#dark-theme');
+		const system = matchMedia('(prefers-color-scheme: dark)');
+		function sync() {
+			dark = matchMedia(sheet.media).matches;
+		}
+		sync();
+		ready = true;
+		system.addEventListener('change', sync);
+		return () => system.removeEventListener('change', sync);
+	});
+
+	function toggleTheme() {
+		dark = !dark;
+		document.querySelector('link#dark-theme').media = dark ? 'all' : 'not all';
+		try {
+			localStorage.setItem('samplemods-theme', dark ? 'dark' : 'light');
+		} catch { /* Keep the choice for this page even without storage. */ }
+	}
 
 	// Close the phone menu after every navigation.
 	$effect(() => {
@@ -105,6 +130,17 @@
 					<li><a class="nav-link" href="{base}{path}" aria-current={navCurrent(path)}>{label}</a></li>
 				{/each}
 			</ul>
+			<button
+				class="nav-theme"
+				type="button"
+				aria-label="Dark mode"
+				aria-pressed={dark}
+				title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+				disabled={!ready}
+				onclick={toggleTheme}
+			>
+				{#if dark}<SunIcon />{:else}<MoonIcon />{/if}
+			</button>
 			<a
 				class="nav-github"
 				href="https://github.com/{CATALOG_GITHUB_REPO}"
