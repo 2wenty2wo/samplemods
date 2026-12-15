@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makerId, makerPath } from '../src/lib/makers.js';
 import { isBootLauncher } from '../src/lib/boots-matrix.js';
@@ -101,7 +102,24 @@ if (requireBuild || hasFreshBuild) {
 	assert.ok(fs.existsSync(homeHtml), 'build/index.html missing — run npm run build first');
 	const home = fs.readFileSync(homeHtml, 'utf8');
 	const privacy = fs.readFileSync(path.join(root, 'build', 'privacy', 'index.html'), 'utf8');
+	const system = '(prefers-color-scheme: dark)';
+	const template = fs.readFileSync(path.join(root, 'src', 'app.html'), 'utf8');
+	const startup = template.match(/<link id="dark-theme"[^>]*>\s*<script>(.*?)<\/script>/s)[1];
+	for (const [saved, expected] of [['dark', 'all'], ['light', 'not all'], [null, system], ['invalid', system], [undefined, system]]) {
+		const sheet = { media: system };
+		runInNewContext(startup, {
+			document: { getElementById: id => id === 'dark-theme' ? sheet : null },
+			get localStorage() {
+				if (saved === undefined) throw new Error('storage blocked');
+				return { getItem: key => key === 'samplemods-theme' ? saved : null };
+			}
+		});
+		assert.equal(sheet.media, expected);
+	}
 	for (const html of [home, privacy]) {
+		const header = html.match(/<header\b.*?<\/header>/s)[0];
+		assert.match(header, /<button\b[^>]*class="nav-theme"[^>]*aria-label="Theme: Auto \(follows device\)\. Switch to Light".*?<\/button>\s*<a\b[^>]*class="nav-github"/s);
+		assert.match(html, /<link id="dark-theme"[^>]*href="\/dark.css"[^>]*media="\(prefers-color-scheme: dark\)"/);
 		assert.match(html, /<footer\b.*?href="\/privacy\/"[^>]*>Privacy<\/a>/s);
 		const footer = html.match(/<footer\b.*?<\/footer>/s)[0];
 		assert.ok(footer.includes(`href="${contactHref}">Contact</a>`));

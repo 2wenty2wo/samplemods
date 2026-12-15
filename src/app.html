@@ -9,6 +9,16 @@
 		<link rel="apple-touch-icon" sizes="180x180" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<meta name="apple-mobile-web-app-title" content="Sample Mods" />
 		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
+		<link id="dark-theme" rel="stylesheet" href="%sveltekit.assets%/dark.css" media="(prefers-color-scheme: dark)" />
+		<script>
+			// Apply a saved choice before the page paints. Without one, CSS follows the device.
+			try {
+				const theme = localStorage.getItem('samplemods-theme');
+				if (theme === 'dark' || theme === 'light') {
+					document.getElementById('dark-theme').media = theme === 'dark' ? 'all' : 'not all';
+				}
+			} catch { /* Storage may be disabled. */ }
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

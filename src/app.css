@@ -106,87 +106,6 @@
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		color-scheme: dark;
-
-		/* Dark MPC chassis surfaces */
-		--mpc-body-light: #121317;
-		--mpc-body-mid: #191b20;
-		--mpc-body-recess: #2b2e38;
-		--mpc-pad-card: #1b1e25;
-		--mpc-pad-card-top: #232730;
-		--mpc-pad-card-hover: #22262f;
-		--mpc-pad-card-hover-top: #2a2f3a;
-		--mpc-pad-card-border: #323644;
-		--mpc-pad-card-highlight: rgb(255 255 255 / 0.11);
-		--mpc-pad-card-highlight-hover: rgb(255 255 255 / 0.16);
-		--mpc-pad-card-shadow: #090a0d;
-		--mpc-pad-card-divider: rgb(255 255 255 / 0.1);
-		--mpc-btn-grey: #3d404a;
-		--mpc-btn-grey-top: #4b4f5b;
-		--mpc-btn-pressed-top: #2d3038;
-		--mpc-btn-pressed-bot: #3a3e48;
-		--mpc-btn-socket: #090a0d;
-		--mpc-btn-highlight: rgb(255 255 255 / 0.14);
-		--mpc-select-highlight: rgb(255 255 255 / 0.08);
-
-		/* Dark chassis & rubber-pad silkscreen ink */
-		--mpc-silkscreen: #eceae5;
-		--mpc-silkscreen-muted: #a8adb8;
-		--mpc-silkscreen-hover: #ffffff;
-		--mpc-pad-text: #f0eee9;
-		--mpc-pad-desc: #c4c8d2;
-		--mpc-pad-author: #b5bac6;
-		--mpc-copy-ink: #d8dce4;
-
-		/* Dark panels, dividers, chips & controls */
-		--mpc-panel-border: #2f333f;
-		--mpc-panel-highlight: rgb(255 255 255 / 0.08);
-		--mpc-panel-shadow: #090a0d;
-		--mpc-chip-highlight: rgb(255 255 255 / 0.08);
-		--mpc-chip-border: rgb(255 255 255 / 0.16);
-		--mpc-chip-hover-bg: #242731;
-		--mpc-divider: rgb(255 255 255 / 0.1);
-		--mpc-divider-subtle: rgb(255 255 255 / 0.08);
-		--mpc-divider-strong: rgb(255 255 255 / 0.12);
-		--mpc-row-hover: rgb(255 255 255 / 0.05);
-		--mpc-summary-hover: #242731;
-		--mpc-underline-muted: rgb(236 234 229 / 0.42);
-		--mpc-footer-bevel: #0005;
-		--mpc-footer-mark: #eceae5;
-		--mpc-footer-bottom-ink: #a8adb8;
-		--mpc-controls-head-bg: #0c0c0c;
-		--mpc-controls-knob-bg: #2b2e38;
-
-		/* Dark README & prose surfaces */
-		--mpc-prose-bg: #191b20;
-		--mpc-prose-fade-from: rgb(25 27 32 / 0);
-		--mpc-prose-ink: #e4e3df;
-		--mpc-prose-heading: #f5f4f0;
-		--mpc-prose-border: #2f333f;
-		--mpc-prose-code-bg: #121317;
-		--mpc-prose-code-ink: #f0eee9;
-		--mpc-prose-quote-bg: #15171c;
-		--mpc-prose-quote-ink: #cfd3dc;
-		--mpc-prose-table-border: #323644;
-		--mpc-prose-table-alt: #15171c;
-		--mpc-prose-hr: #2f333f;
-		--mpc-scene-card-bg: #191b20;
-
-		/* Boot compatibility status & validation (WCAG AA on dark) */
-		--mpc-fw-ok: var(--mpc-btn-blue);
-		--mpc-fw-fail: var(--mpc-btn-orange);
-		--mpc-danger-ink: var(--mpc-btn-orange);
-
-		/* Accents: black, white, MPC orange #ff8a1e and MPC blue #008cc1 */
-		--mpc-accent-red: #ff8a1e;
-		--mpc-btn-orange: #ff8a1e;
-		--mpc-btn-blue: #008cc1;
-		--mpc-btn-blue-light: #008cc1;
-	}
-}
-
 @media (pointer: coarse) {
 	:root {
 		--target-size: 44px;
@@ -415,7 +334,6 @@ input[type='search']::-webkit-search-cancel-button {
 .site-nav {
 	display: flex;
 	align-items: center;
-	gap: 0.35rem 0.6rem;
 }
 
 .nav-links {
@@ -574,7 +492,21 @@ input[type='search']::-webkit-search-cancel-button {
 	background: rgb(255 255 255 / 0.06);
 }
 
+.nav-theme {
+	border: 0;
+	background: none;
+	cursor: pointer;
+	font-size: 21px;
+}
+
+.nav-theme:disabled {
+	visibility: hidden;
+}
+
+.nav-theme,
 .nav-github {
+	width: 44px;
+	height: 44px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -594,14 +526,12 @@ input[type='search']::-webkit-search-cancel-button {
 	vertical-align: 0;
 }
 
-.nav-github::after {
-	content: '';
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	width: 44px;
-	height: 44px;
-	transform: translate(-50%, -50%);
+.nav-theme {
+	color: #fff;
+}
+
+.nav-theme:hover {
+	background: rgb(255 255 255 / 0.06);
 }
 
 .nav-github:hover {
@@ -1679,9 +1609,8 @@ a.hw-band-chip:hover {
 		font-size: 0.66rem;
 	}
 
-	.nav-github {
-		padding: 0.16rem;
-		min-block-size: 40px;
+	.nav-theme {
+		font-size: 19px;
 	}
 
 	.nav-github svg {
@@ -1719,6 +1648,7 @@ a.hw-band-chip:hover {
 	}
 
 	.hw-band-chip,
+	.nav-theme,
 	.nav-github,
 	.nav-link {
 		transition: none;

@@ -6,6 +6,10 @@
 	import catalogMeta from '$lib/catalog-meta.json';
 	import LogoMark from '$lib/LogoMark.svelte';
 	import { padSweep } from '$lib/padSweep.js';
+	import { onMount } from 'svelte';
+	import CircleHalfIcon from '$lib/CircleHalfIcon.svelte';
+	import MoonIcon from '$lib/MoonIcon.svelte';
+	import SunIcon from '$lib/SunIcon.svelte';
 	import GithubLogo from '$lib/GithubLogo.svelte';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
@@ -55,6 +59,31 @@
 	];
 
 	let menuOpen = $state(false);
+	const modes = [
+		{ name: 'Auto', media: '(prefers-color-scheme: dark)', icon: CircleHalfIcon },
+		{ name: 'Light', media: 'not all', icon: SunIcon },
+		{ name: 'Dark', media: 'all', icon: MoonIcon }
+	];
+	let index = $state(0);
+	const mode = $derived(modes[index]);
+	const next = $derived((index + 1) % modes.length);
+	const themeTitle = $derived(`Theme: ${mode.name}${index === 0 ? ' (follows device)' : ''}`);
+	let ready = $state(false);
+
+	onMount(() => {
+		const sheet = document.querySelector('link#dark-theme');
+		index = Math.max(0, modes.findIndex(item => item.media === sheet.media));
+		ready = true;
+	});
+
+	function toggleTheme() {
+		index = next;
+		document.querySelector('link#dark-theme').media = mode.media;
+		try {
+			if (mode.name === 'Auto') localStorage.removeItem('samplemods-theme');
+			else localStorage.setItem('samplemods-theme', mode.name.toLowerCase());
+		} catch { /* Keep the choice for this page even without storage. */ }
+	}
 
 	// Close the phone menu after every navigation.
 	$effect(() => {
@@ -105,6 +134,17 @@
 					<li><a class="nav-link" href="{base}{path}" aria-current={navCurrent(path)}>{label}</a></li>
 				{/each}
 			</ul>
+			<button
+				class="nav-theme"
+				type="button"
+				aria-label="{themeTitle}. Switch to {modes[next].name}"
+				title={themeTitle}
+				data-theme={mode.name}
+				disabled={!ready}
+				onclick={toggleTheme}
+			>
+				<mode.icon />
+			</button>
 			<a
 				class="nav-github"
 				href="https://github.com/{CATALOG_GITHUB_REPO}"

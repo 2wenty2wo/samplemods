@@ -88,7 +88,7 @@ Colours below are sampled directly from high-resolution studio product photograp
 
 ## 3. Dark Mode (`@media (prefers-color-scheme: dark)`)
 
-The light putty-grey chassis (`#E6E3DF`) remains the default (`color-scheme: light`). When the user's OS prefers dark mode, `src/app.css` activates a dark MPC chassis theme (`color-scheme: dark`) via `@media (prefers-color-scheme: dark)` so dark-mode browsers and extensions (such as Noir on iOS) respect the native palette instead of force-recolouring the site.
+The header button cycles through Auto → Light → Dark → Auto. Its Phosphor Fill icon shows the selected mode: half circle, sun or moon. The `dark.css` stylesheet follows the device by default, including without JavaScript. Light and Dark override its media query and are saved locally when storage is available. Auto removes the override.
 
 ### Dark Mode Design Rules
 
@@ -99,7 +99,7 @@ The light putty-grey chassis (`#E6E3DF`) remains the default (`color-scheme: lig
   - `--mpc-btn-socket` (`#090A0D` in dark) and `--mpc-controls-head-bg` (`#0C0C0C`) stay dark while `--mpc-silkscreen` flips to `#ECEAE5` for text.
 - **Giscus Comments**: `static/giscus-theme.css` mirrors the same dark tokens under `@media (prefers-color-scheme: dark)`.
 
-### Dark Mode Tokens (`src/app.css`)
+### Dark Mode Tokens (`src/app.css` and `static/dark.css`)
 
 | Token | Light | Dark | Role |
 | :--- | :--- | :--- | :--- |

@@ -105,6 +105,11 @@
 	<article class="info-card mpc-panel">
 		<h2>Links, downloads and cookies</h2>
 		<p>
+			Auto follows your device’s appearance. If you choose Light or Dark, your browser saves
+			that choice in local storage when available. Use the theme button next to GitHub to
+			return to Auto and remove the saved preference.
+		</p>
+		<p>
 			When you follow a project link or download a file, the destination site receives your
 			request and applies its own privacy policy. Other sites and embedded services may use
 			cookies or browser storage. You can block cookies or clear site data in your browser
