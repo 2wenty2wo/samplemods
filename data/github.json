@@ -216,8 +216,8 @@
     "database_id": 1447460297,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T07:52:49Z",
-    "last_commit_at": "2026-12-14T07:31:17Z",
+    "pushed_at": "2026-12-15T08:52:20Z",
+    "last_commit_at": "2026-12-15T08:51:59Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -225,10 +225,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.18.4",
-      "published_at": "2026-12-14T07:52:49Z"
+      "tag": "v0.19.3",
+      "published_at": "2026-12-15T08:52:20Z"
     },
     "releases": [
+      {
+        "tag": "v0.19.3",
+        "name": "FM-STEP 0.19.3",
+        "prerelease": false,
+        "published_at": "2026-12-15T08:52:20Z",
+        "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.19.3",
+        "body": "# FM-STEP 0.19.3\n\nEvery PLAITS model now draws its own picture on the VOICE page, drawn from Plaits' own maths and data: the real DX7 patches, wavetables, terrains, chords and spoken words. Over each knob it says what that knob does on *this* model. Six more instruments join REDUX (now 26), and TRIM's pad plays from whatever you touched last. It has been played on the MPC Sample along the way.\n\nInstall: USB LINK → UPDATE with the zip, or copy it to the card (firmware 1.3.0.12). The boot menu is HS Boot by Henry Skillz, as in 0.18.4.\n\nFiles: `fm-step-0.19.3-experimental-mpc-sample-1.3.zip` and its `.sha256` (ede119d027e8c1a020d8bb29c6f8ce6d5d1cfe74993671ded3fbb9ebe66b8be4).\n\n## Coming from 0.18.4\n- Your projects, pads, kits, sounds and MIXTAPE takes are all still there and play as before. No engine numbers changed.\n- On CHOP › TRIM the pad now plays from the control you touched last (IN, OUT or the playhead), not always from the playhead.\n\n## What's new, in short\n- **PLAITS pictures:** each model's VOICE page names the model, maps all 24, and labels each knob in the model's own words (CHORD MINOR 7, INVERSION 6 / 20, CLOCK 880 HZ, RATIO 1 : 2.00). The knob you turn lights up its words and the parts of the picture it moves. SPEECH shows the word being said; the DX7 banks show the real patch's algorithm and envelope.\n- **Six new REDUX instruments, each with its own picture:** WPST (West Pest), OPSX (opsix, all 40 algorithms), BFRG (Bullfrog Drums), STRX (SYNTRX II / Synthi AKS), JP08 (JP-08 / Jupiter-8) and LYRA (Lyra-8).\n- **TRIM:** the pad follows the control you touched last; the playhead stays between IN and OUT.\n- **Manual** rebuilt for 0.19.3 (PDF and HTML in `docs/`).\n\nThe full notes for each version are below.\n\n### 0.19.3 — The last eight PLAITS pictures: all 24 done (14 Dec 2026)\n\n- **ADDITIVE**: the 24 harmonics as organ pipes, as loud as Plaits' own formula makes them, the\n  peak marked; the wave they add up to.\n- **SPEECH**: a mouth shaping the vowel (A E I O U), or saying the word, with the word itself big:\n  Plaits' five banks of real words (colours, numbers, letters, NATO, synth words) and the ones\n  after it; the vowel's formants, shifted by TIMBRE.\n- **SWARM**: eight sawtooth birds in flight at their pitches, flickering as their grains fire,\n  trails as long as the grains; the eight pitches on a ladder.\n- **PARTICLE**: a night sky of dust, each speck a soft haze or a ringing streak, as MORPH sets.\n- **STRING**: the string between its bridges, plucked into a sharp or round shape, then ringing,\n  stiffer as HARMONICS turns; how long it rings under it.\n- **BASS DRUM**: the kick from the front, swelling on each hit, beside its wave: the pitch drop,\n  the decay, the drive's flat tops.\n- **SNARE**: the head from above, its vibration patterns lit as TIMBRE mixes them, and the wires\n  underneath buzzing.\n- **HI-HAT**: two cymbals, apart as far as MORPH opens them (CLOSED to OPEN), shimmering with metal\n  glints or a mist of noise; the high-pass.\n\n### 0.19.2 — Eight more PLAITS pictures (14 Dec 2026)\n\n- **PHASE DIST**: a clock face whose marks bunch where the bent clock reads the sine, the bend\n  itself, and the wave it gives.\n- **DX7 BANK A / B / C**: the patch itself, read from Plaits' 96 DX7 patches. The cartridge's 32\n  slots; the algorithm as a constellation (carriers on the horizon, modulators above, each star as\n  bright as its operator's level, with its ratio); the first carrier's envelope at MORPH's stretch.\n- **WAVE TERRAIN**: the landscape as a heat map (Plaits' own formulas and wavetables), the circle\n  you walk on it, the walker, and the wave the walk gives.\n- **STRING MACHINE**: the chord's notes as strings, drawn in the registration's teeth, split into\n  three shimmering copies by the ensemble; the 8' 4' 2' drawbars.\n- **CHIPTUNE**: pixels. The arpeggio as a piano roll, stepping on with each note, the bass under it,\n  and the synced square as stairs.\n- **GRANULAR**: the grains firing once per cycle of the note in two formant lanes, and the spectrum\n  with its two humps.\n- Eight models are left: ADDITIVE, SPEECH, SWARM, PARTICLE, STRING and the three drums.\n\n### 0.19.1 — PLAITS pictures, and what each knob does (14 Dec 2026)\n\n- A Plaits model's VOICE page has a new frame. The top line: the model, what it is, and a map of\n  the 24 models. The bottom line, over each knob: what that knob does on this model, with its\n  value (CHORD MINOR 7, INVERSION 6 / 20, CLOCK 880 HZ, RATIO 1 : 2.00). Turning a knob lights its\n  words and its H / T / M tags in the picture.\n- Eight models have their own moving pictures, drawn from Plaits' own maths:\n  - **VA + FILTER**: the wave through the real filter, and the filter's curve over the harmonics.\n  - **ANALOG**: the two oscillators, their sum, and two clock hands apart by the detune.\n  - **WAVESHAPER**: the triangle, the shaper's curve, the folded wave with a spark at each fold.\n  - **2-OP FM**: a flower whose petals are the ratio and their depth the index; the wave out.\n  - **WAVETABLE**: the bank's 64 real waves as a grid, the cursor, the wave that plays.\n  - **CHORDS**: a keyboard with the five voices lit and named; drawbars or the wave.\n  - **NOISE**: the held noise as steps, the clock as ticks, the filter LP > BP > HP.\n  - **MODAL**: the struck bar bending in its modes, the mallet, the modes by material.\n- The other 16 models show their legends and the dot field, until their pictures come.\n\n### 0.19.0 — Six more for REDUX, each with its own picture (14 Dec 2026)\n\n- **WPST**, after the Cre8audio West Pest (engine 44): a wavefolder of up to 6 folds into a\n  vactrol-style low-pass gate whose tail darkens as it closes, through-zero FM, the multi-tool\n  (decay, LFO, random, key) into the fold. Its picture: the folded wave as a ribbon behind a gate\n  that opens with each note.\n- **OPSX**, after the Korg opsix (45): six operators, all 40 algorithms and ALG FB, and each\n  operator's MODE: FM (also SAW3 and LOFI), RING, FILTER LP / BP / HP / NOISE, FILTER FM and FOLD.\n  Its picture: an orrery, the operators orbiting the output, drawn by their modes.\n- **BFRG**, after the Erica Synths Bullfrog Drums (46): its seven sample voices (kick, snare, tom,\n  clap, metal, hat, cymbal) as synthesised stand-ins that still take the Bullfrog's sample controls\n  (PITCH as speed, START, LOOP, REVERSE, the DJ filter). Its picture: a pond; every hit a stone.\n- **STRX**, after the Erica Synths SYNTRX II and the Synthi AKS (47): three oscillators, ring mod,\n  HPF into LPF, the looping trapezoid envelope, seven matrix routes on knobs, DRIFT. Its picture:\n  the pin matrix with pulses running along the routes, a Lissajous scope and the trapezoid.\n- **JP08**, after the Roland JP-08 / Jupiter-8 (48): two VCOs with CROSS MOD and SYNC, the HPF,\n  the 12 / 24 dB VCF, ENV-1, the LFO with delay. Its picture: the planet Jupiter, its bands the\n  VCOs, the Great Red Spot the filter, moons at the LFO rate.\n- **LYRA**, after the SOMA Lyra-8 (49): each note a Lyra pair with SHARP, MOD from the next pair\n  (OPEN or LOOP), the HYPER LFO or total feedback, the sensor envelope with HOLD, distortion.\n  Its picture: a lyre's eight strings, cross-linked by glowing threads.\n- REDUX now holds 26 instruments. Where a manual gives no values, the ranges are ours; BFRG's\n  sounds stand in for samples, LYRA's MOD DELAY is the track's DELAY send.\n\n### 0.18.5 — TRIM: the pad plays from what you touched last (14 Dec 2026)\n\n- **The pad follows the control you touched last.** After K1 (IN) it plays from IN; after K3\n  (OUT) it plays the last second up to OUT, so you hear the cut; after the encoder it plays from\n  the playhead. In 0.18.3 it always went to the playhead once it had been moved, even while you\n  were setting IN and OUT. A tag at the top left says which: ▶ IN, ▶ END 1 S or ▶ PLAYHEAD.\n- **The playhead stays between IN and OUT**, however fast the encoder turns, and comes along when\n  IN or OUT is moved past it. It's dimmed when the pad isn't playing from it.\n\n",
+        "truncated": false
+      },
       {
         "tag": "v0.18.4",
         "name": "FM-STEP 0.18.4",
@@ -245,15 +254,6 @@
         "published_at": "2026-12-12T14:46:39Z",
         "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.16.5",
         "body": "# FM-STEP 0.16.5\n\nThe sampler, rebuilt for live capture: play, catch it, flip it. RTS cuts land on the hit you heard, one set of CUT knobs works everywhere, MAKE chops a sound on its hits, and SAMPLE IN can start on the bar. Every knob now picks up, and EXPORT saves a project as a folder that travels. It has been played on the MPC Sample all along the way.\n\nInstall: USB LINK → UPDATE with the zip, or copy it to the card (firmware 1.3.0.12). The boot menu is HS Boot by Henry Skillz, the same as in 0.15.3.\n\nFiles: `fm-step-0.16.5-experimental-mpc-sample-1.3.zip` and its `.sha256` (dba67abf6aadeef8a92a771969172052c81bfa8234558bbce5c56ff5b81ed940).\n\n## Coming from 0.15.x\n- Your projects, pads, kits and MIXTAPE takes are all still there, and they play as before.\n- Chops made by SHIFT + PUSH in SAMPLE SELECT now open the CUT editor in MAKE (cut on the hits). Set K1 to EVEN and K2 to 16 for the old 16 equal pieces.\n\n## What's new, in short\n- **RTS on the hit:** the engine stamps each tap, and SNAP HIT puts the cut just ahead of the transient.\n- **The CUT knobs:** K1 START · K2 ZOOM · K3 END on SAMPLE SELECT, TRIM and the CUT editor, pointing into the view on screen.\n- **The CUT editor:** each empty pad you tap while the sound plays cuts a slice, a slice's pad plays just that slice, and the pad holding the sound is slice 1.\n- **MAKE:** chop on the hits (with sensitivity), in 4–32 equal parts, or on a note grid at the tempo.\n- **VOICES and choke:** MONO or POLY 2–8 per pad, and MASTER / RECEIVE roles in a mute group (closed hat cuts open hat).\n- **SAMPLE IN START:** AUTO, NOW, on the first HIT, or on the next BAR of the sequencer, to the frame.\n- **Pickup everywhere:** no knob takes a fixed step per click any more, so none stalls at an end stop.\n- **EXPORT · PROJECT FOLDER:** the project, its pads and a copy of every WAV they use, in `FMSTEP/EXPORT`.\n- **LISTEN plays any WAV**, 44.1 kHz and 24-bit packs included.\n- **Credits:** `CREDITS.txt` on the card names the people, instruments and fellow MPC Sample projects FM-STEP learns from.\n\nThe full notes for each version are below.\n\n### 0.16.5 — LISTEN plays any WAV; BAR while stopped starts on the hit (12 Dec 2026)\n\n- **SAMPLE SELECT's LISTEN plays every WAV a pad can load.** It only played 16-bit 48 kHz\n  files, so a 44.1 kHz sample pack (or 24-bit, float, 96 kHz) was silent while browsing, though\n  its sounds loaded onto pads fine. The engine now streams any of them at 48 kHz\n  (`dsp/wavsrc.h`), with the same place, IN / OUT and LOOP as before.\n- **START BAR with the sequencer stopped starts on the first hit.** Sampling another machine\n  with FM-STEP stopped, BAR waited for a bar that never came. It now starts on the first hit\n  it hears, or on the first bar if you press PLAY first. Playing, it waits for the next bar as\n  before. The screen says which.\n\n### 0.16.4 — EXPORT: the project as a folder that travels (12 Dec 2026)\n\n- **UTILITY › EXPORT · PROJECT FOLDER** writes the project to `FMSTEP/EXPORT/<its name>`:\n  `project.json` (patterns, song, mixer, sounds), `kit.json` (the pads: sounds, chops, trims,\n  envelopes) and `samples/` with a copy of every WAV the pads use: MIXTAPE takes, chops,\n  samples. Deleting a take later keeps the export whole. A project with no name is named for the\n  date and time; a second export of the same name goes next to the first (`DUB SUB 2`).\n- The copies are made in the background, so playing goes on; the screen says when it's done,\n  how many samples and MB, and if a pad's file was already gone.\n- **Loading it back:** SAMPLE SELECT › FMSTEP › EXPORT › the folder lists `kit.json` as a kit;\n  loading it brings the pads back with their samples from the folder.\n\n### 0.16.3 — KEY, GRID and SONG knobs pick up (12 Dec 2026)\n\n- **The last knobs that stepped a click at a time now pick up**, as every other knob does: KEY\n  (OCTAVE, CHROMATIC / SCALE, ROOT), the GRID's picked note (NOTE, VELOCITY, LENGTH; drums\n  VELOCITY, TIMING, LENGTH) and SONG (PATTERN, REPEATS, MOVE). They stalled at the knob's end\n  stops; now the knob takes the value up as it passes it, and its whole travel covers the range.\n  A newly picked note or section is picked up afresh, so nothing jumps to where the knob was left.\n  The pick-up shows on their knob bars.\n\n### 0.16.2 — SAMPLE IN starts on the bar or the hit; its knobs pick up (11 Dec 2026)\n\n- **START (SHIFT + K3 on SAMPLE IN): when a take begins.** **BAR** starts it on the next bar\n  line of FM-STEP's sequencer, to the frame (stopped: when PLAY starts), so a 1 BAR take is\n  exactly that bar and loops clean. **HIT** waits for the first hit it hears, now with a FREE\n  length too. **NOW** starts as you hit the pad, a set length too. **AUTO** is as it was (FREE at\n  once, a set LENGTH on the first hit). The screen says what it waits for.\n- **SAMPLE IN's knobs pick up:** GAIN, MONITOR, LENGTH, RTS SNAP and the input EQ took a step a\n  click and stalled at the knob's stops; they now take their value up as the other knobs do.\n\n### 0.16.1 — VOICES and choke roles: MONO / POLY, MASTER / RECEIVE (11 Dec 2026)\n\n- **VOICES per pad (SHIFT + K1 on ENV):** MONO, as every pad was (a hit cuts the pad's last),\n  or POLY 2 / 4 / 8: its hits ring on over each other (cymbals, long one-shots, rolls), the\n  oldest let go past that many.\n- **A pad's role in its MUTE GROUP (SHIFT + LEFT on ENV):** BOTH, as before (it cuts the others\n  and they cut it); **MASTER**, it cuts the others and nothing cuts it; **RECEIVE**, the others\n  cut it and it cuts none. Hi-hats: the closed hat MASTER, the open hat RECEIVE, and the open\n  hat stops when the closed one plays, never the other way round.\n- Both stay with the kit and with the pad when it gets a new sound. The engine's rules are in\n  dsp/padchoke.h, and a test builds and checks them on the Mac and in CI.\n\n### 0.16.0 — MAKE: chop a break on its hits (11 Dec 2026)\n\n- **CHOP cuts on the hits.** SHIFT + PUSH in SAMPLE SELECT opens the CUT editor in **MAKE**,\n  with the part cut where its drum hits start, each slice just ahead of its attack on a zero\n  crossing (as SNAP HIT puts a tap). The pads play the slices at once.\n- **MAKE**, MIDDLE in the editor (RTS on a pad): **K1** picks the way, **HITS**, **EVEN** (4 / 8\n  / 16 / 32 equal slices) or **GRID** (1 bar to 1/16 at the tempo), and **K2** its amount\n  (HITS: SENSITIVITY). The slices change as you turn. MIDDLE or PUSH keeps them; then K1 / K3\n  fix any one. The way you used last is kept for next time.\n- Slices go onto the pads from the sound's own pad on (pad 1 for a CHOP), on into the next\n  banks, 64 at most. Pads a re-cut leaves are emptied. Slices take the sound's MUTE GROUP, so a\n  CHOP's slices cut each other as before.\n- On made-up breaks of kicks, snares, hats and soft hits at 70%, 93-100% of the hits were cut\n  on, and none on nothing; the misses are the quietest, which a higher SENSITIVITY takes.\n\n### 0.15.9 — SAMPLE SELECT gets the CUT knobs (11 Dec 2026)\n\n- **K1 START · K2 ZOOM · K3 END on the part of a file you take,** as on TRIM and RTS: K1 / K3\n  point into the view on screen (picked up, no jump), K2 zooms on the marker touched last\n  (down to a quarter second across the screen; SHIFT + K2 scrolls), SHIFT + K1 / K3 move finely.\n  K1 took a 50th of the part a click and K3 set how much was taken, both stalling at the knob's\n  stops; on a 20-minute MIXTAPE take you couldn't get near a hit. The wave now shows the view,\n  with a bar for where it is in the file.\n\n### 0.15.8 — The CUT knobs: the sampler's markers go where the knob points (11 Dec 2026)\n\n- **K1 and K3 point into the view on screen.** On TRIM (IN / OUT) and in RTS (a slice's START /\n  END), the knob's whole travel is the stretch of sound on screen: the marker goes where the\n  knob points, picked up like the other knobs (it moves once the knob reaches it, no jump). The\n  markers moved a step a click, so a knob at its end stop could take a marker no further; that\n  is what made the sampler's TRIM hard to use.\n- **K2 is ZOOM, on the marker you touched last.** That marker stays where it is on screen, so\n  its knob still holds it and the same turn now moves it finer. In close it shows some 300\n  samples across the screen. **SHIFT + K2 scrolls** along the sound.\n- **Fine moves:** SHIFT + K1 / K3 take small steps; DATA nudges the marker a pixel (SHIFT +\n  DATA on TRIM: one sample). PUSH shows the whole sound on TRIM, and sets the grabbed mark and\n  plays its slice in RTS.\n- **Moved:** TRIM's SNAP (zero crossings) is SHIFT + RIGHT. RTS's SNAP is SHIFT + DATA, and its\n  FOLLOW (the view riding the playhead) is SHIFT + PUSH, as on TRIM. TRIM's wave HEIGHT knob is\n  gone.\n- **CHOP opens the CUT editor.** SHIFT + PUSH in SAMPLE SELECT puts the part on pad 1 with 16\n  equal slices over the bank's pads and opens RTS on it: every pad plays its slice at once, and\n  K1 / K3 move the cuts before you keep them (LEFT). Pad 1 takes slice 1 when you leave. It\n  made 16 fixed pieces, each trimmed on its own.\n\n### 0.15.7 — In RTS, the pad holding the sound is slice 1 (11 Dec 2026)\n\n- **The pad you start RTS on can be a slice, so pad 1 is slice 1.** It was refused (\"THAT PAD\n  HOLDS THE SOUND BEING CUT\"), and the next pad took slice 1. Now it plays like any pad: tapped\n  first, it plays from IN and is slice 1; tapped while the sound plays with no slice on it, it\n  cuts one. While RTS is on it still plays the whole sound under the slices. When RTS ends, it\n  takes its own slice and keeps the whole sound beside it, so RTS on it again brings the whole\n  sound back with its slices. SEND ALL from pad 1 puts slice 1 there too.\n\n### 0.15.6 — An RTS slice's pad plays just that slice (11 Dec 2026)\n\n- **A slice plays to the next slice's start, not to the end of the sound.** In RTS on a pad,\n  hitting a slice's pad played the sound from that slice on to the very end. Now it stops where\n  the next slice starts (the engine ends it there, with a 3 ms fade). The last slice plays to\n  the end, or to where K3 has brought its END in. Tapping an empty pad while a slice plays\n  still cuts it in two.\n\n### 0.15.5 — RTS cuts land on the hit you heard; SNAP HIT (11 Dec 2026)\n\n- **RTS cuts where you heard the sound, not 20-40 ms after it.** A tap took its time from\n  FM-STEP's own clock, which runs ahead of what comes out of the speakers (the engine's output\n  buffer, 20 ms, and the wait for the sound to start), a different amount each tap. Slices\n  started just after their hits and lost the attack. Now the engine says where the sound you\n  heard was at the tap, on a pad's sound and on SAMPLE IN.\n- **SNAP HIT, the new default.** Each cut goes just ahead of the hit you tapped: the loudest\n  attack from 60 ms before the tap to 25 ms after, onto a zero crossing. A tap where nothing\n  reads as a hit (a held note) stays where it was. **ZERO** (OFF before) cuts where you tapped;\n  the beat-grid snaps are as they were. The setting is new, so it starts on HIT.\n\n### 0.15.4 — UNDO no longer stalls the music; TRIM and ENV pictures match what plays (10 Dec 2026)",
-        "truncated": true
-      },
-      {
-        "tag": "v0.15.3",
-        "name": "FM-STEP 0.15.3",
-        "prerelease": false,
-        "published_at": "2026-12-10T16:01:36Z",
-        "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.15.3",
-        "body": "# FM-STEP 0.15.3\n\nA new line of FM-STEP: all eight instruments are redone, after real hardware. The MPC's four cores share the work, the analog stages are oversampled, and every track can play in one shared room. It has been played on the MPC Sample all along the way.\n\nInstall: USB LINK → UPDATE with the zip, or copy it to the card (firmware 1.3.0.12). The boot menu is HS Boot by Henry Skillz, the same as in 0.13.7.\n\nFiles: `fm-step-0.15.3-experimental-mpc-sample-1.3.zip` and its `.sha256` (7e49add15e27fc194ff2dd468049964072bc5a897e487807a94af3a6f12ecda3).\n\n## Coming from 0.13.x\n- Your projects, pads, kits and MIXTAPE takes are still there.\n- Tracks 1–8 now play the new instruments, and the old instrument sounds aren't converted, so a project's synth tracks will sound different. Pick new sounds on INSTRUMENT. Sample tracks play as before.\n\n## What's new, in short\n- **Eight new instruments:** THUD (after the Minitaur), MOD26 (ARP 2600), DRUM (Pulsar-23), FBOX (Fusebox), NERD (Nord Electro organs), 99OB (OB-X8), FM (DX7: 6 operators, 32 algorithms) and WAVY (3rd Wave).\n- **More voices:** up to 12 per track, with UNISON and SPREAD.\n- **The MPC's cores:** the voices render across three of the four cores, and USB LINK /sys shows what the processor is doing.\n- **Oversampling:** filters and drives run at 4×, without the high-end hiss and crackle. A governor steps down to 2× or 1× under load.\n- **One room:** each instrument track has a SPEAKER (DIRECT, COMBO 1X12, CAB 4X10, RADIO, ROTARY SLOW/FAST) and a place in one shared ROOM (RACK › GLOBAL › ROOM; MIXER SHIFT + K2/K3).\n- **MIXTAPE:** a take loaded onto a pad plays back at the level it was recorded.\n- **Power off:** SHIFT + STOP, then PLAY.\n\nThe full notes for each version are below.\n\n### 0.15.3 — MIXTAPE takes play back at the level they were recorded; GLOBAL ROOM has each track's SPEAKER (10 Dec 2026)\n\n- **A MIXTAPE take on a pad sounds as it was recorded.** A take is the mix after MASTER LEVEL and\n  the take's LEVEL; a pad plays at half and goes through MASTER LEVEL again. On 0.15.2 a take came\n  back about 4 dB quieter with MASTER LEVEL at +6 dB and the take's LEVEL at -2 dB, and about\n  14 dB quieter with both where they start. A take loaded onto a pad (or cut from one) now carries\n  a make-up gain for the MASTER LEVEL and take LEVEL of the moment; with the pad's and the track's\n  LEVEL where they start, it plays back at the recorded level. Offline, take -> pad -> take: the\n  same level, and the same within 0.01 dB from 200 Hz up.\n- **The fader's low pass is out of the mix when fully open.** At 20 kHz it lifted 16-20 kHz by\n  about 1.5 dB, once per pass, so a take played back through it got the lift twice. Now it fades\n  out (~10 ms) when open and back in when turned; below 8 kHz the mix is the same as 0.15.2.\n- **GLOBAL › ROOM: K2 is the selected track's SPEAKER, SHIFT + K2 where it stands.** They were\n  only on the MIXER (SHIFT + K3, SHIFT + K2), so the ROOM row's K2 looked dead.\n\n### 0.15.2 — IN THE ROOM and SPEAKER turn straight away; sample tracks start out of the room (10 Dec 2026)\n\n- **SHIFT + K2 and SHIFT + K3 on the MIXER turn straight away.** IN THE ROOM and SPEAKER move from\n  where they are, as far as the knob turns (0.15.1 used the pick-up, so the knob did nothing until\n  it passed the stored value: SPEAKER needed the knob all the way left first).\n- **CLOSE is out of the room.** IN THE ROOM at 0 sends nothing to the room (\"OUT OF THE ROOM\"),\n  and sample tracks start there, in new projects and in projects saved before. A take of the mix\n  already has its room in it; on 0.15.1 a sample track played it back 35% into the room, darker\n  and through the room a second time, so it sounded different from what was recorded.\n\n### 0.15.1 — One room: a SPEAKER per instrument track and one shared room for every track (10 Dec 2026)\n\n- **One room.** Every track now stands in one shared room (RACK › GLOBAL › **ROOM**: SIZE and\n  AMOUNT, saved with the project, OFF in a new one): early reflections off the walls into a short,\n  dark tail, all tracks in the same space, so they bleed into each other's air like a band in a\n  room. On the MIXER, **SHIFT + K2 IN THE ROOM** sets where a track stands: close is as before,\n  far is quieter, darker (down to 4 kHz) and more of the room.\n- **SPEAKER per instrument track (MIXER, SHIFT + K3)**: DIRECT (as before), COMBO 1X12 (open\n  back), CAB 4X10 (closed, deep), RADIO (small and nasal), ROTARY SLOW and ROTARY FAST (horn and\n  drum at their own speeds, the horn's doppler and beam, spinning up and down over a second or\n  two).\n- With ROOM off and every speaker on DIRECT the engine renders sample for sample as 0.15.0.\n  Offline, the room and six speakers cost a few percent of a block.\n\n### 0.15.0 — The instruments' analog stages 4x oversampled, with a governor that keeps it safe (10 Dec 2026)\n\n- **The analog stages at 4x.** The filters and the drives and output stages around them in\n  99OB, THUD, FBOX, MOD26 and WAVY, and NERD's tube drive, now run at 4x the rate (192 kHz)\n  and come back down through an 8-pole filter at 19 kHz. Pushed hard (high RESONANCE, drive,\n  high notes), the old 1x stages folded their top harmonics back down as tones that aren't in\n  the note: measured offline, the energy off the note's harmonics fell from about level with\n  the note to 6–9 dB under it (JUMP BRASS, 2600 LEAD, PPG SWEEP). At their factory settings\n  the sounds barely change (within 1 dB).\n- **A governor keeps it safe.** 4x costs about 1.6x the voice work, so the engine runs 4x while\n  a period renders in under 3 ms of its 5, steps to 2x and then 1x above that, and comes back up\n  after two quiet seconds. Between blocks, with the filters keeping their state.\n- DSP STATS `os=mode/rate/down` (down: how often the governor stepped down). The engine's\n  `OS 0` is the old 1x path, sample for sample 0.14.9; USB LINK `/sys?os=0` and `?os=1`\n  switch it until the next start, to compare on the MPC.\n\n### 0.14.9 — More voices: up to 12 per track, UNISON and SPREAD (9 Dec 2026)\n\n- **More voices.** The engine has 32 voices (was 12), and VOICES on INSTRUMENT goes to 12\n  notes per track (was 6). Measured on the MPC with 0.14.8, the cores take about three quarters\n  of the voice work, and the slowest blocks with several voices went from 3.1–3.5 ms to about\n  2 ms of the 5 ms.\n- **UNISON (INSTRUMENT, SHIFT + K3)**: each note on 1 to 4 voices, detuned evenly around it;\n  **SPREAD (SHIFT + K2)** sets how far, up to ±30 cents for the outer ones. The level stays the\n  same (each voice plays at 1/√n), the voices share one note-off, and VOICES still counts notes\n  (so 4 notes at UNISON 4 take 16 voices). Every sound starts at UNISON 1, which renders sample\n  for sample as 0.14.8.\n\n### 0.14.8 — The voices really use the MPC's other cores (9 Dec 2026)\n\n- **The helpers really use cpu2 and cpu3.** On 0.14.7 both helpers stayed on cpu1 next to the\n  audio thread and never took a job (`helped=0/…` all session): the engine's C library counts\n  only the cores a thread may run on, and a helper starts with the audio thread's (cpu1), so it\n  saw one core and skipped pinning itself. The cores are now counted once, before anything is\n  pinned.\n\n### 0.14.7 — The voices spread over the MPC's cores (9 Dec 2026)\n\n- **The voices over the cores.** The MPC Sample has four Cortex-A55s, and until now one thread\n  rendered every voice on one of them (12 voices: 4–5 ms of the 5 ms period). Each 12-frame\n  block's voices are now cut into one job per track, and the audio thread (cpu1) and two\n  helpers (cpu2, cpu3) take them; cpu0 keeps the interrupts and the screen. Every voice has its\n  own random stream for its drift, so the sound is the same sample for sample whichever core\n  plays it (checked offline: PAR on and off render identical files). The groundwork for more\n  voices, oversampled filters and drives, and the room.\n- DSP STATS: `render_avg_us`, `par`, `helpers`, `helped` (jobs the helpers took / all jobs).\n  USB LINK /sys shows the last ones, and `/sys?par=0` / `?par=1` switches the cores off and on\n  until the next start, to compare.\n\n### 0.14.6 — USB LINK shows the processor; MIXER: ERASE + pad resets a track's effects (9 Dec 2026)\n\n- USB LINK **/sys**: what the MPC's processor is doing, read only, as plain text. The cores and\n  their clocks (governor, range), each core's load and each thread's share over a second (as\n  /proc/stat and top -H: its core, policy, priority and the cores it may use), where the\n  interrupts land, memory, and /proc/cpuinfo. `?ms=` sets the window. For planning work across\n  the cores.\n- **MIXER: ERASE + pad resets that track's effects.** Its EQ goes flat and, on a sample\n  track, the TRACK effects go back to the start: FILTER open, MOD, DELAY and REVERB off.\n  Level, pan, sends and the pads' own effects stay; SHIFT + − undoes it. While ERASE is held\n  the mixer's bottom line says so. (Pads' effects: SHIFT + KNOB FX, as before.)\n\n### 0.14.5 — FM (after the DX7) and WAVY (after the 3rd Wave) (8 Dec 2026)\n\n- **FM**, the seventh (FM SYNTH redone), after the Yamaha DX7: six operators and the DX7's 32\n  algorithms (VOICE draws the one picked, carriers filled), FEEDBACK 0–7 (on the operator each\n  algorithm has it; 4 and 6 loop through two operators, as on the DX), VEL > BRIGHT, RATE\n  SCALING. Each operator: RATIO resting on the DX's coarse ratios (0.50, 1 … 31), LEVEL 0–99,\n  DECAY (up: held), DETUNE −7 … +7. Instruments can have six layers now (keys x40–x53).\n  Sounds: E.PIANO 1, TUB BELLS, FM BASS, DX BRASS, MARIMBA.\n- **WAVY**, the eighth (WAVETABLE redone), after the Groove Synthesis 3rd Wave: three wavetable\n  oscillators layered, each its own TABLE (ANALOG, RESO, VOCAL, ORGAN, GLASS, SYNC, PWM,\n  DIGITAL: 64 waves each, gliding), WAVE, LEVEL and PITCH. The wave envelope sweeps them\n  (SWEEP, LOOP, PING-PONG, STEPS: PPG-style wave stepping), and SPREAD sets each oscillator's\n  envelope a little slower and later than the one before, so the layers drift apart. MOD:\n  linear FM (OSC 2 into 1, 3 into 2), DETUNE, SATURATION into the filter, SYNC (band-limited).\n  Filter LP 24 (rings at the top), LP 12, BP, HP with its own ADSR. Sounds: LUSH LAYERS,\n  PPG SWEEP, VOX STEPS, DIGI BELLS, SYNC BASS, PWM STRINGS.\n- Every track 1–8 now shows its instrument's own name.\n\n### 0.14.4 — NERD (Nord Electro organs) and 99OB (after the OB-X8) (8 Dec 2026)",
         "truncated": true
       }
     ],
@@ -2436,62 +2436,6 @@
     },
     "archived": false
   },
-  "GreasyCratez/Milkcratez": {
-    "full_name": "GreasyCratez/Milkcratez",
-    "database_id": 1497168398,
-    "stars": 0,
-    "forks": 0,
-    "pushed_at": "2026-12-15T02:52:18Z",
-    "last_commit_at": "2026-12-15T02:51:09Z",
-    "contributors": 1,
-    "open_issues": 0,
-    "license": "MIT",
-    "description": "Music visuals for the MPC screen: five styles of pictures, your own .milk folders, or full screen.",
-    "default_branch": "main",
-    "readme_path": "README.md",
-    "latest_release": {
-      "tag": "v0.3.0",
-      "published_at": "2026-12-15T02:35:53Z"
-    },
-    "releases": [
-      {
-        "tag": "v0.3.0",
-        "name": "Milkcratez 0.3.0",
-        "prerelease": false,
-        "published_at": "2026-12-15T02:35:53Z",
-        "html_url": "https://github.com/GreasyCratez/Milkcratez/releases/tag/v0.3.0",
-        "body": "Milkcratez 0.3.0: first public release. See the README for what it does and how to install it.",
-        "truncated": false
-      }
-    ],
-    "inspections": {
-      "milkcratez": {
-        "latest": {
-          "fingerprint": "sha256:ea51ffdd9e3cc068b609d451046b06979854585db0adc63e74c6adccafc7b25a",
-          "controls": {
-            "name": "Milkcratez",
-            "version": "0.3.0",
-            "architectures": [
-              "ARM32",
-              "ARM64"
-            ],
-            "knobs": [
-              "Visual",
-              "Preset",
-              "Speed"
-            ],
-            "shiftKnobs": [
-              "Hue",
-              "Mirror",
-              "Look"
-            ],
-            "changes": []
-          }
-        }
-      }
-    },
-    "archived": false
-  },
   "GreasyCratez/Minicosm": {
     "full_name": "GreasyCratez/Minicosm",
     "database_id": 1496673421,
@@ -3479,10 +3423,10 @@
     "inspections": {
       "raindropletz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:752e4a435bd796504ad643896ceb5b178eeabcffa3de102c0f9bfad26652292f",
+          "controls": {
             "name": "RainDropletz",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3627,10 +3571,10 @@
     "inspections": {
       "riftz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:156849febbd69ff53321609eb66488a1e240a8b1c2987a856e12b03320e128b0",
+          "controls": {
             "name": "Riftz",
-            "version": "0.3.2",
+            "version": "0.4.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3683,7 +3627,26 @@
     "inspections": {
       "rockz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:5e744be6715a95639ce292ad9e30bcd2b62928ffcf8c93475a5c000fa9842941",
+          "controls": {
+            "name": "Rockz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Drive",
+              "Tone",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Boost",
+              "Tight",
+              "Speaker"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3738,10 +3701,10 @@
     "inspections": {
       "rodentdrive": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:f6f939ea13b12b974f4b99a26c7d2ce6ed6528d353edbbb6d9bbce3e1c29e5a7",
+          "controls": {
             "name": "Rodent Drive",
-            "version": "1.1.2",
+            "version": "1.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3933,7 +3896,26 @@
     "inspections": {
       "sinewz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:0b6d8a6c8e5d50f5ff6e90765c5b88c993d67874ce61ddaae3aee259ad51091e",
+          "controls": {
+            "name": "Sinewz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Freq",
+              "Depth",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Bias",
+              "Mode",
+              "Reso"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -3988,10 +3970,10 @@
     "inspections": {
       "skullcrushz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:34ad132ddba877bf92cde87efc97c4a458a660277a9557d87debbba6f0acb89b",
+          "controls": {
             "name": "Skullcrushz",
-            "version": "0.3.2",
+            "version": "0.4.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4062,10 +4044,10 @@
     "inspections": {
       "slicez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:4aa3f55c79c64aa12508f7d21a22dae0813e41e6df8743b688e2a6cf02f8f00e",
+          "controls": {
             "name": "Slicez",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4136,10 +4118,10 @@
     "inspections": {
       "springz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:196ff7a96625d934abb53c01b7d7823c9ca5f86a2447835bbe6e8bae4cc4aaa3",
+          "controls": {
             "name": "Springz",
-            "version": "1.4.1",
+            "version": "1.4.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4210,10 +4192,10 @@
     "inspections": {
       "squashz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:3be47644f661837d785aafff5eb1416180d1fa4e45cec13b9906e110bf064f2c",
+          "controls": {
             "name": "Squashz",
-            "version": "0.1.2",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4284,10 +4266,10 @@
     "inspections": {
       "squealz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:d88e99bacc3e2d9c88e80fc702b5292261646150393dce85d10e558e29bcca41",
+          "controls": {
             "name": "Squealz",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4405,7 +4387,26 @@
     "inspections": {
       "swayz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:59c8ee9c0eb8db09d3f23ff29dd8942cb21fdf318ceaa1ef687b005959e01081",
+          "controls": {
+            "name": "Swayz",
+            "version": "1.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Rate L",
+              "Depth L",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Feedback",
+              "Mode",
+              "Link"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -4442,7 +4443,26 @@
     "inspections": {
       "swellz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:b367a80a2e7aba7e9098c880b84e6448c32ffa08416b6ae8cdac7d94a11c5417",
+          "controls": {
+            "name": "Swellz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Control",
+              "Length",
+              "Vol"
+            ],
+            "shiftKnobs": [
+              "Switch",
+              "Mode",
+              "Tone"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5747,12 +5767,12 @@
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
-    "stars": 28,
+    "stars": 29,
     "forks": 6,
     "pushed_at": "2026-12-14T02:52:32Z",
     "last_commit_at": "2026-12-14T02:52:27Z",
     "contributors": 3,
-    "open_issues": 31,
+    "open_issues": 32,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -5842,8 +5862,8 @@
     "database_id": 1491013249,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T03:40:24Z",
-    "last_commit_at": "2026-12-14T03:40:22Z",
+    "pushed_at": "2026-12-15T08:45:01Z",
+    "last_commit_at": "2026-12-15T08:45:01Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -5856,16 +5876,17 @@
       "meowmangler-shred-*-copy-paste.zip": {
         "version": "2.7.0",
         "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/meowmangler-shred-2.7.0-copy-paste.zip",
-        "fingerprint": "162882b9898fc6f5953fd12a0e9be19afc1cc17b"
+        "fingerprint": "162882b9898fc6f5953fd12a0e9be19afc1cc17b",
+        "held": true
       },
       "dark-lord-*-mpc.zip": {
         "version": "1.0.0",
-        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/dark-lord-1.0.0-mpc.zip",
+        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/134b242dfb71748eaa0422a3de1fdc3567117643/dark-lord-1.0.0-mpc.zip",
         "fingerprint": "64d8bc2be6678a086130fe1df487b286a8ebb907"
       },
       "time-stretch-*-mpc.zip": {
         "version": "1.6.0",
-        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/time-stretch-1.6.0-mpc.zip",
+        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/134b242dfb71748eaa0422a3de1fdc3567117643/time-stretch-1.6.0-mpc.zip",
         "fingerprint": "ac0857249adab82e8f3d05c4ae1259e6aaca35c2"
       }
     },
@@ -7958,7 +7979,7 @@
     "pushed_at": "2026-12-05T23:47:20Z",
     "last_commit_at": "2026-12-05T23:47:15Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "GPL-2.0",
     "description": "One card, many firmwares. A microSD launcher for the Akai MPC Sample: turn the dial to pick which app or mod runs.",
     "default_branch": "main",
@@ -8818,7 +8839,7 @@
   "inmusic-software/az0x-open-source": {
     "full_name": "inmusic-software/az0x-open-source",
     "database_id": 1445866743,
-    "stars": 257,
+    "stars": 258,
     "forks": 28,
     "pushed_at": "2026-11-25T14:00:03Z",
     "last_commit_at": "2026-11-24T19:23:57Z",
@@ -8835,7 +8856,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 288,
+    "stars": 289,
     "forks": 75,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
@@ -9021,7 +9042,7 @@
   "jacob-sabella/mpc-addin-remote": {
     "full_name": "jacob-sabella/mpc-addin-remote",
     "database_id": 1403287848,
-    "stars": 10,
+    "stars": 11,
     "forks": 4,
     "pushed_at": "2026-11-15T03:01:28Z",
     "last_commit_at": "2026-11-15T03:01:26Z",
@@ -9365,7 +9386,7 @@
     "pushed_at": "2026-12-10T16:18:50Z",
     "last_commit_at": "2026-12-10T16:15:50Z",
     "contributors": 2,
-    "open_issues": 2,
+    "open_issues": 3,
     "license": "AGPL-3.0",
     "description": "Free and open-source firmware for MPC Sample. 22 instrument entries, 36 Rhythmer Kits, sound design, GEN, Acid and Break. Built on Melodee.",
     "default_branch": "main",
@@ -9666,10 +9687,10 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 311,
+    "stars": 312,
     "forks": 36,
-    "pushed_at": "2026-12-14T19:57:22Z",
-    "last_commit_at": "2026-12-14T16:28:52Z",
+    "pushed_at": "2026-12-15T13:56:53Z",
+    "last_commit_at": "2026-12-15T13:56:53Z",
     "contributors": 4,
     "open_issues": 26,
     "license": "GPL-3.0",
@@ -9914,10 +9935,10 @@
     "database_id": 1453175677,
     "stars": 110,
     "forks": 20,
-    "pushed_at": "2026-12-14T21:35:09Z",
-    "last_commit_at": "2026-12-14T21:23:28Z",
+    "pushed_at": "2026-12-15T11:54:07Z",
+    "last_commit_at": "2026-12-15T11:46:50Z",
     "contributors": 7,
-    "open_issues": 18,
+    "open_issues": 16,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -10494,10 +10515,10 @@
     "database_id": 1383422545,
     "stars": 244,
     "forks": 148,
-    "pushed_at": "2026-12-14T23:50:38Z",
-    "last_commit_at": "2026-12-14T23:50:37Z",
-    "contributors": 125,
-    "open_issues": 50,
+    "pushed_at": "2026-12-15T10:45:55Z",
+    "last_commit_at": "2026-12-15T10:45:55Z",
+    "contributors": 127,
+    "open_issues": 19,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -10542,8 +10563,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-15T00:32:50Z",
-    "last_commit_at": "2026-12-15T00:32:47Z",
+    "pushed_at": "2026-12-15T12:54:14Z",
+    "last_commit_at": "2026-12-15T12:54:12Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -10652,7 +10673,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 46,
+    "stars": 47,
     "forks": 3,
     "pushed_at": "2026-12-13T23:33:00Z",
     "last_commit_at": "2026-12-10T23:42:18Z",
@@ -10907,7 +10928,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 159,
+    "stars": 160,
     "forks": 11,
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
@@ -11114,10 +11135,10 @@
     "database_id": 1485758855,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:47:00Z",
-    "last_commit_at": "2026-12-15T01:42:58Z",
+    "pushed_at": "2026-12-15T11:58:01Z",
+    "last_commit_at": "2026-12-15T11:49:11Z",
     "contributors": 1,
-    "open_issues": 17,
+    "open_issues": 11,
     "license": "MIT",
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
