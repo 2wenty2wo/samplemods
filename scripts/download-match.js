@@ -51,8 +51,9 @@ async function committed(repo, row, old, get) {
 	const [, folder = '', stem, suffix] = PACKAGE_PATH.exec(row.path);
 	const files = await get(contentsPath(folder, sha));
 	const candidates = files.filter(f => f.name.endsWith(suffix)).map(file => {
-		const parts = /^([\w.-]+-)([\d.]+)$/.exec(file.name.slice(0, -suffix.length));
-		return parts && { prefix: parts[1], version: parts[2], file };
+		const parts = /^([\w.-]+-[vV]?)([\d.]+)$/.exec(file.name.slice(0, -suffix.length));
+		// Keep the version marker distinct from a product name ending in V.
+		return parts && parts[1].endsWith(stem.at(-1)) && { prefix: parts[1], version: parts[2], file };
 	});
 	const best = latest(candidates, stem, old.version);
 	if (!best) return null;

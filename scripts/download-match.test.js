@@ -44,6 +44,15 @@ test('pins the latest numeric version of one renamed path at HEAD', async () => 
 		url: next.download_url, version: '1.10.0' });
 });
 
+test('repair preserves a version marker without confusing it with a product ending in V', async () => {
+	const marked = { ...input, row: { ...input.row, path: 'downloads/tape-fx-V*-mpc.zip' },
+		old: { ...input.old, url: file('tape-fx-V', '1.9.0', 'b'.repeat(40)).download_url } };
+	const renamed = file('TapeFX-V');
+	assert.equal((await match(marked, [renamed])).result?.row.path, 'downloads/TapeFX-V*-mpc.zip');
+	assert.equal((await match(marked, [file('TapeFXV-')])).result, null);
+	assert.equal((await match(marked, [next])).result, null);
+});
+
 test('repair stays in the original folder and keeps the exact package suffix', async () => {
 	const rootFile = f => ({ ...f, name: f.name.replace('-mpc.zip', '-portable.zip'),
 		download_url: f.download_url.replace('/downloads/', '/').replace('-mpc.zip', '-portable.zip') });
