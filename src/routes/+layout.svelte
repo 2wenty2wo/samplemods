@@ -2,7 +2,7 @@
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { CONTACT_EMAIL, SITE_NAME } from '$lib/site.js';
-	import { SECTIONS, sectionLabel, sectionSingular } from '$lib/categories.js';
+	import { CATALOG_GITHUB_REPO, SECTIONS, sectionLabel, sectionSingular } from '$lib/categories.js';
 	import catalogMeta from '$lib/catalog-meta.json';
 	import LogoMark from '$lib/LogoMark.svelte';
 	import { padSweep } from '$lib/padSweep.js';
@@ -107,7 +107,7 @@
 			</ul>
 			<a
 				class="nav-github"
-				href="https://github.com/2wenty2wo/samplemods"
+				href="https://github.com/{CATALOG_GITHUB_REPO}"
 				target="_blank"
 				rel="noopener noreferrer"
 				aria-label="GitHub"
@@ -142,22 +142,10 @@
 					<p class="wordmark footer-wordmark">{SITE_NAME}</p>
 				</div>
 
-				<nav class="footer-nav" aria-label="Footer">
-					<a href="{base}/">Catalog</a>
-					<a href="{base}/releases/">Releases</a>
-					<a href="{base}/makers/">Makers</a>
-					<a href="{base}/boots/">Launchers</a>
-					<a href="{base}/scene/">Scene</a>
-					<a href="{base}/submit/">Submit</a>
-					<a href="{base}/about/">About</a>
-					<a href="{base}/privacy/">Privacy</a>
-					<a href="mailto:{CONTACT_EMAIL}">Contact</a>
-				</nav>
-
 				<div class="footer-actions">
 					<a
 						class="hw-action-btn orange"
-						href="https://github.com/2wenty2wo/samplemods"
+						href="https://github.com/{CATALOG_GITHUB_REPO}"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
@@ -165,7 +153,7 @@
 					</a>
 					<a
 						class="hw-action-btn blue"
-						href="https://github.com/2wenty2wo/samplemods/blob/main/CONTRIBUTING.md"
+						href="https://github.com/{CATALOG_GITHUB_REPO}/blob/main/CONTRIBUTING.md"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
@@ -174,36 +162,51 @@
 				</div>
 			</div>
 
-			<div class="footer-sections">
-				<span class="footer-sections-label">Browse sections</span>
+			<nav class="footer-nav" aria-labelledby="footer-explore">
+				<span class="footer-sections-label" id="footer-explore">Explore</span>
+				<a href="{base}/">Catalog</a>
+				<a href="{base}/releases/">Releases</a>
+				<a href="{base}/makers/">Makers</a>
+				<a href="{base}/boots/">Launchers</a>
+				<a href="{base}/scene/">Scene</a>
+				<a href="{base}/submit/">Submit</a>
+			</nav>
+
+			<nav class="footer-sections" aria-labelledby="footer-browse">
+				<span class="footer-sections-label" id="footer-browse">Browse sections</span>
 				{#each SECTIONS as sec (sec)}
 					<a href="{base}/?section={sectionSingular(sec)}"
 						>{sec === 'dev' ? 'Dev' : sectionLabel(sec)}</a
 					>
 				{/each}
-			</div>
+			</nav>
 		</div>
 	</div>
 
 	<div class="footer-bottom">
 		<div class="site-footer-inner footer-bottom-inner">
+			<nav class="footer-info" aria-label="Site information">
+				<a href="{base}/about/">About</a>
+				<a href="{base}/privacy/">Privacy</a>
+				<a href="mailto:{CONTACT_EMAIL}">Contact</a>
+			</nav>
+			<nav class="footer-data-links" aria-label="Resources">
+				<a href="{base}/releases.xml">RSS feed</a>
+				<a href="{base}/catalog.json">Public JSON</a>
+				<a
+					href="https://github.com/{CATALOG_GITHUB_REPO}/discussions"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Discussions
+				</a>
+			</nav>
 			<p class="footer-disclaimer">
 				An independent, community-maintained index of mods, apps, games, tools and
 				guides for the Akai MPC Sample. Not affiliated with or endorsed by Akai Professional /
 				inMusic Brands. Installing mods or firmware is at your
 				<a href="{base}/about/">own risk</a>.
 			</p>
-			<div class="footer-data-links">
-				<a href="{base}/releases.xml">RSS feed</a>
-				<a href="{base}/catalog.json">Public JSON</a>
-				<a
-					href="https://github.com/2wenty2wo/samplemods"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					GitHub
-				</a>
-			</div>
 		</div>
 	</div>
 </footer>

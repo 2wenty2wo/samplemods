@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makerId, makerPath } from '../src/lib/makers.js';
 import { isBootLauncher } from '../src/lib/boots-matrix.js';
 import { CONTACT_EMAIL, SITE_NAME } from '../src/lib/site.js';
-import { bootReportEligible, websiteDuplicatesGithubRepo } from '../src/lib/categories.js';
+import { CATALOG_GITHUB_REPO, SECTIONS, sectionSingular, bootReportEligible, websiteDuplicatesGithubRepo } from '../src/lib/categories.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireBuild = process.argv.includes('--require-build');
@@ -105,6 +105,14 @@ if (requireBuild || hasFreshBuild) {
 		assert.match(html, /<footer\b.*?href="\/privacy\/"[^>]*>Privacy<\/a>/s);
 		const footer = html.match(/<footer\b.*?<\/footer>/s)[0];
 		assert.ok(footer.includes(`href="${contactHref}">Contact</a>`));
+		const repo = `https://github.com/${CATALOG_GITHUB_REPO}`;
+		assert.deepEqual([...footer.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), [
+			repo, `${repo}/blob/main/CONTRIBUTING.md`,
+			'/', '/releases/', '/makers/', '/boots/', '/scene/', '/submit/',
+			...SECTIONS.map(section => `/?section=${sectionSingular(section)}`),
+			'/about/', '/privacy/', contactHref, '/releases.xml', '/catalog.json', `${repo}/discussions`,
+			'/about/' // disclaimer
+		]);
 	}
 	assert.ok(privacy.includes('href="https://samplemods.com/privacy/"'));
 	assert.match(privacy, /Last updated[^<]*<time datetime="\d{4}-\d{2}-\d{2}"/);
