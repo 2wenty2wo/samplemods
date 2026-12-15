@@ -335,7 +335,7 @@
     "pushed_at": "2026-12-14T15:55:21Z",
     "last_commit_at": "2026-12-13T16:25:57Z",
     "contributors": 1,
-    "open_issues": 2,
+    "open_issues": 3,
     "license": null,
     "description": "MPC Sample finger drumming practice and USB MIDI monitor",
     "default_branch": "main",
@@ -397,8 +397,8 @@
     "database_id": 1491407915,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:06:05Z",
-    "last_commit_at": "2026-12-13T04:06:01Z",
+    "pushed_at": "2026-12-15T02:51:20Z",
+    "last_commit_at": "2026-12-15T02:51:03Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -462,8 +462,8 @@
     "database_id": 1485002112,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:14:02Z",
-    "last_commit_at": "2026-12-13T04:13:58Z",
+    "pushed_at": "2026-12-15T02:51:22Z",
+    "last_commit_at": "2026-12-15T02:51:03Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -536,8 +536,8 @@
     "database_id": 1490478233,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:06:21Z",
-    "last_commit_at": "2026-12-13T04:06:17Z",
+    "pushed_at": "2026-12-15T02:51:24Z",
+    "last_commit_at": "2026-12-15T02:51:03Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -744,13 +744,69 @@
     },
     "archived": false
   },
+  "GreasyCratez/Chirpz": {
+    "full_name": "GreasyCratez/Chirpz",
+    "database_id": 1496477301,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:05:22Z",
+    "last_commit_at": "2026-12-15T02:05:04Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Scratches your own track in time with the MPC, playing 16 classic scratch patterns over the last beat or bar.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:05:27Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Chirpz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:05:27Z",
+        "html_url": "https://github.com/GreasyCratez/Chirpz/releases/tag/v0.2.0",
+        "body": "First public release. New 3D pedal skin and four sound fixes (REACH/SWING glide, scratch before first recording, CUE near the end of a grab, BENT SKIP drift).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "chirpz": {
+        "latest": {
+          "fingerprint": "sha256:8c57a6c1de2650bd22bfc91a4bf98f41e975f54c1895ee30d93233c46d88fb37",
+          "controls": {
+            "name": "Chirpz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pattern",
+              "Reach",
+              "Beat"
+            ],
+            "shiftKnobs": [
+              "Cue",
+              "Fill",
+              "Deck"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Choruz": {
     "full_name": "GreasyCratez/Choruz",
     "database_id": 1491874883,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:06:59Z",
-    "last_commit_at": "2026-12-13T04:06:55Z",
+    "pushed_at": "2026-12-15T02:51:28Z",
+    "last_commit_at": "2026-12-15T02:51:04Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -814,8 +870,8 @@
     "database_id": 1491375000,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:07:11Z",
-    "last_commit_at": "2026-12-13T04:07:07Z",
+    "pushed_at": "2026-12-15T02:51:30Z",
+    "last_commit_at": "2026-12-15T02:51:04Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -823,10 +879,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.2",
-      "published_at": "2026-12-13T04:07:13Z"
+      "tag": "v0.1.3",
+      "published_at": "2026-12-15T02:00:39Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.3",
+        "name": "Corruptz 0.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:00:39Z",
+        "html_url": "https://github.com/GreasyCratez/Corruptz/releases/tag/v0.1.3",
+        "body": "Skin only: the Greasy.wtf mark on the panel and the BENT board. Sound, parameters and behaviour unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.2",
         "name": "Corruptz 0.1.2",
@@ -849,10 +914,10 @@
     "inspections": {
       "corruptz": {
         "latest": {
-          "fingerprint": "sha256:9fda8ba70e5b7cdd3b440305822e08f77ad106edb26ac7a5fb413c30ac0ee299",
+          "fingerprint": "sha256:d26722b8afe59136eef8c6ec844975c95fc2da16b7fb703fbc21ed87c8bb6a14",
           "controls": {
             "name": "Corruptz",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -879,8 +944,8 @@
     "database_id": 1496646549,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T17:02:10Z",
-    "last_commit_at": "2026-12-14T17:01:58Z",
+    "pushed_at": "2026-12-15T02:51:32Z",
+    "last_commit_at": "2026-12-15T02:51:04Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1009,12 +1074,12 @@
     "database_id": 1484982387,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T17:05:27Z",
-    "last_commit_at": "2026-12-14T17:05:24Z",
+    "pushed_at": "2026-12-15T02:51:34Z",
+    "last_commit_at": "2026-12-15T02:51:05Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Wet channel plus micro-looper multi-effect for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
+    "description": "Wet channel with spectral reverb, repeats and harmonies, plus a micro-looper and saturator.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
@@ -1167,8 +1232,8 @@
     "database_id": 1484997472,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:14:15Z",
-    "last_commit_at": "2026-12-13T04:14:11Z",
+    "pushed_at": "2026-12-15T02:51:37Z",
+    "last_commit_at": "2026-12-15T02:51:05Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1241,8 +1306,8 @@
     "database_id": 1496648962,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T17:04:14Z",
-    "last_commit_at": "2026-12-14T17:04:02Z",
+    "pushed_at": "2026-12-15T02:51:39Z",
+    "last_commit_at": "2026-12-15T02:51:05Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1297,8 +1362,8 @@
     "database_id": 1496680021,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T19:48:06Z",
-    "last_commit_at": "2026-12-14T19:48:03Z",
+    "pushed_at": "2026-12-15T02:51:41Z",
+    "last_commit_at": "2026-12-15T02:51:05Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1353,8 +1418,8 @@
     "database_id": 1485030325,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:07:40Z",
-    "last_commit_at": "2026-12-13T04:07:35Z",
+    "pushed_at": "2026-12-15T02:51:43Z",
+    "last_commit_at": "2026-12-15T02:51:06Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1427,8 +1492,8 @@
     "database_id": 1491381301,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:07:54Z",
-    "last_commit_at": "2026-12-13T04:07:49Z",
+    "pushed_at": "2026-12-15T02:51:46Z",
+    "last_commit_at": "2026-12-15T02:51:06Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1492,8 +1557,8 @@
     "database_id": 1491879117,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:08:06Z",
-    "last_commit_at": "2026-12-13T04:08:01Z",
+    "pushed_at": "2026-12-15T02:51:48Z",
+    "last_commit_at": "2026-12-15T02:51:06Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1552,13 +1617,125 @@
     },
     "archived": false
   },
+  "GreasyCratez/Grazerz": {
+    "full_name": "GreasyCratez/Grazerz",
+    "database_id": 1497142548,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:51:52Z",
+    "last_commit_at": "2026-12-15T02:51:06Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A granular slice repeater that grazes tiny slices off what you play and repeats them, pitched up in steps, forward or backward.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:04:13Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Grazerz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:04:13Z",
+        "html_url": "https://github.com/GreasyCratez/Grazerz/releases/tag/v0.2.0",
+        "body": "Grazerz 0.2.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "grazerz": {
+        "latest": {
+          "fingerprint": "sha256:707585478db5e3fc50ed8e0edfcfde3deff90d0b32cee7b7797aacf2d4e418e8",
+          "controls": {
+            "name": "Grazerz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Size",
+              "Pitch",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Grab",
+              "AGR",
+              "F/R"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Growlz": {
+    "full_name": "GreasyCratez/Growlz",
+    "database_id": 1497152663,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:51:56Z",
+    "last_commit_at": "2026-12-15T02:51:07Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A bass preamp and direct box with tube-amp grit that keeps the fundamental clean, a blend back to the string and active bass, mid and treble.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:16:45Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Growlz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:16:45Z",
+        "html_url": "https://github.com/GreasyCratez/Growlz/releases/tag/v0.2.0",
+        "body": "Growlz 0.2.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "growlz": {
+        "latest": {
+          "fingerprint": "sha256:ac8b20473e4b38cd1d9d7f4f5be62f492dc385804ab30e283e35eb8878c1f2ad",
+          "controls": {
+            "name": "Growlz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Drive",
+              "Presence",
+              "Blend"
+            ],
+            "shiftKnobs": [
+              "Bass",
+              "Mid",
+              "Treble"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Grudgez": {
     "full_name": "GreasyCratez/Grudgez",
     "database_id": 1491401158,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:08:19Z",
-    "last_commit_at": "2026-12-13T04:08:14Z",
+    "pushed_at": "2026-12-15T02:51:59Z",
+    "last_commit_at": "2026-12-15T02:51:07Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1691,24 +1868,89 @@
     },
     "archived": false
   },
+  "GreasyCratez/Hauntz": {
+    "full_name": "GreasyCratez/Hauntz",
+    "database_id": 1497157819,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:52:01Z",
+    "last_commit_at": "2026-12-15T02:51:07Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A 32-pole phase computer with standard, manual and envelope sweeps, a poles knob from 2 to 32 and feedback that sings.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:23:04Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Hauntz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:23:04Z",
+        "html_url": "https://github.com/GreasyCratez/Hauntz/releases/tag/v0.2.0",
+        "body": "Hauntz 0.2.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "hauntz": {
+        "latest": {
+          "fingerprint": "sha256:721cddc920ea4bc18c1dc18b048634ff0da880d5c384401f42ece3895e90fbe0",
+          "controls": {
+            "name": "Hauntz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Action",
+              "Poles",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Feedback",
+              "Mode",
+              "Shape"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/HiddenMessagez": {
     "full_name": "GreasyCratez/HiddenMessagez",
     "database_id": 1486493837,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:14:27Z",
-    "last_commit_at": "2026-12-13T04:14:22Z",
+    "pushed_at": "2026-12-15T02:52:03Z",
+    "last_commit_at": "2026-12-15T02:51:07Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Chaotic reverser: plays the last chunk of your audio backwards, over and over, with random chunk lengths, pitch jumps, skips and forward chunks.",
+    "description": "A chaotic reverser that plays the last chunk of your audio backwards, over and over, with random lengths, pitch jumps and skips.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.1",
-      "published_at": "2026-12-13T04:14:29Z"
+      "tag": "v0.4.0",
+      "published_at": "2026-12-15T02:05:28Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "Hidden Messagez 0.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:05:28Z",
+        "html_url": "https://github.com/GreasyCratez/HiddenMessagez/releases/tag/v0.4.0",
+        "body": "the PEDAL page is a 3D pedal with a control deck (see Skin), with the Greasy.wtf mark. Skin only: sound, parameters, programs, Q-Links and the BENT page are unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.3.1",
         "name": "Hidden Messagez 0.3.1",
@@ -1731,10 +1973,10 @@
     "inspections": {
       "hiddenmessagez": {
         "latest": {
-          "fingerprint": "sha256:8ba489436207eadc87f6e9548c9fbd52c3dca87450212ee041321c76815a779b",
+          "fingerprint": "sha256:2ec544bc0f8d472278dd05790cae0d641371b75d7e9aeb2f6b7f898781643d3a",
           "controls": {
             "name": "Hidden Messagez",
-            "version": "0.3.1",
+            "version": "0.4.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1756,13 +1998,69 @@
     },
     "archived": false
   },
+  "GreasyCratez/Howlz": {
+    "full_name": "GreasyCratez/Howlz",
+    "database_id": 1496477561,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:05:34Z",
+    "last_commit_at": "2026-12-15T02:05:04Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Controlled feedback that grows from the note you play at a chosen harmonic, in key or at a set onset time.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:05:38Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Howlz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:05:38Z",
+        "html_url": "https://github.com/GreasyCratez/Howlz/releases/tag/v0.2.0",
+        "body": "First public release. 3D pedal skin; Hang, Drive, Tone, Sway, Width and a BENT page.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "howlz": {
+        "latest": {
+          "fingerprint": "sha256:0caf2db542bb5e1acd11efd32f05d500ea9e250a77d1e27a8cab6459ff4d2bca",
+          "controls": {
+            "name": "Howlz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Type",
+              "Onset",
+              "Gain"
+            ],
+            "shiftKnobs": [
+              "Hang",
+              "Drive",
+              "Tone"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Hybridz": {
     "full_name": "GreasyCratez/Hybridz",
     "database_id": 1491887681,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:08:51Z",
-    "last_commit_at": "2026-12-13T04:08:47Z",
+    "pushed_at": "2026-12-15T02:52:06Z",
+    "last_commit_at": "2026-12-15T02:51:08Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1795,13 +2093,69 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Junkz": {
+    "full_name": "GreasyCratez/Junkz",
+    "database_id": 1497162827,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:52:11Z",
+    "last_commit_at": "2026-12-15T02:51:08Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A bright, spanky compressor blended into a smashed, warbling vibrato, from clear compression through chorus to lo-fi.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:29:19Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Junkz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:29:19Z",
+        "html_url": "https://github.com/GreasyCratez/Junkz/releases/tag/v0.2.0",
+        "body": "Junkz 0.2.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "junkz": {
+        "latest": {
+          "fingerprint": "sha256:37d0a0fb92cc2198e8c2f63d8f5961441f47a02582bfcc0d17732308a7c03a16",
+          "controls": {
+            "name": "Junkz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Comp",
+              "Speed",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Depth",
+              "Tone",
+              "Wave"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Knockz": {
     "full_name": "GreasyCratez/Knockz",
     "database_id": 1491387988,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T17:04:17Z",
-    "last_commit_at": "2026-12-14T17:04:10Z",
+    "pushed_at": "2026-12-15T02:52:13Z",
+    "last_commit_at": "2026-12-15T02:51:08Z",
     "contributors": 1,
     "open_issues": 1,
     "license": "MIT",
@@ -1948,8 +2302,8 @@
     "database_id": 1484951742,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:14:38Z",
-    "last_commit_at": "2026-12-13T04:14:34Z",
+    "pushed_at": "2026-12-15T02:52:16Z",
+    "last_commit_at": "2026-12-15T02:51:08Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2082,13 +2436,69 @@
     },
     "archived": false
   },
+  "GreasyCratez/Milkcratez": {
+    "full_name": "GreasyCratez/Milkcratez",
+    "database_id": 1497168398,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:52:18Z",
+    "last_commit_at": "2026-12-15T02:51:09Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Music visuals for the MPC screen: five styles of pictures, your own .milk folders, or full screen.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.3.0",
+      "published_at": "2026-12-15T02:35:53Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.3.0",
+        "name": "Milkcratez 0.3.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:35:53Z",
+        "html_url": "https://github.com/GreasyCratez/Milkcratez/releases/tag/v0.3.0",
+        "body": "Milkcratez 0.3.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "milkcratez": {
+        "latest": {
+          "fingerprint": "sha256:ea51ffdd9e3cc068b609d451046b06979854585db0adc63e74c6adccafc7b25a",
+          "controls": {
+            "name": "Milkcratez",
+            "version": "0.3.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Visual",
+              "Preset",
+              "Speed"
+            ],
+            "shiftKnobs": [
+              "Hue",
+              "Mirror",
+              "Look"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Minicosm": {
     "full_name": "GreasyCratez/Minicosm",
     "database_id": 1496673421,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T17:24:34Z",
-    "last_commit_at": "2026-12-14T17:24:22Z",
+    "pushed_at": "2026-12-15T02:52:20Z",
+    "last_commit_at": "2026-12-15T02:51:09Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2143,8 +2553,8 @@
     "database_id": 1474854725,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:14:51Z",
-    "last_commit_at": "2026-12-13T04:14:47Z",
+    "pushed_at": "2026-12-15T02:52:23Z",
+    "last_commit_at": "2026-12-15T02:51:09Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2217,8 +2627,8 @@
     "database_id": 1490496254,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:09:25Z",
-    "last_commit_at": "2026-12-13T04:09:20Z",
+    "pushed_at": "2026-12-15T02:52:25Z",
+    "last_commit_at": "2026-12-15T02:51:09Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2291,12 +2701,12 @@
     "database_id": 1484953288,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T14:32:01Z",
-    "last_commit_at": "2026-12-14T14:31:58Z",
+    "pushed_at": "2026-12-15T02:52:28Z",
+    "last_commit_at": "2026-12-15T02:51:09Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Granular effect for Akai MPC standalone: freeze, clouds, tempo sync, a touch strip that reaches back in time. VST2, MPC OS 3.10.1+.",
+    "description": "A granular effect that turns the last 10 seconds of your track into a cloud of grains you can freeze, scan and play from a touch strip.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
@@ -2365,8 +2775,8 @@
     "database_id": 1484950425,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:15:03Z",
-    "last_commit_at": "2026-12-13T04:14:59Z",
+    "pushed_at": "2026-12-15T02:52:32Z",
+    "last_commit_at": "2026-12-15T02:51:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2439,19 +2849,28 @@
     "database_id": 1486477708,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:15:15Z",
-    "last_commit_at": "2026-12-13T04:15:10Z",
+    "pushed_at": "2026-12-15T02:52:35Z",
+    "last_commit_at": "2026-12-15T02:51:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Constellation delay: one stereo delay line with up to four taps in even, dotted or golden-ratio patterns that drift slowly like stars, a dark loop filter, allpass smear on the repeats and tempo sync.",
+    "description": "A constellation delay with up to four drifting taps, a dark loop filter and a smear of allpasses on the repeats.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.1",
-      "published_at": "2026-12-13T04:15:17Z"
+      "tag": "v0.4.0",
+      "published_at": "2026-12-15T02:05:40Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "Night Terrorz 0.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:05:40Z",
+        "html_url": "https://github.com/GreasyCratez/NightTerrorz/releases/tag/v0.4.0",
+        "body": "the PEDAL page is redrawn as a 3D pedal (midnight-indigo enamel box, seven tall knobs, a 3-way Pattern toggle, the dream-eater picture window, a lamp and the Engage footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.3.1",
         "name": "Night Terrorz 0.3.1",
@@ -2474,10 +2893,10 @@
     "inspections": {
       "nightterrorz": {
         "latest": {
-          "fingerprint": "sha256:9cea020735a44225c2fb04b67459e658ebe0572c9945aaa9769425f2f7137538",
+          "fingerprint": "sha256:a6618919fb0cfa9db4d1990e0bdcf39263fd133571ae7b5dd0e14b6bb0a277f8",
           "controls": {
             "name": "Night Terrorz",
-            "version": "0.3.1",
+            "version": "0.4.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2504,8 +2923,8 @@
     "database_id": 1491394632,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:09:44Z",
-    "last_commit_at": "2026-12-13T04:09:40Z",
+    "pushed_at": "2026-12-15T02:52:37Z",
+    "last_commit_at": "2026-12-15T02:51:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2564,13 +2983,69 @@
     },
     "archived": false
   },
+  "GreasyCratez/OilSlickz": {
+    "full_name": "GreasyCratez/OilSlickz",
+    "database_id": 1496477623,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:05:45Z",
+    "last_commit_at": "2026-12-15T02:05:05Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Pitch-shifting regeneration: two shifted voices that feed back into each other so trails climb or fall in pitch.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:05:50Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Colorful 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:05:50Z",
+        "html_url": "https://github.com/GreasyCratez/OilSlickz/releases/tag/v0.2.0",
+        "body": "First public release (renamed from OilSlickz). New 3D pedal skin.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "colorful": {
+        "latest": {
+          "fingerprint": "sha256:ace1689fd89ef429bcb48b5a625370fc08a821d11b3ddfa23adcbc331b2d698f",
+          "controls": {
+            "name": "Colorful",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pitch",
+              "Magic",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Primary",
+              "Secondary",
+              "Tracking"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/OldHabits": {
     "full_name": "GreasyCratez/OldHabits",
     "database_id": 1484988802,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:15:27Z",
-    "last_commit_at": "2026-12-13T04:15:23Z",
+    "pushed_at": "2026-12-15T02:52:39Z",
+    "last_commit_at": "2026-12-15T02:51:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2643,8 +3118,8 @@
     "database_id": 1491434760,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:10:01Z",
-    "last_commit_at": "2026-12-13T04:09:57Z",
+    "pushed_at": "2026-12-15T02:52:41Z",
+    "last_commit_at": "2026-12-15T02:51:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2708,8 +3183,8 @@
     "database_id": 1496658471,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T17:11:57Z",
-    "last_commit_at": "2026-12-14T17:11:44Z",
+    "pushed_at": "2026-12-15T02:52:44Z",
+    "last_commit_at": "2026-12-15T02:51:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2764,8 +3239,8 @@
     "database_id": 1488763827,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:10:13Z",
-    "last_commit_at": "2026-12-13T04:10:08Z",
+    "pushed_at": "2026-12-15T02:52:46Z",
+    "last_commit_at": "2026-12-15T02:51:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2886,19 +3361,28 @@
     "database_id": 1491586583,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T14:32:04Z",
-    "last_commit_at": "2026-12-14T14:32:01Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-15T02:52:48Z",
+    "last_commit_at": "2026-12-15T02:51:11Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Rack multi-effect: EQ, modulation, delay and reverb running at once in seven configurations, with 90 factory programs, ring mod, resonators and a BENT page.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.2",
-      "published_at": "2026-12-14T02:46:16Z"
+      "tag": "v0.2.3",
+      "published_at": "2026-12-15T02:17:34Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.3",
+        "name": "Quad Dreamz 0.2.3",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:17:34Z",
+        "html_url": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.3",
+        "body": "Skin only: the Greasy.wtf mark on the BENT board. Sound and parameters unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.2.2",
         "name": "Quad Dreamz 0.2.2",
@@ -2921,10 +3405,10 @@
     "inspections": {
       "quaddreamz": {
         "latest": {
-          "fingerprint": "sha256:5422bfe4ddeba47cdd9ccff3f7b2a8736b3b9a60d1424c3ded8374d090cf583f",
+          "fingerprint": "sha256:bd5b0bd8e8842a6f3d2124003c8a269f0016d3425dd77b92dca597d6820475ab",
           "controls": {
             "name": "Quad Dreamz",
-            "version": "0.2.2",
+            "version": "0.2.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3025,8 +3509,8 @@
     "database_id": 1484950872,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:16:05Z",
-    "last_commit_at": "2026-12-13T04:16:00Z",
+    "pushed_at": "2026-12-15T02:52:50Z",
+    "last_commit_at": "2026-12-15T02:51:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3099,19 +3583,28 @@
     "database_id": 1486485922,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:16:16Z",
-    "last_commit_at": "2026-12-13T04:16:12Z",
+    "pushed_at": "2026-12-15T02:52:55Z",
+    "last_commit_at": "2026-12-15T02:51:12Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Time-hole effect: a 2 second capture read back by eight grains.",
+    "description": "A time-hole effect that reads a 2 second capture back with eight grains, from forward to reversed to a frozen stutter.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.2",
-      "published_at": "2026-12-13T04:16:18Z"
+      "tag": "v0.4.0",
+      "published_at": "2026-12-15T02:05:50Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "Riftz 0.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:05:50Z",
+        "html_url": "https://github.com/GreasyCratez/Riftz/releases/tag/v0.4.0",
+        "body": "the PEDAL page is redrawn as a 3D pedal (cream enamel box, tall knobs, a 2-way TUBE toggle, two lamps and footswitches) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.3.2",
         "name": "Riftz 0.3.2",
@@ -3129,22 +3622,13 @@
         "html_url": "https://github.com/GreasyCratez/Riftz/releases/tag/v0.3.1",
         "body": "Riftz 0.3.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.3.0:\r\n\r\n* **0.3.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (LEVEL set in Bottomless, Hot Valve, Even Glow, Bent: Starved Rail).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.3.0",
-        "name": "Riftz 0.3.0",
-        "prerelease": false,
-        "published_at": "2026-12-07T03:20:45Z",
-        "html_url": "https://github.com/GreasyCratez/Riftz/releases/tag/v0.3.0",
-        "body": "First public release. Time-hole effect: a 2 second capture read back by eight grains. Tested on the MPC Key 61 (MPC OS 3.10.1.12). Install: copy the folder from the -mpc-sdk.zip into VST2 Plugins on an MPC drive (MPC OS 3.10.1 or later, Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support), or use the OpenMPC Plugin Manager once the catalog lists it. Effects also run on the MPC Sample as Knob FX (firmware 1.4.0 or later).",
-        "truncated": false
       }
     ],
     "inspections": {
       "riftz": {
         "latest": {
-          "fingerprint": "sha256:ed278ffa0fc12c209c7001d40cad8984a2bd1cbaeb4fc39c45d87b2a9b414e88",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Riftz",
             "version": "0.3.2",
             "architectures": [
@@ -3168,24 +3652,70 @@
     },
     "archived": false
   },
+  "GreasyCratez/Rockz": {
+    "full_name": "GreasyCratez/Rockz",
+    "database_id": 1497178792,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:52:57Z",
+    "last_commit_at": "2026-12-15T02:51:12Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A bright amp-in-a-box distortion with a loud clean boost on its own footswitch.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:48:24Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Rockz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:48:24Z",
+        "html_url": "https://github.com/GreasyCratez/Rockz/releases/tag/v0.2.0",
+        "body": "Rockz 0.2.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "rockz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/RodentDrive": {
     "full_name": "GreasyCratez/RodentDrive",
     "database_id": 1484951297,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T05:30:56Z",
-    "last_commit_at": "2026-12-13T04:16:23Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-15T03:17:24Z",
+    "last_commit_at": "2026-12-15T03:17:21Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
-    "description": "Op-amp distortion for Akai MPC standalone, modelled stage by stage, with drum-friendly extras. VST2, MPC OS 3.10.1+.",
+    "description": "Op-amp distortion modelled stage by stage, with swappable diodes and drum-friendly extras.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.1.2",
-      "published_at": "2026-12-13T04:16:29Z"
+      "tag": "v1.2.0",
+      "published_at": "2026-12-15T02:01:23Z"
     },
     "releases": [
+      {
+        "tag": "v1.2.0",
+        "name": "Rodent Drive 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:01:23Z",
+        "html_url": "https://github.com/GreasyCratez/RodentDrive/releases/tag/v1.2.0",
+        "body": "New 3D skin: the PEDAL page is a rendered black stompbox (three knurled knobs, a red LED that lights while engaged, a tappable chrome footswitch) beside a control deck holding the Q-Link columns. New heavy logo and label font. Sound, parameters and Q-Links unchanged. Tested on the MPC Key 61 (MPC OS 3.10.1.12).",
+        "truncated": false
+      },
       {
         "tag": "v1.1.2",
         "name": "Rodent Drive 1.1.2",
@@ -3203,22 +3733,13 @@
         "html_url": "https://github.com/GreasyCratez/RodentDrive/releases/tag/v1.1.1",
         "body": "Rodent Drive 1.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 1.1.0:\r\n\r\n* **1.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (the clipper output is a fixed height, so default Volume is now -7.5 dB and the programs carry their own Volume).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v1.1.0",
-        "name": "Rodent Drive 1.1.0",
-        "prerelease": false,
-        "published_at": "2026-12-06T15:18:49Z",
-        "html_url": "https://github.com/GreasyCratez/RodentDrive/releases/tag/v1.1.0",
-        "body": "Rodent Drive 1.1.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* New skin: the pedal drawn upright beside the board inside it (diode and chip sockets, GATE and BATTERY trimmers). Q-Links in vertical columns.\n* Possible fix for an MPC crash when Rodent Drive was removed from a channel: it no longer reports its 0.43 ms oversampling latency. Not yet confirmed on the MPC.\n* Parameters, programs and saved projects are unchanged.\n\nFiles:\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.",
-        "truncated": false
       }
     ],
     "inspections": {
       "rodentdrive": {
         "latest": {
-          "fingerprint": "sha256:a84d14d6a4eefce7066442f25e157c17912ba1c1d7b7f49bf6fa4231380932f6",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Rodent Drive",
             "version": "1.1.2",
             "architectures": [
@@ -3247,8 +3768,8 @@
     "database_id": 1491892032,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:10:40Z",
-    "last_commit_at": "2026-12-13T04:10:36Z",
+    "pushed_at": "2026-12-15T02:53:01Z",
+    "last_commit_at": "2026-12-15T02:51:12Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3312,8 +3833,8 @@
     "database_id": 1490464654,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:10:53Z",
-    "last_commit_at": "2026-12-13T04:10:49Z",
+    "pushed_at": "2026-12-15T02:53:04Z",
+    "last_commit_at": "2026-12-15T02:51:12Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3386,8 +3907,8 @@
     "database_id": 1496665217,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T19:48:04Z",
-    "last_commit_at": "2026-12-14T19:48:01Z",
+    "pushed_at": "2026-12-15T02:53:06Z",
+    "last_commit_at": "2026-12-15T02:51:13Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3423,19 +3944,28 @@
     "database_id": 1486473665,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:16:38Z",
-    "last_commit_at": "2026-12-13T04:16:34Z",
+    "pushed_at": "2026-12-15T02:53:09Z",
+    "last_commit_at": "2026-12-15T02:51:13Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Three-flavour distortion: Club soft clip, Blade hard clip or Hammer wavefolder, 2x oversampled.",
+    "description": "A brutal three-flavour distortion with soft clip, hard clip and wavefolder modes, oversampling and a needle meter.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.2",
-      "published_at": "2026-12-13T04:16:41Z"
+      "tag": "v0.4.0",
+      "published_at": "2026-12-15T02:06:01Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "Skullcrushz 0.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:06:01Z",
+        "html_url": "https://github.com/GreasyCratez/Skullcrushz/releases/tag/v0.4.0",
+        "body": "the PEDAL page is redrawn as a 3D pedal (blood-red enamel box, six tall knobs, a 3-way Weapon toggle, the skull and hammer picture window, a lamp and the Engage footswitch) with a control deck beside it. The plugin.json description no longer carries a maker credit. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.3.2",
         "name": "Skullcrushz 0.3.2",
@@ -3453,22 +3983,13 @@
         "html_url": "https://github.com/GreasyCratez/Skullcrushz/releases/tag/v0.3.1",
         "body": "Skullcrushz 0.3.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.3.0:\r\n\r\n* **0.3.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (the clipped wet is a fixed height, so default Level is now -8.5 dB and the programs' Level values were reset; Funeral Bass, Dead Rails and Rectified Rot carry their own). No engine change.\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.3.0",
-        "name": "Skullcrushz 0.3.0",
-        "prerelease": false,
-        "published_at": "2026-12-07T03:05:01Z",
-        "html_url": "https://github.com/GreasyCratez/Skullcrushz/releases/tag/v0.3.0",
-        "body": "First public release. Three-flavour distortion: Club soft clip, Blade hard clip or Hammer wavefolder, 2x oversampled. Tested on the MPC Key 61 (MPC OS 3.10.1.12). Install: copy the folder from the -mpc-sdk.zip into VST2 Plugins on an MPC drive (MPC OS 3.10.1 or later, Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support), or use the OpenMPC Plugin Manager once the catalog lists it. Effects also run on the MPC Sample as Knob FX (firmware 1.4.0 or later).",
-        "truncated": false
       }
     ],
     "inspections": {
       "skullcrushz": {
         "latest": {
-          "fingerprint": "sha256:8802f6ab22a7e88e524350d5502ea072f713ada242a1586f90ab249b2ffcbbe0",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Skullcrushz",
             "version": "0.3.2",
             "architectures": [
@@ -3497,8 +4018,8 @@
     "database_id": 1490491918,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T17:06:03Z",
-    "last_commit_at": "2026-12-14T17:05:59Z",
+    "pushed_at": "2026-12-15T02:53:11Z",
+    "last_commit_at": "2026-12-15T02:51:13Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3793,8 +4314,8 @@
     "database_id": 1486568567,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:16:50Z",
-    "last_commit_at": "2026-12-13T04:16:46Z",
+    "pushed_at": "2026-12-15T02:53:16Z",
+    "last_commit_at": "2026-12-15T02:51:14Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3853,13 +4374,50 @@
     },
     "archived": false
   },
+  "GreasyCratez/Swayz": {
+    "full_name": "GreasyCratez/Swayz",
+    "database_id": 1497189225,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T03:00:53Z",
+    "last_commit_at": "2026-12-15T02:51:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A stereo phaser, flanger and chorus on two circles, with its own rate and depth for the left and right sides, plus a circuit-bent page.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.0",
+      "published_at": "2026-12-15T03:00:56Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.0",
+        "name": "Swayz 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T03:00:56Z",
+        "html_url": "https://github.com/GreasyCratez/Swayz/releases/tag/v1.2.0",
+        "body": "Swayz 1.2.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "swayz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Swellz": {
     "full_name": "GreasyCratez/Swellz",
     "database_id": 1495800539,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T19:46:48Z",
-    "last_commit_at": "2026-12-14T19:46:45Z",
+    "pushed_at": "2026-12-15T02:53:18Z",
+    "last_commit_at": "2026-12-15T02:51:14Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3890,13 +4448,50 @@
     },
     "archived": false
   },
+  "GreasyCratez/Swoopz": {
+    "full_name": "GreasyCratez/Swoopz",
+    "database_id": 1496477902,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:06:09Z",
+    "last_commit_at": "2026-12-15T02:05:06Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A treadle pitch pedal: sweep pitch from heel to toe across 23 shift, harmony and detune modes.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T02:06:14Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Swoopz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:06:14Z",
+        "html_url": "https://github.com/GreasyCratez/Swoopz/releases/tag/v0.2.0",
+        "body": "First public release. New 3D pedal skin. Expression pedal support is not implemented yet.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "swoopz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Tallyz": {
     "full_name": "GreasyCratez/Tallyz",
     "database_id": 1490487345,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:12:04Z",
-    "last_commit_at": "2026-12-13T04:12:00Z",
+    "pushed_at": "2026-12-15T02:53:20Z",
+    "last_commit_at": "2026-12-15T02:51:15Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3969,19 +4564,28 @@
     "database_id": 1486489867,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:17:02Z",
-    "last_commit_at": "2026-12-13T04:16:57Z",
+    "pushed_at": "2026-12-15T02:53:23Z",
+    "last_commit_at": "2026-12-15T02:51:15Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Tape machine with something living in it: six faces of dysfunction (Warble, Flutter, Dropout, Chewed, Drag, Possessed), Abuse, Speed, Age, Saturate and a Collar that holds the faces back.",
+    "description": "A tape machine with something living in it: six faces of warble, flutter, dropout and drag.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.1",
-      "published_at": "2026-12-13T04:17:04Z"
+      "tag": "v0.4.0",
+      "published_at": "2026-12-15T02:06:12Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "Tapewormz 0.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:06:12Z",
+        "html_url": "https://github.com/GreasyCratez/Tapewormz/releases/tag/v0.4.0",
+        "body": "the PEDAL page is redrawn as a 3D pedal (mustard enamel box, tall knobs, the worm in its cassette, lamp and footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.3.1",
         "name": "Tapewormz 0.3.1",
@@ -4004,8 +4608,8 @@
     "inspections": {
       "tapewormz": {
         "latest": {
-          "fingerprint": "sha256:10e33b21e38bc88ca00852cc43bdf35424661c1f4d68f069b9fbf148a8f71e76",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Tapewormz",
             "version": "0.3.1",
             "architectures": [
@@ -4034,8 +4638,8 @@
     "database_id": 1484947919,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:17:14Z",
-    "last_commit_at": "2026-12-13T04:17:09Z",
+    "pushed_at": "2026-12-15T02:53:25Z",
+    "last_commit_at": "2026-12-15T02:51:15Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4108,19 +4712,28 @@
     "database_id": 1486497847,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:17:25Z",
-    "last_commit_at": "2026-12-13T04:17:21Z",
+    "pushed_at": "2026-12-15T02:53:27Z",
+    "last_commit_at": "2026-12-15T02:51:15Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Pitch shifter set on fire: a delay-line shifter with Shift, Nightmare (clean, swarm, glitch, sub rumble), Smolder feedback, Stink lo-fi and Mix.",
+    "description": "A delay-line pitch shifter gone wrong, with swarm, glitch and sub rumble modes, feedback and lo-fi grit.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.2",
-      "published_at": "2026-12-13T04:17:27Z"
+      "tag": "v0.4.0",
+      "published_at": "2026-12-15T02:06:23Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "Tire Firez 0.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:06:23Z",
+        "html_url": "https://github.com/GreasyCratez/TireFirez/releases/tag/v0.4.0",
+        "body": "the PEDAL page is redrawn as a 3D stompbox with a control deck (skin only; sound, parameters and Q-Links unchanged).",
+        "truncated": false
+      },
       {
         "tag": "v0.3.2",
         "name": "Tire Firez 0.3.2",
@@ -4138,22 +4751,13 @@
         "html_url": "https://github.com/GreasyCratez/TireFirez/releases/tag/v0.3.1",
         "body": "Tire Firez 0.3.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.3.0:\r\n\r\n* **0.3.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (Tyre Rumble Level -6 dB).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.3.0",
-        "name": "Tire Firez 0.3.0",
-        "prerelease": false,
-        "published_at": "2026-12-07T03:36:28Z",
-        "html_url": "https://github.com/GreasyCratez/TireFirez/releases/tag/v0.3.0",
-        "body": "First public release. Pitch shifter set on fire: a delay-line shifter with Shift, Nightmare (clean, swarm, glitch, sub rumble), Smolder feedback, Stink lo-fi and Mix. Tested on the MPC Key 61 (MPC OS 3.10.1.12). Install: copy the folder from the -mpc-sdk.zip into VST2 Plugins on an MPC drive (MPC OS 3.10.1 or later, Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support), or use the OpenMPC Plugin Manager once the catalog lists it. Effects also run on the MPC Sample as Knob FX (firmware 1.4.0 or later).",
-        "truncated": false
       }
     ],
     "inspections": {
       "tirefirez": {
         "latest": {
-          "fingerprint": "sha256:f52d53d50732cbce6b7bb6b85c5de84f5bf4b3ff3e08e58299fa8dfd34d25cfd",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Tire Firez",
             "version": "0.3.2",
             "architectures": [
@@ -4182,12 +4786,12 @@
     "database_id": 1465846473,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:17:37Z",
-    "last_commit_at": "2026-12-13T04:17:32Z",
+    "pushed_at": "2026-12-15T02:53:30Z",
+    "last_commit_at": "2026-12-15T02:51:15Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "TouchEQ 8: 8-band touch EQ for standalone Akai MPCs",
+    "description": "Eight-band parametric EQ with a live curve, spectrum analyser and touch-drag band points.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
@@ -4256,8 +4860,8 @@
     "database_id": 1491896059,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:12:30Z",
-    "last_commit_at": "2026-12-13T04:12:26Z",
+    "pushed_at": "2026-12-15T02:53:32Z",
+    "last_commit_at": "2026-12-15T02:51:16Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4321,8 +4925,8 @@
     "database_id": 1491483055,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:12:42Z",
-    "last_commit_at": "2026-12-13T04:12:38Z",
+    "pushed_at": "2026-12-15T02:53:34Z",
+    "last_commit_at": "2026-12-15T02:51:16Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4460,8 +5064,8 @@
     "database_id": 1484953713,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:18:02Z",
-    "last_commit_at": "2026-12-13T04:17:57Z",
+    "pushed_at": "2026-12-15T02:53:36Z",
+    "last_commit_at": "2026-12-15T02:51:16Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4534,8 +5138,8 @@
     "database_id": 1491421052,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:13:01Z",
-    "last_commit_at": "2026-12-13T04:12:57Z",
+    "pushed_at": "2026-12-15T02:53:38Z",
+    "last_commit_at": "2026-12-15T02:51:16Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4673,8 +5277,8 @@
     "database_id": 1486481825,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:36:53Z",
-    "last_commit_at": "2026-12-14T20:36:45Z",
+    "pushed_at": "2026-12-15T04:09:51Z",
+    "last_commit_at": "2026-12-15T04:09:49Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4747,8 +5351,8 @@
     "database_id": 1496686518,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T19:48:08Z",
-    "last_commit_at": "2026-12-14T19:48:05Z",
+    "pushed_at": "2026-12-15T02:53:43Z",
+    "last_commit_at": "2026-12-15T02:51:17Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4784,8 +5388,8 @@
     "database_id": 1490371831,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T04:13:30Z",
-    "last_commit_at": "2026-12-13T04:13:26Z",
+    "pushed_at": "2026-12-15T02:53:45Z",
+    "last_commit_at": "2026-12-15T02:51:17Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4848,6 +5452,80 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Wubz": {
+    "full_name": "GreasyCratez/Wubz",
+    "database_id": 1497184008,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:54:36Z",
+    "last_commit_at": "2026-12-15T02:51:17Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "An LFO-swept resonant low-pass filter with tap or MPC tempo sync, an expression knob, drive, stereo width and a circuit-bent page.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-15T02:54:39Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Wubz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:54:39Z",
+        "html_url": "https://github.com/GreasyCratez/Wubz/releases/tag/v0.1.0",
+        "body": "Wubz 0.1.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "wubz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Yakz": {
+    "full_name": "GreasyCratez/Yakz",
+    "database_id": 1497173496,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T02:53:47Z",
+    "last_commit_at": "2026-12-15T02:51:17Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "An envelope filter and auto-wah: your playing sweeps a resonant filter, with Vowel and Formant voices that talk, a sidechain trigger and a circuit-bent page.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.3.0",
+      "published_at": "2026-12-15T02:42:08Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.3.0",
+        "name": "Yakz 0.3.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T02:42:08Z",
+        "html_url": "https://github.com/GreasyCratez/Yakz/releases/tag/v0.3.0",
+        "body": "Yakz 0.3.0: first public release. See the README for what it does and how to install it.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "yakz": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -5251,8 +5929,8 @@
     "database_id": 1456339402,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-13T08:11:33Z",
-    "last_commit_at": "2026-12-13T08:11:32Z",
+    "pushed_at": "2026-12-15T01:43:37Z",
+    "last_commit_at": "2026-12-15T01:43:36Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -5299,8 +5977,8 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T08:32:11Z",
-    "last_commit_at": "2026-12-13T08:32:10Z",
+    "pushed_at": "2026-12-15T02:26:17Z",
+    "last_commit_at": "2026-12-15T02:26:16Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -7181,8 +7859,8 @@
     "database_id": 1290369582,
     "stars": 9,
     "forks": 0,
-    "pushed_at": "2026-12-14T02:46:09Z",
-    "last_commit_at": "2026-12-07T21:51:26Z",
+    "pushed_at": "2026-12-15T04:58:31Z",
+    "last_commit_at": "2026-12-15T04:58:30Z",
     "contributors": 3,
     "open_issues": 4,
     "license": "MIT",
@@ -7190,10 +7868,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.25",
-      "published_at": "2026-12-07T21:43:51Z"
+      "tag": "v0.1.26",
+      "published_at": "2026-12-15T04:56:47Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.26",
+        "name": "Le Resampler v0.1.26",
+        "prerelease": false,
+        "published_at": "2026-12-15T04:56:47Z",
+        "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.26",
+        "body": "## Le Resampler v0.1.26\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
+        "truncated": false
+      },
       {
         "tag": "v0.1.25",
         "name": "Le Resampler v0.1.25",
@@ -7210,15 +7897,6 @@
         "published_at": "2026-11-30T21:14:46Z",
         "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.24",
         "body": "## Le Resampler v0.1.24\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.23",
-        "name": "Le Resampler v0.1.23",
-        "prerelease": false,
-        "published_at": "2026-11-23T20:08:41Z",
-        "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.23",
-        "body": "## Le Resampler v0.1.23\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
         "truncated": false
       }
     ],
@@ -8157,12 +8835,12 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 287,
+    "stars": 288,
     "forks": 75,
     "pushed_at": "2026-11-27T10:40:05Z",
     "last_commit_at": "2026-11-27T10:37:14Z",
     "contributors": 2,
-    "open_issues": 45,
+    "open_issues": 46,
     "license": null,
     "description": "Build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description, with an AI coding agent. You never have to read C++ if you do not want to.",
     "default_branch": "main",
@@ -9239,7 +9917,7 @@
     "pushed_at": "2026-12-14T21:35:09Z",
     "last_commit_at": "2026-12-14T21:23:28Z",
     "contributors": 7,
-    "open_issues": 17,
+    "open_issues": 18,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -9493,7 +10171,7 @@
     "full_name": "keremimo/sample-plugin-sdk",
     "database_id": 1479812966,
     "stars": 3,
-    "forks": 0,
+    "forks": 1,
     "pushed_at": "2026-12-14T21:35:00Z",
     "last_commit_at": "2026-12-14T20:27:32Z",
     "contributors": 1,
@@ -9814,12 +10492,12 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 243,
-    "forks": 147,
-    "pushed_at": "2026-12-14T12:15:52Z",
-    "last_commit_at": "2026-12-14T12:15:52Z",
-    "contributors": 120,
-    "open_issues": 57,
+    "stars": 244,
+    "forks": 148,
+    "pushed_at": "2026-12-14T23:50:38Z",
+    "last_commit_at": "2026-12-14T23:50:37Z",
+    "contributors": 125,
+    "open_issues": 50,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -9864,8 +10542,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-14T19:59:14Z",
-    "last_commit_at": "2026-12-14T19:59:11Z",
+    "pushed_at": "2026-12-15T00:32:50Z",
+    "last_commit_at": "2026-12-15T00:32:47Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -9957,7 +10635,7 @@
   "orrpunk-art/virtual-mpc-sample": {
     "full_name": "orrpunk-art/virtual-mpc-sample",
     "database_id": 1435951391,
-    "stars": 37,
+    "stars": 38,
     "forks": 6,
     "pushed_at": "2026-12-05T17:42:06Z",
     "last_commit_at": "2026-12-05T17:42:06Z",
@@ -10024,8 +10702,8 @@
     "database_id": 1444685037,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T21:21:27Z",
-    "last_commit_at": "2026-12-14T21:21:25Z",
+    "pushed_at": "2026-12-15T03:32:55Z",
+    "last_commit_at": "2026-12-15T03:32:53Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -10229,7 +10907,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 158,
+    "stars": 159,
     "forks": 11,
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
@@ -10436,19 +11114,28 @@
     "database_id": 1485758855,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T05:22:23Z",
-    "last_commit_at": "2026-12-09T00:46:23Z",
+    "pushed_at": "2026-12-15T02:47:00Z",
+    "last_commit_at": "2026-12-15T01:42:58Z",
     "contributors": 1,
-    "open_issues": 19,
+    "open_issues": 17,
     "license": "MIT",
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.4.3",
-      "published_at": "2026-12-08T18:27:00Z"
+      "tag": "v0.4.4",
+      "published_at": "2026-12-15T01:47:29Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.4",
+        "name": "0.4.4",
+        "prerelease": false,
+        "published_at": "2026-12-15T01:47:29Z",
+        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.4",
+        "body": "Per-firmware variants, a token mpcpm remembers, and a card that reports the firmware\nit is really running.\n\n### Changed\n\n- **The README is a front page again.** 487 lines became 176: what the tool is, install,\n  a token, the three commands to start, what the page does, a command table, and how it\n  decides. The behaviour that was buried in it (verbs in full, recognition of hand-built\n  cards, firmware detection, moving a card between firmwares, the launcher comparison, the\n  rate-limit story) moved to `docs/guide.md`, linked where it is needed.\n\n### Added\n\n- **MPC 600 S hosts under SampleBoot as a flat menu folder.** Its archive is a bare\n  `autorun/`, and SampleBoot reads `<folder>/autorun.json` at the menu folder's root.\n  A `hosted:` block can now set `flatten: true`, which places a tree step's contents\n  directly in `base`; MPC 600 S uses it with `sampleboot.txt` and `sampleboot.inplace`,\n  so under SampleBoot it claims `autorun/mods/MPC 600 S` instead of the boot slot.\n- **`mpcpm auth` keeps a GitHub token.** Anonymous GitHub allows 60 requests an hour, and\n  one page load of prefetched releases can spend that: installing a pinned build failed with\n  \"rate limit hit\" unless `GITHUB_TOKEN` happened to be exported in that shell. The token is\n  written to `~/.config/mpcpm/token` (mode 0600, `MPCPM_TOKEN_FILE` overrides) and read by\n  every command, after the environment variables so an explicit export still wins. `mpcpm\n  auth` with no argument reports which source is in use, never the token.\n### Fixed\n\n- **SampleBoot's firmware lookup table is no longer read as the card's firmware.**\n  `autorun/sampleboot/firmware.txt` lists every stock build SampleBoot knows, both\n  `1.3.0.12` and `1.4.0.8` since 1.0.4, so reading its last field reported every\n  SampleBoot card as `1.4.0.8` (and earlier releases as `1.3.0.12`) whatever the\n  MPC was running. Detection now reads what SampleBoot actually found:\n  `detected-firmware.txt` on 1.0.7 and newer, or the `stock binary sha256 ...,\n  firmware ...` line in `last-boot.log` on older builds, with `boot-history.log`\n  as a fallback.\n- **A card mounted read-only is a sentence, not a traceback.** macOS mounts a card\n  read-only after an unclean eject, and the first write raised `OSError: [Errno 30]\n  Read-only file system` from inside the backup step. The install probes the card first\n  (`cannot be written to - please check the write protection on the card`, with the unclean-eject\n  hint after it), and a volume that goes away or fills mid-copy is caught the same way instead\n  of surfacing a stack trace.\n- **An installed version of `unknown` no longer reads `unknown -> 1.0.7`.** An adopted\n  package whose version was never read has nothing to compare, so the catalogue names the\n  release on offer and marks it an update, without inventing a left-hand side.\n\n### Changed\n\n- **The Catalogue stops explaining itself above the list.** The paragraph under the tabs\n  glossed every label the page now carries in place (where a thing runs, what `stock app`\n  means, how `newest release` is decided), and it was read once and skipped after. The\n  legend is hidden when it has nothing to say, and the search line stays because it changes\n  what the list means.\n\n### Added\n\n- **The page can point at another card.** A `change` button next to the card's path opens a\n  panel: the card being shown, the cards that look mounted, and the cards used before, each\n  with the firmware recorded on it. **Browse** asks the Finder for a folder, the path field\n  behind `or type a path` covers anything the scan does not find, and picking one switches\n  the page to it without restarting the server, which used to be the only way to manage a\n  second card. Remembered cards live in `~/.config/mpcpm/cards.json` and are named by an id\n  in the card's own state file, so a volume that remounts as `/Volumes/MPC4GB-1` is the same\n  card at a new path rather than a second entry. Only cards that are on disk are listed: an\n  unplugged card stays in the list of memories but is not offered as a choice, a folder that\n  has been formatted drops out on sight, and any remembered row can be removed with its `×`\n  without touching the card. No record changes when switching; the next request scans the\n  new card, and it refuses while an install is running.\n\n### Changed\n\n- **The catalogue is grouped by where a thing runs**, because that is the first question a\n  row answers: it runs in the stock app, it installs to the card, or it runs on the\n  computer. The chosen sort applies inside each group, and a type heading now appears only\n  under `by type` instead of repeating itself every few rows. The three host filters were\n  already there; an empty list now names the filter that emptied it (`nothing here matches\n  runs in stock app`) rather than reading as a fault.\n- **The header's controls stop moving and say what they mean.** The firmware select, the\n  sort select and the report picker each have one width, so the row no longer shifts when\n  a value changes, and their values sit against the right edge. The launcher is called\n  `boot menu` there, matching the rest of the page, and it shows the recipe's name\n  (`SampleBoot`) instead of the id.\n- **A cached release says when it was read.** The release cache outlives the request\n  that filled it, so a row used to show a version it had not confirmed for hours and\n  read as current. Every release lookup now records the time it was read, the rows\n  carry it, and the page says `release read 3 h ago` on hover and prints the age in\n  the row once the reading is a day old. `check` says the same in the row's note.\n- **A package can ship a build per firmware line.** `variants:` names the build that\n  belongs to each stock line, with an optional `release:` pin for packages that\n  publish a whole release per line. MINIMOD uses it to pick `-1.3-standard` or\n  `-1.4-standard` out of one release by the card's line; MPC 600 S uses it to pin\n  `v1.6D` for 1.3 cards and the newest release for 1.4 ones. A 1.3 card is now\n  compared against its own build instead of being told the newest release is a 1.4\n  build it cannot run, and a line with no build is refused with the lines that do\n  exist named in the reason. Recipes without the block behave exactly as before.\n  The `tested:` entry for MPC 600 S 1.6D on 1.3.0.12 comes from the card, not from\n  the release order.\n\n### Fixed\n\n- **The wheel ships its recipes.** Every release up to 0.4.3 installed with no\n  recipes at all: `pyproject.toml` pointed package data at `../registry/*.yaml`,\n  which setuptools drops for pointing outside the package, so a fresh machine got\n  zero packages and `mpcpm import` only ever added drafts. The verified recipes and\n  the compat tables now ship as data files under `share/mpcpm/`, and the first run\n  of an installed copy seeds them into `~/.config/mpcpm/registry`, which stays the\n  writable registry `import` uses. A checkout is unchanged: it reads `registry/` in\n  the tree. CI now builds the wheel, checks the recipes are inside it, installs it\n  into a venv with an empty `HOME` and asserts `mpcpm recipes` answers with the\n  verified set.",
+        "truncated": false
+      },
       {
         "tag": "v0.4.3",
         "name": "0.4.3",
@@ -10465,15 +11152,6 @@
         "published_at": "2026-12-08T16:01:49Z",
         "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.2",
         "body": "A card records the point build it is on (`1.4.0.8`), but the thing that decides what\r\nruns is the stock line (`1.4.x`): MP Selector's API moves between lines, and Akai\r\nships patches inside one. The selector, the rows and the gate all speak in lines now,\r\nand a card inside the line a recipe names is allowed whichever side of the author's\r\nbuild it sits on. Carrier apps came along for the ride: a carried computer installer\r\nis card content, so it is listed on the Card tab, opened, updated and removed like\r\none.\r\n\r\n### Added\r\n\r\n- **`mpcpm --version`**, and the page's header says which build is serving it\r\n  (`mpcpm v0.4.2`, linked to the repo). A checkout and a wheel look identical\r\n  otherwise, and a bug report needs the version.\r\n- **A carried computer app is a row on the Card tab.** Its installer lives in\r\n  `_mpcpm/tools` on the card, so it travels with it: the block shows the app's own\r\n  description, its version, **Show folder** to open where it is, and **Remove** to\r\n  take the whole folder into the trash, with Restore putting it back.\r\n- **A carried app says when the project has published since**: the row reads\r\n  `carried 0.12.0 → 0.13.1` and offers to carry the newer build in place.\r\n\r\n### Changed\r\n\r\n- **The firmware selector lists stock lines, not point builds.** `1.4.x` and `1.3.x`\r\n  are the choices; the build a card is on is stated beside them and recorded when a\r\n  line is picked. Two point builds were two entries for one decision, and a third\r\n  build of a line would have been a third entry that changed nothing.\r\n- **The gate judges a card's line, not its point build.** A card inside the family a\r\n  recipe was written for is allowed whichever side of the named build it sits on;\r\n  only another line is refused. Akai ships patches inside a line without moving MP\r\n  Selector's API, and `1.3.0.12` is the only 1.3 build anyone is on, so a refusal\r\n  there would be a claim nobody has evidence for. The cost is stated where the rule\r\n  lives (`docs/recipes.md`, \"Why the gate reads a line, not a build\"): a genuine\r\n  incompatibility inside a line is not caught by the gate, and narrowing a recipe is\r\n  the only thing that refuses a family member today. A recipe still states the exact\r\n  build its author tested, and a firmware entry's `min:` still applies.\r\n- **Rows name firmware by line** (`targets 1.3.x`, `needs 1.4.x`), so a row and the\r\n  selector no longer describe the same requirement two ways.\r\n- **The Card view says what a thing is**, not only what state it is in: each row\r\n  carries the recipe's one-line summary above its state line.\r\n- **The stock-firmware and sort selects right-align their values**, the sort list's\r\n  longest label is `by type` rather than a sentence, and \"all firmware\" is `all fw`.\r\n  A select is as wide as its widest option, which is most of why those controls looked\r\n  oversized.\r\n- **`installable` is gone.** With a per-row action on everything and carried apps on\r\n  the Card tab, the tick asked a question the list already answered, and combined with\r\n  \"runs on a computer\" it emptied the list.\r\n\r\n### Fixed\r\n\r\n- **Opening a carried installer from the Catalogue unpacks it in place**, and the\r\n  Card tab's action now opens the folder instead, which is what \"where is the thing I\r\n  carried\" means. The Catalogue's button says Run installer.\r\n- **A carry reports on its own row**: `carrying…` while it downloads, and the failure\r\n  stays there rather than only in the transcript. A tool listed with a link and no\r\n  release shows `no download` instead of a button that could only fail.\r\n- **A computer app is no longer judged by the card's firmware.** A desktop tool was\r\n  filtered out, or dimmed, by a stock version that says nothing about whether it runs\r\n  on this computer.\r\n- **The installed wheel declares its UI.** `mpcpm/ui` was reaching the archive through\r\n  a `package-data` glob rather than being named, which setuptools warns about on every\r\n  install.",
-        "truncated": false
-      },
-      {
-        "tag": "v0.4.1",
-        "name": "0.4.1",
-        "prerelease": false,
-        "published_at": "2026-12-08T11:33:10Z",
-        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.1",
-        "body": "The trash could be filled from the page but not emptied. An old copy left by an update\nhad no action at all, and a removal had only Restore, so clearing anything meant the\nterminal. Each row now deletes itself and says what it is about to lose. Behind that,\ntwo things that made a failed delete look like a page bug: a handler's exception became\na 500 with the reason discarded, and a folder that refused to go was cleared from the\nrecord anyway, leaving files on the card that no view listed.\n\n### Added\n\n- **Delete on a trash row**, on both kinds. It names the size first and acts on that row\n  alone. The route takes one folder, never a list, so `empty-trash --all` stays the only\n  bulk irreversible step and `/api/empty-trash` still does not exist.\n- **`mpcpm empty-trash <folder>`** deletes one row from the terminal, by the path\n  `mpcpm trash` prints. A package can sit in the trash twice, as a removal and as the\n  copy an update retired, so an id that names both is answered with both rather than\n  guessed at.\n\n### Fixed\n\n- **A folder the card will not give up keeps its row.** `rmtree(ignore_errors=True)`\n  reports nothing, and an exFAT card on a Mac can refuse one file while every other one\n  goes. The delete now counts what survived, keeps the record and the row, and says how\n  many files are still there; `empty-trash` reports the same instead of calling it\n  purged.\n- **A handler that throws prints its traceback.** It used to become a 500 body with the\n  reason discarded; the terminal is the only place a traceback can land.\n- **A deleted old copy stops being listed on the install record**, which carried its own\n  copy of the retired entry and kept pointing at a folder nobody could see.\n- **A click that never reaches the server says so.** `TypeError: Failed to fetch` was\n  logged bare; it now reads as a dead server, says nothing was deleted, and the row's\n  button reads `Deleting…` while the request is in flight.\n\n### Changed\n\n- `install.trashed()` gives a removal row `kind: removed`, the same field the retired\n  folders already carried, instead of leaving it to every reader to invent.\n- Trash sizes on the page read in kB and B: a launcher's entry file is 2 kB, and\n  `0.0 MB` on a delete confirmation reads as nothing at all.\n- The README says what the four row verbs do, Remove, Park, Forget and Delete, and which\n  one of them is the destructive one.\n\n---\n\n`mpcpm-0.4.1-py3-none-any.whl` below, 13 verified recipes, no drafts.\n\n```\npip install mpcpm-0.4.1-py3-none-any.whl\n```\n\nBack up your card before any operation in this app. `verified` is about install steps, not\nabout whether a package is safe.\n",
         "truncated": false
       }
     ],

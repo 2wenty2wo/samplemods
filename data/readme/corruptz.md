@@ -129,5 +129,6 @@ affiliated with or endorsed by them.
 
 ## Changes
 
+* **0.1.3** (2026-12-14): Skin only: the Greasy.wtf mark on the panel and the BENT board. Sound, parameters and behaviour unchanged.
 * **0.1.2** (2026-12-12): Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.1** (2026-12-10): first public release. Skin only versus 0.1.0: the status LEDs glow when on and stay dark when off.
