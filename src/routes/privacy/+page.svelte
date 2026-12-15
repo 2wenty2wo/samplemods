@@ -2,11 +2,11 @@
 	import { base } from '$app/paths';
 	import { CATALOG_GITHUB_REPO, githubChangeEntryIssueUrl } from '$lib/categories.js';
 	import { formatCatalogDate } from '$lib/format-date.js';
-	import { SITE_NAME } from '$lib/site.js';
+	import { CONTACT_EMAIL, SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
 
-	const updated = '2026-12-14';
+	const updated = '2026-12-15';
 	const description = `What ${SITE_NAME} publishes, what your browser shares and how to request a change.`;
 </script>
 
@@ -38,7 +38,7 @@
 			without an account. We don’t run visitor analytics or show targeted ads. Your browser
 			can still contact other sites to load images and comments, even if you don’t click anything.
 		</p>
-		<p>Looking for your own information? <a href="#requests">Check or change a listing</a>.</p>
+		<p><a href="#requests">Contact us privately, raise a privacy concern or change a listing</a>.</p>
 	</article>
 
 	<article class="info-card mpc-panel">
@@ -113,7 +113,11 @@
 	</article>
 
 	<article class="info-card mpc-panel">
-		<h2>How long information stays available</h2>
+		<h2>Where information goes and how long it stays</h2>
+		<p>
+			GitHub, Google and other providers may process or store information outside your country.
+			Their privacy policies explain how they handle that information.
+		</p>
 		<p>
 			Listings and contributions have no automatic expiry date. Removing a listing from the
 			current catalog doesn’t erase earlier versions in the public repository history,
@@ -123,7 +127,18 @@
 	</article>
 
 	<article id="requests" class="info-card mpc-panel">
-		<h2>Check or change a listing</h2>
+		<h2>Privacy requests and complaints</h2>
+		<p>
+			Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> to contact a maintainer privately.
+			You can ask what information we hold about you, request a correction or removal, or make
+			a privacy complaint. You don’t need a GitHub account.
+		</p>
+		<p>
+			Tell us what happened and what you’d like us to do. Include a page link if relevant.
+			A maintainer will use your email address and message to review your request, ask for
+			clarification if needed and reply with the outcome.
+		</p>
+		<h2>Public listing changes</h2>
 		<p>
 			Find your project in the <a href="{base}/">catalog</a> to see what we publish about you.
 			<strong>Our GitHub issues and discussions are public.</strong> Don’t share private information there.
@@ -136,7 +151,6 @@
 		<p>
 			For general questions, use
 			<a href="https://github.com/{CATALOG_GITHUB_REPO}/discussions/categories/general">GitHub Discussions</a>.
-
 		</p>
 		<p>When our privacy practices change, we’ll update this page and the date at the top.</p>
 	</article>
