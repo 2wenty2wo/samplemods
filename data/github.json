@@ -4499,7 +4499,26 @@
     "inspections": {
       "swoopz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:ee8da8c13a59df9c1e0eeb0782db2bb7e8662f69cff434d48359055704de8ef7",
+          "controls": {
+            "name": "Swoopz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Treadle",
+              "Mode",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Rise",
+              "Fall",
+              "Tone"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -4628,10 +4647,10 @@
     "inspections": {
       "tapewormz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:a62c3372adb15dc7eb88398d016cf8e3ba7de2060c3c437dd3208eee152a11e4",
+          "controls": {
             "name": "Tapewormz",
-            "version": "0.3.1",
+            "version": "0.4.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4776,10 +4795,10 @@
     "inspections": {
       "tirefirez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:949b38a84ca579eb5418e3831b6510c632705d9be5fb24001e67d7dee16365cb",
+          "controls": {
             "name": "Tire Firez",
-            "version": "0.3.2",
+            "version": "0.4.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -5054,10 +5073,10 @@
     "inspections": {
       "twinz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:816acf1ef33285f1d3a4eab53c3a0b6ee2a47f070d462fe072ea06107ad9bfe4",
+          "controls": {
             "name": "Twinz",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -5267,10 +5286,10 @@
     "inspections": {
       "warpz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:e153ab791a43665d9bbabcf26afc7292a14caafd7129d470660b1895b694129d",
+          "controls": {
             "name": "Warpz",
-            "version": "0.1.4",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -5341,10 +5360,10 @@
     "inspections": {
       "weepz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:6d0de79aa2f25655635879f677001a5e9f57536a61fb809fc7b679c83cf56d8f",
+          "controls": {
             "name": "Weepz",
-            "version": "0.3.2",
+            "version": "0.4.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -5397,7 +5416,26 @@
     "inspections": {
       "widez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:91115597b7656ccac0dd9b5d488321e0c652421dded6c6c9bdf96d9c15a44775",
+          "controls": {
+            "name": "Widez",
+            "version": "0.1.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mode",
+              "Width",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Voice",
+              "Depth",
+              "BassMono"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5508,7 +5546,26 @@
     "inspections": {
       "wubz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:034b84c54aa9055da61e3054f79efe4678450d89139d76f5ba4627db9c596297",
+          "controls": {
+            "name": "Wubz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Rate",
+              "Range",
+              "Blend"
+            ],
+            "shiftKnobs": [
+              "Reso",
+              "Shape",
+              "Drive"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5545,7 +5602,26 @@
     "inspections": {
       "yakz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:d72b4ba3fb4c2c52a050234afed5fddf6d89003bebd59fe78fcfec94e016786a",
+          "controls": {
+            "name": "Yakz",
+            "version": "0.3.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Gain",
+              "Peak",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Mode",
+              "Voice",
+              "Range"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -5772,7 +5848,7 @@
     "pushed_at": "2026-12-14T02:52:32Z",
     "last_commit_at": "2026-12-14T02:52:27Z",
     "contributors": 3,
-    "open_issues": 32,
+    "open_issues": 33,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -5873,11 +5949,10 @@
     "latest_release": null,
     "releases": [],
     "packages": {
-      "meowmangler-shred-*-copy-paste.zip": {
-        "version": "2.7.0",
-        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/be5a0251831d6204b4243e79aaa1737553d619f3/meowmangler-shred-2.7.0-copy-paste.zip",
-        "fingerprint": "162882b9898fc6f5953fd12a0e9be19afc1cc17b",
-        "held": true
+      "MeowMangler-Shred-v*-MPC-Sample-JPG-Guides.zip": {
+        "version": "2.9.0",
+        "url": "https://raw.githubusercontent.com/MeowMangler/MPC-Sample-Plugins-1.4/134b242dfb71748eaa0422a3de1fdc3567117643/MeowMangler-Shred-v2.9.0-MPC-Sample-JPG-Guides.zip",
+        "fingerprint": "2a93cd8d1c11acb9fe7fe1219d10d9b28591f9e6"
       },
       "dark-lord-*-mpc.zip": {
         "version": "1.0.0",
@@ -5892,8 +5967,8 @@
     },
     "inspections": {
       "meowmangler-fx": {
-        "meowmangler-shred-*-copy-paste.zip": {
-          "fingerprint": "162882b9898fc6f5953fd12a0e9be19afc1cc17b",
+        "MeowMangler-Shred-v*-MPC-Sample-JPG-Guides.zip": {
+          "fingerprint": "2a93cd8d1c11acb9fe7fe1219d10d9b28591f9e6",
           "controls": null,
           "inspectorVersion": 2
         },
@@ -8856,10 +8931,10 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 289,
-    "forks": 75,
-    "pushed_at": "2026-11-27T10:40:05Z",
-    "last_commit_at": "2026-11-27T10:37:14Z",
+    "stars": 290,
+    "forks": 76,
+    "pushed_at": "2026-12-15T16:22:22Z",
+    "last_commit_at": "2026-12-15T16:14:10Z",
     "contributors": 2,
     "open_issues": 46,
     "license": null,
@@ -9689,8 +9764,8 @@
     "database_id": 1410436897,
     "stars": 312,
     "forks": 36,
-    "pushed_at": "2026-12-15T13:56:53Z",
-    "last_commit_at": "2026-12-15T13:56:53Z",
+    "pushed_at": "2026-12-15T19:20:13Z",
+    "last_commit_at": "2026-12-15T19:20:07Z",
     "contributors": 4,
     "open_issues": 26,
     "license": "GPL-3.0",
@@ -9935,19 +10010,28 @@
     "database_id": 1453175677,
     "stars": 110,
     "forks": 20,
-    "pushed_at": "2026-12-15T11:54:07Z",
-    "last_commit_at": "2026-12-15T11:46:50Z",
+    "pushed_at": "2026-12-15T14:55:10Z",
+    "last_commit_at": "2026-12-15T12:59:50Z",
     "contributors": 7,
-    "open_issues": 16,
+    "open_issues": 13,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.17.1",
-      "published_at": "2026-12-14T21:35:57Z"
+      "tag": "v0.18.0",
+      "published_at": "2026-12-15T14:55:58Z"
     },
     "releases": [
+      {
+        "tag": "v0.18.0",
+        "name": "Melodee 0.18.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T14:55:58Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.18.0",
+        "body": "Melodee 0.18.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds MOVE CLIP in Song, starred and recent projects, a question before SAVE AS replaces a project, stronger pad colours and dB marks in the mixer.\n\n## Update\n\n- **From 0.2.x to 0.17.1:** copy `Melodee-MPC-Sample-v0.18.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.18.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **MOVE CLIP in Song.** Hold the encoder on a clip for the Menu, then choose **MOVE CLIP**. The encoder picks the bar and **B3** (**PLACE**) puts the clip there, on free bars of its own track ([#121](https://github.com/keremimo/melodee-sample/issues/121)).\n- **STARRED and RECENT in the project list.** **SHIFT** + **B3** (**STAR**) stars a project, and **RECENT** has the last 16 you opened or saved. They lead `Melodee/Projects` and the card's top folder. **ERASE** in them takes a project off the list and keeps its file ([#182](https://github.com/keremimo/melodee-sample/issues/182)).\n- **Pad colours: Normal or Vivid.** In Settings, under **PADS**. **Vivid** takes the white out of the pads' colours, so they are stronger and easier to tell apart. Grey, and the colours an MPC kit brings, stay as they are ([#145](https://github.com/keremimo/melodee-sample/issues/145)).\n- **6 dB marks in the mixer.** Every meter has a mark each 6 dB, and a track's and a submix's fader has one at 0 dB ([#112](https://github.com/keremimo/melodee-sample/issues/112)).\n\n## Changed\n\n- **SAVE AS asks when a project already has the name.** **B3** (**REPLACE**) saves over it, **B2** (**KEEP BOTH**) puts a number after the name as before, and **B1** (**CANCEL**) goes back to the name ([#183](https://github.com/keremimo/melodee-sample/issues/183)).\n- **LOAD KIT opens on an empty kit too.** It opens on **WHOLE KIT**: push again to load all banks, or pick the banks you want. An MPC kit with one filled bank still loads at once ([#181](https://github.com/keremimo/melodee-sample/issues/181)).\n- **A project opens on the track it was saved on.** Before, it always opened on track 1 ([#187](https://github.com/keremimo/melodee-sample/issues/187)).\n\n## Fixed\n\n- **The scene's highlight follows a follow action when another track is empty.** Before, it stayed on the scene before ([#186](https://github.com/keremimo/melodee-sample/issues/186)).\n\nVersion 0.17.1's changes: [Melodee 0.17.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.17.1).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.17.1",
         "name": "Melodee 0.17.1",
@@ -9964,15 +10048,6 @@
         "published_at": "2026-12-14T15:09:59Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.17.0",
         "body": "Melodee 0.17.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds MIDI FX: up to four effects that change a track's notes as they play. Strum, Echo, Scale and Random are built in, and a slot can also hold a plug-in.\n\n## Update\n\n- **From 0.2.x to 0.16.0:** copy `Melodee-MPC-Sample-v0.17.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.17.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **MIDI FX.** A plug-in, keygroup or MIDI track can have a chain of up to four effects that change its notes as they play, from clips, pads and MIDI in. Press **B2** on Stage until **MIDI FX** shows, then push the encoder on the **+**. Kits have no MIDI FX.\n  - **STRUM** plays a chord's notes one after another. **DIR** at Alternate also turns on single notes.\n  - **ECHO** repeats notes at the tempo, softer by **DECAY**, and can move each repeat in pitch.\n  - **SCALE** plays the track in another key and scale. In **Steps** each key plays the next note of the scale. **Convert** takes notes from the project's key and scale to another. **Nearest**, **Up**, **Down** and **Drop** change only the notes that are not in the scale. **MOVE** goes along the scale. On the Drums layout it does nothing.\n  - **RANDOM** changes velocity and octave at random, and can leave notes out.\n  - MIDI FX never change a clip, and **SEQ RECORD** writes the notes before MIDI FX, with those of **ARP** and **NOTE REPEAT**. MIDI file, Live Set and MPC exports write notes without MIDI FX. A plug-in track's prints in a Live Set or MPC export have the sound with MIDI FX. A frozen track has the sound with them.\n  - MIDI out sends the result of the chain. On a MIDI track with MIDI FX, a note you play by hand goes out up to 3 ms later.\n  - Melodee 0.16.0 and earlier opens such a project without MIDI FX, and saving it there removes them.\n- **MIDI FX plug-ins.** A slot can also hold a CLAP or 64-bit VST2 plug-in that changes notes or plays its own. On **MIDI FX**, push the encoder on the **+** and pick **Plug-ins**. VST3, LV2 and 32-bit VST2 plug-ins do not work there yet.\n  - The list has the plug-ins that say they are MIDI FX. **ALL PLUG-INS** opens the `Plugins` folder, and one you pick there is added to the list with a pin. **ERASE** takes it off the list again and keeps the file.\n  - A plug-in that draws its own screen shows it under the slots. Any other shows its parameters. Push opens its full page, and its sheet has **PRESETS** and **TRANSPORT**.\n  - A plug-in that sends no notes silences the track. One that is not on the card lets the notes through and keeps its settings.\n  - Plug-in makers: [MIDI FX](https://github.com/keremimo/sample-plugin-sdk/blob/main/docs/midi-fx.md) in the Sample Plugin SDK has two examples.\n\n## Changed\n\n- **The plug-in lists remember what they found.** Melodee opens each plug-in once to see what it is and keeps the result on the card. A plug-in that stops Melodee while a list looks at it says **Stopped Melodee** and is not opened again until you pick it.\n\n## Fixed\n\n- **Replacing a plug-in on a track could crash Melodee.**\n- **Adding a plug-in effect is one undo step.** Before, it could take two.\n- **The plug-in list for an effect closes when you select another track.** Before, it stayed open, and the plug-in went to the track you came from.\n- **The plug-in list shows only the folder you opened.** Before, the old rows stayed until the new ones were read, and a second push acted on them.\n\nVersion 0.16.0's changes: [Melodee 0.16.0](https://github.com/keremimo/melodee-sample/releases/tag/v0.16.0).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.16.0",
-        "name": "Melodee 0.16.0",
-        "prerelease": false,
-        "published_at": "2026-12-13T16:24:47Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.16.0",
-        "body": "Melodee 0.16.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release records track mutes, works the Looper from foot pedals, keeps a kit's send effects with the kit, and opens the input's effects from Record.\n\n## Update\n\n- **From 0.2.x to 0.15.3:** copy `Melodee-MPC-Sample-v0.16.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.16.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **Record track mutes.** With **SEQ RECORD** on, hold **MUTE** on the mixer and press a track's pad. The mute goes into the clip that track plays, on any kind of track, and shows on Motion as **TRACK MUTE** ([#179](https://github.com/keremimo/melodee-sample/issues/179)).\n- **Foot pedals for the Looper.** **MIDI** has four new rows: **Remote loop record CC**, **Remote loop play CC**, **Remote loop undo CC** and **Remote next loop CC**. The pedals work on every page. A CC that you learn now leaves the row that had it ([#151](https://github.com/keremimo/melodee-sample/issues/151)).\n- **A kit brings its send effects.** A kit from another project or from a bank file comes with the buses and submixes its pads use. **B2** (**SEND FX**) on **LOAD KIT** leaves them out. Bank files have the effects if you save them with this version or later ([#109](https://github.com/keremimo/melodee-sample/issues/109)).\n- **SAVE AS picks the folder.** **K3** (**FOLDER**) sets where a project is saved, or makes a new folder ([#168](https://github.com/keremimo/melodee-sample/issues/168)).\n- **Find a project by name.** Press **SHIFT** + **B2** (**FIND**) in the project list and type a part of the name on the pads ([#94](https://github.com/keremimo/melodee-sample/issues/94)).\n- **STEMS makes only what you need.** **K1** (**MAKE**) sets it: four stems, vocals and an instrumental, only one of those two, or the drums and the rest ([#144](https://github.com/keremimo/melodee-sample/issues/144)).\n\n## Changed\n\n- **The input's effects open from Record.** Press **B2** (**FX**) on Record. Before, they were only on the mixer's Input channel. Its light is lit while the input has effects ([#176](https://github.com/keremimo/melodee-sample/issues/176)).\n- **MONITOR and REC WET are on the input's effects.** **B2** is **MONITOR**, **B3** (**REC WET**) records takes with the effects, and **B1** goes back to Record or to the mixer, where you came from. Monitor's Auto is now heard on this page too.\n- **Record's KNOB FX is now on SHIFT + B2.** It was on **B2**.\n- **The Name sheet types like a phone.** Tap each key once for each letter, and Melodee finds the word. Pads 1 and 3 step through the other choices. Melodee keeps the words of the names you save and shows them first the next time.\n- **The project list opens on the project you loaded last** ([#178](https://github.com/keremimo/melodee-sample/issues/178)).\n\n## Fixed\n\n- **A Motion move recorded over an older one replaces it.** Before, the old and new points mixed ([#123](https://github.com/keremimo/melodee-sample/issues/123)).\n- **SD card access works with audio tracks and frozen tracks.** Melodee closes their files before the computer gets the card. If a file is still open after 5 seconds, the page says **IN USE**.\n\n## Faster\n\n- **Expansions open faster in the browser.** Their rows show before their folders are read.\n\nVersion 0.15.3's changes: [Melodee 0.15.3](https://github.com/keremimo/melodee-sample/releases/tag/v0.15.3).\n",
         "truncated": false
       }
     ],
@@ -10205,6 +10280,71 @@
     "releases": [],
     "archived": false
   },
+  "krisajenkins/mpc-sample": {
+    "full_name": "krisajenkins/mpc-sample",
+    "database_id": 1496068602,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T09:14:11Z",
+    "last_commit_at": "2026-12-14T09:14:07Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Third-party plugins for the Akai MPC Sample, including Ringlet, a port of the Mutable Instruments Rings resonator.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-14T09:16:45Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Ringlet v0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-14T09:16:45Z",
+        "html_url": "https://github.com/krisajenkins/mpc-sample/releases/tag/v0.1.1",
+        "body": "**Full Changelog**: https://github.com/krisajenkins/mpc-sample/compare/v0.1.0...v0.1.1",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.0",
+        "name": "Ringlet v0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-14T09:05:24Z",
+        "html_url": "https://github.com/krisajenkins/mpc-sample/releases/tag/v0.1.0",
+        "body": "**Full Changelog**: https://github.com/krisajenkins/mpc-sample/commits/v0.1.0",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "ringlet": {
+        "latest": {
+          "fingerprint": "sha256:286db26edc9c9f11a507521ccb63c74ab5b62e05a51028ffeeca61dac3320c54",
+          "controls": {
+            "name": "Ringlet",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pitch",
+              "Structre",
+              "Bright"
+            ],
+            "shiftKnobs": [
+              "Damping",
+              "Model",
+              "Mix"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "larsoholm/LoopPad": {
     "full_name": "larsoholm/LoopPad",
     "database_id": 1446314050,
@@ -10237,7 +10377,7 @@
     "database_id": 1495031693,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-13T14:25:06Z",
+    "pushed_at": "2026-12-15T14:56:56Z",
     "last_commit_at": "2026-12-13T14:25:06Z",
     "contributors": 1,
     "open_issues": 0,
@@ -10246,10 +10386,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-13T14:10:44Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-15T14:56:57Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Rotomatic MIDI FX",
+        "prerelease": false,
+        "published_at": "2026-12-15T14:56:57Z",
+        "html_url": "https://github.com/m-brudi/rotomatic-mpc/releases/tag/v0.2.0",
+        "body": "## MIDI FX VERSION\r\n\r\n### What you need\r\n- [Melodee 0.17.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.17.1) or newer\r\n- A keygroup (.xpm program), plug-in or MIDI track to put Rotomatic on\r\n\r\n### Quick start\r\n1. Put Rotomatic in the track's MIDI FX chain: **Stage → B2 → MIDI FX**.\r\n2. Push the encoder to go full screen.\r\n3. Press **+ / −** to add or remove marbles.\r\n4. Turn the encoder to spin the polygon by hand.\r\n5. Hold **SHIFT** for more parameters.\r\n6. While holding SHIFT, turn the encoder for the second set.\r\n7. **Set Timing to a division to lock the notes to the beat.**\r\n\r\n### Important\r\n- Pads need the chromatic layout, starting from C2 (pad 1 = C2), to work as intended.\r\n- With Timing on, the MPC has to be playing, or you won't hear any notes.\r\n\r\n### Modes\r\n**Custom**: pads 1–12 turn C to B on or off, pad 13 resets to the root key.\r\n**Pool**: each pad drops a marble that always plays that pad's note (up to 12). See Other controls below.\r\n\r\n### Knobs\r\n| Control | Name | What it does |\r\n|---|---|---|\r\n| K1 | **Shape** | Triangle to octagon |\r\n| K2 | **Rotation** | Rotation speed (0–100%). The encoder sets the direction. |\r\n| K3 | **Gravity** | −20 to 20. Negative pulls the marbles up, 0 leaves them floating. |\r\n| SHIFT + K1 (set 1) | **Scale** | One of 10 scales, or the Custom or Pool mode |\r\n| SHIFT + K2 (set 1) | **Key** | The scale's root key |\r\n| SHIFT + K3 (set 1) | **Length** | Note length (0.1–2 s) |\r\n| SHIFT + K1 (set 2) | **Timing** | Off: notes play on collision. 1:1 / 1:2 / 1:4 / 1:8: notes wait for the next division of the beat. |\r\n| SHIFT + K2 (set 2) | **Collision** | Marbles also bounce off each other, playing more notes |\r\n| SHIFT + K3 (set 2) | **Velocity** | Impact (harder hit = louder) or a fixed velocity from 1 to 127 |\r\n\r\n### Other controls\r\n| Control | Mode | What it does |\r\n|---|---|---|\r\n| + / − | Scales, Custom | Add / remove a marble (up to 10) |\r\n| + / − | Pool | Shift the pads' octave for the next marbles |\r\n| + and − together | All | Remove all marbles |\r\n| Pads 14, 15, 16 | Scales, Custom | Turn octaves −1 / 0 / +1 on or off |\r\n| Pads 1–12 | Custom | Turn notes C to B on or off |\r\n| Pad 13 | Custom | Reset the custom notes to the root key |\r\n| ERASE | Pool | Erase mode on / off: pads remove their marbles |\r\n\r\n### Good to know\r\n- SEQ RECORD records your pad presses, not Rotomatic's notes: Melodee records the notes before the MIDI FX chain. Freeze the track to keep what Rotomatic played.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Rotomatic Clap",
@@ -10514,11 +10663,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 244,
-    "forks": 148,
-    "pushed_at": "2026-12-15T10:45:55Z",
-    "last_commit_at": "2026-12-15T10:45:55Z",
+    "forks": 149,
+    "pushed_at": "2026-12-15T19:25:28Z",
+    "last_commit_at": "2026-12-15T19:25:28Z",
     "contributors": 127,
-    "open_issues": 19,
+    "open_issues": 27,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -10563,8 +10712,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-15T12:54:14Z",
-    "last_commit_at": "2026-12-15T12:54:12Z",
+    "pushed_at": "2026-12-15T20:03:59Z",
+    "last_commit_at": "2026-12-15T20:03:56Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -10818,8 +10967,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T16:58:11Z",
-    "last_commit_at": "2026-12-14T16:58:09Z",
+    "pushed_at": "2026-12-15T20:00:55Z",
+    "last_commit_at": "2026-12-15T20:00:53Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -10933,7 +11082,7 @@
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
     "contributors": 1,
-    "open_issues": 38,
+    "open_issues": 40,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
@@ -11135,10 +11284,10 @@
     "database_id": 1485758855,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T11:58:01Z",
+    "pushed_at": "2026-12-15T20:21:47Z",
     "last_commit_at": "2026-12-15T11:49:11Z",
     "contributors": 1,
-    "open_issues": 11,
+    "open_issues": 19,
     "license": "MIT",
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
