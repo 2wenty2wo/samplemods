@@ -118,7 +118,7 @@ if (requireBuild || hasFreshBuild) {
 	}
 	for (const html of [home, privacy]) {
 		const header = html.match(/<header\b.*?<\/header>/s)[0];
-		assert.match(header, /<button\b[^>]*class="nav-theme"[^>]*aria-label="Dark mode".*?<\/button>\s*<a\b[^>]*class="nav-github"/s);
+		assert.match(header, /<button\b[^>]*class="nav-theme"[^>]*aria-label="Theme: Auto \(follows device\)\. Switch to Light".*?<\/button>\s*<a\b[^>]*class="nav-github"/s);
 		assert.match(html, /<link id="dark-theme"[^>]*href="\/dark.css"[^>]*media="\(prefers-color-scheme: dark\)"/);
 		assert.match(html, /<footer\b.*?href="\/privacy\/"[^>]*>Privacy<\/a>/s);
 		const footer = html.match(/<footer\b.*?<\/footer>/s)[0];

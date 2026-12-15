@@ -88,7 +88,7 @@ Colours below are sampled directly from high-resolution studio product photograp
 
 ## 3. Dark Mode (`@media (prefers-color-scheme: dark)`)
 
-The header’s Phosphor Fill moon and sun switch between light and dark. The `dark.css` stylesheet follows the device by default, including without JavaScript. A manual selection overrides its media query and is saved locally when storage is available.
+The header button cycles through Auto → Light → Dark → Auto. Its Phosphor Fill icon shows the selected mode: half circle, sun or moon. The `dark.css` stylesheet follows the device by default, including without JavaScript. Light and Dark override its media query and are saved locally when storage is available. Auto removes the override.
 
 ### Dark Mode Design Rules
 

@@ -105,9 +105,9 @@
 	<article class="info-card mpc-panel">
 		<h2>Links, downloads and cookies</h2>
 		<p>
-			The site follows your device’s light or dark mode by default. If you use the sun or moon
-			button, your browser saves that choice in local storage. Clear site data to follow your
-			device again.
+			Auto follows your device’s appearance. If you choose Light or Dark, your browser saves
+			that choice in local storage when available. Use the theme button next to GitHub to
+			return to Auto and remove the saved preference.
 		</p>
 		<p>
 			When you follow a project link or download a file, the destination site receives your

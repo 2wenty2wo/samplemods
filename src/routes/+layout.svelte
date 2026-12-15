@@ -7,6 +7,7 @@
 	import LogoMark from '$lib/LogoMark.svelte';
 	import { padSweep } from '$lib/padSweep.js';
 	import { onMount } from 'svelte';
+	import CircleHalfIcon from '$lib/CircleHalfIcon.svelte';
 	import MoonIcon from '$lib/MoonIcon.svelte';
 	import SunIcon from '$lib/SunIcon.svelte';
 	import GithubLogo from '$lib/GithubLogo.svelte';
@@ -58,26 +59,29 @@
 	];
 
 	let menuOpen = $state(false);
-	let dark = $state(false);
+	const modes = [
+		{ name: 'Auto', media: '(prefers-color-scheme: dark)', icon: CircleHalfIcon },
+		{ name: 'Light', media: 'not all', icon: SunIcon },
+		{ name: 'Dark', media: 'all', icon: MoonIcon }
+	];
+	let index = $state(0);
+	const mode = $derived(modes[index]);
+	const next = $derived((index + 1) % modes.length);
+	const themeTitle = $derived(`Theme: ${mode.name}${index === 0 ? ' (follows device)' : ''}`);
 	let ready = $state(false);
 
 	onMount(() => {
 		const sheet = document.querySelector('link#dark-theme');
-		const system = matchMedia('(prefers-color-scheme: dark)');
-		function sync() {
-			dark = matchMedia(sheet.media).matches;
-		}
-		sync();
+		index = Math.max(0, modes.findIndex(item => item.media === sheet.media));
 		ready = true;
-		system.addEventListener('change', sync);
-		return () => system.removeEventListener('change', sync);
 	});
 
 	function toggleTheme() {
-		dark = !dark;
-		document.querySelector('link#dark-theme').media = dark ? 'all' : 'not all';
+		index = next;
+		document.querySelector('link#dark-theme').media = mode.media;
 		try {
-			localStorage.setItem('samplemods-theme', dark ? 'dark' : 'light');
+			if (mode.name === 'Auto') localStorage.removeItem('samplemods-theme');
+			else localStorage.setItem('samplemods-theme', mode.name.toLowerCase());
 		} catch { /* Keep the choice for this page even without storage. */ }
 	}
 
@@ -133,13 +137,13 @@
 			<button
 				class="nav-theme"
 				type="button"
-				aria-label="Dark mode"
-				aria-pressed={dark}
-				title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+				aria-label="{themeTitle}. Switch to {modes[next].name}"
+				title={themeTitle}
+				data-theme={mode.name}
 				disabled={!ready}
 				onclick={toggleTheme}
 			>
-				{#if dark}<SunIcon />{:else}<MoonIcon />{/if}
+				<mode.icon />
 			</button>
 			<a
 				class="nav-github"
