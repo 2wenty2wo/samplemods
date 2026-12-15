@@ -1,0 +1,17 @@
+name: Junkz
+description: >-
+  A bright, spanky compressor blended into a smashed, warbling vibrato, from clear compression through chorus to lo-fi. Runs as a Knob FX on the MPC Sample, with Comp, Speed and Mix on the knobs and Depth, Tone and Wave on Shift.
+repo: GreasyCratez/Junkz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
