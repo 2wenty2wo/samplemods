@@ -4,11 +4,14 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makerId, makerPath } from '../src/lib/makers.js';
 import { isBootLauncher } from '../src/lib/boots-matrix.js';
-import { SITE_NAME } from '../src/lib/site.js';
+import { CONTACT_EMAIL, SITE_NAME } from '../src/lib/site.js';
 import { bootReportEligible, websiteDuplicatesGithubRepo } from '../src/lib/categories.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireBuild = process.argv.includes('--require-build');
+const contactHref = `mailto:${CONTACT_EMAIL}`;
+const conduct = fs.readFileSync(path.join(root, 'CODE_OF_CONDUCT.md'), 'utf8');
+assert.ok(conduct.includes(`[${CONTACT_EMAIL}](${contactHref})`), 'Keep the private reporting address in sync');
 
 const { absoluteUrl, defaultShareImage, entryShareImage } = await import(
 	pathToFileURL(path.join(root, 'src/lib/seo.js')).href
@@ -100,6 +103,8 @@ if (requireBuild || hasFreshBuild) {
 	const privacy = fs.readFileSync(path.join(root, 'build', 'privacy', 'index.html'), 'utf8');
 	for (const html of [home, privacy]) {
 		assert.match(html, /<footer\b.*?href="\/privacy\/"[^>]*>Privacy<\/a>/s);
+		const footer = html.match(/<footer\b.*?<\/footer>/s)[0];
+		assert.ok(footer.includes(`href="${contactHref}">Contact</a>`));
 	}
 	assert.ok(privacy.includes('href="https://samplemods.com/privacy/"'));
 	assert.match(privacy, /Last updated[^<]*<time datetime="\d{4}-\d{2}-\d{2}"/);
@@ -111,7 +116,13 @@ if (requireBuild || hasFreshBuild) {
 	assert.match(privacy, /YouTube.*?before.*?play/s);
 	assert.ok(privacy.includes('/discussions/categories/general"'));
 	assert.match(privacy, /issues and discussions are public.*?private information.*?request a correction or removal/s);
-	assert.doesNotMatch(privacy, /mailto:|giscus-mount|<iframe/);
+	const requests = privacy.match(/<article id="requests".*?<\/article>/s)[0];
+	const email = requests.indexOf(`href="${contactHref}"`);
+	assert.equal(requests.match(/<a\b[^>]*href="mailto:[^"]+"[^>]*>([^<]+)<\/a>/)?.[1], CONTACT_EMAIL);
+	assert.ok(email >= 0 && email < requests.indexOf('issues and discussions are public'));
+	assert.match(requests, /privacy complaint/i);
+	assert.deepEqual([...new Set(privacy.match(/mailto:[^"\s]+/g))], [contactHref]);
+	assert.doesNotMatch(privacy, /giscus-mount|<iframe/);
 	for (const route of ['submit', 'about']) {
 		const html = fs.readFileSync(path.join(root, 'build', route, 'index.html'), 'utf8');
 		assert.ok(html.includes('Edit this page'), `${route}: use the project edit link label`);

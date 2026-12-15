@@ -1,7 +1,7 @@
 <script>
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
-	import { SITE_NAME } from '$lib/site.js';
+	import { CONTACT_EMAIL, SITE_NAME } from '$lib/site.js';
 	import { SECTIONS, sectionLabel, sectionSingular } from '$lib/categories.js';
 	import catalogMeta from '$lib/catalog-meta.json';
 	import LogoMark from '$lib/LogoMark.svelte';
@@ -151,6 +151,7 @@
 					<a href="{base}/submit/">Submit</a>
 					<a href="{base}/about/">About</a>
 					<a href="{base}/privacy/">Privacy</a>
+					<a href="mailto:{CONTACT_EMAIL}">Contact</a>
 				</nav>
 
 				<div class="footer-actions">
