@@ -1,0 +1,17 @@
+name: Rockz
+description: >-
+  A bright amp-in-a-box distortion with a loud clean boost on its own footswitch. Runs as a Knob FX on the MPC Sample, with Drive, Tone and Mix on the knobs and Boost, Tight and Speaker on Shift.
+repo: GreasyCratez/Rockz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - distortion
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

@@ -1,0 +1,17 @@
+name: Milkcratez
+description: >-
+  Music visuals for the MPC screen: five styles of pictures, your own .milk folders, or full screen. Runs as a Knob FX on the MPC Sample, with Visual, Preset and Speed on the knobs and Hue, Mirror and Look on Shift.
+repo: GreasyCratez/Milkcratez
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - utility
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

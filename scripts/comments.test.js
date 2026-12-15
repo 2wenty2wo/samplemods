@@ -29,7 +29,16 @@ assert.equal(attrs['data-loading'], 'lazy');
 assert.equal(attrs['data-lang'], 'en');
 
 if (GISCUS.theme.endsWith('/giscus-theme.css')) {
-	assert.ok(fs.existsSync(path.join(root, 'static', 'giscus-theme.css')), 'custom theme file must exist in static/');
+	const theme = fs.readFileSync(path.join(root, 'static', 'giscus-theme.css'), 'utf8');
+	const dark = theme.split('@media (prefers-color-scheme: dark) {')[1];
+	assert.ok(dark, 'custom comments theme supports dark mode');
+	// Code highlighting uses the chassis neutrals and the two MPC accents.
+	const palette = new Set(['#121317', '#191b20', '#eceae5', '#a8adb8', '#ff8a1e', '#008cc1']);
+	const syntax = [...dark.matchAll(/--color-prettylights-syntax-([\w-]+):\s*([^;]+);/g)];
+	assert.ok(syntax.length > 0);
+	for (const [, name, value] of syntax) {
+		assert.ok(palette.has(value.toLowerCase()), `unexpected dark syntax colour for ${name}: ${value}`);
+	}
 }
 
 // 2. Compile and SSR-render Comments.svelte: empty without IDs, populated when configured.

@@ -1,0 +1,17 @@
+name: Grazerz
+description: >-
+  A granular slice repeater that grazes tiny slices off what you play and repeats them, pitched up in steps, forward or backward. Runs as a Knob FX on the MPC Sample, with Size, Pitch and Mix on the knobs and Grab, AGR and F/R on Shift.
+repo: GreasyCratez/Grazerz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet tested on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - granular
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

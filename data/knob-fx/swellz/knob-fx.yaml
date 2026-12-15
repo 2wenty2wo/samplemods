@@ -1,0 +1,17 @@
+name: Swellz
+description: >-
+  A magnetic-drum echo: four heads at musical ratios, twelve head combinations, Echo / Repeat / Swell modes, a warm record path, tone and wow from the drum motor. Runs as a Knob FX on the MPC Sample, with Control, Length and Vol on the knobs and Switch, Mode and Tone on Shift.
+repo: GreasyCratez/Swellz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

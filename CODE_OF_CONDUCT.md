@@ -36,7 +36,9 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at the [website](https://shaunjay.com) linked from [`@2wenty2wo`](https://github.com/2wenty2wo)'s GitHub profile. Use the site's contact options to report privately to the maintainer. To report content to GitHub, choose **Report content** on the relevant comment, issue, or pull request. All complaints will be reviewed and investigated promptly and fairly.
+To report harassment, abuse or other unacceptable behavior privately, email a maintainer at [contact@samplemods.com](mailto:contact@samplemods.com). Do not post sensitive details in public issues or discussions.
+
+To report content to GitHub, choose **Report content** on the relevant comment, issue, or pull request. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

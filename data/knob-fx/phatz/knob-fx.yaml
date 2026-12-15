@@ -1,0 +1,17 @@
+name: Phatz
+description: >-
+  A fattening multi-effect: band-pass, four distortions, a 33-type filter with its own envelope, flanger, tuned bass EQ and a one-knob compressor in a row, two tempo-synced LFOs and 419 patches. Runs as a Knob FX on the MPC Sample, with Tube, EQ and Comp on the knobs and Mech, Cutoff and Mix on Shift.
+repo: GreasyCratez/Phatz
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - multi-fx
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

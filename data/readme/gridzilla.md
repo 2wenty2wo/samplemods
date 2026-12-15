@@ -52,7 +52,7 @@ These screens show the interfaces carried forward from the firmware 1.3 release 
 | --- | --- |
 | ![Grid](grid.png) | ![Arranger](arranger.png) |
 | Mixer | Inserts |
-| ![Mixer](mixer.png) | ![Inserts](inserts.png) |
+| [View the current full-screen mixer](screens/mixer.png) | ![Inserts](inserts.png) |
 | Melodic | Instruments |
 | ![Melodic](melodic.png) | ![Instruments](instruments.png) |
 

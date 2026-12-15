@@ -1,0 +1,17 @@
+name: Widez
+description: >-
+  A stereo widener after a four-button 1980s pedal: two BBD-style delay lines swept in antiphase and mixed with opposite polarity, so the sound grows wide without wobble. Four modes in Pedal and Rack voicings plus a mid/side utility (width, side tone, bass mono, mono check). Runs as a Knob FX on the MPC Sample, with Mode, Width and Mix on the knobs and Voice, Depth and BassMono on Shift.
+repo: GreasyCratez/Widez
+author: GreasyCratez
+status: experimental # Tested on an MPC Key 61 (MPC OS 3.10.1.12); not yet on an MPC Sample.
+tags:
+  - vst
+  - effect
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
