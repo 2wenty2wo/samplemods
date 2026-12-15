@@ -178,7 +178,7 @@
 
 	.info-card p {
 		margin: 0;
-		color: #25272e;
+		color: var(--mpc-copy-ink);
 		line-height: 1.55;
 		max-width: 74ch;
 	}
@@ -191,7 +191,7 @@
 	}
 
 	.info-card a:hover {
-		color: #000;
+		color: var(--mpc-silkscreen-hover);
 		text-decoration: none;
 	}
 

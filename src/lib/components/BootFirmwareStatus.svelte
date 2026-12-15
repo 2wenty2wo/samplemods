@@ -49,7 +49,7 @@
 		display: inline-flex; align-items: center; gap: 0.25rem;
 		padding: 0.12rem 0.4rem; border-radius: 4px;
 		font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; line-height: 1.2;
-		border: 1.5px solid #282b34; background: var(--mpc-body-light);
+		border: 1.5px solid var(--mpc-panel-border); background: var(--mpc-body-light);
 		color: var(--mpc-silkscreen-muted); text-decoration: none; white-space: nowrap;
 		transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
 	}
@@ -66,8 +66,8 @@
 	}
 	.boot-fw-chip :global(.check-icon),
 	.boot-fw-chip .fw-x-icon { width: 1.05em; height: 1.05em; }
-	.fw-ok { color: #1f7a2e; }
-	.fw-fail { color: #b83232; }
+	.fw-ok { color: var(--mpc-fw-ok); }
+	.fw-fail { color: var(--mpc-fw-fail); }
 	.fw-unknown,
 	.fw-none { color: var(--mpc-silkscreen-muted); }
 	.fw-glyph { display: inline-block; min-width: 0.7em; text-align: center; line-height: 1; }
@@ -82,7 +82,7 @@
 			background: color-mix(in srgb, var(--mpc-body-mid) 35%, var(--mpc-body-light));
 		}
 		a.fw-status.is-link:hover {
-			color: var(--mpc-pad-text); background: rgb(27 28 32 / 0.08);
+			color: var(--mpc-pad-text); background: var(--mpc-row-hover);
 		}
 	}
 	a.boot-fw-chip.is-link:focus-visible,

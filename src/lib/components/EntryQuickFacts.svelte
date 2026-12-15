@@ -275,7 +275,7 @@
 		color: var(--mpc-pad-text);
 		text-decoration: underline;
 		text-underline-offset: 0.16em;
-		text-decoration-color: rgb(27 28 32 / 0.35);
+		text-decoration-color: var(--mpc-underline-muted);
 		transition: text-decoration-color 120ms ease;
 	}
 

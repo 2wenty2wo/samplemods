@@ -513,7 +513,7 @@
 
 	@media (hover: hover) and (pointer: fine) {
 		.related-row:has(.related-row-link:hover) {
-			background: rgb(27 28 32 / 0.04);
+			background: var(--mpc-row-hover);
 		}
 	}
 
@@ -598,7 +598,7 @@
 	}
 
 	.boot-details {
-		border-top: 1px solid rgb(27 28 32 / 0.08);
+		border-top: 1px solid var(--mpc-divider-subtle);
 		background: color-mix(in srgb, var(--mpc-body-mid) 28%, var(--mpc-body-light));
 	}
 
@@ -637,7 +637,7 @@
 	@media (hover: hover) and (pointer: fine) {
 		.boot-details-summary:hover {
 			color: var(--mpc-pad-text);
-			background: rgb(27 28 32 / 0.04);
+			background: var(--mpc-row-hover);
 		}
 	}
 

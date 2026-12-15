@@ -184,7 +184,7 @@ import { base } from '$app/paths';
 		margin: 0;
 		font-size: 0.875rem;
 		line-height: 1.45;
-		color: #2c2e36;
+		color: var(--mpc-pad-desc);
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
@@ -203,14 +203,14 @@ import { base } from '$app/paths';
 		justify-content: space-between;
 		gap: 0.5rem;
 		padding-top: 0.6rem;
-		border-top: 1px solid rgb(0 0 0 / 0.12);
+		border-top: 1px solid var(--mpc-pad-card-divider);
 	}
 
 .card-author {
 		font-size: 0.76rem;
 		font-weight: 700;
 		letter-spacing: 0.03em;
-		color: #2f323b;
+		color: var(--mpc-pad-author);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;

@@ -880,7 +880,7 @@
 	}
 
 	.rank-row:hover {
-		background: #f5f3ef;
+		background: var(--mpc-chip-hover-bg);
 		text-decoration: none;
 	}
 

@@ -86,12 +86,70 @@ Colours below are sampled directly from high-resolution studio product photograp
 
 ---
 
-## 3. Light vs. Dark Mode Recommendation
+## 3. Dark Mode (`@media (prefers-color-scheme: dark)`)
 
-- **Recommendation: Ship the Hardware Light Grey (`#E6E3DF`) as the ONE default theme. Do NOT build a separate dark mode.**
-- **Rationale**:
-  1. **Iconic Identity**: The defining visual signature of both the 1988 MPC60 and the MPC Sample is the **high-contrast juxtaposition** of the warm light-grey chassis against the jet-black top screen bezel (`#0C0C0C`) and dark slate-navy pad well (`#2B2E38`).
-  2. **Built-in Dark Surfaces**: Because the header (screen bezel) and the mod grid housing (pad well) are already dark surfaces, the default theme naturally provides dark-mode eye comfort where users look most, while preserving unmistakable hardware authenticity. Inverting the chassis to dark grey erases the MPC60 tribute and makes it look like a generic dark web template.
+The light putty-grey chassis (`#E6E3DF`) remains the default (`color-scheme: light`). When the user's OS prefers dark mode, `src/app.css` activates a dark MPC chassis theme (`color-scheme: dark`) via `@media (prefers-color-scheme: dark)` so dark-mode browsers and extensions (such as Noir on iOS) respect the native palette instead of force-recolouring the site.
+
+### Dark Mode Design Rules
+
+- **Accents**: strictly black, white, MPC orange (`#FF8A1E`) and MPC blue (`#008CC1`). The pad-sweep exception (pink `#FF4D7D`, amber `#F8B800`, cyan `#38B6E8` in `LogoMark.svelte` and `src/lib/mascots/`) stays unchanged.
+- **Hardware Surfaces**: dark matte chassis (`#121317`) with raised panels (`#191B20`), recessed seams (`#2B2E38`), unchanged glossy bezels (`#0C0C0C`) and OLED screens (`#08090C`), and dark moulded rubber entry pad cards (`#232730` → `#1B1E25`) with subtle border (`#323644`) and top bevel highlight.
+- **Token Separation**:
+  - `--mpc-btn-lit-ink` (`#141518`) stays dark in both modes for backlit orange/green/amber buttons; `--mpc-pad-text` flips to `#F0EEE9` for dark pad cards and chassis titles.
+  - `--mpc-btn-socket` (`#090A0D` in dark) and `--mpc-controls-head-bg` (`#0C0C0C`) stay dark while `--mpc-silkscreen` flips to `#ECEAE5` for text.
+- **Giscus Comments**: `static/giscus-theme.css` mirrors the same dark tokens under `@media (prefers-color-scheme: dark)`.
+
+### Dark Mode Tokens (`src/app.css`)
+
+| Token | Light | Dark | Role |
+| :--- | :--- | :--- | :--- |
+| `--mpc-body-light` | `#E6E3DF` | `#121317` | Page chassis background, recessed trays, chips, selects |
+| `--mpc-body-mid` | `#D0CCC9` | `#191B20` | Raised chassis panels, bands, footer |
+| `--mpc-body-recess` | `#BEBBB6` | `#2B2E38` | Recessed seams, borders, footer strip |
+| `--mpc-pad-card` / `-top` | `#C4C1BC` / `#CAC7C2` | `#1B1E25` / `#232730` | Tactile rubber entry pad cards |
+| `--mpc-pad-card-hover` / `-top` | `#CECBC6` / `#D3D0CB` | `#22262F` / `#2A2F3A` | Lit/hovered rubber pad surface |
+| `--mpc-pad-card-border` | `#282B34` | `#323644` | Raised pad card rim |
+| `--mpc-btn-grey` / `-top` | `#545760` / `#636772` | `#3D404A` / `#4B4F5B` | Unpressed function buttons |
+| `--mpc-btn-socket` | `#1B1C20` | `#090A0D` | Recessed button sockets & 3D depth shadows |
+| `--mpc-btn-lit-ink` | `#141518` | `#141518` | Ink on backlit orange / active filter buttons |
+| `--mpc-silkscreen` | `#1B1C20` | `#ECEAE5` | Primary chassis body & label ink |
+| `--mpc-silkscreen-muted` | `#3D404A` | `#A8ADB8` | Secondary metadata & sub-labels |
+| `--mpc-pad-text` | `#141518` | `#F0EEE9` | Pad card titles & chassis headings |
+| `--mpc-pad-desc` / `-author` | `#2C2E36` / `#2F323B` | `#C4C8D2` / `#B5BAC6` | Pad card descriptions, excerpts & maker links |
+| `--mpc-accent-red` | `#A6192E` | `#FF8A1E` | Inline & action links on dark surfaces (MPC orange) |
+| `--mpc-btn-orange` | `#FF8A1E` | `#FF8A1E` | Primary MPC orange accent |
+| `--mpc-btn-blue` / `-light` | `#008CC1` / `#1DA1DB` | `#008CC1` / `#008CC1` | Primary MPC blue accent |
+| `--mpc-prose-bg` / `-ink` | `#F4F2EF` / `#1E2028` | `#191B20` / `#E4E3DF` | README & release-note prose surfaces |
+| `--mpc-prose-code-bg` / `-ink` | `#E3DFD9` / `#181A20` | `#121317` / `#F0EEE9` | Inline code & table header cells |
+| `--mpc-prose-quote-bg` / `-ink` | `#EAE6E0` / `#2C2F3A` | `#15171C` / `#CFD3DC` | Blockquotes |
+| `--mpc-controls-head-bg` / `-knob-bg` | `#1B1C20` / `#3D404A` | `#0C0C0C` / `#2B2E38` | Knob FX controls table header & knob circles |
+| `--mpc-fw-ok` / `--mpc-fw-fail` | `#1F7A2E` / `#B83232` | `#008CC1` / `#FF8A1E` | Boot compatibility check / fail icons |
+
+### Dark Mode WCAG 2.1 Contrast Verification Table
+
+| Foreground | Background | Ratio | Level | Usage Context |
+| :--- | :--- | :---: | :--- | :--- |
+| `--mpc-silkscreen` (`#ECEAE5`) | `--mpc-body-light` (`#121317`) | **15.44:1** | AAA | Body copy, trays, chips, selects |
+| `--mpc-silkscreen` (`#ECEAE5`) | `--mpc-body-mid` (`#191B20`) | **14.33:1** | AAA | Panel text, footer links, controls |
+| `--mpc-pad-text` (`#F0EEE9`) | `--mpc-pad-card` (`#1B1E25`) | **14.39:1** | AAA | Entry card title (bottom gradient) |
+| `--mpc-pad-text` (`#F0EEE9`) | `--mpc-pad-card-top` (`#232730`) | **12.90:1** | AAA | Entry card title (top gradient) |
+| `--mpc-prose-ink` (`#E4E3DF`) | `--mpc-prose-bg` (`#191B20`) | **13.41:1** | AAA | README body copy |
+| `--mpc-prose-code-ink` (`#F0EEE9`) | `--mpc-prose-code-bg` (`#121317`) | **16.01:1** | AAA | Inline code & prose table headers |
+| `--mpc-prose-quote-ink` (`#CFD3DC`) | `--mpc-prose-quote-bg` (`#15171C`) | **11.96:1** | AAA | Prose blockquotes |
+| `--mpc-fw-ok` (`#008CC1`) | `--mpc-body-light` (`#121317`) | **4.88:1** | AA | Boot verified checkmark |
+| `#FFFFFF` | `--mpc-btn-grey` (`#3D404A`) | **10.34:1** | AAA | Unpressed function button (bottom) |
+| `--mpc-pad-desc` (`#C4C8D2`) | `--mpc-pad-card-top` (`#232730`) | **8.93:1** | AAA | Entry card description (worst gradient stop) |
+| `--mpc-pad-author` (`#B5BAC6`) | `--mpc-pad-card` (`#1B1E25`) | **8.58:1** | AAA | Entry card maker link |
+| `--mpc-silkscreen-muted` (`#A8ADB8`) | `--mpc-body-light` (`#121317`) | **8.25:1** | AAA | Muted labels on page / trays |
+| `#FFFFFF` | `--mpc-btn-grey-top` (`#4B4F5B`) | **8.18:1** | AAA | Unpressed function button (top) |
+| `--mpc-btn-orange` (`#FF8A1E`) | `--mpc-body-light` (`#121317`) | **7.87:1** | AAA | Orange links & accents on page / trays |
+| `--mpc-btn-lit-ink` (`#141518`) | `--mpc-btn-orange` (`#FF8A1E`) | **7.74:1** | AAA | Active / orange hardware button label |
+| `--mpc-silkscreen-muted` (`#A8ADB8`) | `--mpc-body-mid` (`#191B20`) | **7.66:1** | AAA | Muted labels on panels / footer |
+| `--mpc-btn-orange` (`#FF8A1E`) | `--mpc-body-mid` (`#191B20`) | **7.31:1** | AAA | Orange links & accents on panels |
+| `--mpc-fw-fail` (`#FF8A1E`) | `--mpc-body-light` (`#121317`) | **7.87:1** | AAA | Boot failed icon |
+| `--mpc-btn-blue` (`#008CC1`) | `--mpc-body-light` (`#121317`) | **4.88:1** | AA | Blue accents on page / trays |
+| `--mpc-btn-blue` (`#008CC1`) | `--mpc-body-mid` (`#191B20`) | **4.53:1** | AA | Blue accents on panels |
+| `#FFFFFF` | `--mpc-btn-blue` (`#008CC1`) | **3.80:1** | AA Large/UI | Blue hardware action button (matches light mode) |
 
 ---
 

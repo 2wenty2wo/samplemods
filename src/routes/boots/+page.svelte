@@ -489,7 +489,7 @@
 	}
 	.boots-table th,
 	.boots-table td {
-		border-bottom: 1px solid rgb(27 28 32 / 0.12);
+		border-bottom: 1px solid var(--mpc-divider-subtle);
 		padding: 0.55rem 0.6rem;
 		vertical-align: middle;
 	}
@@ -501,7 +501,7 @@
 	}
 	.boots-table thead th {
 		background: color-mix(in srgb, var(--mpc-body-mid) 65%, var(--mpc-body-light));
-		border-bottom: 1px solid rgb(27 28 32 / 0.18);
+		border-bottom: 1px solid var(--mpc-divider-strong);
 		font-weight: 700;
 		text-align: left;
 	}
@@ -511,7 +511,7 @@
 		left: 0;
 		z-index: 1;
 		min-width: 11rem;
-		box-shadow: 1px 0 0 rgb(27 28 32 / 0.14);
+		box-shadow: 1px 0 0 var(--mpc-divider);
 		background: color-mix(in srgb, var(--mpc-body-mid) 65%, var(--mpc-body-light));
 	}
 	.row-entry {
@@ -522,7 +522,7 @@
 	.col-launcher {
 		min-width: 7.5rem;
 		text-align: center;
-		border-left: 1px solid rgb(27 28 32 / 0.2);
+		border-left: 1px solid var(--mpc-divider-strong);
 	}
 	.boots-table .col-fw {
 		text-align: center;
@@ -530,7 +530,7 @@
 		white-space: nowrap;
 	}
 	.boots-table .launcher-start {
-		border-left: 1px solid rgb(27 28 32 / 0.2);
+		border-left: 1px solid var(--mpc-divider-strong);
 	}
 	.col-launcher.is-archived,
 	.cell.is-archived {
