@@ -22,6 +22,17 @@ assert.deepEqual(pick([]), {});
 assert.deepEqual(resolvePackages(repo, [{ path: '../bad-*-mpc.zip' }], {}, [], {}, () => {}), {});
 const rootPath = 'echo-*-copy-paste.zip';
 const rootFile = name => ({ ...file('1.0.0'), name, download_url: `${base}${sha}/${name}` });
+const guided = 'Amp-v*-MPC-Sample-JPG-Guides.zip';
+const guidedFile = version => rootFile(guided.replace('*', version));
+const guideFiles = [guidedFile('2.9.0'), guidedFile('2.10.0'), guidedFile('3.0.0-rc'),
+	rootFile('Amp-4.0.0-MPC-Sample-JPG-Guides.zip'), rootFile('Amp-v5.0.0-mpc.zip')];
+const guides = (files, previous) => resolvePackages(repo, [{ path: guided }], previous, [],
+	{ '': { files, sha } }, () => {});
+const picked = guides(guideFiles);
+assert.equal(picked[guided]?.version, '2.10.0');
+assert.equal(picked[guided].url, guidedFile('2.10.0').download_url);
+assert.deepEqual(guides(guideFiles.slice(2)), {});
+assert.deepEqual(guides([guidedFile('2.9.0')], picked)[guided], { ...picked[guided], held: true });
 const root = rootFile('echo-1.2.0-copy-paste.zip');
 const sibling = rootFile('delay-8.0.0-mpc.zip');
 const mixed = [...rows, { path: rootPath }, { path: 'delay-*-mpc.zip' }];

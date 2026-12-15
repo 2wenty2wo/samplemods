@@ -14,9 +14,9 @@ price: free
 source: closed # The repository distributes binaries, not source code.
 tags: [knob-fx, effect, guitar, nam, convolution, vocal, pitch, granular, looper]
 downloads:
-  # instruction.TXT: "Copy-and-paste install for Akai MPC Sample" and "In Knob FX, select Meow Shred."
+  # Shred 2.9.0 instruction.TXT: "Choose Meow Shred in Knob FX."
   - label: Shred — MPC ZIP
-    path: meowmangler-shred-*-copy-paste.zip
+    path: MeowMangler-Shred-v*-MPC-Sample-JPG-Guides.zip
   # Both effects below: MPC-Sample-Plugins-1.4, ARM64 file64 and custom knobs/shiftKnobs in each plugin.json.
   - label: Dark Lord — MPC ZIP
     path: dark-lord-*-mpc.zip

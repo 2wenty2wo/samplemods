@@ -22,7 +22,7 @@ function select(repo, { release_prefix: tag, asset_pattern }, releases) {
 		? { version, url, fingerprint: asset.digest || `${asset.id}:${asset.updated_at}` } : null;
 }
 
-export const PACKAGE_PATH = /^(downloads\/)?([\w.-]+-)\*((?:-[\w-]+)?\.zip)$/;
+export const PACKAGE_PATH = /^(downloads\/)?([\w.-]+-[vV]?)\*((?:-[\w-]+)?\.zip)$/;
 
 export function contentsPath(folder, sha) {
 	return `/contents${folder ? '/downloads' : ''}?ref=${sha}`;

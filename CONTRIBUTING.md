@@ -109,7 +109,7 @@ downloads:
     path: downloads/delay-*-mpc.zip
 ```
 
-The first button selects one matching ZIP from a stable release such as `Echo-v1.2.3`. The second selects a ZIP in `downloads/`. For a ZIP at the repository root, use just the filename, such as `delay-*-portable.zip`. Replace only the three-part version (`1.2.3`) with `*`. Automatic buttons appear after the first successful sync. If a fixed GitHub link must point to a particular version, add `pin_reason` beside `url` explaining why.
+The first button selects one matching ZIP from a stable release such as `Echo-v1.2.3`. The second selects a ZIP in `downloads/`. For a ZIP at the repository root, use just the filename. Replace only the three-part version (`1.2.3`) with `*`, keeping any `v` or `V`: `Delay-v1.2.3-portable.zip` becomes `Delay-v*-portable.zip`. Automatic buttons appear after the first successful sync. If a fixed GitHub link must point to a particular version, add `pin_reason` beside `url` explaining why.
 
 ## Add images or videos
 
