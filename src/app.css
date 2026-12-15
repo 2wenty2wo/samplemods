@@ -526,13 +526,8 @@ input[type='search']::-webkit-search-cancel-button {
 	vertical-align: 0;
 }
 
-.nav-theme,
-.nav-theme:hover {
-	color: var(--mpc-screen-white);
-}
-
-.nav-theme[data-theme='Light'] {
-	color: var(--mpc-btn-orange);
+.nav-theme {
+	color: #fff;
 }
 
 .nav-theme:hover {
