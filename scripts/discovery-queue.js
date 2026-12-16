@@ -1,6 +1,7 @@
 import yaml from 'js-yaml';
 import { GITHUB_REPO_RE, SECTION_FILES } from './catalog.js';
 import { cataloguedRepoNames } from './check-star-list.js';
+import { INCOMPATIBLE, RESEARCH } from './discovery-evidence.js';
 
 const LIMIT = 10;
 const MAX_PATCH_BYTES = 64 * 1024;
@@ -79,6 +80,16 @@ export async function classify(rows, repository, get, inspect, previousBody, day
 		groups.get(status).push(line);
 	}
 	const rank = label => label.startsWith('Ready') ? 0 : label.startsWith('Waiting') ? 1 : 2;
-	return [...groups].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
-		.map(([label, lines]) => `### ${label}\n\n${lines.join('\n')}`).join('\n\n');
+	// Keep these rows unchecked and in the same rotation, even after search stops finding them.
+	const visible = [], monitored = [];
+	let count = 0;
+	for (const [label, lines] of [...groups].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))) {
+		const section = `### ${label}\n\n${lines.join('\n')}`;
+		if (label === INCOMPATIBLE || label === RESEARCH) {
+			monitored.push(section);
+			count += lines.length;
+		} else visible.push(section);
+	}
+	if (count) visible.push(`<details><summary>Monitoring (${count})</summary>\n\n${monitored.join('\n\n')}\n\n</details>`);
+	return visible.join('\n\n');
 }

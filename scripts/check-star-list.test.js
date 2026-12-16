@@ -503,6 +503,7 @@ try {
 {
 	const missingRepo = 'Owner/Brand-New-Sample-Tool';
 	const fetchMock = `
+let lookups = 0;
 globalThis.fetch = async (url, options = {}) => {
   const body = options.body ? JSON.parse(options.body) : null;
   const href = String(url);
@@ -548,6 +549,12 @@ globalThis.fetch = async (url, options = {}) => {
     });
   }
   if (href.endsWith('/repos/${missingRepo}')) {
+    if (mode === 'missing') return reply({}, 404);
+    if (mode === 'denied') return reply({}, 403);
+    if (mode === 'offline' || mode === 'retry') {
+      if (++lookups > 2) throw new Error('Too many attempts');
+      if (mode === 'offline' || lookups === 1) throw new TypeError('fetch failed');
+    }
     return reply({
       full_name: ${JSON.stringify(missingRepo)}, private: false,
       description: 'A launcher tool for the Akai MPC Sample' + (mode ? ' Draft ' + ansi : ''),
@@ -559,6 +566,10 @@ globalThis.fetch = async (url, options = {}) => {
     return reply({ content: Buffer.from('# Example ' + ansi + '\\nA synth for MPC Sample, run from an SD card.\\nFirmware 1.4.0.8 crashes ' + ansi).toString('base64') });
   }
   if (href.includes('/repos/${missingRepo}/readme') || href.endsWith('/releases/latest')) {
+    if ((mode === 'retry-readme' && href.endsWith('/readme')) || (mode === 'retry-release' && href.endsWith('/releases/latest'))) {
+      if (++lookups === 1) throw new TypeError('fetch failed');
+      if (mode === 'retry-release') return reply({}, 403);
+    }
     return reply({}, 404);
   }
   throw new Error('Unexpected star-list CLI fetch: ' + href);
@@ -591,6 +602,25 @@ globalThis.fetch = async (url, options = {}) => {
 	const runPreview = mode => spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(fetchMock)}`, starListScript, '--preview-submissions'], {
 		encoding: 'utf8', cwd: root, env: { ...process.env, PREVIEW_CASE: mode, STAR_LIST_TOKEN: 'tok', GITHUB_TOKEN: 'tok', GITHUB_REPOSITORY: 'owner/catalog' }
 	});
+	const missing = runPreview('missing');
+	assert.equal(missing.status, 0, missing.stderr);
+	assert.match(missing.stdout, /missing: 1/);
+	assert.match(missing.stdout, /\[Owner\/Brand-New-Sample-Tool\].*repository unavailable/i);
+	assert.doesNotMatch(missing.stdout, /Would open PR/);
+	const denied = runPreview('denied');
+	assert.equal(denied.status, 1);
+	assert.match(denied.stderr, /HTTP 403/);
+	const offline = runPreview('offline');
+	assert.equal(offline.status, 1);
+	assert.match(offline.stderr, /fetch failed/);
+	for (const mode of ['retry', 'retry-readme']) {
+		const recovered = runPreview(mode);
+		assert.equal(recovered.status, 0, recovered.stderr);
+		assert.match(recovered.stdout, /Held .*support unclear/);
+	}
+	const releaseDenied = runPreview('retry-release');
+	assert.equal(releaseDenied.status, 1);
+	assert.match(releaseDenied.stderr, /releases\/latest: HTTP 403/);
 	const preview = runPreview('');
 	assert.equal(preview.status, 0, preview.stderr);
 	assert.match(preview.stdout, /Held .*support unclear/);

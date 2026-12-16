@@ -27,6 +27,50 @@ test('missing release waits without a download', async () => {
 
 const zip = () => new Response(new Uint8Array([80, 75, 3, 4]), { status: 206 });
 
+test('distinguish explicit device exclusions from missing or conflicting support claims', async () => {
+	for (const text of ['It is an instrument. It does not run on the MPC Sample.',
+		'The MPC Sample is not supported.', 'The MPC **Sample** is not supported.',
+		'The MPC Sample does not load instruments.',
+		'- **MPC Sample**: it loads, but its small screen is not supported.', 'Incompatible with Akai MPC Sample.']) {
+		assert.equal(await check(readme(text), stable), 'Waiting — MPC Sample incompatibility stated');
+		assert.equal(await check(null, { ...stable, body: text }), 'Waiting — MPC Sample incompatibility stated');
+	}
+	for (const text of ['> The MPC Sample is not supported.', '```\nMPC Sample is not supported.\n```',
+		'The MPC Sample is not supported?', 'MPC Sample is not supported by another plugin.', 'MPC Sample is untested.',
+		'Supports MPC Sample. Other plugin: no. It does not run on the MPC Sample.',
+		'MPC Sample: external screen is not supported. Built-in screen works.']) {
+		assert.equal(await check(readme(text), stable), 'Waiting — MPC Sample support unclear');
+	}
+	assert.equal(await check(readme(support), { ...stable, body: 'The MPC Sample is not supported.' }), 'Waiting — MPC Sample support unclear');
+	assert.match(await check(readme(support), stable, zip), /^Ready — /);
+});
+
+test('flag probable research matches without excluding device projects or general papers', async () => {
+	for (const text of ['Tube MPC paper', 'Model predictive control for robotics', 'Parametric QPs',
+		'Privacy-preserving sample alignment for vertical federated learning', 'Massively parallel algorithms']) {
+		assert.equal(await check(readme(text), null), 'Waiting — likely unrelated research');
+		assert.equal(await check(readme(text), stable), 'Waiting — likely unrelated research');
+		assert.equal(await check(readme(text + ' and MIDI'), null), 'Waiting — no stable release');
+		assert.match(await check(readme(text), { ...stable, body: support }, zip), /^Ready — /);
+	}
+	assert.equal(await check(readme('Research paper about MPC'), null), 'Waiting — no stable release');
+});
+
+test('partially bolded release support overrides research keywords in the README', async () => {
+	const release = { ...stable, body: 'Supports MPC **Sample**.' };
+	assert.match(await check(readme('Model predictive control'), release, zip), /^Ready — /);
+});
+
+test('a bolded plural in the README does not block affirmative release notes', async () => {
+	assert.match(await check(readme('**MPC Sample**s'), { ...stable, body: support }, zip), /^Ready — /);
+});
+
+test('a bold issue number stays in the roadmap until a real heading starts a new section', async () => {
+	const roadmap = '## Roadmap\n**#42: Device compatibility**\nSupports MPC Sample.';
+	assert.equal(await check(readme(roadmap), stable, zip), 'Waiting — MPC Sample support unclear');
+	assert.match(await check(readme(`${roadmap}\n## Compatibility\nSupports MPC Sample.`), stable, zip), /^Ready — /);
+});
+
 test('explicit support and a signed ZIP prefix are ready; stop after four bytes', async () => {
 	let cancelled = false;
 	let calls = 0;
