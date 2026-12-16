@@ -458,7 +458,6 @@
 		font-size: 0.74rem;
 		font-weight: 700;
 		color: var(--mpc-accent-red);
-		white-space: nowrap;
 	}
 
 	.release-excerpt {

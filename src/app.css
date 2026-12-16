@@ -566,6 +566,11 @@ input[type='search']::-webkit-search-cancel-button {
 	padding: 14%;
 }
 
+/* Download labels can include a hostname wider than the card. */
+.release-ext-link {
+	overflow-wrap: anywhere;
+}
+
 /* Release notes disclosure shared by ReleaseRow + ReleasesList */
 .release-details {
 	background: var(--mpc-body-light);
