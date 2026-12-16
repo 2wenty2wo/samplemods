@@ -3614,5 +3614,31 @@
       "repo": "GreasyCratez/Wobblez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
+  ],
+  "mpc-quest": [
+    {
+      "file": "screenshots/01-cover-flow.webp",
+      "source": "https://raw.githubusercontent.com/mattaereal/mpc-quest/eba98b3103ed545f5d69915990ce083bcd0f8b3e/docs/screenshots/00-cover-flow.png",
+      "repo": "mattaereal/mpc-quest",
+      "note": "From the project README, scaled back from 640x480 to the native 320x240 screen size"
+    },
+    {
+      "file": "screenshots/02-beat-highway.webp",
+      "source": "https://raw.githubusercontent.com/mattaereal/mpc-quest/eba98b3103ed545f5d69915990ce083bcd0f8b3e/docs/screenshots/01-beat-highway.png",
+      "repo": "mattaereal/mpc-quest",
+      "note": "From the project README, scaled back from 640x480 to the native 320x240 screen size"
+    },
+    {
+      "file": "screenshots/03-beat-builder.webp",
+      "source": "https://raw.githubusercontent.com/mattaereal/mpc-quest/eba98b3103ed545f5d69915990ce083bcd0f8b3e/docs/screenshots/03-beat-builder.png",
+      "repo": "mattaereal/mpc-quest",
+      "note": "From the project README, scaled back from 640x480 to the native 320x240 screen size"
+    },
+    {
+      "file": "screenshots/04-chop-lab.webp",
+      "source": "https://raw.githubusercontent.com/mattaereal/mpc-quest/eba98b3103ed545f5d69915990ce083bcd0f8b3e/docs/screenshots/07-chop-lab.png",
+      "repo": "mattaereal/mpc-quest",
+      "note": "From the project README, scaled back from 640x480 to the native 320x240 screen size"
+    }
   ]
 }
