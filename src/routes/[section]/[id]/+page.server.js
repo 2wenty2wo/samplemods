@@ -3,6 +3,7 @@ import mods from '$lib/data.json';
 import compat from '../../../../data/compat.json';
 import details from '$lib/server/details.json';
 import { SECTION_SINGULAR, sectionSingular, entryPath } from '$lib/categories.js';
+import { projectSuggestions } from '$lib/server/project-suggestions.js';
 import { launcherCompatMeta } from '$lib/firmware.js';
 
 const COMPAT_LAUNCHER_META = launcherCompatMeta(compat);
@@ -79,7 +80,8 @@ export function load({ params }) {
 				imported_compat_row: compat[entry.id]?.entries?.[mod.id]
 			} : {})
 		}));
-		return { mod, mods: related, compatMeta: COMPAT_LAUNCHER_META, redirectTo: null, canonicalPath };
+		const suggestions = projectSuggestions(summary, mods, relatedIds);
+		return { mod, mods: related, suggestions, compatMeta: COMPAT_LAUNCHER_META, redirectTo: null, canonicalPath };
 	}
 	if (params.section === 'mod' && canonicalSection !== 'mod') {
 		return { id: params.id, redirectTo: canonicalPath };

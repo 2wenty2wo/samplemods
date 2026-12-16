@@ -27,6 +27,7 @@
 	import PluginControls from '$lib/components/PluginControls.svelte';
 	import ReleasesList from '$lib/components/ReleasesList.svelte';
 	import Comments from '$lib/components/Comments.svelte';
+	import ProjectSuggestions from '$lib/components/ProjectSuggestions.svelte';
 	import EntryLightbox from '$lib/components/EntryLightbox.svelte';
 	import { formatCatalogDate } from '$lib/format-date.js';
 
@@ -340,6 +341,7 @@
 				repo={mod.repo && mod.status !== 'removed' ? mod.repo : null}
 			/>
 		</div>
+		<ProjectSuggestions {mod} suggestions={data.suggestions} />
 	</article>
 
 	<EntryLightbox

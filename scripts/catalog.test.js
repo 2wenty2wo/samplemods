@@ -570,6 +570,7 @@ try {
 		.replace("'../../../../data/compat.json'", "'../data/compat.json' with { type: 'json' }")
 		.replace("'$lib/server/details.json'", "'../src/lib/server/details.json' with { type: 'json' }")
 		.replace("'$lib/categories.js'", "'../src/lib/categories.js'")
+		.replace("'$lib/server/project-suggestions.js'", `'${pathToFileURL(path.join(root, 'src/lib/server/project-suggestions.js')).href}'`)
 		.replace("'$lib/firmware.js'", "'../src/lib/firmware.js'");
 	fs.writeFileSync(path.join(fixture, 'scripts/detail-route.js'), route);
 	const { load, entries: detailEntries } = await import(pathToFileURL(path.join(fixture, 'scripts/detail-route.js')).href);
@@ -600,6 +601,9 @@ try {
 	assert.equal(externalPage.mod.contributors, null);
 	assert.equal(details.external.readme_html, externalPage.mod.readme_html);
 	const playerPage = load({ params: { section: 'app', id: 'player' } });
+	assert.ok(playerPage.suggestions?.maker.some(card => card.id === 'fork'), 'the detail page includes other projects by this maker');
+	assert.ok(!playerPage.suggestions.maker.some(card => card.id === 'host'), 'a dependency is not repeated in discovery');
+	assert.ok(playerPage.mods.every(entry => entry.id !== 'fork'), 'suggestions are not dependencies');
 	assert.deepEqual(playerPage.mod.videos, details.player.videos, 'detail page receives the normalised videos');
 	assert.deepEqual(externalPage.mod.releases, details.external.releases);
 	write('watch.json', JSON.stringify({

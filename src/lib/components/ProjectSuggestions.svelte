@@ -1,0 +1,116 @@
+<script>
+	import { base } from '$app/paths';
+	import { entryPath, sectionGlow, sectionLabel, sectionSingular } from '$lib/categories.js';
+	import { makerPath } from '$lib/makers.js';
+	import { assetUrl } from '$lib/media.js';
+
+	let { mod, suggestions } = $props();
+	const section = $derived(mod.section === 'dev' ? 'developer projects' : sectionLabel(mod.section));
+	function featureLabel(tag) {
+		if (tag === 'multi-fx') return 'multi-FX';
+		return ['eq', 'nam', 'midi', 'fm', 'sdk', 'ui', 'xpj'].includes(tag) ? tag.toUpperCase() : tag;
+	}
+	const feature = $derived(suggestions.similar[0]?.feature);
+	const sharedEffect = $derived(mod.section === 'knob-fx' && feature && suggestions.similar.every(item => item.feature === feature));
+</script>
+
+{#snippet row(kind, cards, title, href, link)}
+	<section class="suggestion-row">
+		<div class="row-head">
+			<h2>{title}</h2>
+			<a href="{base}{href}">{link} <span aria-hidden="true">→</span></a>
+		</div>
+		<div class="projects">
+			{#each cards as card (card.id)}
+				<a class="pad-card" data-suggestion={kind} href="{base}{entryPath(card)}" style="--pad-glow: {sectionGlow(card.section)}">
+					<span class="bezel-screen" aria-hidden="true">
+						{#if card.image}
+							<img class="screen-img" src={assetUrl(card.image)} loading="lazy" alt="" />
+						{:else}
+							{sectionLabel(card.section)}
+						{/if}
+					</span>
+					<strong>{card.name}</strong>
+					<span class="credit">
+						{#if kind === 'maker'}
+							{sectionLabel(card.section)}{card.feature ? ` · ${featureLabel(card.feature)}` : ''}
+						{:else}
+							by {card.author}
+						{/if}
+					</span>
+				</a>
+			{/each}
+		</div>
+	</section>
+{/snippet}
+
+{#if suggestions.maker.length || suggestions.similar.length}
+	<div class="wrap suggestions">
+		{#if suggestions.maker.length}
+			{@render row('maker', suggestions.maker, `More by ${mod.author}`, makerPath(mod.author), 'All projects')}
+		{/if}
+		{#if suggestions.similar.length}
+			{@render row('similar', suggestions.similar, sharedEffect ? `More ${featureLabel(feature)}${feature === 'multi-fx' ? '' : ' effects'}` : `Similar ${section}`, `/?section=${sectionSingular(mod.section)}`, `All ${section}`)}
+		{/if}
+	</div>
+{/if}
+
+<style>
+	.suggestion-row + .suggestion-row {
+		margin-top: 1.8rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--mpc-divider-strong);
+	}
+	.row-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0 0.75rem;
+		margin-bottom: 0.5rem;
+	}
+	h2 {
+		margin: 0;
+		font-size: clamp(1rem, 2vw, 1.25rem);
+		letter-spacing: -0.025em;
+		overflow-wrap: anywhere;
+	}
+	.row-head a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 44px;
+		color: var(--mpc-silkscreen-muted);
+		font-weight: 700;
+		font-size: 0.875rem;
+		text-decoration: none;
+	}
+	.row-head a:hover, .row-head a:focus-visible { text-decoration: underline; }
+	.projects {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	.pad-card {
+		justify-content: flex-start;
+		gap: 0.25rem;
+		padding: 0.7rem 0.7rem 0.85rem;
+		overflow-wrap: anywhere;
+	}
+	.bezel-screen {
+		aspect-ratio: 16 / 9;
+		margin-bottom: 0.4rem;
+		color: var(--mpc-screen-text);
+		font-family: var(--font-mono);
+	}
+	.screen-img { min-height: 0; }
+	strong { font-size: 1.0625rem; line-height: 1.25; }
+	.credit { color: var(--mpc-pad-author); font-size: 0.875rem; }
+	@media (max-width: 850px) {
+		.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem 0.625rem; }
+		.pad-card { padding: 0.45rem 0.45rem 0.625rem; }
+		.bezel-screen { aspect-ratio: 4 / 3; margin-bottom: 0.25rem; }
+		strong { font-size: 0.875rem; }
+		.credit, .row-head a { font-size: 0.8125rem; }
+	}
+</style>
