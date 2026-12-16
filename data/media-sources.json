@@ -2049,6 +2049,20 @@
       "note": "Development render from the project repo (not a hardware photo)"
     }
   ],
+  "ringlet": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/krisajenkins/mpc-sample/releases/tag/v0.1.1",
+      "repo": "krisajenkins/mpc-sample",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.1"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/krisajenkins/mpc-sample/releases/tag/v0.1.1",
+      "repo": "krisajenkins/mpc-sample",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.1"
+    }
+  ],
   "rockz": [
     {
       "file": "screenshots/01-knob-fx.webp",
