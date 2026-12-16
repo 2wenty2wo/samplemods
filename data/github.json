@@ -52,9 +52,9 @@
     "database_id": 1486300159,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-12-14T11:39:20Z",
+    "pushed_at": "2026-12-16T20:59:00Z",
     "last_commit_at": "2026-12-14T11:37:55Z",
-    "contributors": 4,
+    "contributors": 3,
     "open_issues": 1,
     "license": null,
     "description": "SamplOS releases, illustrated manual, and Plugin SDK for the Akai MPC Sample",
@@ -5741,7 +5741,7 @@
     "database_id": 1479985597,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-12T12:03:18Z",
+    "pushed_at": "2026-12-16T12:17:35Z",
     "last_commit_at": "2026-12-12T12:03:16Z",
     "contributors": 2,
     "open_issues": 0,
@@ -5754,6 +5754,15 @@
       "published_at": "2026-12-09T17:00:17Z"
     },
     "releases": [
+      {
+        "tag": "atg-sp1-2026",
+        "name": "SP1: Selective Hearing by ATG (128 free loops)",
+        "prerelease": false,
+        "published_at": "2026-12-16T12:17:35Z",
+        "html_url": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/atg-sp1-2026",
+        "body": "**SP1: Selective Hearing** by ATG (@ATG4EVA), Hill House Records. 128 royalty-free loops and phrases, played live on the MPC Live and captured on the MPC Sample.\n\n- 128 stereo WAV, 44.1 kHz, 24-bit, numbered ATG_SP1_001 to 128\n- Key and scale tags saved in each file for the MPC\n- Royalty-free: use them any way you want; credit is welcome but not required\n\n**Install:** unzip, copy the `ATG SP1` folder to your SD card or USB drive, then browse to it on the MPC.\n\nListen first: https://hsdsb.app/sounds/atg-sp1/\n\nSHA-256: `999862165cd166ff8ad9a4c46fe60ec45f0fbcba4bc96f525af3211b2ceec64e`\n\n\n**Optional: ATG's MPC project** (`ATG-SP1-2026-MPC-Project.zip`, 663 MB): the same 128 loops already on pads A-H, as ATG saved it on his MPC Sample. Load `ATG_SAMPLE_PACK.xpj`; the README maps the project's sample names to the pack numbers.\nSHA-256: `8d7cdf54f8146e670b647a41d09a3d966ff80dd07d175a85c91ad0f459664117`\n\nSP1: Selective Hearing by ATG. Hill House Records. Shared with DSB by Henry Skillz.\n",
+        "truncated": false
+      },
       {
         "tag": "hs-para-eq-vst-v1.0.0",
         "name": "HS Para EQ 1.0.0",
@@ -5771,15 +5780,6 @@
         "html_url": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-drive-sat-vst-v1.0.0",
         "body": "![HS Drive Sat](https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/2029c99e2d8bee6d44e68d923ab7dc3a49e7c519/docs/sample-pages/hs-drive-sat.png)\n\nHS Drive Sat 1.0.0 for the Akai MPC Sample on firmware 1.4 (plugins are a 1.4 feature): saturation with drive and shape controls. Free to use, including for commercial music. Binary release: the source is not published and not included; see LICENSE.txt in the zip. Install with SampQOL OS 0.5.2 or newer: turn on Dev Enhancements (Beta) and Custom Plug-In Support (SHIFT + PAD 8), then copy the zip's `portable/Henry Skillz - VST - HS-Drive Sat` folder into `VST2 Plugins` at the top of the SD card. Use the aarch64 zip on the Sample. What it shows on screen depends on what the unit is running. Back up your device before installing.\n\n",
         "truncated": false
-      },
-      {
-        "tag": "hs-crush-vst-v1.0.0",
-        "name": "HS Crush 1.0.0",
-        "prerelease": false,
-        "published_at": "2026-12-09T17:46:54Z",
-        "html_url": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-crush-vst-v1.0.0",
-        "body": "![HS Crush](https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/2029c99e2d8bee6d44e68d923ab7dc3a49e7c519/docs/sample-pages/hs-crush.png)\n\nHS Crush 1.0.0 for the Akai MPC Sample on firmware 1.4 (plugins are a 1.4 feature): character compressor with eight curves, Opto mode, detector filters, harmonic distortion and the HS key bus. Free to use, including for commercial music. Binary release: the source is not published and not included; see LICENSE.txt in the zip. Install with SampQOL OS 0.5.2 or newer: turn on Dev Enhancements (Beta) and Custom Plug-In Support (SHIFT + PAD 8), then copy the zip's `portable/Henry Skillz - VST - HS-Crush` folder into `VST2 Plugins` at the top of the SD card. Use the aarch64 zip on the Sample. What it shows on screen depends on what the unit is running. Back up your device before installing.\n\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -5789,19 +5789,28 @@
     "database_id": 1457053337,
     "stars": 30,
     "forks": 6,
-    "pushed_at": "2026-12-16T00:03:58Z",
-    "last_commit_at": "2026-12-16T00:03:57Z",
+    "pushed_at": "2026-12-16T20:43:32Z",
+    "last_commit_at": "2026-12-16T20:43:29Z",
     "contributors": 3,
-    "open_issues": 33,
+    "open_issues": 36,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.2K",
-      "published_at": "2026-12-16T00:04:09Z"
+      "tag": "v2.2L",
+      "published_at": "2026-12-16T20:43:58Z"
     },
     "releases": [
+      {
+        "tag": "v2.2L",
+        "name": "MPC 600 S v2.2L",
+        "prerelease": false,
+        "published_at": "2026-12-16T20:43:58Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2L",
+        "body": "**Note On: the newest pad ends the note.**\n\n- With Note On and 16 Levels on Velocity, all the pads play the same note. Now only the pad you pressed last ends it; letting go of an older pad does nothing. Before, it cut the newer note off. This makes overlapping playing smooth.\n- The same goes for pads on a MIDI track and for velocity levels played from a MIDI keyboard.\n- Lifting the sustain pedal no longer cuts a note you have played again and are still holding.\n- Recorded notes follow what you heard: the older note lasts until the newer one starts, and the newer one until you let it go.\n- 16 Levels on Tune is unchanged: each pad ends its own note, so chords work.\n\nUpdate: replace the `autorun` folder on the card. Nothing else changes.\n",
+        "truncated": false
+      },
       {
         "tag": "v2.2K",
         "name": "MPC 600 S v2.2K",
@@ -5818,15 +5827,6 @@
         "published_at": "2026-12-14T02:52:57Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2J",
         "body": "**WAV export plays like the unit, and all eight Insert FX rows load back.**\n\n- Exported WAVs no longer leave tiny gaps between back-to-back zones. The export now renders in the same small blocks as live playback, so zones end exactly where they do live.\n- A project with all eight Insert FX rows full (for example ASR-10 effects plus KLON, VINYL SIM and 3-BAND EQ) loads back with all eight. Before this fix, the rows after the first few came back blank. Projects saved on earlier versions kept every row in the file, so loading them on 2.2J brings the missing effects back.\n\nUpdate: replace the `autorun` folder on the card. Nothing else changes.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v2.2I",
-        "name": "LA Version 2.2I",
-        "prerelease": false,
-        "published_at": "2026-12-13T23:26:58Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2I",
-        "body": "**16 Levels now works on EXT MIDI out.**\n\n- On a MIDI track, 16 Levels Velocity sends the sound's note at 16 velocities (pad 1 softest, pad 16 hardest).\n- 16 Levels Tune sends that note moved a semitone a pad from the root, so the pads play it chromatically on your external gear.\n- Works live, recorded, with Note Repeat and Erase.\n- With Local Mode off, or a drum track sending MIDI, Tune now moves the pad's own note (it used to send a fixed note 60).\n\nFirmware 1.3 is fine; nothing to change there.\n",
         "truncated": false
       }
     ],
@@ -5969,8 +5969,8 @@
     "database_id": 1456339402,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-16T02:19:51Z",
-    "last_commit_at": "2026-12-16T02:19:50Z",
+    "pushed_at": "2026-12-16T17:14:25Z",
+    "last_commit_at": "2026-12-16T17:14:24Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -6017,8 +6017,8 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-16T02:31:07Z",
-    "last_commit_at": "2026-12-16T02:31:06Z",
+    "pushed_at": "2026-12-16T17:28:01Z",
+    "last_commit_at": "2026-12-16T17:28:00Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -6054,7 +6054,7 @@
   "Phenix2417/mpc-sample-emulator": {
     "full_name": "Phenix2417/mpc-sample-emulator",
     "database_id": 1464821859,
-    "stars": 6,
+    "stars": 7,
     "forks": 0,
     "pushed_at": "2026-11-21T23:11:19Z",
     "last_commit_at": "2026-11-21T23:11:17Z",
@@ -8875,7 +8875,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 292,
+    "stars": 294,
     "forks": 77,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -9706,7 +9706,7 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 313,
+    "stars": 315,
     "forks": 36,
     "pushed_at": "2026-12-16T02:02:42Z",
     "last_commit_at": "2026-12-16T02:02:41Z",
@@ -9952,12 +9952,12 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 110,
+    "stars": 113,
     "forks": 20,
     "pushed_at": "2026-12-15T14:55:10Z",
     "last_commit_at": "2026-12-15T12:59:50Z",
     "contributors": 7,
-    "open_issues": 15,
+    "open_issues": 18,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -10608,10 +10608,10 @@
     "database_id": 1383422545,
     "stars": 245,
     "forks": 150,
-    "pushed_at": "2026-12-16T06:00:00Z",
-    "last_commit_at": "2026-12-16T06:00:00Z",
-    "contributors": 127,
-    "open_issues": 23,
+    "pushed_at": "2026-12-16T13:05:42Z",
+    "last_commit_at": "2026-12-16T13:00:10Z",
+    "contributors": 129,
+    "open_issues": 26,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -10656,8 +10656,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-16T06:37:07Z",
-    "last_commit_at": "2026-12-16T06:37:04Z",
+    "pushed_at": "2026-12-16T17:26:10Z",
+    "last_commit_at": "2026-12-16T17:26:07Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -10766,7 +10766,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 47,
+    "stars": 48,
     "forks": 3,
     "pushed_at": "2026-12-13T23:33:00Z",
     "last_commit_at": "2026-12-10T23:42:18Z",
@@ -10911,8 +10911,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-16T05:55:01Z",
-    "last_commit_at": "2026-12-16T05:55:00Z",
+    "pushed_at": "2026-12-16T20:11:44Z",
+    "last_commit_at": "2026-12-16T20:11:42Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -11021,7 +11021,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 160,
+    "stars": 161,
     "forks": 11,
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
