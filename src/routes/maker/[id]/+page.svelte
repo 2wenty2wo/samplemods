@@ -121,8 +121,8 @@
 <div class="wrap maker-content">
 	<section aria-labelledby="projects-heading">
 		<div class="projects-bar">
-			<h2 id="projects-heading" class="silk-heading projects-heading">
-				Projects <span class="projects-sub">· {projectsSubtitle}</span>
+			<h2 id="projects-heading" class="silk-heading hw-band-title">
+				<span>Projects <span class="projects-sub">· {projectsSubtitle}</span></span>
 			</h2>
 			{#if maker.sections.length > 1}
 				<SectionFilterButtons
@@ -161,7 +161,7 @@
 	{#if maker.releases.length}
 		<section class="activity-panel mpc-panel" aria-labelledby="activity-heading">
 			<div class="activity-head">
-				<h2 id="activity-heading" class="silk-heading activity-title">Release activity</h2>
+				<h2 id="activity-heading" class="silk-heading hw-band-title">Release activity</h2>
 				<span class="activity-count"
 					>{maker.release_count} recorded {maker.release_count === 1 ? 'release' : 'releases'}</span
 				>
@@ -273,12 +273,6 @@
 		margin-bottom: 0.95rem;
 	}
 
-	.projects-heading {
-		margin: 0;
-		font-size: 0.82rem;
-		letter-spacing: 0.09em;
-	}
-
 	.sort-field {
 		display: flex;
 		align-items: center;
@@ -329,12 +323,6 @@
 		gap: 0.4rem 1rem;
 		padding-bottom: 0.5rem;
 		border-bottom: 1px solid rgb(27 28 32 / 0.14);
-	}
-
-	.activity-title {
-		margin: 0;
-		font-size: 0.8rem;
-		letter-spacing: 0.09em;
 	}
 
 	.activity-count {

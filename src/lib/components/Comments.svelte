@@ -93,6 +93,8 @@
 
 	.giscus-mount :global(.giscus),
 	.giscus-mount :global(.giscus-frame) {
+		/* Override Giscus's device preference so the frame follows the site switch. */
+		color-scheme: inherit;
 		width: 100%;
 		max-width: 100%;
 	}

@@ -705,10 +705,18 @@ input[type='search']::-webkit-search-cancel-button {
 	border-top: 1px solid #1e232f;
 }
 
+/* All indicator lights use the footer square, even when a label wraps. */
+.footer-sections-label::before,
+.hw-band-title::before,
+.fw-chip::before,
 .splash-bar {
-	width: 28px;
-	height: 4px;
+	width: 8px;
+	height: 8px;
 	border-radius: 2px;
+	flex-shrink: 0;
+}
+
+.splash-bar {
 	background: var(--pad-glow, var(--mpc-screen-yellow));
 	box-shadow: 0 0 6px var(--pad-glow, var(--mpc-screen-yellow));
 }
@@ -1015,12 +1023,8 @@ input[type='search']::-webkit-search-cancel-button {
 
 .fw-chip::before {
 	content: '';
-	width: 5px;
-	height: 5px;
-	border-radius: 50%;
 	background: currentColor;
 	box-shadow: 0 0 5px currentColor;
-	flex-shrink: 0;
 }
 
 .fw-chip.fw-1-4 {
@@ -1258,9 +1262,6 @@ input[type='search']::-webkit-search-cancel-button {
 
 .hw-band-title::before {
 	content: '';
-	width: 10px;
-	height: 4px;
-	border-radius: 2px;
 	background: var(--band-led, var(--mpc-btn-blue-light));
 	box-shadow: 0 0 6px color-mix(in srgb, var(--band-led, var(--mpc-btn-blue-light)) 55%, transparent);
 }
@@ -1412,9 +1413,6 @@ a.hw-band-chip:hover {
 
 .footer-sections-label::before {
 	content: '';
-	width: 8px;
-	height: 8px;
-	border-radius: 2px;
 	background: var(--mpc-btn-orange);
 	box-shadow: inset 0 -2px #0002, 0 0 0 1px #0003;
 }

@@ -102,6 +102,16 @@ if (requireBuild || hasFreshBuild) {
 	assert.ok(fs.existsSync(homeHtml), 'build/index.html missing — run npm run build first');
 	const home = fs.readFileSync(homeHtml, 'utf8');
 	const privacy = fs.readFileSync(path.join(root, 'build', 'privacy', 'index.html'), 'utf8');
+	// Standalone browsing sections use the shared light; date groups do not.
+	for (const author of new Set(mods.map(entry => entry.author))) {
+		const html = fs.readFileSync(path.join(root, 'build', makerPath(author), 'index.html'), 'utf8');
+		assert.match(html, /<h2 id="projects-heading"[^>]*\bhw-band-title\b/, author);
+		if (html.includes('id="maker-releases"')) {
+			assert.match(html, /<h2 id="activity-heading"[^>]*\bhw-band-title\b/, author);
+		}
+	}
+	const releases = fs.readFileSync(path.join(root, 'build/releases/index.html'), 'utf8');
+	assert.doesNotMatch(releases, /<h2(?=[^>]*\bday-heading\b)[^>]*\bhw-band-title\b/);
 	const system = '(prefers-color-scheme: dark)';
 	const template = fs.readFileSync(path.join(root, 'src', 'app.html'), 'utf8');
 	const startup = template.match(/<link id="dark-theme"[^>]*>\s*<script>(.*?)<\/script>/s)[1];

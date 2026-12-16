@@ -32,6 +32,9 @@ if (GISCUS.theme.endsWith('/giscus-theme.css')) {
 	const theme = fs.readFileSync(path.join(root, 'static', 'giscus-theme.css'), 'utf8');
 	const [light, dark] = theme.split('@media (prefers-color-scheme: dark) {');
 	assert.ok(dark, 'custom comments theme supports dark mode');
+	const comments = fs.readFileSync(path.join(root, 'src/lib/components/Comments.svelte'), 'utf8');
+	assert.match(comments, /\.giscus-mount :global\(\.giscus-frame\)\s*\{[^}]*color-scheme:\s*inherit;/,
+		'the embedded theme must follow the site switch, not just the device');
 	// Code highlighting uses the chassis neutrals and the two MPC accents.
 	const palette = new Set(['#121317', '#191b20', '#eceae5', '#a8adb8', '#ff8a1e', '#008cc1']);
 	const syntaxTokens = css => [...css.matchAll(/--color-prettylights-syntax-([\w-]+):\s*([^;]+);/g)];
