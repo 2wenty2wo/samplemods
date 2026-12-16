@@ -11,6 +11,15 @@ assert.equal(releaseHistoryTitle('MPC Simple', { tag: '1.0 Beta 14' }), 'MPC Sim
 assert.equal(releaseHistoryTitle('Example', { name: 'example-v2.tar.gz', tag: 'v2' }), 'Example v2');
 assert.equal(releaseHistoryTitle('Melodee', { name: 'Melodee 0.11.0', tag: 'v0.11.0' }), 'Melodee 0.11.0');
 
+// Download labels include third-party hostnames on both the feed and project pages.
+const styles = fs.readFileSync(new URL('../src/app.css', import.meta.url), 'utf8');
+assert.match(styles, /\.release-ext-link\s*\{[^}]*overflow-wrap:\s*anywhere/, 'long hostnames can break');
+for (const component of ['ReleaseRow', 'ReleasesList']) {
+	const source = fs.readFileSync(new URL(`../src/lib/components/${component}.svelte`, import.meta.url), 'utf8');
+	assert.match(source, /class="release-ext-link"/, component);
+	assert.doesNotMatch(source, /\.release-ext-link\s*\{[^}]*white-space:\s*nowrap/, component);
+}
+
 const entries = [
 	{ id: 'one', repo: 'Maker/Shared', release_prefix: 'v' },
 	{ id: 'two', repo: 'Maker/Shared', release_prefix: 'card-' },
