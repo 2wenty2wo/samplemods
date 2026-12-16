@@ -70,11 +70,7 @@ Colours below are sampled directly from high-resolution studio product photograp
 3. **Mod Catalog Grid & Cards = 16 RGB Velocity Pads in Slate-Navy Well**
    - Wrap the card grid in a recessed dark slate-navy well (`--mpc-pad-well: #2B2E38`, `padding: 1.25rem`, `border-radius: 8px`) or place cards directly on the chassis with a dark rubber bezel border.
    - Each **Mod Card** acts as a thick tactile rubber pad: rounded square (`border-radius: 6px`), subtle top highlight bevel, `3px` bottom physical depth edge, and numbered pad silkscreen (`01 FULL LEVEL`, `02 HALF SEQ`) along the bottom rim.
-   - **Hover / Focus "Lit" State**: Translates `1px` down and illuminates its bottom/outer edge with an RGB underglow (`box-shadow`) colour-coded by mod category:
-     - *Audio / Synth*: Lime-Green (`--mpc-pad-led-green: #2EE65A`)
-     - *UI / Workflow*: Pad-Play Cyan (`--mpc-pad-led-cyan: #72B8DD`)
-     - *FX / Processing*: Mode Amber-Orange (`--mpc-pad-led-orange: #FF9E2C`)
-     - *System / Firmware*: Record Crimson (`#FF3877`)
+   - **Project card border and glow**: On hover, keyboard focus and active press, `.pad-card` may use the displayed project's section colour for its border and glow. This accent exception applies site-wide in both light and dark themes, including the homepage catalog and project suggestions. Set `--pad-glow` with `sectionGlow()` from `src/lib/categories.js` using the card's own section, not the surrounding page's section.
 4. **Category Filter = Hardware Mode & Pad Play Button Rows**
    - Pill-rectangular tactile plastic buttons (`border-radius: 4px`) with dark recessed sockets (`2px` solid `#1E1F23`).
    - Inactive buttons use matte charcoal (`#595C66`) with white uppercase text; active filter buttons light up in backlit **Mode Orange (`#FF9E2C`)** or **Pad Play Blue (`#72B8DD`)** with dark `#141518` text.
@@ -92,7 +88,7 @@ The header button cycles through Auto → Light → Dark → Auto. Its Phosphor 
 
 ### Dark Mode Design Rules
 
-- **Accents**: strictly black, white, MPC orange (`#FF8A1E`) and MPC blue (`#008CC1`). The pad-sweep exception (pink `#FF4D7D`, amber `#F8B800`, cyan `#38B6E8` in `LogoMark.svelte` and `src/lib/mascots/`) stays unchanged.
+- **Accents**: Use black, white, MPC orange (`#FF8A1E`) and MPC blue (`#008CC1`). The two exceptions are the project card border and glow described in section 2 and the logo and mascot pad sweep (pink `#FF4D7D`, amber `#F8B800`, cyan `#38B6E8` in `LogoMark.svelte` and `src/lib/mascots/`).
 - **Hardware Surfaces**: dark matte chassis (`#121317`) with raised panels (`#191B20`), recessed seams (`#2B2E38`), unchanged glossy bezels (`#0C0C0C`) and OLED screens (`#08090C`), and dark moulded rubber entry pad cards (`#232730` → `#1B1E25`) with subtle border (`#323644`) and top bevel highlight.
 - **Token Separation**:
   - `--mpc-btn-lit-ink` (`#141518`) stays dark in both modes for backlit orange/green/amber buttons; `--mpc-pad-text` flips to `#F0EEE9` for dark pad cards and chassis titles.
