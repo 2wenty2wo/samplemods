@@ -77,8 +77,10 @@ Colours below are sampled directly from high-resolution studio product photograp
 5. **Sort & Search = Screen Parameter Controls & K1–K3 Macro Knobs**
    - Search input styled as an inset OLED parameter field (`background: #08090C`, `color: #E8C811`, monospace font, cyan focus border).
    - Sort dropdowns styled after the **K1 / K2 / K3** rotary encoder collars with a circular dial indicator icon and silkscreened sub-label underneath.
-6. **Badges & Tags = Silkscreened Sub-Labels & Record LED Strips**
-   - Compact uppercase rectangular stamps (`font-size: 0.75rem`, `letter-spacing: 0.06em`) with a horizontal colour bar underneath (mirroring the `SAMPLE RECORD` / `PLAY` LED indicator strip buttons on the bottom-right of the unit).
+6. **Badges, tags and indicator lights**
+   - Use compact uppercase labels for badges and tags. Small lights on headings, footer navigation, firmware badges and fallback artwork share the footer’s `8px` square with a `2px` corner radius in `src/app.css`. Keep their existing colours and glows.
+   - Mark standalone sections for browsing or community participation with `silk-heading hw-band-title`: the homepage lists, maker Projects and Release activity, project suggestions, Contributors and Comments. The footer marks Explore and Browse sections with the same square.
+   - Leave page and card titles, project details, charts, article headings and individual release dates plain. Choose by purpose, not heading level: a maker’s Release activity introduces a list to browse; a date just groups items in that list.
 
 ---
 
@@ -93,7 +95,7 @@ The header button cycles through Auto → Light → Dark → Auto. Its Phosphor 
 - **Token Separation**:
   - `--mpc-btn-lit-ink` (`#141518`) stays dark in both modes for backlit orange/green/amber buttons; `--mpc-pad-text` flips to `#F0EEE9` for dark pad cards and chassis titles.
   - `--mpc-btn-socket` (`#090A0D` in dark) and `--mpc-controls-head-bg` (`#0C0C0C`) stay dark while `--mpc-silkscreen` flips to `#ECEAE5` for text.
-- **Giscus Comments**: `static/giscus-theme.css` mirrors the same dark tokens under `@media (prefers-color-scheme: dark)`.
+- **Giscus Comments**: The frame inherits the site’s `color-scheme` so `static/giscus-theme.css` follows Auto, Light and Dark without reloading comments.
 
 ### Dark Mode Tokens (`src/app.css` and `static/dark.css`)
 

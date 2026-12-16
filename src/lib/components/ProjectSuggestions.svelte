@@ -17,7 +17,7 @@
 {#snippet row(kind, cards, title, href, link)}
 	<section class="suggestion-row">
 		<div class="row-head">
-			<h2>{title}</h2>
+			<h2 class="silk-heading hw-band-title">{title}</h2>
 			<a href="{base}{href}">{link} <span aria-hidden="true">→</span></a>
 		</div>
 		<div class="projects">
@@ -70,9 +70,6 @@
 		margin-bottom: 0.5rem;
 	}
 	h2 {
-		margin: 0;
-		font-size: clamp(1rem, 2vw, 1.25rem);
-		letter-spacing: -0.025em;
 		overflow-wrap: anywhere;
 	}
 	.row-head a {

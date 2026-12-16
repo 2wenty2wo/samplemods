@@ -56,6 +56,8 @@ if (process.argv.includes('--require-build')) {
 		const { maker, similar } = projectSuggestions(row, rows, related);
 		const html = fs.readFileSync(`build${entryPath(row)}index.html`, 'utf8');
 		assert.doesNotMatch(html, /<h2[^>]*>More (?:multi-fx|eq|nam) effects<\/h2>/, row.id);
+		const headings = [...html.matchAll(/<div class="row-head\b[^>]*>\s*<h2[^>]*\bhw-band-title\b[^>]*>/g)];
+		assert.equal(headings.length, Number(maker.length > 0) + Number(similar.length > 0), `${row.id}: heading for each suggestion row`);
 		const links = [...html.matchAll(/data-suggestion="(maker|similar)"[^>]*href="([^"]+)"/g)];
 		assert.deepEqual(links.map(match => match[1]), [...maker.map(() => 'maker'), ...similar.map(() => 'similar')], row.id);
 		for (const [index, card] of [...maker, ...similar].entries()) {
