@@ -101,7 +101,9 @@ Tests use fixtures and invariants. Never assert live catalog facts like entry co
 
 - Use plain language. Omit jargon, evidence tiers and launcher names from labels. Label a maker’s work “Projects”.
 - Never name a maintainer in site copy. Say "a maintainer".
-- Keep the palette in `docs/theme-spec.md`. Accents are only black, white, MPC orange `#ff8a1e` and MPC blue `#008cc1`. One approved exception: the pad sweep on the logo and mascots (pink `#ff4d7d`, amber `#f8b800`, cyan `#38b6e8`, set in `LogoMark.svelte` and `src/lib/mascots/`). Mock up any colour change before building it.
+- Follow `docs/theme-spec.md`. Use black, white, MPC orange `#ff8a1e` and MPC blue `#008cc1` for accents. Mock up any colour change before building it. Two exceptions are approved:
+  - The logo and mascot pad sweep uses pink `#ff4d7d`, amber `#f8b800` and cyan `#38b6e8` in `LogoMark.svelte` and `src/lib/mascots/`.
+  - Project cards may use their own section colour for the border and glow on hover, keyboard focus and active press. Use `sectionGlow()` to set `--pad-glow` wherever `.pad-card` is used, including the homepage catalog and project suggestions.
 - Icons are Phosphor **Fill** SVGs copied into small Svelte components. No icon package.
 - For UI changes, show desktop and 390px previews before merging. "Make X follow Y's styling" means restyle X and keep X's layout.
 - Bug reports about a mod belong in that mod's own repo. Reply with a link to its issues page.

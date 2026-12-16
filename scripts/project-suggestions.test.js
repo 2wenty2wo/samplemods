@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { entryPath } from '../src/lib/categories.js';
+import { projectSuggestions } from '../src/lib/server/project-suggestions.js';
+
+const current = { id: 'echo', name: 'Echo', author: 'Studio', section: 'knob-fx', tags: ['effect', 'delay'] };
+const make = (id, extra = {}) => ({ ...current, id, name: id, ...extra });
+const ids = (cards) => cards.map(card => card.id);
+const other = make('guide', { section: 'guides', tags: undefined });
+const one = projectSuggestions(current, [current, other, make('old', { status: 'removed' })]);
+assert.deepEqual(ids(one.maker), ['guide'], 'other projects by the same maker across sections');
+assert.deepEqual(one.similar, []);
+
+const rival = (id, extra = {}) => make(id, { author: 'Neighbour', ...extra });
+const catalog = [current, other, make('sibling'), rival('pack', { tags: ['delay', 'pitch', 'glitch'] }),
+	rival('solo', { tags: ['Delay'], website: 'https://example.org/', thumbs: ['a.webp', 'b.webp'] }),
+	rival('wrong', { section: 'apps' }), rival('empty', { tags: undefined }), rival('off', { status: 'archived' }),
+	rival('dormant', { archived: true }), rival('idea', { status: 'concept' }), rival('delisted', { status: 'removed' })];
+const picks = projectSuggestions(current, catalog);
+assert.deepEqual(ids(picks.similar), ['solo', 'pack'], 'dedicated matches before bundles, not generic or inactive projects');
+assert.deepEqual(ids(picks.maker), ['sibling', 'guide']);
+assert.deepEqual(picks.similar[0], { id: 'solo', name: 'solo', section: 'knob-fx', author: 'Neighbour', image: 'a.webp', feature: 'delay' });
+assert.deepEqual(projectSuggestions({ ...current, status: 'removed' }, catalog), { maker: [], similar: [] });
+assert.deepEqual(projectSuggestions(current, catalog.toReversed()), picks, 'stable across input ordering');
+
+const related = new Set(['sibling', 'solo']);
+const separate = projectSuggestions(current, catalog, related);
+assert.deepEqual(ids(separate.maker), ['guide'], 'already linked dependencies stay out of discovery');
+assert.deepEqual(ids(separate.similar), ['pack'], 'skip linked alternatives before ranking');
+
+const mixed = [make('a'), make('b'), make('c'), make('d'), make('e', { tags: ['chorus'] }), make('f', { tags: ['tape'] })];
+assert.deepEqual(ids(projectSuggestions(current, mixed).maker), ['a', 'e', 'f', 'b'], 'vary features, then fill remaining slots');
+const alternatives = mixed.map(r => ({ ...r, author: 'Two', tags: ['delay'] }));
+alternatives.push(rival('z', { tags: ['delay', 'delay', 'pitch'] }));
+assert.deepEqual(ids(projectSuggestions(current, alternatives).similar), ['a', 'z', 'b', 'c'], 'show other makers before repeating one');
+
+const host = make('host', { section: 'plugins', hosts: ['one'], tags: ['synth', 'clap'] });
+const plugin = { ...host, id: 'other', author: 'Two', logo: 'logo.webp' };
+const plugins = projectSuggestions(host, [plugin, { ...plugin, id: 'unrelated', hosts: ['two'] }]);
+assert.deepEqual(ids(plugins.similar), ['other'], 'hosted alternatives must share a host');
+assert.equal(plugins.similar[0].image, 'logo.webp');
+const untitled = make('desktop', { section: 'tools', tags: [' desktop ', 'UTILITY', ''] });
+assert.deepEqual(projectSuggestions(untitled, [{ ...untitled, id: 'other', author: 'B' }]).similar, []);
+assert.deepEqual(projectSuggestions(other, [rival('no-tags', { section: 'guides', tags: undefined })]).similar, []);
+const tool = make('kits', { section: 'tools', tags: ['kits', 'converter'] });
+const tools = [rival('single', { section: 'tools', tags: ['kits'] }), rival('both', { section: 'tools', tags: ['converter', 'kits'] })];
+assert.deepEqual(ids(projectSuggestions(tool, tools).similar), ['both', 'single']);
+assert.equal(projectSuggestions(tool, tools).similar[0].image, null);
+console.log('Project suggestions passed: maker variety, feature ranking, host, visibility and compact cards.');
+
+if (process.argv.includes('--require-build')) {
+	const rows = JSON.parse(fs.readFileSync('src/lib/data.json', 'utf8'));
+	for (const row of rows) {
+		const related = new Set([row.requires, row.required_by, row.based_on, row.derived,
+			row.compatible, row.launchers, row.hosts, row.plugins].flat());
+		const { maker, similar } = projectSuggestions(row, rows, related);
+		const html = fs.readFileSync(`build${entryPath(row)}index.html`, 'utf8');
+		assert.doesNotMatch(html, /<h2[^>]*>More (?:multi-fx|eq|nam) effects<\/h2>/, row.id);
+		const links = [...html.matchAll(/data-suggestion="(maker|similar)"[^>]*href="([^"]+)"/g)];
+		assert.deepEqual(links.map(match => match[1]), [...maker.map(() => 'maker'), ...similar.map(() => 'similar')], row.id);
+		for (const [index, card] of [...maker, ...similar].entries()) {
+			assert.ok(links[index][2].endsWith(entryPath(card)), `${row.id} links to ${card.id}`);
+			assert.ok(fs.existsSync(`build${entryPath(card)}index.html`));
+		}
+	}
+}
