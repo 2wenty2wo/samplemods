@@ -8,7 +8,7 @@ hosts: [melodee-sample] # README: "An MPC Sample running **Melodee 0.13.2 or new
 install: sd-card
 runs_on: [device]
 audience: [musician]
-status: experimental # README: "**Program** mode works on stock Melodee." No explicit hardware test reported.
+status: removed # Repository and release pages unavailable. Previously experimental; no confirmed hardware test.
 price: free
 source: closed # The repository contains only a README. The release provides a compiled plug-in and demo program.
 tags: [clap, sequencer, generative, midi]
