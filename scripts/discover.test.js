@@ -11,6 +11,7 @@ import {
 	formatDiscoveryBody,
 	syncDiscoveryIssue,
 	discoveryQueue,
+	hasUntickedRows,
 	candidateFromSearchItem,
 	sinceDateDaysAgo,
 	FEED_URL_ENV,
@@ -178,6 +179,27 @@ const FEED_FIXTURE_URL = 'https://feed.example.com/data/items.json';
 	const hit = candidateFromSearchItem({ full_name: 'Maker/Example', description: 'Demo', created_at: '2026-10-01' }, 'created:>=2026-11-01');
 	const render = candidate => discoveryQueue([candidate], '', catalog, exclusions, 'fixture/catalog', get, async () => 'Waiting — no stable release');
 	assert.equal(await render(hit), await render({ ...hit, reason: 'search: created:>=2026-11-02', stars: 2 }), 'daily metadata drift is not a decision');
+}
+
+{
+	const item = '- [ ] [Maker/One](https://github.com/Maker/One): synth';
+	const other = '- [ ] [Maker/Two](https://github.com/Maker/Two): paper';
+	const skipped = '- [x] [Maker/Skip](https://github.com/Maker/Skip): decided';
+	const queue = (body, inspect) => discoveryQueue([], body, [], { starRepos: new Set() }, 'fixture/catalog', async () => [], inspect);
+	const seen = [];
+	const watch = async repo => {
+		seen.push(repo);
+		return repo === 'maker/one' ? 'Waiting — MPC Sample incompatibility stated' : 'Waiting — likely unrelated research';
+	};
+	const held = await queue([item, other, skipped].join('\n'), watch);
+	assert.match(held, /<details><summary>Monitoring \(2\)<\/summary>\n\n### Waiting [^]*Maker\/One[^]*<\/details>/);
+	assert.equal(hasUntickedRows(held), true);
+	assert.deepEqual(seen.sort(), ['maker/one', 'maker/two']);
+	assert.equal(await queue(held, watch), held);
+	const supported = await queue(held, async repo => repo === 'maker/one' ? 'Ready — verified ZIP' : watch(repo));
+	assert.match(supported, /### Ready — verified ZIP\n\n- .*Maker\/One[^]*Monitoring \(1\)/);
+	assert.deepEqual(parseTickedRepos(supported), new Set(['maker/skip']));
+	assert.ok(supported.includes(skipped));
 }
 
 const FEED_HOST = feedHostname(FEED_FIXTURE_URL);

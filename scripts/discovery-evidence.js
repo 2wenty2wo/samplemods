@@ -1,11 +1,36 @@
+export const INCOMPATIBLE = 'Waiting — MPC Sample incompatibility stated';
+export const RESEARCH = 'Waiting — likely unrelated research';
+
+function prose(text) {
+	return text.replace(/```[\s\S]*?(?:```|$)|<!--[\s\S]*?(?:-->|$)/g, '\n');
+}
+
+// A reason to keep watching, never a dismissal. Mixed statements need review.
+function exclusion(line) {
+	if (line.match(/\bmpc sample\b/gi).length !== 1) return false;
+	return /(?:^|[.;!] )(?:the )?(?:akai )?mpc sample (?:is (?:not supported|unsupported|incompatible)|does not load instruments)[.!]?$/i.test(line)
+		|| /(?:^|[.;!] )(?:it does not run on|incompatible with) (?:the )?(?:akai )?mpc sample[.!]?$/i.test(line)
+		|| /^mpc sample: (?:it loads, but )?(?:its |the )?small screen is not supported[.:!]/i.test(line);
+}
+
 export async function assess(repo, get, fetchImpl = globalThis.fetch) {
 	if (!/^[a-z0-9-]+\/[\w-][\w.-]*$/i.test(repo)) return 'Waiting — invalid repository';
 	const doc = await get(`repos/${repo}/readme`);
 	const release = await get(`repos/${repo}/releases/latest`);
-	if (release?.draft !== false || release.prerelease !== false) return 'Waiting — no stable release';
 	const readme = doc?.encoding === 'base64' && typeof doc.content === 'string'
 		? Buffer.from(doc.content, 'base64').toString('utf8') : '';
-	if (!sampleClaims([readme, release.body ?? ''], repo.split('/')[1]).length) return 'Waiting — MPC Sample support unclear';
+	const documents = [readme, release?.body ?? ''];
+	const text = documents.map(prose).join('\n').replaceAll('**', '');
+	const research = /\b(?:model predictive control|tube mpc|parametric qps?|massively parallel algorithms|federated learning|secure multi-party computation)\b/i;
+	if (research.test(text) && !/\b(?:akai|mpc[-_ ]sample|knob fx|midi|vst2?|music|audio|sampler)\b/i.test(text)) {
+		return RESEARCH;
+	}
+	const mentions = text.split(/\r?\n/)
+		.filter(line => /\bmpc sample\b/i.test(line) && !/^\s*>/.test(line))
+		.map(line => line.trim().replace(/^[-*] +/, ''));
+	if (mentions.length && mentions.every(exclusion)) return INCOMPATIBLE;
+	if (release?.draft !== false || release.prerelease !== false) return 'Waiting — no stable release';
+	if (!sampleClaims(documents, repo.split('/')[1]).length) return 'Waiting — MPC Sample support unclear';
 	const url = deviceZip(repo, release);
 	if (!url) return 'Waiting — no unambiguous MPC ZIP';
 	return await probe(url, fetchImpl)
@@ -55,8 +80,7 @@ export function sampleClaims(documents, project, extraClaim = () => false, vetoT
 	const claims = [];
 	for (const [index, text] of documents.entries()) {
 		let excluded = false;
-		const prose = text.replace(/```[\s\S]*?(?:```|$)|<!--[\s\S]*?(?:-->|$)/g, '\n');
-		for (const raw of prose.split('\n')) {
+		for (const raw of prose(text).split('\n')) {
 			const line = raw.replaceAll('**', '').trim().replace(/^(?:#{1,6}|[-*])\s+/, '');
 			const heading = /^#/.test(raw.trim());
 			if (heading) excluded = false;

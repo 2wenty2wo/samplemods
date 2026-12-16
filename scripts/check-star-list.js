@@ -619,7 +619,8 @@ export function formatIssueBody({ missing, extra }, listUrl, pulls = {}) {
 	const lines = [`Repositories in the [star list](${listUrl}) that need catalog entries:`, ''];
 	for (const repo of missing) {
 		const pull = pulls[repo.nameWithOwner.toLowerCase()];
-		lines.push(`- [ ] [${repo.nameWithOwner}](https://github.com/${repo.nameWithOwner}): ${markdownText(repo.description)} · ★${repo.stargazerCount}${pull ? ` · [Review PR](${pull})` : ''}`);
+		const note = repo.unavailable ? ' · Repository unavailable (404). Will recheck.' : '';
+		lines.push(`- [ ] [${repo.nameWithOwner}](https://github.com/${repo.nameWithOwner}): ${markdownText(repo.description)} · ★${repo.stargazerCount}${pull ? ` · [Review PR](${pull})` : ''}${note}`);
 	}
 	if (extra.length) {
 		lines.push('', '## In catalog but not in star list', '', 'For information only; catalog entries are not removed automatically.', '');
@@ -652,6 +653,15 @@ export async function syncIssue(token, repository, { missing }, body) {
 		if (issue.body !== body || !labels.includes(LABEL)) {
 			await request(`${base}/issues/${issue.number}`, token, 'PATCH', { body, labels: [...new Set([...labels, LABEL])] });
 		}
+	}
+}
+
+// Retry only a failed upstream read, never a branch, PR or issue write.
+async function upstream(endpoint, token) {
+	try { return await optionalRequest(endpoint, token); }
+	catch (error) {
+		if (!(error instanceof TypeError && error.message === 'fetch failed')) throw error;
+		return optionalRequest(endpoint, token);
 	}
 }
 
@@ -688,13 +698,18 @@ async function main() {
 		if (!id || ids.has(id)) { log(`Skipped ${repo.nameWithOwner}: id "${id}" is unavailable or already in the catalog.`); continue; }
 		try {
 			if (!/^[\w.-]+\/[\w.-]+$/.test(repo.nameWithOwner)) throw new Error(`Invalid GitHub repository: ${repo.nameWithOwner}`);
-			const metadata = await request(`repos/${repo.nameWithOwner}`, token);
-			const readme = await optionalRequest(`repos/${repo.nameWithOwner}/readme`, token);
+			const metadata = await upstream(`repos/${repo.nameWithOwner}`, token);
+			if (!metadata) {
+				repo.unavailable = true;
+				log(`Held ${repo.nameWithOwner}: repository unavailable (404).`);
+				continue;
+			}
+			const readme = await upstream(`repos/${repo.nameWithOwner}/readme`, token);
 			const text = readme ? Buffer.from(readme.content, 'base64').toString('utf8') : '';
 			let draft;
 			if (preview) {
 				const { prepareSubmission } = await import('./submission.js');
-				const release = await optionalRequest(`repos/${repo.nameWithOwner}/releases/latest`, token);
+				const release = await upstream(`repos/${repo.nameWithOwner}/releases/latest`, token);
 				draft = await prepareSubmission(metadata, text, release, ids, entries);
 				if (draft.hold) { log(`Held ${repo.nameWithOwner}: ${draft.hold}`); continue; }
 			} else draft = draftEntry(metadata, text, ids, entries);
@@ -706,7 +721,7 @@ async function main() {
 			} else {
 				const url = await syncPullRequest(process.env.GITHUB_TOKEN, repository, draft, listUrl, {
 						review: () => submissionReview(metadata, text, previousIds, entries,
-							() => optionalRequest(`repos/${repo.nameWithOwner}/releases/latest`, token))
+							() => upstream(`repos/${repo.nameWithOwner}/releases/latest`, token))
 					});
 				pulls[repo.nameWithOwner.toLowerCase()] = url;
 				log(`${repo.nameWithOwner}: ${url}`);
