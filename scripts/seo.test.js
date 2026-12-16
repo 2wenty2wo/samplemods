@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makerId, makerPath } from '../src/lib/makers.js';
 import { isBootLauncher } from '../src/lib/boots-matrix.js';
 import { CONTACT_EMAIL, SITE_NAME } from '../src/lib/site.js';
-import { CATALOG_GITHUB_REPO, SECTIONS, sectionSingular, bootReportEligible, websiteDuplicatesGithubRepo } from '../src/lib/categories.js';
+import { CATALOG_GITHUB_REPO, SECTIONS, sectionSingular, bootReportEligible, hostnameOf, websiteDuplicatesGithubRepo } from '../src/lib/categories.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireBuild = process.argv.includes('--require-build');
@@ -183,6 +183,17 @@ if (requireBuild || hasFreshBuild) {
 		assert.ok(html.includes(`property="og:title" content="${title}"`), `${entry.id}: title follows the current entry name`);
 		const actions = html.match(/<div\b[^>]*class="[^"]*\bhero-actions\b[^"]*"[^>]*>([\s\S]*?)<\/div>/);
 		assert.ok(actions, `${entry.id}: hero-actions container exists`);
+		if (!entry.repo && hostnameOf(entry.website)) {
+			assert.match(actions[1], /<a class="[^"]*\bsite-link\b[^"]*"[^>]*>[\s\S]*?<span>Website<\/span>/, `${entry.id}: short website label`);
+			if (!entry.downloads?.length && actions[1].includes('hw-action-btn orange')) {
+				assert.match(actions[1], /Website[\s\S]*<span>Download release<\/span>/, `${entry.id}: short release label`);
+			}
+		}
+		if (entry.status !== 'removed' && entry.downloads?.length) {
+			const labels = [...actions[1].matchAll(/<a class="hw-action-btn orange[^"]*"[^>]*>[\s\S]*?<span>([^<]*)<\/span>/g)];
+			assert.deepEqual(labels.map(m => m[1]), entry.downloads.map(d => d.label.replaceAll('&', '&amp;').replaceAll('<', '&lt;')),
+				`${entry.id}: preserve custom download labels and order`);
+		}
 		if (
 			entry.repo &&
 			entry.website &&

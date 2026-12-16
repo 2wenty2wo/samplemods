@@ -173,13 +173,13 @@
 						</a>
 					{:else if mod.website && siteHost}
 						<a
-							class="hw-action-btn blue"
+							class="hw-action-btn blue site-link"
 							href={mod.website}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
 							<Globe />
-							<span>Get it on {siteHost}</span>
+							<span>Website</span>
 						</a>
 					{/if}
 
@@ -227,7 +227,11 @@
 							rel="noopener noreferrer"
 						>
 							<DownloadIcon />
-							<span>Download latest release{latestRelease?.tag ? ` (${latestRelease.label ?? latestRelease.tag})` : ''}</span>
+							{#if mod.repo}
+								<span>Download latest release{latestRelease?.tag ? ` (${latestRelease.label ?? latestRelease.tag})` : ''}</span>
+							{:else}
+								<span>Download release</span>
+							{/if}
 						</a>
 					{/if}
 				</div>
@@ -431,6 +435,28 @@
 			order: -1;
 			padding: 0.58rem 0.85rem;
 			font-size: 0.78rem;
+		}
+
+.hero-actions:has(.site-link) {
+			display: flex;
+		}
+
+.hero-actions:has(.site-link) .hw-action-btn {
+			order: 0;
+			min-height: 42px;
+			padding: 0.5rem 0.6rem;
+			font-size: 0.75rem;
+			letter-spacing: 0.04em;
+			text-align: center;
+			overflow-wrap: anywhere;
+		}
+	}
+
+@media (max-width: 359px) {
+.hero-actions:has(.site-link) .hw-action-btn {
+			padding-inline: 0.25rem;
+			letter-spacing: 0;
+			gap: 0.2rem;
 		}
 	}
 </style>
