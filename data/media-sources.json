@@ -160,20 +160,6 @@
       "repo": "drose030/beat-train-mpc-sample"
     }
   ],
-  "chirpz": [
-    {
-      "file": "screenshots/01-knob-fx.webp",
-      "source": "https://github.com/GreasyCratez/Chirpz/releases/tag/v0.2.0",
-      "repo": "GreasyCratez/Chirpz",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
-    },
-    {
-      "file": "screenshots/02-shift-controls.webp",
-      "source": "https://github.com/GreasyCratez/Chirpz/releases/tag/v0.2.0",
-      "repo": "GreasyCratez/Chirpz",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
-    }
-  ],
   "choruz": [
     {
       "file": "screenshots/01-knob-fx.webp",
