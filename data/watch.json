@@ -91,6 +91,11 @@
     "text": "Catalog 0.4.0.01 Fix 9 → website 0.4.0.01 Fix 9 (matches catalog)\nMarker: PUBLIC BETA",
     "checked_at": "2026-12-14T12:02:31.904Z"
   },
+  "youtube-video:1s8VxS7-nQ0": {
+    "url": "https://www.youtube.com/watch?v=1s8VxS7-nQ0",
+    "published_at": "2026-12-07T05:04:50.000Z",
+    "checked_at": "2026-12-16T08:45:33.616Z"
+  },
   "youtube-video:2x9qFt9j9TE": {
     "url": "https://www.youtube.com/watch?v=2x9qFt9j9TE",
     "published_at": "2026-11-08T18:30:05.000Z",
@@ -106,10 +111,20 @@
     "published_at": "2026-11-11T03:33:10.000Z",
     "checked_at": "2026-12-07T03:52:44.504Z"
   },
+  "youtube-video:MTibHXiCgGk": {
+    "url": "https://www.youtube.com/watch?v=MTibHXiCgGk",
+    "published_at": "2026-11-17T14:14:35.000Z",
+    "checked_at": "2026-12-16T08:45:34.265Z"
+  },
   "youtube-video:PHN8SQx8KAM": {
     "url": "https://www.youtube.com/watch?v=PHN8SQx8KAM",
     "published_at": "2026-12-06T21:50:38.000Z",
     "checked_at": "2026-12-09T11:38:55.194Z"
+  },
+  "youtube-video:n2_qzu91D9s": {
+    "url": "https://www.youtube.com/watch?v=n2_qzu91D9s",
+    "published_at": "2026-12-06T21:48:11.000Z",
+    "checked_at": "2026-12-16T08:45:35.091Z"
   },
   "youtube:UC0TcmBvRSdLMAKG7TfFeSAQ": {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0TcmBvRSdLMAKG7TfFeSAQ",

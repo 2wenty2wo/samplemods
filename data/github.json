@@ -55,7 +55,7 @@
     "pushed_at": "2026-12-14T11:39:20Z",
     "last_commit_at": "2026-12-14T11:37:55Z",
     "contributors": 4,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": null,
     "description": "SamplOS releases, illustrated manual, and Plugin SDK for the Akai MPC Sample",
     "default_branch": "main",
@@ -736,62 +736,6 @@
               "X",
               "Y",
               "Samp"
-            ],
-            "changes": []
-          }
-        }
-      }
-    },
-    "archived": false
-  },
-  "GreasyCratez/Chirpz": {
-    "full_name": "GreasyCratez/Chirpz",
-    "database_id": 1496477301,
-    "stars": 0,
-    "forks": 0,
-    "pushed_at": "2026-12-15T02:05:22Z",
-    "last_commit_at": "2026-12-15T02:05:04Z",
-    "contributors": 1,
-    "open_issues": 0,
-    "license": "MIT",
-    "description": "Scratches your own track in time with the MPC, playing 16 classic scratch patterns over the last beat or bar.",
-    "default_branch": "main",
-    "readme_path": "README.md",
-    "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-15T02:05:27Z"
-    },
-    "releases": [
-      {
-        "tag": "v0.2.0",
-        "name": "Chirpz 0.2.0",
-        "prerelease": false,
-        "published_at": "2026-12-15T02:05:27Z",
-        "html_url": "https://github.com/GreasyCratez/Chirpz/releases/tag/v0.2.0",
-        "body": "First public release. New 3D pedal skin and four sound fixes (REACH/SWING glide, scratch before first recording, CUE near the end of a grab, BENT SKIP drift).",
-        "truncated": false
-      }
-    ],
-    "inspections": {
-      "chirpz": {
-        "latest": {
-          "fingerprint": "sha256:8c57a6c1de2650bd22bfc91a4bf98f41e975f54c1895ee30d93233c46d88fb37",
-          "controls": {
-            "name": "Chirpz",
-            "version": "0.2.0",
-            "architectures": [
-              "ARM32",
-              "ARM64"
-            ],
-            "knobs": [
-              "Pattern",
-              "Reach",
-              "Beat"
-            ],
-            "shiftKnobs": [
-              "Cue",
-              "Fill",
-              "Deck"
             ],
             "changes": []
           }
@@ -2991,7 +2935,7 @@
     "pushed_at": "2026-12-15T02:52:39Z",
     "last_commit_at": "2026-12-15T02:51:10Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Echo with a 3 minute always-recording tape memory for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
     "default_branch": "main",
@@ -3303,7 +3247,7 @@
   "GreasyCratez/QuadDreamz": {
     "full_name": "GreasyCratez/QuadDreamz",
     "database_id": 1491586583,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-15T02:52:48Z",
     "last_commit_at": "2026-12-15T02:51:11Z",
@@ -5843,10 +5787,10 @@
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
-    "stars": 29,
+    "stars": 30,
     "forks": 6,
-    "pushed_at": "2026-12-14T02:52:32Z",
-    "last_commit_at": "2026-12-14T02:52:27Z",
+    "pushed_at": "2026-12-16T00:03:58Z",
+    "last_commit_at": "2026-12-16T00:03:57Z",
     "contributors": 3,
     "open_issues": 33,
     "license": "MIT",
@@ -5854,10 +5798,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.2J",
-      "published_at": "2026-12-14T02:52:57Z"
+      "tag": "v2.2K",
+      "published_at": "2026-12-16T00:04:09Z"
     },
     "releases": [
+      {
+        "tag": "v2.2K",
+        "name": "MPC 600 S v2.2K",
+        "prerelease": false,
+        "published_at": "2026-12-16T00:04:09Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2K",
+        "body": "**MPC 3000 swing now matches the real machine.**\n\n- The MPC 3000 swing setting was measured again on the MPC3000's own OS (3.12), at every setting from 50 to 75%, and now places notes on the same ticks. Some settings were a tick or two off before: 1/16 at 64% is now 7 ticks late instead of 6, and 1/8 at 66% is 15 instead of 16.\n- Timing Correct picks the step the way the MPC3000 does: a note goes to the step nearest to where the swing puts it, and a note exactly halfway goes to the earlier step. This applies to recording and to Move Existing.\n- The MPC60, MPC 2000 and SP12 settings are unchanged.\n\nSequences you already recorded keep their timing. To use the new swing on them, run Move Existing on the Timing Correct page.\n\nUpdate: replace the `autorun` folder on the card. Nothing else changes.\n",
+        "truncated": false
+      },
       {
         "tag": "v2.2J",
         "name": "MPC 600 S v2.2J",
@@ -5874,15 +5827,6 @@
         "published_at": "2026-12-13T23:26:58Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2I",
         "body": "**16 Levels now works on EXT MIDI out.**\n\n- On a MIDI track, 16 Levels Velocity sends the sound's note at 16 velocities (pad 1 softest, pad 16 hardest).\n- 16 Levels Tune sends that note moved a semitone a pad from the root, so the pads play it chromatically on your external gear.\n- Works live, recorded, with Note Repeat and Erase.\n- With Local Mode off, or a drum track sending MIDI, Tune now moves the pad's own note (it used to send a fixed note 60).\n\nFirmware 1.3 is fine; nothing to change there.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v2.2H",
-        "name": "LA Version 2.2H",
-        "prerelease": false,
-        "published_at": "2026-12-13T21:46:40Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2H",
-        "body": "Loading an .xpm kit: after <Yes> to \"Load into Program 01?\" the screen now says \"Loading XPM program / Please wait...\" instead of a stray \"Replace PROJECT01?\" that stayed up through the load. Loading a kit (or any non-sound file) from Sample Select no longer leaves the screen blank while it loads, and goes back to Sample Select when done.",
         "truncated": false
       }
     ],
@@ -6025,8 +5969,8 @@
     "database_id": 1456339402,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-15T01:43:37Z",
-    "last_commit_at": "2026-12-15T01:43:36Z",
+    "pushed_at": "2026-12-16T02:19:51Z",
+    "last_commit_at": "2026-12-16T02:19:50Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -6073,8 +6017,8 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:26:17Z",
-    "last_commit_at": "2026-12-15T02:26:16Z",
+    "pushed_at": "2026-12-16T02:31:07Z",
+    "last_commit_at": "2026-12-16T02:31:06Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -7539,8 +7483,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-14T06:56:52Z",
-    "last_commit_at": "2026-12-14T06:56:51Z",
+    "pushed_at": "2026-12-16T00:15:58Z",
+    "last_commit_at": "2026-12-16T00:14:08Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -7554,9 +7498,9 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-13 03:59 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-16 00:15 UTC)",
         "prerelease": true,
-        "published_at": "2026-12-13T03:59:23Z",
+        "published_at": "2026-12-16T00:15:59Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
@@ -8340,8 +8284,8 @@
     "database_id": 1466400987,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T03:27:25Z",
-    "last_commit_at": "2026-12-13T03:27:20Z",
+    "pushed_at": "2026-12-16T00:21:57Z",
+    "last_commit_at": "2026-12-16T00:18:43Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -8349,10 +8293,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.10",
-      "published_at": "2026-12-09T08:23:53Z"
+      "tag": "v0.4.0",
+      "published_at": "2026-12-16T00:22:02Z"
     },
     "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "hdslave Cortex Filter 0.4.0 (MPC Sample and SP-16)",
+        "prerelease": false,
+        "published_at": "2026-12-16T00:22:02Z",
+        "html_url": "https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.4.0",
+        "body": "Cortex Filter 0.4.0 adds six filter cubes and twelve factory filters, darkens the SP-16 editor's background, and brings the desktop source up to the same version. Every sound that was there before is unchanged.\n\n**Six new cubes**, for kinds of filter the bank had none of:\n\n| Filter | Cube | Morph | Freq | Transform |\n| --- | --- | --- | --- | --- |\n| F33 | Low To High | low pass, through a notch, to high pass | the cutoff | adds a resonant peak at the cutoff |\n| F34 | Band Stop | a wide band cut out to one narrow notch | moves the cut | splits it into two notches |\n| F35 | Steep Wall | only the lows, to everything, to only the highs | the crossover | 24 dB an octave towards 36 |\n| F36 | Peak Sweep | a 12 dB boost to the same cut, flat halfway | its place | wide to narrow |\n| F37 | Octave Bank | leans from the low bands to the high ones | shifts the bank | broad bands to ringing ones |\n| F38 | Speaker Box | a small speaker to a large cabinet | scales the box | dull and far to bright and close |\n\nF39 to F44 are ways of using them: Kill Lows, Kill Highs, Dirty Sweep, Twin Notch, Ring Bank and Driven Box. F45 to F64 stay empty for your own, so Copy now starts at F45 in a new project.\n\n**Projects from earlier versions** saved by 0.2.0 or later keep the filter bank they were saved with. What changes for them:\n\n- **Restore** on F33 to F44 now puts the factory's new filter in that slot. It used to empty it.\n- The edit filter's **Cube** now has 22 choices where it had 16. In a host that stores knob bindings or recorded motion scaled to a control's range, as hdslaveOS does, a binding or motion on that one control lands on different cubes.\n- A project saved by 0.4.0 that uses the new cubes plays Chord Bank in their place if you open it in an earlier version, and keeps that if you save it there.\n\n**SP-16 editor.** The background is darker. The README's pictures and both control guides have been redrawn for this version.\n\n**Cost.** Settings that were there before cost about the same: up to 64 instructions more in a 128-frame block on the MPC Sample (worst case 129,105), and up to 54 more in a 64-frame callback on the SP-16. Those are callgrind and emulator counts, not times measured on a device.\n\nThe SP-16 ZIP extracts at the USB stick root. The plug-in is `Plugins/CortexFilter.clap`. The MPC Sample ZIP uses the existing Melodee plug-in folder. Both include the hdslave Plug-in License and third-party notices. No desktop build is attached to this release. The desktop source in `mac-clap/` is now 0.4.0 too, and its host and load tests pass on macOS.\n\n**Tests.** All 129 earlier audio fingerprints are unchanged on both devices, and 38 new ones cover the new filters. The MPC Sample build passed 7,016 engine checks and 1,002,627 host checks with zero failures, its AddressSanitizer and UBSan build ran clean, and it loaded and played in the CLAP host check of hdslaveOS 0.11.0-hdslave.1. The ARMv7 build passed the same host checks under qemu-arm as a Cortex-A9 in both thread modes, with glibc symbol versions up to 2.13. The sp16plugins 0.2 checker reported 34 passes, zero failures and zero warnings; it skipped the instrument note checks. The SP-16 ZIP passed the layout check.\n\nThe new cubes' levels were set by measurement and have not been tuned by ear. 0.4.0 has not yet run on MPC Sample or SP-16 hardware.\n\n## Checksums\n\nSHA-256 of the release files (also in `SHA256SUMS.txt`):\n\n```\nd1930a56697f6555d5c9edfce6ab64f9afda4b3f6298f1d69016dc2b3756b266  hdslave-Cortex-Filter-MPC-Sample-v0.4.0.zip\n84b49a708881d52f70bb310f7a281a70addbfbda0ef9cc54c309c017205eb4dd  hdslave-Cortex-Filter-freesp16-0.4.0.zip\n```\n\nSHA-256 of the plug-in inside each ZIP:\n\n```\n1d7d8215f19821b36794ad763db5aaa84ba47295cf537cc53283ae3f41031f5c  Melodee/Plugins/hdslave/hdslave Cortex Filter.clap\n0159de4086f569b4a907d0caa8c8f18f3434246f9ea0c184b6644276f1f24266  Plugins/CortexFilter.clap\n```\n",
+        "truncated": false
+      },
       {
         "tag": "v0.3.10",
         "name": "hdslave Cortex Filter 0.3.10 (MPC Sample and SP-16)",
@@ -8369,15 +8322,6 @@
         "published_at": "2026-12-05T13:40:47Z",
         "html_url": "https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.9",
         "body": "Cortex Filter 0.3.9 brings two SP-16 fixes.\n\nThe SP-16 editor is now drawn for a one-to-one 780 × 285 screen. hdslaveOS-SP16 shows a plug-in effect's screen one canvas pixel per panel pixel. The 0.3.8 editor stretched its text, wordmark and cube for a host that fitted its 285 rows into about 232 panel rows, which made all three too tall in hdslaveOS-SP16. They are drawn at their own size again, and the wordmark is centred in the left cell of the navigation bar.\n\nEdits made on the SP-16 page are kept when a project is saved. hdslaveOS-SP16 and freesp16 0.4.1 save a plug-in's own state only when it is marked dirty. Cortex Filter's SP-16 page never marked it after an edit, so a project save could keep older settings. This included filter-bank and sequence edits, such as \"+ Add step\". Now each finished page gesture or edit marks it once. Page navigation, the trigger keys and a playing sequence mark nothing.\n\nOn the MPC Sample the sound is unchanged: all 129 audio fingerprints match 0.3.8's. The MPC binary is more than a version-number change, because the SP-16 editor is compiled into the same file. The plug-in now also asks the host for its state extension at start-up. hdslaveOS does not use the SP-16 page, so the new SP-16 code does not run there.\n\nThe SP-16 ZIP extracts at the USB stick root. The plug-in is `Plugins/CortexFilter.clap`. The MPC Sample ZIP uses the existing Melodee plug-in folder. Both include the hdslave Plug-in License and third-party notices.\n\nThe MPC Sample build passed 3,255 engine checks and 973,756 host checks with zero failures, and its AddressSanitizer and UBSan build ran clean. It loaded and played in the CLAP host check of hdslaveOS 0.11.0-hdslave.1. The ARMv7 build passed the same 973,756 host checks under qemu-arm as a Cortex-A9, with glibc symbol versions up to 2.13. The sp16plugins 0.2 checker reported 34 passes, zero failures and zero warnings; it skipped the instrument note checks. The SP-16 ZIP passed the layout check. Physical SP-16 testing is pending. 0.3.9 has not yet run on MPC Sample hardware.\n\n## Checksums\n\nSHA-256 of the release files (also in `SHA256SUMS.txt`):\n\n```\n352d64b99e4af2a6c817364f300ff4c836bb7f3792507d47fbfe93565ea6a38a  hdslave-Cortex-Filter-MPC-Sample-v0.3.9.zip\n97e5ab819083c40f953e85c2a4a1a9d3a8193e4d2fe04da14c7004cf890bbb2b  hdslave-Cortex-Filter-freesp16-0.3.9.zip\n```\n\nSHA-256 of the plug-in inside each ZIP:\n\n```\n3676d88f69735862248d591b4a532f34fe5da287b8fd53544530dfbc0a2ade2f  Melodee/Plugins/hdslave/hdslave Cortex Filter.clap\n7388c452bca2534beaf826ce1404dfa70147759de5e314461d246d543f09c321  Plugins/CortexFilter.clap\n```\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.3.8",
-        "name": "hdslave Cortex Filter 0.3.8 (MPC Sample and SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-03T00:44:18Z",
-        "html_url": "https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.3.8",
-        "body": "Cortex Filter 0.3.8 keeps clocked filter sequences running through silence. When input returns, it meets the filter and fade that would have been active if the host had processed every block. Opening the SP-16 editor requests a fresh redraw.\n\nThe SP-16 ZIP extracts at the USB stick root. The plug-in is `Plugins/CortexFilter.clap`. The MPC Sample ZIP uses the existing Melodee plug-in folder. Both include the hdslave Plug-in License and third-party notices.\n\nThe ARMv7 and MPC Sample host tests passed, and the MPC audio fingerprint is unchanged. The sp16plugins 0.2 checker reported 34 passes, zero failures and zero warnings. The SP-16 ZIP passed the layout check. Physical SP-16 testing is pending.\n",
         "truncated": false
       }
     ],
@@ -8820,8 +8764,8 @@
     "database_id": 1466411311,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-13T06:13:10Z",
-    "last_commit_at": "2026-12-13T06:13:10Z",
+    "pushed_at": "2026-12-16T00:22:41Z",
+    "last_commit_at": "2026-12-16T00:22:38Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -8868,9 +8812,9 @@
     "database_id": 1466012529,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-08T05:50:08Z",
-    "last_commit_at": "2026-12-08T05:46:05Z",
-    "contributors": 4,
+    "pushed_at": "2026-12-16T04:18:54Z",
+    "last_commit_at": "2026-12-16T04:18:53Z",
+    "contributors": 8,
     "open_issues": 0,
     "license": "AGPL-3.0",
     "description": "A techno OS for the Akai MPC Sample, built on Melodee by Kerem Kiliç (Ellic Studio): drum machines, acid bass and kick synths with their own screens, a kick-keyed sidechain, and more headroom with bit-identical sound. | hdslave Discord (MPC Sample, SP-16 & plugins): https://discord.gg/vUWnj4nGCv",
@@ -8931,12 +8875,12 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 290,
-    "forks": 76,
+    "stars": 292,
+    "forks": 77,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
     "contributors": 2,
-    "open_issues": 46,
+    "open_issues": 47,
     "license": null,
     "description": "Build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description, with an AI coding agent. You never have to read C++ if you do not want to.",
     "default_branch": "main",
@@ -9506,8 +9450,8 @@
     "database_id": 1481550216,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-13T01:42:11Z",
-    "last_commit_at": "2026-12-13T01:41:12Z",
+    "pushed_at": "2026-12-16T00:36:42Z",
+    "last_commit_at": "2026-12-16T00:35:55Z",
     "contributors": 3,
     "open_issues": 3,
     "license": "Apache-2.0",
@@ -9515,10 +9459,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.9.1",
-      "published_at": "2026-12-13T01:42:12Z"
+      "tag": "v1.9.2",
+      "published_at": "2026-12-16T00:36:43Z"
     },
     "releases": [
+      {
+        "tag": "v1.9.2",
+        "name": "v1.9.2",
+        "prerelease": false,
+        "published_at": "2026-12-16T00:36:43Z",
+        "html_url": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.9.2",
+        "body": "## What's Changed\r\n* chore(sdk): bump version by @jbrisbin in https://github.com/jbrisbin/mpc-guitar/pull/11\r\n\r\n\r\n**Full Changelog**: https://github.com/jbrisbin/mpc-guitar/compare/v1.9.1...v1.9.2",
+        "truncated": false
+      },
       {
         "tag": "v1.9.1",
         "name": "v1.9.1",
@@ -9535,15 +9488,6 @@
         "published_at": "2026-12-06T20:27:39Z",
         "html_url": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.8.1",
         "body": "MPC Guitar 1.8.1 adds **DRIVE**, a split-band overdrive that keeps your low end clean while the top end crunches, and adds a Drive card to the **CHAIN** overview, which is now the last tab. Existing projects and factory programs load with Drive Off and sound exactly as before.\n\n## DRIVE: crunchy highs, tight lows\n\nOpen **DRIVE** on the fifth function key. Play a few palm-muted low-E chugs, then let an E5 ring. Turn up **Drive**: the chord grows a crunchy edge, but the chugs stay tight and punchy instead of turning to mush.\n\n| Control | Range | Default | What it does |\n| --- | --- | --- | --- |\n| **Drive** | Off (0)–100 | Off | How hard the upper band is driven, up to 40 dB of pre-gain. Off is an exact bypass. |\n| **Blend** | 0–100 | 100 | How much of the driven upper band replaces the clean upper band. 0 leaves everything clean. |\n\nBoth are on Screen-mode **Q-Links 13–14** on the DRIVE tab.\n\n### How it splits the signal\n\nAn ordinary overdrive clips the whole signal, lows included. Low notes fold into the distortion, and palm mutes and bass-heavy riffs lose definition. DRIVE splits the signal in two first:\n\n**Touch Wah → crossover (250 Hz) → [ clean lows ] + [ driven highs ] → Cab IR → Gain / Tone → …**\n\n- A fixed **250 Hz Linkwitz-Riley (4th-order) crossover** separates the low band from the high band. Its two outputs sum back to a flat response, so with Blend at 0 the split itself is inaudible.\n- **Only the high band** passes through an anti-aliased soft clipper (tanh with first-order antiderivative anti-aliasing), so turning it up adds less brittle fizz.\n- **Blend** mixes driven and clean highs, then the clean low band rejoins them.\n- **Both bands enter the selected cab together**, so the speaker voices the whole sound, like a real pedal in front of a cabinet.\n\nThis is something a stock insert can't easily do. A full-band drive before MPC Guitar clips the lows too. Turning down MAIN Mix to keep some clean signal blends in dry guitar that **bypasses the cab**. DRIVE keeps clean lows and driven highs inside the same rig.\n\nOutput is **level-compensated** around a moderate pick level. On a test phrase rendered through the plug-in, Drive 60 measured −20.9 LUFS against −21.1 LUFS with Drive Off. Raising Drive mostly adds grit rather than volume; very hard or very soft playing will still change the level. Use MAIN **Gain** to trim. Drive and Blend changes are smoothed over 10 ms. With **Cab: Direct**, you hear the drive without cabinet voicing.\n\nDRIVE is a pedal-style overdrive, not an amp model. The Touch Wah and reverse-duck detectors still listen to the original input.\n\n## CHAIN is now the last tab and shows Drive\n\nThe function keys are now **MAIN, WAH, TREM, REVERSE, DRIVE, CHAIN**. CHAIN's top row has four cards: **Touch Wah → Drive → Cab IR → Gain / Tone**, each with live values. Tap **Drive** to see its role and current Blend.\n\nThe **Trem Position** order switch (Before echo / After echo) is unchanged. It's still on CHAIN's Q-Link 13, and saved projects keep their order. Stage cards still only show details; they don't enable, bypass or reorder effects.\n\n## Compatibility and upgrading\n\n- UID **JGZ1**, all existing parameter identities and order, and previous hardware mappings are preserved. Drive and Blend are appended at parameter indices **13–14** (`drive`, `drive_blend`).\n- Older projects and the Clean, Warm and Dark factory programs load with **Drive Off**.\n- The MPC Sample's six knobs remain **Gain / Tone / Mix**, with SHIFT **Cab / Sens / Sweep**. It runs the effect but can't edit Drive.\n- **Back up projects and `Content/IRs/` before updating.** Replace the existing plugin folder rather than installing a duplicate with the same UID. Restart the MPC, because the skins changed.\n\n## Install\n\nDownload **mpc-guitar-1.8.1-mpc.zip** below. It contains both the **ARM32 and ARM64** libraries, skins, a README and installation instructions.\n\n1. Requires **MPC OS 3.10.1+**, with Preferences → Enhancements (Beta) → **Enable Enhancements** and **External Plugin Support** turned on.\n2. Unzip and copy **MPC Guitar Project - VST - MPC Guitar** into **VST2 Plugins** at the root of an MPC drive, SD card or USB drive.\n3. Add **MPC Guitar** from **External Plugins** to an insert slot.\n\n## Testing\n\n- **On device (MPC Live III):** the six-tab skin loads, DRIVE appears on its function key, and the updated CHAIN layout displays and taps correctly. Other MPC models, ARM CPU under load and listening with a range of guitars and basses haven't been tested.\n- Full `make package`: **16 Rust tests, 14 native host/skin tests and 20 SDK host-simulator checks passed**; native, ARM32 and ARM64 builds succeeded; SDK validation reported **0 errors, 0 warnings**.\n- A new DSP test checks that an 80 Hz tone stays clean at full Drive while a 1.6 kHz tone clips, that Blend 0 adds no distortion, and that Drive Off returns to an exact bypass. Host tests cover the new parameters, saved state and loading older projects.\n- These are local checks; the repository has no GitHub CI.\n\nThird-party plugins run inside the MPC process. Save your work, start at a low monitoring volume and leave headroom: this plugin is **not an output limiter**.\n\n[Changes since 1.6.3](https://github.com/jbrisbin/mpc-guitar/compare/v1.6.3...v1.8.1) · [Factory IR credits and licenses](https://github.com/jbrisbin/mpc-guitar/blob/v1.8.1/plugins/MPC%20Guitar/irs/CREDITS.md)\n\n**SHA-256** (`mpc-guitar-1.8.1-mpc.zip`):\n\n`1ff71e185aaa6c3b1e2958fe04817c88c542fcfea320df771025c551a2dc7fad`\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.6.3",
-        "name": "MPC Guitar 1.6.3",
-        "prerelease": false,
-        "published_at": "2026-12-05T18:53:16Z",
-        "html_url": "https://github.com/jbrisbin/mpc-guitar/releases/tag/v1.6.3",
-        "body": "MPC Guitar 1.6.3 adds a **CHAIN** page and a **Before/After echo tremolo order control**, while keeping existing projects on their original signal path. It also includes clearer CHAIN text and MPC-confirmed fixes for missing headings and unreliable card taps.\n\n## See the signal path, without changing how tabs work\n\nOpen **CHAIN** on the fifth function key to see the wet signal path:\n\n**Touch Wah → Cab IR → Gain / Tone → Tremolo → Reverse → Mix / Out**\n\nThe original dry input bypasses those effects and joins the wet result at MAIN's global Mix. The overview shows live parameter values; tap a stage for its explanation and editing page, or tap Cab to see the full selected IR name.\n\n**Stage cards select details; they do not enable or bypass effects.** MAIN, WAH, TREM and REVERSE remain editing pages, not routing slots. Switching tabs never changes the audio path.\n\n## Choose what tremolo pulses\n\n**Trem Position** offers two useful orders:\n\n- **Before echo · original:** the 1.5.0 order. Tremolo pulses the phrase before reverse captures it, so the backwards swells and feedback contain the recorded pulse.\n- **After echo · pulse tails:** reverse captures the unpulsed wet phrase, then tremolo pulses the live wet audio and audible echo tails together.\n\nTo hear the difference, turn up TREM Depth and REVERSE Echo Level, play a chord, and leave space for its reversed swells. Compare the two orders between phrases. With Depth Off, or Echo Level Off and no audible echoes, the settled orders sound the same.\n\nOnly tremolo and reverse exchange places; this is not freely draggable pedal ordering. The choice is also assigned to CHAIN's Screen-mode **Q-Link 13**; focus it for the data wheel, or press Enter for the editor.\n\n### Switching is a setup choice, not a seamless morph\n\nA running order change fades the wet output down over 10 ms, discards old reverse history at silence, swaps the stages, then fades back up over 10 ms. **Changing order clears echo tails**, even with Depth Off. The original dry contribution remains unchanged. Avoid using order automation as a rhythmic effect.\n\nWah and reverse ducking still detect the original input. Tremolo Sync still follows playing transport, BPM and PPQ position; reverse Sync sets duration from BPM, even while stopped, without playhead alignment. Global Mix remains last.\n\n## MPC editor fixes\n\n- Corrected custom-component handle bindings that could leave the editor blank.\n- Restored page headings and other static labels.\n- Made CHAIN easier to read with wider two-row stage cards and larger, darker text.\n- Added full-card touch targets above the text on stage cards and both order choices, eliminating the patchy tapping reported during device testing.\n\n**On-device confirmation:** headings render, whole cards respond reliably, and both order buttons work on the tested MPC. Hardware focus/Q-Link/Enter behavior, project save/reload, audio switching under load and ARM CPU performance still merit device testing; the UI confirmation is not a claim that every hardware audio scenario was tested.\n\n## Compatibility and upgrading\n\n- UID **JGZ1**, all existing parameter identities/order and previous hardware mappings are preserved. Trem Position is appended at parameter index **12**.\n- Older projects and all Clean, Warm and Dark factory programs use **Before echo**. New saved states retain either order.\n- The MPC Sample's six knobs remain **Gain / Tone / Mix**, with SHIFT **Cab / Sens / Sweep**. It has no CHAIN editor and cannot edit order, tremolo or reverse.\n- Factory cabinets and user IR support are retained. **Back up projects and `Content/IRs/` before updating.** Preserve or restore your custom IRs, replace the existing plugin folder rather than installing a duplicate with the same UID, and restart the MPC to reload the plugin and skins.\n\n## Install\n\nDownload **mpc-guitar-1.6.3-mpc.zip** below. It contains both **ARM32 and ARM64** libraries, skins, a README and installation instructions.\n\n1. Requires **MPC OS 3.10.1+**, with Preferences → Enhancements (Beta) → **Enable Enhancements** and **External Plugin Support** enabled.\n2. Unzip and copy **MPC Guitar Project - VST - MPC Guitar** into **VST2 Plugins** at the root of an MPC drive, SD card or USB drive.\n3. Add **MPC Guitar** from **External Plugins** to an insert slot.\n\nFor **MPC Sample firmware 1.4.0+**, enable **Custom Plug-In Support** under Dev Enhancements and install through the microSD card in SD Card Access mode.\n\n## Verification\n\n- Full pre-push `make package`: **15 Rust tests, 14 native host/skin tests and 20 SDK host-simulator checks passed**; native, ARM32 and ARM64 builds succeeded.\n- `make validate`: **0 errors, 0 warnings**.\n- Native tests cover both orders, feedback and ducking, partial Mix, 44.1/48 kHz, variable/in-place buffers, switching and discarded tails, and legacy state compatibility.\n- The release ZIP passes archive-integrity checks and matches the built files and committed skins. Its installed plugin payload is identical to the 1.6.3 ZIP tested on MPC; only the bundled README was updated afterward.\n- GitHub reported no CI checks for the release commit; the results above are local checks, not GitHub CI results.\n\nThird-party plugins run inside the MPC process. Save your work, start at low monitoring volume and leave headroom: this plugin is **not an output limiter**.\n\n[Changes since 1.5.0](https://github.com/jbrisbin/mpc-guitar/compare/v1.5.0...v1.6.3) · [Factory IR credits and licenses](https://github.com/jbrisbin/mpc-guitar/blob/v1.6.3/plugins/MPC%20Guitar/irs/CREDITS.md)\n\n**SHA-256** (`mpc-guitar-1.6.3-mpc.zip`):\n\n`938ee7f24f4458d73ec70068c4b834a8ad8bce4ae6d0ac8966459cc10078464c`\n",
         "truncated": false
       }
     ],
@@ -9726,7 +9670,7 @@
   "jsensurreal/mpc-sxl-releases": {
     "full_name": "jsensurreal/mpc-sxl-releases",
     "database_id": 1477425527,
-    "stars": 20,
+    "stars": 21,
     "forks": 0,
     "pushed_at": "2026-12-06T21:18:07Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
@@ -9762,10 +9706,10 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 312,
+    "stars": 313,
     "forks": 36,
-    "pushed_at": "2026-12-15T19:20:13Z",
-    "last_commit_at": "2026-12-15T19:20:07Z",
+    "pushed_at": "2026-12-16T02:02:42Z",
+    "last_commit_at": "2026-12-16T02:02:41Z",
     "contributors": 4,
     "open_issues": 26,
     "license": "GPL-3.0",
@@ -10013,7 +9957,7 @@
     "pushed_at": "2026-12-15T14:55:10Z",
     "last_commit_at": "2026-12-15T12:59:50Z",
     "contributors": 7,
-    "open_issues": 13,
+    "open_issues": 15,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -10662,12 +10606,12 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 244,
-    "forks": 149,
-    "pushed_at": "2026-12-15T19:25:28Z",
-    "last_commit_at": "2026-12-15T19:25:28Z",
+    "stars": 245,
+    "forks": 150,
+    "pushed_at": "2026-12-16T06:00:00Z",
+    "last_commit_at": "2026-12-16T06:00:00Z",
     "contributors": 127,
-    "open_issues": 27,
+    "open_issues": 23,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -10712,8 +10656,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-15T20:03:59Z",
-    "last_commit_at": "2026-12-15T20:03:56Z",
+    "pushed_at": "2026-12-16T06:37:07Z",
+    "last_commit_at": "2026-12-16T06:37:04Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -10810,7 +10754,7 @@
     "pushed_at": "2026-12-05T17:42:06Z",
     "last_commit_at": "2026-12-05T17:42:06Z",
     "contributors": 3,
-    "open_issues": 2,
+    "open_issues": 6,
     "license": "MIT",
     "description": "Akai MPC Sample stock firmware running in QEMU, with the whole device in your browser. Unofficial; no firmware included.",
     "default_branch": "main",
@@ -10872,8 +10816,8 @@
     "database_id": 1444685037,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-15T03:32:55Z",
-    "last_commit_at": "2026-12-15T03:32:53Z",
+    "pushed_at": "2026-12-16T01:58:09Z",
+    "last_commit_at": "2026-12-16T01:58:08Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -10926,7 +10870,7 @@
   "rosen-wav/MaiaOS---Mpc-Sample-CFW": {
     "full_name": "rosen-wav/MaiaOS---Mpc-Sample-CFW",
     "database_id": 1454318898,
-    "stars": 8,
+    "stars": 9,
     "forks": 0,
     "pushed_at": "2026-11-20T21:41:45Z",
     "last_commit_at": "2026-11-17T01:09:20Z",
@@ -10967,8 +10911,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T20:00:55Z",
-    "last_commit_at": "2026-12-15T20:00:53Z",
+    "pushed_at": "2026-12-16T05:55:01Z",
+    "last_commit_at": "2026-12-16T05:55:00Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -11082,7 +11026,7 @@
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
     "contributors": 1,
-    "open_issues": 40,
+    "open_issues": 41,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
@@ -11282,21 +11226,39 @@
   "vesahc/mpcpm": {
     "full_name": "vesahc/mpcpm",
     "database_id": 1485758855,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-15T20:21:47Z",
-    "last_commit_at": "2026-12-15T11:49:11Z",
+    "pushed_at": "2026-12-16T03:03:12Z",
+    "last_commit_at": "2026-12-16T03:02:05Z",
     "contributors": 1,
-    "open_issues": 19,
+    "open_issues": 18,
     "license": "MIT",
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.4.4",
-      "published_at": "2026-12-15T01:47:29Z"
+      "tag": "v0.6.0",
+      "published_at": "2026-12-16T03:04:19Z"
     },
     "releases": [
+      {
+        "tag": "v0.6.0",
+        "name": "0.6.0",
+        "prerelease": false,
+        "published_at": "2026-12-16T03:04:19Z",
+        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.6.0",
+        "body": "Per-firmware build steps, HS Boot verified, the boot menus on the Card page, and the\nfixes picked up while testing on hardware.\n\n### Added\n\n- **Per-variant install steps.** `variants[].install` replaces the recipe's `install:`\n  for that firmware line, for packages whose archive shape changes between lines.\n  HS Boot is the case: its 1.3 zip is one `autorun/` tree, its 1.4 zip puts\n  `autorun.sh`, `boot/` and `os/` at the archive root. `steps_for(launcher, firmware)`\n  and `claims_for(launcher, firmware)` take the firmware now, plan/apply/remove, the\n  resolver, recognition and the page pass the card's build, and hosted bases remap\n  the variant's steps. `install_destinations` covers every variant's destinations.\n  Without a matching variant (or a firmware) the recipe's own steps apply, so recipes\n  without `variants:` are unchanged.\n- **HS Boot verified.** `hs-boot` installs the HS Boot boot menu (preview 6) for both\n  firmware lines: the 1.3 zip is one `autorun/` tree, the 1.4 zip puts `autorun.sh`,\n  `autorun.json`, `autorun.check`, `boot/` and `os/` at the card root, each through its\n  variant's `install:`. The latest tag preview.7 carries only `SHA256SUMS.txt`, so both\n  lines pin `v0.1.0-preview.6`, and the asset patterns pin the plain builds rather than\n  the Records, SD Card, Carousel or official editions. `sha256_asset` pins\n  `SHA256SUMS.txt`, whose hashes match both zips. Firmware claims follow the project's\n  table (1.3.0.12, 1.4.0.7, 1.4.0.8); the README records a 1.4.0.8 hardware run and\n  says the 1.3 builds are developer previews, carried as a hazard. `card.detect_launcher`\n  recognises HS Boot from `boot/hsboot` plus `autorun.json` (1.4) or the same pair under\n  `autorun/` (1.3).\n- **A pinned firmware line says so, and warns when it trails upstream.** A variant with\n  `release:` is compared against its own tag, so a newer upstream release passing it by was\n  invisible: the row read \"up to date\". `resolve.pin_summary` states the recipe's pin shape\n  (`1.4.x follows latest, 1.3.x pinned to v1.6D`), and `Row.pin_behind` names the newest\n  release when it is newer than the pin (`(upstream is at 2.1A)`, shown in amber). `check`\n  prints it as a row note, and `/api/state` carries `pin` and `pin_behind` on both Card rows\n  and catalogue rows, read from the cache only. The pin itself is still moved by a recipe\n  edit; nothing advances it automatically.\n- **MP DOOM verified.** `mp-doom` is a DOOM port that boots from the card's `autorun/`\n  folder and quits back to the stock app on a short power press. The asset pattern pins\n  `mp-doom-*-starter.zip` (the release also ships a Windows/Mac full-setup zip and a\n  source zip) and `sha256_asset` pins `SHA256SUMS.txt`, whose hash matches the starter\n  zip. The README states it was tested on 1.3.0.12, so that is the only line claimed.\n  A hazard says the starter carries the shareware episode only, and the hosted\n  MP Selector block keeps the catalogue's copy-in shape without a 1.4 boot claim.\n- **MPC Simple promoted from a watched draft to a verified manual recipe.** The archive\n  layout came from Beta 17's SD Card folder: a tree `SD Card/autorun` to the card's\n  `autorun/`, a file `SD Card/autorun.sh` to the root (the 1.4 boot entry), and a tree\n  `SD Card/MPC-Simple` for the program, Models and licence files; the PDFs and the\n  Windows USB fix script sit outside `SD Card/` and are not installed. It installs with\n  `mpcpm add mpc-simple <zip>`, since the full card zip is published only on\n  SourceForge while the GitHub releases repo carries update packages only. The watch\n  now reads the first RSS item's title instead of hashing the whole feed, whose channel\n  pubDate changes on every request and would have reported a change every time.\n  `version` is Beta 17; firmware stays 1.3.0.12, the only claim the draft and the\n  SampleBoot table support. No hosted block: the Quick Start keeps the MPC-Simple\n  folder at the card root while only autorun/ moves into a menu's systems folder, and\n  a hosted block prefixes every step, so MPC Simple stays a root install until extra\n  root folders are modelled. The Quick Start documents the menu paths (SampleBoot\n  `autorun/mods/MPC-Simple`, HS Boot `autorun/os/MPC-Simple` on 1.3 and `os/MPC-Simple`\n  on 1.4, Boot Thingy `autorun/apps/mpc-simple/autorun`) and lists no MP Selector.\n- **With no boot menu on the card, the menus are listed on the Card page.** A\n  \"Boot menu · pick one\" group leads the list with HS Boot, MP Selector and\n  SampleBoot (whichever the registry knows), each with its own Install action; a\n  1.4-only menu on a 1.3 card shows its refusal. When a package owns the boot slot\n  the menu rows are blocked and the top banner names the package to remove; once a\n  menu is installed the group disappears and the list goes back to card contents.\n### Changed\n\n- **The first `/api/state` of a run no longer waits on the release sweep.** `_prefetch`\n  fired the lookups together and then waited up to `PREFETCH_BUDGET` (2.5 s) before the\n  first paint; now it hands the sweep to a background thread and returns at once, so the\n  page paints from the cache and the rows with nothing yet read \"not read yet\" until the\n  page's own retry picks up the filled cache. The single-flight flag stays up until every\n  job finishes, so a second request mid-sweep starts nothing. Last open item of #30.\n### Fixed\n\n- **A card with packages but no boot menu names what blocks the menu.** The banner\n  fell through to \"No boot menu is available for this card\" whenever a package on\n  the card claimed the boot slot: the launcher rows drop out of the installable set\n  on the clash, so the old check never saw a ready menu. It now names the package\n  that owns the slot (whatever the launcher rows say) and points at the menu rows\n  below. When nothing blocks the menu, it says to install one of the menus listed\n  below.\n- **A found row no longer repeats its version.** The right column already shows\n  `1.0b5 · found`, so the \"on the card (1.0b5)\" lead is dropped; a tail such as\n  \"catalogue only, no install steps yet\" stays.\n- **The card path in the header truncates instead of wrapping.** The card name and\n  path stay on one line, with the path ellipsised and its full value on hover, so\n  the identity row no longer wraps onto a second line beside the spare room.\n- **A recent watched-page reading no longer adds a line to the row.** `page read` is\n  printed on its own line only once the reading is older than a day, matching the\n  release-reading rule; under a day the age rides on the state line's tooltip. A\n  manual package's Card row had grown three meta lines beside the others.\n- **Check app updates no longer calls repos without releases \"could not be read\".** Most\n  of the desktop tool repos publish no release at all; GitHub answers that fine, and\n  `/api/tools` now reports them as `no_release`, with the log reading `33 tools checked,\n  18 have no published release` and only real failures (`rate limit`, network) counted\n  in red as `could not be read`.\n- **An adopted manual package reports a newer build on its watched page.** Adopt\n  records no baseline token, so `_manual_row` only ever returned current: an adopted\n  MPC Simple 1.0b5 ignored the feed naming Beta 17. With no baseline recorded, the\n  version in the page's display is now compared with the installed label\n  (`1.0-Beta-17` beats `1.0b5`), and a newer one resolves as an update.",
+        "truncated": false
+      },
+      {
+        "tag": "v0.5.0",
+        "name": "0.5.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T22:28:53Z",
+        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.5.0",
+        "body": "Thirty-four verified plug-in recipes, batch installs from the Catalogue, and a pass of card\nand list fixes.\n\n### Added\n\n- **Twelve hdslave CLAP plug-ins verified.** Anvil, Cortex Filter, Foundry, Machine, MoonBass,\n  Mystik, Necronomicon, Nexus, Psychic, Reverie, Slink Synthesizer and the eleven-plug-in bundle\n  install from `Melodee/Plugins/hdslave/`, each claiming only its own `.clap` so several share the\n  folder. The asset patterns pin the MPC Sample builds, skipping the SP-16 and desktop zips the\n  same releases publish, and Machine and Reverie pin the release tag that last shipped an MPC\n  Sample build. The projects state no stock firmware, so the recipes claim both lines Melodee\n  runs on, 1.3.0.12 and 1.4.0.8, with `hosts:` set to Melodee and hdslaveOS. The bundle clashes\n  with the individual plug-ins on their shared `.clap` claims by design.\n- **Eighteen stock MPC VST2 plug-ins verified.** `1604 Drive`, `Disco Pole`, `MPC Guitar`,\n  `NAM Player`, `DJ Effects` and `Pitch Snap` plus the twelve Fleet Warzone effects from\n  `top-10-boards-mpc`, which publishes one zip per plug-in and so becomes twelve recipes. Each\n  installs its folder under `VST2 Plugins/`. The READMEs that state firmware say 1.4.0 or later\n  with Custom Plug-In Support, so the claims are `1.4.0.8`; `mpc-guitar` pins `v1.8.1` because its\n  newest release has no assets. `mpc-plugins` pins the aarch64 zip, skipping the armv7, SDK and\n  macOS builds in the same release, and installs only the zip's portable plug-in folder.\n  These recipes carry no `hosts: [stock]`: they install to the card's `VST2 Plugins/` and\n  run under whichever host reads it, so the Catalogue files them under `installs to the\n  card` (a stock-app host tag kept them out of that filter).\n- **Three more plug-ins verified.** `triphase-chorus` is a stock VST2 insert under `VST2 Plugins/`\n  for firmware 1.4.0.8, picking the `-mpc-sdk` zip rather than the macOS or Windows builds.\n  `verbal-sample` installs its Verbal Instrument and Verbal Sample folders into `Melodee/Plugins/`,\n  and `melodee-modules` its `Melodee Modules` folder, each claiming only its payload; their\n  projects state no stock firmware, so as Melodee hosts they claim both lines, 1.3.0.12 and 1.4.0.8.\n  Both VST2 recipes carry no `hosts: [stock]` so the Catalogue files them under `installs to\n  the card`; `melodee-modules` carries a hazard that it is an instrument plug-in whose\n  `Modules/` folder ships empty.\n- **Henry Skillz Free Effects verified as a VST2 Plugins bundle, not an installer.** The\n  `hs-effects-sampqol-v1.0.0` release carries one zip with sixteen effect folders under its\n  `VST2 Plugins` directory, copied straight to the card; the repo's newer releases are\n  single-effect zips, so the recipe pins the bundle tag. Claimed for `1.4.0.8` with\n  `hosts: sampqol-os` (SampQOL OS 0.5.2 or newer; 1.3 cannot load plugins). Also corrects\n  the draft's `plugin-installer` shape in `registry/layouts.json` to `card-folder`.\n- **Catalogue multi-select.** Installable rows carry a tick box and the toolbar's\n  `Install N selected` button runs them as one batch; the ticks stay ticked (and locked)\n  while the job runs and clear only as each package finishes, with a progress line under\n  the safety strip and the same count on the button. Selection survives filtering and\n  drops rows that stop being installable. An empty card's provisioning ticks now show\n  the same button instead of being hidden by the Card view's footer rule.\n- **A success line stays on the row.** Catalogue rows now show the `✓ ...` receipt too,\n  not only Card rows, and it lingers for a minute before clearing instead of vanishing\n  with the `installing N/M…` progress line.\n- **A blocked Catalogue row says why instead of offering Install.** GRIDZILLA showed\n  `Install` on a card whose boot slot MP Selector holds. The catalogue payload carries\n  `clash` and `clash_reason`, and a blocked row is dimmed with a `⚠ ... remove MP\n  Selector first` line and a `blocked` badge in place of the button. The clash line for\n  a refused Reinstall also names the package to remove now.\n- **README badges.** The README carries a row of badges under the version line: the\n  `tests.yml` workflow status on `main`, the latest release, the MIT license, and\n  Python `>=3.10`. The hand-maintained `N tests` count in the Tests section is gone;\n  the workflow badge carries pass/fail without a number to bump on every test change.\n\n### Changed\n\n- **Catalogue sorts now order the whole list, and where a thing runs is its own sort.**\n  `most starred`, `newest release`, `needs attention` and `name` apply globally again;\n  the host groups were forcing card rows above a starred row in another group.\n  `by where it runs` in the sort list keeps the old grouping (card, computer,\n  browser, docs) with stars inside each, and the host headings stay clickable there.\n- **The `runs in the stock app` filter is gone.** After the VST2 recipes stopped\n  carrying `hosts: [stock]` (so Catalogue files them under `installs to the card`),\n  the filter matched no verified recipe; its only hits were stock-host drafts, and\n  stock-app mods like ArpeggiGator never carried the host tag. Compatibility with\n  stock is now stated in each recipe's usage, notes and tested entries.\n- **Sorting the Card view by type keeps removed items in their own block.** `by type`\n  skipped the `On this card` / `Taken off this card` buckets, so GRIDZILLA and SampleBoot\n  sat among the installed OS and menu rows. The buckets are always drawn now, with the\n  type headings nested inside them.\n- **The header keeps each zone's alignment when it wraps, and stops wrapping card\n  names.** Below 1180px each zone gets its own row: brand left, Card/Catalogue and the\n  search box centred, firmware and boot menu against the right edge (#68). Above it the\n  left zone takes whatever room the switch, search box and firmware facts leave\n  (`minmax(0,1fr) auto auto`), instead of splitting the width in half with the right\n  zone, so a long card or volume name stays on one line.\n- **Firmware pills and row warnings name the line (`1.4.x`), not the point build.** The selector,\n  the \"targets\" note and the `needs` pill already spoke in lines, but \"not for 1.4.0.8\" and\n  \"this card is 1.4.0.8\" still printed the recorded build. Those labels now use the line, matching\n  the selector; the card's own recorded build stays on the Akai stock line and in hardware reports,\n  where the point build is the fact being reported.\n- **A card row says when a watched page was last read.** A watched shop page is a\n  cached reading: the row printed `page last changed 0.15.2` (the same value the\n  version column already shows) and said nothing about how stale the reading was.\n  `watch_read_at` now rides in the Card row, the Catalogue payload and `/api/state`,\n  and the page prints `page read …` inline on the row (no hover to find); `check`\n  adds `· page read …` the same way it does for a release. Manual recipes carry a\n  `manual` tag beside `verified` instead of an `installed;` sentence in the reason\n  line; a changed page reads `watched page changed - grab the new build` (#30).\n- **The Card view stops explaining itself above the list.** The paragraph under the\n  tabs (what the Card view is, where installable packages live, where stars come from)\n  was the same one the Catalogue dropped in 0.4.4; every label it glossed says what it\n  means where it is. The legend element, its CSS and `setLegend` are gone.\n\n### Fixed\n\n- **The Card tab's kind strip counts what the card shows.** The strip was built from every\n  card-capable recipe rather than the card's own rows, so a card with 13 items read `All 47`\n  and offered a `Plug-in 34` tab that led to an empty list. The Card view now counts `on_card`\n  rows, matching the list below it.\n- **Recipe hazards show on the page.** `hazards:` rode in `/api/state` but no row printed it,\n  so games that stop for want of game data or ROMs looked broken with no note. Card and\n  Catalogue rows now print each hazard as a warn-coloured `⚠` line, and the Catalogue payload\n  carries `hazards` and `usage` too.\n- **The per-firmware build label sits on its own line.** The variant note under the version\n  wrapped beside the version on a short one and below a long one (`0.12.0` beside `1.4 build`,\n  `2.1A → 2.2J` with the label beneath); `.ver .meta` is now full-width and right-aligned, so\n  the label is always below the version.\n- **A refused Reinstall names the package to remove.** A tombstone whose boot slot is\n  held said `mpselector and gridzilla both claim the boot slot` and stopped there; the\n  way out is now on the line (`- remove MP Selector first`).\n- **A removal record with nothing left in the trash can be forgotten.** The page offered\n  Reinstall or nothing, so a refused tombstone (SampleBoot behind MP Selector) sat in\n  \"Taken off this card\" forever. Removed rows now carry a Forget button that drops the\n  tombstone, and `mpcpm forget <id>` does the same; a tombstone whose copy is still in the\n  trash is refused there (\"Restore or Delete it first\").\n- **A removed row with nothing left in the trash stops offering a restore.** Emptying the\n  trash drops the copy and clears the tombstone's trash pointer, but the row still read\n  \"install again to restore\" (#70). It now says the copy in the trash is gone; Reinstall\n  stays where the recipe allows it.\n- **The guide's route list names every endpoint.** Five routes the page calls were missing\n  from the list in `docs/guide.md`: `/api/trash-delete`, `/api/stage`, `/api/uncarry`,\n  `/api/reveal` and `/api/open`.\n- **The verified/draft badge has a gap after the name.** On a Catalogue row the status\n  chip followed the title with no margin, so it read as `EMBERverified`. `.name .badge`\n  now has the same 5px gap the other chips (`.tag`) carry.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.4.4",
         "name": "0.4.4",
@@ -11304,24 +11266,6 @@
         "published_at": "2026-12-15T01:47:29Z",
         "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.4",
         "body": "Per-firmware variants, a token mpcpm remembers, and a card that reports the firmware\nit is really running.\n\n### Changed\n\n- **The README is a front page again.** 487 lines became 176: what the tool is, install,\n  a token, the three commands to start, what the page does, a command table, and how it\n  decides. The behaviour that was buried in it (verbs in full, recognition of hand-built\n  cards, firmware detection, moving a card between firmwares, the launcher comparison, the\n  rate-limit story) moved to `docs/guide.md`, linked where it is needed.\n\n### Added\n\n- **MPC 600 S hosts under SampleBoot as a flat menu folder.** Its archive is a bare\n  `autorun/`, and SampleBoot reads `<folder>/autorun.json` at the menu folder's root.\n  A `hosted:` block can now set `flatten: true`, which places a tree step's contents\n  directly in `base`; MPC 600 S uses it with `sampleboot.txt` and `sampleboot.inplace`,\n  so under SampleBoot it claims `autorun/mods/MPC 600 S` instead of the boot slot.\n- **`mpcpm auth` keeps a GitHub token.** Anonymous GitHub allows 60 requests an hour, and\n  one page load of prefetched releases can spend that: installing a pinned build failed with\n  \"rate limit hit\" unless `GITHUB_TOKEN` happened to be exported in that shell. The token is\n  written to `~/.config/mpcpm/token` (mode 0600, `MPCPM_TOKEN_FILE` overrides) and read by\n  every command, after the environment variables so an explicit export still wins. `mpcpm\n  auth` with no argument reports which source is in use, never the token.\n### Fixed\n\n- **SampleBoot's firmware lookup table is no longer read as the card's firmware.**\n  `autorun/sampleboot/firmware.txt` lists every stock build SampleBoot knows, both\n  `1.3.0.12` and `1.4.0.8` since 1.0.4, so reading its last field reported every\n  SampleBoot card as `1.4.0.8` (and earlier releases as `1.3.0.12`) whatever the\n  MPC was running. Detection now reads what SampleBoot actually found:\n  `detected-firmware.txt` on 1.0.7 and newer, or the `stock binary sha256 ...,\n  firmware ...` line in `last-boot.log` on older builds, with `boot-history.log`\n  as a fallback.\n- **A card mounted read-only is a sentence, not a traceback.** macOS mounts a card\n  read-only after an unclean eject, and the first write raised `OSError: [Errno 30]\n  Read-only file system` from inside the backup step. The install probes the card first\n  (`cannot be written to - please check the write protection on the card`, with the unclean-eject\n  hint after it), and a volume that goes away or fills mid-copy is caught the same way instead\n  of surfacing a stack trace.\n- **An installed version of `unknown` no longer reads `unknown -> 1.0.7`.** An adopted\n  package whose version was never read has nothing to compare, so the catalogue names the\n  release on offer and marks it an update, without inventing a left-hand side.\n\n### Changed\n\n- **The Catalogue stops explaining itself above the list.** The paragraph under the tabs\n  glossed every label the page now carries in place (where a thing runs, what `stock app`\n  means, how `newest release` is decided), and it was read once and skipped after. The\n  legend is hidden when it has nothing to say, and the search line stays because it changes\n  what the list means.\n\n### Added\n\n- **The page can point at another card.** A `change` button next to the card's path opens a\n  panel: the card being shown, the cards that look mounted, and the cards used before, each\n  with the firmware recorded on it. **Browse** asks the Finder for a folder, the path field\n  behind `or type a path` covers anything the scan does not find, and picking one switches\n  the page to it without restarting the server, which used to be the only way to manage a\n  second card. Remembered cards live in `~/.config/mpcpm/cards.json` and are named by an id\n  in the card's own state file, so a volume that remounts as `/Volumes/MPC4GB-1` is the same\n  card at a new path rather than a second entry. Only cards that are on disk are listed: an\n  unplugged card stays in the list of memories but is not offered as a choice, a folder that\n  has been formatted drops out on sight, and any remembered row can be removed with its `×`\n  without touching the card. No record changes when switching; the next request scans the\n  new card, and it refuses while an install is running.\n\n### Changed\n\n- **The catalogue is grouped by where a thing runs**, because that is the first question a\n  row answers: it runs in the stock app, it installs to the card, or it runs on the\n  computer. The chosen sort applies inside each group, and a type heading now appears only\n  under `by type` instead of repeating itself every few rows. The three host filters were\n  already there; an empty list now names the filter that emptied it (`nothing here matches\n  runs in stock app`) rather than reading as a fault.\n- **The header's controls stop moving and say what they mean.** The firmware select, the\n  sort select and the report picker each have one width, so the row no longer shifts when\n  a value changes, and their values sit against the right edge. The launcher is called\n  `boot menu` there, matching the rest of the page, and it shows the recipe's name\n  (`SampleBoot`) instead of the id.\n- **A cached release says when it was read.** The release cache outlives the request\n  that filled it, so a row used to show a version it had not confirmed for hours and\n  read as current. Every release lookup now records the time it was read, the rows\n  carry it, and the page says `release read 3 h ago` on hover and prints the age in\n  the row once the reading is a day old. `check` says the same in the row's note.\n- **A package can ship a build per firmware line.** `variants:` names the build that\n  belongs to each stock line, with an optional `release:` pin for packages that\n  publish a whole release per line. MINIMOD uses it to pick `-1.3-standard` or\n  `-1.4-standard` out of one release by the card's line; MPC 600 S uses it to pin\n  `v1.6D` for 1.3 cards and the newest release for 1.4 ones. A 1.3 card is now\n  compared against its own build instead of being told the newest release is a 1.4\n  build it cannot run, and a line with no build is refused with the lines that do\n  exist named in the reason. Recipes without the block behave exactly as before.\n  The `tested:` entry for MPC 600 S 1.6D on 1.3.0.12 comes from the card, not from\n  the release order.\n\n### Fixed\n\n- **The wheel ships its recipes.** Every release up to 0.4.3 installed with no\n  recipes at all: `pyproject.toml` pointed package data at `../registry/*.yaml`,\n  which setuptools drops for pointing outside the package, so a fresh machine got\n  zero packages and `mpcpm import` only ever added drafts. The verified recipes and\n  the compat tables now ship as data files under `share/mpcpm/`, and the first run\n  of an installed copy seeds them into `~/.config/mpcpm/registry`, which stays the\n  writable registry `import` uses. A checkout is unchanged: it reads `registry/` in\n  the tree. CI now builds the wheel, checks the recipes are inside it, installs it\n  into a venv with an empty `HOME` and asserts `mpcpm recipes` answers with the\n  verified set.",
-        "truncated": false
-      },
-      {
-        "tag": "v0.4.3",
-        "name": "0.4.3",
-        "prerelease": false,
-        "published_at": "2026-12-08T18:27:00Z",
-        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.3",
-        "body": "Load time was the theme, and the answer turned out not to be a faster walk but not\ndoing one: the card's own reading is now kept on the card and painted from there, with\na fresh scan behind the page and an action updating only the entries it touched. The\nsame queue cleared two smaller truths: a carried app is something mpcpm knows about, so\n`hide installed` drops it, and the firmware line now links to the page that actually\noffers the download. The page also prints what a state request cost, which is how the\nnext round of tuning stops being guesswork.\n\n### Added\n\n- **mpcpm says when a newer mpcpm exists.** `check` ends with a line naming the newer\n  release, and the page's header says `0.5.0 is out` next to the version it is\n  running, linking to the releases page. The page reads that from the release cache,\n  so it never waits on the network for it.\n- **The stock firmware line links to Akai.** `newer available` is now a link with an\n  arrow, opening Akai's firmware downloads for the MPC Sample. The version beside it is\n  read from mpcfirmware.com, which is machine-readable; Akai's page is rendered in\n  JavaScript, so it cannot be read here but it is the page that offers the download. The\n  URL is sent with the version, so the link and the claim cannot drift.\n- **The page paints the card it last read and rescans behind itself.** A scan walks\n  the card: 609 filesystem calls on a 121-package card here, and each of those is a\n  wake-up behind USB or a volume that has gone to sleep. The reading is kept at\n  `.mpcpm/scan.json` on the card, beside its state file, so a start draws the last\n  known card from one file read and takes a new one in the background. It travels\n  with the card, an install or a remove drops what it invalidated and reconciles the\n  rest in a thread, and **Rescan card** still walks the card on demand. When the\n  reading is over two minutes old the footer says so, with its age.\n\n### Changed\n\n- **The page logs what a state request cost.** `state loaded in 210 ms (server 96 ms,\n  card read just now)`, on the first paint, on **Rescan** and on anything slower than\n  half a second. `PREFETCH_BUDGET` and the scan timings can be tuned from those\n  numbers instead of by feel.\n- **The catalogue credits Sample Mods.** `mpcpm import` clones their catalogue, which\n  is CC BY 4.0: every imported draft carries `catalog: ... CC BY 4.0` in its file, and\n  the README, the licence section, `docs/recipes.md` and the page's import hint say\n  where the data comes from.\n- **Importing skips this tool itself.** samplemods.com lists mpcpm now, and an import\n  would otherwise write a draft recipe for it whose asset pattern matches nothing the\n  repo publishes.\n\n---\n\n`pip install mpcpm-0.4.3-py3-none-any.whl` from this page, then `mpcpm card init --card /Volumes/<card>`.\nBack up the card before any operation in this app.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.4.2",
-        "name": "0.4.2",
-        "prerelease": false,
-        "published_at": "2026-12-08T16:01:49Z",
-        "html_url": "https://github.com/vesahc/mpcpm/releases/tag/v0.4.2",
-        "body": "A card records the point build it is on (`1.4.0.8`), but the thing that decides what\r\nruns is the stock line (`1.4.x`): MP Selector's API moves between lines, and Akai\r\nships patches inside one. The selector, the rows and the gate all speak in lines now,\r\nand a card inside the line a recipe names is allowed whichever side of the author's\r\nbuild it sits on. Carrier apps came along for the ride: a carried computer installer\r\nis card content, so it is listed on the Card tab, opened, updated and removed like\r\none.\r\n\r\n### Added\r\n\r\n- **`mpcpm --version`**, and the page's header says which build is serving it\r\n  (`mpcpm v0.4.2`, linked to the repo). A checkout and a wheel look identical\r\n  otherwise, and a bug report needs the version.\r\n- **A carried computer app is a row on the Card tab.** Its installer lives in\r\n  `_mpcpm/tools` on the card, so it travels with it: the block shows the app's own\r\n  description, its version, **Show folder** to open where it is, and **Remove** to\r\n  take the whole folder into the trash, with Restore putting it back.\r\n- **A carried app says when the project has published since**: the row reads\r\n  `carried 0.12.0 → 0.13.1` and offers to carry the newer build in place.\r\n\r\n### Changed\r\n\r\n- **The firmware selector lists stock lines, not point builds.** `1.4.x` and `1.3.x`\r\n  are the choices; the build a card is on is stated beside them and recorded when a\r\n  line is picked. Two point builds were two entries for one decision, and a third\r\n  build of a line would have been a third entry that changed nothing.\r\n- **The gate judges a card's line, not its point build.** A card inside the family a\r\n  recipe was written for is allowed whichever side of the named build it sits on;\r\n  only another line is refused. Akai ships patches inside a line without moving MP\r\n  Selector's API, and `1.3.0.12` is the only 1.3 build anyone is on, so a refusal\r\n  there would be a claim nobody has evidence for. The cost is stated where the rule\r\n  lives (`docs/recipes.md`, \"Why the gate reads a line, not a build\"): a genuine\r\n  incompatibility inside a line is not caught by the gate, and narrowing a recipe is\r\n  the only thing that refuses a family member today. A recipe still states the exact\r\n  build its author tested, and a firmware entry's `min:` still applies.\r\n- **Rows name firmware by line** (`targets 1.3.x`, `needs 1.4.x`), so a row and the\r\n  selector no longer describe the same requirement two ways.\r\n- **The Card view says what a thing is**, not only what state it is in: each row\r\n  carries the recipe's one-line summary above its state line.\r\n- **The stock-firmware and sort selects right-align their values**, the sort list's\r\n  longest label is `by type` rather than a sentence, and \"all firmware\" is `all fw`.\r\n  A select is as wide as its widest option, which is most of why those controls looked\r\n  oversized.\r\n- **`installable` is gone.** With a per-row action on everything and carried apps on\r\n  the Card tab, the tick asked a question the list already answered, and combined with\r\n  \"runs on a computer\" it emptied the list.\r\n\r\n### Fixed\r\n\r\n- **Opening a carried installer from the Catalogue unpacks it in place**, and the\r\n  Card tab's action now opens the folder instead, which is what \"where is the thing I\r\n  carried\" means. The Catalogue's button says Run installer.\r\n- **A carry reports on its own row**: `carrying…` while it downloads, and the failure\r\n  stays there rather than only in the transcript. A tool listed with a link and no\r\n  release shows `no download` instead of a button that could only fail.\r\n- **A computer app is no longer judged by the card's firmware.** A desktop tool was\r\n  filtered out, or dimmed, by a stock version that says nothing about whether it runs\r\n  on this computer.\r\n- **The installed wheel declares its UI.** `mpcpm/ui` was reaching the archive through\r\n  a `package-data` glob rather than being named, which setuptools warns about on every\r\n  install.",
         "truncated": false
       }
     ],
