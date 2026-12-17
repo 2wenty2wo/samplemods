@@ -198,8 +198,8 @@
     "database_id": 1447460297,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-15T08:52:20Z",
-    "last_commit_at": "2026-12-15T08:51:59Z",
+    "pushed_at": "2026-12-17T21:13:50Z",
+    "last_commit_at": "2026-12-17T21:13:16Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -207,10 +207,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.19.3",
-      "published_at": "2026-12-15T08:52:20Z"
+      "tag": "v0.20.1",
+      "published_at": "2026-12-17T21:13:45Z"
     },
     "releases": [
+      {
+        "tag": "v0.20.1",
+        "name": "FM-STEP 0.20.1",
+        "prerelease": false,
+        "published_at": "2026-12-17T21:13:45Z",
+        "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.20.1",
+        "body": "# FM-STEP 0.20.1\n\nEvery project is now a folder of its own, with its samples and MIXTAPE takes beside it. A project can also be exported as a stock MPC Sample project: an `.xpj` with its WAVs, laid out the way the MPC's own software saves one. It has been played on the MPC Sample since 15 Dec.\n\nInstall: USB LINK → UPDATE with the zip, or copy it to the card (firmware 1.3.0.12). The boot menu is HS Boot by Henry Skillz, as in 0.19.3.\n\nFiles: `fm-step-0.20.1-experimental-mpc-sample-1.3.zip` and its `.sha256` (4c70d9ba333fa0b99ba6dfdb4c43be75ce94b2aae12d325c2aff323a28ef1f82).\n\n## Coming from 0.19.3\n- Your project slots still load. Each becomes a folder (`FMSTEP/PROJECTS/<NAME>/`) the next time you save it.\n- Folders exported before 0.20.0 still load their pads from their `kit.json`.\n\n## What's new, in short\n- **A project is a folder:** `<NAME>.fmstep` (the controls: instruments, automation, sequences, pads), `samples/` and `mixtape/`. The `.fmstep` opens on its own.\n- **EXPORT · STOCK MPC PROJECT** (PROJECT menu): sample tracks 9–16 become drum tracks, patterns become sequences, chops stay slices of one WAV. Synth tracks aren't exported yet; bouncing them to audio is next.\n- **Manual** rebuilt for 0.20.1 (PDF and HTML in `docs/`).\n\nThe full notes for each version are below.\n\n### 0.20.1 — Export to the stock MPC (15 Dec 2026)\n\n- **EXPORT · STOCK MPC PROJECT** (PROJECT menu) writes `FMSTEP/EXPORT/<NAME> MPC/`: `<NAME>.xpj`\n  and `<NAME>_[ProjectData]/` with the WAVs, laid out as the MPC Sample's own software saves a project\n  (firmware 1.3.0.12). It is built from a project the MPC saved, changing only what FM-STEP fills in.\n- Each sample track (9–16) with pads becomes a drum track. Pad A01–H16 is the MPC's pad 1–128. A chop\n  stays a slice of one WAV. Tune, level, pan, mute group and voices come along.\n- Each pattern with notes on those tracks becomes a sequence (A1, A2…) at the project's tempo, with\n  velocity, gate, swing and micro timing. 12-step patterns become a bar of 3/4.\n- KEY notes get pads of their own at the top of the program, each tuned to its note.\n- Not yet: synth tracks (bounce to audio is next), pad envelopes, pad FX, reverse, the song.\n\n### 0.20.0 — A project is a folder (15 Dec 2026)\n\n- **SAVE writes the project to its own folder**, `FMSTEP/PROJECTS/<its name>/`:\n  - `<name>.fmstep` holds everything but the audio: every track's instrument and settings, the\n    patterns and their automation, the song, the mixer and rack, and the pads (which sample,\n    chops, trims, envelopes, groups);\n  - `samples/` and `mixtape/` hold a copy of every sample and MIXTAPE take the pads use.\n- A sample is copied in the first time the project uses it, in the background; later saves only\n  rewrite the `.fmstep`. Nothing in the folder is ever deleted, and deleting a take no longer\n  silences a saved project.\n- **The `.fmstep` alone** carries the control information: on the card it was made on it finds\n  its samples where they came from; elsewhere those pads show as missing.\n- **OPEN PROJECT** (PROJECT menu) opens any `.fmstep` from SAMPLE SELECT, where projects show in lime.\n- **PROJECT SLOTS** point at folders. A project saved to a second slot, or another project of the\n  same name, gets a folder of its own (`NAME 2`). Slots saved before 0.20.0 still load, and become\n  folders when saved again.\n- **EXPORT** writes the same folder to `FMSTEP/EXPORT`, as a copy that stays put.\n- SAVE on a project never saved picks the first free slot as it is on the card (it could pick\n  a used one after a restart, before PROJECT SLOTS had been opened).\n\n",
+        "truncated": false
+      },
       {
         "tag": "v0.19.3",
         "name": "FM-STEP 0.19.3",
@@ -227,15 +236,6 @@
         "published_at": "2026-12-14T07:52:49Z",
         "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.18.4",
         "body": "# FM-STEP 0.18.4\n\nTracks 1–8 can now play any engine, in three families picked with SHIFT + K1 on the INSTRUMENT page: **PLAITS** (Mutable Instruments' 24 models), **REDUX** (twenty instruments rebuilt from their originals' manuals, each with its own picture) and **OGFM** (FM-STEP's own synths, to come). Twelve instruments are new since 0.16.5, from the Juno-60 to the Super 6, alongside four drum machines. A pad's level can be automated, TRIM has a playhead, and the track colours stand apart. It has been played on the MPC Sample along the way.\n\nInstall: USB LINK → UPDATE with the zip, or copy it to the card (firmware 1.3.0.12). The boot menu is HS Boot by Henry Skillz, the same as in 0.16.5.\n\nFiles: `fm-step-0.18.4-experimental-mpc-sample-1.3.zip` and its `.sha256` (c308856c7fdca459d5365a1ef5f37560c76d040a3aa73a70da3bc2cd09154def).\n\n## Coming from 0.16.x\n- Your projects, pads, kits, sounds and MIXTAPE takes are all still there and play as before. The eight instruments keep their engine numbers, so saved tracks open on the same synth.\n- DRUM is now called **SM23** (the same instrument).\n- On CHOP › TRIM, DATA no longer nudges IN / OUT: it moves a playhead the pad plays from. K1 / K3 move IN / OUT, PUSH switches DATA to zoom, SHIFT + PUSH shows the whole sound (TRIM's FOLLOW is gone).\n- The 16 track colours have changed.\n\n## What's new, in short\n- **Engine families** (PLAITS · REDUX · OGFM) on SHIFT + K1; K1 runs through the family's engines, so all 24 Plaits models are reachable.\n- **Twelve new REDUX instruments:** JUNE (Juno-60, with its stereo chorus), SB37 (Subsequent 37), OPX8 (the MODX's FM-X: 8 operators), MFRK (MiniFreak), BS2 (Bass Station II, Classic and Acid filters), NYMF (Nymphes), REV2 (Prophet Rev2), SUP6 (Super 6), and the drum machines IMPAC (DrumBrute Impact), X999 (XBase 999), HEXD (HexDrums) and FARM (Drum Farm).\n- **Every instrument draws its own picture** on the VOICE page, moving gently while the track plays.\n- **SEQ RECORD puts each hit where it was played.**\n- **Pad LEVEL automation:** ride CHOP › TUNE K3 under SEQ RECORD.\n- **SAMPLE IN's pad** is purple while it waits and red only while it records.\n- **TRIM's playhead**, and **track colours** placed so neighbouring pads contrast.\n- **Credits:** `CREDITS.txt` names every instrument studied.\n\nThe full notes for each version are below.\n\n### 0.18.4 — Track colours that stand apart (14 Dec 2026)\n\n- The 16 track colours ran round the colour wheel in order, and tracks 9-16 were lighter copies\n  of 1-8, so pads next to each other looked alike. Now there are 16 different hues, placed so each\n  pad differs strongly from the ones beside, above and below it (at least a third of the way round\n  the wheel). Bottom row, tracks 1-4: orange, white, purple, lime; 5-8: blue, red, green, magenta;\n  9-12: yellow, sky, pink, mint; top row, 13-16: violet, amber, cyan, peach. The screen's track\n  colours and the sample banks A-H follow.\n\n### 0.18.3 — TRIM: DATA moves a playhead, not IN / OUT (14 Dec 2026)\n\n- On CHOP › TRIM the encoder used to nudge the IN or OUT you touched last, which made it easy to\n  undo a careful trim. Now **DATA moves a playhead** (a white line with ▶ and its time; SHIFT +\n  DATA: a sample at a time), the view scrolling to keep it in sight, and **the pad plays from the\n  playhead**: check any spot without touching IN or OUT. K1 and K3 still move IN and OUT, K2 zooms.\n- **PUSH** switches DATA to zooming the whole wave around the playhead (a ZOOM chip shows it);\n  PUSH again goes back. **SHIFT + PUSH** shows the whole sound (TRIM's FOLLOW is gone; the playhead\n  covers it). The CUT editor (RTS on a pad) is unchanged.\n\n### 0.18.2 — SAMPLE IN: purple while waiting, red while recording (14 Dec 2026)\n\n- The pad you sample onto was red whether it was only picked, armed and waiting for the first hit\n  or the bar, or really recording, so a waiting pad looked like a recording one. Now it's dim\n  purple when picked, bright purple when armed and waiting, and red only while the take records.\n  It changes the moment the take starts.\n\n### 0.18.1 — Every instrument's VOICE picture is its own (13 Dec 2026)\n\n- Twelve VOICE pictures were the same filter curve and the five drum machines the same decaying\n  wave. Each now draws what makes it that instrument: 99OB's two oscillators layered, THUD's fat\n  glowing wave, FBOX's three VCOs, MOD26's patch and S&H staircase, WAVY's wavetable waterfall,\n  JUNE's slider bank and chorus, SB37's signal flow with the feedback loop, OPX8's operators as\n  spectral bars, MFRK's oscillator-type icons and Cycling Envelope loop, BS2's acid scope, NYMF's\n  smoke, REV2's shape strip, SUP6's SUPER fan; SM23 a living cell, IMPAC its pad grid, X999 the\n  kick with its attack gate (a 909 step strip for the rest), HEXD a honeycomb, FARM its field.\n- They react to the knobs and move gently while the track plays (the mixer's level drives them),\n  and sit still when it's quiet. NERD and FM keep theirs. Each draws in about the time the old\n  one did.\n\n### 0.18.0 — Five more synths for REDUX: MFRK, BS2, NYMF, REV2, SUP6 (13 Dec 2026)\n\n- **MFRK**, after the Arturia MiniFreak (engine 39): two digital oscillators, each with 10 types\n  (BasicWaves, SuperWave, Harmo, KarplusStr, Waveshaper, Two Op FM, Formant, Chords, Noise,\n  Wavetable; Osc 2 also FM/RM, Multi Filter and Destroy), the 12 dB LP/BP/HP filter that sings,\n  and the Cycling Envelope (ENV, RUN, LOOP) into pitch, timbre, wave, cutoff and the VCA.\n- **BS2**, after the Novation Bass Station II (40): two oscillators and a locked sub, ring mod,\n  sync, the Classic filter (12/24 dB LP/BP/HP) and the Acid diode ladder, overdrive before the\n  filter and distortion after it, the Mod Env, glide.\n- **NYMF**, after the Dreadbox Nymphes (41): one oscillator with wave sweep, PW, sub and noise,\n  the 4-pole low-pass that self-oscillates in tune, the high-pass, the filter EG, LFO 1 with\n  delay, fade and one-shot. POLY and UNISON are the track's VOICES and UNISON.\n- **REV2**, after the Sequential Prophet Rev2 (42): two DCOs with shape and shape mod, sub, sync,\n  noise, slop, the Curtis filter in 2 or 4 poles, the filter and aux envelopes, glide.\n- **SUP6**, after the UDO Super 6 (43): two DDS oscillators with SUPER, cross mod and sync,\n  X-FADE, the 4-pole low-pass with its high-pass, ENV 1 with LOOP, LFO 1 to PWM / SUPER. FM-STEP's\n  voices are mono, so its binaural stereo isn't here.\n- REDUX now holds 20 instruments. Arpeggiators, sequencers, effects and mod matrices stay out;\n  where the manuals give no values, the ranges are ours. All sit within about 1.5x of 99OB on the\n  CPU (SUP6 with SUPER, an ALT wave and cross mod together: about 1.8x).\n\n### 0.17.2 — A pad's LEVEL can be automated (13 Dec 2026)\n\n- **CHOP › TUNE K3 (LEVEL) records under SEQ RECORD.** With SEQ RECORD on and the pattern\n  playing, turning a pad's LEVEL records the ride on each step it passes, like any other knob.\n  Play it back and the pad's volume follows: fades, swells, drops on one hit.\n- It's that pad's level only: other pads on the track keep theirs, and the pad's own LEVEL\n  stays where it was (the ride is the automation on top). A ride takes one of a step's four\n  locks; it shows as PAD LEVEL with the pad and level (A05 72). While you record, the knob shows\n  LEVEL ● and the ride's value.\n- The level glides between steps (about 2 ms), so a recorded ride doesn't click.\n- One pad per step per track: riding a second pad's LEVEL on the same step replaces the first.\n\n### 0.17.1 — DRUM is now SM23 (13 Dec 2026)\n\n- The Pulsar-23 instrument is renamed **SM23**, after the Soma Pulsar-23 its manual comes from,\n  in the same spirit as the other REDUX names. Its tracks, chips and pages show SM23. It's the\n  same engine (28), so projects and saved sounds that use it open as before.\n\n### 0.17.0 — Six more for REDUX: SB37, IMPAC, X999, HEXD, FARM, OPX8 (13 Dec 2026)\n\n- **SB37**, after the Moog Subsequent 37 (engine 33): two oscillators with a continuous wave,\n  a square sub, pink noise, a mixer that overdrives the filter past 5, a ladder with 6/12/18/24 dB\n  slopes that sings past RESONANCE 7, FEEDBACK, MultiDrive, its own filter EG, three glide types.\n- Four drum machines, each working like DRUM (the sound is the piece, the note tunes it, every hit\n  runs to its end):\n  - **IMPAC**, the Arturia DrumBrute Impact (34): kick, two snares, two toms, cymbal, cowbell, two\n    hats and the FM drum, each with its COLOR and an ACCENT; the distortion per hit.\n  - **X999**, the Jomox XBase 999 (35): its bass drum in detail (the attack gate of 0.5-4.5 ms,\n    harmonics, EQ 1-7, compress, LIN / SEM tuning), snare, toms; synthesised stand-ins for its\n    sample voices (hats, clap, rim, crash, ride, with their 909 / 808 / CR7 / JMX choices).\n  - **HEXD**, the Erica Synths x Hexinverter HexDrums (36): BD9 and 808-style kicks, the Mutant\n    Machine, snare, clap, rim, hats; the crash and ride are synthesised (the real one plays samples).\n  - **FARM**, Drum Farm (37): all sixteen of its models, with an FX layer (distort, fold, crush,\n    ring, dive, compress, DJ EQ).\n- **OPX8**, the FM-X engine of the Yamaha MODX (38): eight operators, 32 of its 88 algorithms\n  (the manual doesn't draw them: the set is ours), spectral forms ALL / ODD / RES, feedback, a\n  shared modulator envelope and a filter. Its sample engine (AWM2) isn't here.\n- REDUX now holds 15 instruments; the INSTRUMENT picture pages through them ten at a time.\n- Where a manual gives no circuit values (most don't), the ranges are ours. All are lighter on the\n  CPU than 99OB except SB37 (the same) and OPX8 (about twice FM).\n- Each new instrument lives in its own files (`dsp/inst_*.h`, `inst_*.go`); a test loads every\n  factory sound of every instrument and draws its pages.\n\n### 0.16.8 — JUNE: the Juno-60 joins REDUX (13 Dec 2026)\n\n- **JUNE**, written from the Roland Juno-60's owner's manual (engine 32, in REDUX; SHIFT + K1 on\n  INSTRUMENT, then K1 to the end). A DCO with the PULSE and SAW buttons, SUB (a square an octave\n  down) and NOISE; PWM by LFO, hand or ENV; the HPF's four positions; a 24 dB VCF up to\n  self-oscillation, with ENV (NORMAL or INVERT), LFO and KYBD; one LFO for the track, a triangle,\n  0.3-20 Hz, faded in by DELAY after a detached key; VCA ENV or GATE; and the **chorus I / II**,\n  in stereo, after the track's EQ.\n- **One envelope, as on the Juno:** the AMP page shapes the filter and the volume together.\n- Sliders read 0-10 like the panel. The nine factory sounds are the Juno's own patches from\n  its manual's charts: STRINGS, BRASS, ORGAN, BASS, MELLOW PIANO, PWM CHORUS, FUNK, SPACE HARP\n  and SYNTH DRUM (the filter alone, ringing).\n- The DCO doesn't drift and has no portamento, as the manual says. It gives no filter slope,\n  corner frequencies or chorus figures; the ladder, the HPF corners and the chorus's rates\n  (I 0.5 Hz, II 0.83 Hz) are our choices.\n- The INSTRUMENT picture shows up to ten chips at once (five a row), so all of REDUX fits.\n- About as heavy as 99OB on the CPU.\n\n### 0.16.7 — Three engine families: PLAITS, REDUX, OGFM (13 Dec 2026)",
-        "truncated": true
-      },
-      {
-        "tag": "v0.16.5",
-        "name": "FM-STEP 0.16.5",
-        "prerelease": false,
-        "published_at": "2026-12-12T14:46:39Z",
-        "html_url": "https://github.com/DarrenAlexanderCole/fm-step/releases/tag/v0.16.5",
-        "body": "# FM-STEP 0.16.5\n\nThe sampler, rebuilt for live capture: play, catch it, flip it. RTS cuts land on the hit you heard, one set of CUT knobs works everywhere, MAKE chops a sound on its hits, and SAMPLE IN can start on the bar. Every knob now picks up, and EXPORT saves a project as a folder that travels. It has been played on the MPC Sample all along the way.\n\nInstall: USB LINK → UPDATE with the zip, or copy it to the card (firmware 1.3.0.12). The boot menu is HS Boot by Henry Skillz, the same as in 0.15.3.\n\nFiles: `fm-step-0.16.5-experimental-mpc-sample-1.3.zip` and its `.sha256` (dba67abf6aadeef8a92a771969172052c81bfa8234558bbce5c56ff5b81ed940).\n\n## Coming from 0.15.x\n- Your projects, pads, kits and MIXTAPE takes are all still there, and they play as before.\n- Chops made by SHIFT + PUSH in SAMPLE SELECT now open the CUT editor in MAKE (cut on the hits). Set K1 to EVEN and K2 to 16 for the old 16 equal pieces.\n\n## What's new, in short\n- **RTS on the hit:** the engine stamps each tap, and SNAP HIT puts the cut just ahead of the transient.\n- **The CUT knobs:** K1 START · K2 ZOOM · K3 END on SAMPLE SELECT, TRIM and the CUT editor, pointing into the view on screen.\n- **The CUT editor:** each empty pad you tap while the sound plays cuts a slice, a slice's pad plays just that slice, and the pad holding the sound is slice 1.\n- **MAKE:** chop on the hits (with sensitivity), in 4–32 equal parts, or on a note grid at the tempo.\n- **VOICES and choke:** MONO or POLY 2–8 per pad, and MASTER / RECEIVE roles in a mute group (closed hat cuts open hat).\n- **SAMPLE IN START:** AUTO, NOW, on the first HIT, or on the next BAR of the sequencer, to the frame.\n- **Pickup everywhere:** no knob takes a fixed step per click any more, so none stalls at an end stop.\n- **EXPORT · PROJECT FOLDER:** the project, its pads and a copy of every WAV they use, in `FMSTEP/EXPORT`.\n- **LISTEN plays any WAV**, 44.1 kHz and 24-bit packs included.\n- **Credits:** `CREDITS.txt` on the card names the people, instruments and fellow MPC Sample projects FM-STEP learns from.\n\nThe full notes for each version are below.\n\n### 0.16.5 — LISTEN plays any WAV; BAR while stopped starts on the hit (12 Dec 2026)\n\n- **SAMPLE SELECT's LISTEN plays every WAV a pad can load.** It only played 16-bit 48 kHz\n  files, so a 44.1 kHz sample pack (or 24-bit, float, 96 kHz) was silent while browsing, though\n  its sounds loaded onto pads fine. The engine now streams any of them at 48 kHz\n  (`dsp/wavsrc.h`), with the same place, IN / OUT and LOOP as before.\n- **START BAR with the sequencer stopped starts on the first hit.** Sampling another machine\n  with FM-STEP stopped, BAR waited for a bar that never came. It now starts on the first hit\n  it hears, or on the first bar if you press PLAY first. Playing, it waits for the next bar as\n  before. The screen says which.\n\n### 0.16.4 — EXPORT: the project as a folder that travels (12 Dec 2026)\n\n- **UTILITY › EXPORT · PROJECT FOLDER** writes the project to `FMSTEP/EXPORT/<its name>`:\n  `project.json` (patterns, song, mixer, sounds), `kit.json` (the pads: sounds, chops, trims,\n  envelopes) and `samples/` with a copy of every WAV the pads use: MIXTAPE takes, chops,\n  samples. Deleting a take later keeps the export whole. A project with no name is named for the\n  date and time; a second export of the same name goes next to the first (`DUB SUB 2`).\n- The copies are made in the background, so playing goes on; the screen says when it's done,\n  how many samples and MB, and if a pad's file was already gone.\n- **Loading it back:** SAMPLE SELECT › FMSTEP › EXPORT › the folder lists `kit.json` as a kit;\n  loading it brings the pads back with their samples from the folder.\n\n### 0.16.3 — KEY, GRID and SONG knobs pick up (12 Dec 2026)\n\n- **The last knobs that stepped a click at a time now pick up**, as every other knob does: KEY\n  (OCTAVE, CHROMATIC / SCALE, ROOT), the GRID's picked note (NOTE, VELOCITY, LENGTH; drums\n  VELOCITY, TIMING, LENGTH) and SONG (PATTERN, REPEATS, MOVE). They stalled at the knob's end\n  stops; now the knob takes the value up as it passes it, and its whole travel covers the range.\n  A newly picked note or section is picked up afresh, so nothing jumps to where the knob was left.\n  The pick-up shows on their knob bars.\n\n### 0.16.2 — SAMPLE IN starts on the bar or the hit; its knobs pick up (11 Dec 2026)\n\n- **START (SHIFT + K3 on SAMPLE IN): when a take begins.** **BAR** starts it on the next bar\n  line of FM-STEP's sequencer, to the frame (stopped: when PLAY starts), so a 1 BAR take is\n  exactly that bar and loops clean. **HIT** waits for the first hit it hears, now with a FREE\n  length too. **NOW** starts as you hit the pad, a set length too. **AUTO** is as it was (FREE at\n  once, a set LENGTH on the first hit). The screen says what it waits for.\n- **SAMPLE IN's knobs pick up:** GAIN, MONITOR, LENGTH, RTS SNAP and the input EQ took a step a\n  click and stalled at the knob's stops; they now take their value up as the other knobs do.\n\n### 0.16.1 — VOICES and choke roles: MONO / POLY, MASTER / RECEIVE (11 Dec 2026)\n\n- **VOICES per pad (SHIFT + K1 on ENV):** MONO, as every pad was (a hit cuts the pad's last),\n  or POLY 2 / 4 / 8: its hits ring on over each other (cymbals, long one-shots, rolls), the\n  oldest let go past that many.\n- **A pad's role in its MUTE GROUP (SHIFT + LEFT on ENV):** BOTH, as before (it cuts the others\n  and they cut it); **MASTER**, it cuts the others and nothing cuts it; **RECEIVE**, the others\n  cut it and it cuts none. Hi-hats: the closed hat MASTER, the open hat RECEIVE, and the open\n  hat stops when the closed one plays, never the other way round.\n- Both stay with the kit and with the pad when it gets a new sound. The engine's rules are in\n  dsp/padchoke.h, and a test builds and checks them on the Mac and in CI.\n\n### 0.16.0 — MAKE: chop a break on its hits (11 Dec 2026)\n\n- **CHOP cuts on the hits.** SHIFT + PUSH in SAMPLE SELECT opens the CUT editor in **MAKE**,\n  with the part cut where its drum hits start, each slice just ahead of its attack on a zero\n  crossing (as SNAP HIT puts a tap). The pads play the slices at once.\n- **MAKE**, MIDDLE in the editor (RTS on a pad): **K1** picks the way, **HITS**, **EVEN** (4 / 8\n  / 16 / 32 equal slices) or **GRID** (1 bar to 1/16 at the tempo), and **K2** its amount\n  (HITS: SENSITIVITY). The slices change as you turn. MIDDLE or PUSH keeps them; then K1 / K3\n  fix any one. The way you used last is kept for next time.\n- Slices go onto the pads from the sound's own pad on (pad 1 for a CHOP), on into the next\n  banks, 64 at most. Pads a re-cut leaves are emptied. Slices take the sound's MUTE GROUP, so a\n  CHOP's slices cut each other as before.\n- On made-up breaks of kicks, snares, hats and soft hits at 70%, 93-100% of the hits were cut\n  on, and none on nothing; the misses are the quietest, which a higher SENSITIVITY takes.\n\n### 0.15.9 — SAMPLE SELECT gets the CUT knobs (11 Dec 2026)\n\n- **K1 START · K2 ZOOM · K3 END on the part of a file you take,** as on TRIM and RTS: K1 / K3\n  point into the view on screen (picked up, no jump), K2 zooms on the marker touched last\n  (down to a quarter second across the screen; SHIFT + K2 scrolls), SHIFT + K1 / K3 move finely.\n  K1 took a 50th of the part a click and K3 set how much was taken, both stalling at the knob's\n  stops; on a 20-minute MIXTAPE take you couldn't get near a hit. The wave now shows the view,\n  with a bar for where it is in the file.\n\n### 0.15.8 — The CUT knobs: the sampler's markers go where the knob points (11 Dec 2026)\n\n- **K1 and K3 point into the view on screen.** On TRIM (IN / OUT) and in RTS (a slice's START /\n  END), the knob's whole travel is the stretch of sound on screen: the marker goes where the\n  knob points, picked up like the other knobs (it moves once the knob reaches it, no jump). The\n  markers moved a step a click, so a knob at its end stop could take a marker no further; that\n  is what made the sampler's TRIM hard to use.\n- **K2 is ZOOM, on the marker you touched last.** That marker stays where it is on screen, so\n  its knob still holds it and the same turn now moves it finer. In close it shows some 300\n  samples across the screen. **SHIFT + K2 scrolls** along the sound.\n- **Fine moves:** SHIFT + K1 / K3 take small steps; DATA nudges the marker a pixel (SHIFT +\n  DATA on TRIM: one sample). PUSH shows the whole sound on TRIM, and sets the grabbed mark and\n  plays its slice in RTS.\n- **Moved:** TRIM's SNAP (zero crossings) is SHIFT + RIGHT. RTS's SNAP is SHIFT + DATA, and its\n  FOLLOW (the view riding the playhead) is SHIFT + PUSH, as on TRIM. TRIM's wave HEIGHT knob is\n  gone.\n- **CHOP opens the CUT editor.** SHIFT + PUSH in SAMPLE SELECT puts the part on pad 1 with 16\n  equal slices over the bank's pads and opens RTS on it: every pad plays its slice at once, and\n  K1 / K3 move the cuts before you keep them (LEFT). Pad 1 takes slice 1 when you leave. It\n  made 16 fixed pieces, each trimmed on its own.\n\n### 0.15.7 — In RTS, the pad holding the sound is slice 1 (11 Dec 2026)\n\n- **The pad you start RTS on can be a slice, so pad 1 is slice 1.** It was refused (\"THAT PAD\n  HOLDS THE SOUND BEING CUT\"), and the next pad took slice 1. Now it plays like any pad: tapped\n  first, it plays from IN and is slice 1; tapped while the sound plays with no slice on it, it\n  cuts one. While RTS is on it still plays the whole sound under the slices. When RTS ends, it\n  takes its own slice and keeps the whole sound beside it, so RTS on it again brings the whole\n  sound back with its slices. SEND ALL from pad 1 puts slice 1 there too.\n\n### 0.15.6 — An RTS slice's pad plays just that slice (11 Dec 2026)\n\n- **A slice plays to the next slice's start, not to the end of the sound.** In RTS on a pad,\n  hitting a slice's pad played the sound from that slice on to the very end. Now it stops where\n  the next slice starts (the engine ends it there, with a 3 ms fade). The last slice plays to\n  the end, or to where K3 has brought its END in. Tapping an empty pad while a slice plays\n  still cuts it in two.\n\n### 0.15.5 — RTS cuts land on the hit you heard; SNAP HIT (11 Dec 2026)\n\n- **RTS cuts where you heard the sound, not 20-40 ms after it.** A tap took its time from\n  FM-STEP's own clock, which runs ahead of what comes out of the speakers (the engine's output\n  buffer, 20 ms, and the wait for the sound to start), a different amount each tap. Slices\n  started just after their hits and lost the attack. Now the engine says where the sound you\n  heard was at the tap, on a pad's sound and on SAMPLE IN.\n- **SNAP HIT, the new default.** Each cut goes just ahead of the hit you tapped: the loudest\n  attack from 60 ms before the tap to 25 ms after, onto a zero crossing. A tap where nothing\n  reads as a hit (a held note) stays where it was. **ZERO** (OFF before) cuts where you tapped;\n  the beat-grid snaps are as they were. The setting is new, so it starts on HIT.\n\n### 0.15.4 — UNDO no longer stalls the music; TRIM and ENV pictures match what plays (10 Dec 2026)",
         "truncated": true
       }
     ],
@@ -518,8 +518,8 @@
     "database_id": 1490478233,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:51:24Z",
-    "last_commit_at": "2026-12-15T02:51:03Z",
+    "pushed_at": "2026-12-17T14:25:07Z",
+    "last_commit_at": "2026-12-17T14:25:00Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -527,10 +527,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:06:24Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-17T14:25:10Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Bipolar Feedback 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:25:10Z",
+        "html_url": "https://github.com/GreasyCratez/BipolarFeedback/releases/tag/v0.2.1",
+        "body": "New 3D pedal skin on a wooden table, with a control deck for the Q-Link columns (0.2.0). BENT Skin is now an asymmetric waveshape with a DC blocker, so it works at normal levels (0.2.1). Sound with BENT off, parameters, Q-Links and MPC Sample knobs unchanged. Tested on MPC Key 61 (3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Bipolar Feedback 0.1.3",
@@ -548,24 +557,15 @@
         "html_url": "https://github.com/GreasyCratez/BipolarFeedback/releases/tag/v0.1.2",
         "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "Bipolar Feedback 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-09T21:36:51Z",
-        "html_url": "https://github.com/GreasyCratez/BipolarFeedback/releases/tag/v0.1.1",
-        "body": "First release. An active feedback loop for Akai MPC standalones: FEED (positive or negative), WET and DRY. The external loop is a tray of three built-in devices (fuzz, phaser, reverb, delay, pitch, ring, filter, tape, crush) with loop delay, tone and a noise floor, plus a BENT page of circuit bends.\n\n- `Bipolar-Feedback-0.1.1-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Bipolar-Feedback-0.1.1-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Bipolar-Feedback-0.1.1-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Feed, Amt 1, Wet; SHIFT: Dry, Feed +/-, Wet +/-.\n\nBuilt and tested on the computer. Not yet tested on MPC hardware: reports welcome.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "bipolarfeedback": {
         "latest": {
-          "fingerprint": "sha256:11a6cba5a23f75e2c41f0f8d39128cf81f8a914875854c8f91e2b0aa6571bef6",
+          "fingerprint": "sha256:9942b688566eae18da5373d985de78fe03f5845e80348c703f30a0f435d0bb82",
           "controls": {
             "name": "Bipolar Feedback",
-            "version": "0.1.3",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -666,19 +666,28 @@
     "database_id": 1491427838,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T04:27:42Z",
-    "last_commit_at": "2026-12-13T04:06:40Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-17T14:27:19Z",
+    "last_commit_at": "2026-12-17T14:27:10Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
-    "description": "Glitch and mangling effect with six modes, a crusher, a pitch shifter and a step sequencer.",
+    "description": "Six-mode glitch and mangling effect with a crusher, a pitch shifter and a four-step sequencer that drives any knob.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.5",
-      "published_at": "2026-12-13T04:06:48Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-17T14:27:22Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Bugz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:27:22Z",
+        "html_url": "https://github.com/GreasyCratez/Bugz/releases/tag/v0.2.0",
+        "body": "New 3D pedal skin with a control deck for the Q-Link columns. Fixes a crash in RING mode at high carrier settings. Sound, parameters and Q-Links otherwise unchanged. Tested on MPC Key 61 (3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.5",
         "name": "Bugz 0.1.5",
@@ -701,10 +710,10 @@
     "inspections": {
       "bugz": {
         "latest": {
-          "fingerprint": "sha256:8806531257ec215d36508eabb37538075bd4329a7a41630c41e95c2d7a0d6a99",
+          "fingerprint": "sha256:344853249dfb710d2fe50d491c0a70e1c0569133ea49f1289f88769601d8bfbd",
           "controls": {
             "name": "Bugz",
-            "version": "0.1.5",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1604,8 +1613,8 @@
     "database_id": 1497152663,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:51:56Z",
-    "last_commit_at": "2026-12-15T02:51:07Z",
+    "pushed_at": "2026-12-17T14:28:55Z",
+    "last_commit_at": "2026-12-17T14:28:50Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1613,10 +1622,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-15T02:16:45Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-17T14:29:13Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Growlz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:29:13Z",
+        "html_url": "https://github.com/GreasyCratez/Growlz/releases/tag/v0.2.1",
+        "body": "Width now makes real stereo from a mono source (opposite-polarity side from the 6.5 ms delayed mid; mono sum and level kept).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "Growlz 0.2.0",
@@ -1630,10 +1648,10 @@
     "inspections": {
       "growlz": {
         "latest": {
-          "fingerprint": "sha256:ac8b20473e4b38cd1d9d7f4f5be62f492dc385804ab30e283e35eb8878c1f2ad",
+          "fingerprint": "sha256:3d22d1fc4826a7da12724f68260febf55ca93a0e4f8fbbb49a569ff25eacdc17",
           "controls": {
             "name": "Growlz",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1799,8 +1817,8 @@
     "database_id": 1497157819,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:52:01Z",
-    "last_commit_at": "2026-12-15T02:51:07Z",
+    "pushed_at": "2026-12-17T14:29:00Z",
+    "last_commit_at": "2026-12-17T14:28:55Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1808,10 +1826,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-15T02:23:04Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-17T14:29:17Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Hauntz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:29:17Z",
+        "html_url": "https://github.com/GreasyCratez/Hauntz/releases/tag/v0.2.1",
+        "body": "BENT Slip fixed: sample-and-hold random pole offset (2-8 Hz, glided) so the pole count audibly wanders.",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "Hauntz 0.2.0",
@@ -1825,10 +1852,10 @@
     "inspections": {
       "hauntz": {
         "latest": {
-          "fingerprint": "sha256:721cddc920ea4bc18c1dc18b048634ff0da880d5c384401f42ece3895e90fbe0",
+          "fingerprint": "sha256:4e67ceaf4ebdaa05b59998a2870fdc724528254cbabb75981f0cd5e912656b54",
           "controls": {
             "name": "Hauntz",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2497,8 +2524,8 @@
     "database_id": 1490496254,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:52:25Z",
-    "last_commit_at": "2026-12-15T02:51:09Z",
+    "pushed_at": "2026-12-17T14:24:35Z",
+    "last_commit_at": "2026-12-17T14:24:16Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -2506,10 +2533,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.2",
-      "published_at": "2026-12-13T04:09:27Z"
+      "tag": "v0.3.1",
+      "published_at": "2026-12-17T14:24:38Z"
     },
     "releases": [
+      {
+        "tag": "v0.3.1",
+        "name": "Moonwalkz 0.3.1",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:24:38Z",
+        "html_url": "https://github.com/GreasyCratez/Moonwalkz/releases/tag/v0.3.1",
+        "body": "a new 3D pedal skin (PEDAL, ALT and GLOBAL tabs) and transparent bypass: with Engage off the dry signal no longer goes through Level.",
+        "truncated": false
+      },
       {
         "tag": "v0.2.2",
         "name": "Moonwalkz 0.2.2",
@@ -2527,24 +2563,15 @@
         "html_url": "https://github.com/GreasyCratez/Moonwalkz/releases/tag/v0.2.1",
         "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.2.0",
-        "name": "Moonwalkz 0.2.0",
-        "prerelease": false,
-        "published_at": "2026-12-09T21:57:29Z",
-        "html_url": "https://github.com/GreasyCratez/Moonwalkz/releases/tag/v0.2.0",
-        "body": "First release. A six-tap series delay for Akai MPC standalones with dual dynamic flangers, sixteen modulation sections (FM and pitch intervals) and a dual barberpole phaser, tap and MPC tempo sync and a BENT page of circuit bends. 18 programs.\n\n- `Moonwalkz-0.2.0-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Moonwalkz-0.2.0-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Moonwalkz-0.2.0-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Time, Feedback, Mix; SHIFT: Multiply, Dimens, Dynamics.\n\nBuilt and tested on the computer. Not yet tested on MPC hardware: reports welcome.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "moonwalkz": {
         "latest": {
-          "fingerprint": "sha256:22410d97452d48239ae659fa4f0b21b66759f0833a1b76dfc2b9eac7a8a9931a",
+          "fingerprint": "sha256:0daac76d56472b3619faa346894f670f1184a22f8322b00dda870639f5340eb7",
           "controls": {
             "name": "Moonwalkz",
-            "version": "0.2.2",
+            "version": "0.3.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -2914,19 +2941,28 @@
     "database_id": 1484988802,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:52:39Z",
-    "last_commit_at": "2026-12-15T02:51:10Z",
+    "pushed_at": "2026-12-17T14:21:34Z",
+    "last_commit_at": "2026-12-17T14:21:27Z",
     "contributors": 1,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": "MIT",
-    "description": "Echo with a 3 minute always-recording tape memory for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
+    "description": "Echo with a 3 minute always-recording memory, two play heads that scan it, and six modifiers.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.2",
-      "published_at": "2026-12-13T04:15:29Z"
+      "tag": "v0.2.3",
+      "published_at": "2026-12-17T14:21:37Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.3",
+        "name": "Old Habits 0.2.3",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:21:37Z",
+        "html_url": "https://github.com/GreasyCratez/OldHabits/releases/tag/v0.2.3",
+        "body": "Crash fix: adding Old Habits to a track could occasionally crash the MPC (two threads set up its 3 minute memory at once). The memory is now allocated once when the plugin is created, and the plugin no longer calls the MPC from its own background thread. Sound, parameters and projects unchanged. Tested on MPC Key 61 (3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.2",
         "name": "Old Habits 0.2.2",
@@ -2944,24 +2980,15 @@
         "html_url": "https://github.com/GreasyCratez/OldHabits/releases/tag/v0.2.1",
         "body": "Old Habits 0.2.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.2.0:\r\n\r\n* **0.2.1 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (LEVEL set in Old Tape, Multi-Tap Maker, Aging Tape, Bent: Stuck Bits).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.2.0",
-        "name": "Old Habits 0.2.0",
-        "prerelease": false,
-        "published_at": "2026-12-05T18:31:09Z",
-        "html_url": "https://github.com/GreasyCratez/OldHabits/releases/tag/v0.2.0",
-        "body": "Old Habits 0.2.0 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "oldhabits": {
         "latest": {
-          "fingerprint": "sha256:41c6d14316df964e94fccbbe56ced48f8a6b64519b7628e3b46d175edc960dad",
+          "fingerprint": "sha256:8ec0c27013c6b7cf9da288484219edb90da3d227d57a505157cc1dc5183e5b72",
           "controls": {
             "name": "Old Habits",
-            "version": "0.2.2",
+            "version": "0.2.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3109,8 +3136,8 @@
     "database_id": 1488763827,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:52:46Z",
-    "last_commit_at": "2026-12-15T02:51:11Z",
+    "pushed_at": "2026-12-17T14:24:46Z",
+    "last_commit_at": "2026-12-17T14:24:18Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3118,10 +3145,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:10:16Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-17T14:24:48Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Puddlez 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:24:48Z",
+        "html_url": "https://github.com/GreasyCratez/Puddlez/releases/tag/v0.2.0",
+        "body": "a new 3D pedal face on the PEDAL page and a control deck for the Q-Links. Skin only: sound, parameters and presets unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Puddlez 0.1.3",
@@ -3139,24 +3175,15 @@
         "html_url": "https://github.com/GreasyCratez/Puddlez/releases/tag/v0.1.2",
         "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "Puddlez 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-08T16:54:20Z",
-        "html_url": "https://github.com/GreasyCratez/Puddlez/releases/tag/v0.1.1",
-        "body": "First release. A random-modulation vibrato / chorus with a low-pass gate for Akai MPC standalones: a short delay line pushed around by random, non-periodic voltages (Rate, Damp, Depth), a recovery filter that opens with your playing (LPG), Mix and Volume, plus MPC tempo sync, input jumpers, stereo width and a BENT page of circuit bends. 18 programs.\n\n- `Puddlez-0.1.1-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Puddlez-0.1.1-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Puddlez-0.1.1-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Depth, Rate, Mix; SHIFT: Damp, LPG, Delay.\n\nTested on the MPC Key 61, MPC OS 3.10.1.12.",
-        "truncated": false
       }
     ],
     "inspections": {
       "puddlez": {
         "latest": {
-          "fingerprint": "sha256:1fed80ff4e536cc7e1c893a8a17b7d4e1b921f21b5975e12493cbfb9028c0597",
+          "fingerprint": "sha256:fc43fda782edceb6bfd9fe011b72ddd2e2cc6dc35e0dafe79a0c8bd960c1c152",
           "controls": {
             "name": "Puddlez",
-            "version": "0.1.3",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3305,19 +3332,28 @@
     "database_id": 1484986701,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:31:36Z",
-    "last_commit_at": "2026-12-13T04:15:48Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-17T14:24:53Z",
+    "last_commit_at": "2026-12-17T14:24:19Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
-    "description": "Pitch-shifting delay and reverb for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
+    "description": "Hybrid delay with pitch-shifted repeats and reverb, tap tempo, two feedback stages and a circuit-bent page.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-14T20:31:38Z"
+      "tag": "v0.1.4",
+      "published_at": "2026-12-17T14:24:57Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.4",
+        "name": "RainDropletz 0.1.4",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:24:57Z",
+        "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.4",
+        "body": "transparent bypass: with On off the dry path no longer goes through Level; the wet tail keeps Level. Also the Greasy.wtf mark on the panel (0.1.3).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "RainDropletz 0.1.3",
@@ -3335,24 +3371,15 @@
         "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.2",
         "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "RainDropletz 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-07T15:06:38Z",
-        "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.1",
-        "body": "RainDropletz 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.0:\r\n\r\n* **0.1.1 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (default LEVEL -1 dB; LEVEL set in Rising Mist, Cathedral Storm, Neon Rainwash, Bent: Flooded Basement, Bent: Broken Umbrella; Endless Cloudburst left as exempt).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "raindropletz": {
         "latest": {
-          "fingerprint": "sha256:752e4a435bd796504ad643896ceb5b178eeabcffa3de102c0f9bfad26652292f",
+          "fingerprint": "sha256:24b4f65f69a1a12251a1343cea96619d27bd8f8331e121744af4976a211b4b18",
           "controls": {
             "name": "RainDropletz",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3379,19 +3406,28 @@
     "database_id": 1484950872,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:52:50Z",
-    "last_commit_at": "2026-12-15T02:51:11Z",
+    "pushed_at": "2026-12-17T14:25:02Z",
+    "last_commit_at": "2026-12-17T14:24:20Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Bucket-brigade delay for Akai MPC standalone with 1, 2 or 4 chips, regen and a circuit-bent page. VST2, MPC OS 3.10.1+.",
+    "description": "Bucket-brigade delay with 1, 2 or 4 chips, regen that runs away into self-oscillation, tap divisions and a circuit-bent page.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:16:07Z"
+      "tag": "v0.1.4",
+      "published_at": "2026-12-17T14:25:06Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.4",
+        "name": "Relapse 0.1.4",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:25:06Z",
+        "html_url": "https://github.com/GreasyCratez/Relapse/releases/tag/v0.1.4",
+        "body": "BENT Whine is now clearly audible at full (added to the wet output after the compander and tone filter). Off and Bend Off paths unchanged.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Relapse 0.1.3",
@@ -3409,24 +3445,15 @@
         "html_url": "https://github.com/GreasyCratez/Relapse/releases/tag/v0.1.2",
         "body": "Relapse 0.1.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.1.1:\r\n\r\n* **0.1.2 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (Both Wash LEVEL -5.5 dB). Runaway and Bent: Scream Loop are self-oscillating, exempt.\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "Relapse 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-05T17:46:24Z",
-        "html_url": "https://github.com/GreasyCratez/Relapse/releases/tag/v0.1.1",
-        "body": "Relapse 0.1.1 for Akai MPC standalone (MPC OS 3.10.1 or later).\n\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "relapse": {
         "latest": {
-          "fingerprint": "sha256:f210e611366afe9056df1c7a100ab77c572d5d21536b642c00498074b835e385",
+          "fingerprint": "sha256:4b01dc468cd2c6e8c5ed9841a1eaed948d6c4e20715f34b80ce3522f0838657f",
           "controls": {
             "name": "Relapse",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3527,8 +3554,8 @@
     "database_id": 1497178792,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:52:57Z",
-    "last_commit_at": "2026-12-15T02:51:12Z",
+    "pushed_at": "2026-12-17T14:23:17Z",
+    "last_commit_at": "2026-12-17T14:23:00Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3536,10 +3563,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-15T02:48:24Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-17T14:23:20Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Rockz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:23:20Z",
+        "html_url": "https://github.com/GreasyCratez/Rockz/releases/tag/v0.2.1",
+        "body": "BENT Scoop now cuts a real 300 Hz to 1.8 kHz mid band (it was dead) and the start-up DC thump is gone. Tested on an MPC Key 61 (MPC OS 3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "Rockz 0.2.0",
@@ -3553,10 +3589,10 @@
     "inspections": {
       "rockz": {
         "latest": {
-          "fingerprint": "sha256:5e744be6715a95639ce292ad9e30bcd2b62928ffcf8c93475a5c000fa9842941",
+          "fingerprint": "sha256:2a53d66cb7215e91d365dcaac4671ff611b6da971bf970994aeebbcf58238e31",
           "controls": {
             "name": "Rockz",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3657,8 +3693,8 @@
     "database_id": 1491892032,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:53:01Z",
-    "last_commit_at": "2026-12-15T02:51:12Z",
+    "pushed_at": "2026-12-17T14:23:25Z",
+    "last_commit_at": "2026-12-17T14:23:01Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3666,10 +3702,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:10:42Z"
+      "tag": "v0.1.4",
+      "published_at": "2026-12-17T14:23:28Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.4",
+        "name": "Scrubz 0.1.4",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:23:28Z",
+        "html_url": "https://github.com/GreasyCratez/Scrubz/releases/tag/v0.1.4",
+        "body": "Default LEVEL is now 94 (-1 dB) so the default tone sits inside the level window; the Greasy.wtf mark replaces the crate icon on the BENT board. Tested on an MPC Key 61 (MPC OS 3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Scrubz 0.1.3",
@@ -3692,10 +3737,10 @@
     "inspections": {
       "scrubz": {
         "latest": {
-          "fingerprint": "sha256:a58a0aa29a4b28a0dcd6398fcbf8a54e7eb82b86cc42949d189c0db008c1ae07",
+          "fingerprint": "sha256:14df462cce0de9ff5e8a68afb73c4a7efc661bca2cc1acdd398eb31d542f0ab3",
           "controls": {
             "name": "Scrubz",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3926,8 +3971,8 @@
     "database_id": 1490491918,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:53:11Z",
-    "last_commit_at": "2026-12-15T02:51:13Z",
+    "pushed_at": "2026-12-17T14:23:35Z",
+    "last_commit_at": "2026-12-17T14:23:01Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3935,10 +3980,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-14T17:06:06Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-17T14:23:38Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Slicez 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:23:38Z",
+        "html_url": "https://github.com/GreasyCratez/Slicez/releases/tag/v0.2.0",
+        "body": "New 3D pedal skin: rendered enclosure, real knobs with engraved pointers, raised pad with the Greasy.wtf mark. No parameter, Q-Link or sound change. Tested on an MPC Key 61 (MPC OS 3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Slicez 0.1.3",
@@ -3956,24 +4010,15 @@
         "html_url": "https://github.com/GreasyCratez/Slicez/releases/tag/v0.1.2",
         "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "Slicez 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-10T13:53:13Z",
-        "html_url": "https://github.com/GreasyCratez/Slicez/releases/tag/v0.1.1",
-        "body": "Skin only. The CHECK lamp now lights only when the pedal is on (it used to be green when bypassed, so it read as on both ways), and it glows so the state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
-        "truncated": false
       }
     ],
     "inspections": {
       "slicez": {
         "latest": {
-          "fingerprint": "sha256:4aa3f55c79c64aa12508f7d21a22dae0813e41e6df8743b688e2a6cf02f8f00e",
+          "fingerprint": "sha256:2a9b8add46f77f3bb982dd5900ae487abd54cb0e18549bc03dd6f723fecb4672",
           "controls": {
             "name": "Slicez",
-            "version": "0.1.3",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4825,8 +4870,8 @@
     "database_id": 1491896059,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:53:32Z",
-    "last_commit_at": "2026-12-15T02:51:16Z",
+    "pushed_at": "2026-12-17T14:21:44Z",
+    "last_commit_at": "2026-12-17T14:21:36Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4834,10 +4879,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:12:32Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-17T14:21:47Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Tralalaz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:21:47Z",
+        "html_url": "https://github.com/GreasyCratez/Tralalaz/releases/tag/v0.2.0",
+        "body": "Skin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark. Sound, parameters and Q-Links are unchanged from 0.1.3. Tested on MPC Key 61 (MPC OS 3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Tralalaz 0.1.3",
@@ -4860,8 +4914,8 @@
     "inspections": {
       "tralalaz": {
         "latest": {
-          "fingerprint": "sha256:21d9035ebed9dc19714b8f534e4e12b0ac920c53f2999b3c9a12e24552a52d7b",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Tralalaz",
             "version": "0.1.3",
             "architectures": [
@@ -4890,8 +4944,8 @@
     "database_id": 1491483055,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:53:34Z",
-    "last_commit_at": "2026-12-15T02:51:16Z",
+    "pushed_at": "2026-12-17T14:24:24Z",
+    "last_commit_at": "2026-12-17T14:24:16Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4899,10 +4953,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-13T04:12:44Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-17T14:24:26Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Triadz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:24:26Z",
+        "html_url": "https://github.com/GreasyCratez/Triadz/releases/tag/v0.2.0",
+        "body": "Skin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark; ALT shows the same pedal in graphite. Sound, parameters, presets and Q-Links are unchanged. Tested on MPC Key 61 (MPC OS 3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Triadz 0.1.3",
@@ -4925,8 +4988,8 @@
     "inspections": {
       "triadz": {
         "latest": {
-          "fingerprint": "sha256:db998458d1f221324217af87ccafcdbbf797e1a984928c7fbefeb59ad069f8bb",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Triadz",
             "version": "0.1.3",
             "architectures": [
@@ -5316,19 +5379,28 @@
     "database_id": 1496686518,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:53:43Z",
-    "last_commit_at": "2026-12-15T02:51:17Z",
+    "pushed_at": "2026-12-17T14:25:43Z",
+    "last_commit_at": "2026-12-17T14:25:38Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "A stereo widener after a four-button 1980s pedal: antiphase BBD-style delays, plus a mid/side utility.",
+    "description": "A stereo widener with antiphase delays and a mid/side utility.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-14T17:35:55Z"
+      "tag": "v0.1.4",
+      "published_at": "2026-12-17T14:25:46Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.4",
+        "name": "Widez 0.1.4",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:25:46Z",
+        "html_url": "https://github.com/GreasyCratez/Widez/releases/tag/v0.1.4",
+        "body": "VOICE Rack vs Pedal was nearly inaudible. Rack is now clearly slower, shallower and brighter (about 0.6x rate and swing, 0.65x wet gain, longer delays, 15 kHz bandwidth). The mono sum is unchanged, so levels stay matched. Tested on MPC Key 61 (MPC OS 3.11.0.12).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Widez 0.1.3",
@@ -5342,8 +5414,8 @@
     "inspections": {
       "widez": {
         "latest": {
-          "fingerprint": "sha256:91115597b7656ccac0dd9b5d488321e0c652421dded6c6c9bdf96d9c15a44775",
-          "controls": {
+          "attempts": 0,
+          "baseline": {
             "name": "Widez",
             "version": "0.1.3",
             "architectures": [
@@ -5774,7 +5846,7 @@
     "pushed_at": "2026-12-16T20:43:32Z",
     "last_commit_at": "2026-12-16T20:43:29Z",
     "contributors": 3,
-    "open_issues": 39,
+    "open_issues": 36,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -5999,8 +6071,8 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-16T17:28:01Z",
-    "last_commit_at": "2026-12-16T17:28:00Z",
+    "pushed_at": "2026-12-17T13:37:57Z",
+    "last_commit_at": "2026-12-17T13:37:56Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -7465,8 +7537,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-17T09:29:02Z",
-    "last_commit_at": "2026-12-17T09:28:59Z",
+    "pushed_at": "2026-12-17T21:06:02Z",
+    "last_commit_at": "2026-12-17T21:05:59Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -7559,7 +7631,7 @@
   "c1t1zen1/MPC-Sample-Secrets": {
     "full_name": "c1t1zen1/MPC-Sample-Secrets",
     "database_id": 1440737653,
-    "stars": 11,
+    "stars": 12,
     "forks": 0,
     "pushed_at": "2026-11-29T09:10:28Z",
     "last_commit_at": "2026-11-29T04:13:27Z",
@@ -8857,7 +8929,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 297,
+    "stars": 298,
     "forks": 77,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -9688,12 +9760,12 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 315,
-    "forks": 37,
+    "stars": 317,
+    "forks": 38,
     "pushed_at": "2026-12-17T01:02:20Z",
     "last_commit_at": "2026-12-17T01:02:19Z",
     "contributors": 4,
-    "open_issues": 27,
+    "open_issues": 28,
     "license": "GPL-3.0",
     "description": "Custom firmware for M-VAVE FM-1",
     "default_branch": "main",
@@ -9939,7 +10011,7 @@
     "pushed_at": "2026-12-16T23:13:20Z",
     "last_commit_at": "2026-12-15T12:59:50Z",
     "contributors": 7,
-    "open_issues": 20,
+    "open_issues": 22,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -10637,11 +10709,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 246,
-    "forks": 152,
-    "pushed_at": "2026-12-17T12:56:52Z",
-    "last_commit_at": "2026-12-17T12:56:51Z",
+    "forks": 155,
+    "pushed_at": "2026-12-17T21:29:43Z",
+    "last_commit_at": "2026-12-17T21:29:42Z",
     "contributors": 131,
-    "open_issues": 23,
+    "open_issues": 29,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -10686,8 +10758,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-17T13:06:24Z",
-    "last_commit_at": "2026-12-17T13:06:08Z",
+    "pushed_at": "2026-12-17T14:08:01Z",
+    "last_commit_at": "2026-12-17T14:07:58Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -10781,8 +10853,8 @@
     "database_id": 1435951391,
     "stars": 38,
     "forks": 6,
-    "pushed_at": "2026-12-05T17:42:06Z",
-    "last_commit_at": "2026-12-05T17:42:06Z",
+    "pushed_at": "2026-12-17T17:26:26Z",
+    "last_commit_at": "2026-12-17T17:26:18Z",
     "contributors": 3,
     "open_issues": 6,
     "license": "MIT",
@@ -10798,8 +10870,8 @@
     "database_id": 1459432585,
     "stars": 48,
     "forks": 3,
-    "pushed_at": "2026-12-13T23:33:00Z",
-    "last_commit_at": "2026-12-10T23:42:18Z",
+    "pushed_at": "2026-12-17T21:22:42Z",
+    "last_commit_at": "2026-12-17T20:58:24Z",
     "contributors": 2,
     "open_issues": 3,
     "license": null,
@@ -10941,8 +11013,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-16T22:32:09Z",
-    "last_commit_at": "2026-12-16T22:32:07Z",
+    "pushed_at": "2026-12-17T21:32:16Z",
+    "last_commit_at": "2026-12-17T21:32:14Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",

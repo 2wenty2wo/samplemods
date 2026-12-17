@@ -1,7 +1,7 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-12-11",
+    "updated": "2026-12-17",
     "entries": {
       "sampqol-os": {
         "versions": "0.1.4.7 – 0.5.2",
@@ -11,14 +11,14 @@
         "versions_1_4": "0.5.0 – 0.5.2"
       },
       "melodee-sample": {
-        "versions": "0.1.0 – 0.13.1",
+        "versions": "0.1.0 – 0.18.1",
         "status": "Works",
         "checked_by": "Tested; 1.4: user report",
         "notes": "Update it by replacing its folder",
         "versions_1_4": "0.10.4"
       },
       "mpc-simple": {
-        "versions": "1.0 Beta 1 – Beta 16",
+        "versions": "1.0 Beta 1 – Beta 17",
         "status": "Works",
         "checked_by": "Tested",
         "notes": ""
@@ -30,25 +30,25 @@
         "notes": "0.1.0 needs an empty sampleboot.inplace file in its folder (SampleBoot 1.0.2 or later); 0.1.1 doesn't"
       },
       "mpc-600-s": {
-        "versions": "v1.7b – v2.1A",
+        "versions": "v1.7b – v2.2L",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": "Needs an empty sampleboot.inplace file in its folder (SampleBoot 1.0.2 or later)"
+        "notes": "Copy its release folder as it is. Its MPC600S data folder is then inside it: to use the one at the top of the card, add an empty sampleboot.inplace file. From v2.2J it starts at once from SampleBoot (before, it waited about 45 s)"
       },
       "am-mod": {
-        "versions": "r30d-beta3 – r32c",
+        "versions": "r30d-beta3 – r32e1",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": "Needs SampleBoot 1.0.3 or later"
+        "notes": "Needs SampleBoot 1.0.3 or later. Copy the contents of its autorun folder into autorun/mods/<name>/"
       },
       "dfos": {
-        "versions": "V.0.1.105 – V.0.2.0",
+        "versions": "V.0.1.105 – V.0.4.4",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": ""
+        "notes": "V.0.4.4: copy its release folder as it is"
       },
       "rhythmer-os": {
-        "versions": "0.2.0 – 0.3.0",
+        "versions": "0.2.0 – 0.4.0",
         "status": "Works",
         "checked_by": "Tested; 1.4: user report",
         "notes": "Keep its Rhythmer and Samples folders at the card root",
