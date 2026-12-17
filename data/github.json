@@ -52,44 +52,26 @@
     "database_id": 1486300159,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-12-16T20:59:00Z",
-    "last_commit_at": "2026-12-14T11:37:55Z",
+    "pushed_at": "2026-12-17T09:36:51Z",
+    "last_commit_at": "2026-12-17T09:36:49Z",
     "contributors": 3,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": null,
     "description": "SamplOS releases, illustrated manual, and Plugin SDK for the Akai MPC Sample",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0-beta.157-instruments.26",
-      "published_at": "2026-12-14T11:39:20Z"
+      "tag": "v0.1.0-beta.157-instruments.28",
+      "published_at": "2026-12-17T09:06:58Z"
     },
     "releases": [
       {
-        "tag": "v0.1.0-beta.157-instruments.26",
-        "name": "SamplOS v0.1.0-beta.157-instruments.26",
+        "tag": "v0.1.0-beta.157-instruments.28",
+        "name": "SamplOS v0.1.0-beta.157-instruments.28",
         "prerelease": false,
-        "published_at": "2026-12-14T11:39:20Z",
-        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.26",
-        "body": "- **Live pad erase.** While a sequence plays on Main, hold ERASE and a pad. SamplOS removes that pad’s hits as the playhead reaches them and stops when you release either control.\n- **Sample Edit and Trim.** Start and End show exact frames and times, and the waveform shades audio outside the playable range. Turn K1 or K3 to move a marker, hold SHIFT for single-frame movement, and press SHIFT + B3 to crop.\n- **Pad Tune and Chop.** Tune opened from the tool grid edits the pad. B3 renders pitch and SHIFT + B3 analyzes key and BPM. Chop keeps the source waveform in view, merges the selected edge, and explains common assignment failures.\n- **Background sample edits.** Crop, Normalize, Bit Reduce, and Channels write new WAVs in the background. A finished edit checks its original target before applying.\n- **Audio performance and recovery.** Reduced processing overhead for stereo USB and Arranger playback. Improved recovery from interrupted audio transfers and fixed bugs in recording, slice playback, and stereo echo.\n\n[Setup and installer](https://mpcpluginlab.com/samplos#os-zips) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0-beta.157-instruments.25",
-        "name": "SamplOS v0.1.0-beta.157-instruments.25",
-        "prerelease": false,
-        "published_at": "2026-12-13T11:37:44Z",
-        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.25",
-        "body": "- **USB MIDI and DAW sync.** Play and record notes or chords from a computer over USB-C. Follow the DAW’s MIDI clock and transport, or send sequenced notes to USB-C or TRS MIDI Out.\n- **Live MIDI Out.** Play DAW instruments from the pads and 16 Levels, including chords, progressions, ratchets, and arpeggios. Pitch mode follows the selected octave, key, and scale.\n- **Arranger MIDI output.** Set a destination and channel per track. Explicitly routed tracks play together as the transport runs. Choose local playback, external playback, or both.\n- **Arranger MIDI input.** Give each sequence track its own input port and channel, turn monitoring on or off, and arm multiple tracks for the same take. Recording follows the armed tracks as you move the cursor.\n- **MIDI Settings.** Expand MIDI in Settings with B2 or an encoder press to find Clock In, Out, Out Channel, and Live MIDI Out together.\n- **Live MIDI sample playback.** Incoming notes use a short fade on abrupt sample starts to reduce clicks.\n\n[Setup and installer](https://mpcpluginlab.com/samplos#os-zips) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0-beta.157-instruments.24",
-        "name": "SamplOS v0.1.0-beta.157-instruments.24",
-        "prerelease": false,
-        "published_at": "2026-12-13T08:49:39Z",
-        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.24",
-        "body": "- **Copy Automation.** In the Arranger, press B3 to copy a clip or a multi-clip selection. When the clips overlap mixer or insert automation on their tracks, choose which lanes to copy. The footer shows B3 Copy while a clip and an automation lane are selected.\n- **Triplet Record Quantize.** In the Sequencer, B3 cycles through straight and triplet divisions. Triplets are marked T, from 1/4T through 1/128T. Projects saved with a triplet division require this release or later.\n- **Ratchet recording.** Opening 16 Levels from Main keeps rolls on the selected sequence and source pad when you arm recording, even in a project with an Arranger timeline.\n- **Pad and audition playback.** Sample starts and retriggers use a short smoothing ramp to reduce clicks and pops.\n\n[Setup and installer](https://mpcpluginlab.com/samplos#os-zips) · [Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
+        "published_at": "2026-12-17T09:06:58Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.28",
+        "body": "**Stems and SmartKit are ready after copying the installer files to the SD card.** This ZIP includes the native worker and all four separation models for vocals, drums, bass, and other.\n\nExtract the ZIP and copy `autorun` and `SamplOS` to the root of the card. Merge the `SamplOS` folder when updating an existing card to keep its projects and recordings. On firmware 1.4.0.8, also copy the separate `autorun.sh` to the card root. See `README.txt` for startup steps.\n\nIncludes beta .27’s fractional BPM, Piano Roll pad colors and filtering, project defaults, and Song mode handoff fix.\n\n**On-board user manual**\n\nOn the MPC, press **SHIFT + Pad 8** to open Settings, then choose **User Manual**. The illustrated manual is built into this installer and works offline. It covers the bundled Stems setup, fractional tempo, and Piano Roll pad filtering and colors.\n",
         "truncated": false
       }
     ],
@@ -5787,7 +5769,7 @@
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
-    "stars": 30,
+    "stars": 31,
     "forks": 6,
     "pushed_at": "2026-12-16T20:43:32Z",
     "last_commit_at": "2026-12-16T20:43:29Z",
@@ -7483,8 +7465,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-16T00:15:58Z",
-    "last_commit_at": "2026-12-16T00:14:08Z",
+    "pushed_at": "2026-12-17T09:29:02Z",
+    "last_commit_at": "2026-12-17T09:28:59Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -8875,7 +8857,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 295,
+    "stars": 297,
     "forks": 77,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -9957,7 +9939,7 @@
     "pushed_at": "2026-12-16T23:13:20Z",
     "last_commit_at": "2026-12-15T12:59:50Z",
     "contributors": 7,
-    "open_issues": 19,
+    "open_issues": 20,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -10531,6 +10513,54 @@
     ],
     "archived": false
   },
+  "moo-audio/claw-chain": {
+    "full_name": "moo-audio/claw-chain",
+    "database_id": 1498509696,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-17T11:42:40Z",
+    "last_commit_at": "2026-12-17T11:42:38Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Claw Chain: frequency-range (12-band spectral) sidechain for Akai MPC. Tested on MPC Live III (Gen2) and MPC One (Gen1); MPC 3 desktop; MPC Sample Knob FX.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.0",
+      "published_at": "2026-12-17T11:39:43Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.0",
+        "name": "Claw Chain 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T11:39:43Z",
+        "html_url": "https://github.com/moo-audio/claw-chain/releases/tag/v1.2.0",
+        "body": "**The key in one colour, the cut where it really is.**\n\n![Claw Chain on MPC](https://raw.githubusercontent.com/moo-audio/claw-chain/a0cf8a4f1fabc2c14ff16372a1355450d4235cc7/docs/screenshots/catalog-card.png)\n\n### New in 1.2.0\n- **The key is violet everywhere**: its marks over the MONITOR spectrum (a glowing cap on every column), its columns on a Key, the KEY meter and the LINKED light on MAIN. The cut stays mint.\n- **The cut zone shows the real cut**: MONITOR now draws what the filters actually cut at each column's frequency. Before, a cut at 60–150 Hz also showed up at 20–50 Hz, so a kick with no lows seemed to cut the sub.\n- **A short kick stays readable**: the key's columns and marks fall over Release (0.25–0.5 s) instead of blinking out.\n- **Width is smooth**: Drive, Crush and Ring grow into the range continuously instead of in 5/6-octave steps; the LFO on Width no longer jumps.\n\n### Requirements\nMPC OS 3.10.1+ with External Plugin Support (Preferences > Enhancements).\n\n### Tested\nMPC Live III (Gen2) and MPC One (Gen1), MPC OS 3.11.0, plus the SDK's host simulator and the plugin's two-instance link test (all pass). Gen1 MPCs are the slowest: keep an eye on the CPU meter with several instances.\n\n### Install\nDownload **claw-chain-1.2.0-mpc-sdk.zip** below (not \"Source code\"). Unzip and copy the `Moo - VST - Claw Chain` folder into `VST2 Plugins` on your MPC drive (see INSTALL.txt inside the zip).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.1.0",
+        "name": "Claw Chain 1.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T10:27:19Z",
+        "html_url": "https://github.com/moo-audio/claw-chain/releases/tag/v1.1.0",
+        "body": "**See the key, choose how closely the cut follows it.**\n\n![Claw Chain on MPC](https://raw.githubusercontent.com/moo-audio/claw-chain/b5e1e7ccc42f125a32f9c052e5ac49639d0d3109/docs/screenshots/catalog-card.png)\n\n### New in 1.1.0\n- **Key Follow** (MONITOR page): how closely the cut follows the key's spectrum. 100%: only where the key plays, so a kick with its lows filtered off leaves the bass's lows alone. 0%: the whole Low..High range alike, like a plain ducker. Default 50%. Every preset sets its own (Full Pump 0%, Vocal Space 75%...).\n- **Key marks on the spectrum**: a Target now draws the key's level over every band, so you see the key's curve right on top of what it cuts.\n- **Tap the legend to hide a layer**: Outside the band, Cut by the key and Key can each be hidden (the item reads \"(hidden)\"); the bars after the cut always stay.\n- **Calmer picture**: bars outside Low..High are a dusty rose instead of grey, so the band you work on stands out.\n- **FX page**: the Live view switch is gone (the display is always live).\n\n### Upgrading from 1.0.0\nA project saved with 1.0.0 opens with Key Follow at 100% (the old, unused slot it reuses). Turn it down to taste.\n\n### Requirements\nMPC OS 3.10.1+ with External Plugin Support (Preferences > Enhancements).\n\n### Tested\n1.1.0: the SDK's host simulator and the plugin's two-instance link test (all pass), and installed in MPC 3 desktop (Windows). On hardware, 1.0.0 was tested on MPC Live III (Gen2) and MPC One (Gen1), MPC OS 3.11.0; 1.1.0 has not been re-tested on hardware yet.\n\n### Install\nDownload **claw-chain-1.1.0-mpc-sdk.zip** below (not \"Source code\"). Unzip and copy the `Moo - VST - Claw Chain` folder into `VST2 Plugins` on your MPC drive (see INSTALL.txt inside the zip).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.0.0",
+        "name": "Claw Chain 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-16T22:50:59Z",
+        "html_url": "https://github.com/moo-audio/claw-chain/releases/tag/v1.0.0",
+        "body": "**Make room for the kick only where it actually plays.**\n\nClassic sidechain pumps the whole track. Claw Chain splits it into 12 bands and ducks only the ones the key is using, so your bass keeps its body above the kick and the mix stays loud and clear.\n\n![Claw Chain on MPC](https://raw.githubusercontent.com/moo-audio/claw-chain/b5e1e7ccc42f125a32f9c052e5ac49639d0d3109/docs/screenshots/catalog-card.png)\n\n### Set it up in a minute\n1. Put Claw Chain on the kick track and set Mode to **Key**.\n2. Put it on the bass (or any track that should make room) and leave it on **Target**, same Link.\n3. Set the range with **Low / High** and how hard with **Amount**. Watch it work on the **MONITOR** page.\n\n### What's inside\n- **Amount, Threshold, Attack, Release**: from a gentle carve to a hard pump.\n- **Live spectrum**: see exactly what the key cuts, band by band.\n- **Edge FX**: Drive, Bloom, Ring and Crush on the ducked edge, with Tail and a tempo-synced LFO. They play only while the key hits.\n- **One Key, many Targets**: up to 8 independent Links per project.\n- **Light when idle**: when the tracks are silent the filters sleep, and the first sound wakes them with no change in the sound.\n- **10 presets**: Kick vs Bass, Vocal Space, Snare Pocket, Hat Hole, Full Pump, Gentle Glue and more, three of them with edge FX. Knob FX mappings included.\n\n### Requirements\nMPC OS 3.10.1+ with External Plugin Support (Preferences > Enhancements).\n\n### Tested on\nMPC Live III (Gen2) and MPC One (Gen1), MPC OS 3.11.0, and MPC 3 desktop (Windows). Gen1 MPCs are the slowest: keep an eye on the CPU meter with several instances.\n\n### Install\nDownload **claw-chain-1.0.0-mpc-sdk.zip** below (not \"Source code\"). Unzip and copy the `Moo - VST - Claw Chain` folder into `VST2 Plugins` on your MPC drive (see INSTALL.txt inside the zip).\n\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "odeo0/usb-declick-mpc-sample": {
     "full_name": "odeo0/usb-declick-mpc-sample",
     "database_id": 1467485435,
@@ -10607,11 +10637,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 246,
-    "forks": 151,
-    "pushed_at": "2026-12-17T01:38:07Z",
-    "last_commit_at": "2026-12-17T01:38:06Z",
-    "contributors": 129,
-    "open_issues": 26,
+    "forks": 152,
+    "pushed_at": "2026-12-17T11:36:40Z",
+    "last_commit_at": "2026-12-17T11:01:37Z",
+    "contributors": 130,
+    "open_issues": 34,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -10656,8 +10686,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-17T03:20:26Z",
-    "last_commit_at": "2026-12-17T03:20:23Z",
+    "pushed_at": "2026-12-17T11:11:16Z",
+    "last_commit_at": "2026-12-17T11:11:13Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,

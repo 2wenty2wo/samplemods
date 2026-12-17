@@ -4,7 +4,7 @@ SamplOS is a standalone sampling, sequencing, and arranging environment for the 
 
 [Latest GitHub release](https://github.com/AldanisVigo/SamplOS-Releases/releases/latest) · [SamplOS installer](https://mpcpluginlab.com/samplos) · [Plugin SDK ZIP](sdk/samplos-plugin-sdk-1.0%2Be80fbf2e.zip)
 
-Current installer **v0.1.0-beta.157-instruments.26**.
+Current installer **v0.1.0-beta.157-instruments.28**.
 
 [AI Sample Generation](#ai-sample-generation) · [External MIDI](#external-midi) · [Recording setup](#recording-and-input-setup) · [Expansions and Keygroups](#mpc-expansions-and-keygroups) · [Arranger](#arranger) · [Mixer](#mixers-and-routing) · [Insert FX](#inserts-and-effects)
 
@@ -18,15 +18,15 @@ There is still a risk of device damage, including bricking, especially if you us
 Use SamplOS at your own risk. To the extent permitted by applicable law, the SamplOS developers and distributors assume no responsibility for any bricked or damaged MPC Sample device resulting from the installation or use of the software.
 
 ### Choose an install ZIP
-Open Downloads on the SamplOS page and choose Download ZIP. The installer is available without an account. Check the firmware and installation steps in the ZIP’s README.txt. Instruments and effects are available separately in the plugin catalog.
+Open Downloads on the SamplOS page and choose Download ZIP. The installer is available without an account. The installer is available without an account. Check the firmware and installation steps in the ZIP’s README.txt. Instruments and effects are available separately in the plugin catalog.
 
 ### Copy the install to the card
-Back up your microSD card. If the MPC Sample already reads it, keep its format and volume name. Extract the ZIP, then copy its entire autorun folder to the card root. On firmware 1.4.0.8, also copy the separate autorun.sh to the card root and follow the Developer Mode steps in README.txt. For an update, replace both startup items that apply to your firmware. Leave projects, recordings, expansions, and optional packs in place. SamplOS renames the legacy data folder to SamplOS when that name is available. If both folders exist, keep both.
+Back up your microSD card. If the MPC Sample already reads it, keep its format and volume name. Extract the ZIP, then copy its autorun and SamplOS folders to the card root. Merge SamplOS with any existing SamplOS folder to keep projects and recordings. On firmware 1.4.0.8, also copy the separate autorun.sh to the card root and follow the Developer Mode steps in README.txt. For an update, replace both startup items that apply to your firmware. Leave projects, recordings, expansions, and optional packs in place. SamplOS renames the legacy data folder to SamplOS when that name is available. If both folders exist, keep both.
 
 Eject the card from the computer. With the MPC powered off, insert the card and turn it on.
 
 ### Use SamplOS with SampleBoot
-Keep the card's current volume name. With SampleBoot installed, copy the ZIP's autorun folder and separate autorun.sh into autorun/mods/SamplOS/ on the card. Keep SampleBoot's own startup files at the card root. Start the MPC and select SamplOS from SampleBoot's menu. Keep SamplOS and Expansions at the card root for projects, recordings and expansion samples. To update this installation, replace the SamplOS files inside its mod folder.
+Keep the card's current volume name. With SampleBoot installed, copy the ZIP's autorun folder and separate autorun.sh into autorun/mods/SamplOS/ on the card. Copy or merge the ZIP's SamplOS folder at the card root with the Stem Runtime. Keep SampleBoot's own startup files at the card root. Start the MPC and select SamplOS from SampleBoot's menu. Keep SamplOS and Expansions at the card root for projects, recordings and expansion samples. To update this installation, replace the SamplOS files inside its mod folder.
 
 ### Main screen
 ![The waveform and trim markers sit above the 16 pads. Sequence timing is on the left and CPU and memory are on the right.](manual-images/main.png)
@@ -39,7 +39,7 @@ The strip above the workspace shows the current assignments. The smaller line sh
 ### Make a first beat
 Press SAMPLE SELECT. Browse with the wheel, push to open a folder, tap a destination pad and push on a WAV to assign it. Repeat for more pads.
 
-Press SEQ for the grid. Push on empty drum cells to add hits or use SEQ REC and PLAY to record your pads. Press STOP. Open the Arranger with SHIFT + Pad 12 and press B1 to place the current sequence. Press PLAY to hear it.
+Press SEQ to open Piano Roll, then SHIFT + B1 to open Drum Grid. Push on empty drum cells to add hits or use SEQ REC and PLAY to record your pads. Press STOP. Open the Arranger with SHIFT + Pad 12 and press B1 to place the current sequence. Press PLAY to hear it.
 
 ### Main status
 Press SAMPLE to return to Main. Tap pads to choose and audition sounds. PAD BANK changes the active bank. Main shows the selected waveform, Time Signature, Full Level, Q, TC and the count-in icon.
@@ -49,6 +49,18 @@ During playback, Main and the sequence grid flash the pads hit by the selected s
 Q controls whether recording is quantized. TC shows whether a time-correction division is set. Full Level plays live pads at full velocity. CPU and MEM report device usage.
 
 ## Changelog
+
+### v0.1.0-beta.157-instruments.28
+
+- **Stems and SmartKit.** The installer ZIP includes the worker and all four stem models. Extract the ZIP and copy the `autorun` and `SamplOS` folders to the SD card root. Merge `SamplOS` with the existing folder when updating to preserve projects and recordings.
+- **On-board manual.** Press SHIFT + Pad 8 to open Settings, then choose User Manual. The illustrated guide works offline and covers bundled Stems and SmartKit, fractional BPM, and the Piano Roll pad filter and colors.
+
+### v0.1.0-beta.157-instruments.27
+
+- **Fractional BPM.** Project Timing and Sequence Timing have separate whole-BPM and hundredths fields. Use the encoder to enter values such as 90.03 BPM.
+- **Piano Roll.** SEQ opens Piano Roll and SHIFT + B1 switches to Drum Grid. In Piano Roll, SHIFT + PAD FX opens the picker. Filter one or more pads and use the matching colors on notes, pad tiles, and MPC pad lights.
+- **New-project defaults.** New projects start at 90 BPM with 1/16 Time Correct, record quantize, metronome, and count-in enabled. Saved and recovered projects restore their own settings.
+- **Song mode.** Improved note handoffs when moving between sequences.
 
 ### v0.1.0-beta.157-instruments.26
 
@@ -493,15 +505,15 @@ PLAY auditions the entire source WAV, STOP ends audition, and B2 plays just the 
 ### Separate and assign stems
 In Sample Edit, choose STEMS. Turn the wheel to focus a stem, push to include or exclude it, and use minus or plus to change its destination. SHIFT + a pad assigns that physical pad in the active bank.
 
-B3 starts separation. Follow the progress message and use B3 again to cancel while working. The finished files go to SamplOS/Stems. If models are missing, install the separate stem runtime under SamplOS/StemRuntime on the card.
+B3 starts separation. Follow the progress message and use B3 again to cancel while working. The finished files go to SamplOS/Stems. The installer ZIP includes the worker and models in SamplOS/StemRuntime. Copy the SamplOS folder to the card root along with autorun. Merge the SamplOS folder when updating to keep existing projects and recordings.
 
 ## Sequences and timing
 
 ### Project timing
 On Main, the sequence grid, or the Arranger, hold TAP TEMPO for about a
-second to open Project Timing. Turn the encoder to adjust BPM. Press it to
-select Time Signature, then turn it to choose a meter. Press B2 to apply
-or B1 to cancel. The project meter sets Arranger bars and count-in.
+second to open Project Timing. Turn the encoder to edit the whole BPM. Push
+it to select the hundredths field and turn it to edit values like 90.03 BPM.
+Push again to select Time Signature. Press B2 to apply or B1 to cancel. The project meter sets Arranger bars and count-in.
 Individual sequences keep their own time signatures. In Arranger, the metronome follows the playing pattern clip’s meter and accents its downbeat. The Arranger ruler continues to use the project meter.
 
 ### Sequence timing
@@ -515,7 +527,7 @@ To delete a sequence, press ERASE in the selector and tap its lit pad. Check the
 Sequence notes, sounds, inserts, tempo and meter belong to that sequence. Choose the right sequence before assigning samples or an instrument.
 
 ### Tempo, meter and swing
-With playback stopped, SHIFT + Pad 5 opens MotherDucky on Main and Sequence Timing in the grid. Main opens on Time Signature. The grid opens on Tempo. Push the encoder to switch fields, turn to edit, then press B2 to apply. B3 puts sequence tempo back on Follow Project.
+With playback stopped, SHIFT + Pad 5 opens MotherDucky on Main and Sequence Timing in the grid. Main opens on Time Signature. The grid opens on whole BPM. Push the encoder to cycle through whole BPM, hundredths, and time signature. Turn to edit and press B2 to apply. B3 puts sequence tempo back on Follow Project.
 
 K3 on Main adjusts swing without rewriting notes. Tap TAP TEMPO at least three times to set the project BPM. Hold the button to open Project Timing. A sequence with an explicit tempo override keeps its own tempo. K2 in the sequencer adjusts sequence tempo and K3 sets length.
 
@@ -530,7 +542,7 @@ Use B3 in the grid to pick the time-correction division. The T options are tripl
 ![Drum grid rows represent pad lanes. The focused cell shows where the encoder will act.](manual-images/drum-grid.png)
 
 ### Move around the grid
-Press SEQ to open the sequencer. SHIFT + B1 switches between Drum Grid (pad lanes) and Piano Roll (pitches). Both views edit the same sequence. Turn the wheel to move the cursor in time. Hold SHIFT and turn to move through rows. The Move and Note Length tools provide dedicated controls for changing selected notes.
+Press SEQ to open Piano Roll (pitches). Press SHIFT + B1 to switch to Drum Grid (pad lanes), then press it again to return to Piano Roll. Both views edit the same sequence. Turn the wheel to move the cursor in time. Hold SHIFT and turn to move through rows. The Move and Note Length tools provide dedicated controls for changing selected notes.
 
 B2 cycles time zoom. SHIFT + fader changes time zoom directly. With no notes selected, the fader changes the number of visible rows.
 
@@ -541,6 +553,13 @@ SHIFT + B2 swaps the visible pad lanes. SHIFT + PAD FX opens the row icon picker
 
 ### Piano roll
 ![Piano keys show pitch at left. The active tool and cursor are visible above and inside the grid.](manual-images/piano-roll.png)
+
+### Show one pad or several
+In Piano Roll, press **SHIFT + PAD FX** to open Piano Roll Pads. Tap a pad to show it, then tap more pads to compare their notes. **SHIFT + pad** shows only that pad. **PAD BANK** browses banks A–H without losing the pads already picked. Press **B3** or push the encoder to apply, **B2** to show every pad, or **B1** to cancel.
+
+Each pad tile and MPC pad light uses the hue of its notes in Piano Roll. Hidden pads keep their hue and appear dimmer. In the picker, the pad lights follow the bank you are browsing.
+
+Notes use the pad colours shown in the picker. Pads at the same pitch get separate strips so their timing can be compared. The header shows the selected pad or the number of pads shown and the pad used for drawing. Tap a shown pad in the roll to make it the edit target when notes overlap. The filter applies to selection and note edits, including Select All, and all notes still play. With one pad shown, paste places the copied notes on that pad in the active sequence.
 
 ### Draw notes and set their length
 In Piano Roll, hold SHIFT and turn K1 until the header says DRAW. SHIFT + Pad 13 also switches between Cut and Draw. Turn the wheel to pick a time and use SHIFT + wheel to pick a pitch. Push the encoder or press B1 in an empty spot to add a note.
@@ -579,7 +598,7 @@ Choose CUT AT PLAYHEAD in either grid. With transport stopped, place the cursor 
 
 ### Select every note in the sequence
 
-In the Drum Grid or Piano Roll, hold **SHIFT** and turn **K1** to choose **Select All**, then press **B1**. This selects every note in the current sequence across all bars and rows, including notes outside the visible grid. Press **ERASE** to delete the selection, or use another tool on it. Press **SHIFT + −** to undo the deletion and **SHIFT + +** to redo it.
+In the Drum Grid or Piano Roll, hold **SHIFT** and turn **K1** to choose **Select All**, then press **B1**. This selects notes across all bars and rows of the current sequence, including notes outside the visible grid. In a filtered Piano Roll, it selects notes only on the shown pads. Press **ERASE** to delete the selection, or use another tool on it. Press **SHIFT + −** to undo the deletion and **SHIFT + +** to redo it.
 
 To snap existing notes to the grid, select them and press **SHIFT + Pad 14**. Press **B1 Apply** to Time Correct their starts or **B3 Cancel**. If TC is off, the prompt uses the last enabled division. Pitch, velocity and duration stay as recorded. Note Repeat records at its own division and applies real-time swing during playback.
 
@@ -616,7 +635,7 @@ With notes selected, K1 nudges timing in fine steps. Minus and Plus move selecte
 In Piano Roll, K2 transposes the selection and SHIFT + B2 duplicates it one octave up. With no selection, K2 changes sequence tempo. K3 changes sequence length.
 
 ### Record, quantize and undo
-New projects start at **130 BPM**, with **TC Off**, **record quantize Off**, and **Swing 50%**. Sequences inherit the project tempo until you assign a sequence tempo. Saved projects restore their own settings.
+New projects start at **90 BPM** with **TC 1/16**, **record quantize On**, **metronome On**, **count-in On**, and **Swing 50%**. Sequences inherit the project tempo until you assign a sequence tempo. Saved projects restore their own settings.
 
 Press SEQ REC to arm, PLAY to run the sequence and STOP when finished. B3 cycles TC through 1/4, 1/8, 1/16, 1/32, 1/64, 1/128 and Off. SHIFT + B3 toggles record quantize. Choose a division and turn record quantize on to snap incoming hits. Changing the division leaves recorded notes in place.
 
