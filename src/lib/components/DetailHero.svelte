@@ -153,7 +153,7 @@
 				{/if}
 				{#if mod.status === 'removed'}
 					<p class="detail-removed-note">
-						The maker deleted the source repository. Details are as last captured.
+						{mod.repo ? 'This repository is unavailable.' : 'This project is unavailable.'} Details are from the last update.
 					</p>
 				{/if}
 				{#if mod.note}

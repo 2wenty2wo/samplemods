@@ -28,4 +28,22 @@ const local = renderMarkdown('[Guide](guide.pdf) ![Screen](/images/screen.png)<s
 assert.match(local, /href="https:\/\/maker.example\/products\/synth\/guide.pdf" target="_blank" rel="noopener nofollow"/);
 assert.match(local, /src="https:\/\/maker.example\/images\/screen.png"/);
 assert.doesNotMatch(local, /script|javascript:|onerror|github.com/);
+// Removed repositories keep readable text and independent destinations, not dead links or images.
+const unavailable = renderMarkdown(`
+[**Guide**](guide.md) [section](#install) [release](https://www.github.com/OWNER/Project/releases)
+![panel](images/panel.png) [raw](https://raw.githubusercontent.com/owner/project/main/page.md)
+[archive](https://codeload.github.com/owner/project/zip/main) [api](https://api.github.com/repos/owner/project/releases)
+[other](https://github.com/owner/project-extra) [doc](https://maker.example/guide)
+![other](https://raw.githubusercontent.com/owner/other/main/panel.png) [contact](mailto:help@example.org)
+`, { ...options, status: 'removed' });
+assert.match(unavailable, /<strong>Guide<\/strong> section release/);
+assert.doesNotMatch(unavailable, /owner\/project\/|<a\b[^>]*>raw<|<a\b[^>]*>archive<|<a\b[^>]*>api</i);
+for (const href of ['https://github.com/owner/project-extra', 'https://maker.example/guide', 'mailto:help@example.org']) {
+	assert.ok(unavailable.includes(`href="${href}"`));
+}
+assert.ok(unavailable.includes('src="https://raw.githubusercontent.com/owner/other/main/panel.png"'));
+assert.match(renderMarkdown('[clone](https://github.com/Owner/Project.git)', { ...options, status: 'removed' }), /<p>clone<\/p>/);
+assert.match(renderMarkdown('[guide](install.md)', { repo: 'another/tool', status: 'removed' }), /<p>guide<\/p>/);
+assert.match(renderMarkdown('[guide](install.md)', { repo: 'another/tool', status: 'archived' }), /<a href=/);
+assert.match(renderMarkdown('[guide](install.md)', { website: 'https://example.org', status: 'removed' }), /href="https:\/\/example.org\/install.md"/);
 console.log('Markdown checks passed: safe HTML, relative URLs, external links, badges and duplicate titles.');

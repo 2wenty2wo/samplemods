@@ -67,6 +67,7 @@ export function buildMakers(entries, history, profiles = {}, entryDetails = {}) 
 			return {
 				...release, author: name, entryId: project.id, entryName: project.name, entryPath: entryPath(project),
 				section: project.section, status: project.status ?? null,
+				...(project.status === 'removed' && project.repo && { html_url: null }),
 				label: releaseDisplayLabel(release.tag, release.name),
 				thumb: project.screenshots?.length ? { kind: 'shot', src: project.screenshots[0] } : { kind: project.logo ? 'logo' : 'splash', src: project.logo ?? null },
 				body_html: '', excerpt: '', truncated: false

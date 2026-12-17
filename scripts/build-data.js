@@ -4,6 +4,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { targetsGithubRepo } from '../src/lib/categories.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 import { readEntries } from './catalog.js';
 import { COMPAT_LAUNCHERS, readCompat } from './compat.js';
@@ -272,7 +273,8 @@ for (const { id, section, dir, record: raw, media } of entries) {
 	const fromRepo = readmePath === mirroredReadmePath;
 	// A readme_path README resolves its relative links and images from its own folder.
 	const sourcePath = (fromRepo && raw.readme_path) || gh.readme_path || 'README.md';
-	const markdownOptions = { repo: raw.repo, website: raw.website, branch: gh.default_branch ?? 'main', readmePath: sourcePath, name: raw.name };
+	const removedRepo = raw.status === 'removed' ? raw.repo : null;
+	const markdownOptions = { repo: raw.repo, website: raw.website, status: raw.status, branch: gh.default_branch ?? 'main', readmePath: sourcePath, name: raw.name };
 	const readmeText = !fs.existsSync(readmePath) ? ''
 		: fromRepo ? readmeForEntry(fs.readFileSync(readmePath, 'utf8'), raw.readme_path)
 			: fs.readFileSync(readmePath, 'utf8');
@@ -305,7 +307,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		readme_html: readmeText ? renderMarkdown(readmeText, markdownOptions) : '',
 		readme_from_repo: fromRepo,
 		// The About footer links to the file actually shown, not the root README.
-		readme_url: fromRepo && raw.readme_path
+		readme_url: fromRepo && raw.readme_path && !removedRepo
 			? `https://github.com/${raw.repo}/blob/${encodeURIComponent(markdownOptions.branch)}/${raw.readme_path.split('/').map(encodeURIComponent).join('/')}`
 			: null,
 		...(videos.length ? { videos } : {}),
@@ -347,9 +349,11 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		id,
 		section,
 		...raw,
+		// Filter once for both website fallbacks and the public catalog. Keep the repo for recovery.
+		...(targetsGithubRepo(raw.website, removedRepo) && { website: undefined }),
 		...(raw.downloads && { downloads: raw.downloads.flatMap(row => {
 			const url = row.url ?? gh.packages?.[packageKey(row)]?.url;
-			return url ? [{ label: row.label, url }] : [];
+			return url && !targetsGithubRepo(url, removedRepo) ? [{ label: row.label, url }] : [];
 		}) }),
 		...fwMeta,
 		...(raw.hosts?.length
@@ -377,6 +381,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 				const name = match?.name ?? base.name ?? null;
 				return {
 					...base,
+					...(targetsGithubRepo(base.html_url, removedRepo) && { html_url: null }),
 					label: match?.label ?? releaseDisplayLabel(base.tag, name)
 				};
 			};

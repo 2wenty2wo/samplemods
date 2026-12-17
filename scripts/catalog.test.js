@@ -413,7 +413,8 @@ try {
 			]
 		}
 	}));
-	write('apps/fork/app.yaml', 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n');
+	const forkRecord = 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n';
+	write('apps/fork/app.yaml', forkRecord);
 	const currentZip = 'https://github.com/owner/player/releases/download/FX-v1.1.0/FX-1.1.0-mpc.zip';
 	write('apps/player/app.yaml', playerBase + playerYoutubeRule + `downloads:
   - label: FX
@@ -431,7 +432,7 @@ try {
     url: https://example.org/manual
 `);
 	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/tube': { inspections: { tube: { latest: { controls: { name: 'Tube', knobs: ['Mix'] } }, pack: { controls: [{ name: 'Echo' }, { name: 'Drive' }] }, pending: { attempts: 1 } } } }, 'owner/player': { packages: { 'FX-v:*-mpc.zip': { url: currentZip } }, default_branch: 'develop', readme_path: 'docs/README.md',
-		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' }, releases: [{ tag: 'v1', body: '**New**<iframe>unsafe</iframe>', html_url: 'https://github.com/owner/player/releases/tag/v1' }] } }));
+		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' }, releases: [{ tag: 'v1', body: '**New** [Notes](notes.md)<iframe>unsafe</iframe>', html_url: 'https://github.com/owner/player/releases/tag/v1' }] } }));
 	let result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);
 	let output = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/data.json')));
@@ -487,6 +488,28 @@ try {
 	], { encoding: 'utf8' });
 	assert.equal(offlineBuild.status, 0, offlineBuild.stderr);
 	assert.deepEqual(JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos, playerVideos, 'offline build gives the same videos');
+	// A removed project retains its identity and history, not links into the missing repository.
+	const activePlayer = fs.readFileSync(path.join(dataDir, 'apps/player/app.yaml'), 'utf8');
+	write('apps/player/app.yaml', activePlayer + 'status: removed\nwebsite: https://github.com/owner/player#docs\n');
+	write('apps/fork/app.yaml', forkRecord + 'status: removed\nwebsite: https://maker.example/fork\nreadme_path: docs/README.md\n');
+	const unavailableBuild = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
+	assert.equal(unavailableBuild.status, 0, unavailableBuild.stderr);
+	for (const file of ['src/lib/data.json', 'static/catalog.json']) {
+		const published = JSON.parse(fs.readFileSync(path.join(fixture, file)));
+		const gone = published.find(entry => entry.id === 'player');
+		assert.equal(gone.repo, 'owner/player');
+		assert.equal(gone.website, undefined);
+		assert.deepEqual(gone.downloads, [{ label: 'Manual', url: 'https://example.org/manual' }]);
+		assert.equal(published.find(entry => entry.id === 'fork').website, 'https://maker.example/fork');
+	}
+	const unavailable = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
+	assert.equal(unavailable.fork.readme_url, null);
+	assert.match(unavailable.player.readme_html, /<p>Guide<\/p>/);
+	assert.equal(unavailable.player.releases[0].html_url, null);
+	assert.equal(unavailable.player.release_history[0].tag, 'v1');
+	assert.match(details.player.releases[0].body_html, /href="[^"]+notes.md"/);
+	assert.match(unavailable.player.releases[0].body_html, /<strong>New<\/strong> Notes/);
+	write('apps/fork/app.yaml', forkRecord);
 	// Changing or removing the rule takes effect on the next build, without touching the cache.
 	const cacheBefore = fs.readFileSync(path.join(dataDir, 'watch.json'), 'utf8');
 	write('apps/player/app.yaml', playerBase + playerYoutubeRule + '  match: all\n');
@@ -532,7 +555,6 @@ try {
 
 	// readme_path: About comes from the chosen file, links and images resolve from its folder,
 	// and a cached copy of any other file (the root README) is never shown.
-	const forkRecord = 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n';
 	write('apps/fork/app.yaml', forkRecord + 'readme_path: ports/mpc-sample/README.md\n');
 	write('readme/fork.md', '<!-- samplemods:readme_path=ports/mpc-sample/README.md -->\n# Fork on the MPC Sample\n\n[core](../core) [tool](src/main.cpp) [root](/LICENSE)\n\n![controls](../../docs/controls.svg)\n');
 	assert.equal(validate().status, 0, 'readme_path must validate');
