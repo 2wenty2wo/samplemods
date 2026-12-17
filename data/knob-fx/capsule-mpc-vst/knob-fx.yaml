@@ -2,6 +2,7 @@ name: Capsule
 description: IR Loader + Mixer for Akai Mpc.
 repo: Echoscape/CAPSULE-MPC-VST
 author: Echoscape
+tags: [knob-fx, effect, convolution]
 runs_on:
   - device
 install: sd-card

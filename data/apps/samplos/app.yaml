@@ -9,7 +9,7 @@ author: AldanisVigo
 status: beta
 source: closed
 price: free
-tags: [sampler, sequencer, looper]
+tags: [sampler, sequencer, looper, arranger, mixer, stems, synth]
 install: sd-card
 firmware: 1.3.0.12, 1.4.0.8 (launch testing)
 runs_on: [device]

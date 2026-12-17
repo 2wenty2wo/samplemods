@@ -4,6 +4,7 @@ description: >-
   Available in a browser and as desktop apps; USB import from Melodee needs the native app.
 repo: sampledhead-dot/mpc-head
 author: sampledhead-dot
+tags: [projects, export]
 website: https://sampledhead-dot.github.io/mpc-head/
 runs_on: [browser, desktop]
 install: none

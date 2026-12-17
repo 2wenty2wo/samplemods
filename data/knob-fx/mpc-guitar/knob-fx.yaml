@@ -12,5 +12,5 @@ audience:
   - musician
 price: free
 source: open # Apache-2.0; retains the SDK framework's MIT notice.
-tags: [guitar, effect, convolution, vst]
+tags: [guitar, effect, convolution, vst, knob-fx]
 based_on: [mpc-plugin-builder-sdk] # README: "The starter derives from the SDK's MIT-licensed effect template and framework."

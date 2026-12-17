@@ -17,7 +17,7 @@ firmware: 1.4.0.8 # Official changelog: "DAW edition for MPC Sample firmware 1.4
 install: sd-card
 runs_on: [device]
 audience: [musician]
-tags: [synth, sequencer, vocoder, looper, mixer]
+tags: [synth, sequencer, vocoder, looper, mixer, pitch, vocal]
 price: free
 source: closed
 note: Voice settings and looper audio are not saved with the project.

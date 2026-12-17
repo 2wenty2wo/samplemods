@@ -4,6 +4,7 @@ description: >-
   of a project as MPC sequences. Needs Chrome or Edge; tested on firmware 1.3.0.12.
 repo: pzuzarte/mpc-grid
 author: pzuzarte
+tags: [sequencer, patterns, midi, projects]
 website: https://pzuzarte.github.io/mpc-grid/
 runs_on:
   - browser

@@ -7,6 +7,7 @@ author: Daniel-Hillman
 tags:
   - modding
   - reference
+  - development
 install: none
 runs_on: [docs]
 audience: [developer, curious]

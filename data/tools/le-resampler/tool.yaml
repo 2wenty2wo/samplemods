@@ -8,6 +8,7 @@ tags:
   - library
   - samples
   - companion
+  - export
 install: desktop
 runs_on: [desktop]
 audience: [musician, curious]

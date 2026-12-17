@@ -9,6 +9,9 @@ tags:
   - effect
   - delay
   - knob-fx
+  - modulation
+  - pitch
+  - reverb
 install: sd-card
 firmware: 1.4.0+ # README: "RainDropletz runs on the MPC Sample as Knob FX. The MPC Sample needs firmware 1.4.0 or later."
 runs_on: [device]

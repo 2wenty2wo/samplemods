@@ -9,6 +9,8 @@ tags:
   - effect
   - looper
   - knob-fx
+  - sampler
+  - pitch
 install: sd-card
 firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
 runs_on: [device]

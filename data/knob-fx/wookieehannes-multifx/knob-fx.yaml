@@ -8,8 +8,13 @@ website: https://www.reddit.com/r/mpcsample/comments/1yb7i6z/free_multifx_lp_fil
 version: "1.0.0" # plugin.json; version.xml lists 1.0.0.0.
 status: experimental # readme.txt: "Use at own risk!"
 tags:
-  - effects
+  - effect
   - vst
+  - knob-fx
+  - multi-fx
+  - filter
+  - glitch
+  - reverb
 install: sd-card
 firmware: "1.4" # readme.txt: "MultiFX for firmware version 1.4"
 runs_on: [device]

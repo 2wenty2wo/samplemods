@@ -7,6 +7,8 @@ author: keremimo
 tags:
   - vst
   - synth
+  - fm
+  - drums
 install: sd-card
 status: experimental
 note: Untested on hardware by the maker

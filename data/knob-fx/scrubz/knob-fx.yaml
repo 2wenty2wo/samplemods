@@ -9,6 +9,8 @@ tags:
   - effect
   - dynamics
   - knob-fx
+  - compression
+  - eq
 install: sd-card
 firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as Knob FX (firmware 1.4.0+, not tested on a Sample)."
 runs_on: [device]

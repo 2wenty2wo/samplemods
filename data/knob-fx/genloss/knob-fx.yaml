@@ -9,6 +9,8 @@ tags:
   - effect
   - tape
   - knob-fx
+  - saturation
+  - lo-fi
 install: sd-card
 firmware: 1.4.0+ # README: "GenLoss runs on the MPC Sample as Knob FX. 1. Use MPC Sample firmware 1.4.0 or later."
 runs_on: [device]

@@ -14,4 +14,4 @@ audience:
   - musician
 price: free
 source: open # MIT
-tags: [chorus, effect, vst]
+tags: [chorus, effect, vst, knob-fx, modulation]

@@ -4,6 +4,7 @@ description: >-
   hdslaveOS on the MPC Sample.
 repo: hdslave/hdslave-Slink-Synth
 author: hdslave
+tags: [synth, acid, sequencer, generative]
 runs_on: [device]
 install: sd-card
 audience:

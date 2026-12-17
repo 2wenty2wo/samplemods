@@ -4,6 +4,7 @@ description: >-
   the autorun package to the SD card and replace the supplied media.
 repo: Trinzik-Labs2/ImageBoot
 author: Trinzik-Labs2
+tags: [display]
 runs_on: [device]
 install: sd-card
 firmware: 1.3.0.12

@@ -9,6 +9,8 @@ tags:
   - plugins
   - vst
   - development
+  - knob-fx
+  - plugin-development
 install: none
 runs_on: [desktop]
 audience: [developer]

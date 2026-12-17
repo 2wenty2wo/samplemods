@@ -9,6 +9,8 @@ tags:
   - companion
   - stems
   - usb
+  - file-transfer
+  - resampling
 install: desktop
 runs_on: [desktop]
 audience: [musician, curious]

@@ -9,6 +9,8 @@ tags:
   - library
   - samples
   - companion
+  - kits
+  - projects
 install: desktop
 runs_on: [desktop]
 audience: [musician]

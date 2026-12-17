@@ -9,6 +9,10 @@ tags:
   - effect
   - multi-fx
   - knob-fx
+  - distortion
+  - filter
+  - eq
+  - compression
 install: sd-card
 firmware: 1.4.0+
 runs_on: [device]

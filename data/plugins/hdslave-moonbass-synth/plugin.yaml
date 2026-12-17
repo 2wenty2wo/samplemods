@@ -4,6 +4,7 @@ description: >-
   style, every parameter paged out) as a CLAP plug-in for the Akai MPC Sample running Melodee.
 repo: hdslave/hdslave-MoonBass-Synth
 author: hdslave
+tags: [synth, drums]
 runs_on: [device]
 install: sd-card
 audience:

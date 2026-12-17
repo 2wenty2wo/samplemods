@@ -15,6 +15,11 @@ status: experimental
 tags:
   - os
   - sequencer
+  - song
+  - chords
+  - generative
+  - sampler
+  - mixer
 runs_on: [device]
 audience: [musician]
 price: free

@@ -9,6 +9,10 @@ tags:
   - sequencer
   - chords
   - resampling
+  - mixer
+  - synth
+  - arranger
+  - stems
 install: sd-card
 firmware: 1.3.0.12, 1.4.0.8 # Release notes: "Two builds: r33a_1.3 for OS 1.3.0.12; r33a_1.4 for OS 1.4.0.8."
 note: Choose the build for your firmware. The 1.4 installer also needs your own copy of the 1.3.0.12 firmware or application file.

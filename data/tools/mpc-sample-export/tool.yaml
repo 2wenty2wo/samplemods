@@ -8,6 +8,8 @@ tags:
   - export
   - stems
   - windows
+  - midi
+  - projects
 install: desktop
 runs_on: [desktop]
 audience: [musician]

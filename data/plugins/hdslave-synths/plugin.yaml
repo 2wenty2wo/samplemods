@@ -10,6 +10,10 @@ tags:
   - synth
   - drums
   - effects
+  - sequencer
+  - fm
+  - filter
+  - generative
 install: sd-card
 status: experimental
 hosts:

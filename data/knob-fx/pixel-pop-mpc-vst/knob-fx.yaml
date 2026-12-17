@@ -2,6 +2,7 @@ name: Pixel Pop
 description: MPC Glitch2 FX.
 repo: Echoscape/PIXEL-POP-MPC-VST
 author: Echoscape
+tags: [knob-fx, effect, glitch, multi-fx]
 runs_on:
   - device
 install: sd-card

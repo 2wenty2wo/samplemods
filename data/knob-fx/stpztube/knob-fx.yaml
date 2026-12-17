@@ -7,10 +7,11 @@ author_url: https://stpzlab.com
 website: https://store.stpzlab.com/l/stpztube-mpc
 status: experimental
 tags:
-  - effects
+  - effect
   - vst
   - tube
   - saturation
+  - knob-fx
 install: sd-card
 firmware: 1.4.0+ # Store page: "MPC Sample (firmware 1.4.0 or later) A Knob FX, and an Input FX for sampling through the valve. K1 Drive, K2 Char, K3 Mix. Hold SHIFT for Input and Output."
 runs_on: [device]

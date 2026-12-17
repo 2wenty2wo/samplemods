@@ -10,7 +10,7 @@ repo: ayhamthemayhem/auxiox-plugins
 author: ayhamthemayhem
 website: https://auxiox.com/plugins
 status: experimental # The README documents Sample installation but does not report a Sample hardware test.
-tags: [knob-fx, effect, mixing, delay, reverb]
+tags: [knob-fx, effect, mixing, delay, reverb, eq, dynamics, mastering]
 install: sd-card
 firmware: 1.4.0+ # README: "On an MPC Sample, every Auxiox plugin runs as a Knob FX (firmware 1.4.0 or later"
 runs_on: [device]

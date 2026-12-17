@@ -4,6 +4,7 @@ description: >-
   and response readout on the MPC's screen.
 repo: hdslave/hdslave-Cortex-Filter
 author: hdslave
+tags: [filter, sequencer]
 runs_on: [device]
 install: sd-card
 audience:

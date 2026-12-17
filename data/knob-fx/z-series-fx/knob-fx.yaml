@@ -7,9 +7,13 @@ repo: TeddyK76/Z-Series-FX-Open
 author: TeddyK76
 tags:
   - vst
-  - effects
+  - effect
   - multi-fx
   - knob-fx
+  - guitar
+  - nam
+  - convolution
+  - reverb
 install: sd-card
 firmware: 1.4.0+ # README: "Both run on the MPC Sample too, as Knob FX" — Knob FX needs 1.4.0+; maker names no exact build.
 runs_on: [device]

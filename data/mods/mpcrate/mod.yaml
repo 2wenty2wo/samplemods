@@ -4,6 +4,7 @@ description: >-
   the stock app stays at 44.1 kHz. Works with stock firmware or SampQOL.
 repo: bartvw/mpcrate
 author: bartvw
+tags: [usb, audio, resampling]
 runs_on:
   - device
 install: sd-card

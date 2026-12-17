@@ -13,7 +13,7 @@ firmware: 1.3.0.12, 1.4.0.8 (1.0 Beta 9+) # Beta 9 release notes: "Fixed MPC Sim
 status: beta
 version: "1.0 Beta 17"
 released: "2026-12-14" # SourceForge file date for MPC-Simple-1.0-Beta-17.zip.
-tags: [os, sequencer, classic-mpc, stems]
+tags: [os, sequencer, classic-mpc, stems, sampler, looper, plugins]
 price: free
 source: closed # No licence or source code published; the release ships a compiled binary.
 runs_on: [device]

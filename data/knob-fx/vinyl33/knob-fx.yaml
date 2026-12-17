@@ -6,7 +6,7 @@ description: >-
 repo: bartvw/vinyl33
 author: bartvw
 status: experimental # The README and v1.3.0 release notes document Sample installation but no hardware test.
-tags: [knob-fx, effect, vinyl, compression]
+tags: [knob-fx, effect, vinyl, compression, lo-fi]
 install: sd-card
 firmware: 1.4.0+ # v1.3.0 release notes: "Needs firmware 1.4.0 or later."
 runs_on: [device]

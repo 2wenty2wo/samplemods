@@ -3,10 +3,10 @@ import { base } from '$app/paths';
 	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
+	import ProjectSplash from '$lib/components/ProjectSplash.svelte';
 	import InstallIcon from '$lib/InstallIcon.svelte';
 	import {
 		sectionGlow,
-		sectionSingularLabel,
 		entryPath,
 		installLabel,
 		priceBadge,
@@ -82,21 +82,11 @@ import { base } from '$app/paths';
 				</span>
 			{/if}
 		{:else}
-			<div class="splash-fallback">
-				<div class="splash-topbar">
-					<span class="splash-cat" aria-hidden="true">{sectionSingularLabel(mod.section)}</span>
-					{#if mod.firmware_status && mod.firmware_label}
-						<span class="fw-chip {fwClass}">
-							{mod.firmware_label}
-						</span>
-					{/if}
-				</div>
-				<p class="splash-title" aria-hidden="true">{mod.name}</p>
-				<div class="splash-footer" aria-hidden="true">
-					<span class="splash-bar"></span>
-					<span class="splash-author">{mod.author}</span>
-				</div>
-			</div>
+			<ProjectSplash project={mod}>
+				{#if mod.firmware_status && mod.firmware_label}
+					<span class="fw-chip {fwClass}">{mod.firmware_label}</span>
+				{/if}
+			</ProjectSplash>
 		{/if}
 	</div>
 

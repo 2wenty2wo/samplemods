@@ -8,6 +8,8 @@ tags:
   - projects
   - midi
   - converter
+  - kits
+  - drums
 install: desktop
 runs_on: [desktop]
 audience: [musician, developer]

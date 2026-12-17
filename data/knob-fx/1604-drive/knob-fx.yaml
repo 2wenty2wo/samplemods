@@ -9,6 +9,8 @@ tags:
   - effect
   - drive
   - eq
+  - knob-fx
+  - distortion
 install: sd-card
 firmware: 1.4.0+ # README: "Requires MPC Sample firmware 1.4.0 or later with Custom Plug-In Support enabled."
 runs_on: [device]

@@ -8,6 +8,7 @@ tags:
   - sdk
   - melodee
   - modules
+  - synth
 install: none
 runs_on: [desktop]
 audience: [developer]

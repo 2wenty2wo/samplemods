@@ -10,6 +10,9 @@ tags:
   - instruments
   - arranger
   - mixing
+  - sequencer
+  - looper
+  - chords
 install: sd-card
 firmware: 1.3.0.12, 1.4.0.8
 website: https://zootedandrebooted.github.io/GRIDZILLA/

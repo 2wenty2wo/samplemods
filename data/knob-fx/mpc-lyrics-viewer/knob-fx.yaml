@@ -4,6 +4,7 @@ description: >-
   audio through unchanged. The MPC Sample version uses three-knob controls rather than a touch screen.
 repo: somogyimarketing-ux/mpc-lyrics-viewer
 author: GeorgeRain
+tags: [knob-fx, effect, lyrics]
 author_url: https://github.com/somogyimarketing-ux
 firmware: 1.4.0+
 runs_on:

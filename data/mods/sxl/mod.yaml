@@ -12,6 +12,9 @@ tags:
   - sequencer
   - usb-host
   - looper
+  - nam
+  - plugins
+  - synth
 # Installs to the SD card. mpcsxl.com (desktop Chrome or Edge) writes the .sxl app and content, and can add an HS Boot or SampleBoot menu.
 install: sd-card
 # readme.txt: "MPC Sample running supported stock firmware: 1.3.0.12, 1.4.0.7 or 1.4.0.8."

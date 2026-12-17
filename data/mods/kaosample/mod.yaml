@@ -9,6 +9,10 @@ tags:
   - stems
   - looper
   - effects
+  - kits
+  - chords
+  - scales
+  - arpeggiator
 install: sd-card
 firmware: 1.3.0.12
 runs_on: [device]

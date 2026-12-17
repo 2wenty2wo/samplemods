@@ -4,6 +4,7 @@ description: >-
   signal, with a circuit-bent page.
 repo: GreasyCratez/HarmonicFet
 author: GreasyCratez
+tags: [knob-fx, effect, saturation, distortion]
 website: https://greasy.wtf/cratez
 runs_on:
   - device

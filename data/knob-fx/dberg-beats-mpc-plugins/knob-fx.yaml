@@ -7,7 +7,7 @@ description: >-
 repo: drewphishes/mpc-plugins
 author: drewphishes
 status: experimental # The README documents Sample installation but does not report a Sample hardware test.
-tags: [knob-fx, effect, sampler-colour, delay]
+tags: [knob-fx, effect, sampler-colour, delay, tape, lo-fi]
 install: sd-card
 firmware: 1.4.0+ # README: "MPC Sample (firmware 1.4.0 or later)"
 runs_on: [device]
