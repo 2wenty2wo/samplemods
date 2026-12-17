@@ -174,6 +174,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "claw-chain": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/moo-audio/claw-chain/releases/tag/v1.1.0",
+      "repo": "moo-audio/claw-chain",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/moo-audio/claw-chain/releases/tag/v1.1.0",
+      "repo": "moo-audio/claw-chain",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.0"
+    }
+  ],
   "colorful": [
     {
       "file": "screenshots/01-knob-fx.webp",

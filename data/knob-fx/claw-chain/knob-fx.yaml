@@ -1,0 +1,15 @@
+name: Claw Chain
+description: >-
+  A 12-band sidechain that ducks bass only at the frequencies the kick plays, using two instances (Key and Target) on the same Link in place of a sidechain input.
+  Runs as a Knob FX on the MPC Sample, with Amount, Low and High on the knobs and Threshold, Release and Mode on Shift.
+repo: moo-audio/claw-chain
+author: moo-audio
+status: experimental # README: "the MPC Sample was not tested."
+tags: [knob-fx, effect, sidechain]
+install: sd-card
+# Stock Knob FX minimum per the inMusic Knob FX guide.
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT.
