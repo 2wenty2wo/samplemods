@@ -11,6 +11,6 @@ firmware: 1.4.0+ # Release notes: "Requires MPC Sample firmware 1.4.0 or later a
 install: sd-card
 runs_on: [device]
 audience: [musician]
-tags: [knob-fx, effect, lo-fi, delay, reverb]
+tags: [knob-fx, effect, lo-fi, delay, reverb, compression, eq, filter, distortion, pitch, tape, vinyl]
 price: free
 source: closed # Maker's submission; the public repo contains the README and license, not the DSP source.

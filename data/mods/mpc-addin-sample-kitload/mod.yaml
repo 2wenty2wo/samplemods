@@ -4,6 +4,7 @@ description: >-
   Handler 1.1.1 or later.
 repo: jacob-sabella/mpc-addin-sample-kitload
 author: jacob-sabella
+tags: [kits]
 requires:
   - draw-handler
 runs_on:

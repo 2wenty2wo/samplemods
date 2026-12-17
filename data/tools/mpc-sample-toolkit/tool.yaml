@@ -9,6 +9,9 @@ tags:
   - instruments
   - python
   - desktop
+  - projects
+  - converter
+  - scales
 install: desktop
 runs_on:
   - desktop

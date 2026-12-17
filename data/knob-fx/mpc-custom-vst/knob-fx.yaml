@@ -7,10 +7,12 @@ author: TheWisePand4
 status: experimental
 tags:
   - vst
-  - effects
+  - effect
   - reverb
   - granular
   - filter
+  - knob-fx
+  - resonator
 install: sd-card
 firmware: 1.4.0+ # Reddit post: "Custom VST2 with new 1.4 update… enable custom plugin support in MIDI config"
 runs_on: [device]

@@ -5,7 +5,7 @@ description: >-
   Loudness are also available as a free pack.
 author: Masta Kraft
 website: https://mastakraft.teachable.com/p/mpcplugins
-tags: [knob-fx, effect, mixing, mastering]
+tags: [knob-fx, effect, mixing, mastering, dynamics, saturation, vinyl]
 install: sd-card
 # Maker's V2 walkthrough demonstrates the bundle on the MPC Sample with stock Custom Plug-In Support.
 firmware: 1.4.0+

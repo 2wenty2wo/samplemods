@@ -2,6 +2,7 @@ name: mpcpm
 description: Desktop package manager that tracks, installs and updates what is on your MPC Sample card.
 repo: vesahc/mpcpm
 author: vesahc
+tags: [package-manager]
 runs_on:
   - desktop
 install: none

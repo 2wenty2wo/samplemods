@@ -10,6 +10,8 @@ tags:
   - effects
   - stems
   - sampqol
+  - mixer
+  - meters
 install: sd-card
 firmware: 1.3.0.12
 # 1.4.0.7 belongs to the HS Plug and Play Card. The README directs 1.4.0.8 users to the

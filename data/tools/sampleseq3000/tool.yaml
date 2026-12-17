@@ -10,6 +10,8 @@ source: closed
 tags:
   - companion
   - patterns
+  - sequencer
+  - projects
 install: none
 runs_on: [browser]
 audience: [musician]

@@ -7,6 +7,7 @@ author: slowphase
 tags:
   - beginner
   - handbook
+  - lessons
 install: none
 runs_on: [docs]
 audience: [musician, curious]

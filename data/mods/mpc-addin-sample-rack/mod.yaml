@@ -4,6 +4,7 @@ description: >-
   project. Open it with a long hold of PAD FX.
 repo: jacob-sabella/mpc-addin-sample-rack
 author: jacob-sabella
+tags: [plugins]
 requires:
   - draw-handler
 runs_on:

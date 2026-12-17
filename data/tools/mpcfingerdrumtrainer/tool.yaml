@@ -4,6 +4,7 @@ description: >-
   a USB MIDI monitor. The lessons and interface are in Traditional Chinese.
 repo: FocacciaSyin/MpcFingerDrumTrainer
 author: FocacciaSyin
+tags: [drums, training, lessons]
 runs_on: [browser]
 install: none
 audience:

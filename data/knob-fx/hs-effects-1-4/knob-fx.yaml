@@ -7,8 +7,9 @@ author_url: https://www.henryskillz.com
 website: https://www.henryskillz.com/mpc-sample
 status: experimental
 tags:
-  - effects
+  - effect
   - vst
+  - knob-fx
 install: sd-card
 firmware: 1.4.0.7
 runs_on: [device]

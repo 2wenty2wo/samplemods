@@ -9,6 +9,7 @@ tags:
   - effect
   - eq
   - knob-fx
+  - filter
 install: sd-card
 firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
 runs_on: [device]

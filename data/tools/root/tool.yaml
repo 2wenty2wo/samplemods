@@ -4,6 +4,7 @@ description: >-
   chords, tempo and tuning. Audio analysis stays on the phone.
 repo: dav-henriques/root
 author: dav-henriques
+tags: [chords, scales, tuner]
 website: https://dav-henriques.github.io/root/
 runs_on:
   - browser

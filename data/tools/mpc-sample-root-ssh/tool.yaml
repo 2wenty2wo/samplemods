@@ -4,6 +4,7 @@ description: >-
   in as root to install add-ins. Tested on firmware 1.3.0.12; nothing is permanently changed.
 repo: orrpunk-art/mpc-sample-root-ssh
 author: orrpunk-art
+tags: [ssh]
 firmware: '1.3.0.12'
 runs_on:
   - device

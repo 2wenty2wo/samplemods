@@ -8,6 +8,9 @@ tags:
   - usb-midi
   - web-midi
   - patterns
+  - sequencer
+  - generative
+  - drums
 install: desktop
 runs_on: [desktop, browser]
 audience: [musician, developer]

@@ -5,6 +5,7 @@ description: >-
   plug-in for the Akai MPC Sample running Melodee.
 repo: hdslave/hdslave-Mystik-Synth
 author: hdslave
+tags: [synth, drums, sequencer]
 runs_on: [device]
 install: sd-card
 audience:

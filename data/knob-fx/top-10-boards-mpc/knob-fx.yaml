@@ -7,8 +7,10 @@ repo: billbiggah-sudo/top-10-boards-mpc
 author: Fleet Warzone
 author_url: https://github.com/billbiggah-sudo
 tags:
-  - effects
+  - effect
   - vst
+  - knob-fx
+  - mastering
 install: sd-card
 firmware: 1.4.0+ # README: "Effects also run on the MPC Sample as Knob FX (firmware v1.4.0+)"
 runs_on: [device]

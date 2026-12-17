@@ -4,6 +4,7 @@ description: >-
   bouncing balls hit the walls.
 repo: tubedigga/EPICYCLE
 author: tubedigga
+tags: [generative, sequencer, drums]
 runs_on:
   - device
 install: sd-card

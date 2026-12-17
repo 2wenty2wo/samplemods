@@ -9,6 +9,7 @@ tags:
   - effect
   - modulation
   - knob-fx
+  - filter
 install: sd-card
 firmware: 1.4.0+
 runs_on: [device]

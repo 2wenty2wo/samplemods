@@ -5,6 +5,7 @@ description: >-
   compressor.
 repo: hdslave/hdslave-Foundry-Drum-Machine
 author: hdslave
+tags: [drums, synth]
 runs_on: [device]
 install: sd-card
 audience:

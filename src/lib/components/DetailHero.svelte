@@ -7,12 +7,12 @@
 	import { makerPath } from '$lib/makers.js';
 	import StarIcon from '$lib/StarIcon.svelte';
 	import CategoryChip from '$lib/components/CategoryChip.svelte';
+	import ProjectSplash from '$lib/components/ProjectSplash.svelte';
 	import InstallIcon from '$lib/InstallIcon.svelte';
 	import {
 		entryPath,
 		sectionLabel,
 		sectionSingular,
-		sectionSingularLabel,
 		websiteDuplicatesGithubRepo
 	} from '$lib/categories.js';
 
@@ -90,16 +90,7 @@
 							onload={(e) => onScreenImageLoad(e, heroMedia.src)}
 						/>
 					{:else}
-						<div class="splash-fallback" aria-hidden="true">
-							<div class="splash-topbar">
-								<span class="splash-cat">{sectionSingularLabel(mod.section)}</span>
-							</div>
-							<p class="splash-title">{mod.name}</p>
-							<div class="splash-footer">
-								<span class="splash-bar"></span>
-								<span class="splash-author">{mod.author}</span>
-							</div>
-						</div>
+						<ProjectSplash project={mod} />
 					{/if}
 				</button>
 			</div>

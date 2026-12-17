@@ -10,6 +10,7 @@ tags:
   - samples
   - library
   - macos
+  - pads
 install: desktop
 runs_on: [desktop]
 audience: [musician]

@@ -3,6 +3,7 @@
 	import { entryPath, sectionGlow, sectionLabel, sectionSingular } from '$lib/categories.js';
 	import { makerPath } from '$lib/makers.js';
 	import { assetUrl } from '$lib/media.js';
+	import ProjectSplash from '$lib/components/ProjectSplash.svelte';
 
 	let { mod, suggestions } = $props();
 	const section = $derived(mod.section === 'dev' ? 'developer projects' : sectionLabel(mod.section));
@@ -12,6 +13,7 @@
 	}
 	const feature = $derived(suggestions.similar[0]?.feature);
 	const sharedEffect = $derived(mod.section === 'knob-fx' && feature && suggestions.similar.every(item => item.feature === feature));
+	const sectionHref = $derived(`/?section=${sectionSingular(mod.section)}`);
 </script>
 
 {#snippet row(kind, cards, title, href, link)}
@@ -27,7 +29,7 @@
 						{#if card.image}
 							<img class="screen-img" src={assetUrl(card.image)} loading="lazy" alt="" />
 						{:else}
-							{sectionLabel(card.section)}
+							<ProjectSplash project={card} />
 						{/if}
 					</span>
 					<strong>{card.name}</strong>
@@ -44,13 +46,15 @@
 	</section>
 {/snippet}
 
-{#if suggestions.maker.length || suggestions.similar.length}
+{#if suggestions.maker.length || suggestions.similar.length || suggestions.other.length}
 	<div class="wrap suggestions">
 		{#if suggestions.maker.length}
 			{@render row('maker', suggestions.maker, `More by ${mod.author}`, makerPath(mod.author), 'All projects')}
 		{/if}
 		{#if suggestions.similar.length}
-			{@render row('similar', suggestions.similar, sharedEffect ? `More ${featureLabel(feature)}${feature === 'multi-fx' ? '' : ' effects'}` : `Similar ${section}`, `/?section=${sectionSingular(mod.section)}`, `All ${section}`)}
+			{@render row('similar', suggestions.similar, sharedEffect ? `More ${featureLabel(feature)}${feature === 'multi-fx' ? '' : ' effects'}` : `Similar ${section}`, sectionHref, `All ${section}`)}
+		{:else if suggestions.other.length}
+			{@render row('other', suggestions.other, `Other ${section}`, sectionHref, `All ${section}`)}
 		{/if}
 	</div>
 {/if}
@@ -97,8 +101,14 @@
 	.bezel-screen {
 		aspect-ratio: 16 / 9;
 		margin-bottom: 0.4rem;
-		color: var(--mpc-screen-text);
-		font-family: var(--font-mono);
+		container-type: size;
+	}
+	/* Short screens occur on narrow phones and just above the four-column breakpoint. */
+	@container (height < 110px) {
+		.bezel-screen :global(.splash-fallback) { padding: 0.25rem 0.4rem; line-height: 1.15; }
+		.bezel-screen :global(.splash-title) { font-size: clamp(0.75rem, 15cqh, 1rem); }
+		.bezel-screen :global(.splash-topbar) { padding-bottom: 0.125rem; }
+		.bezel-screen :global(.splash-footer) { padding-top: 0.125rem; }
 	}
 	.screen-img { min-height: 0; }
 	strong { font-size: 1.0625rem; line-height: 1.25; }

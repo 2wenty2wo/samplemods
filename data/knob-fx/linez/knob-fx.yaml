@@ -7,8 +7,9 @@ status: experimental # Release notes: "Tested on MPC Key 61 (MPC OS 3.10.1.12)."
 tags:
   - vst
   - effect
-  - lofi
+  - lo-fi
   - knob-fx
+  - synth
 install: sd-card
 firmware: 1.4.0+ # README: "Linez also runs on the MPC Sample as a Knob FX: firmware v1.4.0 or later"
 runs_on: [device]

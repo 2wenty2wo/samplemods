@@ -12,6 +12,9 @@ tags:
   - sampler
   - sequencer
   - song
+  - fm
+  - granular
+  - mixer
 install: sd-card
 firmware: 1.3.0.12
 status: experimental

@@ -12,4 +12,6 @@ tags:
   - audio-plugin
   - nam
   - neural-amp-modeler
+  - knob-fx
+  - effect
 firmware: 1.4.0+ (tested on 1.4.0.8) # v1.0.0: "firmware 1.4.0 or later"; "one MPC Sample, firmware 1.4.0.8."

@@ -8,8 +8,11 @@ repo: jnehring/mpc-plugins
 author: jnehring
 tags:
   - vst
-  - effects
+  - effect
   - knob-fx
+  - multi-fx
+  - filter
+  - delay
 install: sd-card
 # README: "MPC Sample: effects run as Knob FX (firmware 1.4.0 or later, MIDI Config -> Dev Enhancements (Beta) -> Custom Plug-In Support). Copy the folder to the SD card's VST2 Plugins folder."
 firmware: 1.4.0+

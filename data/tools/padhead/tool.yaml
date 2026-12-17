@@ -12,6 +12,9 @@ tags:
   - samples
   - kits
   - stems
+  - projects
+  - mixer
+  - arranger
 install: none
 runs_on: [browser]
 audience: [musician]

@@ -5,6 +5,7 @@ description: >-
   the MPC's screen, as a CLAP plug-in for the Akai MPC Sample running Melodee.
 repo: hdslave/hdslave-Machine
 author: hdslave
+tags: [synth, drums, fm]
 runs_on: [device]
 install: sd-card
 audience:

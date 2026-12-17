@@ -4,6 +4,7 @@ description: >-
   The SDK targets Knob FX on the MPC Sample.
 repo: inmusic-software/mpc-plugin-builder-sdk
 author: inmusic-software
+tags: [sdk, plugin-development, knob-fx]
 website: https://www.akaipro.com
 runs_on: [desktop]
 install: none

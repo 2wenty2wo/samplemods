@@ -4,6 +4,7 @@ description: >-
   CLAP plug-in for the Akai MPC Sample running Melodee.
 repo: hdslave/hdslave-Necronomicon-Synth
 author: hdslave
+tags: [synth, sequencer]
 runs_on: [device]
 install: sd-card
 audience:

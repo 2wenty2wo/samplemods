@@ -10,6 +10,8 @@ tags:
   - engines
   - ports
   - rhythmer
+  - synth
+  - drums
 requires:
   - rhythmer-os
 install: none

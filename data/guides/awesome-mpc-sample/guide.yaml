@@ -4,6 +4,7 @@ description: >-
   SDK, custom OS mods, Linux setup, hardware notes, and communities.
 repo: mattaereal/awesome-mpc-sample
 author: mattaereal
+tags: [directory, reference, modding]
 runs_on: [docs]
 install: none
 audience: [musician, curious, developer]

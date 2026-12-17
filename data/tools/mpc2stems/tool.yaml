@@ -4,6 +4,7 @@ description: >-
   projects. Firmware rendering uses a local stock 1.4.0.8 updater with QEMU and OpenSSH.
 repo: ioma8/mpc2stems
 author: ioma8
+tags: [stems, export, converter, projects]
 runs_on:
   - desktop
 install: desktop

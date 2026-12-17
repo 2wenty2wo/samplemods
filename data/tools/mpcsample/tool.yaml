@@ -9,6 +9,8 @@ tags:
   - xpj
   - browser
   - desktop
+  - kits
+  - projects
 install: desktop
 website: https://mpcsample.app
 runs_on:

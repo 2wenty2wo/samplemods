@@ -9,6 +9,7 @@ tags:
   - effect
   - lo-fi
   - knob-fx
+  - glitch
 install: sd-card
 firmware: 1.4.0+ # README: "The Lost Hertz also runs on the MPC Sample as Knob FX… Use firmware 1.4.0 or later."
 runs_on: [device]

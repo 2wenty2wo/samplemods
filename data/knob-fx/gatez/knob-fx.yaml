@@ -9,6 +9,7 @@ tags:
   - effect
   - reverb
   - knob-fx
+  - delay
 install: sd-card
 firmware: 1.4.0+
 runs_on: [device]
