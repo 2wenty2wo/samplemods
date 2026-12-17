@@ -603,6 +603,21 @@ assert.match(
 assert.equal(pageWatchDisplay('https://sampleboot.com/#works-with'), 'sampleboot.com#works-with');
 assert.equal(pageWatchDisplay('not a url'), 'not a url');
 
+// Page issues are matched by title. Two documents on one host need separate threads.
+for (const pair of [['setup.md', 'community.md'], ['a/guide#notes', 'b/guide#notes'], ['guide?v=1', 'guide?v=2']]) {
+	const urls = pair.map(path => `https://example.org/${path}`);
+	const entry = { record: { name: 'Example', watch_pages: urls } };
+	assert.notEqual(pageWatchChangedIssueTitle(entry, urls[0]), pageWatchChangedIssueTitle(entry, urls[1]));
+	assert.notEqual(pageWatchMissingIssueTitle(entry, urls[0]), pageWatchMissingIssueTitle(entry, urls[1]));
+	assert.equal(pageWatchDisplay(urls[0], [urls[0]]), pageWatchDisplay(urls[0]));
+	assert.ok(!pageWatchDisplay(urls[0], urls).includes('?'));
+}
+{
+	const urls = ['https://example.org/#first', 'https://example.org/#second'];
+	assert.equal(pageWatchDisplay(urls[0], urls), 'example.org#first');
+	assert.equal(pageWatchDisplay(urls[1], urls), 'example.org#second');
+}
+
 assert.equal(
 	extractElementById('<meta id="x" content="1"><p id="y">hi</p>', 'x'),
 	'<meta id="x" content="1">',

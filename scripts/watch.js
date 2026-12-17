@@ -412,11 +412,15 @@ export function pageWatchStateKey(entryId, url) {
 	return `page:${entryId}:${url}`;
 }
 
-/** @param {string} url */
-export function pageWatchDisplay(url) {
+/** @param {string} url @param {string[]} [pages] */
+export function pageWatchDisplay(url, pages = []) {
 	try {
 		const parsed = new URL(url);
-		return `${parsed.host}${parsed.hash || ''}`;
+		const label = parsed.host + parsed.hash;
+		// Issues are matched by title. Keep existing labels unless two pages share one.
+		if (!pages.some(other => other !== url && pageWatchDisplay(other) === label)) return label;
+		const file = parsed.pathname.split('/').pop()?.slice(0, 64);
+		return `${label}${file ? ` / ${file}` : ''} (${pageWatchFingerprint(url).slice(0, 10)})`;
 	} catch {
 		return String(url);
 	}
@@ -748,11 +752,11 @@ async function syncVersionPullRequest(token, repository, entry, update, gh) {
 }
 
 export function pageWatchChangedIssueTitle(entry, watchUrl) {
-	return `Page watch: ${entry.record.name} — ${pageWatchDisplay(watchUrl)} changed`;
+	return `Page watch: ${entry.record.name} — ${pageWatchDisplay(watchUrl, entry.record.watch_pages)} changed`;
 }
 
 export function pageWatchMissingIssueTitle(entry, watchUrl) {
-	return `Page watch: ${entry.record.name} — ${pageWatchDisplay(watchUrl)} not found`;
+	return `Page watch: ${entry.record.name} — ${pageWatchDisplay(watchUrl, entry.record.watch_pages)} not found`;
 }
 
 export function pageWatchMissingIssueBody(entry, watchUrl) {
