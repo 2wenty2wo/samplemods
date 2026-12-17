@@ -4914,10 +4914,10 @@
     "inspections": {
       "tralalaz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:3990e496ce88c1a90591cc9653ec0479ead422b650824bda88c87e5d8a179491",
+          "controls": {
             "name": "Tralalaz",
-            "version": "0.1.3",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4988,10 +4988,10 @@
     "inspections": {
       "triadz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:40372532f24e9be920bc8a28e2e77f84e0b627b1e801025628f0f44a5d42218f",
+          "controls": {
             "name": "Triadz",
-            "version": "0.1.3",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -5414,10 +5414,10 @@
     "inspections": {
       "widez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:7df14175b767331e6af1e0bc247840a5d72e2949f803f9020bf671244cc47798",
+          "controls": {
             "name": "Widez",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -5843,19 +5843,28 @@
     "database_id": 1457053337,
     "stars": 31,
     "forks": 6,
-    "pushed_at": "2026-12-16T20:43:32Z",
-    "last_commit_at": "2026-12-16T20:43:29Z",
+    "pushed_at": "2026-12-17T21:41:57Z",
+    "last_commit_at": "2026-12-17T21:41:55Z",
     "contributors": 3,
-    "open_issues": 36,
+    "open_issues": 35,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v2.2L",
-      "published_at": "2026-12-16T20:43:58Z"
+      "tag": "v2.2M",
+      "published_at": "2026-12-17T21:42:06Z"
     },
     "releases": [
+      {
+        "tag": "v2.2M",
+        "name": "MPC 600 S v2.2M",
+        "prerelease": false,
+        "published_at": "2026-12-17T21:42:06Z",
+        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2M",
+        "body": "**Starts on Akai firmware 1.4, erases with light pads, and a black and white screen.**\n\n- **Akai 1.4:** the new firmware no longer starts the `autorun` folder by itself. The zip now also has a file, `autorun.sh`, for 1.4. Firmware 1.3 works as before.\n- **Erase with several pads:** pads pressed together with ERASE can land very lightly, and a light one was ignored. Now it counts once you have held it a moment. There is no limit of two pads.\n- **Note On:** two faults fixed that could leave pads misbehaving until a restart: pad settings lost while a large project loads, and a MIDI sustain pedal whose release never arrived. Press STOP twice to lift a stuck pedal. We could not reproduce the report of pads playing all the way through, so if you still see it, please send `autorun/mpc-os.log` and say whether a MIDI keyboard was connected.\n- The sustain pedal now follows the Receive Channel, as notes do.\n- **Screen colour:** new BLACK/WHITE choice, white on black.\n\n**Update:** copy **both** the `autorun` folder and the file `autorun.sh` to the top of the card.\n\n**On firmware 1.4:** once, on the stock OS, press SHIFT + Pad 8 (MIDI Config) and turn on Dev Enhancements. At each start, answer Yes when it asks to run `autorun.sh`.\n\nThis version has passed its automated tests but has not yet been tried on a 1.4 machine. Please report how it goes.\n",
+        "truncated": false
+      },
       {
         "tag": "v2.2L",
         "name": "MPC 600 S v2.2L",
@@ -5872,15 +5881,6 @@
         "published_at": "2026-12-16T00:04:09Z",
         "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2K",
         "body": "**MPC 3000 swing now matches the real machine.**\n\n- The MPC 3000 swing setting was measured again on the MPC3000's own OS (3.12), at every setting from 50 to 75%, and now places notes on the same ticks. Some settings were a tick or two off before: 1/16 at 64% is now 7 ticks late instead of 6, and 1/8 at 66% is 15 instead of 16.\n- Timing Correct picks the step the way the MPC3000 does: a note goes to the step nearest to where the swing puts it, and a note exactly halfway goes to the earlier step. This applies to recording and to Move Existing.\n- The MPC60, MPC 2000 and SP12 settings are unchanged.\n\nSequences you already recorded keep their timing. To use the new swing on them, run Move Existing on the Timing Correct page.\n\nUpdate: replace the `autorun` folder on the card. Nothing else changes.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v2.2J",
-        "name": "MPC 600 S v2.2J",
-        "prerelease": false,
-        "published_at": "2026-12-14T02:52:57Z",
-        "html_url": "https://github.com/LA-2500/MPC-600-S/releases/tag/v2.2J",
-        "body": "**WAV export plays like the unit, and all eight Insert FX rows load back.**\n\n- Exported WAVs no longer leave tiny gaps between back-to-back zones. The export now renders in the same small blocks as live playback, so zones end exactly where they do live.\n- A project with all eight Insert FX rows full (for example ASR-10 effects plus KLON, VINYL SIM and 3-BAND EQ) loads back with all eight. Before this fix, the rows after the first few came back blank. Projects saved on earlier versions kept every row in the file, so loading them on 2.2J brings the missing effects back.\n\nUpdate: replace the `autorun` folder on the card. Nothing else changes.\n",
         "truncated": false
       }
     ],
@@ -7537,8 +7537,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-17T21:06:02Z",
-    "last_commit_at": "2026-12-17T21:05:59Z",
+    "pushed_at": "2026-12-17T21:52:22Z",
+    "last_commit_at": "2026-12-17T21:52:20Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -10011,7 +10011,7 @@
     "pushed_at": "2026-12-16T23:13:20Z",
     "last_commit_at": "2026-12-15T12:59:50Z",
     "contributors": 7,
-    "open_issues": 22,
+    "open_issues": 23,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -10710,10 +10710,10 @@
     "database_id": 1383422545,
     "stars": 246,
     "forks": 155,
-    "pushed_at": "2026-12-17T21:29:43Z",
-    "last_commit_at": "2026-12-17T21:29:42Z",
-    "contributors": 131,
-    "open_issues": 29,
+    "pushed_at": "2026-12-17T21:58:25Z",
+    "last_commit_at": "2026-12-17T21:58:24Z",
+    "contributors": 132,
+    "open_issues": 32,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -10758,8 +10758,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-17T14:08:01Z",
-    "last_commit_at": "2026-12-17T14:07:58Z",
+    "pushed_at": "2026-12-17T22:08:28Z",
+    "last_commit_at": "2026-12-17T22:08:25Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -11013,8 +11013,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-17T21:32:16Z",
-    "last_commit_at": "2026-12-17T21:32:14Z",
+    "pushed_at": "2026-12-17T21:51:12Z",
+    "last_commit_at": "2026-12-17T21:51:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
