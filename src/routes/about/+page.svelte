@@ -88,6 +88,7 @@
 		<h2>Public data</h2>
 		<p>
 			Building an installer or companion tool? Use the static JSON catalog or the release RSS feed.
+			See the <a href="{base}/licence/">licence and credit example</a> before reusing the data.
 		</p>
 		<div class="info-actions">
 			<a class="hw-action-btn blue" href="{base}/catalog.json">View /catalog.json</a>
@@ -189,44 +190,6 @@
 		}
 	}
 
-	.info-grid {
-		display: grid;
-		gap: 1.25rem;
-	}
-
-	.info-card {
-		padding: 1.25rem 1.35rem;
-		display: grid;
-		gap: 0.75rem;
-	}
-
-	.info-card h2 {
-		margin: 0;
-		font-family: var(--font-display);
-		font-weight: 800;
-		font-size: 1.15rem;
-		color: var(--mpc-pad-text);
-	}
-
-	.info-card p {
-		margin: 0;
-		color: var(--mpc-copy-ink);
-		line-height: 1.55;
-		max-width: 74ch;
-	}
-
-	.info-card a:not(.hw-action-btn) {
-		color: var(--mpc-silkscreen);
-		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 0.16em;
-	}
-
-	.info-card a:not(.hw-action-btn):hover {
-		color: var(--mpc-silkscreen-hover);
-		text-decoration: none;
-	}
-
 	.info-card .stat-inline {
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
@@ -255,11 +218,5 @@
 		line-height: 1.5;
 		font-size: 0.92rem;
 		max-width: 76ch;
-	}
-
-	@media (max-width: 720px) {
-		.info-card {
-			padding: 1rem 1.05rem;
-		}
 	}
 </style>
