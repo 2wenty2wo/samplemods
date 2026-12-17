@@ -228,18 +228,12 @@
 			<nav class="footer-info" aria-label="Site information">
 				<a href="{base}/about/">About</a>
 				<a href="{base}/privacy/">Privacy</a>
-				<a href="mailto:{CONTACT_EMAIL}">Contact</a>
+				<a href="{base}/licence/">Licence</a>
 			</nav>
-			<nav class="footer-data-links" aria-label="Resources">
+			<nav class="footer-data-links" aria-label="Contact and resources">
+				<a href="mailto:{CONTACT_EMAIL}">Contact</a>
 				<a href="{base}/releases.xml">RSS feed</a>
 				<a href="{base}/catalog.json">Public JSON</a>
-				<a
-					href="https://github.com/{CATALOG_GITHUB_REPO}/discussions"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					Discussions
-				</a>
 			</nav>
 			<p class="footer-disclaimer">
 				An independent, community-maintained index of mods, apps, games, tools and

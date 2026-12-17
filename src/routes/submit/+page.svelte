@@ -359,11 +359,6 @@
 		}
 	}
 
-	.info-grid {
-		display: grid;
-		gap: 1.25rem;
-	}
-
 	.choice-row {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -388,8 +383,7 @@
 		color: var(--mpc-silkscreen-muted);
 	}
 
-	.choice-card h2,
-	.info-card h2 {
+	.choice-card h2 {
 		margin: 0;
 		font-family: var(--font-display);
 		font-weight: 800;
@@ -397,8 +391,7 @@
 		color: var(--mpc-pad-text);
 	}
 
-	.choice-card p,
-	.info-card p {
+	.choice-card p {
 		margin: 0;
 		color: var(--mpc-copy-ink);
 		line-height: 1.55;
@@ -485,24 +478,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.55rem;
-	}
-
-	.info-card {
-		padding: 1.25rem 1.35rem;
-		display: grid;
-		gap: 0.75rem;
-	}
-
-	.info-card a:not(.hw-action-btn):not(.section-link) {
-		color: var(--mpc-silkscreen);
-		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 0.16em;
-	}
-
-	.info-card a:not(.hw-action-btn):not(.section-link):hover {
-		color: var(--mpc-silkscreen-hover);
-		text-decoration: none;
 	}
 
 	.steps-strip {
@@ -667,13 +642,8 @@
 			grid-template-columns: 1fr;
 		}
 
-		.choice-card,
-		.info-card {
+		.choice-card {
 			padding: 1rem 1.05rem;
-		}
-
-		.details-card {
-			padding: 0;
 		}
 	}
 </style>

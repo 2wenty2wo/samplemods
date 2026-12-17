@@ -53,7 +53,7 @@ if (!fs.existsSync(dataFile)) {
 const mods = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
 assert.ok(mods.length > 0);
 const pages = buildSitemapEntries(mods, '');
-assert.equal(pages.length, mods.length + 7 + new Set(mods.map((m) => m.author)).size);
+assert.equal(pages.length, mods.length + 8 + new Set(mods.map((m) => m.author)).size);
 assert.equal(pages[0].loc, 'https://samplemods.com/');
 assert.ok(pages.every((p) => p.loc.startsWith('https://samplemods.com/')));
 
@@ -62,6 +62,7 @@ assert.ok(locs.has('https://samplemods.com/releases/'));
 assert.ok(locs.has('https://samplemods.com/makers/'));
 assert.ok(locs.has('https://samplemods.com/boots/'));
 assert.ok(locs.has('https://samplemods.com/privacy/'));
+assert.ok(locs.has('https://samplemods.com/licence/'));
 for (const author of new Set(mods.map((entry) => entry.author))) {
 	assert.ok(locs.has(`https://samplemods.com${makerPath(author)}`), author);
 }
@@ -126,22 +127,31 @@ if (requireBuild || hasFreshBuild) {
 		});
 		assert.equal(sheet.media, expected);
 	}
-	for (const html of [home, privacy]) {
+	const licence = fs.readFileSync(path.join(root, 'build/licence/index.html'), 'utf8');
+	for (const html of [home, privacy, licence]) {
 		const header = html.match(/<header\b.*?<\/header>/s)[0];
 		assert.match(header, /<button\b[^>]*class="nav-theme"[^>]*aria-label="Theme: Auto \(follows device\)\. Switch to Light".*?<\/button>\s*<a\b[^>]*class="nav-github"/s);
 		assert.match(html, /<link id="dark-theme"[^>]*href="\/dark.css"[^>]*media="\(prefers-color-scheme: dark\)"/);
 		assert.match(html, /<footer\b.*?href="\/privacy\/"[^>]*>Privacy<\/a>/s);
 		const footer = html.match(/<footer\b.*?<\/footer>/s)[0];
+		assert.ok(footer.includes('href="/licence/">Licence</a>'));
 		assert.ok(footer.includes(`href="${contactHref}">Contact</a>`));
 		const repo = `https://github.com/${CATALOG_GITHUB_REPO}`;
 		assert.deepEqual([...footer.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), [
 			repo, `${repo}/blob/main/CONTRIBUTING.md`,
 			'/', '/releases/', '/makers/', '/boots/', '/scene/', '/submit/',
 			...SECTIONS.map(section => `/?section=${sectionSingular(section)}`),
-			'/about/', '/privacy/', contactHref, '/releases.xml', '/catalog.json', `${repo}/discussions`,
+			'/about/', '/privacy/', '/licence/', contactHref, '/releases.xml', '/catalog.json',
 			'/about/' // disclaimer
 		]);
 	}
+	assert.ok(licence.includes('rel="canonical" href="https://samplemods.com/licence/"'));
+	assert.ok(licence.includes(`href="https://github.com/${CATALOG_GITHUB_REPO}/blob/main/LICENSE"`));
+	const credit = licence.match(/<p id="credit"[^>]*>(.*?)<\/p>/s)?.[1];
+	assert.ok(credit?.includes(SITE_NAME) && credit.includes(absoluteUrl('/')), 'Credit names and links the catalog');
+	assert.ok(credit.includes('CC BY 4.0') && credit.includes('https://creativecommons.org/licenses/by/4.0/'));
+	assert.match(licence, /release notes/i);
+	assert.match(licence, /all rights reserved/i);
 	assert.ok(privacy.includes('href="https://samplemods.com/privacy/"'));
 	assert.match(privacy, /Last updated[^<]*<time datetime="\d{4}-\d{2}-\d{2}"/);
 	assert.match(privacy, /href="\/makers\/"[^>]*>maker profiles/i);
@@ -162,6 +172,10 @@ if (requireBuild || hasFreshBuild) {
 	for (const route of ['submit', 'about']) {
 		const html = fs.readFileSync(path.join(root, 'build', route, 'index.html'), 'utf8');
 		assert.ok(html.includes('Edit this page'), `${route}: use the project edit link label`);
+		if (route === 'about') {
+			const data = html.match(/<h2[^>]*>Public data<\/h2>(.*?)<\/article>/s)?.[1];
+			assert.ok(data?.includes('href="/licence/"'), 'Link the licence alongside the catalog export');
+		}
 		if (route === 'submit') {
 			const menu = html.match(/<select\b[^>]*id="entry-section-select"[^>]*>(.*?)<\/select>/s);
 			assert.ok(menu, 'project section menu');
@@ -239,6 +253,7 @@ if (requireBuild || hasFreshBuild) {
 	}
 	const sitemap = fs.readFileSync(path.join(root, 'build', 'sitemap.xml'), 'utf8');
 	assert.ok(sitemap.includes('<loc>https://samplemods.com/privacy/</loc>'));
+	assert.ok(sitemap.includes('<loc>https://samplemods.com/licence/</loc>'));
 	assert.equal((sitemap.match(/<url>/g) ?? []).length, pages.length);
 	console.log('SEO checks passed (including build/ HTML assertions).');
 } else {
