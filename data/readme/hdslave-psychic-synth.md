@@ -381,6 +381,77 @@ Unquantized keyboard scenarios (keys during their Run-on stretch). A build that 
 The other 36 match 0.2.6. Four bank scenarios are new. The Run-off one (keys across every bank) renders the same on
 0.2.6 to the bit. Version 0.3.1 (refused reports kept) leaves all 63 fingerprints as they were.
 
+## Build for SP-16
+
+Version **0.3.1-sp16.2** is the edition for the SP-16 running DriftOS (32-bit ARM Linux, Cortex-A9).
+It is built from these sources with `PSYCHIC_SP16` defined. The engine, the CLAP id, the parameters (ids, ranges and
+choices), the presets and the state format are those of 0.3.1, so a state saved by one edition loads in the other. The
+define adds the SP-16 page (`org.sixteen.screen/2`, and `/1` for older hosts), twelve `clap.remote-controls` pages
+for the encoders, a timer for the page's animation, and the ARM flush-to-zero setting. Nothing in the MPC build
+changes with it: `build/Psychic.clap` stays byte for byte as it was. The [SP-16 control guide](docs/control-guides/sp16/README.md)
+shows the page.
+
+Not yet run on an SP-16. It is checked under qemu-arm in the `sp16-toolchain:gcc11-egl` image and by the sp16plugins
+0.2 conformance checker, but nobody has played it on the unit, heard it there, or opened it in the DriftOS preview.
+
+Build and test it with the SP-16 toolchain image, in the same VM:
+
+```sh
+PSYCHIC_IMAGE=sp16-toolchain:gcc11-egl ./build.sh -j2 sp16-test sp16-preview
+```
+
+That builds `build/Psychic-sp16.clap` for the unit and an arm64 Linux copy for the DriftOS desktop preview at
+`build/preview/data/driftos/Plugins/Psychic.clap`. `make sp16-test` then runs, all under `qemu-arm -cpu cortex-a9`:
+
+- `sp16-check-glibc` on the unit binary (glibc 2.13 at most);
+- `tests/sp16.cpp`, the SP-16 page through its CLAP extensions: the twelve remote pages (valid ids, none twice in a
+  page, every parameter but the nine buttons on exactly one page); a drag on every card of every bank, on every
+  cell's voltage, and a tap on every bit, gate and stepped card, each changing exactly its parameter inside one
+  balanced gesture, with `mark_dirty` only once the edit is finished; the buttons pressed without gestures; a drag
+  ended by closing the page, by a second touch and by a state loaded under the finger; a state saved and loaded into
+  another instance showing the same page; renders that write nothing past the canvas, report every changed pixel in
+  their rectangles and match a whole repaint, on the full canvas and a smaller one; redraw requests only while the
+  page is open and something changed; the timer registered while the page is open and asking only while something
+  moves; version 1; and a host with only `clap.log` and `clap.params`. It writes pictures of the page to `build/sp16/`;
+- the MPC host tests (`tests/host.cpp`) against the unit binary;
+- `tests/sp16-math.cpp`, built with the plug-in's flags: the inline `fmax`, `fmin`, `rint` and `floor` the ARM build
+  uses in place of libm calls (see the cost below), bit for bit against libm over 1.6 million inputs in all four
+  rounding modes, with flush-to-zero off and on;
+- the fingerprint against `tests/fingerprint-sp16.txt`. The 32-bit build rounds differently, so its 63 hashes are its
+  own (all 63 differ from the MPC list); `make sp16-fingerprint-update` writes them.
+
+Each check in `tests/sp16.cpp` was seen to fail on a deliberately broken build (a gesture's end dropped, a page id
+repeated, a dirty rectangle left out, a timer left registered and so on).
+
+Package the ZIP for the stick with the sp16plugins packager (it holds `Plugins/Psychic.clap` and, in
+`PluginDocs/hdslave Psychic-docs/`, the control guide and every licence):
+
+```sh
+tools/package-sp16.sh ~/src/sp16plugins build/Psychic-sp16.clap build/Psychic-0.3.1-sp16.2.zip
+```
+
+**Cost on the SP-16.** Guest instructions per audio callback of the unit binary under qemu-arm as a Cortex-A9, at
+44.1 kHz in 64-frame blocks and 120 BPM, from `tools/bench-sp16.sh` (the patches of `tools/bench.sh`, 4 seconds each).
+A 64-frame block lasts 1,451 µs.
+
+| Case | sp16.1 average | sp16.1 highest | sp16.2 average | sp16.2 highest |
+|---|---:|---:|---:|---:|
+| Everything busy (the worst patch above) | 270,861 | 280,096 | 73,680 | 80,873 |
+| The default patch at 1/16 with a little Corrupt | 265,205 | 276,249 | 72,795 | 75,202 |
+| The same with Cutoff and Fold moving every 16 frames | 276,916 | 286,775 | 79,226 | 81,084 |
+| Stopped | 1,005 | 1,009 | 1,002 | 1,006 |
+
+These are instructions, not time: cache misses and stalls are not in them, and the unit has not measured it. At one
+instruction a cycle the worst case would keep about 51 MHz of one core busy on average (sp16.1: 187 MHz).
+
+In sp16.1 each callback made about 2,900 libm calls: `fmaxf` and `fminf` (the engine's clamp), `rintf` (2^x and the
+sine) and `floorf`. The MPC's ARMv8 has an instruction for each; ARMv7 has none. With the toolchain's libm, which does
+its floating point in software, those calls were most of each callback and most of why sp16.1 counted about six times
+the MPC build per frame (sp16.2: under twice). sp16.2 does the same in a few instructions inline (`src/engine.h`, ARM
+only), with libm's own results: every SP-16 fingerprint and the bench output are unchanged, and `tests/sp16-math.cpp`
+checks the functions against libm. A unit whose libm uses the VFP pays less for each call, so the saving there is
+smaller than the table shows.
+
 ## Install
 
 Copy `build/Psychic.clap` to `Melodee/Plugins/hdslave/hdslave Psychic.clap` on the card (or the staged

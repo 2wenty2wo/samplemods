@@ -24,10 +24,12 @@ The editor opens in **SELECT**. Tap a pad or mixer cell to select a drum silentl
 The chrome face reacts to the drum and velocity of each strike. Every pad shows its model in the top right corner.
 Touch anywhere on a silver card and drag **up or right** to increase the value, **down or left** to decrease it. The card stays selected until you lift your finger.
 The same gesture works on each **MIX** cell and either **LIVE** readout. Drag the XY pad below the readouts to adjust both controls together.
-For [live rolls](docs/control-guides/sp16/README.md#live-rolls-with-the-touchstrip), use **SCALE** and set the strip to **REPEAT**. DriftOS supplies the grid and rate changes. Independent rolls on multiple pads need a host with per-pad plug-in REPEAT support.
+For [live rolls](docs/control-guides/sp16/README.md#live-rolls-with-the-touchstrip), use **SCALE** and set the strip to **REPEAT**. DriftOS supplies the grid and rate changes. Independent rolls on multiple pads need DriftOS 0.0.6-alpha or newer.
 The SP-16 build uses the original voice engine, nine kits, 703 parameter IDs and state format.
 
 [Install, pad mapping and controls](docs/control-guides/sp16/README.md) · [Build and verify the SP-16 ZIP](#build-for-sp-16)
+
+**Downloads** · [SP-16 0.7.1-sp16.15](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/sp16-v0.7.1-sp16.15/Foundry-0.7.1-sp16.15-SP-16.zip) · [MPC Sample 0.7.0](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/v0.7.0/hdslave-Foundry-MPC-Sample-v0.7.0.zip)
 
 ## Annotated control guides
 
@@ -35,7 +37,7 @@ The SP-16 build uses the original voice engine, nine kits, 703 parameter IDs and
 
 [![Foundry on MPC Sample with callouts for its controls](docs/control-guides/mpc/overview.webp)](docs/control-guides/mpc/README.md)
 
-> **Desktop CLAP version (macOS & Windows):** The desktop build uses the shared engine and puts all MPC screens on one interactive panel. See [**`mac-clap/`**](mac-clap/) (`cd mac-clap && ./install-macos.sh`). Releases in this repo stay MPC Sample-only for now while the desktop builds are being finalized.
+> **Desktop CLAP version (macOS & Windows):** The desktop build uses the shared engine and puts all MPC screens on one interactive panel. See [**`mac-clap/`**](mac-clap/) (`cd mac-clap && ./install-macos.sh`). Releases in this repo carry the MPC Sample and SP-16 editions only for now, while the desktop builds are being finalized.
 
 Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melodee-sample) / [hdslaveOS](https://github.com/hdslave/hdslaveOS) (64-bit ARM Linux, Cortex-A55). Hosts list it as **hdslave Foundry** (id `com.hdslave.foundry`).
 
@@ -450,7 +452,7 @@ instructions the A55 retires a cycle on this code; Melodee's plug-in load figure
 
 ## Build for SP-16
 
-Version `0.7.1-sp16.6` targets [sp16plugins 0.2](https://github.com/hdslave/sp16plugins) with both versions of the screen extension.
+Version `0.7.1-sp16.15` targets [sp16plugins 0.2](https://github.com/hdslave/sp16plugins) with both versions of the screen extension.
 Use the GCC 11 SP-16 toolchain image with QEMU and the glibc 2.13 sysroot. The build tools use libpng for the artwork and
 FreeType (via `pkg-config`) for the bundled Barlow fonts. Both run during the build. The plug-in draws from packed glyphs,
 panel strips and dial samples in the binary. In an arm64 Linux container,
@@ -460,7 +462,7 @@ and package the unit binary with the guide and licences. Adjust the SDK checkout
 ```sh
 sdk="$HOME/src/sp16plugins"
 DOCKER_CONTEXT=colima FOUNDRY_IMAGE=sp16-toolchain:gcc11-egl ./build.sh -j2 sp16-test sp16-preview
-tools/package-sp16.sh "$sdk" build/Foundry-sp16.clap build/Foundry-0.7.1-sp16.6.zip
+tools/package-sp16.sh "$sdk" build/Foundry-sp16.clap build/Foundry-0.7.1-sp16.15.zip
 ```
 
 The install ZIP places the unit binary at `Plugins/Foundry.clap`. The desktop preview uses
@@ -494,30 +496,70 @@ can update just the mix. For a settled stereo pair, four-sample NEON operations 
 load between channels. All editions now track active voices in voice order and keep updating
 moving filter envelopes even when the rest of the controls are steady.
 
+Version `0.7.1-sp16.7` specializes the 909 metal oscillators' duty test: the 909 loop calls
+an oscillator bank compiled for 0.5 duty instead of testing each oscillator's duty every
+sample. The 808 and 606 loops are untouched, and other editions compile the same code
+as before.
+
+Version `0.7.1-sp16.8` gives the delay a lean tap reader for its steady awake state: once
+the line's history is fully valid, both taps read directly instead of testing each against
+the valid reach every sample. Scenes with the delay asleep run the same instructions as before.
+
+Version `0.7.1-sp16.9` gives the shaper a drive-only fast path: a driven voice with bend,
+filter, attack, gate and fade all off runs one lean loop instead of six per-sample tests.
+It also skips engine updates for exact param repeats: the host-side value still publishes,
+but the engine already runs those bits.
+
+Version `0.7.1-sp16.10` outlines the 909 toms' shapeless loop: VCO toms without waveshape
+run one lean loop instead of testing the model and the shape every sample. Other editions
+keep the shared loop bit for bit (the outline fuses differently on the MPC backend).
+
+Version `0.7.1-sp16.11` outlines the ping-pong delay loop (mode 1, the default): delay with
+two taps runs one lean loop instead of testing the mode three times every sample. Other
+editions keep the shared loop bit for bit.
+
+Version `0.7.1-sp16.12` outlines the 909 snare: VCO snares run one lean loop instead of
+testing the model three times every sample. Other editions keep the shared loop bit for bit.
+
+Version `0.7.1-sp16.13` outlines the 909 rim: three-network rims run one lean loop instead of
+testing the model three times every sample. Other editions keep the shared loop bit for bit.
+
+Version `0.7.1-sp16.14` outlines the 909 maraca: ringing-band maracas run one lean loop
+instead of testing the model every sample. Other editions keep the shared loop bit for bit.
+
 With GCC 11, Cortex-A9 QEMU and 64-frame callbacks at 44.1 kHz, retriggering all 16 pads twice
-12 samples apart in Techno 909 peaked at **325,365 guest instructions**, down from 332,736 in
-`0.7.1-sp16.5`. On a longer passage with 64 double retriggers the peak fell from 338,529 to
-331,762. All 3,374 measured callbacks used fewer instructions.
+12 samples apart in Techno 909 peaked at **314,982 guest instructions**, down from 315,641 in
+`0.7.1-sp16.13`. On a longer passage with 64 double retriggers the peak fell from 322,293 to
+321,733. No measured callback used more instructions; maraca-less callbacks matched to the
+instruction.
 
 The model uses separate warm 32 KiB four-way LRU caches with 32-byte lines. Each pair shows two
 guest stack layouts for block 128. The dense test hits all pads once on that block, after two prior
-strikes. Its peak over 145 measured callbacks fell from 313,064 to 307,110 guest instructions.
+strikes. Its peak over 145 measured callbacks fell from 297,395 to 296,727 guest instructions
+(block 128 itself measured 296,649).
 
-| Block 128 | sp16.5 dense | sp16.6 dense | sp16.5 double | sp16.6 double |
+| Block 128 | sp16.13 dense | sp16.14 dense | sp16.13 double | sp16.14 double |
 | --- | ---: | ---: | ---: | ---: |
-| Guest instructions | 313,039 | 307,110 | 332,736 | 325,365 |
-| Distinct data lines | 779 / 778 | 750 / 748 | 800 / 799 | 771 / 769 |
-| L1 data misses | 381 / 382 | 351 / 350 | 393 / 396 | 392 / 390 |
-| L1 instruction misses | 257 / 257 | 225 / 225 | 494 / 494 | 425 / 425 |
+| Guest instructions | 297,317 | 296,649 | 315,641 | 314,982 |
+| Distinct data lines | 745 / 744 | 747 / 746 | 766 / 765 | 768 / 767 |
+| L1 data misses | 357 / 357 | 362 / 361 | 402 / 401 | 398 / 398 |
+| L1 instruction misses | 269 / 269 | 240 / 240 | 540 / 540 | 464 / 464 |
 
-Across one measured block from each of 28 workloads, total modeled L1 data misses fell by 1.34%
-and 1.89% in the two layouts. Seven workloads had more data misses in at least one layout. The
-largest increases came from repeating Kit Tune every two samples (+48) and moving kick pan at
-the same interval (+42). Instruction misses fell 11.0% overall, with one increase of 10 for edits
-to all 16 decay times. All workloads used fewer guest instructions at both mean and peak.
-The first simultaneous 16-pad strike peaked at 636,873, down from 640,745. On six-second patterns
-for all nine factory kits, mean instructions fell by 0.68–2.87% and stereo audio matched byte for
-byte. Timing and listening on a physical SP-16 are pending.
+Across the eight cached scenes, distinct data lines rose by two or three (the outline's frame).
+Data misses rose by up to 9 on three scenes and fell by up to 32 on five; instruction misses
+fell by up to 76 on five scenes and rose slightly on three.
+All 28 peaks and means improve or match except two scenes (+1.6 max), and all scene audio
+hashes held bit for bit, including under the non-flush floating-point path.
+The first simultaneous 16-pad strike peaked at 626,499, down from 627,167. On six-second patterns
+for all nine factory kits, means fell slightly with byte-identical stereo audio and unchanged
+peaks. Timing and listening on a physical SP-16 are pending.
+
+Version `0.7.1-sp16.15` fixes three rare cases on the host side. None of them changes the sound.
+- A step lock or an encoder can write a knob while you drag it on the screen. If that write lands
+  in the same audio block as the drag, the host keeps the host's value. Before, the host could keep
+  the dragged value while Foundry played the other one.
+- Pads no longer flash old hits as new after the host resets the plug-in.
+- A pad tapped just as the host puts a quiet plug-in to sleep now plays when it wakes.
 
 The ARMv7 binaries used for the comparison have these SHA-256 digests.
 
@@ -529,13 +571,31 @@ The ARMv7 binaries used for the comparison have these SHA-256 digests.
 | `0.7.1-sp16.4` | `93bd7551bcac8ca5e66240b58214869313769bde5cc08633b81a3b672abe3d07` |
 | `0.7.1-sp16.5` | `0bda75f8e5f906fa1782d2cfe27b4f56837692f6b6630b2d585b27a3fdac5090` |
 | `0.7.1-sp16.6` | `02e938855002eefd34e521bcfe2a1cb5c1a3196564e1754e849a2d8cd8becde0` |
+| `0.7.1-sp16.7` | `7a2f9c125dbe9ef438a482413b4a1550af3ea2f24c7c8de642be6db1f4742e5a` |
+| `0.7.1-sp16.8` | `16ac5566567132b1a1e782f10201b5ada0a5d6320754ff8e3131bb562f4cafef` |
+| `0.7.1-sp16.9` | `eba3bfb97fc889b5f63769d9bae07133d40b19bc3843b1287396c4fd5debaaef` |
+| `0.7.1-sp16.10` | `0930c3629667a1cebac6062bd2e76598adf3fc697c8540ae1fe7f207e51ecf04` |
+| `0.7.1-sp16.11` | `a59513df338f1151896b845bb5c49eaa5afca26aa2dbd0da71860ceb67684573` |
+| `0.7.1-sp16.12` | `b7d37731d8e7e528d9b801cf89bdad212dd9c8ff501f38531faa1ca68fc6cbbc` |
+| `0.7.1-sp16.13` | `a890e968250248419cf8d95b42e6d7aeed3b67cc476f8b614df6c560285c0670` |
+| `0.7.1-sp16.14` | `b662817497664e540936c3a8e56fef82d4e22a12b6ef92a0fd378e71a1521059` |
+| `0.7.1-sp16.15` | `5391f1ffbc52629de486c8b09cdf345246b61eafa3fb0d4230279194da896f14` |
 
-`make sp16-test` includes the normal ARM fingerprints and four checks with DriftOS's rounding
-and flush settings. The first covers nine block lengths with repeated strikes, model changes,
-modulation and automation. The second checks live circuit edits, pitch changes and mix ramps at
-7, 37 and 64 frames. The third checks edits around delayed strikes and control ticks at 1, 7, 16,
-37, 64 and 128 frames. At those same sizes the fourth compares layer routing, choke tails,
-retriggering and waking from silence against `0.7.1-sp16.4`.
+`make sp16-test` includes the normal ARM fingerprints and five checks with DriftOS's rounding
+and flush settings:
+1. Nine block lengths with repeated strikes, model changes, modulation and automation.
+2. Live circuit edits, pitch changes and mix ramps at 7, 37 and 64 frames.
+3. Edits around delayed strikes and control ticks at 1, 7, 16, 37, 64 and 128 frames.
+4. At those same sizes, layer routing, choke tails, retriggering and waking from silence,
+   compared against `0.7.1-sp16.4`.
+5. At seven block sizes, leaving and re-entering the plain hit path, with a stopped probability
+   draw, live choke edits and duck ramps, compared against `0.7.1-sp16.5`.
+
+The normal fingerprints run without flush-to-zero, so they never take the NEON paths.
+`make sp16-neon-parity` covers those. It runs all 94 scenarios with DriftOS's settings, plus five
+scenarios in which the host repeats a value at every frame on a settled voice, a ducked voice and a
+drive-only voice. It then compares them with the same unit build compiled without NEON, which runs
+the plain code shared with the MPC edition. All 99 renders must match.
 
 ### SP-16 artwork and validation
 
@@ -559,7 +619,7 @@ cmake -S /sdk -B build/check-arm -DCMAKE_BUILD_TYPE=Release -DSP16PLUGINS_BUILD_
 cmake --build build/check-arm --target sp16plugins-check -j2
 check=build/check-arm/conformance/sp16plugins-check
 qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --unit -j 2 build/Foundry-sp16.clap
-qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --zip build/Foundry-0.7.1-sp16.6.zip
+qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --zip build/Foundry-0.7.1-sp16.15.zip
 ```
 
 Software checks cover the ARM binary and DriftOS host integration. Physical SP-16 touch response and CPU load remain untested.

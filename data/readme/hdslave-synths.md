@@ -1,8 +1,8 @@
 # hdslave Synths & Drum Machines
 
-**Work in progress.** Eleven instruments and one stereo effect across four platforms.
+**Work in progress.** Twelve instruments and one stereo effect across four platforms.
 
-- **MPC Sample**, **macOS** and **Windows** each have ten instruments and one stereo effect.
+- **MPC Sample** has eleven instruments and one stereo effect. **macOS** and **Windows** each have ten instruments and one stereo effect.
 - **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS) runs six plug-ins, including [Machine](#machine), Slink, Reverie, Anvil, Cortex Filter and the SP-16 exclusive [Kerf](#kerf).
 
 **[Downloads & control guides](#downloads--control-guides)** · [Installation & source](#installation--source) · [Donate](#donate)
@@ -147,6 +147,19 @@ Tune two oscillators and four subharmonics into a chord. Four clock dividers dri
   </tr>
 </table>
 
+### [Echelon](https://github.com/hdslave/hdslave-Echelon-Synth)
+
+Eight oscillators of one model play as a stack, a chord or a drone. They pass through two resonant filters and into a spring reverb that can feed back. Choose Digital, Analog or Hot filters, and sequence the voice with an eight-step pattern or latch chords on the key plates.
+
+<table>
+  <tr>
+    <th scope="col" width="40%">MPC Sample</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/previews/mpc/echelon.webp"><img src="docs/previews/mpc/echelon.webp" width="100%" alt="Echelon on MPC Sample. The strands move on PLAY while notes sound, then the STEPS and KEYS pages."></a></td>
+  </tr>
+</table>
+
 ## Drums & percussion
 
 ### [Anvil](https://github.com/hdslave/hdslave-Anvil-Synth)
@@ -285,7 +298,7 @@ Choose CLAP or VST3 for your host. The macOS builds support Apple Silicon and In
 
 **macOS and Windows** — See the [desktop guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) for installation paths.
 
-**Source** — The twelve plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
+**Source** — The thirteen plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
 
 ```sh
 git clone --recurse-submodules https://github.com/hdslave/hdslave-Synths-and-Drum-Machines.git
@@ -313,4 +326,4 @@ If you'd like to support the work on these plug-ins, you can donate at [ko-fi.co
 
 Kerf’s code is MIT licensed. See [Kerf’s licenses and third-party notices](https://github.com/hdslave/kerf/blob/v0.6.6/release-docs/LICENSES.txt).
 
-The other eleven plug-ins use the [hdslave Plug-in License](LICENSE-hdslave-plugins.txt). You may use them to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses.
+The other twelve plug-ins use the [hdslave Plug-in License](LICENSE-hdslave-plugins.txt). You may use them to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses.

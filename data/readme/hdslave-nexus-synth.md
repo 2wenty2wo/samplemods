@@ -17,7 +17,7 @@
 
 ## Annotated control guides
 
-[MPC Sample](docs/control-guides/mpc/README.md)
+[MPC Sample](docs/control-guides/mpc/README.md) · [SP-16](docs/control-guides/sp16/README.md)
 
 [![Nexus on MPC Sample with callouts for its controls](docs/control-guides/mpc/overview.webp)](docs/control-guides/mpc/README.md)
 
@@ -36,7 +36,11 @@ Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melo
 
 The synthesis is Plaits' own open-source code (Émilie Gillet, MIT licence): all 24 engines, the internal decay envelope, the low-pass gate, and the output stage run natively at 48 kHz (as on the hardware module) and resample cleanly to the host rate so sound and tuning stay identical at 44.1, 48, or 96 kHz. A transparent soft limiter keeps eight resonant voices cleanly bounded.
 
-Hosts list it as **hdslave Nexus** (id `com.hdslave.nexus`, version 0.1.9). Not yet run on the MPC itself.
+Hosts list it as **hdslave Nexus** (id `com.hdslave.nexus`, version 0.1.10). Not yet run on the MPC itself. An SP-16
+edition for DriftOS, version 0.1.10-sp16.1, is built from the same sources: see [Build for SP-16](#build-for-sp-16).
+Version 0.1.10 keeps two notes of one key apart by their CLAP note ids: an older note's off, choke or expression
+leaves a newer note of the same key alone (the SP-16 edition did this first). hdslaveOS and MIDI send id -1, which
+never takes this path, so on the MPC nothing changes; no fingerprint moved.
 
 ## Donate
 
@@ -100,8 +104,8 @@ Gate and Env once the key is let go (in Env, following Env 1's release).
 
 **Voices.** Mono plays one note and strikes again on each key. Legato glides from a held key with no new strike.
 Poly plays up to NOTES notes. UNISON stacks 1-8 voices on each note, DETUNE spreads them 60 cents apart at full and
-SPREAD places them across the stereo field. There are eight voices in all, so NOTES x UNISON beyond eight plays
-fewer notes; past NOTES the oldest note lets go. A key played again while it still rings starts its own voice over.
+SPREAD places them across the stereo field. There are eight voices in all (four in the SP-16 edition, where NOTES and
+UNISON go up to 4), so NOTES x UNISON beyond eight plays fewer notes; past NOTES the oldest note lets go. A key played again while it still rings starts its own voice over.
 GLIDE (0-2 s, a time constant) slides between overlapping keys in every mode. In Poly, a key let go before it has
 played a block (Melodee sends a block's notes together) counts as let go already: it takes no place under NOTES, and
 a key struck on that frame does not glide from it. BEND is the pitch-bend range (0-24
@@ -268,12 +272,96 @@ the plug-in tells the host it may sleep.
 measured against rendered onsets). The reported tail is unbounded: at their longest, a modal resonator rings past
 200 seconds, an envelope release past 57 seconds, and an inharmonic string still sounds minutes after its key.
 
+## Build for SP-16
+
+The SP-16 edition, **0.1.10-sp16.1**, is the same engine, parameters, ids, presets and state as the MPC edition (one
+CLAP id, `com.hdslave.nexus`), compiled with `NEXUS_SP16` for DriftOS on the SP-16: ARMv7-A, Cortex-A9, NEON, softfp,
+glibc 2.13, with libstdc++ and libgcc linked in. In place of the MPC page it has an SP-16 page (`org.sixteen.screen/2`,
+and `/1` for older hosts): a 780 × 285 panel in the MPC page's colours, with the same seven tabs, the six encoder
+cards, touch editing and DriftOS's encoder pages ([control guide](docs/control-guides/sp16/README.md)). Two things
+differ from the MPC edition:
+
+- **Four voices, not eight** (since 0.1.10-sp16.1). NOTES and UNISON go up to 4; a state or preset saved with 5 to 8
+  (from the MPC, or String Ensemble's NOTES 6) loads as 4, and once all four are busy a new note takes a voice still
+  ringing out. Eight voices of the heaviest models cost too much for the unit's one audio core (see the cost below).
+  23 of the 67 SP-16 fingerprints changed with it, exactly the scenarios that sounded more than four voices.
+- **The resampler on NEON** (since 0.1.10-sp16.1), where the FPSCR rounds as NEON does (to nearest, flushing
+  subnormals, as each block sets it); the same products in the same order, so the same bits. Plaits' random state is
+  also defined inline on 32-bit ARM (`third_party/eurorack/NOTES.md`). Neither changed a fingerprint.
+
+Not yet run on an SP-16.
+
+Built in the SP-16 toolchain image (`sp16-toolchain:gcc11-egl`) in the Colima profile `melodee`:
+
+    NEXUS_IMAGE=sp16-toolchain:gcc11-egl ./build.sh -j2 sp16-test sp16-preview
+    tools/package-sp16.sh ~/src/sp16plugins build/Nexus-sp16.clap build/Nexus-0.1.10-sp16.1.zip
+
+- `make sp16` builds `build/Nexus-sp16.clap` for the unit; `make sp16-preview` an arm64 Linux copy for DriftOS's desktop
+  preview, `build/preview/data/driftos/Plugins/Nexus.clap`.
+- `make sp16-test` checks the unit binary's glibc versions (`sp16-check-glibc`) and runs, under `qemu-arm -cpu
+  cortex-a9` with the SP-16 sysroot:
+  - `tests/sp16.cpp`: the 29 encoder pages (every parameter on one, no id twice in a page); a drag in all four
+    directions and a tap on every control of every bank, every matrix cell and name, and every model tile, each
+    changing that parameter alone, in one gesture that begins and ends; closing the page, or loading a preset, in
+    the middle of a drag; the selector; a state saved after page edits and loaded again; two notes of one key told
+    apart by id; the redraw requests (at once after a touch, from the timer only when pixels would change, none
+    while nothing changes); and every frame painted only inside the canvas, its dirty rectangles covering every
+    changed pixel, the page built from them matching a full paint. It writes the panel's pictures to `build/sp16/`.
+  - `tests/host.cpp`, the MPC edition's tests, on the unit binary (all but the MPC page's own test), plus the four
+    voices: the 1-4 ranges, a preset saved with NOTES 6 loading as 4, and a fifth key over four ringing tails
+    stopping one of them. Tests that need six or eight voices take unison 2 or 1 there.
+  - the sound's fingerprint against `tests/fingerprint-sp16.txt` (67 hashes; the ARMv7 build's output differs from
+    the MPC build's in the last bits, so it has hashes of its own). `make sp16-fingerprint-update` writes them again,
+    only after a change meant to change the sound.
+- `make sp16-neon-parity` builds the unit binary without NEON (`NEXUS_NO_NEON`) and checks it against the
+  fingerprints, then renders all 67 scenarios with the FPSCR rounding toward +infinity, where the NEON build must
+  fall back to the scalar loop, and requires both builds' hashes to match. A build taking NEON whatever the rounding
+  mode fails it.
+- Each test in `tests/sp16.cpp` was seen to fail on at least one build broken on purpose (among them a gesture that
+  never ends, a page with a parameter twice, a frame that reports only its first dirty rectangle, a region drawn past
+  the canvas, touches not scaled to a smaller canvas); the fingerprint fails on a build whose volume is 0.02 % louder.
+- The sp16plugins checker (`sp16plugins-check --unit` and `--zip`) passes, with one warning SPEC 11.6 allows: after
+  the plug-in sleeps and wakes, a free-running modulation's phase differs from processing every block.
+
+**Cost on the SP-16.** Guest instructions a 64-frame callback at 44.1 kHz (DriftOS's block), counted under qemu-arm
+(Cortex-A9) around each process call of the unit binary (`tools/bench-sp16.sh`: `tests/sp16-bench.cpp` and the QEMU
+plug-in `tools/qemu-callback-count.c`; QEMU's `qemu-plugin.h` is not part of this repository). The average and the
+largest of 344 callbacks, after 48 to settle; a callback has 1,451 µs, about 1.45 million cycles at 996 MHz.
+0.1.10-sp16.1:
+
+| Scene | Average | Largest |
+| --- | ---: | ---: |
+| Silent (the plug-in sleeps) | 11,532 | 12,216 |
+| One voice, the cheapest model (Chiptune) to the dearest (Modal Reso) | 45,345 to 80,636 | 46,729 to 83,155 |
+| Saw Lead playing a line (`typical`) | 103,911 | 108,762 |
+| Wavetable Pad, four keys (`pad`) | 169,875 | 175,241 |
+| Four keys held: Chiptune, Speech | 101,364, 104,819 | 104,641, 108,701 |
+| Four keys held: the three 6-op FM models | 139,470 to 140,277 | 144,000 to 144,852 |
+| Four keys held: Chords, String Mach | 200,402, 209,381 | 206,985, 216,327 |
+| Four keys held: Inharm String, Modal Reso | 207,520, 241,022 | 214,362, 249,072 |
+| Four keys held: Particle (eight held: the same, four sound) | 229,827 | 237,416 |
+| Eight keys struck in one callback: Particle | 217,138 | 238,825 |
+| 6-op FM, unison 8 asked (4 here) on one key, every route and assign at 0.2, resonant filter (`worst`) | 397,175 | 423,931 |
+
+0.1.9-sp16.1, with eight voices and before the speed-ups, peaked at 167,831 on the line, 234,794 on the pad, 640,381
+with eight Particle voices, 643,750 striking them, and 867,480 in the worst case; the speed-ups alone (eight voices)
+brought those to 110,069, 176,568, 448,534, 450,399 and 808,187, with the same output.
+
+The owner's other SP-16 plug-ins peak at about 200,000 to 330,000. Four voices of every model are in that range or
+below; only the worst case is above it. How many cycles an instruction takes on the unit is not known from this, so
+whether it fits beside DriftOS's own work has to be measured on an SP-16. About 19,000 of each sounding callback at
+44.1 kHz is the resampler from the engine's 48 kHz (`BENCH_RATE=48000`: one 6-op voice costs 36,360 instead of
+55,433). The counts include the libm calls made on the audio path, run in the toolchain sysroot's libm, which may not
+be the unit's.
+
 ## Licence
 
 The Plaits and stmlib code is MIT (Emilie Gillet,
 `licenses/LICENSE-MIT-mutable-instruments.txt`; changes listed in `third_party/eurorack/NOTES.md`). The page's
-font is Departure Mono (SIL Open Font License, `licenses/OFL-departure-mono.txt`). The CLAP headers are MIT
-(`third_party/clap/LICENSE`), and `src/melodee_screen.h` is MIT. See `THIRD_PARTY.md`.
+font is Departure Mono (SIL Open Font License, `licenses/OFL-departure-mono.txt`); the SP-16 page's is Barlow
+SemiBold (SIL Open Font License, `licenses/OFL-barlow.txt`). The CLAP headers are MIT (`third_party/clap/LICENSE`),
+`src/melodee_screen.h` is MIT, and so are the SP-16 screen headers (`licenses/MIT-sp16plugins.txt`). The SP-16 binary
+contains the GCC runtime libraries (GPL-3.0 with the GCC Runtime Library Exception). See `THIRD_PARTY.md`.
 
 "Plaits" and "Mutable Instruments" name where the code comes from. Nexus is not made or endorsed by Mutable
 Instruments or by the author of the MPC Plaits plug-in.
