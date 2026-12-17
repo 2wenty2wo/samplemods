@@ -151,6 +151,13 @@
 					<p class="detail-entry-note">{mod.note}</p>
 				{/if}
 
+				{#if mod.security_notice}
+					<p class="security-notice" role="note">
+						<strong>Security notice</strong>
+						{mod.security_notice}
+					</p>
+				{/if}
+
 				<div class="hero-actions">
 					{#if mod.repo && mod.status !== 'removed'}
 						<a
@@ -384,6 +391,24 @@
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		color: #9ba3b4;
+	}
+
+.security-notice {
+		margin: 0;
+		max-width: 68ch;
+		padding: 0.7rem 0.9rem;
+		border-left: 4px solid var(--mpc-screen-amber);
+		border-radius: 4px;
+		background: #302614;
+		color: var(--mpc-screen-text);
+		font-size: 0.94rem;
+		line-height: 1.45;
+		overflow-wrap: anywhere;
+	}
+
+.security-notice strong {
+		display: block;
+		color: var(--mpc-screen-amber);
 	}
 
 .hero-actions:empty {

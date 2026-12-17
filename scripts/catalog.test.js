@@ -252,6 +252,15 @@ try {
 		download(url);
 		assert.equal(validate().status, 0, url);
 	}
+	write('apps/player/app.yaml', playerRecord + 'security_notice: Update before opening older projects.\n');
+	const editor = 'name: Editor\ndescription: Audio editor\nauthor: Maker\nwebsite: https://example.org/editor\n';
+	write('tools/editor/tool.yaml', editor + 'security_notice: Install the latest fix.\n');
+	assert.equal(validate().status, 0, 'apps and website-only tools support security notices');
+	for (const bad of ['   ', 'x'.repeat(201)]) {
+		write('tools/editor/tool.yaml', editor + `security_notice: "${bad}"\n`);
+		assert.match(validate().stderr, /security_notice/);
+	}
+	fs.rmSync(path.join(dataDir, 'tools/editor'), { recursive: true });
 	write('apps/player/app.yaml', playerRecord);
 	write('makers/owner.yaml', 'links:\n  discord: not-a-url\n');
 	const invalidMaker = validate();

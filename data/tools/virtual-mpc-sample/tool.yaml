@@ -4,6 +4,9 @@ description: >-
   testing mods. Requires your own firmware files.
 repo: orrpunk-art/virtual-mpc-sample
 author: orrpunk-art
+# Maker's security notice: https://github.com/orrpunk-art/virtual-mpc-sample#readme
+security_notice: >-
+  If your copy predates the 17 December 2026 security fix, update to the latest code from GitHub’s main branch before running it again.
 tags:
   - emulator
   - qemu
