@@ -16,6 +16,6 @@ install: sd-card
 firmware: 1.4.0+ # README: "MPC Sample: effects only, firmware 1.4.0 or later, with MIDI Config -> Dev Enhancements (Beta) -> Custom Plug-In Support turned on."
 runs_on: [device]
 audience: [musician]
-status: experimental # No published GitHub releases and no maker-recorded MPC Sample hardware test in README.
+status: removed # Source repository unavailable. Previously experimental; no published release or documented MPC Sample hardware test.
 price: free
 source: open # MIT licence.

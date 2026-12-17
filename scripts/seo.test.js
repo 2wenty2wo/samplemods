@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makerId, makerPath } from '../src/lib/makers.js';
 import { isBootLauncher } from '../src/lib/boots-matrix.js';
 import { CONTACT_EMAIL, SITE_NAME } from '../src/lib/site.js';
-import { CATALOG_GITHUB_REPO, SECTIONS, sectionSingular, bootReportEligible, hostnameOf, websiteDuplicatesGithubRepo } from '../src/lib/categories.js';
+import { CATALOG_GITHUB_REPO, SECTIONS, sectionSingular, bootReportEligible, hostnameOf, websiteDuplicatesGithubRepo, targetsGithubRepo } from '../src/lib/categories.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireBuild = process.argv.includes('--require-build');
@@ -183,6 +183,13 @@ if (requireBuild || hasFreshBuild) {
 		assert.ok(html.includes(`property="og:title" content="${title}"`), `${entry.id}: title follows the current entry name`);
 		const actions = html.match(/<div\b[^>]*class="[^"]*\bhero-actions\b[^"]*"[^>]*>([\s\S]*?)<\/div>/);
 		assert.ok(actions, `${entry.id}: hero-actions container exists`);
+		if (entry.status === 'removed' && entry.repo) {
+			assert.match(html, /This repository is unavailable\./, `${entry.id}: explain availability without guessing why`);
+			for (const [, url] of html.matchAll(/<(?:a|img)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
+				assert.ok(!targetsGithubRepo(url, entry.repo), `${entry.id}: no links to its unavailable repository`);
+			}
+			if (entry.website) assert.match(actions[1], /<span>Website<\/span>/, `${entry.id}: keep the independent website`);
+		}
 		if (!entry.repo && hostnameOf(entry.website)) {
 			assert.match(actions[1], /<a class="[^"]*\bsite-link\b[^"]*"[^>]*>[\s\S]*?<span>Website<\/span>/, `${entry.id}: short website label`);
 			if (!entry.downloads?.length && actions[1].includes('hw-action-btn orange')) {

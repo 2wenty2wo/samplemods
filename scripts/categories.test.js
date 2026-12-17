@@ -44,6 +44,7 @@ import {
   slugifyRepoName,
   sourceFact,
   websiteDuplicatesGithubRepo,
+  targetsGithubRepo,
 } from "../src/lib/categories.js";
 
 assert.equal(firmwareFilterLabel("1.4"), "1.4");
@@ -415,6 +416,11 @@ assert.equal(
   false,
 );
 assert.equal(websiteDuplicatesGithubRepo(null, "Owner/proj"), false);
+assert.equal(websiteDuplicatesGithubRepo("https://raw.githubusercontent.com/Owner/proj/main/doc", "Owner/proj"), false);
+for (const url of ["not a URL", "https://github.com/owner", "https://github.com/owner/%zz", "https://api.github.com/users/owner", "https://github.com.example.org/owner/proj"]) {
+  assert.equal(targetsGithubRepo(url, "owner/proj"), false);
+}
+assert.equal(targetsGithubRepo("https://github.com/Owner/%70roj#install", "owner/proj"), true);
 
 assert.equal(sectionLabel("mods"), "Mods");
 assert.equal(sectionLabel("unknown"), "unknown");

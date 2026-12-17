@@ -577,13 +577,29 @@ export function bootReportEligible(entry) {
  * @param {string | null | undefined} repo nameWithOwner
  */
 export function websiteDuplicatesGithubRepo(website, repo) {
-  if (!website || !repo) return false;
+  return targetsGithubRepo(website, repo, false);
+}
+
+/**
+ * Match a repository by owner and name, not by a URL prefix.
+ * @param {string | null | undefined} url
+ * @param {string | null | undefined} repo
+ * @param {boolean} [includeFiles] Also check GitHub's raw, archive and API hosts.
+ */
+export function targetsGithubRepo(url, repo, includeFiles = true) {
+  if (!url || !repo) return false;
   try {
-    const { hostname, pathname } = new URL(website);
-    if (!/^(?:www\.)?github\.com$/i.test(hostname)) return false;
-    const [owner, name] = pathname.split("/").filter(Boolean);
+    const { hostname, pathname } = new URL(url);
+    const parts = pathname.split("/").filter(Boolean);
+    if (!/^(?:www\.)?github\.com$/i.test(hostname)) {
+      if (!includeFiles) return false;
+      if (hostname === "api.github.com") {
+        if (parts.shift() !== "repos") return false;
+      } else if (!["raw.githubusercontent.com", "codeload.github.com"].includes(hostname)) return false;
+    }
+    const [owner, name] = parts;
     if (!owner || !name) return false;
-    return `${owner}/${name}`.toLowerCase() === String(repo).toLowerCase();
+    return decodeURIComponent(`${owner}/${name}`).replace(/\.git$/i, "").toLowerCase() === repo.toLowerCase();
   } catch {
     return false;
   }

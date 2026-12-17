@@ -36,6 +36,12 @@ assert.deepEqual(makers.find((maker) => maker.name === 'No Repo').thumbs, [], 'm
 assert.equal(makers[0].stars, 12, 'shared repository stars count once');
 assert.equal(makers[0].release_count, 1, 'shared repository releases count once');
 assert.equal(makers[0].releases[0].entryId, 'two', 'more specific release prefix wins');
+const sharedTags = ['v1', 'v2'].map(tag => ({
+	repo: 'maker/shared', key: `maker/shared:${tag}`, tag, html_url: `https://github.com/Maker/shared/releases/tag/${tag}`
+}));
+const [mixed] = buildMakers([projects[0], { ...projects[1], status: 'removed' }], { releases: sharedTags });
+assert.deepEqual(mixed.releases.map(r => [r.entryId, r.html_url]), [['one', sharedTags[0].html_url], ['two', null]]);
+assert.ok(sharedTags[1].html_url, 'do not mutate the history used by other entries');
 assert.equal(makers[0].making_since, '2026-11-14');
 assert.equal(makers[0].links.website, 'https://override.example/');
 assert.equal(makers[0].links.github, 'https://github.com/Maker');
