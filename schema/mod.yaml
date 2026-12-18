@@ -207,6 +207,13 @@ properties:
       - archived
       - removed
       - concept
+  security_notice:
+    type: string
+    pattern: '\S'
+    maxLength: 200
+    description: >-
+      Active security warning. Say who is affected and what to do before using the project.
+      Cite the maker's public notice in a YAML comment. Remove when no longer applicable.
   note:
     type: string
     minLength: 1

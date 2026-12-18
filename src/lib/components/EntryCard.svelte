@@ -112,6 +112,9 @@ import { base } from '$app/paths';
 
 	<div class="card-body">
 		<h2 id="card-title-{mod.id}" class="card-title"><a class="card-primary" href="{base}{entryPath(mod)}">{mod.name}</a></h2>
+		{#if mod.security_notice}
+			<strong class="security-flag">Security notice</strong>
+		{/if}
 		<p class="card-desc">{mod.description}</p>
 		{#if hostByline}
 			<p id="card-plugin-{mod.id}" class="card-desc plugin-support">{hostByline}</p>
@@ -168,6 +171,15 @@ import { base } from '$app/paths';
 		line-height: 1.22;
 		color: var(--mpc-pad-text);
 		overflow-wrap: anywhere;
+	}
+
+.security-flag {
+		justify-self: start;
+		background: var(--mpc-btn-orange);
+		color: #000;
+		padding: 0.12rem 0.4rem;
+		border-radius: 3px;
+		font-size: 0.78rem;
 	}
 
 .card-desc {

@@ -197,6 +197,12 @@ if (requireBuild || hasFreshBuild) {
 		assert.ok(html.includes(`property="og:title" content="${title}"`), `${entry.id}: title follows the current entry name`);
 		const actions = html.match(/<div\b[^>]*class="[^"]*\bhero-actions\b[^"]*"[^>]*>([\s\S]*?)<\/div>/);
 		assert.ok(actions, `${entry.id}: hero-actions container exists`);
+		const notice = html.indexOf('class="security-notice');
+		assert.equal(notice >= 0, Boolean(entry.security_notice), `${entry.id}: security notice matches export`);
+		if (entry.security_notice) {
+			assert.ok(notice < actions.index, `${entry.id}: warn before download actions`);
+			assert.ok(html.slice(notice, actions.index).includes(entry.security_notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;')));
+		}
 		if (entry.status === 'removed' && entry.repo) {
 			assert.match(html, /This repository is unavailable\./, `${entry.id}: explain availability without guessing why`);
 			for (const [, url] of html.matchAll(/<(?:a|img)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
