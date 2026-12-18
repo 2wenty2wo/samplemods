@@ -1,0 +1,17 @@
+name: Rexz
+description: >-
+  A polyrhythmic modulator: four tempo-locked sections (vibrato, flanger, chorus or phaser; tremolo; auto-pan; filter), each with its own note division and LFO shape. Runs as a Knob FX on the MPC Sample, with Mod, Feedbk and Trem on the knobs and Pan, Filter and Volume on Shift.
+repo: GreasyCratez/Rexz
+author: GreasyCratez
+status: experimental # Not run on any MPC yet (no tested.json); mapping from the repo's plugin.json (knobs / shiftKnobs).
+tags:
+  - vst
+  - effect
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

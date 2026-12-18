@@ -1,0 +1,17 @@
+name: Stadiumz
+description: >-
+  A 1980s belt-clip headphone amp rebuilt from its patent: sustain compressor, LED distortion, speaker filter, stereo doubler and chamber echo, with four modes. Runs as a Knob FX on the MPC Sample, with Input, Mode and Mix on the knobs and FX, Sustain and Echo on Shift.
+repo: GreasyCratez/Stadiumz
+author: GreasyCratez
+status: experimental # Not run on any MPC yet (no tested.json); mapping from the repo's plugin.json (knobs / shiftKnobs).
+tags:
+  - vst
+  - effect
+  - distortion
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
