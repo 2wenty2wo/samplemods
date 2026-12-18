@@ -67,9 +67,9 @@ locked, logged or read from disk in `process()`.
 
 Skin 0.1.1 (reskin 2026-12-08): a gloss black die-cast box with a soft reflection line and a rounded, lit edge; six
 black knobs with a spun-aluminium conic top (the two outer top ones large), white triangle pointers and printed tick
-rings and stop legends in a thin condensed letter; a chunky white block wordmark stacked BIT / BRATZ (so no Q-Link frame crosses it) with our script "gc", a row of 8-bit
-glyphs (crate, pacifier, record, skull, heart) under it; amber lamps; two round-collar chrome footswitches; our crate
-mark with "greasycratez" between them. The ALT layer and OURS controls sit on a second, slimmer gloss-black box bolted
+rings and stop legends in a thin condensed letter; a chunky white block wordmark stacked BIT / BRATZ (so no Q-Link frame crosses it) with our pixel crate, a row of 8-bit
+glyphs (pacifier, record, skull, heart, bolt) under it; amber lamps; two round-collar chrome footswitches; our
+Greasy.wtf logo between them. The ALT layer and OURS controls sit on a second, slimmer gloss-black box bolted
 to the side. BENT page unchanged. No maker name, logo or product name anywhere.
 
 ## Status
@@ -97,6 +97,7 @@ are used for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.1.4** (2026-12-14): the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.
 * **0.1.3** (2026-12-12): Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.2** (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the
   footswitch's state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.

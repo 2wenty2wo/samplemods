@@ -398,7 +398,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:06:07Z",
         "html_url": "https://github.com/GreasyCratez/Backspinz/releases/tag/v0.1.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -463,7 +463,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:14:05Z",
         "html_url": "https://github.com/GreasyCratez/Bathhouse/releases/tag/v0.1.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -537,7 +537,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:25:10Z",
         "html_url": "https://github.com/GreasyCratez/BipolarFeedback/releases/tag/v0.2.1",
-        "body": "New 3D pedal skin on a wooden table, with a control deck for the Q-Link columns (0.2.0). BENT Skin is now an asymmetric waveshape with a DC blocker, so it works at normal levels (0.2.1). Sound with BENT off, parameters, Q-Links and MPC Sample knobs unchanged. Tested on MPC Key 61 (3.11.0.12).",
+        "body": "New 3D pedal skin on a wooden table, with a control deck for the Q-Link columns (0.2.0). BENT Skin is now an asymmetric waveshape with a DC blocker, so it works at normal levels (0.2.1). Sound with BENT off, parameters, Q-Links and MPC Sample knobs unchanged. Tested on MPC Key 61 (3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -592,9 +592,9 @@
     "database_id": 1490473780,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:29:09Z",
-    "last_commit_at": "2026-12-13T04:06:28Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T17:39:38Z",
+    "last_commit_at": "2026-12-18T17:39:03Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Bit and sample-rate crusher with a stutter and a six-step sequencer.",
@@ -611,7 +611,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:29:11Z",
         "html_url": "https://github.com/GreasyCratez/Bitbratz/releases/tag/v0.1.4",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -685,7 +685,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:27:22Z",
         "html_url": "https://github.com/GreasyCratez/Bugz/releases/tag/v0.2.0",
-        "body": "New 3D pedal skin with a control deck for the Q-Link columns. Fixes a crash in RING mode at high carrier settings. Sound, parameters and Q-Links otherwise unchanged. Tested on MPC Key 61 (3.11.0.12).",
+        "body": "New 3D pedal skin with a control deck for the Q-Link columns. Fixes a crash in RING mode at high carrier settings. Sound, parameters and Q-Links otherwise unchanged. Tested on MPC Key 61 (3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -759,7 +759,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:07:02Z",
         "html_url": "https://github.com/GreasyCratez/Choruz/releases/tag/v0.2.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -824,7 +824,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:00:39Z",
         "html_url": "https://github.com/GreasyCratez/Corruptz/releases/tag/v0.1.3",
-        "body": "Skin only: the Greasy.wtf mark on the panel and the BENT board. Sound, parameters and behaviour unchanged.",
+        "body": "Skin only: the Greasy.wtf mark on the panel and the BENT board. Sound, parameters and behaviour unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -898,7 +898,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:02:18Z",
         "html_url": "https://github.com/GreasyCratez/Crushz/releases/tag/v0.1.2",
-        "body": "First public release. Tube and mech distortion, resonant low-pass, one-knob compressor with PHAT, 29 programs, Low Keep, stereo width and a BENT page. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1+; also runs on the MPC Sample as Knob FX.",
+        "body": "First public release. Tube and mech distortion, resonant low-pass, one-knob compressor with PHAT, 29 programs, Low Keep, stereo width and a BENT page. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1+; also runs on the MPC Sample as Knob FX.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -954,7 +954,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:34:55Z",
         "html_url": "https://github.com/GreasyCratez/DeadStarz/releases/tag/v0.2.0",
-        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1028,7 +1028,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:05:31Z",
         "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.2.2",
-        "body": "The effect is never louder than the input: the two MIX legs are now equal power and a wet-level governor holds the effect at or below the level you played (not applied while BENT HOWL is up). The BENT page carries the Greasy.wtf mark. Saved projects get a little quieter at noon MIX and on the loudest wet settings. Tested on MPC Key 61 (firmware 3.10.1.12).",
+        "body": "The effect is never louder than the input: the two MIX legs are now equal power and a wet-level governor holds the effect at or below the level you played (not applied while BENT HOWL is up). The BENT page carries the Greasy.wtf mark. Saved projects get a little quieter at noon MIX and on the loudest wet settings. Tested on MPC Key 61 (firmware 3.10.1.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1083,9 +1083,9 @@
     "database_id": 1484993054,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:38:09Z",
-    "last_commit_at": "2026-12-14T14:31:48Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T17:39:40Z",
+    "last_commit_at": "2026-12-18T17:39:13Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Dual analog-style filter bank for Akai MPC standalone, with a sidechain send companion. VST2, MPC OS 3.10.1+.",
@@ -1120,7 +1120,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:38:12Z",
         "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.4",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1186,7 +1186,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:14:17Z",
         "html_url": "https://github.com/GreasyCratez/FoundAndLost/releases/tag/v0.1.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1260,7 +1260,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:04:17Z",
         "html_url": "https://github.com/GreasyCratez/Foxhole/releases/tag/v0.1.2",
-        "body": "First public release of Foxhole 0.1.2. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "body": "First public release of Foxhole 0.1.2. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1316,7 +1316,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:30:18Z",
         "html_url": "https://github.com/GreasyCratez/Gatez/releases/tag/v0.1.3",
-        "body": "First public release of Gatez 0.1.3. Tested on an MPC Key 61 (MPC OS 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "body": "First public release of Gatez 0.1.3. Tested on an MPC Key 61 (MPC OS 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1372,7 +1372,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:07:43Z",
         "html_url": "https://github.com/GreasyCratez/GenLoss/releases/tag/v0.3.1",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1446,7 +1446,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:07:56Z",
         "html_url": "https://github.com/GreasyCratez/Ghostz/releases/tag/v0.2.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1511,7 +1511,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:08:08Z",
         "html_url": "https://github.com/GreasyCratez/Goldz/releases/tag/v0.1.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1576,7 +1576,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:04:13Z",
         "html_url": "https://github.com/GreasyCratez/Grazerz/releases/tag/v0.2.0",
-        "body": "Grazerz 0.2.0: first public release. See the README for what it does and how to install it.",
+        "body": "Grazerz 0.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1632,7 +1632,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:29:13Z",
         "html_url": "https://github.com/GreasyCratez/Growlz/releases/tag/v0.2.1",
-        "body": "Width now makes real stereo from a mono source (opposite-polarity side from the 6.5 ms delayed mid; mono sum and level kept).",
+        "body": "Width now makes real stereo from a mono source (opposite-polarity side from the 6.5 ms delayed mid; mono sum and level kept).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1697,7 +1697,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:08:22Z",
         "html_url": "https://github.com/GreasyCratez/Grudgez/releases/tag/v0.1.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1743,9 +1743,9 @@
     "database_id": 1488753461,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:29:36Z",
-    "last_commit_at": "2026-12-13T04:08:28Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T17:39:42Z",
+    "last_commit_at": "2026-12-18T17:39:13Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Dual harmonic generator: an even (2nd) and an odd (3rd) harmonic circuit blended under the dry signal, with a circuit-bent page.",
@@ -1762,7 +1762,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:29:41Z",
         "html_url": "https://github.com/GreasyCratez/HarmonicFet/releases/tag/v1.2.2",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1836,7 +1836,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:29:17Z",
         "html_url": "https://github.com/GreasyCratez/Hauntz/releases/tag/v0.2.1",
-        "body": "BENT Slip fixed: sample-and-hold random pole offset (2-8 Hz, glided) so the pole count audibly wanders.",
+        "body": "BENT Slip fixed: sample-and-hold random pole offset (2-8 Hz, glided) so the pole count audibly wanders.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1901,7 +1901,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:28Z",
         "html_url": "https://github.com/GreasyCratez/HiddenMessagez/releases/tag/v0.4.0",
-        "body": "the PEDAL page is a 3D pedal with a control deck (see Skin), with the Greasy.wtf mark. Skin only: sound, parameters, programs, Q-Links and the BENT page are unchanged.",
+        "body": "the PEDAL page is a 3D pedal with a control deck (see Skin), with the Greasy.wtf mark. Skin only: sound, parameters, programs, Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1975,7 +1975,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:38Z",
         "html_url": "https://github.com/GreasyCratez/Howlz/releases/tag/v0.2.0",
-        "body": "First public release. 3D pedal skin; Hang, Drive, Tone, Sway, Width and a BENT page.",
+        "body": "First public release. 3D pedal skin; Hang, Drive, Tone, Sway, Width and a BENT page.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -2031,7 +2031,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:08:55Z",
         "html_url": "https://github.com/GreasyCratez/Hybridz/releases/tag/v0.1.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2072,6 +2072,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Isotopez": {
+    "full_name": "GreasyCratez/Isotopez",
+    "database_id": 1502371718,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T17:48:06Z",
+    "last_commit_at": "2026-12-18T17:44:37Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A waveshaping bit crusher with sample-rate and bit-depth reduction and 512 wavetables that bend the waveform itself.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-18T17:48:09Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Isotopez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-18T17:48:09Z",
+        "html_url": "https://github.com/GreasyCratez/Isotopez/releases/tag/v0.1.0",
+        "body": "Isotopez 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "isotopez": {
+        "latest": {
+          "fingerprint": "sha256:9adb927007ddc67745b352f230270add913544b3b3a452aa9a2e7b2bf89b4907",
+          "controls": {
+            "name": "Isotopez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Gain",
+              "Table",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Smpls",
+              "Bits",
+              "Bank"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Junkz": {
     "full_name": "GreasyCratez/Junkz",
     "database_id": 1497162827,
@@ -2096,7 +2152,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:29:19Z",
         "html_url": "https://github.com/GreasyCratez/Junkz/releases/tag/v0.2.0",
-        "body": "Junkz 0.2.0: first public release. See the README for what it does and how to install it.",
+        "body": "Junkz 0.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -2152,7 +2208,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:04:20Z",
         "html_url": "https://github.com/GreasyCratez/Knockz/releases/tag/v0.1.3",
-        "body": "The Greasy.wtf mark replaces the crate icon on the panel. Skin only; sound and parameters unchanged.",
+        "body": "The Greasy.wtf mark replaces the crate icon on the panel. Skin only; sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2207,9 +2263,9 @@
     "database_id": 1491595930,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:30:17Z",
-    "last_commit_at": "2026-12-13T04:09:01Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T17:39:44Z",
+    "last_commit_at": "2026-12-18T17:39:14Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Telephone line effect and feedback synth: line filters, phase jitter, frequency shift, distortion, noise, pulses and bends.",
@@ -2226,7 +2282,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:30:20Z",
         "html_url": "https://github.com/GreasyCratez/Linez/releases/tag/v1.1.3",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2300,7 +2356,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:14:41Z",
         "html_url": "https://github.com/GreasyCratez/Loopsy/releases/tag/v0.1.1",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2346,9 +2402,9 @@
     "database_id": 1491414549,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:33:04Z",
-    "last_commit_at": "2026-12-12T16:35:17Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T17:39:46Z",
+    "last_commit_at": "2026-12-18T17:39:15Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Echo that forgets as it plays, with wandering playback heads and a dark twisted side.",
@@ -2365,7 +2421,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:33:09Z",
         "html_url": "https://github.com/GreasyCratez/LostHabits/releases/tag/v0.2.4",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2439,7 +2495,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:24:38Z",
         "html_url": "https://github.com/GreasyCratez/Minicosm/releases/tag/v1.2.1",
-        "body": "First public release of Minicosm 1.2.1. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "body": "First public release of Minicosm 1.2.1. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -2495,7 +2551,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:14:54Z",
         "html_url": "https://github.com/GreasyCratez/MoodRing/releases/tag/v0.3.1",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2569,7 +2625,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:24:38Z",
         "html_url": "https://github.com/GreasyCratez/Moonwalkz/releases/tag/v0.3.1",
-        "body": "a new 3D pedal skin (PEDAL, ALT and GLOBAL tabs) and transparent bypass: with Engage off the dry signal no longer goes through Level.",
+        "body": "a new 3D pedal skin (PEDAL, ALT and GLOBAL tabs) and transparent bypass: with Engage off the dry signal no longer goes through Level.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2619,6 +2675,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Mothz": {
+    "full_name": "GreasyCratez/Mothz",
+    "database_id": 1502368915,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T17:45:26Z",
+    "last_commit_at": "2026-12-18T17:43:27Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Four stereo granular loopers that record, overdub and scan each loop with its own XY pad.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-18T17:45:29Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Mothz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-18T17:45:29Z",
+        "html_url": "https://github.com/GreasyCratez/Mothz/releases/tag/v0.1.0",
+        "body": "Mothz 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "mothz": {
+        "latest": {
+          "fingerprint": "sha256:af1a20b7a9f6b014f387255b4abc2842c857cdb55931e79b3748b69e65e733c1",
+          "controls": {
+            "name": "Mothz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "Position",
+              "Grain"
+            ],
+            "shiftKnobs": [
+              "Mode",
+              "Pitch",
+              "Spray"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/MurmurFX": {
     "full_name": "GreasyCratez/MurmurFX",
     "database_id": 1484953288,
@@ -2643,7 +2755,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T02:45:55Z",
         "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Tested on an MPC Key 61 (2026-12-14).",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Tested on an MPC Key 61 (2026-12-14).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2717,7 +2829,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:15:05Z",
         "html_url": "https://github.com/GreasyCratez/Netherworld/releases/tag/v0.1.4",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2791,7 +2903,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:40Z",
         "html_url": "https://github.com/GreasyCratez/NightTerrorz/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D pedal (midnight-indigo enamel box, seven tall knobs, a 3-way Pattern toggle, the dream-eater picture window, a lamp and the Engage footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.",
+        "body": "the PEDAL page is redrawn as a 3D pedal (midnight-indigo enamel box, seven tall knobs, a 3-way Pattern toggle, the dream-eater picture window, a lamp and the Engage footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2865,7 +2977,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:09:47Z",
         "html_url": "https://github.com/GreasyCratez/Numbat/releases/tag/v0.2.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2930,7 +3042,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:50Z",
         "html_url": "https://github.com/GreasyCratez/OilSlickz/releases/tag/v0.2.0",
-        "body": "First public release (renamed from OilSlickz). New 3D pedal skin.",
+        "body": "First public release (renamed from OilSlickz). New 3D pedal skin.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -2970,7 +3082,7 @@
     "pushed_at": "2026-12-17T14:21:34Z",
     "last_commit_at": "2026-12-17T14:21:27Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "Echo with a 3 minute always-recording memory, two play heads that scan it, and six modifiers.",
     "default_branch": "main",
@@ -2986,7 +3098,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:21:37Z",
         "html_url": "https://github.com/GreasyCratez/OldHabits/releases/tag/v0.2.3",
-        "body": "Crash fix: adding Old Habits to a track could occasionally crash the MPC (two threads set up its 3 minute memory at once). The memory is now allocated once when the plugin is created, and the plugin no longer calls the MPC from its own background thread. Sound, parameters and projects unchanged. Tested on MPC Key 61 (3.11.0.12).",
+        "body": "Crash fix: adding Old Habits to a track could occasionally crash the MPC (two threads set up its 3 minute memory at once). The memory is now allocated once when the plugin is created, and the plugin no longer calls the MPC from its own background thread. Sound, parameters and projects unchanged. Tested on MPC Key 61 (3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3060,7 +3172,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:10:04Z",
         "html_url": "https://github.com/GreasyCratez/Overtimez/releases/tag/v0.1.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3125,7 +3237,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:12:00Z",
         "html_url": "https://github.com/GreasyCratez/Phatz/releases/tag/v0.1.1",
-        "body": "First public release of Phatz 0.1.1. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "body": "First public release of Phatz 0.1.1. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -3181,7 +3293,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:24:48Z",
         "html_url": "https://github.com/GreasyCratez/Puddlez/releases/tag/v0.2.0",
-        "body": "a new 3D pedal face on the PEDAL page and a control deck for the Q-Links. Skin only: sound, parameters and presets unchanged.",
+        "body": "a new 3D pedal face on the PEDAL page and a control deck for the Q-Links. Skin only: sound, parameters and presets unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3236,9 +3348,9 @@
     "database_id": 1484952300,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:31:01Z",
-    "last_commit_at": "2026-12-13T04:15:36Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T17:39:48Z",
+    "last_commit_at": "2026-12-18T17:39:16Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Four-bank analog-style filter for Akai MPC standalone, with sidechain. VST2, MPC OS 3.10.1+.",
@@ -3255,7 +3367,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:31:04Z",
         "html_url": "https://github.com/GreasyCratez/QuadBank/releases/tag/v0.1.4",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3329,7 +3441,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:17:34Z",
         "html_url": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.3",
-        "body": "Skin only: the Greasy.wtf mark on the BENT board. Sound and parameters unchanged.",
+        "body": "Skin only: the Greasy.wtf mark on the BENT board. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3403,7 +3515,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:24:57Z",
         "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.1.4",
-        "body": "transparent bypass: with On off the dry path no longer goes through Level; the wet tail keeps Level. Also the Greasy.wtf mark on the panel (0.1.3).",
+        "body": "transparent bypass: with On off the dry path no longer goes through Level; the wet tail keeps Level. Also the Greasy.wtf mark on the panel (0.1.3).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3477,7 +3589,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:25:06Z",
         "html_url": "https://github.com/GreasyCratez/Relapse/releases/tag/v0.1.4",
-        "body": "BENT Whine is now clearly audible at full (added to the wet output after the compander and tone filter). Off and Bend Off paths unchanged.",
+        "body": "BENT Whine is now clearly audible at full (added to the wet output after the compander and tone filter). Off and Bend Off paths unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3551,7 +3663,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:50Z",
         "html_url": "https://github.com/GreasyCratez/Riftz/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D pedal (cream enamel box, tall knobs, a 2-way TUBE toggle, two lamps and footswitches) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.",
+        "body": "the PEDAL page is redrawn as a 3D pedal (cream enamel box, tall knobs, a 2-way TUBE toggle, two lamps and footswitches) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3625,7 +3737,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:23:20Z",
         "html_url": "https://github.com/GreasyCratez/Rockz/releases/tag/v0.2.1",
-        "body": "BENT Scoop now cuts a real 300 Hz to 1.8 kHz mid band (it was dead) and the start-up DC thump is gone. Tested on an MPC Key 61 (MPC OS 3.11.0.12).",
+        "body": "BENT Scoop now cuts a real 300 Hz to 1.8 kHz mid band (it was dead) and the start-up DC thump is gone. Tested on an MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3690,7 +3802,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:01:23Z",
         "html_url": "https://github.com/GreasyCratez/RodentDrive/releases/tag/v1.2.0",
-        "body": "New 3D skin: the PEDAL page is a rendered black stompbox (three knurled knobs, a red LED that lights while engaged, a tappable chrome footswitch) beside a control deck holding the Q-Link columns. New heavy logo and label font. Sound, parameters and Q-Links unchanged. Tested on the MPC Key 61 (MPC OS 3.10.1.12).",
+        "body": "New 3D skin: the PEDAL page is a rendered black stompbox (three knurled knobs, a red LED that lights while engaged, a tappable chrome footswitch) beside a control deck holding the Q-Link columns. New heavy logo and label font. Sound, parameters and Q-Links unchanged. Tested on the MPC Key 61 (MPC OS 3.10.1.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3764,7 +3876,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:23:28Z",
         "html_url": "https://github.com/GreasyCratez/Scrubz/releases/tag/v0.1.4",
-        "body": "Default LEVEL is now 94 (-1 dB) so the default tone sits inside the level window; the Greasy.wtf mark replaces the crate icon on the BENT board. Tested on an MPC Key 61 (MPC OS 3.11.0.12).",
+        "body": "Default LEVEL is now 94 (-1 dB) so the default tone sits inside the level window; the Greasy.wtf mark replaces the crate icon on the BENT board. Tested on an MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3838,7 +3950,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:10:55Z",
         "html_url": "https://github.com/GreasyCratez/Shadowz/releases/tag/v0.1.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3912,7 +4024,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:17:47Z",
         "html_url": "https://github.com/GreasyCratez/Sinewz/releases/tag/v0.2.0",
-        "body": "First public release of Sinewz 0.2.0. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.",
+        "body": "First public release of Sinewz 0.2.0. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -3968,7 +4080,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:06:01Z",
         "html_url": "https://github.com/GreasyCratez/Skullcrushz/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D pedal (blood-red enamel box, six tall knobs, a 3-way Weapon toggle, the skull and hammer picture window, a lamp and the Engage footswitch) with a control deck beside it. The plugin.json description no longer carries a maker credit. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.",
+        "body": "the PEDAL page is redrawn as a 3D pedal (blood-red enamel box, six tall knobs, a 3-way Weapon toggle, the skull and hammer picture window, a lamp and the Engage footswitch) with a control deck beside it. The plugin.json description no longer carries a maker credit. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4042,7 +4154,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:23:38Z",
         "html_url": "https://github.com/GreasyCratez/Slicez/releases/tag/v0.2.0",
-        "body": "New 3D pedal skin: rendered enclosure, real knobs with engraved pointers, raised pad with the Greasy.wtf mark. No parameter, Q-Link or sound change. Tested on an MPC Key 61 (MPC OS 3.11.0.12).",
+        "body": "New 3D pedal skin: rendered enclosure, real knobs with engraved pointers, raised pad with the Greasy.wtf mark. No parameter, Q-Link or sound change. Tested on an MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4097,9 +4209,9 @@
     "database_id": 1488799052,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:32:08Z",
-    "last_commit_at": "2026-12-13T04:11:18Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T17:39:50Z",
+    "last_commit_at": "2026-12-18T17:39:17Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Physically modelled spring reverb: eight tanks, dwell and tone, shake to crash the springs, modulation, and a circuit-bent page of spring abuse.",
@@ -4116,7 +4228,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:32:10Z",
         "html_url": "https://github.com/GreasyCratez/Springz/releases/tag/v1.4.2",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4190,7 +4302,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:35:21Z",
         "html_url": "https://github.com/GreasyCratez/Squashz/releases/tag/v0.2.0",
-        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4245,19 +4357,28 @@
     "database_id": 1490482772,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:28:09Z",
-    "last_commit_at": "2026-12-13T04:11:43Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T15:35:58Z",
+    "last_commit_at": "2026-12-18T15:35:51Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Gated germanium fuzz that squeals and oscillates on its own.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.3",
-      "published_at": "2026-12-14T20:28:11Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-18T15:36:01Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Squealz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-18T15:36:01Z",
+        "html_url": "https://github.com/GreasyCratez/Squealz/releases/tag/v0.2.0",
+        "body": "Skin only: the PEDAL page is now a Blender-rendered 3D pedal on an oak table, with a control deck holding the four Q-Link columns and a card of five settings. Sound, parameters and the BENT page are unchanged. Built and tested offline; not yet run on an MPC.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.3",
         "name": "Squealz 0.1.3",
@@ -4275,24 +4396,15 @@
         "html_url": "https://github.com/GreasyCratez/Squealz/releases/tag/v0.1.2",
         "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.1",
-        "name": "Squealz 0.1.1",
-        "prerelease": false,
-        "published_at": "2026-12-10T13:52:57Z",
-        "html_url": "https://github.com/GreasyCratez/Squealz/releases/tag/v0.1.1",
-        "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
-        "truncated": false
       }
     ],
     "inspections": {
       "squealz": {
         "latest": {
-          "fingerprint": "sha256:d88e99bacc3e2d9c88e80fc702b5292261646150393dce85d10e558e29bcca41",
+          "fingerprint": "sha256:36926c8c5188299f4f4c88b9ca6a3e9d818d850bcb84be26b882c917f1c612e7",
           "controls": {
             "name": "Squealz",
-            "version": "0.1.3",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4338,7 +4450,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:16:53Z",
         "html_url": "https://github.com/GreasyCratez/Stutterz/releases/tag/v0.1.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4403,7 +4515,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T03:00:56Z",
         "html_url": "https://github.com/GreasyCratez/Swayz/releases/tag/v1.2.0",
-        "body": "Swayz 1.2.0: first public release. See the README for what it does and how to install it.",
+        "body": "Swayz 1.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -4459,7 +4571,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:04:08Z",
         "html_url": "https://github.com/GreasyCratez/Swellz/releases/tag/v0.1.2",
-        "body": "First public release of Swellz 0.1.2. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Also runs on the MPC Sample as Knob FX. Details in the README.",
+        "body": "First public release of Swellz 0.1.2. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Also runs on the MPC Sample as Knob FX. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -4515,7 +4627,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:06:14Z",
         "html_url": "https://github.com/GreasyCratez/Swoopz/releases/tag/v0.2.0",
-        "body": "First public release. New 3D pedal skin. Expression pedal support is not implemented yet.",
+        "body": "First public release. New 3D pedal skin. Expression pedal support is not implemented yet.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -4552,8 +4664,8 @@
     "database_id": 1490487345,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:53:20Z",
-    "last_commit_at": "2026-12-15T02:51:15Z",
+    "pushed_at": "2026-12-18T15:36:16Z",
+    "last_commit_at": "2026-12-18T15:36:08Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4561,10 +4673,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.4",
-      "published_at": "2026-12-13T04:12:07Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-18T15:36:19Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Tallyz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-18T15:36:19Z",
+        "html_url": "https://github.com/GreasyCratez/Tallyz/releases/tag/v0.2.0",
+        "body": "A new 3D skin: the pedal rendered as a real object on an oak tabletop, with real knobs, toggles, lamps and footswitches, the deck and the notebook lying beside it. Skin only: sound, parameters and Q-Links unchanged. Not yet tested on a device at this version.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      },
       {
         "tag": "v0.1.4",
         "name": "Tallyz 0.1.4",
@@ -4582,24 +4703,15 @@
         "html_url": "https://github.com/GreasyCratez/Tallyz/releases/tag/v0.1.3",
         "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.2",
-        "name": "Tallyz 0.1.2",
-        "prerelease": false,
-        "published_at": "2026-12-09T21:47:10Z",
-        "html_url": "https://github.com/GreasyCratez/Tallyz/releases/tag/v0.1.2",
-        "body": "First release. A live sampler and looper for Akai MPC standalones: it keeps the recent past and plays it back at other speeds, backwards, in random slices or with three heads, quantized to musical intervals, with feedback, a jump trigger, MPC tempo sync and a BENT page of circuit bends.\n\n- `Tallyz-0.1.2-mpc-armv7.zip`: 32-bit MPCs (MPC X, Live, Live II, One, One+, Key 61, Key 37, Force)\n- `Tallyz-0.1.2-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL, MPC Sample)\n- `Tallyz-0.1.2-mpc-sdk.zip`: one folder for every model, to copy into `VST2 Plugins` by hand\n\nNeeds MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. On the MPC Sample (firmware 1.4.0+) it runs as Knob FX: Speed, Time, Mix; SHIFT: Fbk, Mode, Quant.\n\nBuilt and tested on the computer. Not yet tested on MPC hardware: reports welcome.\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "tallyz": {
         "latest": {
-          "fingerprint": "sha256:e39b8bfd443dbab51c2a8bdbf28bfb6867f9574023cc07e39931a49763212d04",
+          "fingerprint": "sha256:a60ca6193becc883168e1d0afee74954ee2e1ebe95a3e62c0de99ec2bfb4697e",
           "controls": {
             "name": "Tallyz",
-            "version": "0.1.4",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4645,7 +4757,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:06:12Z",
         "html_url": "https://github.com/GreasyCratez/Tapewormz/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D pedal (mustard enamel box, tall knobs, the worm in its cassette, lamp and footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.",
+        "body": "the PEDAL page is redrawn as a 3D pedal (mustard enamel box, tall knobs, the worm in its cassette, lamp and footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4719,7 +4831,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:17:16Z",
         "html_url": "https://github.com/GreasyCratez/TheLostHertz/releases/tag/v1.1.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4769,6 +4881,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Tidez": {
+    "full_name": "GreasyCratez/Tidez",
+    "database_id": 1502370354,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T17:46:48Z",
+    "last_commit_at": "2026-12-18T17:43:34Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A stereo tremolo that flows between two saved settings, with nine trem shapes, an LFO or 8-step sequencer and a circuit-bent page.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-18T17:46:53Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Tidez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-18T17:46:53Z",
+        "html_url": "https://github.com/GreasyCratez/Tidez/releases/tag/v0.1.0",
+        "body": "Tidez 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "tidez": {
+        "latest": {
+          "fingerprint": "sha256:3ea6af50d32de9bcc969b2b40bacf78b8d4f55224bd07a89b7cbd38058aaa8da",
+          "controls": {
+            "name": "Tidez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Shape",
+              "Rate",
+              "Depth"
+            ],
+            "shiftKnobs": [
+              "Phase",
+              "Type",
+              "Volume"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/TireFirez": {
     "full_name": "GreasyCratez/TireFirez",
     "database_id": 1486497847,
@@ -4793,7 +4961,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:06:23Z",
         "html_url": "https://github.com/GreasyCratez/TireFirez/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D stompbox with a control deck (skin only; sound, parameters and Q-Links unchanged).",
+        "body": "the PEDAL page is redrawn as a 3D stompbox with a control deck (skin only; sound, parameters and Q-Links unchanged).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4867,7 +5035,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:17:39Z",
         "html_url": "https://github.com/GreasyCratez/TouchEQ-8/releases/tag/v0.2.1",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4941,7 +5109,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:21:47Z",
         "html_url": "https://github.com/GreasyCratez/Tralalaz/releases/tag/v0.2.0",
-        "body": "Skin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark. Sound, parameters and Q-Links are unchanged from 0.1.3. Tested on MPC Key 61 (MPC OS 3.11.0.12).",
+        "body": "Skin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark. Sound, parameters and Q-Links are unchanged from 0.1.3. Tested on MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5015,7 +5183,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:24:26Z",
         "html_url": "https://github.com/GreasyCratez/Triadz/releases/tag/v0.2.0",
-        "body": "Skin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark; ALT shows the same pedal in graphite. Sound, parameters, presets and Q-Links are unchanged. Tested on MPC Key 61 (MPC OS 3.11.0.12).",
+        "body": "Skin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark; ALT shows the same pedal in graphite. Sound, parameters, presets and Q-Links are unchanged. Tested on MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5070,9 +5238,9 @@
     "database_id": 1484949801,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-14T20:34:12Z",
-    "last_commit_at": "2026-12-13T04:17:45Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-18T17:39:53Z",
+    "last_commit_at": "2026-12-18T17:39:18Z",
+    "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
     "description": "Two-channel overdrive with treble booster for Akai MPC standalone. VST2, MPC OS 3.10.1+.",
@@ -5089,7 +5257,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:34:16Z",
         "html_url": "https://github.com/GreasyCratez/Twinz/releases/tag/v0.1.3",
-        "body": "stops the bent squeal loop running away to NaN (stress-tested); the Greasy.wtf mark replaces the old logo.",
+        "body": "stops the bent squeal loop running away to NaN (stress-tested); the Greasy.wtf mark replaces the old logo.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5163,7 +5331,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:18:04Z",
         "html_url": "https://github.com/GreasyCratez/Vinylz/releases/tag/v0.1.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5237,7 +5405,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:13:03Z",
         "html_url": "https://github.com/GreasyCratez/Vulturez/releases/tag/v0.1.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5302,7 +5470,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:36:13Z",
         "html_url": "https://github.com/GreasyCratez/Warpz/releases/tag/v0.2.0",
-        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5376,7 +5544,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:36:56Z",
         "html_url": "https://github.com/GreasyCratez/Weepz/releases/tag/v0.4.0",
-        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.",
+        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5450,7 +5618,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:25:46Z",
         "html_url": "https://github.com/GreasyCratez/Widez/releases/tag/v0.1.4",
-        "body": "VOICE Rack vs Pedal was nearly inaudible. Rack is now clearly slower, shallower and brighter (about 0.6x rate and swing, 0.65x wet gain, longer delays, 15 kHz bandwidth). The mono sum is unchanged, so levels stay matched. Tested on MPC Key 61 (MPC OS 3.11.0.12).",
+        "body": "VOICE Rack vs Pedal was nearly inaudible. Rack is now clearly slower, shallower and brighter (about 0.6x rate and swing, 0.65x wet gain, longer delays, 15 kHz bandwidth). The mono sum is unchanged, so levels stay matched. Tested on MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5515,7 +5683,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:13:32Z",
         "html_url": "https://github.com/GreasyCratez/Wobblez/releases/tag/v0.1.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
+        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5589,7 +5757,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:54:39Z",
         "html_url": "https://github.com/GreasyCratez/Wubz/releases/tag/v0.1.0",
-        "body": "Wubz 0.1.0: first public release. See the README for what it does and how to install it.",
+        "body": "Wubz 0.1.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -5645,7 +5813,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:42:08Z",
         "html_url": "https://github.com/GreasyCratez/Yakz/releases/tag/v0.3.0",
-        "body": "Yakz 0.3.0: first public release. See the README for what it does and how to install it.",
+        "body": "Yakz 0.3.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -5800,7 +5968,7 @@
   "Holla-Back-Entertainment/hs-boot-loader": {
     "full_name": "Holla-Back-Entertainment/hs-boot-loader",
     "database_id": 1472404713,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-08T20:37:32Z",
     "last_commit_at": "2026-12-02T03:49:29Z",
@@ -5893,7 +6061,7 @@
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
-    "stars": 31,
+    "stars": 33,
     "forks": 6,
     "pushed_at": "2026-12-17T21:41:57Z",
     "last_commit_at": "2026-12-17T21:41:55Z",
@@ -6968,7 +7136,7 @@
   "ab1428x/mpcsample-kit-converter": {
     "full_name": "ab1428x/mpcsample-kit-converter",
     "database_id": 1261434721,
-    "stars": 5,
+    "stars": 6,
     "forks": 0,
     "pushed_at": "2026-06-06T20:50:35Z",
     "last_commit_at": "2026-06-06T20:50:34Z",
@@ -8075,8 +8243,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-18T06:01:04Z",
-    "last_commit_at": "2026-12-18T06:01:02Z",
+    "pushed_at": "2026-12-18T18:20:33Z",
+    "last_commit_at": "2026-12-18T18:20:31Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -9389,7 +9557,7 @@
   "fomoPhil/mpselector": {
     "full_name": "fomoPhil/mpselector",
     "database_id": 1471286338,
-    "stars": 13,
+    "stars": 14,
     "forks": 0,
     "pushed_at": "2026-12-05T23:47:20Z",
     "last_commit_at": "2026-12-05T23:47:15Z",
@@ -10271,7 +10439,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 299,
+    "stars": 300,
     "forks": 78,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -11066,7 +11234,7 @@
   "jsensurreal/mpc-sxl-releases": {
     "full_name": "jsensurreal/mpc-sxl-releases",
     "database_id": 1477425527,
-    "stars": 22,
+    "stars": 23,
     "forks": 0,
     "pushed_at": "2026-12-06T21:18:07Z",
     "last_commit_at": "2026-11-30T06:09:28Z",
@@ -11104,8 +11272,8 @@
     "database_id": 1410436897,
     "stars": 318,
     "forks": 38,
-    "pushed_at": "2026-12-18T13:06:18Z",
-    "last_commit_at": "2026-12-17T01:02:19Z",
+    "pushed_at": "2026-12-18T19:40:45Z",
+    "last_commit_at": "2026-12-18T19:40:45Z",
     "contributors": 4,
     "open_issues": 29,
     "license": "GPL-3.0",
@@ -11348,28 +11516,28 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 113,
+    "stars": 115,
     "forks": 20,
-    "pushed_at": "2026-12-18T11:22:56Z",
-    "last_commit_at": "2026-12-18T10:21:45Z",
+    "pushed_at": "2026-12-18T14:12:17Z",
+    "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 15,
+    "open_issues": 14,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.0.0",
-      "published_at": "2026-12-18T11:24:12Z"
+      "tag": "v1.0.1",
+      "published_at": "2026-12-18T13:39:22Z"
     },
     "releases": [
       {
-        "tag": "v1.0.0",
-        "name": "Melodee 1.0.0",
+        "tag": "v1.0.1",
+        "name": "Melodee 1.0.1",
         "prerelease": false,
-        "published_at": "2026-12-18T11:24:12Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v1.0.0",
-        "body": "Melodee 1.0.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release installs plug-ins and Schwung modules on the MPC itself, goes online through a computer, a USB Ethernet adapter or an iPhone, and writes what you play or sing as notes.\n\n## Update\n\n- **From 0.2.x to 0.18.1:** copy `Melodee-MPC-Sample-v1.0.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v1.0.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6. The update needs about 400 MB free on the card.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **Get more plug-ins.** Melodee installs plug-ins from Ellic Studio's signed list: the Melodee synths, MPC Plaits, Neural Amp Modeler and GreasyCratez's effects with their panels.\n  - On the MPC: **Get more**, at the end of the plug-in picker's main list. **B3** installs, updates and loads, **B2** removes.\n  - In the browser: the **Get more** tab of **http://melodee.local**. It holds Schwung's modules too.\n  - It needs a card and the internet, through your computer, a USB Ethernet adapter or an iPhone. Files you added to a plug-in's folder stay when it is updated.\n  - A plug-in that a track uses opens again after its update, with its settings. The track is silent for a moment.\n- **Schwung modules.** Synths, audio effects and MIDI effects made for [Schwung](https://github.com/charlesvestal/schwung) on Ableton Move play in Melodee.\n  - Install, update and remove them on the web page's new **Get more** tab, under **Schwung**. Share your computer's internet with the MPC first: the page shows how on macOS, Windows and Linux. **Install from a file** takes a module's archive without the internet.\n  - Or on the MPC itself: **Get more**, at the end of the plug-in picker's **Schwung** folder, lists the modules for the slot you opened the picker for. **B3** installs one while the song plays, its row showing how far it is, then loads it into that slot. **B2** removes one, once you confirm. Without the internet it lists the catalog it last read and says how to share your computer's internet.\n  - They are in the plug-in picker's **Schwung** folder: synths as instruments, audio effects in effect chains, MIDI effects in the MIDI FX list.\n  - Their own pages and **My Presets** work with the MPC's controls. The project keeps each module's settings.\n  - Modules and everything they save are in `Melodee/Schwung` on the card.\n  - Tools and overtake modules are Move only, and the page says which few others cannot run on the MPC, and why: Structor, StreamRTSP and AirPlay. Radio Garden runs, with the computer's internet.\n  - Webstream searches and plays: installing it installs a Python of its own with it, into its folder on the card (about 26 MB more to download, 41 MB on the card). A Webstream installed before says so on its row: **Install again**.\n  - A module's keys and tokens are typed in its settings on that page (**Details**, **Settings**) and kept on the card; one saved is used from the next time the module is loaded. Webstream's Crate Dig needs a free Discogs token, and its Freesound source a free Freesound key.\n  - A module that listens to the input hears the source chosen on Record (Mic, Rear or USB) at its gain, at 44.1 kHz only. With Resample or a track as the source it hears silence.\n  - A slot whose module is no longer on the card says **NOT INSTALLED**; **WON'T OPEN** is for a module that is there but does not open. Install it again and load the project again.\n  - The plug-in picker opens where you last left it for instruments, effects and MIDI FX, each with its own folder. After a restart it starts at the top.\n  - A module that starts a program of its own, such as Radio Garden, no longer makes the sound drop out.\n  - A Mac can be left without an address on the cable when it stops sharing its internet. When nothing on the cable answers the MPC after sharing stops, Melodee turns the MPC's USB network off for five seconds and on again, once, as unplugging the cable would, within about half a minute and with nothing to press. If melodee.local still does not open, unplug the USB-C cable and plug it back in.\n- **Record to notes.** **SAMPLE RECORD** on a plug-in, keygroup or MIDI track records what you play or sing and writes it as notes into a clip of that track.\n  - **SHIFT** + **B1** (**NOTES**) sets what plays (**Voice**, **Guitar**, **Bass**, **Piano** or **Other**), **Mono** or **Poly**, and what happens to bends.\n  - After a take, **SENSITIVITY**, **PLAY** and **BENDS** change the clip it made.\n  - **BENDS**: **Off**, **Steps** (each semitone a bend holds is its own note) or **Bend** (one note, with the bend in the clip's pitch bend lane).\n  - **SHIFT** + **SAMPLE RECORD** (Audio Recall) does the same with the last phrase you played.\n  - Chords in **Poly** are a draft: expect to correct some notes on Roll.\n  - With **Guitar** and **Piano**, a network trained on that instrument finds the notes, on the MPC itself. It gets more chord notes right and takes about as long as the take. You can go on working meanwhile, and push the encoder to stop it.\n  - **LIVE**: **SHIFT** + **B3** on Record plays the track from a guitar or a bass as you play it, one note at a time. **SEQ RECORD** keeps the notes. It works with **SOUND** on **Guitar** or **Bass**.\n- **USB Ethernet.** A USB Ethernet adapter in a powered hub puts the MPC online, with **USB HOST** On.\n  - Plug-ins and modules download without a computer.\n  - Any device on the network can open **http://melodee.local** with the PIN the MPC shows: **Settings** > **SYSTEM** > **NETWORK**. **B3** (**NEW PIN**) signs every browser out.\n- **An iPhone's internet.** An iPhone in a powered hub puts the MPC online through its Personal Hotspot, with **USB HOST** On. Tap **Trust** on the phone the first time. It uses the phone's mobile data.\n- **Two more loops for kit pads.** **LOOP** now goes through On, Ping-pong, Quantum and Off.\n  - **Ping-pong** plays to the end, back to the loop point and up again ([#167](https://github.com/keremimo/melodee-sample/issues/167)).\n  - **Quantum** holds the tail of the sound at its level, so a bass note, a chord or a cymbal sustains for as long as the pad plays. **END** sets where it is held.\n- **Light pad response.** **Pad response** in Settings' **PADS** has a fifth choice, **Light**, before **Soft**: gentle taps play louder and the faintest is still heard.\n\n## Changed\n\n- **Save Sample keeps the pad's settings.** **SHIFT** + **SAMPLE SELECT** on a kit asks for a name and saves the pad as a new sample, with its tune, warp, envelopes, filter and effects in the file, for use in any project ([#203](https://github.com/keremimo/melodee-sample/issues/203)). The pad does not change. Before, it saved the sample without its settings under its own name.\n- **A project opens in SEQ or SAMPLE**, whichever it was saved in ([#201](https://github.com/keremimo/melodee-sample/issues/201)). A project saved before this opens in SAMPLE.\n- **Roll shows where the cursor is** on its ruler at every zoom, as bar, beat and step ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n- **Type names without T9.** Pad 8 (**T9**) on the Name sheet switches T9 off. Tap a key again to go through its letters, as on a phone; letters typed this way are never changed to a word.\n- **The PRINT sheet on a plug-in or keygroup track is on Record's B3.** Before, **SAMPLE RECORD** opened it at once.\n- **File sharing is off until you turn it on**, in **SETTINGS** > **SYSTEM** > **FILE SHARING** (firmware 1.3.0.12). While it is on, anyone on the connected computer can change every file on the card. It is off after this update too, even if you used it before.\n\n## Fixed\n\n- The web page refuses a change sent by another website open in the computer's browser, by the page it names (`Origin`). It already needed a header that only Melodee's page sends.\n- **USB HOST** on firmware 1.3: the MPC no longer restarts by itself while USB HOST is On ([#170](https://github.com/keremimo/melodee-sample/issues/170)).\n- A save the card refuses (card full, locked or taken out) no longer loses your changes. The project stays open and **UNSAVED**, a notice says why (**Unsaved · card full**), and the background save tries again. **NEW**, **LOAD**, **REVERT** and the Exit screen wait until the project is saved, or until a **SAVE** still on its way has ended, even with Autosave off; if the card refuses, they ask, so you can leave without saving or stay. A project with no changes stays saved as it was.\n- **POWER OFF** and **MPC APP** on the Exit screen work over an empty track's track types and its plug-in list. Before, only **STAY** answered there.\n- A track that is the input's source, with **MONITOR** on, can be muted. Before, it kept playing through the input with **Mute** on **Audio**, and with another track soloed. A take still records it while it is muted ([#199](https://github.com/keremimo/melodee-sample/issues/199)).\n- **FOLLOW** set to Next, Previous or Any no longer skips an empty clip that has a follow action of its own: the clip stays silent for as long as its **AFTER** says. Putting the follow action on all tracks includes the empty clips that the scene keeps ([#190](https://github.com/keremimo/melodee-sample/issues/190)).\n- The pad of the scene that plays blinks when you launch it again, until it restarts ([#195](https://github.com/keremimo/melodee-sample/issues/195)).\n- Roll's header shows how many notes are selected, and **SELECT**, **COPY** and **LOOP** ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n- Roll's rows have a line between them, and the groups of four pads on a kit can be told apart, in every palette ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n\nVersion 0.18.1's changes: [Melodee 0.18.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.18.1).\n",
+        "published_at": "2026-12-18T13:39:22Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v1.0.1",
+        "body": "Melodee 1.0.1 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release installs plug-ins and Schwung modules on the MPC itself, goes online through a computer, a USB Ethernet adapter or an iPhone, and writes what you play or sing as notes.\n\n## Update\n\n- **From 0.2.x to 1.0.0:** copy `Melodee-MPC-Sample-v1.0.1.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v1.0.1?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6. The update needs about 400 MB free on the card.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Fixed in 1.0.1\n\n1.0.1 replaces 1.0.0, which has been withdrawn. 1.0.0 showed Schwung modules a folder at the MPC's internal storage path (`/data/UserData`). Update from 1.0.0 to 1.0.1.\n\n- **Schwung modules use only the card.** Modules have `/data/UserData` written into their code, which is the MPC's internal storage. Melodee now rewrites those paths in the module's copy in RAM, so everything a module reads and writes is in `Melodee/Schwung` on the card. Anything that still names `/data/UserData` is refused. Nothing of `/data` is covered, linked or used for modules any more.\n- Modules no longer stay unloaded with **Schwung's folder is not set up**.\n\n## Added\n\n- **Get more plug-ins.** Melodee installs plug-ins from Ellic Studio's signed list: the Melodee synths, MPC Plaits, Neural Amp Modeler and GreasyCratez's effects with their panels.\n  - On the MPC: **Get more**, at the end of the plug-in picker's main list. **B3** installs, updates and loads, **B2** removes.\n  - In the browser: the **Get more** tab of **http://melodee.local**. It holds Schwung's modules too.\n  - It needs a card and the internet, through your computer, a USB Ethernet adapter or an iPhone. Files you added to a plug-in's folder stay when it is updated.\n  - A plug-in that a track uses opens again after its update, with its settings. The track is silent for a moment.\n- **Schwung modules.** Synths, audio effects and MIDI effects made for [Schwung](https://github.com/charlesvestal/schwung) on Ableton Move play in Melodee.\n  - Install, update and remove them on the web page's new **Get more** tab, under **Schwung**. Share your computer's internet with the MPC first: the page shows how on macOS, Windows and Linux. **Install from a file** takes a module's archive without the internet.\n  - Or on the MPC itself: **Get more**, at the end of the plug-in picker's **Schwung** folder, lists the modules for the slot you opened the picker for. **B3** installs one while the song plays, its row showing how far it is, then loads it into that slot. **B2** removes one, once you confirm. Without the internet it lists the catalog it last read and says how to share your computer's internet.\n  - They are in the plug-in picker's **Schwung** folder: synths as instruments, audio effects in effect chains, MIDI effects in the MIDI FX list.\n  - Their own pages and **My Presets** work with the MPC's controls. The project keeps each module's settings.\n  - Modules and everything they save are in `Melodee/Schwung` on the card.\n  - Tools and overtake modules are Move only, and the page says which few others cannot run on the MPC, and why: Structor, StreamRTSP and AirPlay. Radio Garden runs, with the computer's internet.\n  - Webstream searches and plays: installing it installs a Python of its own with it, into its folder on the card (about 26 MB more to download, 41 MB on the card). A Webstream installed before says so on its row: **Install again**.\n  - A module's keys and tokens are typed in its settings on that page (**Details**, **Settings**) and kept on the card; one saved is used from the next time the module is loaded. Webstream's Crate Dig needs a free Discogs token, and its Freesound source a free Freesound key.\n  - A module that listens to the input hears the source chosen on Record (Mic, Rear or USB) at its gain, at 44.1 kHz only. With Resample or a track as the source it hears silence.\n  - A slot whose module is no longer on the card says **NOT INSTALLED**; **WON'T OPEN** is for a module that is there but does not open. Install it again and load the project again.\n  - The plug-in picker opens where you last left it for instruments, effects and MIDI FX, each with its own folder. After a restart it starts at the top.\n  - A module that starts a program of its own, such as Radio Garden, no longer makes the sound drop out.\n  - A Mac can be left without an address on the cable when it stops sharing its internet. When nothing on the cable answers the MPC after sharing stops, Melodee turns the MPC's USB network off for five seconds and on again, once, as unplugging the cable would, within about half a minute and with nothing to press. If melodee.local still does not open, unplug the USB-C cable and plug it back in.\n- **Record to notes.** **SAMPLE RECORD** on a plug-in, keygroup or MIDI track records what you play or sing and writes it as notes into a clip of that track.\n  - **SHIFT** + **B1** (**NOTES**) sets what plays (**Voice**, **Guitar**, **Bass**, **Piano** or **Other**), **Mono** or **Poly**, and what happens to bends.\n  - After a take, **SENSITIVITY**, **PLAY** and **BENDS** change the clip it made.\n  - **BENDS**: **Off**, **Steps** (each semitone a bend holds is its own note) or **Bend** (one note, with the bend in the clip's pitch bend lane).\n  - **SHIFT** + **SAMPLE RECORD** (Audio Recall) does the same with the last phrase you played.\n  - Chords in **Poly** are a draft: expect to correct some notes on Roll.\n  - With **Guitar** and **Piano**, a network trained on that instrument finds the notes, on the MPC itself. It gets more chord notes right and takes about as long as the take. You can go on working meanwhile, and push the encoder to stop it.\n  - **LIVE**: **SHIFT** + **B3** on Record plays the track from a guitar or a bass as you play it, one note at a time. **SEQ RECORD** keeps the notes. It works with **SOUND** on **Guitar** or **Bass**.\n- **USB Ethernet.** A USB Ethernet adapter in a powered hub puts the MPC online, with **USB HOST** On.\n  - Plug-ins and modules download without a computer.\n  - Any device on the network can open **http://melodee.local** with the PIN the MPC shows: **Settings** > **SYSTEM** > **NETWORK**. **B3** (**NEW PIN**) signs every browser out.\n- **An iPhone's internet.** An iPhone in a powered hub puts the MPC online through its Personal Hotspot, with **USB HOST** On. Tap **Trust** on the phone the first time. It uses the phone's mobile data.\n- **Two more loops for kit pads.** **LOOP** now goes through On, Ping-pong, Quantum and Off.\n  - **Ping-pong** plays to the end, back to the loop point and up again ([#167](https://github.com/keremimo/melodee-sample/issues/167)).\n  - **Quantum** holds the tail of the sound at its level, so a bass note, a chord or a cymbal sustains for as long as the pad plays. **END** sets where it is held.\n- **Light pad response.** **Pad response** in Settings' **PADS** has a fifth choice, **Light**, before **Soft**: gentle taps play louder and the faintest is still heard.\n\n## Changed\n\n- **Save Sample keeps the pad's settings.** **SHIFT** + **SAMPLE SELECT** on a kit asks for a name and saves the pad as a new sample, with its tune, warp, envelopes, filter and effects in the file, for use in any project ([#203](https://github.com/keremimo/melodee-sample/issues/203)). The pad does not change. Before, it saved the sample without its settings under its own name.\n- **A project opens in SEQ or SAMPLE**, whichever it was saved in ([#201](https://github.com/keremimo/melodee-sample/issues/201)). A project saved before this opens in SAMPLE.\n- **Roll shows where the cursor is** on its ruler at every zoom, as bar, beat and step ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n- **Type names without T9.** Pad 8 (**T9**) on the Name sheet switches T9 off. Tap a key again to go through its letters, as on a phone; letters typed this way are never changed to a word.\n- **The PRINT sheet on a plug-in or keygroup track is on Record's B3.** Before, **SAMPLE RECORD** opened it at once.\n- **File sharing is off until you turn it on**, in **SETTINGS** > **SYSTEM** > **FILE SHARING** (firmware 1.3.0.12). While it is on, anyone on the connected computer can change every file on the card. It is off after this update too, even if you used it before.\n\n## Fixed\n\n- The web page refuses a change sent by another website open in the computer's browser, by the page it names (`Origin`). It already needed a header that only Melodee's page sends.\n- **USB HOST** on firmware 1.3: the MPC no longer restarts by itself while USB HOST is On ([#170](https://github.com/keremimo/melodee-sample/issues/170)).\n- A save the card refuses (card full, locked or taken out) no longer loses your changes. The project stays open and **UNSAVED**, a notice says why (**Unsaved · card full**), and the background save tries again. **NEW**, **LOAD**, **REVERT** and the Exit screen wait until the project is saved, or until a **SAVE** still on its way has ended, even with Autosave off; if the card refuses, they ask, so you can leave without saving or stay. A project with no changes stays saved as it was.\n- **POWER OFF** and **MPC APP** on the Exit screen work over an empty track's track types and its plug-in list. Before, only **STAY** answered there.\n- A track that is the input's source, with **MONITOR** on, can be muted. Before, it kept playing through the input with **Mute** on **Audio**, and with another track soloed. A take still records it while it is muted ([#199](https://github.com/keremimo/melodee-sample/issues/199)).\n- **FOLLOW** set to Next, Previous or Any no longer skips an empty clip that has a follow action of its own: the clip stays silent for as long as its **AFTER** says. Putting the follow action on all tracks includes the empty clips that the scene keeps ([#190](https://github.com/keremimo/melodee-sample/issues/190)).\n- The pad of the scene that plays blinks when you launch it again, until it restarts ([#195](https://github.com/keremimo/melodee-sample/issues/195)).\n- Roll's header shows how many notes are selected, and **SELECT**, **COPY** and **LOOP** ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n- Roll's rows have a line between them, and the groups of four pads on a kit can be told apart, in every palette ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n\nVersion 0.18.1's changes: [Melodee 0.18.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.18.1).\n",
         "truncated": false
       },
       {
@@ -12153,7 +12321,7 @@
     "pushed_at": "2026-12-18T05:52:19Z",
     "last_commit_at": "2026-12-18T05:52:12Z",
     "contributors": 133,
-    "open_issues": 34,
+    "open_issues": 53,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -12611,12 +12779,12 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 162,
+    "stars": 163,
     "forks": 11,
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
     "contributors": 1,
-    "open_issues": 41,
+    "open_issues": 40,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
