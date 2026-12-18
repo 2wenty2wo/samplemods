@@ -11104,7 +11104,7 @@
     "database_id": 1410436897,
     "stars": 318,
     "forks": 38,
-    "pushed_at": "2026-12-18T00:19:32Z",
+    "pushed_at": "2026-12-18T13:06:18Z",
     "last_commit_at": "2026-12-17T01:02:19Z",
     "contributors": 4,
     "open_issues": 29,
@@ -12303,6 +12303,54 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
+    "archived": false
+  },
+  "padbangers/mpc-sample-converter-site": {
+    "full_name": "padbangers/mpc-sample-converter-site",
+    "database_id": 1262248315,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-07-16T16:34:36Z",
+    "last_commit_at": "2026-07-10T18:38:42Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Landing page for the MPC Sample Project Converter app.",
+    "default_branch": "main",
+    "readme_path": null,
+    "latest_release": {
+      "tag": "v1.3.0-beta",
+      "published_at": "2026-07-16T16:34:36Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.3.0-beta",
+        "name": "MPC Sample Project Converter 1.3.0 Beta",
+        "prerelease": false,
+        "published_at": "2026-07-16T16:34:36Z",
+        "html_url": "https://github.com/padbangers/mpc-sample-converter-site/releases/tag/v1.3.0-beta",
+        "body": "## v1.3.0 Beta\n\n- **Feature:** Date element for Rename Project — the naming pattern can now include the source project's creation date (yy-mm-dd).\n\nDownloads for macOS (Apple Silicon + Intel), Windows (installer + portable) and Linux (x64 + arm64, AppImage/.deb/.rpm) below.\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+        "truncated": false
+      },
+      {
+        "tag": "v1.2.0-beta",
+        "name": "MPC Sample Project Converter 1.2.0 Beta",
+        "prerelease": false,
+        "published_at": "2026-07-11T16:14:25Z",
+        "html_url": "https://github.com/padbangers/mpc-sample-converter-site/releases/tag/v1.2.0-beta",
+        "body": "## MPC Sample Project Converter 1.2.0 Beta\n\n### MPC 2 export now matches MPC 3\nThe track split, \"Banks as Programs\", \"Sort Pads\", program & sequence order, program renaming and the chop/keygroup auto-programs all apply to MPC 2 output too. Program insert FX are carried (a chosen pad effect plus your own MPC 2 template's program inserts), with the same \"which to keep\" dialog when more than four pile up.\n\n\"Keep Color Compressor\" and Disk Streaming are marked MPC 3 only — they don't exist in the MPC 2 format.\n\n### Bugfixes\n- **Chopped samples no longer overlap** — a chop program silent in a sequence used to fill it with phantom slice notes (MPC 3 export). Silent chops now stay empty.\n- **Duplicate sequence names** are made unique on import (e.g. \"Sequence 01 (2)\").\n- Converted projects open on the first sequence, and every program that plays anywhere shows an editable (empty) track in each sequence.\n\nmacOS builds are signed and notarized.",
+        "truncated": false
+      },
+      {
+        "tag": "v1.1.0-beta",
+        "name": "MPC Sample Project Converter 1.1.0 Beta",
+        "prerelease": false,
+        "published_at": "2026-07-10T19:45:35Z",
+        "html_url": "https://github.com/padbangers/mpc-sample-converter-site/releases/tag/v1.1.0-beta",
+        "body": "## ⬇️ Download the latest version\n\n### 👉 [**padbangers.com — Download page**](https://padbangers.com/mpc-sample-project-converter.html#download)\n\nGet all builds (macOS & Windows), the changelog and support links on the official site.\n\n---\n\nYou can also grab the files directly below (**Assets**):\n\n- macOS Apple Silicon (.dmg)\n- macOS Intel (.dmg)\n- Windows 64-bit installer (.exe) — new\n- Windows 64-bit portable (.exe)\n\nmacOS builds are signed and notarized (open by double-click). The app may take a few seconds to open the first time.",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "pxcm/SampleBoot": {
