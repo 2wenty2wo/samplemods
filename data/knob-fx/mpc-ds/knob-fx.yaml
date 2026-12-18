@@ -1,0 +1,18 @@
+name: MPC-DS
+description: >-
+  A stereo de-esser for taming sharp sounds in vocals, cymbals or a full mix. Runs as a Knob FX
+  on the MPC Sample, with Thresh, Freq and Range on the knobs and Shape, Listen and Release on
+  Shift.
+repo: cristobaldion/mpc-ds-mpc
+author: Chris (Cristobal) Dion
+tags: [knob-fx, effect, de-esser, dynamics]
+install: sd-card
+firmware: 1.4.0+ # README: "MPC Sample as Knob FX (firmware 1.4.0 or later"
+runs_on: [device]
+audience: [musician]
+status: experimental # README states compatibility; no MPC Sample hardware test documented there or in the latest release.
+price: free
+source: closed # README: "the plugin is freeware and its source code is not public."
+note: >-
+  Free for personal and commercial music. Share only the original, complete ZIP with its licence.
+  No sale or paid bundles without written permission. Do not modify, decompile or repackage.

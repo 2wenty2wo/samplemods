@@ -1,0 +1,17 @@
+name: LoFi-to-HiFi Beat-Tape
+description: >-
+  Two cassette decks and a reel-to-reel model add tape saturation, wow and flutter. Runs as a
+  Knob FX on the MPC Sample, with Drive, Tape and Volume on the knobs.
+repo: cristobaldion/lofi-to-hifi-beat-tape-mpc
+author: Chris (Cristobal) Dion
+tags: [knob-fx, effect, tape, saturation, lo-fi]
+install: sd-card
+firmware: 1.4.0+ # README: "MPC Sample as Knob FX (firmware 1.4.0 or later"
+runs_on: [device]
+audience: [musician]
+status: experimental # README states compatibility; no MPC Sample hardware test documented there or in the latest release.
+price: free
+source: closed # README: "the plugin is freeware and its source code is not public."
+note: >-
+  Free for personal and commercial music. Share only the original, complete ZIP with its licence.
+  No sale or paid bundles without written permission. Do not modify, decompile or repackage.

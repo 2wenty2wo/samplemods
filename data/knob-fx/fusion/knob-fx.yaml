@@ -1,0 +1,17 @@
+name: Fusion
+description: >-
+  A console channel strip with a bus compressor and four-band EQ. Runs as a Knob FX on the MPC
+  Sample, with Thresh, Ratio and LF on the knobs and LMF, HMF and HF on Shift.
+repo: cristobaldion/fusion-mpc
+author: Chris (Cristobal) Dion
+tags: [knob-fx, effect, compression, eq]
+install: sd-card
+firmware: 1.4.0+ # README: "MPC Sample as Knob FX (firmware 1.4.0 or later"
+runs_on: [device]
+audience: [musician]
+status: experimental # README states compatibility; no MPC Sample hardware test documented there or in the latest release.
+price: free
+source: closed # README: "the plugin is freeware and its source code is not public."
+note: >-
+  Free for personal and commercial music. Share only the original, complete ZIP with its licence.
+  No sale or paid bundles without written permission. Do not modify, decompile or repackage.
