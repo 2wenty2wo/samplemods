@@ -3950,5 +3950,19 @@
       "repo": "lukpe/knobfx-cli",
       "note": "From the project README, converted to lossless WebP"
     }
+  ],
+  "jellyfish": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/gkparishphilp/groundswell-mpc-plugins/tree/82635a8fddee11a1734d7adf3d74389bdd6da610/Jellyfish",
+      "repo": "gkparishphilp/groundswell-mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from a source build of commit 82635a8"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/gkparishphilp/groundswell-mpc-plugins/tree/82635a8fddee11a1734d7adf3d74389bdd6da610/Jellyfish",
+      "repo": "gkparishphilp/groundswell-mpc-plugins",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from a source build of commit 82635a8"
+    }
   ]
 }
