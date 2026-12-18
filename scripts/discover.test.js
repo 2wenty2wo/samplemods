@@ -606,7 +606,7 @@ const directoryList = (items) => ldScript({
 const directoryResponse = (body, status = 200) => new Response(body, { status });
 const directoryDetail = (sameAs) => ldScript({ '@graph': [{ '@type': 'SoftwareApplication', sameAs }] });
 
-async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus = 200, searchStatus = 200, fresh = false }) {
+async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus = 200, searchStatus = 200, updatesStatus = searchStatus, updates = [], fresh = false }) {
 	const env = {
 		GITHUB_TOKEN: 'fixture-token', GITHUB_REPOSITORY: 'fixture/catalog', STAR_LIST_SLUG: 'mpc-sample',
 		[FEED_URL_ENV]: FEED_FIXTURE_URL, [LIST_URL_ENV]: LIST_FIXTURE_URL, [DIRECTORY_URL_ENV]: directoryUrl
@@ -635,7 +635,10 @@ async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus
 				? { user: { lists: { nodes: [{ id: 'fixture', slug: 'mpc-sample' }], pageInfo } } }
 				: { node: { items: { nodes: [{ nameWithOwner: 'Fixture/Starred' }], pageInfo } } } });
 		}
-		if (endpoint.startsWith('search/repositories?')) return reply({ items: [] }, searchStatus);
+		if (endpoint.startsWith('search/repositories?')) {
+			if (new URL(url).searchParams.get('q').includes('pushed:')) return reply({ items: updates }, updatesStatus);
+			return reply({ items: [] }, searchStatus);
+		}
 		if (endpoint.startsWith('users/Fixture/repos?') || endpoint.startsWith('repos/Fixture/Known/forks?')) return reply([]);
 		if (endpoint === 'repos/fixture/list-tool') return reply({ full_name: 'fixture/list-tool', description: 'Fresh list result' });
 		if (endpoint.startsWith('repos/fixture/catalog/pulls?')) return reply([]);
@@ -694,6 +697,13 @@ async function runDiscoveryFixture({ previousBody, feedStatus = 200, otherStatus
 	assert.deepEqual(await runDiscoveryFixture({ previousBody: healthy[0].body }), []);
 	const published = await runDiscoveryFixture({ previousBody: known });
 	assert.equal(published.at(-1).state, 'closed');
+	const partial = await runDiscoveryFixture({ previousBody: known, updatesStatus: 503 });
+	assert.equal(partial.at(-1).state, undefined, 'missing updates must not close an empty queue');
+	const updatesOnly = await runDiscoveryFixture({
+		previousBody: known, feedStatus: 403, otherStatus: 503, searchStatus: 503, updatesStatus: 200,
+		updates: [{ full_name: 'fixture/list-tool', description: 'New Knob FX support', created_at: '2024-01-01' }]
+	});
+	assert.match(updatesOnly[0].body, /New Knob FX support/);
 	assert.doesNotMatch(published.at(-1).body, /Now in the catalog/);
 	const replaced = await runDiscoveryFixture({ previousBody, fresh: true });
 	assert.match(replaced[0].body, /Old feed result/, 'retain unresolved items beyond the source window');
@@ -824,6 +834,7 @@ assert.equal(feedHostname('not a url'), null);
 		STAR_LIST_SLUG: process.env.STAR_LIST_SLUG
 	};
 	const { fetch, setTimeout } = globalThis;
+	let updatesUnavailable = false;
 	process.argv = [argv[0], argv[1], '--dry-run', '--since', '2026-11-01'];
 	process.env.GITHUB_TOKEN = 'fixture-token';
 	delete process.env.GITHUB_REPOSITORY;
@@ -848,7 +859,16 @@ assert.equal(feedHostname('not a url'), null);
 					: { node: { items: { nodes: [{ nameWithOwner: 'fixture/known' }], pageInfo } } }
 			});
 		}
+		if (endpoint.startsWith('repos/Fixture/Older/')) return reply({}, 404);
 		if (endpoint.startsWith('search/repositories?')) {
+			const query = new URL(url).searchParams.get('q');
+			if (query.includes('pushed:')) {
+				assert.equal(query, '"MPC Sample" "Knob FX" in:readme pushed:>=2026-11-01 created:<2026-11-01');
+				if (updatesUnavailable) return reply({}, 503);
+				const older = { full_name: 'Fixture/Older', created_at: '2025-01-01', pushed_at: '2026-11-05' };
+				return reply({ items: [older, { ...older, full_name: 'Fixture/Archived', archived: true },
+					{ ...older, full_name: 'Fixture/EmptyFork', fork: true }] });
+			}
 			return reply({
 				items: [{
 					full_name: 'Fixture/Known',
@@ -867,7 +887,12 @@ assert.equal(feedHostname('not a url'), null);
 		throw new Error('Unexpected dry-run discover fetch: ' + url);
 	};
 	try {
-		await runDiscovery([{ id: 'maker-known', record: { name: 'Maker Known', repo: 'Fixture/Known' } }]);
+		const known = { id: 'maker-known', record: { name: 'Maker Known', repo: 'Fixture/Known' } };
+		await runDiscovery([known]);
+		assert.match(logs.join('\n'), /Fixture\/Older/);
+		assert.doesNotMatch(logs.join('\n'), /Fixture\/(Archived|EmptyFork)/);
+		logs.length = 0;
+		await runDiscovery([known, { id: 'older', record: { name: 'Older', repo: 'fixture/older' } }]);
 		assert.ok(logs.some((line) => /no candidates — issue would close/i.test(line)));
 		assert.ok(logs.some((line) => /Excluded \(already in catalog or star list\)/i.test(line)));
 		assert.ok(
@@ -876,6 +901,7 @@ assert.equal(feedHostname('not a url'), null);
 		);
 
 		logs.length = 0;
+		updatesUnavailable = true;
 		await runDiscovery([]);
 		const [active, excluded] = logs.join('\n').split('## Excluded');
 		assert.match(active, /### In progress — #23\n\n- .*Fixture\/Known/);

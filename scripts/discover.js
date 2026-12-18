@@ -672,9 +672,9 @@ function searchQueries(since) {
 	];
 }
 
-async function searchCandidates(token, since) {
+async function searchCandidates(token, queries) {
 	const out = [];
-	for (const query of searchQueries(since)) {
+	for (const query of queries) {
 		const encoded = encodeURIComponent(query);
 		const data = await gh(`search/repositories?q=${encoded}&per_page=50&sort=updated`, token);
 		for (const item of data.items ?? []) {
@@ -818,18 +818,23 @@ export async function main(entries) {
 	const list = listMarkdown == null ? null
 		: await readCandidateSource('curated list repository lookup', () => listCandidates(token, listMarkdown, listUrl, entries));
 	const directory = await fetchDirectoryCandidates(entries);
-	const search = await readCandidateSource('GitHub search', () => searchCandidates(token, since));
+	const search = await readCandidateSource('GitHub search', () => searchCandidates(token, searchQueries(since)));
+	// Older projects can add Sample support later. Keep failures separate from the new-repo searches.
+	const updates = await readCandidateSource('GitHub Knob FX updates', () => searchCandidates(token, [
+		`"MPC Sample" "Knob FX" in:readme pushed:>=${since} created:<${since}`
+	]));
 	const external = [[feedUrl, feedItems], [listUrl, list], [process.env[DIRECTORY_URL_ENV], directory]];
-	if (search == null && !external.some(([url, result]) => url && result != null)) {
+	if (search == null && updates == null && !external.some(([url, result]) => url && result != null)) {
 		console.log('All configured external sources and GitHub search unavailable. Leaving the Discovery issue unchanged.');
 		return;
 	}
 	const authors = await readCandidateSource('GitHub author lookup', () => authorCandidates(token, entries, since));
 	const forks = await readCandidateSource('GitHub fork lookup', () => forkCandidates(token, entries, since));
-	const partial = [feedItems, list, directory, search, authors, forks].includes(null);
+	const partial = [feedItems, list, directory, search, updates, authors, forks].includes(null);
 	const feed = filterFeedCandidates(feedItems ?? [], entries, feedHost);
 	const raw = [
 		...(search ?? []),
+		...(updates ?? []),
 		...(authors ?? []),
 		...(forks ?? []),
 		...feed,
