@@ -1,4 +1,6 @@
 name: Vinyl 33
+# v1.4.0 release notes and maker README, controls and latency.
+note: Vinyl 33 v1.4.0 sounds different and replaces v1.3.0 in the same folder. Install only one at a time. Both add about 11 ms of latency. If high Press settings cause clipping, turn down Level.
 description: >-
   A worn-record effect with upward compression, hiss, crackle and pitch wobble.
   Runs as a Knob FX on the MPC Sample, with Press, Dust and Warp on the knobs and Level, Peak
