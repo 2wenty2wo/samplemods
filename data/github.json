@@ -3639,6 +3639,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Rexz": {
+    "full_name": "GreasyCratez/Rexz",
+    "database_id": 1502248406,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T15:55:36Z",
+    "last_commit_at": "2026-12-18T15:54:26Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A polyrhythmic modulator effect: four tempo-locked sections (vibrato, flanger, chorus or phaser; tremolo; auto-pan; filter), each with its own note division and LFO shape, so they lock into cross-rhythms.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-18T15:55:40Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Rexz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-18T15:55:40Z",
+        "html_url": "https://github.com/GreasyCratez/Rexz/releases/tag/v0.1.1",
+        "body": "First release. Built and tested on a computer only; not yet run on an MPC, so it has no Verified badge.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "rexz": {
+        "latest": {
+          "fingerprint": "sha256:582798686cd2ca42a8ffc3745bb592d940013cf1c983186d0349a40d8246f441",
+          "controls": {
+            "name": "Rexz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mod",
+              "Feedbk",
+              "Trem"
+            ],
+            "shiftKnobs": [
+              "Pan",
+              "Filter",
+              "Volume"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Riftz": {
     "full_name": "GreasyCratez/Riftz",
     "database_id": 1486485922,
@@ -4056,6 +4112,33 @@
     },
     "archived": false
   },
+  "GreasyCratez/Sitarz": {
+    "full_name": "GreasyCratez/Sitarz",
+    "database_id": 1496590919,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T14:31:41Z",
+    "last_commit_at": "2026-12-18T14:31:07Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Electric-sitar effect with 13 sympathetic strings tuned to a key and scale, a drone footswitch, decay and a circuit-bent page. Experimental.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Sitarz 0.2.0 (Experimental)",
+        "prerelease": true,
+        "published_at": "2026-12-18T14:31:46Z",
+        "html_url": "https://github.com/GreasyCratez/Sitarz/releases/tag/v0.2.0",
+        "body": "First public release, marked Experimental: tested on the computer only, not yet heard on an MPC. An electric-sitar effect with sympathetic strings tuned to a key and scale, drone footswitch, decay, 24 programs and a BENT page. Please report what you hear.",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Skullcrushz": {
     "full_name": "GreasyCratez/Skullcrushz",
     "database_id": 1486473665,
@@ -4418,6 +4501,62 @@
               "Stab",
               "Subs",
               "Mix"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Stadiumz": {
+    "full_name": "GreasyCratez/Stadiumz",
+    "database_id": 1502253185,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T15:59:50Z",
+    "last_commit_at": "2026-12-18T15:55:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A belt-clip headphone amp from the 1980s, rebuilt from its patent: sustain compressor, LED distortion, speaker filter, stereo doubler and chamber echo, with four modes and a circuit-bent page.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-18T15:59:54Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Stadiumz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-18T15:59:54Z",
+        "html_url": "https://github.com/GreasyCratez/Stadiumz/releases/tag/v0.1.0",
+        "body": "First release. Built and tested on a computer only; not yet run on an MPC, so it has no Verified badge.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "stadiumz": {
+        "latest": {
+          "fingerprint": "sha256:3e33de2a934625cdd37eea20d22dc676b2f8eff5de02492be0eb76be1273785b",
+          "controls": {
+            "name": "Stadiumz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Input",
+              "Mode",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "FX",
+              "Sustain",
+              "Echo"
             ],
             "changes": []
           }
