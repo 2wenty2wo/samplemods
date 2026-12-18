@@ -4091,5 +4091,33 @@
       "repo": "GreasyCratez/Stadiumz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.0"
     }
+  ],
+  "prismz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Prismz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Prismz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.1"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Prismz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Prismz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.1"
+    }
+  ],
+  "spacez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Spacez/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Spacez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.1"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Spacez/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Spacez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.1"
+    }
   ]
 }
