@@ -1,0 +1,17 @@
+name: Sitarz
+description: >-
+  An electric-sitar effect: a plucked, buzzing lead voice and 13 sympathetic strings tuned to a key and scale. Runs as a Knob FX on the MPC Sample, with Lead, Strings and Mix on the knobs and Buzz, Key and Decay on Shift.
+repo: GreasyCratez/Sitarz
+author: GreasyCratez
+status: experimental # README: "EXPERIMENTAL ... tested on the computer only"; GitHub prerelease.
+tags:
+  - vst
+  - effect
+  - resonator
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Not tested on a Sample.
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
