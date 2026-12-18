@@ -4008,6 +4008,48 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from a source build of commit 82635a8"
     }
   ],
+  "tidez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Tidez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Tidez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Tidez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Tidez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.0"
+    }
+  ],
+  "mothz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Mothz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Mothz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Mothz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Mothz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.0"
+    }
+  ],
+  "isotopez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Isotopez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Isotopez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Isotopez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Isotopez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.0"
+    }
+  ],
   "rexz": [
     {
       "file": "screenshots/01-knob-fx.webp",
