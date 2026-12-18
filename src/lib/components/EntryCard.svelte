@@ -175,8 +175,8 @@ import { base } from '$app/paths';
 
 .security-flag {
 		justify-self: start;
-		background: var(--mpc-screen-amber);
-		color: #211807;
+		background: var(--mpc-btn-orange);
+		color: #000;
 		padding: 0.12rem 0.4rem;
 		border-radius: 3px;
 		font-size: 0.78rem;

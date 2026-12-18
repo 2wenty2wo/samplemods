@@ -397,9 +397,9 @@
 		margin: 0;
 		max-width: 68ch;
 		padding: 0.7rem 0.9rem;
-		border-left: 4px solid var(--mpc-screen-amber);
+		border-left: 4px solid var(--mpc-btn-orange);
 		border-radius: 4px;
-		background: #302614;
+		background: #1b1b1b;
 		color: var(--mpc-screen-text);
 		font-size: 0.94rem;
 		line-height: 1.45;
@@ -408,7 +408,7 @@
 
 .security-notice strong {
 		display: block;
-		color: var(--mpc-screen-amber);
+		color: var(--mpc-btn-orange);
 	}
 
 .hero-actions:empty {
