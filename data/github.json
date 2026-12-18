@@ -8075,8 +8075,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-18T05:21:41Z",
-    "last_commit_at": "2026-12-18T05:21:39Z",
+    "pushed_at": "2026-12-18T06:01:04Z",
+    "last_commit_at": "2026-12-18T06:01:02Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -8181,6 +8181,772 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
+    "archived": false
+  },
+  "cristobaldion/1976-mpc": {
+    "full_name": "cristobaldion/1976-mpc",
+    "database_id": 1501418449,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T01:37:28Z",
+    "last_commit_at": "2026-12-18T01:37:21Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "1976: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.1.3",
+      "published_at": "2026-12-18T01:37:28Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.1.3",
+        "name": "1976 1.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-18T01:37:28Z",
+        "html_url": "https://github.com/cristobaldion/1976-mpc/releases/tag/v1.1.3",
+        "body": "1976 1.1.3 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nStereo feedback FET compressor modelled on the circuit of a classic 1970s studio FET limiting amplifier: Input, Threshold and Output gain staging, Attack, Release, Ratio 4:1 / 8:1 / 12:1 / 20:1 / ALL, Mix, sidechain high-pass, gain-reduction meter and clip lamps. Oversampled, 34 samples of latency. 1.1.3 (2026-12-15): now under Chris (Cristobal) Dion, Ratio and the MPC's screen always match what plays, MPC XL Q-Links; sound unchanged bit for bit. MPC X CPU: about 6 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `1976-1.1.3-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/1976-a-stereo-fet-compressor-for-the-mpc-free/\n\n\"MPC\" and \"Akai Professional\" are trademarks of inMusic Brands, Inc. This plugin is not made or endorsed by inMusic Brands, Inc. All other trademarks belong to their respective owners.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "1976": {
+        "latest": {
+          "fingerprint": "sha256:1e73c2fddb42ad49eff1c8886b7f0ac35e58942ae7a307be1e9141a01f9c4e49",
+          "controls": {
+            "name": "1976",
+            "version": "1.1.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Input",
+              "Thresh",
+              "Output"
+            ],
+            "shiftKnobs": [
+              "Attack",
+              "Release",
+              "Mix"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/436c-comp-mpc": {
+    "full_name": "cristobaldion/436c-comp-mpc",
+    "database_id": 1496684520,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T22:14:27Z",
+    "last_commit_at": "2026-12-14T22:14:24Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "436C Comp: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v2.2.2",
+      "published_at": "2026-12-14T17:34:14Z"
+    },
+    "releases": [
+      {
+        "tag": "v2.2.2",
+        "name": "436C Comp 2.2.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:34:14Z",
+        "html_url": "https://github.com/cristobaldion/436c-comp-mpc/releases/tag/v2.2.2",
+        "body": "436C Comp 2.2.2 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nStereo variable-mu tube compressor built on the 436C circuit: Clean/Dirty character, 436C/Program release, VOLUME as input gain. 2.2.2 (2026-12-08): stops working on silence within seconds after heavy gain reduction; sound unchanged bit for bit. 2.2.1: smooth VU needle and a screen half as heavy. MPC X CPU: about 3.6 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `436c-comp-2.2.2-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/introducing-436c-comp-the-poor-mans-fairchild-now-on-your-mpc/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "436c-comp": {
+        "latest": {
+          "fingerprint": "sha256:ba467904e5e8cfb968ef4e3689e3ecc86c9a926344f87c66d683f8b2aef9bb5f",
+          "controls": {
+            "name": "436C Comp",
+            "version": "2.2.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Thresh",
+              "Release",
+              "Volume"
+            ],
+            "shiftKnobs": [
+              "Input",
+              "Attack",
+              "Mix"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/apex-mpc": {
+    "full_name": "cristobaldion/apex-mpc",
+    "database_id": 1496968658,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T22:15:54Z",
+    "last_commit_at": "2026-12-14T22:15:47Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "APEX: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.1.1",
+      "published_at": "2026-12-14T22:15:55Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.1.1",
+        "name": "APEX 1.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-14T22:15:55Z",
+        "html_url": "https://github.com/cristobaldion/apex-mpc/releases/tag/v1.1.1",
+        "body": "APEX 1.1.1 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nStereo parallel harmonic exciter built from the schematics of a classic 1980s rack exciter and calibrated to its service manual: Tune, Peaking, Null Fill, Harmonics, Timbre, Mix, NR Mode A/B. Quality ECO 2x / Clean 4x / Pristine 8x, ADAA in every mode, 40 samples of latency. 1.1.1 (2026-12-14): now under Chris (Cristobal) Dion, Quality and the MPC's screen always match what plays, MPC XL Q-Links, lighter knobs; sound unchanged. MPC X CPU: about 7 % per instance (ECO, its default there).\n\nInstall it with Open MPC's Plugin Manager, or unzip `apex-1.1.1-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/apex-a-stereo-harmonic-exciter-for-the-mpc-free/\n\n\"MPC\" and \"Akai Professional\" are trademarks of inMusic Brands, Inc. This plugin is not made or endorsed by inMusic Brands, Inc. All other trademarks belong to their respective owners.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "apex": {
+        "latest": {
+          "fingerprint": "sha256:dfdf17bdbacd89e7fac2302a8b90032145e0e82e160e96deeb76202b44eac725",
+          "controls": {
+            "name": "APEX",
+            "version": "1.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Tune",
+              "Harm",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Peak",
+              "Fill",
+              "Timbre"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/fusion-mpc": {
+    "full_name": "cristobaldion/fusion-mpc",
+    "database_id": 1496684861,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T22:14:35Z",
+    "last_commit_at": "2026-12-14T22:14:32Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Fusion: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.3",
+      "published_at": "2026-12-14T17:34:31Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.3",
+        "name": "Fusion 1.0.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:34:31Z",
+        "html_url": "https://github.com/cristobaldion/fusion-mpc/releases/tag/v1.0.3",
+        "body": "Fusion 1.0.3 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nAnalog console strip: the G-Force 384 bus compressor and the Model 1081 EQ in either order (ORDER switch). 1.0.3 (2026-12-08): slightly less CPU, sound unchanged bit for bit. 1.0.2: waits for the compressor to recover fully before stopping on silence. MPC X CPU: about 4.5 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `fusion-1.0.3-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/fusion-an-analog-console-channel-strip-for-the-mpc-free/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "fusion": {
+        "latest": {
+          "fingerprint": "sha256:fccc0e4d3413157f834943986f6cd3fb4a27f915cb94211ed9d3a64ab1af948c",
+          "controls": {
+            "name": "Fusion",
+            "version": "1.0.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Thresh",
+              "Ratio",
+              "LF"
+            ],
+            "shiftKnobs": [
+              "LMF",
+              "HMF",
+              "HF"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/g-force-384-mpc": {
+    "full_name": "cristobaldion/g-force-384-mpc",
+    "database_id": 1496685181,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-15T17:12:11Z",
+    "last_commit_at": "2026-12-15T17:12:04Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "G-Force 384: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.0",
+      "published_at": "2026-12-15T17:12:12Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.0",
+        "name": "G-Force 384 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T17:12:12Z",
+        "html_url": "https://github.com/cristobaldion/g-force-384-mpc/releases/tag/v1.2.0",
+        "body": "G-Force 384 1.2.0 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nStereo bus compressor modelled on measured data of a 1991 console bus compressor, with a Maximize mode. 1.1.2 (2026-12-08): about 30 % less CPU at the default settings, and it stops working within seconds on silence even after heavy compression; sound unchanged. MPC X CPU: about 1.5 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `g-force-384-1.2.0-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/g-force-384-a-measured-bus-compressor-for-the-mpc-free/\n\n\"MPC\" and \"Akai Professional\" are trademarks of inMusic Brands, Inc. This plugin is not made or endorsed by inMusic Brands, Inc. All other trademarks belong to their respective owners.",
+        "truncated": false
+      },
+      {
+        "tag": "v1.1.2",
+        "name": "G-Force 384 1.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:34:47Z",
+        "html_url": "https://github.com/cristobaldion/g-force-384-mpc/releases/tag/v1.1.2",
+        "body": "G-Force 384 1.1.2 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nStereo bus compressor modelled on measured data of a 1991 console bus compressor, with a Maximize mode. 1.1.2 (2026-12-08): about 30 % less CPU at the default settings, and it stops working within seconds on silence even after heavy compression; sound unchanged. MPC X CPU: about 1.5 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `g-force-384-1.1.2-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/g-force-384-a-measured-bus-compressor-for-the-mpc-free/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "g-force-384": {
+        "latest": {
+          "fingerprint": "sha256:9b975f9ac72702a6af641116b81dbc07415b4b121434edf92014479ad62c72ed",
+          "controls": {
+            "name": "G-Force 384",
+            "version": "1.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Thresh",
+              "Ratio",
+              "Gain"
+            ],
+            "shiftKnobs": [
+              "Attack",
+              "Release",
+              "SC Filt"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/gamma-specter-equalizer-mpc": {
+    "full_name": "cristobaldion/gamma-specter-equalizer-mpc",
+    "database_id": 1496685480,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T22:14:51Z",
+    "last_commit_at": "2026-12-14T22:14:48Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Gamma Specter Equalizer: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.4.1",
+      "published_at": "2026-12-14T17:35:04Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.4.1",
+        "name": "Gamma Specter Equalizer 1.4.1",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:35:04Z",
+        "html_url": "https://github.com/cristobaldion/gamma-specter-equalizer-mpc/releases/tag/v1.4.1",
+        "body": "Gamma Specter Equalizer 1.4.1 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nMastering EQ for the master bus with two engines, ANALOG (the Model 1081 EQ circuit) and DIGITAL (clean filters fitted to the same curves), on one panel, with a live picture of the tonal balance. 1.4.1 (2026-12-03): stops working on silence, and the display's long-term curve holds during silence. MPC X CPU: about 5.9 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `gamma-specter-equalizer-1.4.1-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/gamma-specter-equalizer-a-master-bus-eq-with-visualizationfree/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "gamma-specter-equalizer": {
+        "latest": {
+          "fingerprint": "sha256:2c39155c1c49e3ea959246b80d47cd462d44cb488b731948d66ee75cf4431c35",
+          "controls": {
+            "name": "Gamma Specter Equalizer",
+            "version": "1.4.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "LF Gain",
+              "HMF Gain",
+              "HF Gain"
+            ],
+            "shiftKnobs": [
+              "LF Freq",
+              "HMF Freq",
+              "HF Freq"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/gold-tube-mpc": {
+    "full_name": "cristobaldion/gold-tube-mpc",
+    "database_id": 1496685819,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T22:15:00Z",
+    "last_commit_at": "2026-12-14T22:14:56Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Gold Tube: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v2.1.3",
+      "published_at": "2026-12-14T17:35:21Z"
+    },
+    "releases": [
+      {
+        "tag": "v2.1.3",
+        "name": "Gold Tube 2.1.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:35:21Z",
+        "html_url": "https://github.com/cristobaldion/gold-tube-mpc/releases/tag/v2.1.3",
+        "body": "Gold Tube 2.1.3 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nVacuum tube saturator and exciter with two engines, BEAUTY and BEAST, plus FLAIR presence and a de-esser. 2.1.3 (2026-12-08): screen about half as heavy (opens sooner), sound unchanged. 2.1.2: both engines at 4x oversampling with anti-aliasing on the whole tube curve. MPC X CPU: about 7.2 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `gold-tube-2.1.3-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/introducing-gold-tube-pure-vacuum-tube-glow-for-your-mpc/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "gold-tube": {
+        "latest": {
+          "fingerprint": "sha256:d3765680c1a20c07b99c563a81362a382a542836d9bc148bafb4293e161a2153",
+          "controls": {
+            "name": "Gold Tube",
+            "version": "2.1.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Drive",
+              "De-Ess",
+              "Output"
+            ],
+            "shiftKnobs": [
+              "Flair",
+              "Engine"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/lofi-to-hifi-beat-tape-mpc": {
+    "full_name": "cristobaldion/lofi-to-hifi-beat-tape-mpc",
+    "database_id": 1496687619,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T21:21:12Z",
+    "last_commit_at": "2026-12-15T21:21:05Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "LoFi-to-HiFi Beat-Tape: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.3.0",
+      "published_at": "2026-12-15T21:21:12Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.3.0",
+        "name": "LoFi-to-HiFi Beat-Tape 1.3.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T21:21:12Z",
+        "html_url": "https://github.com/cristobaldion/lofi-to-hifi-beat-tape-mpc/releases/tag/v1.3.0",
+        "body": "LoFi-to-HiFi Beat-Tape 1.3.0 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nTape effect with three machines from lo-fi to hi-fi (Consumer Cassette Deck, Reference Japanese Tape Deck, Reel-to-Reel), Drive and Volume, turning hubs and tape counter. 1.1.2 (2026-12-08): about 7 % less CPU, sound unchanged bit for bit. 1.1.1: anti-aliased tape saturation (2X now about as clean as the old 4X). MPC X CPU: about 4.5 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `lofi-to-hifi-beat-tape-1.3.0-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/lofi-to-hifi-beat-tape-emulation-of-legendary-tape-decks-for-the-mpc-free/\n\n\"MPC\" and \"Akai Professional\" are trademarks of inMusic Brands, Inc. This plugin is not made or endorsed by inMusic Brands, Inc. All other trademarks belong to their respective owners.",
+        "truncated": false
+      },
+      {
+        "tag": "v1.1.2",
+        "name": "LoFi-to-HiFi Beat-Tape 1.1.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:36:52Z",
+        "html_url": "https://github.com/cristobaldion/lofi-to-hifi-beat-tape-mpc/releases/tag/v1.1.2",
+        "body": "LoFi-to-HiFi Beat-Tape 1.1.2 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nTape effect with three machines from lo-fi to hi-fi (Consumer Cassette Deck, Reference Japanese Tape Deck, Reel-to-Reel), Drive and Volume, turning hubs and tape counter. 1.1.2 (2026-12-08): about 7 % less CPU, sound unchanged bit for bit. 1.1.1: anti-aliased tape saturation (2X now about as clean as the old 4X). MPC X CPU: about 4.5 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `lofi-to-hifi-beat-tape-1.1.2-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/lofi-to-hifi-beat-tape-emulation-of-legendary-tape-decks-for-the-mpc-free/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "lofi-to-hifi-beat-tape": {
+        "latest": {
+          "fingerprint": "sha256:a5e909f227037ee9e0a622c2749cd827349f17fe3969661d3c0f72b079cafe34",
+          "controls": {
+            "name": "LoFi-to-HiFi Beat-Tape",
+            "version": "1.3.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Drive",
+              "Tape",
+              "Volume"
+            ],
+            "shiftKnobs": [],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/model-1081-eq-mpc": {
+    "full_name": "cristobaldion/model-1081-eq-mpc",
+    "database_id": 1496687321,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T22:15:31Z",
+    "last_commit_at": "2026-12-14T22:15:28Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Model 1081 EQ: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.2",
+      "published_at": "2026-12-14T17:36:36Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.2",
+        "name": "Model 1081 EQ 1.0.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:36:36Z",
+        "html_url": "https://github.com/cristobaldion/model-1081-eq-mpc/releases/tag/v1.0.2",
+        "body": "Model 1081 EQ 1.0.2 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nCircuit-derived four-band console EQ with high-pass and low-pass filters (from the reissue drawings, not an exact emulation), navy-and-yellow panel with a round VU meter. 1.0.2 (2026-12-08): slightly less CPU, sound unchanged bit for bit. 1.0.1: stops working on silence. MPC X CPU: about 3.8 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `model-1081-eq-1.0.2-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/model-1081-eq-a-circuit-derived-console-eq-for-the-mpc-free/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "model-1081-eq": {
+        "latest": {
+          "fingerprint": "sha256:1cec2020ac4bccf53cac354f831ab4c8ec63e7e9c6da87c109c85e215278c76b",
+          "controls": {
+            "name": "Model 1081 EQ",
+            "version": "1.0.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "HF",
+              "HM",
+              "LF"
+            ],
+            "shiftKnobs": [
+              "LM",
+              "HM Frq",
+              "HP"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/mpc-2a-mpc": {
+    "full_name": "cristobaldion/mpc-2a-mpc",
+    "database_id": 1501410467,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T01:26:13Z",
+    "last_commit_at": "2026-12-18T01:26:05Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "MPC-2A: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.1.0",
+      "published_at": "2026-12-18T01:26:14Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.1.0",
+        "name": "MPC-2A 1.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-18T01:26:14Z",
+        "html_url": "https://github.com/cristobaldion/mpc-2a-mpc/releases/tag/v1.1.0",
+        "body": "MPC-2A 1.1.0 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nOptical tube compressor modelled on the circuit of a classic 1960s optical levelling amplifier: Input, Threshold, Output and Compress / Limit, programme-dependent attack and release from the optical cell's memory, gain-reduction meter and clip lamps. 1.1.0 (2026-12-15): the circuit runs at twice the sample rate with an anti-aliased detector (bright material stays clean), 31 samples of latency, stops processing on silence; compression unchanged. MPC X CPU: about 9.5 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `mpc-2a-1.1.0-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/mpc-2a-an-optical-tube-compressor-for-the-mpc-free/\n\n\"MPC\" and \"Akai Professional\" are trademarks of inMusic Brands, Inc. This plugin is not made or endorsed by inMusic Brands, Inc. All other trademarks belong to their respective owners.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "mpc-2a": {
+        "latest": {
+          "fingerprint": "sha256:cb2272e6b3d7d0e736a8aac95fac62601c5dc2adaf05b53f93e1cd74559350f9",
+          "controls": {
+            "name": "MPC-2A",
+            "version": "1.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Input",
+              "Thresh",
+              "Output"
+            ],
+            "shiftKnobs": [
+              "Mode"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/mpc-ds-mpc": {
+    "full_name": "cristobaldion/mpc-ds-mpc",
+    "database_id": 1496686160,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T22:15:07Z",
+    "last_commit_at": "2026-12-14T22:15:04Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "MPC-DS: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.2",
+      "published_at": "2026-12-14T17:35:42Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.2",
+        "name": "MPC-DS 1.2.2",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:35:42Z",
+        "html_url": "https://github.com/cristobaldion/mpc-ds-mpc/releases/tag/v1.2.2",
+        "body": "MPC-DS 1.2.2 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nMultipurpose de-esser: Shelf or Bell cut, live response graph, Delta listen. 1.2.2 (2026-12-08): a wider BELL cut that catches moving sibilance, and a much lighter screen. MPC X CPU: about 2.7 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `mpc-ds-1.2.2-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/mpc-ds-a-clean-multipurpose-de-esser-for-the-mpc-free/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "mpc-ds": {
+        "latest": {
+          "fingerprint": "sha256:e1b71a211b440b3ff20ed1a346fe309aedf925ac4e6bfd2ad090cb237ec897ac",
+          "controls": {
+            "name": "MPC-DS",
+            "version": "1.2.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Thresh",
+              "Freq",
+              "Range"
+            ],
+            "shiftKnobs": [
+              "Shape",
+              "Listen",
+              "Release"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/mpl-1-mpc": {
+    "full_name": "cristobaldion/mpl-1-mpc",
+    "database_id": 1496686553,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-15T17:12:32Z",
+    "last_commit_at": "2026-12-15T17:12:26Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "MPL-1: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.9.0",
+      "published_at": "2026-12-15T17:12:33Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.9.0",
+        "name": "MPL-1 1.9.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T17:12:33Z",
+        "html_url": "https://github.com/cristobaldion/mpl-1-mpc/releases/tag/v1.9.0",
+        "body": "MPL-1 1.9.0 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nLoud, punchy look-ahead brickwall limiter for the master bus, always oversampled (2X/4X). 1.8.1 (2026-12-08): about 4 % less CPU, sound unchanged bit for bit. 1.8.0: much lighter screen (opens faster) and a new GR Meter reading. MPC X CPU: about 7.5 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `mpl-1-1.9.0-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/mpl-1-a-clean-loud-precision-limiter-for-the-mpc-free/\n\n\"MPC\" and \"Akai Professional\" are trademarks of inMusic Brands, Inc. This plugin is not made or endorsed by inMusic Brands, Inc. All other trademarks belong to their respective owners.",
+        "truncated": false
+      },
+      {
+        "tag": "v1.8.1",
+        "name": "MPL-1 1.8.1",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:36:03Z",
+        "html_url": "https://github.com/cristobaldion/mpl-1-mpc/releases/tag/v1.8.1",
+        "body": "MPL-1 1.8.1 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nLoud, punchy look-ahead brickwall limiter for the master bus, always oversampled (2X/4X). 1.8.1 (2026-12-08): about 4 % less CPU, sound unchanged bit for bit. 1.8.0: much lighter screen (opens faster) and a new GR Meter reading. MPC X CPU: about 7.5 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `mpl-1-1.8.1-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/mpl-1-a-clean-loud-precision-limiter-for-the-mpc-free/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "mpl-1": {
+        "latest": {
+          "fingerprint": "sha256:9681ea37d30bfb168ea4af83e345f263dabe3f36cf72bb8c2a175c9fb61218e4",
+          "controls": {
+            "name": "MPL-1",
+            "version": "1.9.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Thresh",
+              "Attack",
+              "Release"
+            ],
+            "shiftKnobs": [
+              "Gain",
+              "Hold",
+              "Link"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/sonteq-mpc": {
+    "full_name": "cristobaldion/sonteq-mpc",
+    "database_id": 1501401367,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T01:14:10Z",
+    "last_commit_at": "2026-12-18T01:14:01Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "SONTEQ: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-18T01:12:42Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.1",
+        "name": "SONTEQ 1.0.1",
+        "prerelease": false,
+        "published_at": "2026-12-18T01:12:42Z",
+        "html_url": "https://github.com/cristobaldion/sonteq-mpc/releases/tag/v1.0.1",
+        "body": "SONTEQ 1.0.1 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nFive-band stereo mastering equalizer: low and high shelves (low at 50 or 100 Hz, high at 10 kHz) and three overlapping bells with Frequency, Shape and Gain, plus an Input trim. The bands interact as in the modelled circuit; no saturation or noise is added. 16 samples of latency, stops processing on silence. 1.0.0 (2026-12-15): first release. MPC X CPU: about 2 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `sonteq-1.0.1-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/sonteq-a-five-band-stereo-mastering-eq-for-the-mpc-free/\n\n\"MPC\" and \"Akai Professional\" are trademarks of inMusic Brands, Inc. This plugin is not made or endorsed by inMusic Brands, Inc. All other trademarks belong to their respective owners.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "sonteq": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
+  "cristobaldion/space-time-continuum-mpc": {
+    "full_name": "cristobaldion/space-time-continuum-mpc",
+    "database_id": 1496686967,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-14T22:15:23Z",
+    "last_commit_at": "2026-12-14T22:15:20Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Space-Time Continuum: free effect plugin for Akai MPC by Chris (Cristobal) Dion (releases only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.3",
+      "published_at": "2026-12-14T17:36:20Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.3",
+        "name": "Space-Time Continuum 1.2.3",
+        "prerelease": false,
+        "published_at": "2026-12-14T17:36:20Z",
+        "html_url": "https://github.com/cristobaldion/space-time-continuum-mpc/releases/tag/v1.2.3",
+        "body": "Space-Time Continuum 1.2.3 for Akai MPC (MPC OS 3.10.1 or later), by Chris (Cristobal) Dion.\n\nHigh-definition algorithmic reverb: complete algorithms on the keys, ECO/HD quality, six main knobs. 1.2.3 (2026-12-08): about 31 % less CPU than 1.2.1 in all (1.2.2 and 1.2.3), sound unchanged bit for bit. MPC X CPU: about 9.9 % per instance.\n\nInstall it with Open MPC's Plugin Manager, or unzip `space-time-continuum-1.2.3-mpc-sdk.zip` and copy its folder into `VST2 Plugins` on an MPC drive (see the README). Guide: https://www.cristobaldion.com/space-time-continuum-a-high-definition-reverb-for-the-mpc-free/",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "space-time-continuum": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "cursednik/mpc-xpj-builder": {
@@ -10549,7 +11315,7 @@
     "pushed_at": "2026-12-16T23:13:20Z",
     "last_commit_at": "2026-12-15T12:59:50Z",
     "contributors": 7,
-    "open_issues": 25,
+    "open_issues": 22,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -11031,6 +11797,20 @@
         "truncated": false
       }
     ],
+    "packages": {
+      "rhythm-slicer-v:rhythm-slicer-*-mpc.zip": {
+        "version": "2.0.0",
+        "url": "https://github.com/mattaereal/awesome-mpc-sample/releases/download/rhythm-slicer-v2.0.0/rhythm-slicer-2.0.0-mpc.zip",
+        "fingerprint": "sha256:f0238657e51e967191984841db87d012188f2f00bbc7ca11793364a4916ff251"
+      }
+    },
+    "inspections": {
+      "rhythm-slicer": {
+        "rhythm-slicer-v:rhythm-slicer-*-mpc.zip": {
+          "attempts": 0
+        }
+      }
+    },
     "archived": false
   },
   "mattaereal/mpc-quest": {
@@ -11274,10 +12054,10 @@
     "database_id": 1383422545,
     "stars": 246,
     "forks": 156,
-    "pushed_at": "2026-12-18T05:19:36Z",
-    "last_commit_at": "2026-12-18T00:21:39Z",
+    "pushed_at": "2026-12-18T05:52:19Z",
+    "last_commit_at": "2026-12-18T05:52:12Z",
     "contributors": 133,
-    "open_issues": 36,
+    "open_issues": 37,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -11322,8 +12102,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-18T01:52:13Z",
-    "last_commit_at": "2026-12-18T01:52:10Z",
+    "pushed_at": "2026-12-18T06:28:43Z",
+    "last_commit_at": "2026-12-18T06:28:32Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -11432,7 +12212,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 48,
+    "stars": 49,
     "forks": 3,
     "pushed_at": "2026-12-17T22:50:34Z",
     "last_commit_at": "2026-12-17T20:58:24Z",
@@ -11577,8 +12357,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-17T22:33:09Z",
-    "last_commit_at": "2026-12-17T22:33:08Z",
+    "pushed_at": "2026-12-18T07:23:28Z",
+    "last_commit_at": "2026-12-18T07:23:27Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
