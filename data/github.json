@@ -10272,7 +10272,7 @@
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
     "stars": 299,
-    "forks": 77,
+    "forks": 78,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
     "contributors": 2,
@@ -11350,19 +11350,28 @@
     "database_id": 1453175677,
     "stars": 113,
     "forks": 20,
-    "pushed_at": "2026-12-16T23:13:20Z",
-    "last_commit_at": "2026-12-15T12:59:50Z",
+    "pushed_at": "2026-12-18T11:22:56Z",
+    "last_commit_at": "2026-12-18T10:21:45Z",
     "contributors": 7,
-    "open_issues": 22,
+    "open_issues": 15,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.18.1",
-      "published_at": "2026-12-16T23:14:08Z"
+      "tag": "v1.0.0",
+      "published_at": "2026-12-18T11:24:12Z"
     },
     "releases": [
+      {
+        "tag": "v1.0.0",
+        "name": "Melodee 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-18T11:24:12Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v1.0.0",
+        "body": "Melodee 1.0.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release installs plug-ins and Schwung modules on the MPC itself, goes online through a computer, a USB Ethernet adapter or an iPhone, and writes what you play or sing as notes.\n\n## Update\n\n- **From 0.2.x to 0.18.1:** copy `Melodee-MPC-Sample-v1.0.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v1.0.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6. The update needs about 400 MB free on the card.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **Get more plug-ins.** Melodee installs plug-ins from Ellic Studio's signed list: the Melodee synths, MPC Plaits, Neural Amp Modeler and GreasyCratez's effects with their panels.\n  - On the MPC: **Get more**, at the end of the plug-in picker's main list. **B3** installs, updates and loads, **B2** removes.\n  - In the browser: the **Get more** tab of **http://melodee.local**. It holds Schwung's modules too.\n  - It needs a card and the internet, through your computer, a USB Ethernet adapter or an iPhone. Files you added to a plug-in's folder stay when it is updated.\n  - A plug-in that a track uses opens again after its update, with its settings. The track is silent for a moment.\n- **Schwung modules.** Synths, audio effects and MIDI effects made for [Schwung](https://github.com/charlesvestal/schwung) on Ableton Move play in Melodee.\n  - Install, update and remove them on the web page's new **Get more** tab, under **Schwung**. Share your computer's internet with the MPC first: the page shows how on macOS, Windows and Linux. **Install from a file** takes a module's archive without the internet.\n  - Or on the MPC itself: **Get more**, at the end of the plug-in picker's **Schwung** folder, lists the modules for the slot you opened the picker for. **B3** installs one while the song plays, its row showing how far it is, then loads it into that slot. **B2** removes one, once you confirm. Without the internet it lists the catalog it last read and says how to share your computer's internet.\n  - They are in the plug-in picker's **Schwung** folder: synths as instruments, audio effects in effect chains, MIDI effects in the MIDI FX list.\n  - Their own pages and **My Presets** work with the MPC's controls. The project keeps each module's settings.\n  - Modules and everything they save are in `Melodee/Schwung` on the card.\n  - Tools and overtake modules are Move only, and the page says which few others cannot run on the MPC, and why: Structor, StreamRTSP and AirPlay. Radio Garden runs, with the computer's internet.\n  - Webstream searches and plays: installing it installs a Python of its own with it, into its folder on the card (about 26 MB more to download, 41 MB on the card). A Webstream installed before says so on its row: **Install again**.\n  - A module's keys and tokens are typed in its settings on that page (**Details**, **Settings**) and kept on the card; one saved is used from the next time the module is loaded. Webstream's Crate Dig needs a free Discogs token, and its Freesound source a free Freesound key.\n  - A module that listens to the input hears the source chosen on Record (Mic, Rear or USB) at its gain, at 44.1 kHz only. With Resample or a track as the source it hears silence.\n  - A slot whose module is no longer on the card says **NOT INSTALLED**; **WON'T OPEN** is for a module that is there but does not open. Install it again and load the project again.\n  - The plug-in picker opens where you last left it for instruments, effects and MIDI FX, each with its own folder. After a restart it starts at the top.\n  - A module that starts a program of its own, such as Radio Garden, no longer makes the sound drop out.\n  - A Mac can be left without an address on the cable when it stops sharing its internet. When nothing on the cable answers the MPC after sharing stops, Melodee turns the MPC's USB network off for five seconds and on again, once, as unplugging the cable would, within about half a minute and with nothing to press. If melodee.local still does not open, unplug the USB-C cable and plug it back in.\n- **Record to notes.** **SAMPLE RECORD** on a plug-in, keygroup or MIDI track records what you play or sing and writes it as notes into a clip of that track.\n  - **SHIFT** + **B1** (**NOTES**) sets what plays (**Voice**, **Guitar**, **Bass**, **Piano** or **Other**), **Mono** or **Poly**, and what happens to bends.\n  - After a take, **SENSITIVITY**, **PLAY** and **BENDS** change the clip it made.\n  - **BENDS**: **Off**, **Steps** (each semitone a bend holds is its own note) or **Bend** (one note, with the bend in the clip's pitch bend lane).\n  - **SHIFT** + **SAMPLE RECORD** (Audio Recall) does the same with the last phrase you played.\n  - Chords in **Poly** are a draft: expect to correct some notes on Roll.\n  - With **Guitar** and **Piano**, a network trained on that instrument finds the notes, on the MPC itself. It gets more chord notes right and takes about as long as the take. You can go on working meanwhile, and push the encoder to stop it.\n  - **LIVE**: **SHIFT** + **B3** on Record plays the track from a guitar or a bass as you play it, one note at a time. **SEQ RECORD** keeps the notes. It works with **SOUND** on **Guitar** or **Bass**.\n- **USB Ethernet.** A USB Ethernet adapter in a powered hub puts the MPC online, with **USB HOST** On.\n  - Plug-ins and modules download without a computer.\n  - Any device on the network can open **http://melodee.local** with the PIN the MPC shows: **Settings** > **SYSTEM** > **NETWORK**. **B3** (**NEW PIN**) signs every browser out.\n- **An iPhone's internet.** An iPhone in a powered hub puts the MPC online through its Personal Hotspot, with **USB HOST** On. Tap **Trust** on the phone the first time. It uses the phone's mobile data.\n- **Two more loops for kit pads.** **LOOP** now goes through On, Ping-pong, Quantum and Off.\n  - **Ping-pong** plays to the end, back to the loop point and up again ([#167](https://github.com/keremimo/melodee-sample/issues/167)).\n  - **Quantum** holds the tail of the sound at its level, so a bass note, a chord or a cymbal sustains for as long as the pad plays. **END** sets where it is held.\n- **Light pad response.** **Pad response** in Settings' **PADS** has a fifth choice, **Light**, before **Soft**: gentle taps play louder and the faintest is still heard.\n\n## Changed\n\n- **Save Sample keeps the pad's settings.** **SHIFT** + **SAMPLE SELECT** on a kit asks for a name and saves the pad as a new sample, with its tune, warp, envelopes, filter and effects in the file, for use in any project ([#203](https://github.com/keremimo/melodee-sample/issues/203)). The pad does not change. Before, it saved the sample without its settings under its own name.\n- **A project opens in SEQ or SAMPLE**, whichever it was saved in ([#201](https://github.com/keremimo/melodee-sample/issues/201)). A project saved before this opens in SAMPLE.\n- **Roll shows where the cursor is** on its ruler at every zoom, as bar, beat and step ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n- **Type names without T9.** Pad 8 (**T9**) on the Name sheet switches T9 off. Tap a key again to go through its letters, as on a phone; letters typed this way are never changed to a word.\n- **The PRINT sheet on a plug-in or keygroup track is on Record's B3.** Before, **SAMPLE RECORD** opened it at once.\n- **File sharing is off until you turn it on**, in **SETTINGS** > **SYSTEM** > **FILE SHARING** (firmware 1.3.0.12). While it is on, anyone on the connected computer can change every file on the card. It is off after this update too, even if you used it before.\n\n## Fixed\n\n- The web page refuses a change sent by another website open in the computer's browser, by the page it names (`Origin`). It already needed a header that only Melodee's page sends.\n- **USB HOST** on firmware 1.3: the MPC no longer restarts by itself while USB HOST is On ([#170](https://github.com/keremimo/melodee-sample/issues/170)).\n- A save the card refuses (card full, locked or taken out) no longer loses your changes. The project stays open and **UNSAVED**, a notice says why (**Unsaved · card full**), and the background save tries again. **NEW**, **LOAD**, **REVERT** and the Exit screen wait until the project is saved, or until a **SAVE** still on its way has ended, even with Autosave off; if the card refuses, they ask, so you can leave without saving or stay. A project with no changes stays saved as it was.\n- **POWER OFF** and **MPC APP** on the Exit screen work over an empty track's track types and its plug-in list. Before, only **STAY** answered there.\n- A track that is the input's source, with **MONITOR** on, can be muted. Before, it kept playing through the input with **Mute** on **Audio**, and with another track soloed. A take still records it while it is muted ([#199](https://github.com/keremimo/melodee-sample/issues/199)).\n- **FOLLOW** set to Next, Previous or Any no longer skips an empty clip that has a follow action of its own: the clip stays silent for as long as its **AFTER** says. Putting the follow action on all tracks includes the empty clips that the scene keeps ([#190](https://github.com/keremimo/melodee-sample/issues/190)).\n- The pad of the scene that plays blinks when you launch it again, until it restarts ([#195](https://github.com/keremimo/melodee-sample/issues/195)).\n- Roll's header shows how many notes are selected, and **SELECT**, **COPY** and **LOOP** ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n- Roll's rows have a line between them, and the groups of four pads on a kit can be told apart, in every palette ([#198](https://github.com/keremimo/melodee-sample/issues/198)).\n\nVersion 0.18.1's changes: [Melodee 0.18.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.18.1).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.18.1",
         "name": "Melodee 0.18.1",
@@ -11379,15 +11388,6 @@
         "published_at": "2026-12-15T14:55:58Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.18.0",
         "body": "Melodee 0.18.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release adds MOVE CLIP in Song, starred and recent projects, a question before SAVE AS replaces a project, stronger pad colours and dB marks in the mixer.\n\n## Update\n\n- **From 0.2.x to 0.17.1:** copy `Melodee-MPC-Sample-v0.18.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.18.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **MOVE CLIP in Song.** Hold the encoder on a clip for the Menu, then choose **MOVE CLIP**. The encoder picks the bar and **B3** (**PLACE**) puts the clip there, on free bars of its own track ([#121](https://github.com/keremimo/melodee-sample/issues/121)).\n- **STARRED and RECENT in the project list.** **SHIFT** + **B3** (**STAR**) stars a project, and **RECENT** has the last 16 you opened or saved. They lead `Melodee/Projects` and the card's top folder. **ERASE** in them takes a project off the list and keeps its file ([#182](https://github.com/keremimo/melodee-sample/issues/182)).\n- **Pad colours: Normal or Vivid.** In Settings, under **PADS**. **Vivid** takes the white out of the pads' colours, so they are stronger and easier to tell apart. Grey, and the colours an MPC kit brings, stay as they are ([#145](https://github.com/keremimo/melodee-sample/issues/145)).\n- **6 dB marks in the mixer.** Every meter has a mark each 6 dB, and a track's and a submix's fader has one at 0 dB ([#112](https://github.com/keremimo/melodee-sample/issues/112)).\n\n## Changed\n\n- **SAVE AS asks when a project already has the name.** **B3** (**REPLACE**) saves over it, **B2** (**KEEP BOTH**) puts a number after the name as before, and **B1** (**CANCEL**) goes back to the name ([#183](https://github.com/keremimo/melodee-sample/issues/183)).\n- **LOAD KIT opens on an empty kit too.** It opens on **WHOLE KIT**: push again to load all banks, or pick the banks you want. An MPC kit with one filled bank still loads at once ([#181](https://github.com/keremimo/melodee-sample/issues/181)).\n- **A project opens on the track it was saved on.** Before, it always opened on track 1 ([#187](https://github.com/keremimo/melodee-sample/issues/187)).\n\n## Fixed\n\n- **The scene's highlight follows a follow action when another track is empty.** Before, it stayed on the scene before ([#186](https://github.com/keremimo/melodee-sample/issues/186)).\n\nVersion 0.17.1's changes: [Melodee 0.17.1](https://github.com/keremimo/melodee-sample/releases/tag/v0.17.1).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.17.1",
-        "name": "Melodee 0.17.1",
-        "prerelease": false,
-        "published_at": "2026-12-14T21:35:57Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v0.17.1",
-        "body": "Melodee 0.17.1 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release brings MIDI FX to kits, and fixes frozen tracks, renamed projects and plug-ins in a Song loop.\n\n## Update\n\n- **From 0.2.x to 0.17.0:** copy `Melodee-MPC-Sample-v0.17.1.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v0.17.1?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install): turn on **Developer Mode**, unzip, and copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Moving from 1.3.0.12 to 1.4, copy the zip's `autorun.sh` to the top level of the card too.\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update. Projects from earlier versions open as they were.\n\n## Added\n\n- **MIDI FX on kits.** A kit's Stage has a **MIDI FX** page, the last one on **B2**. Its chain is the whole kit's, with **STRUM**, **ECHO**, **RANDOM** and MIDI FX plug-ins.\n  - Pads A01 to F12 go through the chain, and a plug-in can play them with notes 36 to 127. Pads F13 to H16 play past it.\n  - **STRUM**, **ECHO** and **RANDOM** keep a hit's pitch, filter, slice and step sound. On a kit **ECHO** has no **PITCH**, **RANDOM** has no **OCTAVE** and **RANGE**, and there is no **SCALE**.\n  - A song's stems also have the pads that only a plug-in plays. They can take longer to write.\n  - Melodee 0.17.0 and earlier opens such a project without the kit's MIDI FX, and saving it there removes them.\n- **An example MIDI FX for kits.** Plug-in makers: [MIDI FX](https://github.com/keremimo/sample-plugin-sdk/blob/main/docs/midi-fx.md) in the Sample Plugin SDK has a third example, Drum Euclid, a drum sequencer with three lanes.\n\n## Changed\n\n- **A track that becomes a kit loses its MIDI FX.** Before, they stayed in the project and did nothing.\n\n## Fixed\n\n- **Renaming the open project to a name another project has no longer overwrites that project.** The rename was refused, but the next save, also an automatic one, went into the other project's file. Now the open project keeps its name and its file. A save right after a rename or a move, and two projects saved under one name in quick succession, also keep to their own files.\n- **A frozen track keeps its prints when the project's samples move.** A save copies the samples into the project's folder, and the next load then made every print again. A deep-frozen track with a missing plug-in went silent. This works for prints made from now on.\n- **A print made right after a project opens waits for its samples.** Before, it could be made without those still loading.\n- **A renamed project keeps its own loops and samples.** A rename while the Looper's loops were still being written left some of them under the old name. And a renamed or duplicated project not saved since could open with the samples of another project that has the old name.\n- **A deep-frozen track plays a MIDI FX plug-in's own notes in clips without notes too.** Before, those clips were silent. A project from 0.17.0 gets the missing prints after you open it.\n- **Changing any clip of a deep-frozen track asks Unfreeze track N? first.** Before, notes you added to a clip without a print stayed silent until you froze the track again, and nothing said so.\n- **A track copied onto a deep-frozen one plays all its clips.** Before, the clips the frozen track had no print of stayed silent. Undo brings back the track and its prints. A track that cannot be frozen, such as a MIDI track, plays live there.\n- **PLAY with SEQ RECORD armed asks Unfreeze track N? on a frozen track.** Before, when you armed **SEQ RECORD** on another track first, it looked like it recorded but kept no notes. Now the clips play, and nothing is recorded until you unfreeze the track.\n- **A sequencer plug-in can keep its beat 1 in a Song loop.** Plug-ins now get the loop's start and end (CLAP, VST2 and VST3). Before, they numbered the step on the loop's end as the one after it, so Drum Euclid lost beat 1 from the second pass when **STEPS** did not fit the loop. The plug-in must read the loop for this: build Drum Euclid again from the SDK.\n- **SHIFT** + **K1**–**K3** now turn a MIDI FX plug-in's second values, on its strip and its full page. Before, they turned nothing there. A plug-in with no second values keeps its knobs, as on an instrument track.\n- **A project's samples folder no longer fills up with earlier trims.** Each save also copied the files that only **UNDO** could bring back, so every trim of a sample stayed in `<name> Samples`. Now a save copies only what the project plays ([#185](https://github.com/keremimo/melodee-sample/issues/185)).\n- **MPC projects keep each sequence's time signature with a global tempo too.** Before, every clip took the first sequence's. When the sequences differ, **BPM per clip** is now on, with every clip at the global tempo ([#159](https://github.com/keremimo/melodee-sample/issues/159)).\n\nVersion 0.17.0's changes: [Melodee 0.17.0](https://github.com/keremimo/melodee-sample/releases/tag/v0.17.0).\n",
         "truncated": false
       }
     ],
@@ -11578,8 +11578,8 @@
     "database_id": 1451223895,
     "stars": 6,
     "forks": 2,
-    "pushed_at": "2026-12-13T16:23:51Z",
-    "last_commit_at": "2026-12-13T13:18:46Z",
+    "pushed_at": "2026-12-18T11:22:50Z",
+    "last_commit_at": "2026-12-17T15:56:43Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -11707,6 +11707,45 @@
         "published_at": "2026-11-22T13:03:46Z",
         "html_url": "https://github.com/larsoholm/LoopPad/releases/tag/v0.6.1-alpha",
         "body": "First public alpha binary release of LoopPad for the Akai MPC Sample.\r\n\r\n### Highlights\r\n\r\n- Detailed 4-loop and compact 8-loop modes\r\n- Independent 1–8 bar loop lengths\r\n- BAR / BEAT / OFF quantization\r\n- NEXT / 1BAR / NOW count-in\r\n- Phase-locked loop playback\r\n- Per-loop levels with fader pickup\r\n- Waveforms and moving playheads\r\n- Hardware VU meters and RGB pad feedback\r\n- Embedded LoopPad splash screen\r\n- Tested with eight simultaneous loops at XRUN 0\r\n\r\n## Installation\r\n\r\nRequires **MPC Boot Thingy**.\r\n\r\n1. Connect the MPC Sample to your computer via USB.\r\n2. Open `http://192.168.155.1:8080`.\r\n3. Choose **Install App** and select the downloaded LoopPad binary.\r\n4. Leave **Args** blank.\r\n5. Keep **Stock as the default application**.\r\n6. Launch LoopPad using **Boot now**.\r\n\r\n> **Important**\r\n>\r\n> LoopPad currently has no standalone Exit / Power-Off function.\r\n>\r\n> **Do not set LoopPad as the default boot application. Keep Stock as Default.**\r\n>\r\n> Use MPC Boot Thingy for the supported reboot/recovery workflow.",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "lukpe/knobfx-cli": {
+    "full_name": "lukpe/knobfx-cli",
+    "database_id": 1501893068,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-18T11:08:35Z",
+    "last_commit_at": "2026-12-18T11:02:06Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Browse, download and update Knob FX for the Akai MPC Sample from your terminal",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.3",
+      "published_at": "2026-12-18T11:08:35Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.3",
+        "name": "v0.2.3",
+        "prerelease": false,
+        "published_at": "2026-12-18T11:08:35Z",
+        "html_url": "https://github.com/lukpe/knobfx-cli/releases/tag/v0.2.3",
+        "body": "**Full Changelog**: https://github.com/lukpe/knobfx-cli/compare/v0.2.2...v0.2.3",
+        "truncated": false
+      },
+      {
+        "tag": "v0.2.2",
+        "name": "v0.2.2",
+        "prerelease": false,
+        "published_at": "2026-12-18T10:56:47Z",
+        "html_url": "https://github.com/lukpe/knobfx-cli/releases/tag/v0.2.2",
+        "body": "**Full Changelog**: https://github.com/lukpe/knobfx/commits/v0.2.2",
         "truncated": false
       }
     ],
@@ -12114,7 +12153,7 @@
     "pushed_at": "2026-12-18T05:52:19Z",
     "last_commit_at": "2026-12-18T05:52:12Z",
     "contributors": 133,
-    "open_issues": 37,
+    "open_issues": 34,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -12159,8 +12198,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-18T06:28:43Z",
-    "last_commit_at": "2026-12-18T06:28:32Z",
+    "pushed_at": "2026-12-18T10:54:48Z",
+    "last_commit_at": "2026-12-18T10:54:45Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -12269,7 +12308,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 49,
+    "stars": 50,
     "forks": 3,
     "pushed_at": "2026-12-17T22:50:34Z",
     "last_commit_at": "2026-12-17T20:58:24Z",
