@@ -1,0 +1,12 @@
+name: knobfx-cli
+description: >-
+  A terminal dashboard for Mac and Linux that downloads, updates and removes Knob FX on your MPC
+  Sample SD card. Browse the Sample Mods catalog, sort it and check the card for updates.
+repo: lukpe/knobfx-cli
+author: lukpe
+tags: [package-manager, companion]
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+price: free
+source: open
