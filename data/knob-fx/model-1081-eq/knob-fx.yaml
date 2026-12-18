@@ -1,0 +1,17 @@
+name: Model 1081 EQ
+description: >-
+  A four-band British console EQ with high-pass and low-pass filters. Runs as a Knob FX on the
+  MPC Sample, with HF, HM and LF on the knobs and LM, HM Frq and HP on Shift.
+repo: cristobaldion/model-1081-eq-mpc
+author: Chris (Cristobal) Dion
+tags: [knob-fx, effect, eq, filter]
+install: sd-card
+firmware: 1.4.0+ # README: "MPC Sample as Knob FX (firmware 1.4.0 or later"
+runs_on: [device]
+audience: [musician]
+status: experimental # README states compatibility; no MPC Sample hardware test documented there or in the latest release.
+price: free
+source: closed # README: "the plugin is freeware and its source code is not public."
+note: >-
+  Free for personal and commercial music. Share only the original, complete ZIP with its licence.
+  No sale or paid bundles without written permission. Do not modify, decompile or repackage.

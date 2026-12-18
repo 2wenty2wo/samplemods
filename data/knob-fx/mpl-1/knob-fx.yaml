@@ -1,0 +1,17 @@
+name: MPL-1
+description: >-
+  A look-ahead limiter with two-stage release and true-peak limiting. Runs as a Knob FX on the
+  MPC Sample, with Thresh, Attack and Release on the knobs and Gain, Hold and Link on Shift.
+repo: cristobaldion/mpl-1-mpc
+author: Chris (Cristobal) Dion
+tags: [knob-fx, effect, limiter, dynamics]
+install: sd-card
+firmware: 1.4.0+ # README: "MPC Sample as Knob FX (firmware 1.4.0 or later"
+runs_on: [device]
+audience: [musician]
+status: experimental # README states compatibility; no MPC Sample hardware test documented there or in the latest release.
+price: free
+source: closed # README: "the plugin is freeware and its source code is not public."
+note: >-
+  Free for personal and commercial music. Share only the original, complete ZIP with its licence.
+  No sale or paid bundles without written permission. Do not modify, decompile or repackage.
