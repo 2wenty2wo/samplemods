@@ -1,0 +1,14 @@
+name: MPC Sample Project Converter
+description: >-
+  Split MPC Sample pads into separate tracks for larger MPCs. Turn chops into playable programs and 16 Levels tuning melodies into keygroups.
+author: padbangers
+website: https://www.padbangers.com/mpc-sample-project-converter.html
+repo: padbangers/mpc-sample-converter-site
+status: beta # Maker labels the desktop builds Beta.
+price_note: Free for personal use
+tags: [projects, converter, chops, export]
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+price: free
+source: closed

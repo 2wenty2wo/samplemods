@@ -1,0 +1,16 @@
+name: Kit Maker
+description: >-
+  Turn sample packs, Maschine Expansions and MPC Expansions into MPC Sample drum kits with a consistent pad layout.
+author: Grayson Kilmer
+website: https://www.kit-maker.com/mpc-sample-drum-kits/
+version: "3.0.3 build 20" # https://www.kit-maker.com/releases/
+released: "2026-12-07"
+watch_pages:
+  - https://www.kit-maker.com/releases/
+price_note: "$39 one-time; free trial available"
+tags: [kits, samples, converter, drums]
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+price: paid
+source: closed

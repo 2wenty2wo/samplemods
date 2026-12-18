@@ -1,0 +1,15 @@
+name: MPC Sample Router
+description: >-
+  Route MPC Sample audio over USB-C to the speakers or audio interface connected to your Mac.
+author: H1TMAKERS
+website: https://h1tmakers.com/mpc-sample-router/
+version: "2.5"
+watch_pages:
+  - https://h1tmakers.com/mpc-sample-router/#download
+price_note: "$30 one-time"
+tags: [audio, usb, midi, stems]
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+price: paid
+source: closed

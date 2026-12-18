@@ -218,8 +218,13 @@
 				<p>Choose a section in the menu above to see its starter file.</p>
 			{/if}
 			<p>
-				Only share screenshots you have permission to publish. Save 320×240 MPC Sample captures
-				as WebP files in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code>.
+				Only share images you have permission to publish. Show a publicly released build.
+				For the MPC Sample screen, use a real 320×240 capture. For desktop apps and browser projects,
+				including interactive guides, use a screenshot or the maker’s official artwork at its native resolution.
+				Don’t use mockups or cropped video frames.
+			</p>
+			<p>
+				Save images as WebP files in <code>data/&lt;section&gt;/&lt;id&gt;/screenshots/</code>.
 				Number them in display order and credit each one in <code>data/media-sources.json</code>.
 				Aim for 500&nbsp;KB or less per image. See the optional fields and image guidelines in
 				<a

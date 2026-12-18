@@ -1,0 +1,11 @@
+name: mpsee
+description: >-
+  Build MPC Sample kits in your browser. Drop WAV files onto pads, set velocity layers or round robin, and export an XPJ project with its samples.
+author: boorch
+website: https://boorch.github.io/mpsee/
+tags: [kits, samples, velocity, round-robin]
+install: none
+runs_on: [browser]
+audience: [musician]
+price: free
+source: closed
