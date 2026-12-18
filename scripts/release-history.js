@@ -28,6 +28,13 @@ export function mergeReleaseSnapshot(releases, snapshot) {
 	}
 }
 
+// Explicit channels keep their own prefix semantics. Unscoped siblings get only unclaimed tags.
+export function releaseMatcher(entry, records) {
+	if (entry.release_prefix) return tag => String(tag ?? '').startsWith(entry.release_prefix);
+	const prefixes = records.filter(r => r.release_prefix && r.repo && entry.repo && canonicalRepo(r.repo) === canonicalRepo(entry.repo));
+	return tag => !prefixes.some(r => String(tag ?? '').startsWith(r.release_prefix));
+}
+
 /** Small per-entry records; release bodies stay in the existing recent-release cache. */
 export function buildEntryReleaseHistories(entries, history, entryDetails = {}) {
 	const byRepo = new Map();
@@ -37,10 +44,11 @@ export function buildEntryReleaseHistories(entries, history, entryDetails = {}) 
 		byRepo.get(repo).push(release);
 	}
 	return Object.fromEntries(entries.map((entry) => {
+		const matches = releaseMatcher(entry, entries);
 		const recorded = new Map();
 		const historic = entry.repo ? byRepo.get(canonicalRepo(entry.repo)) ?? [] : [];
 		for (const release of [...historic, ...(entryDetails[entry.id]?.releases ?? [])]) {
-			if (!release.tag || (entry.release_prefix && !String(release.tag).startsWith(entry.release_prefix))) continue;
+			if (!release.tag || !matches(release.tag)) continue;
 			const previous = recorded.get(release.tag);
 			const name = release.name || previous?.name || null;
 			const published = release.published_at || previous?.published_at || null;

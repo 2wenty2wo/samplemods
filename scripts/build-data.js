@@ -18,7 +18,7 @@ import {
 	normalizeYoutubeWatch,
 	youtubeWatchKey
 } from './youtube.js';
-import { collectReleaseHistory, buildEntryReleaseHistories } from './release-history.js';
+import { collectReleaseHistory, buildEntryReleaseHistories, releaseMatcher } from './release-history.js';
 import { buildMakers, readMakerProfiles } from './makers.js';
 import { readmeForEntry } from './readme-cache.js';
 import { buildSceneStats, collectCatalogGrowth } from './scene-stats.js';
@@ -196,6 +196,7 @@ export async function buildScreenshotThumbs(media, dir, id, targetMediaDir, { wa
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const entries = readEntries();
+const records = entries.map(entry => entry.record);
 const entryIds = new Set(entries.map(({ id }) => id));
 for (const entry of entries) {
 	const error = pluginFirmwareError(entry);
@@ -288,9 +289,8 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		if (bValid) return 1;
 		return 0;
 	});
-	const matchingReleases = raw.release_prefix
-		? ghReleases.filter((release) => String(release.tag ?? '').startsWith(raw.release_prefix))
-		: ghReleases;
+	const matches = releaseMatcher(raw, records);
+	const matchingReleases = ghReleases.filter(release => matches(release.tag));
 	const shownReleases = matchingReleases.slice(0, 3);
 	const newestMatching = matchingReleases[0] ?? null;
 	// Manual titles win duplicates; all videos share one newest-first order from cached dates.
@@ -395,7 +395,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 				const fallback = newestMatching
 					? { tag: newestMatching.tag, published_at: newestMatching.published_at, name: newestMatching.name }
 					: null;
-				return withLabel(gh.latest_release ?? fallback);
+				return withLabel(gh.latest_release && matches(gh.latest_release.tag) ? gh.latest_release : fallback);
 			}
 			if (newestWatch) {
 				return withLabel({

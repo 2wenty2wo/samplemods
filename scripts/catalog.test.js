@@ -700,6 +700,7 @@ try {
 	write('tools/kit/tool.yaml', 'name: Kit\ndescription: Full kit\nrepo: owner/kit\nauthor: owner\nrelease_prefix: v\n');
 	write('tools/boot/tool.yaml', 'name: Boot\ndescription: Boot menu\nrepo: owner/kit\nauthor: owner\nrelease_prefix: boot-\n');
 	write('tools/boot/about.md', '# Boot about');
+	write('guides/manual/guide.yaml', 'name: Manual\ndescription: Kit guide\nrepo: owner/kit\nauthor: owner\n');
 	write('github.json', JSON.stringify({
 		'owner/player': {
 			default_branch: 'develop', readme_path: 'docs/README.md', contributors: 4, open_issues: 2,
@@ -722,6 +723,7 @@ try {
 	result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);
 	output = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/data.json'), 'utf8'));
+	assert.equal(output.find((entry) => entry.id === 'manual').latest_release, null, 'a sibling owns the latest tag');
 	const kit = output.find((entry) => entry.id === 'kit');
 	const boot = output.find((entry) => entry.id === 'boot');
 	assert.deepEqual(kit.latest_release, { tag: 'v2.0.0', published_at: '2026-02-01', label: 'v2.0.0' });
@@ -744,7 +746,8 @@ try {
 				{ tag: 'v1.0.0', published_at: '2026-01-01', html_url: 'https://example/v1', body: 'kit old' },
 				{ tag: 'v0.9.0', published_at: '2025-12-01', html_url: 'https://example/v0.9', body: 'kit older' },
 				{ tag: 'boot-1.1', published_at: '2026-03-01', html_url: 'https://example/boot-1.1', body: 'boot new' },
-				{ tag: 'v2.0.0', published_at: '2026-02-01', html_url: 'https://example/v2', body: 'kit new' }
+				{ tag: 'v2.0.0', published_at: '2026-02-01', html_url: 'https://example/v2', body: 'kit new' },
+				{ tag: 'docs-1', published_at: '2025-10-01', body: 'guide' }
 			]
 		},
 		'owner/pre-only': {
@@ -777,6 +780,9 @@ try {
 	);
 
 	const splitDetails = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'), 'utf8'));
+	assert.equal(output.find((entry) => entry.id === 'manual').latest_release.tag, 'docs-1');
+	assert.deepEqual(splitDetails.manual.releases.map(r => r.tag), ['docs-1']);
+	assert.deepEqual(splitDetails.manual.release_history.map(r => r.tag), ['docs-1']);
 	assert.deepEqual(splitDetails.kit.releases.map((release) => release.tag), ['v2.0.0', 'v1.0.0', 'v0.9.0']);
 	assert.deepEqual(splitDetails.boot.releases.map((release) => release.tag), ['boot-1.1', 'boot-1.0']);
 	assert.match(splitDetails.boot.readme_html, /Boot about/);

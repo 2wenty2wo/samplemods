@@ -1,0 +1,24 @@
+name: Rhythm Slicer
+description: >-
+  Chops live audio into rhythmic pulses with stereo panning, a resonant filter, echo and reverb.
+  Runs as a Knob FX on the MPC Sample, with Speed, Cutoff and Space on the knobs and Pan Mode,
+  Reso and Shape on Shift.
+repo: mattaereal/awesome-mpc-sample
+readme_path: plugins/Rhythm Slicer/README.md
+release_prefix: rhythm-slicer-v
+author: mattaereal
+status: experimental # The release targets the Sample but reports no hardware test. https://github.com/mattaereal/awesome-mpc-sample/releases/tag/rhythm-slicer-v2.0.0
+tags: [knob-fx, effect, gate, filter, delay, reverb]
+install: sd-card
+firmware: 1.4.0+ # Maker targets “MPC Sample 1.4.0.8”; stock Knob FX minimum: https://github.com/inmusic-software/mpc-plugin-builder-sdk/blob/main/docs/knob-fx.md
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT in plugin.json.
+downloads:
+  - label: Rhythm Slicer
+    release_prefix: rhythm-slicer-v
+    asset_pattern: rhythm-slicer-*-mpc.zip
+note: >-
+  For v2.0.0, follow the release page for Sample installation and controls. The ZIP’s INSTALL.txt
+  covers MPC OS 3, and its README lists an older knob layout.
