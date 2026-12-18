@@ -8906,7 +8906,26 @@
     "inspections": {
       "sonteq": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:c33adb84fbc8355b6a98d3d3d7262f0dd8c1c73f9380ce3b0c264be48016fbd6",
+          "controls": {
+            "name": "SONTEQ",
+            "version": "1.0.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Low",
+              "Mid",
+              "High"
+            ],
+            "shiftKnobs": [
+              "Low bell",
+              "Mid Hz",
+              "Hi bell"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -8943,7 +8962,26 @@
     "inspections": {
       "space-time-continuum": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:6230aa4a1fc12150dd1d9f87cb711ab91743f27118292f843bef8271cc690d95",
+          "controls": {
+            "name": "Space-Time Continuum",
+            "version": "1.2.3",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Decay",
+              "Mix",
+              "Size"
+            ],
+            "shiftKnobs": [
+              "PreDly",
+              "Damping",
+              "Algo"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -11807,7 +11845,26 @@
     "inspections": {
       "rhythm-slicer": {
         "rhythm-slicer-v:rhythm-slicer-*-mpc.zip": {
-          "attempts": 0
+          "fingerprint": "sha256:f0238657e51e967191984841db87d012188f2f00bbc7ca11793364a4916ff251",
+          "controls": {
+            "name": "Rhythm Slicer",
+            "version": "2.0.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Speed",
+              "Cutoff",
+              "Space"
+            ],
+            "shiftKnobs": [
+              "Pan Mode",
+              "Reso",
+              "Shape"
+            ],
+            "changes": []
+          }
         }
       }
     },
