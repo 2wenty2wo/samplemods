@@ -1,0 +1,30 @@
+name: DSB
+description: >-
+  A standalone workstation for the MPC Sample. Chop loops across pad banks, record instrument
+  parts, arrange them alongside audio tracks and split samples into stems.
+# The maker credits Henry Skillz and links the same HS Boot repository at https://hsdsb.app/.
+author: Holla-Back-Entertainment
+author_url: https://www.henryskillz.com
+website: https://hsdsb.app/
+version: 1.0 Public Beta
+watch_pages:
+  - https://hsdsb.app/install#download
+status: beta
+# https://hsdsb.app/compatibility lists both lines. README-TESTERS.txt in the public ZIP
+# records hardware on 1.3 and emulator testing on 1.4. Neither specifies exact patch builds.
+firmware: 1.3, 1.4
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: closed
+tags:
+  - groovebox
+  - sampler
+  - sequencer
+  - stems
+note: >-
+  Back up your card first. When updating manually, merge the contents of HS-OS rather than replacing the folder. Replacing it can erase saved sounds and chains.
+downloads:
+  - label: Download DSB
+    url: https://hsdsb.app/install#download
