@@ -1,8 +1,7 @@
 name: ArpeggiGator
 description: >-
-  A universal dual-firmware performance mod for the AKAI MPC Sample (1.3.0.12 and 1.4.0.8) that
-  adds nine musical engines (ARPEGGIATOR, MELODY, MUTATOR, ACCORDATOR, ORBITATOR, AUTOKRATOR,
-  ROTATOR, T-REX, BOMBARDINO) inside 16 Levels while keeping the stock workflow.
+  Adds nine performance modes to 16 Levels. Play arpeggios, trigger melodic phrases from one pad
+  or generate chords while using the stock MPC Sample sequencer.
 repo: OSCILLUNE/ArpeggiGator
 website: https://oscillune.github.io/ArpeggiGator/
 author: OSCILLUNE

@@ -1,8 +1,8 @@
 name: FM-STEP
 description: >-
-  A synth and sampler groovebox for the MPC Sample: 8 synth tracks on eight instruments (FM, wavetable,
-  granular and more), 8 sample tracks of 16 pads, 128 patterns of up to 64 steps, a piano roll, song mode
-  and fader effects. Runs from the SD card; the release card boots with HS Boot by Henry Skillz.
+  A groovebox with eight synth tracks and eight sample tracks, each sample track offering eight banks
+  of 16 pads. Edit notes in the piano roll, arrange patterns into songs or export your sample
+  tracks as a stock MPC Sample project (XPJ and WAV files).
 repo: DarrenAlexanderCole/fm-step
 author: DarrenAlexanderCole
 website: https://darrenalexandercole.github.io/fm-step/press/
