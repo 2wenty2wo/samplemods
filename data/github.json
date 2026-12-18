@@ -2044,6 +2044,32 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "hybridz": {
+        "latest": {
+          "fingerprint": "sha256:7221e7f7fe3134ed066764df11d330f975c69f72ffacb65ab9ac78c3facc40fd",
+          "controls": {
+            "name": "Hybridz",
+            "version": "0.1.2",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Freq",
+              "Wave",
+              "Dry"
+            ],
+            "shiftKnobs": [
+              "Octave",
+              "Reso",
+              "Reverb"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Junkz": {
@@ -3251,6 +3277,32 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "quadbank": {
+        "latest": {
+          "fingerprint": "sha256:6dc986abba3dcea9052026fd53adf1694e94e8ec7c9358b1cbdc53218ba0adae",
+          "controls": {
+            "name": "QuadBank",
+            "version": "0.1.4",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Sweep",
+              "Reso",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Spread",
+              "Drive",
+              "Routing"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/QuadDreamz": {
@@ -5846,7 +5898,7 @@
     "pushed_at": "2026-12-17T21:41:57Z",
     "last_commit_at": "2026-12-17T21:41:55Z",
     "contributors": 3,
-    "open_issues": 35,
+    "open_issues": 34,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -5968,7 +6020,7 @@
         "MeowMangler-Shred-v*-MPC-Sample-JPG-Guides.zip": {
           "fingerprint": "2a93cd8d1c11acb9fe7fe1219d10d9b28591f9e6",
           "controls": null,
-          "inspectorVersion": 2
+          "inspectorVersion": 3
         },
         "dark-lord-*-mpc.zip": {
           "fingerprint": "64d8bc2be6678a086130fe1df487b286a8ebb907",
@@ -6120,6 +6172,492 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
+    "archived": false
+  },
+  "PotentialBreakfast/mpc-vst-potentialbleed": {
+    "full_name": "PotentialBreakfast/mpc-vst-potentialbleed",
+    "database_id": 1457233898,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-16T01:26:45Z",
+    "last_commit_at": "2026-12-16T01:26:44Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "PotentialBleed: ghost-note bleed and residue around every hit, for MPC",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.4.0",
+      "published_at": "2026-12-15T19:51:55Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.4.0",
+        "name": "PotentialBleed 1.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T19:51:55Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialbleed/releases/tag/v1.4.0",
+        "body": "**PotentialBleed 1.4.0**\n\n- Bigger buttons, easier to tap: every button, preset and switch on the screen is now at least 48 pixels each way (the size Akai recommends), and a switch now flips wherever you touch its box, its name included.\n- Control names under knobs and switches are bigger (22 px) and easier to read from arm's length.\n- Built and checked with Akai's MPC Plugin SDK 1.2.\n- The sound, the Q-Links, your USER slots and saved projects are unchanged.\n- MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on). Knobs: Bleed, Source, Decay. With SHIFT: Tone, Chance, Output.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.3.0",
+        "name": "PotentialBleed 1.3.0",
+        "prerelease": false,
+        "published_at": "2026-11-19T00:05:57Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialbleed/releases/tag/v1.3.0",
+        "body": "**PotentialBleed 1.3.0**\n\n- New **Hi-Fi** look (the fifth on the LOOK selector, from PotentialBox): walnut cheeks, a brushed charcoal faceplate, raised panels, domed knobs lit in the plugin's colour, moulded cream keys and green glass displays.\n- The LOOK selector now has five looks: Print Plate, Night Rack, Colour Block, Vintage and Hi-Fi.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.2.0",
+        "name": "PotentialBleed 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-11-15T03:17:14Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialbleed/releases/tag/v1.2.0",
+        "body": "**PotentialBleed 1.2.0**\n\n- **A fourth look: Vintage.** A late-80s drum machine: warm grey panel, cream keys with a hard shadow, an amber display, and PotentialBleed's own colour for what's selected. It is Potential1200's look, now in the whole PotentialSuite. Pick it with the LOOK keys on the SETTINGS (or SETUP) page; Print Plate stays the default.\n",
+        "truncated": false
+      }
+    ],
+    "packages": {
+      "v:PotentialBleed-*-akai-vst2.zip": {
+        "version": "1.4.0",
+        "url": "https://github.com/PotentialBreakfast/mpc-vst-potentialbleed/releases/download/v1.4.0/PotentialBleed-1.4.0-akai-vst2.zip",
+        "fingerprint": "sha256:d0954999c51e365568382a27b39fa57729db5bed9c4a474628b7fecaf67f4a13"
+      }
+    },
+    "inspections": {
+      "potentialbleed": {
+        "v:PotentialBleed-*-akai-vst2.zip": {
+          "fingerprint": "sha256:d0954999c51e365568382a27b39fa57729db5bed9c4a474628b7fecaf67f4a13",
+          "controls": {
+            "name": "PotentialBleed",
+            "version": "1.4.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Bleed",
+              "Source",
+              "Decay"
+            ],
+            "shiftKnobs": [
+              "Tone",
+              "Chance",
+              "Output"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "PotentialBreakfast/mpc-vst-potentialgrit": {
+    "full_name": "PotentialBreakfast/mpc-vst-potentialgrit",
+    "database_id": 1457233852,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-16T01:26:48Z",
+    "last_commit_at": "2026-12-16T01:26:47Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "PotentialGrit: seven lo-fi effects in one box for MPC",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.4.0",
+      "published_at": "2026-12-15T19:53:01Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.4.0",
+        "name": "PotentialGrit 1.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T19:53:01Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialgrit/releases/tag/v1.4.0",
+        "body": "**PotentialGrit 1.4.0**\n\n- Bigger buttons, easier to tap: every button, preset and switch on the screen is now at least 48 pixels each way (the size Akai recommends), and a switch now flips wherever you touch its box, its name included.\n- Control names under knobs and switches are bigger (22 px) and easier to read from arm's length.\n- Built and checked with Akai's MPC Plugin SDK 1.2.\n- The sound, the Q-Links, your USER slots and saved projects are unchanged.\n- MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on). Knobs: Effect, Mix, Output. With SHIFT: Cutoff (FILTER), Bits (CRUSH), Dust (DUST noise).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.3.0",
+        "name": "PotentialGrit 1.3.0",
+        "prerelease": false,
+        "published_at": "2026-11-19T00:08:21Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialgrit/releases/tag/v1.3.0",
+        "body": "**PotentialGrit 1.3.0**\n\n- New **Hi-Fi** look (the fifth on the LOOK selector, from PotentialBox): walnut cheeks, a brushed charcoal faceplate, raised panels, domed knobs lit in the plugin's colour, moulded cream keys and green glass displays.\n- The LOOK selector now has five looks: Print Plate, Night Rack, Colour Block, Vintage and Hi-Fi.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.2.0",
+        "name": "PotentialGrit 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-11-15T03:17:37Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialgrit/releases/tag/v1.2.0",
+        "body": "**PotentialGrit 1.2.0**\n\n- **A fourth look: Vintage.** A late-80s drum machine: warm grey panel, cream keys with a hard shadow, an amber display, and PotentialGrit's own colour for what's selected. It is Potential1200's look, now in the whole PotentialSuite. Pick it with the LOOK keys on the SETTINGS (or SETUP) page; Print Plate stays the default.\n",
+        "truncated": false
+      }
+    ],
+    "packages": {
+      "v:PotentialGrit-*-akai-vst2.zip": {
+        "version": "1.4.0",
+        "url": "https://github.com/PotentialBreakfast/mpc-vst-potentialgrit/releases/download/v1.4.0/PotentialGrit-1.4.0-akai-vst2.zip",
+        "fingerprint": "sha256:77169e1fca71b7702db8cf184c24c84a6e7afa7e73fd711c387b3f74ad0e030f"
+      }
+    },
+    "inspections": {
+      "potentialgrit": {
+        "v:PotentialGrit-*-akai-vst2.zip": {
+          "fingerprint": "sha256:77169e1fca71b7702db8cf184c24c84a6e7afa7e73fd711c387b3f74ad0e030f",
+          "controls": {
+            "name": "PotentialGrit",
+            "version": "1.4.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Effect",
+              "Mix",
+              "Output"
+            ],
+            "shiftKnobs": [
+              "Cutoff",
+              "Bits",
+              "Dust"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "PotentialBreakfast/mpc-vst-potentialheat": {
+    "full_name": "PotentialBreakfast/mpc-vst-potentialheat",
+    "database_id": 1447582982,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-16T01:26:45Z",
+    "last_commit_at": "2026-12-16T01:26:44Z",
+    "contributors": 3,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "PotentialHeat: a soft clipper and bus saturator plugin for Akai MPC standalone",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.7.0",
+      "published_at": "2026-12-15T17:54:30Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.7.0",
+        "name": "PotentialHeat 1.7.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T17:54:30Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialheat/releases/tag/v1.7.0",
+        "body": "**PotentialHeat 1.7.0**\n\n- Bigger buttons, easier to tap: every button, preset and switch on the screen is now at least 48 pixels each way (the size Akai recommends), and a switch now flips wherever you touch its box, its name included.\n- Control names under knobs and switches are bigger (22 px) and easier to read from arm's length.\n- Built and checked with Akai's MPC Plugin SDK 1.2.\n- The sound, the Q-Links, your USER slots and saved projects are unchanged.\n- MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on). Knobs: Drive, Tone, Mix. With SHIFT: Preset, Type (Character), Output.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.6.0",
+        "name": "PotentialHeat 1.6.0",
+        "prerelease": false,
+        "published_at": "2026-11-18T23:59:07Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialheat/releases/tag/v1.6.0",
+        "body": "**PotentialHeat 1.6.0**\n\n- New **Hi-Fi** look (the fifth on the LOOK selector, from PotentialBox): walnut cheeks, a brushed charcoal faceplate, raised panels, domed knobs lit in the plugin's colour, moulded cream keys and green glass displays.\n- The LOOK selector now has five looks: Print Plate, Night Rack, Colour Block, Vintage and Hi-Fi.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.5.1",
+        "name": "PotentialHeat 1.5.1",
+        "prerelease": false,
+        "published_at": "2026-11-15T03:58:14Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialheat/releases/tag/v1.5.1",
+        "body": "**PotentialHeat 1.5.1**\n\n- **Lighter on the CPU, same sound.** The 2x oversampling filters now use the filter's symmetry (each pair of mirrored taps shares one multiply) and read their history in one straight run. In a 60-second test over every CHARACTER and drive it did about 31% less work, with 99.8% of output samples identical and the rest within the smallest possible step (1 bit of 16).\n",
+        "truncated": false
+      }
+    ],
+    "packages": {
+      "v:PotentialHeat-*-akai-vst2.zip": {
+        "version": "1.7.0",
+        "url": "https://github.com/PotentialBreakfast/mpc-vst-potentialheat/releases/download/v1.7.0/PotentialHeat-1.7.0-akai-vst2.zip",
+        "fingerprint": "sha256:5e92cd2bd260cb324a54029c5ce4a837887f1460add027fd3b6a745499847143"
+      }
+    },
+    "inspections": {
+      "potentialheat": {
+        "v:PotentialHeat-*-akai-vst2.zip": {
+          "fingerprint": "sha256:5e92cd2bd260cb324a54029c5ce4a837887f1460add027fd3b6a745499847143",
+          "controls": {
+            "name": "PotentialHeat",
+            "version": "1.7.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Drive",
+              "Tone",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Preset",
+              "Type",
+              "Output"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "PotentialBreakfast/mpc-vst-potentialpatina": {
+    "full_name": "PotentialBreakfast/mpc-vst-potentialpatina",
+    "database_id": 1446713189,
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-12-16T01:26:54Z",
+    "last_commit_at": "2026-12-16T01:26:53Z",
+    "contributors": 3,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "PotentialPatina - retro-colour insert effect plugin for Akai MPC standalone (MPC One, Live, X)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.8.0",
+      "published_at": "2026-12-15T17:54:59Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.8.0",
+        "name": "PotentialPatina 1.8.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T17:54:59Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialpatina/releases/tag/v1.8.0",
+        "body": "**PotentialPatina 1.8.0**\n\n- Bigger buttons, easier to tap: every button, preset and switch on the screen is now at least 48 pixels each way (the size Akai recommends), and a switch now flips wherever you touch its box, its name included.\n- Control names under knobs and switches are bigger (22 px) and easier to read from arm's length.\n- Built and checked with Akai's MPC Plugin SDK 1.2.\n- The sound, the Q-Links, your USER slots and saved projects are unchanged.\n- MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on). Knobs: Amount (Magnitude), Age, Mix. With SHIFT: Era, Tilt, Output.\n- The NOISE type buttons (Vinyl, Tape, Hum) are now two rows of big buttons.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.7.0",
+        "name": "PotentialPatina 1.7.0",
+        "prerelease": false,
+        "published_at": "2026-11-18T23:59:23Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialpatina/releases/tag/v1.7.0",
+        "body": "**PotentialPatina 1.7.0**\n\n- New **Hi-Fi** look (the fifth on the LOOK selector, from PotentialBox): walnut cheeks, a brushed charcoal faceplate, raised panels, domed knobs lit in the plugin's colour, moulded cream keys and green glass displays.\n- The LOOK selector now has five looks: Print Plate, Night Rack, Colour Block, Vintage and Hi-Fi.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.6.0",
+        "name": "PotentialPatina 1.6.0",
+        "prerelease": false,
+        "published_at": "2026-11-15T03:17:33Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialpatina/releases/tag/v1.6.0",
+        "body": "**PotentialPatina 1.6.0**\n\n- **A fourth look: Vintage.** A late-80s drum machine: warm grey panel, cream keys with a hard shadow, an amber display, and PotentialPatina's own colour for what's selected. It is Potential1200's look, now in the whole PotentialSuite. Pick it with the LOOK keys on the SETTINGS (or SETUP) page; Print Plate stays the default.\n",
+        "truncated": false
+      }
+    ],
+    "packages": {
+      "v:PotentialPatina-*-akai-vst2.zip": {
+        "version": "1.8.0",
+        "url": "https://github.com/PotentialBreakfast/mpc-vst-potentialpatina/releases/download/v1.8.0/PotentialPatina-1.8.0-akai-vst2.zip",
+        "fingerprint": "sha256:7bed77963e5f04e8bf77479b1ae9494705ce0af68584b0328b2d79d8756baa60"
+      }
+    },
+    "inspections": {
+      "potentialpatina": {
+        "v:PotentialPatina-*-akai-vst2.zip": {
+          "fingerprint": "sha256:7bed77963e5f04e8bf77479b1ae9494705ce0af68584b0328b2d79d8756baa60",
+          "controls": {
+            "name": "PotentialPatina",
+            "version": "1.8.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Amount",
+              "Age",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Era",
+              "Tilt",
+              "Output"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "PotentialBreakfast/mpc-vst-potentialpunch": {
+    "full_name": "PotentialBreakfast/mpc-vst-potentialpunch",
+    "database_id": 1447558602,
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-12-16T01:26:49Z",
+    "last_commit_at": "2026-12-16T01:26:48Z",
+    "contributors": 3,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "PotentialPunch: a transient shaper plugin for Akai MPC standalone",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.8.0",
+      "published_at": "2026-12-15T17:54:16Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.8.0",
+        "name": "PotentialPunch 1.8.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T17:54:16Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialpunch/releases/tag/v1.8.0",
+        "body": "**PotentialPunch 1.8.0**\n\n- Bigger buttons, easier to tap: every button, preset and switch on the screen is now at least 48 pixels each way (the size Akai recommends), and a switch now flips wherever you touch its box, its name included.\n- Control names under knobs and switches are bigger (22 px) and easier to read from arm's length.\n- Built and checked with Akai's MPC Plugin SDK 1.2.\n- The sound, the Q-Links, your USER slots and saved projects are unchanged.\n- MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on). Knobs: Attack, Sustain, Mix. With SHIFT: Preset, Speed, Output.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.7.0",
+        "name": "PotentialPunch 1.7.0",
+        "prerelease": false,
+        "published_at": "2026-11-19T00:05:06Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialpunch/releases/tag/v1.7.0",
+        "body": "**PotentialPunch 1.7.0**\n\n- New **Hi-Fi** look (the fifth on the LOOK selector, from PotentialBox): walnut cheeks, a brushed charcoal faceplate, raised panels, domed knobs lit in the plugin's colour, moulded cream keys and green glass displays.\n- The LOOK selector now has five looks: Print Plate, Night Rack, Colour Block, Vintage and Hi-Fi.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.6.1",
+        "name": "PotentialPunch 1.6.1",
+        "prerelease": false,
+        "published_at": "2026-11-15T03:27:30Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialpunch/releases/tag/v1.6.1",
+        "body": "**PotentialPunch 1.6.1**\n\n- **Fixed:** the third row of presets (MODERN BUS ... DUB DRUMS) hung over the bottom edge of the PRESETS frame. All three rows now sit inside it, in every look.\n",
+        "truncated": false
+      }
+    ],
+    "packages": {
+      "v:PotentialPunch-*-akai-vst2.zip": {
+        "version": "1.8.0",
+        "url": "https://github.com/PotentialBreakfast/mpc-vst-potentialpunch/releases/download/v1.8.0/PotentialPunch-1.8.0-akai-vst2.zip",
+        "fingerprint": "sha256:59efa971119401c988ed7382619cb3138a43b8acf3c52a5afe466dba1289db07"
+      }
+    },
+    "inspections": {
+      "potentialpunch": {
+        "v:PotentialPunch-*-akai-vst2.zip": {
+          "fingerprint": "sha256:59efa971119401c988ed7382619cb3138a43b8acf3c52a5afe466dba1289db07",
+          "controls": {
+            "name": "PotentialPunch",
+            "version": "1.8.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Attack",
+              "Sustain",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Preset",
+              "Speed",
+              "Output"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "PotentialBreakfast/mpc-vst-potentialwarp": {
+    "full_name": "PotentialBreakfast/mpc-vst-potentialwarp",
+    "database_id": 1455958054,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-16T01:26:56Z",
+    "last_commit_at": "2026-12-16T01:26:55Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": null,
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.6.0",
+      "published_at": "2026-12-15T19:54:04Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.6.0",
+        "name": "PotentialWarp 1.6.0",
+        "prerelease": false,
+        "published_at": "2026-12-15T19:54:04Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialwarp/releases/tag/v1.6.0",
+        "body": "**PotentialWarp 1.6.0**\n\n- Bigger buttons, easier to tap: every button, preset and switch on the screen is now at least 48 pixels each way (the size Akai recommends), and a switch now flips wherever you touch its box, its name included.\n- Control names under knobs and switches are bigger (22 px) and easier to read from arm's length.\n- Built and checked with Akai's MPC Plugin SDK 1.2.\n- The sound, the Q-Links and saved projects are unchanged.\n- MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on). Knobs: Pattern, Mix, Swing. With SHIFT: Length, Warp, Output.\n- EDIT page: the DICE amount (MILD, MEDIUM, WILD) is now one row of big buttons next to ROLL.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.5.0",
+        "name": "PotentialWarp 1.5.0",
+        "prerelease": false,
+        "published_at": "2026-11-19T00:10:37Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialwarp/releases/tag/v1.5.0",
+        "body": "**PotentialWarp 1.5.0**\n\n- New **Hi-Fi** look (the fifth on the LOOK selector, from PotentialBox): walnut cheeks, a brushed charcoal faceplate, raised panels, domed knobs lit in the plugin's colour, moulded cream keys and green glass displays.\n- The LOOK selector now has five looks: Print Plate, Night Rack, Colour Block, Vintage and Hi-Fi.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.4.0",
+        "name": "PotentialWarp 1.4.0",
+        "prerelease": false,
+        "published_at": "2026-11-15T03:18:56Z",
+        "html_url": "https://github.com/PotentialBreakfast/mpc-vst-potentialwarp/releases/tag/v1.4.0",
+        "body": "**PotentialWarp 1.4.0**\n\n- **A fourth look: Vintage.** A late-80s drum machine: warm grey panel, cream keys with a hard shadow, an amber display, and PotentialWarp's own colour for what's selected. It is Potential1200's look, now in the whole PotentialSuite. Pick it with the LOOK keys on the SETTINGS (or SETUP) page; Print Plate stays the default.\n",
+        "truncated": false
+      }
+    ],
+    "packages": {
+      "v:PotentialWarp-*-akai-vst2.zip": {
+        "version": "1.6.0",
+        "url": "https://github.com/PotentialBreakfast/mpc-vst-potentialwarp/releases/download/v1.6.0/PotentialWarp-1.6.0-akai-vst2.zip",
+        "fingerprint": "sha256:1423b0f2e6a4b20a9aaf781b6a52714e4cb4afd45f68bd413447510dba34517d"
+      }
+    },
+    "inspections": {
+      "potentialwarp": {
+        "v:PotentialWarp-*-akai-vst2.zip": {
+          "fingerprint": "sha256:1423b0f2e6a4b20a9aaf781b6a52714e4cb4afd45f68bd413447510dba34517d",
+          "controls": {
+            "name": "PotentialWarp",
+            "version": "1.6.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pattern",
+              "Mix",
+              "Swing"
+            ],
+            "shiftKnobs": [
+              "Length",
+              "Warp",
+              "Output"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "Sunghyun23/kimswork": {
@@ -7537,8 +8075,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-17T23:45:10Z",
-    "last_commit_at": "2026-12-17T23:45:08Z",
+    "pushed_at": "2026-12-18T01:19:32Z",
+    "last_commit_at": "2026-12-18T01:16:51Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -7552,9 +8090,9 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-16 00:15 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-18 01:19 UTC)",
         "prerelease": true,
-        "published_at": "2026-12-16T00:15:59Z",
+        "published_at": "2026-12-18T01:19:32Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
@@ -8290,10 +8828,10 @@
     "database_id": 1466209951,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-18T00:45:01Z",
-    "last_commit_at": "2026-12-17T01:43:54Z",
+    "pushed_at": "2026-12-18T00:54:47Z",
+    "last_commit_at": "2026-12-18T00:54:47Z",
     "contributors": 1,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": null,
     "description": "hdslave Anvil: an 8-step analog-style percussion synthesizer (DFAM/Edge panel and flow) as a CLAP plug-in for the Akai MPC Sample running Melodee | hdslave Discord (MPC Sample, SP-16 & plugins): https://discord.gg/vUWnj4nGCv",
     "default_branch": "main",
@@ -8818,8 +9356,8 @@
     "database_id": 1466411311,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-17T03:18:58Z",
-    "last_commit_at": "2026-12-17T03:18:53Z",
+    "pushed_at": "2026-12-18T01:11:02Z",
+    "last_commit_at": "2026-12-18T01:11:00Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -8929,7 +9467,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 298,
+    "stars": 299,
     "forks": 77,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -10631,6 +11169,32 @@
         "truncated": false
       }
     ],
+    "inspections": {
+      "claw-chain": {
+        "latest": {
+          "fingerprint": "sha256:6aca39e4cf2ee9a1574d5cbcefc2f33a2349172a53bd78b3f27f787f296ca636",
+          "controls": {
+            "name": "Claw Chain",
+            "version": "1.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Amount",
+              "Low",
+              "High"
+            ],
+            "shiftKnobs": [
+              "Thresh",
+              "Release",
+              "Mode"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "odeo0/usb-declick-mpc-sample": {
@@ -10709,11 +11273,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 246,
-    "forks": 155,
+    "forks": 156,
     "pushed_at": "2026-12-18T00:21:39Z",
     "last_commit_at": "2026-12-18T00:21:39Z",
     "contributors": 133,
-    "open_issues": 32,
+    "open_issues": 35,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -10758,8 +11322,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-17T23:15:59Z",
-    "last_commit_at": "2026-12-17T23:15:55Z",
+    "pushed_at": "2026-12-18T01:52:13Z",
+    "last_commit_at": "2026-12-18T01:52:10Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -11030,8 +11594,8 @@
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T14:05:20Z",
-    "last_commit_at": "2026-12-14T14:05:13Z",
+    "pushed_at": "2026-12-18T01:30:08Z",
+    "last_commit_at": "2026-12-18T01:30:06Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "AGPL-3.0",
