@@ -3654,5 +3654,293 @@
       "repo": "mattaereal/mpc-quest",
       "note": "From the project README, scaled back from 640x480 to the native 320x240 screen size"
     }
+  ],
+  "1976": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/1976-mpc/releases/tag/v1.1.3",
+      "repo": "cristobaldion/1976-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.3"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/1976-mpc/releases/tag/v1.1.3",
+      "repo": "cristobaldion/1976-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.3"
+    }
+  ],
+  "436c-comp": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/436c-comp-mpc/releases/tag/v2.2.2",
+      "repo": "cristobaldion/436c-comp-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v2.2.2"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/436c-comp-mpc/releases/tag/v2.2.2",
+      "repo": "cristobaldion/436c-comp-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v2.2.2"
+    }
+  ],
+  "apex": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/apex-mpc/releases/tag/v1.1.1",
+      "repo": "cristobaldion/apex-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.1"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/apex-mpc/releases/tag/v1.1.1",
+      "repo": "cristobaldion/apex-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.1"
+    }
+  ],
+  "fusion": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/fusion-mpc/releases/tag/v1.0.3",
+      "repo": "cristobaldion/fusion-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.0.3"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/fusion-mpc/releases/tag/v1.0.3",
+      "repo": "cristobaldion/fusion-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.0.3"
+    }
+  ],
+  "g-force-384": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/g-force-384-mpc/releases/tag/v1.2.0",
+      "repo": "cristobaldion/g-force-384-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.2.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/g-force-384-mpc/releases/tag/v1.2.0",
+      "repo": "cristobaldion/g-force-384-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.2.0"
+    }
+  ],
+  "gamma-specter-equalizer": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/gamma-specter-equalizer-mpc/releases/tag/v1.4.1",
+      "repo": "cristobaldion/gamma-specter-equalizer-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.4.1"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/gamma-specter-equalizer-mpc/releases/tag/v1.4.1",
+      "repo": "cristobaldion/gamma-specter-equalizer-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.4.1"
+    }
+  ],
+  "gold-tube": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/gold-tube-mpc/releases/tag/v2.1.3",
+      "repo": "cristobaldion/gold-tube-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v2.1.3"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/gold-tube-mpc/releases/tag/v2.1.3",
+      "repo": "cristobaldion/gold-tube-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v2.1.3"
+    }
+  ],
+  "lofi-to-hifi-beat-tape": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/lofi-to-hifi-beat-tape-mpc/releases/tag/v1.3.0",
+      "repo": "cristobaldion/lofi-to-hifi-beat-tape-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.3.0"
+    }
+  ],
+  "model-1081-eq": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/model-1081-eq-mpc/releases/tag/v1.0.2",
+      "repo": "cristobaldion/model-1081-eq-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.0.2"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/model-1081-eq-mpc/releases/tag/v1.0.2",
+      "repo": "cristobaldion/model-1081-eq-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.0.2"
+    }
+  ],
+  "mpc-2a": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/mpc-2a-mpc/releases/tag/v1.1.0",
+      "repo": "cristobaldion/mpc-2a-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/mpc-2a-mpc/releases/tag/v1.1.0",
+      "repo": "cristobaldion/mpc-2a-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.0"
+    }
+  ],
+  "mpc-ds": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/mpc-ds-mpc/releases/tag/v1.2.2",
+      "repo": "cristobaldion/mpc-ds-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.2.2"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/mpc-ds-mpc/releases/tag/v1.2.2",
+      "repo": "cristobaldion/mpc-ds-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.2.2"
+    }
+  ],
+  "mpl-1": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/mpl-1-mpc/releases/tag/v1.9.0",
+      "repo": "cristobaldion/mpl-1-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.9.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/mpl-1-mpc/releases/tag/v1.9.0",
+      "repo": "cristobaldion/mpl-1-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.9.0"
+    }
+  ],
+  "sonteq": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/sonteq-mpc/releases/tag/v1.0.1",
+      "repo": "cristobaldion/sonteq-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.0.1"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/sonteq-mpc/releases/tag/v1.0.1",
+      "repo": "cristobaldion/sonteq-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.0.1"
+    }
+  ],
+  "space-time-continuum": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/space-time-continuum-mpc/releases/tag/v1.2.3",
+      "repo": "cristobaldion/space-time-continuum-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.2.3"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/space-time-continuum-mpc/releases/tag/v1.2.3",
+      "repo": "cristobaldion/space-time-continuum-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.2.3"
+    }
+  ],
+  "potentialbleed": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialbleed/releases/tag/v1.4.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialbleed",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.4.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialbleed/releases/tag/v1.4.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialbleed",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.4.0"
+    }
+  ],
+  "potentialgrit": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialgrit/releases/tag/v1.4.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialgrit",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.4.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialgrit/releases/tag/v1.4.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialgrit",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.4.0"
+    }
+  ],
+  "potentialheat": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialheat/releases/tag/v1.7.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialheat",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.7.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialheat/releases/tag/v1.7.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialheat",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.7.0"
+    }
+  ],
+  "potentialpatina": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialpatina/releases/tag/v1.8.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialpatina",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.8.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialpatina/releases/tag/v1.8.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialpatina",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.8.0"
+    }
+  ],
+  "potentialpunch": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialpunch/releases/tag/v1.8.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialpunch",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.8.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialpunch/releases/tag/v1.8.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialpunch",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.8.0"
+    }
+  ],
+  "potentialwarp": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialwarp/releases/tag/v1.6.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialwarp",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.6.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/PotentialBreakfast/mpc-vst-potentialwarp/releases/tag/v1.6.0",
+      "repo": "PotentialBreakfast/mpc-vst-potentialwarp",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.6.0"
+    }
+  ],
+  "rhythm-slicer": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/mattaereal/awesome-mpc-sample/releases/tag/rhythm-slicer-v2.0.0",
+      "repo": "mattaereal/awesome-mpc-sample",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from rhythm-slicer-v2.0.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/mattaereal/awesome-mpc-sample/releases/tag/rhythm-slicer-v2.0.0",
+      "repo": "mattaereal/awesome-mpc-sample",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from rhythm-slicer-v2.0.0"
+    }
   ]
 }
