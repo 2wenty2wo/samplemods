@@ -1,5 +1,8 @@
 name: Pixel Pop
-description: MPC Glitch2 FX.
+description: >-
+  Load Glitch 2 preset banks or sequence ten glitch effects, including beat repeats, reverse loops
+  and tape stops, across 11 lanes of up to 64 steps. Runs as a Knob FX on the MPC Sample, with Mix,
+  Swing and Volume on the knobs and no Shift assignments.
 repo: Echoscape/PIXEL-POP-MPC-VST
 author: Echoscape
 tags: [knob-fx, effect, glitch, multi-fx]

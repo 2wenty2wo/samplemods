@@ -1,5 +1,7 @@
 name: Capsule
-description: IR Loader + Mixer for Akai Mpc.
+description: >-
+  Blend up to four impulse responses on an X/Y grid. Runs as a Knob FX on the MPC Sample,
+  with Mix, X Morph and Y Morph on the knobs and Master, Width and A Decay on Shift.
 repo: Echoscape/CAPSULE-MPC-VST
 author: Echoscape
 tags: [knob-fx, effect, convolution]
