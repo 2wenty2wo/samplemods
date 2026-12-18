@@ -1,6 +1,4 @@
 name: SampQOL OS
-# Maker README and v0.5.2 release notes.
-note: Back up your projects before using SampQOL. If a project fails to load, samples can be deleted. See “Project safety net” in the manual.
 description: >-
   An SD-card mod for the MPC Sample adding up to 16 drum tracks, a step sequencer, mixer inserts,
   128-slice chopping, on-device stem separation and stem export. On firmware 1.4.0.8 it also

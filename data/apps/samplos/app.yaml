@@ -1,6 +1,4 @@
 name: SamplOS
-# Maker README, direct and SampleBoot installation instructions.
-note: Back up your card before updating. Merge the SamplOS folder rather than replacing it to keep your projects and recordings. If you use SampleBoot, keep its startup files at the card root.
 description: >-
   A standalone sampler, sequencer, arranger, and mixer for the Akai MPC Sample.
   Separate samples into four stems, set fractional BPM, and edit color-coded
