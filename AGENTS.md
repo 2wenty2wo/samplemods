@@ -9,8 +9,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for catalog entries, screenshots and boot
 | Path | What it is |
 |---|---|
 | `data/<section>/<id>/<type>.yaml` | One catalog entry. `<type>` is set per section: `mods/mod.yaml`, `apps/app.yaml`, `plugins/plugin.yaml`, `knob-fx/knob-fx.yaml`, `games/game.yaml`, `tools/tool.yaml`, `guides/guide.yaml`, `dev/dev.yaml` |
-| `data/<section>/<id>/screenshots/` | Catalog screenshots, sorted by filename. The first one is the card image |
-| `data/media-sources.json` | Credit for every screenshot: `file`, `source`, `repo`, `note` |
+| `data/<section>/<id>/screenshots/` | Screenshots and artwork, sorted by filename. The first image is the card image |
+| `data/media-sources.json` | Credit for each screenshot or piece of artwork: `file`, `source`, `repo` (if applicable), `note` |
 | `data/makers/<id>.yaml` | Optional maker profile overrides (`bio`, `links`). See `docs/makers.md` |
 | `schema/mod.yaml`, `schema/maker.yaml` | Every field allowed in an entry or a maker file |
 | `scripts/` | Build, validation, bots and their tests (`*.test.js`) |
@@ -86,12 +86,14 @@ Keep compatibility updates to a one-line YAML edit that contributors can make in
 
 ## Screenshots
 
-- Catalog screenshots are **WebP only**. Prefer lossless compression when the image stays within the 500 KB guideline.
-- Use real 320×240 MPC Sample screen captures. Don't use images of the big MPC's touchscreen, mockups or cropped video frames.
-- Only show publicly released builds.
+- Catalog screenshots and artwork in `screenshots/` are **WebP only**. Prefer lossless compression when the image stays within the 500 KB guideline.
+- **MPC Sample screen:** Use a real 320×240 capture from the MPC Sample, not another MPC’s touchscreen.
+- **Desktop and browser interfaces:** Use a genuine screenshot or official artwork from the maker at its native resolution. This includes interactive guides. Don’t resize these images to 320×240.
+- No mockups or cropped video frames.
+- Only show publicly released builds. Use images you have permission to publish.
 - **Knob FX:** show the normal page and the SHIFT page (`01-knob-fx.webp`, `02-shift-controls.webp`). Skip the SHIFT shot when it's identical.
 - In animated WebPs, put the meaningful frame first.
-- **Credit every screenshot** in `data/media-sources.json`, with `source` set to where it came from.
+- **Credit every image in `screenshots/`** in `data/media-sources.json`, with `source` set to where it came from.
 
 ## Tests
 
