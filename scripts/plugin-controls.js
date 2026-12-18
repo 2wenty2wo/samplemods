@@ -2,10 +2,12 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { packageKey } from './downloads.js';
 
-const limit = 8 * 1024 * 1024;
-const inspectorVersion = 2;
+const inspectionLimit = 24 * 1024 * 1024;
+const repairLimit = 8 * 1024 * 1024;
+const inspectorVersion = 3;
 
-export async function downloadZip(url, fetcher) {
+export async function downloadZip(url, fetcher, repair = true) {
+	const limit = repair ? repairLimit : inspectionLimit;
 	const signal = AbortSignal.timeout(20000);
 	let response = await fetcher(url, { signal, credentials: 'omit', redirect: 'manual' });
 	if (response.status === 302) {
@@ -14,18 +16,19 @@ export async function downloadZip(url, fetcher) {
 		response = await fetcher(target, { signal, credentials: 'omit', redirect: 'error' });
 	}
 	if (!response.ok || Number(response.headers.get('content-length')) > limit) throw new Error('download');
-	const chunks = [];
+	// One allocation even for fragmented streams or a missing Content-Length.
+	const buffer = Buffer.alloc(limit);
 	let bytes = 0;
 	for await (const part of response.body) {
+		if (bytes + part.length > limit) throw new Error('size');
+		buffer.set(part, bytes);
 		bytes += part.length;
-		if (bytes > limit) throw new Error('size');
-		chunks.push(part);
 	}
-	return Buffer.concat(chunks);
+	return buffer.subarray(0, bytes);
 }
 
 export async function readZip(url, fetcher = fetch, repair = false) {
-	const input = await downloadZip(url, fetcher);
+	const input = await downloadZip(url, fetcher, repair);
 	const script = fileURLToPath(new URL('./inspect-plugin.py', import.meta.url));
 	const args = ['-I', script];
 	if (repair) args.push('--repair');
@@ -68,7 +71,7 @@ function latestPackage(record, release) {
 		|| !/\bMPC Sample effects\b/i.test(release.body))) return;
 	const asset = assets[0] ?? zips[0];
 	const url = `https://github.com/${record.repo}/releases/download/${release.tag_name}/${asset.name}`;
-	if (asset.state !== 'uploaded' || asset.size <= 0 || asset.size > limit || asset.browser_download_url !== url) return;
+	if (asset.state !== 'uploaded' || asset.size <= 0 || asset.size > inspectionLimit || asset.browser_download_url !== url) return;
 	return { url, multiOnly: !assets.length, fingerprint: asset.digest || `${asset.id}:${asset.updated_at}` };
 }
 

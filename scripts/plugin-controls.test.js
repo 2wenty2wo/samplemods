@@ -56,6 +56,27 @@ sys.stdout.buffer.write(archive(dict(name='Demo', version='2', file32='VST/demo.
     knobs=[dict(label='Tone')], shiftKnobs=[dict(label='Gain')])))
 `], { cwd: import.meta.dirname });
 assert.equal(await readZip(asset.browser_download_url, async () => new Response(zip), true), null);
+// Inspection accepts large sample libraries; repair keeps the smaller download budget.
+const limit = 24 * 1024 * 1024;
+const large = { ...asset, size: limit, digest: 'sha256:large' };
+const stale = { demo: { latest: { fingerprint: large.digest, controls: null, inspectorVersion: 2 } } };
+const padded = Buffer.alloc(limit);
+zip.copy(padded, limit - zip.length);
+const inspectLarge = (size, previous, budget) => inspectControls([entry], {},
+	{ ...release, assets: [{ ...large, size }] }, previous, budget,
+	url => readZip(url, async () => new Response(padded)));
+const refreshed = await inspectLarge(limit, stale, { left: 1 });
+assert.equal(refreshed.demo?.latest.controls?.name, 'Demo');
+const remaining = { left: 1 };
+assert.deepEqual(await inspectLarge(limit, refreshed, remaining), refreshed);
+assert.deepEqual(await inspectLarge(limit + 1, null, remaining), {});
+assert.equal(remaining.left, 1);
+await assert.rejects(readZip(asset.browser_download_url, async () => new Response(padded), true), /size/);
+await assert.rejects(readZip(asset.browser_download_url, async () => new Response(zip, {
+	headers: { 'content-length': String(limit + 1) }
+})), /download/);
+await assert.rejects(readZip(asset.browser_download_url, async () => new Response(ReadableStream.from([padded, zip]))), /size/);
+
 const target = 'https://release-assets.githubusercontent.com/demo.zip';
 const requests = [];
 const { spawnSync } = childProcess;

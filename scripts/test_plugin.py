@@ -87,6 +87,22 @@ class Inspector(unittest.TestCase):
         self.assertEqual(result.returncode, 65, result.stderr)
         self.assertEqual(result.stdout, b'')
 
+    def test_library_limits(self):
+        manifest = dict(effect('Demo'), file64='arm.so')
+        entries = [('plugin.json', json.dumps(manifest)), ('arm.so', ARM64)]
+        entries.extend((str(i), b'') for i in range(4096 - 3))  # bundle adds one binary
+        data = bundle(entries)
+        self.assertEqual(inspect(data).returncode, 0)
+        self.assertEqual(inspect(data, '--repair').returncode, 65)
+        self.assert_invalid(bundle(entries + [('extra', b'')]))
+
+    def test_input_budget_rejects_trailing_byte(self):
+        data = bundle([('plugin.json', json.dumps(dict(effect('Demo'), file64='arm.so'))), ('arm.so', ARM64)])
+        for mib, args in [(8, ['--repair']), (24, [])]:
+            padded = data.rjust(mib * 1024 * 1024, b'\0')
+            self.assertEqual(inspect(padded, *args).returncode, 0)
+            self.assertEqual(inspect(padded + b'x', *args).returncode, 65)
+
     def test_effect_count(self):
         entries = [(f'{i}/plugin.json', json.dumps(effect(str(i)))) for i in range(33)]
         self.assertEqual(len(json.loads(inspect(bundle(entries[:32])).stdout)), 32)

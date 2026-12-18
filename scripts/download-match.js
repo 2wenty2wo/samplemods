@@ -91,6 +91,12 @@ async function identicalZip(url, fetcher, path, fingerprint) {
 	return actual === fingerprint;
 }
 
+export function repairableSelector(row) {
+	if (row.url || row.pin_reason) return false;
+	return row.path ? PACKAGE_PATH.test(row.path) && !row.release_prefix && !row.asset_pattern
+		: Boolean(row.release_prefix && row.asset_pattern?.endsWith('*-mpc.zip'));
+}
+
 export async function findReplacement({ repo, number, row, old, baseline, section = 'knob-fx' }, fetcher = fetch, inspect = readZip) {
 	async function get(path) {
 		const response = await fetcher(`https://api.github.com/repos/${repo}${path}`, {
@@ -100,8 +106,7 @@ export async function findReplacement({ repo, number, row, old, baseline, sectio
 		return response.json();
 	}
 	try {
-		if (!GITHUB_REPO_RE.test(repo) || !Number.isSafeInteger(number) || number <= 0 || row.url
-			|| (row.path ? !PACKAGE_PATH.test(row.path) || row.release_prefix || row.asset_pattern : !row.release_prefix || !row.asset_pattern)
+		if (!GITHUB_REPO_RE.test(repo) || !Number.isSafeInteger(number) || number <= 0 || !repairableSelector(row)
 			|| !old?.url || !stable.test(old.version)) return null;
 		const fx = section === 'knob-fx';
 		const before = fx && effects(baseline);

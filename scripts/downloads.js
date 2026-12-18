@@ -1,6 +1,8 @@
 const order = new Intl.Collator('en', { numeric: true });
 export const STABLE_VERSION = /^(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}$/;
 
+export const ASSET_PATTERN = /^(?:[\w.-]*\*-mpc|[a-zA-Z0-9][\w.-]*-\*-akai-vst2)\.zip$/;
+
 export function packageKey(row) {
 	return row.path ?? `${row.release_prefix}:${row.asset_pattern}`;
 }
@@ -12,9 +14,12 @@ function select(repo, { release_prefix: tag, asset_pattern }, releases) {
 	if (!versions.length) return null;
 	const { version, assets } = versions[0];
 	if (!Array.isArray(assets)) return null;
-	const prefix = asset_pattern.split('*')[0];
-	const matches = assets.filter(a => /^[\w.-]+-mpc\.zip$/.test(a.name) && a.name.startsWith(prefix)
-		&& a.name.slice(prefix.length).endsWith('-mpc.zip'));
+	if (!ASSET_PATTERN.test(asset_pattern)) return null;
+	const [prefix, suffix] = asset_pattern.split('*');
+	const matches = suffix === '-akai-vst2.zip'
+		? assets.filter(a => a.name === prefix + version + suffix)
+		: assets.filter(a => /^[\w.-]+-mpc\.zip$/.test(a.name) && a.name.startsWith(prefix)
+			&& a.name.slice(prefix.length).endsWith(suffix));
 	if (matches.length !== 1) return null;
 	const [asset] = matches;
 	const url = `https://github.com/${repo}/releases/download/${tag}${version}/${asset.name}`;

@@ -76,6 +76,12 @@ const previous = release(tag, '1.9.0', 'Maker-Tape-FX-');
 const tagged = { ...input, row: { label: 'Tape FX', release_prefix: tag, asset_pattern: '*-mpc.zip' },
 	old: { ...input.old, url: previous.assets[0].browser_download_url } };
 
+test('explicit Akai release packages never enter automatic repair', async () => {
+	const row = { ...tagged.row, asset_pattern: 'Maker-Tape-FX-*-akai-vst2.zip' };
+	const old = { ...tagged.old, url: tagged.old.url.replace('-mpc.zip', '-akai-vst2.zip') };
+	assert.deepEqual(await match({ ...tagged, row, old }, [release()]), { result: null, inspected: [], urls: [] });
+});
+
 test('preserves a working wildcard on a renamed release channel', async () => {
 	const build = release('tape_fx-');
 	const { result, urls } = await match(tagged, [release('Else-v'), build, release(tag, '1.8.0'),

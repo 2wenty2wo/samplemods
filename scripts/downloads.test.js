@@ -52,6 +52,18 @@ const asset = { digest: 'sha256:test', state: 'uploaded', size: 50, name: 'Fx-1.
 const release = { tag_name: 'Fx-v1.10.0', assets: [asset] };
 const resolve = (releases, asset_pattern = '*-mpc.zip') => resolvePackages(repo, [{ label: 'Fx', release_prefix: 'Fx-v', asset_pattern }], {}, releases, undefined, () => {})[`Fx-v:${asset_pattern}`];
 assert.equal(resolve([release]).fingerprint, asset.digest);
+const akai = 'Fx-*-akai-vst2.zip';
+const variant = name => ({ ...asset, name, browser_download_url: zip.replace(asset.name, name) });
+const vst = variant('Fx-1.10.0-akai-vst2.zip');
+const sdk = variant('Fx-1.10.0-mpc-sdk.zip');
+assert.equal(resolve([{ ...release, assets: [sdk, asset, vst] }], akai)?.url, vst.browser_download_url);
+assert.equal(resolve([{ ...release, assets: [vst] }]), undefined);
+for (const assets of [[sdk], [asset], [vst, vst], [variant('Fx-1.9.0-akai-vst2.zip')], [variant('Other-1.10.0-akai-vst2.zip')]]) {
+	assert.equal(resolve([{ ...release, assets }], akai), undefined);
+}
+for (const pattern of ['*-akai-vst2.zip', 'Fx-*-mpc-sdk.zip', 'Fx-**-akai-vst2.zip']) {
+	assert.equal(resolve([{ ...release, assets: [sdk, asset, vst] }], pattern), undefined);
+}
 const overlap = { ...asset, name: 'Fx-mpc.zip', browser_download_url: zip.replace(asset.name, 'Fx-mpc.zip') };
 assert.equal(resolve([{ ...release, assets: [overlap] }], 'Fx-*-mpc.zip'), undefined);
 assert.equal(resolve([{ ...release, assets: [overlap, asset] }], 'Fx-*-mpc.zip').url, zip);

@@ -35,7 +35,7 @@ def controls(items):
 def inspect(z, repair=False):
     entries = z.infolist()
     manifests = [i for i in entries if i.filename.split('/')[-1] == 'plugin.json']
-    if len(entries) > 2048 or not 1 <= len(manifests) <= 32:
+    if len(entries) > (2048 if repair else 4096) or not 1 <= len(manifests) <= 32:
         raise ValueError('invalid archive')
     if len({i.filename for i in entries}) != len(entries):
         raise ValueError('duplicate path')
@@ -99,10 +99,22 @@ def read_effect(z, entry, files, repair):
 
 if __name__ == '__main__':
     try:
-        with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(8 * 1024 * 1024))) as package:
-            output = (json.dumps(inspect(package, '--repair' in sys.argv)) + '\n').encode('ascii')
+        # zipfile builds the whole directory before we can check its entry count.
+        if sys.platform == 'linux':
+            import resource
+            soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+            ceiling = 192 * 1024 * 1024
+            if soft == resource.RLIM_INFINITY or soft > ceiling:
+                resource.setrlimit(resource.RLIMIT_AS, (ceiling, hard))
+        repair = '--repair' in sys.argv
+        limit = (8 if repair else 24) * 1024 * 1024
+        data = sys.stdin.buffer.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError('input budget exceeded')
+        with zipfile.ZipFile(io.BytesIO(data)) as package:
+            output = (json.dumps(inspect(package, repair)) + '\n').encode('ascii')
             if len(output) > 256 * 1024:
                 raise ValueError('output budget exceeded')
             sys.stdout.buffer.write(output)
-    except (zipfile.BadZipFile, zlib.error, ValueError, RuntimeError, OSError, EOFError):
+    except (zipfile.BadZipFile, zlib.error, ValueError, RuntimeError, OSError, EOFError, MemoryError):
         sys.exit(65)
