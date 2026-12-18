@@ -366,6 +366,13 @@
       "note": "New-track chooser plate from getdfos.com; lossless WebP"
     }
   ],
+  "dhaze-kit-creator": [
+    {
+      "file": "screenshots/01-kit-creator.webp",
+      "source": "https://fridgegroove-web.github.io/MPCSAMPLE-webpage/assets/Screenshot%202026-08-05%20alle%2000.00.10.png",
+      "note": "Kit Creator desktop screenshot from Dhaze Software"
+    }
+  ],
   "disco-pole": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -976,6 +983,13 @@
       "source": "https://github.com/omarhuertasllc-ops/kaosample-beta",
       "repo": "omarhuertasllc-ops/kaosample-beta",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
+    }
+  ],
+  "kit-maker": [
+    {
+      "file": "screenshots/01-kit-maker.webp",
+      "source": "https://www.kit-maker.com/wp-content/uploads/2026/12/kit-maker-3-app-window-hero.webp",
+      "note": "Kit Maker desktop artwork from the maker’s MPC Sample page"
     }
   ],
   "knockz": [
@@ -1707,6 +1721,21 @@
     }
   ],
   "mpc-sample-kit": [],
+  "mpc-sample-router": [
+    {
+      "file": "screenshots/01-router.webp",
+      "source": "https://h1tmakers.com/mpc-sample-router/shots/main-modern.webp",
+      "note": "MPC Sample Router desktop interface from H1TMAKERS"
+    }
+  ],
+  "mpc-sample-project-converter": [
+    {
+      "file": "screenshots/01-project-converter.webp",
+      "source": "https://www.padbangers.com/assets/images/full-app.webp",
+      "repo": "padbangers/mpc-sample-converter-site",
+      "note": "MPC Sample Project Converter desktop interface from Padbangers"
+    }
+  ],
   "mpc-sample-screen-bridge": [
     {
       "file": "screenshots/01-sample-view.webp",
@@ -1851,6 +1880,13 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.3.0.12)"
     }
   ],
+  "mpc-tutorials-sample": [
+    {
+      "file": "screenshots/01-interactive-guide.webp",
+      "source": "https://mpctutorials.com/sample/",
+      "note": "Interactive guide captured by Sample Mods on MPC Tutorials"
+    }
+  ],
   "mpc-ui-toolkit": [
     {
       "file": "screenshots/01-birds-demo.webp",
@@ -1950,6 +1986,13 @@
       "source": "https://raw.githubusercontent.com/WorldLinkStudio/mpcsample/main/demo.jpg",
       "repo": "WorldLinkStudio/mpcsample",
       "note": "Project demo image (599x599, unchanged); repo licence GPL-3.0"
+    }
+  ],
+  "mpsee": [
+    {
+      "file": "screenshots/01-kit-builder.webp",
+      "source": "https://boorch.github.io/mpsee/",
+      "note": "Kit builder captured by Sample Mods in the public mpsee web app"
     }
   ],
   "mpselector": [

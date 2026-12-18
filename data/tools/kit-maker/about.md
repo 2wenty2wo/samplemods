@@ -1,0 +1,1 @@
+Kit Maker builds multiple kits at once, so you can swap kits without moving each sound back to its usual pad. The [current desktop release](https://www.kit-maker.com/releases/) runs on Apple Silicon Macs and Windows 10 or 11.

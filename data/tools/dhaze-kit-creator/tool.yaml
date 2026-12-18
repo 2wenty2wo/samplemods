@@ -1,0 +1,13 @@
+name: MPC Sample · Kit Creator
+description: >-
+  Build 16-pad kits from your samples or convert Akai XPM programs, Maschine kits and Ableton Drum Racks for the MPC Sample.
+author: Dhaze Software
+website: https://fridgegroove-web.github.io/MPCSAMPLE-webpage/mpc-sample-kit-creator.html
+author_url: https://fridgegroove-web.github.io/MPCSAMPLE-webpage/
+price_note: "€29" # Dhaze Software catalog
+tags: [kits, samples, converter, drums]
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+price: paid
+source: closed

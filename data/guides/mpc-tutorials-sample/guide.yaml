@@ -1,0 +1,12 @@
+name: MPC Sample · Interactive Guide
+description: >-
+  Tap a control to see what it does, or search for a task and follow the highlighted buttons and knobs step by step.
+author: MPC Tutorials
+website: https://mpctutorials.com/sample/
+author_url: https://mpctutorials.com/
+tags: [beginner, lessons, reference]
+install: none
+runs_on: [docs]
+audience: [musician, curious]
+price: free
+source: closed
