@@ -14,5 +14,4 @@ runs_on: [device]
 audience: [musician]
 tags: [synth, fm, granular, sequencer]
 price: pay-what-you-want
-price_note: "€2.99 minimum, €9.99 suggested"
 source: closed
