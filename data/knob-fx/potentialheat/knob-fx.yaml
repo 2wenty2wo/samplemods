@@ -1,0 +1,19 @@
+name: PotentialHeat
+description: >-
+  A soft clipper and saturator that rounds off peaks on drums, breaks or a full mix.
+  Runs as a Knob FX on the MPC Sample, with Drive, Tone and Mix on the knobs and Preset, Type
+  and Output on Shift.
+repo: PotentialBreakfast/mpc-vst-potentialheat
+author: PotentialBreaks
+tags: [knob-fx, effect, saturation, dynamics]
+install: sd-card
+firmware: 1.4.0+ # Release notes: "MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on)."
+status: experimental # tested.json lists only "MPC One".
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
+downloads:
+  - label: PotentialHeat — MPC Sample ZIP
+    release_prefix: v
+    asset_pattern: "PotentialHeat-*-akai-vst2.zip"

@@ -1,0 +1,19 @@
+name: PotentialGrit
+description: >-
+  Switch between dust, bit crushing, filtering, kill EQ, echo, chopping and ring modulation.
+  Runs as a Knob FX on the MPC Sample, with Effect, Mix and Output on the knobs and Cutoff
+  (Filter), Bits (Crush) and Dust on Shift.
+repo: PotentialBreakfast/mpc-vst-potentialgrit
+author: PotentialBreaks
+tags: [knob-fx, effect, lo-fi, multi-fx, filter]
+install: sd-card
+firmware: 1.4.0+ # Release notes: "MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on)."
+status: experimental # tested.json lists only "MPC One".
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
+downloads:
+  - label: PotentialGrit — MPC Sample ZIP
+    release_prefix: v
+    asset_pattern: "PotentialGrit-*-akai-vst2.zip"

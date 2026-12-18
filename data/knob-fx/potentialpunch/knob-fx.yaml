@@ -1,0 +1,19 @@
+name: PotentialPunch
+description: >-
+  A transient shaper that sharpens or softens drum hits and shortens or lifts their tails.
+  Runs as a Knob FX on the MPC Sample, with Attack, Sustain and Mix on the knobs and Preset,
+  Speed and Output on Shift.
+repo: PotentialBreakfast/mpc-vst-potentialpunch
+author: PotentialBreaks
+tags: [knob-fx, effect, dynamics]
+install: sd-card
+firmware: 1.4.0+ # Release notes: "MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on)."
+status: experimental # tested.json lists only "MPC One" and "MPC Key 37".
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
+downloads:
+  - label: PotentialPunch — MPC Sample ZIP
+    release_prefix: v
+    asset_pattern: "PotentialPunch-*-akai-vst2.zip"
