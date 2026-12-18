@@ -107,6 +107,19 @@ try {
 	assert.deepEqual(seen,['A','B','C','D']);
 	const release = await main(root,false,env,api,async ({row})=>({row:{...row,release_prefix:'A-v.'},url:'https://example.org/zip'}),0);
 	assert.equal(release.length,1);
+	const akai = ['A','B'].map((label, i) => {
+		const pattern = `${label}-*-akai-vst2.zip`;
+		const selector = `${label}-v:${pattern}`;
+		meta.packages[selector] = {...old, held:true, url:`https://github.com/${repo}/releases/download/${label}-v1.0.0/${label}-1.0.0-akai-vst2.zip`};
+		meta.inspections.demo[selector] = {baseline};
+		return rows[i].replace('*-mpc.zip', pattern);
+	});
+	write(file,data+akai.join('')+rows[2]);recordGood();
+	assert.match(report, /Download 1: /);
+	assert.match(report, /Download 2: /);
+	seen.length = 0;
+	await main(root,false,env,api,miss,0);
+	assert.deepEqual(seen, ['C'], 'manual Akai alerts must not consume the MPC repair budget');
 	const bundle = [baseline, {...baseline,name:'Delay'}];
 	write(file,text);old.held=false;
 	meta.inspections.demo[key]={controls:bundle,fingerprint:old.url};save();

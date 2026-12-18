@@ -248,7 +248,7 @@ properties:
           pattern: '^[A-Za-z0-9_.-]+$'
         asset_pattern:
           type: string
-          pattern: '^[A-Za-z0-9_.-]*\*-mpc\.zip$'
+          pattern: '^(?:[\w.-]*\*-mpc|[a-zA-Z0-9][\w.-]*-\*-akai-vst2)\.zip$'
         path:
           type: string
           pattern: '^(downloads\/)?([\w.-]+-[vV]?)\*((?:-[\w-]+)?\.zip)$'

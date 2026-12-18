@@ -8,6 +8,7 @@ import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { render } from './catalog-health.js';
 import { request } from './check-star-list.js';
 import { packageKey } from './downloads.js';
+import { findReplacement, repairableSelector } from './download-match.js';
 import { git, publishRepairs } from './publish-repairs.js';
 
 // A held package can outlive its repository. Require a prior good copy
@@ -68,7 +69,7 @@ async function plan(root, lookup, turn, skip, releaseLookup) {
 		}
 		if (!downloads?.length && record.release_prefix) enqueue(null, record.release_prefix, {});
 		for (const [index, row] of (downloads ?? []).entries()) {
-			if (row.url || row.pin_reason) continue;
+			if (!repairableSelector(row)) continue;
 			const key = packageKey(row);
 			const old = meta.packages?.[key];
 			const inspection = meta.inspections?.[id]?.[key];
@@ -121,7 +122,7 @@ async function plan(root, lookup, turn, skip, releaseLookup) {
 
 export async function main(root, sync, env, api = request, lookup, turn = Math.floor(Date.now() / 86400000), releaseLookup) {
 	if (sync && (!env.GITHUB_TOKEN || !env.GITHUB_REPOSITORY)) throw Error('Missing GitHub credentials');
-	lookup ??= (await import('./download-match.js')).findReplacement;
+	lookup ??= findReplacement;
 	releaseLookup ??= (await import('./release-repair.js')).releaseRepair;
 	if (!sync) return (await plan(root, lookup, turn, () => false, releaseLookup)).map(({ title, body }) => ({ title, body }));
 	return publishRepairs(root, env.GITHUB_REPOSITORY, (url, method, body) => api(url, env.GITHUB_TOKEN, method, body),

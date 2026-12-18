@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
 import { GITHUB_REPO_RE, readEntries } from './catalog.js';
-import { PACKAGE_PATH } from './downloads.js';
+import { ASSET_PATTERN, PACKAGE_PATH } from './downloads.js';
 import { README_PATH_RE, cachedReadmePath, markReadme, readmeForEntry } from './readme-cache.js';
 import { deriveVersionFromTitle } from './watch.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
@@ -227,6 +227,10 @@ try {
 	for (const selector of ['keys-*-portable.zip', 'kit-*.zip', 'downloads/field-*-mpc.zip']) {
 		write('apps/player/app.yaml', playerRecord + `downloads:\n  - label: ZIP\n    path: ${selector}\n`);
 		assert.equal(validate().status, 0, selector);
+	}
+	for (const pattern of ['Player-*-akai-vst2.zip', '*-akai-vst2.zip', 'Player-*-mpc-sdk.zip']) {
+		write('apps/player/app.yaml', playerRecord + `downloads:\n  - label: ZIP\n    release_prefix: v\n    asset_pattern: "${pattern}"\n`);
+		assert.equal(validate().status === 0, pattern === 'Player-*-akai-vst2.zip', pattern);
 	}
 	const download = (url, extra = '') => write('apps/player/app.yaml', playerRecord +
 		`downloads:\n  - label: Player\n    url: ${url}\n${extra}`);
@@ -848,6 +852,7 @@ for (const bad of ['../orgs', 'owner/..', 'owner/.', 'a/b?x=1', 'a/b#x', 'a/b%2e
 
 // Keep the schema and runtime path rules in sync.
 const schemaProps = yaml.load(fs.readFileSync(new URL('../schema/mod.yaml', import.meta.url), 'utf8')).properties;
+assert.equal(schemaProps.downloads.items.properties.asset_pattern.pattern, ASSET_PATTERN.source);
 assert.equal(schemaProps.downloads.items.properties.path.pattern, PACKAGE_PATH.source);
 for (const bad of ['../echo-*.zip', 'dir/echo-*.zip', 'downloads//echo-*.zip', 'echo-*-*.zip', 'echo-*.zip?x', '*-mpc.zip']) {
 	assert.ok(!PACKAGE_PATH.test(bad), bad);
