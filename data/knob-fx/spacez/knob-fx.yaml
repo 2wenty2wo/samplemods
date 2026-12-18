@@ -1,0 +1,17 @@
+name: Spacez
+description: >-
+  Twelve reverb algorithms with ten knobs that change meaning per algorithm, freeze and a footswitch that steps through them. Runs as a Knob FX on the MPC Sample, with Mix, Decay and Size on the knobs and Algo, Delay and High on Shift.
+repo: GreasyCratez/Spacez
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - reverb
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Release notes: "Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later)."
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
