@@ -1,0 +1,20 @@
+name: PotentialWarp
+description: >-
+  Choose from 16 tempo-synced patterns for stutters, half-speed playback, tape stops, reverses
+  and gates.
+  Runs as a Knob FX on the MPC Sample, with Pattern, Mix and Swing on the knobs and Length, Warp
+  and Output on Shift.
+repo: PotentialBreakfast/mpc-vst-potentialwarp
+author: PotentialBreaks
+tags: [knob-fx, effect, glitch]
+install: sd-card
+firmware: 1.4.0+ # Release notes: "MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on)."
+status: experimental # tested.json lists only "MPC One".
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
+downloads:
+  - label: PotentialWarp — MPC Sample ZIP
+    release_prefix: v
+    asset_pattern: "PotentialWarp-*-akai-vst2.zip"

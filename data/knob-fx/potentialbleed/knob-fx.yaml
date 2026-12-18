@@ -1,0 +1,19 @@
+name: PotentialBleed
+description: >-
+  Adds a quiet sound after each hit, like snare wires buzzing or a piano soundboard ringing.
+  Runs as a Knob FX on the MPC Sample, with Bleed, Source and Decay on the knobs and Tone,
+  Chance and Output on Shift.
+repo: PotentialBreakfast/mpc-vst-potentialbleed
+author: PotentialBreaks
+tags: [knob-fx, effect, resonator]
+install: sd-card
+firmware: 1.4.0+ # Release notes: "MPC Sample: works as a Knob FX (firmware 1.4.0 or later, Custom Plug-In Support on)."
+status: experimental # tested.json lists only "MPC One".
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT
+downloads:
+  - label: PotentialBleed — MPC Sample ZIP
+    release_prefix: v
+    asset_pattern: "PotentialBleed-*-akai-vst2.zip"
