@@ -1,4 +1,6 @@
 name: Melodee
+# v0.17.1 release notes: kit MIDI FX and the project rename fix.
+note: Back up Melodee/Projects before updating. Saving in 0.17.0 or earlier removes drum kit MIDI effects. Use 0.17.1 or later to avoid overwriting another project after a failed rename.
 description: >-
   A 16-track MPC Sample groovebox with drum kits, sampled instruments, VST instruments and effects,
   MIDI tracks, patterns, scenes and song arrangement.

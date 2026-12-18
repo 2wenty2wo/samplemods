@@ -1,4 +1,6 @@
 name: MPC SXL
+# mpcsxl.com installer, boot menu migration.
+note: Adding a boot menu changes the startup files on your card. Back up the card first and leave extra space for migration and recovery copies.
 description: >-
   An early-alpha MPC Sample mod with up to 32 tracks, sequence launching, a Sample Library,
   NAM amp modelling, CLAP plugins, USB host/audio, a live looper and strum. Install from
