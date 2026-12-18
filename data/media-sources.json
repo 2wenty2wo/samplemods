@@ -4050,6 +4050,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.0"
     }
   ],
+  "sitarz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Sitarz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Sitarz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Sitarz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Sitarz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
+    }
+  ],
   "rexz": [
     {
       "file": "screenshots/01-knob-fx.webp",
