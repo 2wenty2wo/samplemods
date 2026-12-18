@@ -3942,5 +3942,13 @@
       "repo": "mattaereal/awesome-mpc-sample",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from rhythm-slicer-v2.0.0"
     }
+  ],
+  "knobfx-cli": [
+    {
+      "file": "screenshots/01-dashboard.webp",
+      "source": "https://github.com/lukpe/knobfx-cli/blob/1d8366bc02e3f1eba5b0806a4bac0aa6135fe3cf/docs/screenshot.png",
+      "repo": "lukpe/knobfx-cli",
+      "note": "From the project README, converted to lossless WebP"
+    }
   ]
 }
