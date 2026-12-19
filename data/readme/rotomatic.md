@@ -1,75 +1,78 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark-theme.png">
+    <img width="1300" alt="Rotomatic by Bruderklang" src="images/logo-light-theme.png">
+  </picture>
+</p>
+  
 # Rotomatic for MPC Sample (running Melodee OS)
+This is Rotomatic as a CLAP plug-in for the **MPC Sample**, running under [Melodee](https://github.com/keremimo/melodee-sample). 
 
-This is Rotomatic as a CLAP plug-in for the **MPC Sample**, running under [Melodee](https://github.com/keremimo/melodee-sample). It's the little sibling of the [Rotomatic VST3](https://bruderklang.com/things/rotomatic/).
+It's the little sibling of the **[Rotomatic VST3](https://bruderklang.com/things/rotomatic/)**.
 
 Marbles bounce around inside a spinning polygon, and every time one hits a wall it plays a note from the scale you picked. Turn up the gravity, add marbles, change the shape, and see what falls out.
+| Scale Mode | Custom Scale | Pool Mode |
+|---|---|---|
+|<img width="1280" height="960" alt="Scale Mode" src="images/scale-mode.jpg" />|<img width="1280" height="960" alt="Custom Scale" src="images/custom-scale.jpg" />|<img width="1280" height="960" alt="Pool Mode" src="images/pool-mode.jpg" />|
 
-## What you need
 
-- An MPC Sample running **Melodee 0.13.2 or newer**.
-- .xpm programs (demo program provided)
-- To play the notes with **MIDI only** (driving other tracks instead of Rotomatic's own sound), you need a Melodee build that passes plug-in notes on to other tracks. Stock Melodee doesn't do that yet. Until it does, use [this fork](https://github.com/m-brudi/melodee-sample/tree/plugin-midi-out). **Program** mode works on stock Melodee.
 
-## Install
 
-1. Download the zip from the [latest release](../../releases/latest) and unzip it.
-2. Copy `Rotomatic.clap` into `Melodee/Plugins/` on the SD card.
-3. Put the card back in, start Melodee, and pick **Rotomatic** as a track's plug-in.
+### What you need
+- [Melodee 0.17.1](https://github.com/keremimo/melodee-sample/releases) or newer
+- A keygroup (.xpm program), plug-in or MIDI track to put Rotomatic on
 
-No `.xpm` programs of your own yet? The zip also has a `Rotomatic Demo XPM` folder. Copy it into Melodee's expansions folder, `Melodee/Samples/Expansions/` on the card. Any folder on the card works too, but that one is easy to find. It's a plain saw wave, nothing fancy, but it gets the marbles making noise. Push the encoder and browse to `Melodee/Samples/Expansions/Rotomatic Demo XPM`.
+### Quick start
+1. Download `RotomaticMidiFx.clap` from the [latest release](../../releases/latest).
+2. Copy it to `Melodee/Plugins/` on the SD card.
+3. Put Rotomatic in the track's MIDI FX chain: **Stage → B2 → MIDI FX**.
+4. Push the encoder to go full screen.
+5. Press **+ / −** to add or remove marbles.
+6. Turn the encoder to spin the polygon by hand.
+7. Hold **SHIFT** for more parameters.
+8. While holding SHIFT, turn the encoder for the second set.
+9. **Set Timing to a division to lock the notes to the beat.**
 
-## Playing it
+### Important
+- Pads need the chromatic layout, starting from C2 (pad 1 = C2), to work as intended.
+- With Timing on, the MPC has to be playing, or you won't hear any notes.
 
-Drop in a marble with **+** and let it bounce. Every wall hit plays a note from your scale, and harder hits play louder if you want them to. That's it. The rest is just tweaking how chaotic it gets.
+### Modes
+**Custom**: pads 1–12 turn C to B on or off, pad 13 resets to the root key.
 
-### The screen
+**Pool**: each pad drops a marble that always plays that pad's note (up to 12). See Other controls below.
 
-| Control | What it does |
-|---|---|
-| Knobs 1–3 | **Shape**, **Rotation**, **Gravity** |
-| Hold **SHIFT** + knobs 1–3 | **Scale**, **Key**, **Note length** |
-| Encoder wheel | Spin the polygon by hand. Auto-rotation takes over again when you stop, in the direction you last spun it. |
-| Encoder push | Program: open the sound browser. MIDI only: pick the MIDI channel. |
-| **−** / **+** | One marble less / more. Press both at once to empty the container. |
-| Pads 14–16 | Turn octaves −1 / 0 / +1 on and off. Notes are picked from whichever octaves are on. |
+### Knobs
+| Control | Name | What it does |
+|---|---|---|
+| K1 | **Shape** | Triangle to octagon |
+| K2 | **Rotation** | Rotation speed (0–100%). The encoder sets the direction. |
+| K3 | **Gravity** | −20 to 20. Negative pulls the marbles up, 0 leaves them floating. |
+| SHIFT + K1 (set 1) | **Scale** | One of 10 scales, or the Custom or Pool mode |
+| SHIFT + K2 (set 1) | **Key** | The scale's root key |
+| SHIFT + K3 (set 1) | **Length** | Note length (0.1–2 s) |
+| SHIFT + K1 (set 2) | **Timing** | Off: notes play on collision. 1:1 / 1:2 / 1:3 / 1:4 / 1:5 / 1:6 / 1:7 / 1:8 - notes wait for the next division of the beat. |
+| SHIFT + K2 (set 2) | **Collision** | Marbles also bounce off each other, playing more notes |
+| SHIFT + K3 (set 2) | **Velocity** | Impact (harder hit = louder) or a fixed velocity from 1 to 127 |
 
-- **Shape** is the polygon: triangle up to octagon.
-- **Rotation** is the spin speed (0–100%). The encoder wheel sets the direction.
-- **Gravity** goes from −20 to 20. Negative gravity pulls the marbles up, and 0 leaves them floating wherever they're heading.
-- **Note length** runs from 0.1 to 2 seconds.
+### Other controls
+| Control | Mode | What it does |
+|---|---|---|
+| + / − | Scales, Custom | Add / remove a marble (up to 10) |
+| + / − | Pool | Shift the pads' octave for the next marbles |
+| + and − together | All | Remove all marbles |
+| Pads 14, 15, 16 | Scales, Custom | Turn octaves −1 / 0 / +1 on or off |
+| Pads 1–12 | Custom | Turn notes C to B on or off |
+| Pad 13 | Custom | Reset the custom notes to the root key |
+| ERASE | Pool | Erase mode on / off: pads remove their marbles |
 
-### Sound
+### Good to know
+- SEQ RECORD records your pad presses, not Rotomatic's notes: Melodee records the notes before the MIDI FX chain. Freeze the track to keep what Rotomatic played.
 
-- **Program**: Rotomatic plays its notes with an MPC `.xpm` program. Push the encoder to open the browser: turn the wheel to move, push or **+** to open a folder or load a program, **−** to go back up. Rest on a program for a moment to hear a preview.
-- **MIDI only**: Rotomatic stays quiet and sends its notes on a MIDI channel. Push the encoder, turn it to pick the channel, and push again. Then set another track to listen on that channel. This needs the Melodee build mentioned above.
+## Credits and license
 
-### Scales
+Rotomatic is made by [Bruderklang](https://bruderklang.com). It runs on [Melodee](https://github.com/keremimo/melodee-sample) by Kerem Kiliç (Ellic Studio).
 
-**Scale** (SHIFT + knob 1) picks one of the usual suspects (Major, Minor, Harmonic and Melodic minor, the modes, Blues), plus two specials:
+Free to use, including in commercial music. Please don't sell it or bundle it with anything paid. See [LICENSE.txt](LICENSE.txt). Third-party components are listed in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
-- **Custom**: pads 1–12 turn notes C to B on and off, so you can build your own scale. Pad 13 resets it to the root note.
-- **Pool**: every pad drops in a marble that always plays that pad's note, so you choose exactly what's bouncing around. Hit **ERASE**, then pads to take marbles out (tap **ERASE** again to stop). **−** / **+** shift the pads up and down an octave. **−** and **+** at once clears them all. Up to 12 marbles.
-
-### More settings
-
-These live on the plug-in's parameter pages:
-
-- **Timing**
-  - **Sync** off: notes play the moment a marble hits a wall.
-  - **Sync** on: notes wait for the next beat division (**Division** 1:1 = a beat, 1:2, 1:4, 1:8), so the chaos lands on the grid. Sync follows the MPC's transport, so with Sync on you only hear notes while it's playing.
-- **Marbles**
-  - **Marbles Collision**: marbles bounce off each other too, not just the walls. Expect more notes.
-  - **Volume From Velocity**: hits play louder the harder they are. Off, every note plays at **Volume**.
-- **Output**: **Sound** and **MIDI Channel**, see above.
-
-### Pad lights
-
-The pads Rotomatic uses light up: the track colour for what's on, faint white for what you can turn on, and white for reset.
-
-**Set the pads to C chromatic.** Rotomatic only sees which notes the pads send, not which pad you hit. So the octave buttons (pads 14–16) and the Custom scale pads only work when the pads are laid out chromatically from C, with pad 1 on C2. Hold the **SAMPLE** button to open the pad layout and pick Chromatic with C as the root. Keep the default octave and no transpose. On any other layout the pads play other notes, and Rotomatic reacts to those instead, so the octave pads may end up toggling something else or nothing at all. Pool doesn't care: there, every pad just drops a marble with whatever note it plays.
-
-## Bugs and feedback
-
-Open an [issue](../../issues) or write to michal@bruderklang.com.
-
-Made by [Bruderklang](https://bruderklang.com). Melodee is by Kerem Kilic.
+Rotomatic is not affiliated with or endorsed by inMusic or Akai Professional. MPC and MPC Sample are trademarks of inMusic Brands.

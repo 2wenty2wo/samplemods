@@ -1,7 +1,7 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-12-17",
+    "updated": "2026-12-19",
     "entries": {
       "sampqol-os": {
         "versions": "0.1.4.7 – 0.5.2",
@@ -13,15 +13,16 @@
       "melodee-sample": {
         "versions": "0.1.0 – 0.18.1",
         "status": "Works",
-        "checked_by": "Tested; 1.4: user report",
+        "checked_by": "Tested",
         "notes": "Update it by replacing its folder",
-        "versions_1_4": "0.10.4"
+        "versions_1_4": "0.10.4, 1.0.3"
       },
       "mpc-simple": {
         "versions": "1.0 Beta 1 – Beta 17",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": ""
+        "notes": "",
+        "versions_1_4": "1.0 Beta 17"
       },
       "mpc-sample-tracker": {
         "versions": "0.1.0 – 0.1.1",
@@ -33,19 +34,22 @@
         "versions": "v1.7b – v2.2L",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": "Copy its release folder as it is. Its MPC600S data folder is then inside it: to use the one at the top of the card, add an empty sampleboot.inplace file. From v2.2J it starts at once from SampleBoot (before, it waited about 45 s)"
+        "notes": "Copy its release folder as it is. Its MPC600S data folder is then inside it: to use the one at the top of the card, add an empty sampleboot.inplace file. From v2.2J it starts at once from SampleBoot (before, it waited about 45 s)",
+        "versions_1_4": "v2.2L – v2.3"
       },
       "am-mod": {
         "versions": "r30d-beta3 – r32e1",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": "Needs SampleBoot 1.0.3 or later. Copy the contents of its autorun folder into autorun/mods/<name>/"
+        "notes": "Needs SampleBoot 1.0.3 or later. Copy the contents of its autorun folder into autorun/mods/<name>/. On firmware 1.4 use r33a, the build for 1.4: it also needs the stock app 1.3.0.12, added with Am MOD's own installer",
+        "versions_1_4": "r33a"
       },
       "dfos": {
         "versions": "V.0.1.105 – V.0.4.4",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": "V.0.4.4: copy its release folder as it is"
+        "notes": "V.0.4.4: copy its release folder as it is",
+        "versions_1_4": "V.0.4.4"
       },
       "rhythmer-os": {
         "versions": "0.2.0 – 0.4.0",
@@ -58,19 +62,28 @@
         "versions": "alpha.0.1.0",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": "Install it with the SampleBoot option of its installer, or see MPC SXL"
+        "notes": "Install it with the SampleBoot option of its installer, or see MPC SXL",
+        "versions_1_4": "✓"
       },
       "mpc-calculator": {
         "versions": "0.1.1-beta",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": ""
+        "notes": "",
+        "versions_1_4": "0.1.1-beta"
+      },
+      "dsb": {
+        "versions": "–",
+        "status": "–",
+        "checked_by": "Tested",
+        "notes": "Like D.S.B Pro: its own folder in autorun/mods/ with everything from the zip, plus an empty sampleboot.inplace file",
+        "versions_1_4": "1.0 Beta"
       }
     },
     "stock": {
       "versions": "✓",
       "status": "Works",
-      "checked_by": "Tested; 1.4: user report",
+      "checked_by": "Tested",
       "notes": "On 1.4, checked in the Virtual MPC Sample emulator and on a real MPC",
       "versions_1_4": "✓"
     }
