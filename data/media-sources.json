@@ -2134,18 +2134,46 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
     }
   ],
+  "groovomatic": [
+    {
+      "file": "screenshots/01-flower.webp",
+      "source": "https://github.com/Bruderklang/groovomatic-clap/releases/tag/v0.1.0",
+      "repo": "Bruderklang/groovomatic-clap",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Groovomatic v0.1.0 running in Melodee v0.17.1"
+    },
+    {
+      "file": "screenshots/02-bands.webp",
+      "source": "https://github.com/Bruderklang/groovomatic-clap/releases/tag/v0.1.0",
+      "repo": "Bruderklang/groovomatic-clap",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Groovomatic v0.1.0 running in Melodee v0.17.1"
+    }
+  ],
   "rotomatic": [
     {
       "file": "screenshots/01-rotomatic.webp",
-      "source": "https://github.com/m-brudi/rotomatic-mpc/releases/tag/v0.1.0",
-      "repo": "m-brudi/rotomatic-mpc",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Rotomatic running in Melodee v0.17.1"
+      "source": "https://github.com/Bruderklang/rotomatic-clap/releases/tag/v0.2.1",
+      "repo": "Bruderklang/rotomatic-clap",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Rotomatic v0.2.1 running in Melodee v0.17.1"
     },
     {
       "file": "screenshots/02-scale-controls.webp",
-      "source": "https://github.com/m-brudi/rotomatic-mpc/releases/tag/v0.1.0",
-      "repo": "m-brudi/rotomatic-mpc",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Rotomatic running in Melodee v0.17.1"
+      "source": "https://github.com/Bruderklang/rotomatic-clap/releases/tag/v0.2.1",
+      "repo": "Bruderklang/rotomatic-clap",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Rotomatic v0.2.1 running in Melodee v0.17.1"
+    },
+    {
+      "file": "screenshots/03-timing-controls.webp",
+      "source": "https://github.com/Bruderklang/rotomatic-clap/releases/tag/v0.2.1",
+      "repo": "Bruderklang/rotomatic-clap",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Rotomatic v0.2.1 running in Melodee v0.17.1"
+    }
+  ],
+  "sketchomatic": [
+    {
+      "file": "screenshots/01-skyline.webp",
+      "source": "https://github.com/Bruderklang/sketchomatic-clap/releases/tag/v0.3.0",
+      "repo": "Bruderklang/sketchomatic-clap",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Sketchomatic v0.3.0 running in Melodee v0.17.1"
     }
   ],
   "runmpc": [
