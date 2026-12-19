@@ -1,0 +1,15 @@
+name: Sketchomatic
+description: >-
+  Draw a melody in Melodee 0.17.1 or later. Move the pen up and down with the fader and left or right
+  with the encoder, then press play to hear your drawing as MIDI notes.
+repo: Bruderklang/sketchomatic-clap
+author: Bruderklang
+hosts: [melodee-sample]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+# README: "Sketchomatic turns your **MPC Sample** into a drawing toy that plays music." No explicit MPC Sample test reported.
+status: experimental
+price: free
+source: closed # Freeware plug-in; no source code published.
+tags: [clap, sequencer, midi]

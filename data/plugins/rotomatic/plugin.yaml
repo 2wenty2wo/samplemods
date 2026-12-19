@@ -1,15 +1,15 @@
 name: Rotomatic
 description: >-
-  A generative CLAP sequencer for Melodee 0.13.2 or newer. Each time a marble hits the wall of a spinning polygon,
-  it plays a note from your chosen scale using an MPC program.
-repo: m-brudi/rotomatic-mpc
-author: Bruderklang # README: "Made by [Bruderklang](https://bruderklang.com)."
-hosts: [melodee-sample] # README: "An MPC Sample running **Melodee 0.13.2 or newer**."
+  Turn a spinning polygon into a melody in Melodee 0.17.1 or later. Each time a marble hits a wall,
+  it plays a note from your scale. Add marbles with + or sync the notes to the beat with Timing.
+repo: Bruderklang/rotomatic-clap
+author: Bruderklang
+hosts: [melodee-sample]
 install: sd-card
 runs_on: [device]
 audience: [musician]
-status: removed # Repository and release pages unavailable. Previously experimental; no confirmed hardware test.
+# README: "Put Rotomatic in the track's MIDI FX chain" No explicit MPC Sample test reported.
+status: experimental
 price: free
-source: closed # The repository contains only a README. The release provides a compiled plug-in and demo program.
+source: closed # Freeware plug-in; no source code published.
 tags: [clap, sequencer, generative, midi]
-note: Program mode works in stock Melodee. To send notes to other tracks in MIDI-only mode, use the Melodee fork linked in the README.
