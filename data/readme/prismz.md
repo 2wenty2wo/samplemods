@@ -1,5 +1,7 @@
 # Prismz
 
+![Prismz](docs/screenshots/prismz.png)
+
 A four-module colour console for Akai MPC standalones, by GreasyCratez. Modelled on the Hologram Electronics Chroma
 Console: four modules in a chain, five effects in each, every one of them with its own colour. All DSP and artwork is
 our own; no code, samples or graphics from the pedal are used.

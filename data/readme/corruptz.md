@@ -1,5 +1,7 @@
 # Corruptz
 
+![Corruptz](docs/screenshots/corruptz.png)
+
 A monophonic three-voice PLL harmonizer for the MPC, modelled on the EarthQuaker Devices Data Corrupter pedal. Your
 input becomes a square-wave fuzz; a phase-locked oscillator plays one of eight harmonics above it (with glide or a
 laser vibrato); a subharmonic plays one to three octaves below it; a three-voice mixer blends them. Play single notes.

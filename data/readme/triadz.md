@@ -1,5 +1,7 @@
 # Triadz
 
+![Triadz](docs/screenshots/triadz.png)
+
 A three-voice diatonic pitch shifter and delay for Akai MPC standalone, by GreasyCratez. An effect: it also runs on the
 MPC Sample as Knob FX. Original code, a recreation in spirit of a well-known three-voice harmonizer pedal; no maker name or logo is used.
 

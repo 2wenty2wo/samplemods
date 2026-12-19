@@ -6,9 +6,14 @@
   },
   "mpc-simple": {
     "url": "https://sourceforge.net/projects/mpcsimple/rss?path=/",
-    "fingerprint": "/MPC-Simple-1.0-Beta-17.zip | Mon, 14 Dec 2026 03:01:10 UT",
-    "checked_at": "2026-12-14T10:30:21.763Z",
+    "fingerprint": "/MPC-Simple-1.0-Beta-18.zip | Sat, 19 Dec 2026 19:30:17 UT",
+    "checked_at": "2026-12-19T21:31:48.106Z",
     "items": [
+      {
+        "title": "/MPC-Simple-1.0-Beta-18.zip",
+        "published_at": "2026-12-19T19:30:17.000Z",
+        "html_url": "https://sourceforge.net/projects/mpcsimple/files/MPC-Simple-1.0-Beta-18.zip/download"
+      },
       {
         "title": "/MPC-Simple-1.0-Beta-17.zip",
         "published_at": "2026-12-14T03:01:10.000Z",
@@ -53,11 +58,6 @@
         "title": "/MPC-Simple-1.0-Beta-9.zip",
         "published_at": "2026-11-23T03:39:13.000Z",
         "html_url": "https://sourceforge.net/projects/mpcsimple/files/MPC-Simple-1.0-Beta-9.zip/download"
-      },
-      {
-        "title": "/MPC-Simple-1.0-Beta-8.zip",
-        "published_at": "2026-11-22T05:04:07.000Z",
-        "html_url": "https://sourceforge.net/projects/mpcsimple/files/MPC-Simple-1.0-Beta-8.zip/download"
       }
     ]
   },

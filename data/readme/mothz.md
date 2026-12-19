@@ -1,5 +1,7 @@
 # Mothz 0.1.0
 
+![Mothz](docs/screenshots/mothz.png)
+
 A four-channel stereo granular looper for MPC Standalone from GreasyCratez. Insert it on a track with audio. The XY page opens first. Start with First Flight, then try Night Garden on a short phrase. Each pad moves the position horizontally and changes grain duration vertically. The four colors stay with the same loops throughout.
 
 ## Install

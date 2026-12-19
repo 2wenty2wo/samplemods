@@ -1,5 +1,7 @@
 # Gatez
 
+![Gatez](docs/screenshots/gatez.png)
+
 A digital reverb for Akai MPC standalones with the 80s gated sound as its hero: Room, two Halls, Plate, a ping-pong
 Delay and Gate, with four gate shapes (Gate, Nonlin, Reverse, Duck) on the deck. Modelled on the RV-2 Digital Reverb pedal
 (a GreasyCratez recreation: our own code and our own face, no brand, logo or text of the original anywhere in the

@@ -1,5 +1,7 @@
 # Grazerz
 
+![Grazerz](docs/screenshots/grazerz.png)
+
 A granular sample-slice repeater for Akai MPC standalones. It grazes a tiny slice off what you play and repeats it,
 pitched up in steps, forward or backward, grabbed by hand (the GRAB footswitch) or on its own clock (AGR). A
 GreasyCratez recreation: our own code and our own face, no brand, logo or text of the original in the plugin.

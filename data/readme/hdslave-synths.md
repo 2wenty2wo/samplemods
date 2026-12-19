@@ -1,9 +1,9 @@
 # hdslave Synths & Drum Machines
 
-**Work in progress.** Twelve instruments and one stereo effect across four platforms.
+**Work in progress.** Twelve instruments and two effects across four platforms.
 
-- **MPC Sample** has eleven instruments and one stereo effect. **macOS** and **Windows** each have ten instruments and one stereo effect.
-- **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS) runs six plug-ins, including [Machine](#machine), Slink, Reverie, Anvil, Cortex Filter and the SP-16 exclusive [Kerf](#kerf).
+- **MPC Sample** has eleven instruments and one stereo effect. **macOS** and **Windows** each have ten instruments and Cortex Filter. [Zilla](#zilla) also has a macOS build for Apple Silicon.
+- **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS) has eight plug-in downloads in this collection, including the [Zilla](#zilla) vocoder and the SP-16 exclusive [Kerf](#kerf).
 
 **[Downloads & control guides](#downloads--control-guides)** · [Installation & source](#installation--source) · [Donate](#donate)
 
@@ -251,6 +251,19 @@ Move through the eight corners of a stereo filter cube on three axes. Sequence c
   </tr>
 </table>
 
+### [Zilla](https://github.com/hdslave/Zilla)
+
+Shape vocals, drums or other inputs in three modes. Retro combines two analog-style filter banks, Future covers smooth digital vocoding, and Robo handles robotic voice and short feedback delays. The SP-16 panel maps six controls to the hardware encoders, with two XY pads and a routing page for the modulator and carrier. [Zilla 0.4.5 release](https://github.com/hdslave/Zilla/releases/tag/v0.4.5)
+
+<table>
+  <tr>
+    <td align="center"><strong>SP-16</strong> · Future mode with Knobs, XY Pads and Send Split routing</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/previews/sp-16/zilla.webp"><img src="docs/previews/sp-16/zilla.webp" width="780" alt="Zilla’s Crystal Choir preset on SP-16. Six labeled knobs, two XY pads, and the modulator and carrier inputs."></a></td>
+  </tr>
+</table>
+
 <a id="annotated-control-guides"></a>
 
 ## Downloads & control guides
@@ -273,6 +286,7 @@ Select a version for the ZIP or **Guide** for labeled controls. Some guides show
 | [MoonBass](#moonbass) | [0.2.2](https://github.com/hdslave/hdslave-MoonBass-Synth/releases/download/v0.2.2/hdslave-MoonBass-MPC-Sample-v0.2.2.zip) · [Guide](https://github.com/hdslave/hdslave-MoonBass-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
 | [Mystik](#mystik) | [0.4.1](https://github.com/hdslave/hdslave-Mystik-Synth/releases/download/v0.4.1/hdslave-Mystik-MPC-Sample-v0.4.1.zip) · [Guide](https://github.com/hdslave/hdslave-Mystik-Synth/blob/main/docs/control-guides/mpc/README.md) | — |
 | [Cortex Filter](#cortex-filter) | [0.4.0](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/v0.4.0/hdslave-Cortex-Filter-MPC-Sample-v0.4.0.zip) · [Guide](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/mpc/README.md) | [0.4.0](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/v0.4.0/hdslave-Cortex-Filter-freesp16-0.4.0.zip) · [Guide](https://github.com/hdslave/hdslave-Cortex-Filter/blob/main/docs/control-guides/sp16/README.md) |
+| [Zilla](#zilla) | — | [0.4.5](https://github.com/hdslave/Zilla/releases/download/v0.4.5/Zilla-SP16-0.4.5.zip) · [Guide](https://github.com/hdslave/Zilla/blob/v0.4.5/README.md) |
 
 **[All eleven MPC plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v0.11.0-hdslave.1/hdslave-MPC-Sample-11-Plugins-v0.11.0-hdslave.1-Reverie-0.6.9.zip)** · [Pack contents and checksum](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/tag/v0.11.0-hdslave.1) · [hdslaveOS with plug-ins](https://github.com/hdslave/hdslaveOS/releases/latest)
 
@@ -280,13 +294,14 @@ Select a version for the ZIP or **Guide** for labeled controls. Some guides show
 
 ### macOS and Windows
 
-Choose CLAP or VST3 for your host. The macOS builds support Apple Silicon and Intel. Windows builds are x64. Select a version for release notes and checksums.
+Choose CLAP or VST3 where available. The macOS builds are universal unless marked Apple Silicon. Windows builds are x64. Select a version for release notes and checksums.
 
 | Plug-in | macOS | Windows |
 | --- | --- | --- |
 | [Slink 0.9.28](https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.28) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/main/docs/slink-desktop-control-map.webp) | [CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-macOS-universal-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-macOS-universal-VST3.zip) | [CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-Windows-x64-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-Windows-x64-VST3.zip) |
 | [Reverie 0.3.16](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.16) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/desktop-v0.3.16/docs/control-guides/desktop/README.md) | [CLAP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.16/Reverie-0.3.16-macOS-universal-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.16/Reverie-0.3.16-macOS-universal-VST3.zip) | [CLAP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.16/Reverie-0.3.16-Windows-x64-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.16/Reverie-0.3.16-Windows-x64-VST3.zip) |
 | [Anvil 0.6.0](https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/desktop-v0.6.0) · [Setup](https://github.com/hdslave/hdslave-Anvil-Synth/blob/desktop-v0.6.0/mac-clap/README.md) | [CLAP](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/desktop-v0.6.0/hdslave-Anvil-Desktop-0.6.0-macOS-universal-CLAP.zip) | [CLAP](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/desktop-v0.6.0/hdslave-Anvil-Desktop-0.6.0-Windows-x64-CLAP.zip) |
+| [Zilla 0.4.5](https://github.com/hdslave/Zilla/releases/tag/v0.4.5) | [CLAP (Apple Silicon)](https://github.com/hdslave/Zilla/releases/download/v0.4.5/Zilla-Mac-arm64-0.4.5.zip) | — |
 
 [Build all eleven desktop CLAP plug-ins](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) from the desktop collection.
 
@@ -294,11 +309,11 @@ Choose CLAP or VST3 for your host. The macOS builds support Apple Silicon and In
 
 **MPC Sample** — Copy the extracted plug-in files into `Melodee/Plugins/hdslave/` on the microSD card. Keep Slink’s filename, `hdslave TB-MPC-3-P-0.clap`, so existing projects can find it. On an instrument track in hdslaveOS, press **B1** on Stage to switch from **PRESETS** to **PANEL**. Load Cortex Filter in an FX slot.
 
-**SP-16** — Extract a package to the root of the USB stick so its `.clap` file lands in `Plugins/`. In DriftOS, choose **Track Type → Plugin → Select Plugin**, select the instrument and choose **Open UI**. For Cortex Filter, tap **+ ADD** in the Device Rack and choose **PLUGIN** in SELECT FX. To use it on a send or the master, press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. Compatible freesp16 builds offer **Plugin** in an FX1, FX2, Send or Master slot.
+**SP-16** — Extract a package to the root of the USB stick so its `.clap` file lands in `Plugins/`. In DriftOS, choose **Track Type → Plugin → Select Plugin**, select the instrument and choose **Open UI**. For Cortex Filter or Zilla, tap **+ ADD** in the Device Rack and choose **PLUGIN** in SELECT FX. To use an effect on a send or the master, press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. Compatible freesp16 builds offer **Plugin** in an FX1, FX2, Send or Master slot.
 
 **macOS and Windows** — See the [desktop guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) for installation paths.
 
-**Source** — The thirteen plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
+**Source** — The fourteen plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
 
 ```sh
 git clone --recurse-submodules https://github.com/hdslave/hdslave-Synths-and-Drum-Machines.git
@@ -324,6 +339,6 @@ If you'd like to support the work on these plug-ins, you can donate at [ko-fi.co
 
 ## hdslave plug-in license
 
-Kerf’s code is MIT licensed. See [Kerf’s licenses and third-party notices](https://github.com/hdslave/kerf/blob/v0.6.6/release-docs/LICENSES.txt).
+Kerf and Zilla are MIT licensed. See their licenses and third-party notices. [Kerf](https://github.com/hdslave/kerf/blob/v0.6.6/release-docs/LICENSES.txt) · [Zilla](https://github.com/hdslave/Zilla/blob/v0.4.5/release-docs/LICENSES.txt)
 
 The other twelve plug-ins use the [hdslave Plug-in License](LICENSE-hdslave-plugins.txt). You may use them to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses.

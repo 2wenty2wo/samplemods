@@ -1,5 +1,7 @@
 # Widez
 
+![Widez](docs/screenshots/widez.png)
+
 A stereo widener for Akai MPC standalones, modelled on the DC-2 Dimension C pedal (a GreasyCratez recreation: our own
 code, no brand, logo or text of the original anywhere in the plugin). The mono sum feeds two BBD-style delay lines
 swept slowly in antiphase, each line goes into the two outputs with opposite polarity: the sound grows wide and

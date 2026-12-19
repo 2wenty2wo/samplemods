@@ -1,5 +1,7 @@
 # Stadiumz
 
+![Stadiumz](docs/screenshots/stadiumz.png)
+
 **GreasyCratez** · effect for Akai MPC standalones (and the MPC desktop software) · version 0.1.0 · MIT
 
 The '80s belt-clip headphone amp, rebuilt from its own 1986 patent: a sustain compressor that holds
@@ -50,7 +52,7 @@ Bent programs (Dying Batteries, Slow Clock, Breather, Runaway Room, Folded Diode
 - Built and tested offline on 2026-12-17: DSP tests (levels per mode, every program, all knobs live, bends inert when
   off, 60 s feedback runs, block sizes, 44.1/96 kHz), host_sim PASS (~1.6 % of a desktop core per block),
   preset_report_check PASS, validator 0 warnings, level_check and wet_check (0 FAIL) from the GreasyCratez handbook.
-- **Not heard on an MPC yet and never run on one (no device test at all): this first release is untested on hardware, so it has no Verified badge.** CPU on the MPC's ARM core not measured (expect a few percent: one mono amp
+- Tested on the MPC Key 61 (MPC OS 3.11.0.12), see `tested.json`. Not tested on other MPC models or on the MPC Sample. CPU on the MPC's ARM core not measured (expect a few percent: one mono amp
   with a 2x oversampled clipper, two delay lines).
 - The output does not follow the input level: the compressor holds it near a fixed level, so quiet playing comes up
   ~18 dB. That is the sound; lower Sustain for less.
@@ -76,7 +78,7 @@ All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Changes
 
-* **0.1.0** (2026-12-18): first release. Not yet run on an MPC.
+* **0.1.0** (2026-12-18): first release.
 
 ## Licence
 
