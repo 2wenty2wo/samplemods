@@ -4119,5 +4119,13 @@
       "repo": "GreasyCratez/Spacez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.1"
     }
+  ],
+  "greasycratez-panels": [
+    {
+      "file": "screenshots/01-panel-grid.webp",
+      "source": "https://github.com/keremimo/greasycratez-panels/blob/f4739ba6baddf2e885eeb0ccfaa6bd34110b8021/README.md",
+      "repo": "keremimo/greasycratez-panels",
+      "note": "Cover artwork assembled by Sample Mods from keremimo’s v0.1.0 panel previews, based on GreasyCratez’s skins. Each tile is the original 320×218 artwork, not a full device capture. From left to right: Wubz, Backspinz, Loopsy; Overtimez, TouchEQ-8, Grazerz; OilSlickz, MoodRing, DownBad."
+    }
   ]
 }
