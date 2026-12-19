@@ -1,0 +1,15 @@
+name: Groovomatic
+description: >-
+  Watch three psychedelic scenes react to a track or your whole mix in Melodee 0.17.1 or later.
+  Turn the encoder to blend the scenes. The Lite version uses less CPU.
+repo: Bruderklang/groovomatic-clap
+author: Bruderklang
+hosts: [melodee-sample]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+# README: "Groovomatic reacts to the sound that goes through it." No explicit MPC Sample test reported.
+status: experimental
+price: free
+source: closed # Freeware plug-in; no source code published.
+tags: [clap, visualizer, effect]
