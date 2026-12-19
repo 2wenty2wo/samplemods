@@ -3269,6 +3269,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Prismz": {
+    "full_name": "GreasyCratez/Prismz",
+    "database_id": 1502532794,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T20:37:43Z",
+    "last_commit_at": "2026-12-18T20:36:18Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A four-module colour console of drive, movement, diffusion and texture effects, chained in any of 24 orders, with a gesture recorder and a capture looper.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-18T20:37:46Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Prismz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-18T20:37:46Z",
+        "html_url": "https://github.com/GreasyCratez/Prismz/releases/tag/v0.1.1",
+        "body": "Prismz 0.1.1: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "prismz": {
+        "latest": {
+          "fingerprint": "sha256:760fb31de59e0e624d5b0051fcd4eac17fd3897663d096b416d8c11f3bd8deb0",
+          "controls": {
+            "name": "Prismz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Charctr",
+              "Time",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Rate",
+              "Diffuse",
+              "Texture"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Puddlez": {
     "full_name": "GreasyCratez/Puddlez",
     "database_id": 1488763827,
@@ -4279,6 +4335,62 @@
               "Type",
               "Attack",
               "Speed"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Spacez": {
+    "full_name": "GreasyCratez/Spacez",
+    "database_id": 1502533785,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-18T20:39:00Z",
+    "last_commit_at": "2026-12-18T20:36:11Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Twelve reverb algorithms with ten knobs that change meaning per algorithm, freeze and a footswitch that steps through them.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-18T20:39:03Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Spacez 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-18T20:39:03Z",
+        "html_url": "https://github.com/GreasyCratez/Spacez/releases/tag/v0.2.1",
+        "body": "Spacez 0.2.1: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "spacez": {
+        "latest": {
+          "fingerprint": "sha256:14b555a783873bf124342ef81d437f0077698872ddbe28beda028a66f600f3b2",
+          "controls": {
+            "name": "Spacez",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "Decay",
+              "Size"
+            ],
+            "shiftKnobs": [
+              "Algo",
+              "Delay",
+              "High"
             ],
             "changes": []
           }
@@ -10643,7 +10755,7 @@
   "ioma8/mpc-sample-sdk": {
     "full_name": "ioma8/mpc-sample-sdk",
     "database_id": 1451755859,
-    "stars": 13,
+    "stars": 14,
     "forks": 4,
     "pushed_at": "2026-12-01T19:41:57Z",
     "last_commit_at": "2026-12-01T19:41:54Z",
@@ -12456,11 +12568,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 246,
-    "forks": 156,
-    "pushed_at": "2026-12-18T21:39:35Z",
-    "last_commit_at": "2026-12-18T21:39:34Z",
-    "contributors": 133,
-    "open_issues": 54,
+    "forks": 157,
+    "pushed_at": "2026-12-18T22:11:05Z",
+    "last_commit_at": "2026-12-18T22:11:05Z",
+    "contributors": 134,
+    "open_issues": 48,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -12505,8 +12617,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-18T10:54:48Z",
-    "last_commit_at": "2026-12-18T10:54:45Z",
+    "pushed_at": "2026-12-18T22:37:40Z",
+    "last_commit_at": "2026-12-18T22:37:37Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -12665,7 +12777,7 @@
     "database_id": 1459432585,
     "stars": 50,
     "forks": 3,
-    "pushed_at": "2026-12-17T22:50:34Z",
+    "pushed_at": "2026-12-18T22:56:28Z",
     "last_commit_at": "2026-12-17T20:58:24Z",
     "contributors": 2,
     "open_issues": 3,
@@ -12825,8 +12937,8 @@
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-18T01:30:08Z",
-    "last_commit_at": "2026-12-18T01:30:06Z",
+    "pushed_at": "2026-12-18T22:50:17Z",
+    "last_commit_at": "2026-12-18T22:50:08Z",
     "contributors": 4,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -12923,7 +13035,7 @@
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
     "contributors": 1,
-    "open_issues": 40,
+    "open_issues": 41,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
