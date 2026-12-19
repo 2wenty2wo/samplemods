@@ -372,6 +372,19 @@ try {
 	assert.match(validate().stderr, /knob-fx entries must not list hosts/);
 	write('knob-fx/tube/knob-fx.yaml', knobRecord + 'firmware: 1.4.0.8\n');
 	assert.equal(validate().status, 0, 'knob-fx with 1.4 firmware and no hosts must validate');
+	const panel = pluginRecord + 'hosts: [host]\ncompatible_fx: [tube]\n';
+	write('plugins/fx/plugin.yaml', panel);
+	assert.equal(validate().status, 0, 'a panel can support an FX without requiring it');
+	for (const invalid of ['[missing]', '[host]', '[fx]', '[tube, tube]', '[]', 'tube']) {
+		write('plugins/fx/plugin.yaml', panel.replace('[tube]', invalid));
+		assert.match(validate().stderr, /compatible_fx/, invalid);
+	}
+	write('plugins/fx/plugin.yaml', panel + 'requires: [tube]\n');
+	assert.match(validate().stderr, /compatible_fx/);
+	write('plugins/fx/plugin.yaml', panel);
+	write('plugins/second/plugin.yaml', panel.replace('owner/fx', 'owner/second').replace('[host]', '[player]'));
+	write('apps/player/app.yaml', playerRecord + 'compatible_fx: [tube]\n');
+	assert.match(validate().stderr, /compatible_fx/);
 	write('apps/player/app.yaml', playerRecord + 'category: app\n');
 	assert.match(validate().stderr, /schema validation failed/);
 	write('apps/player/app.yaml', playerRecord);
@@ -452,6 +465,13 @@ try {
 	assert.deepEqual(output.find((entry) => entry.id === 'host').required_by, ['player']);
 	assert.deepEqual(output.find((entry) => entry.id === 'host').derived, ['fork']);
 	assert.deepEqual(output.find((entry) => entry.id === 'host').plugins, ['fx']);
+	for (const rows of [output, JSON.parse(fs.readFileSync(path.join(fixture, 'static/catalog.json')))]) {
+		const byId = Object.fromEntries(rows.map(row => [row.id, row]));
+		assert.deepEqual(byId.fx.compatible_fx, ['tube']);
+		assert.deepEqual(byId.tube.fx_panels, ['fx', 'second']);
+		assert.deepEqual(byId.tube.required_by, []);
+		assert.ok(!byId.host.fx_panels?.length);
+	}
 	assert.deepEqual(output.find((entry) => entry.id === 'fx').hosts, ['host']);
 	assert.deepEqual(output.find((entry) => entry.id === 'fx').host_names, ['Host']);
 	assert.equal(output.find((entry) => entry.id === 'player').screenshots[0], 'media/player/screenshots/01-screen.png');
@@ -679,8 +699,10 @@ try {
 	assert.equal(watchedDetails.external.releases[0].tag, '1.0 Beta 3');
 	assert.equal(watchedDetails.external.releases[0].name, 'MPC-Simple-1.0-Beta-3.zip');
 	const page = load({ params: { section: 'app', id: 'player' } });
+	assert.ok(load({ params: { section: 'plugin', id: 'fx' } }).mods.some(row => row.id === 'tube'));
+	assert.ok(load({ params: { section: 'knob-fx', id: 'tube' } }).mods.some(row => row.id === 'fx'));
 	assert.equal(page.mod.readme_html, details.player.readme_html);
-	assert.deepEqual(page.mods.map((entry) => entry.id), ['host']);
+	assert.deepEqual(page.mods.map((entry) => entry.id).sort(), ['host', 'second']);
 	assert.deepEqual(
 		Object.keys(page.mods[0]).sort(),
 		['id', 'logo', 'name', 'screenshots', 'section', 'status', 'tags']
@@ -692,6 +714,11 @@ try {
 		redirectTo: '/knob-fx/tube/'
 	});
 	fs.rmSync(path.join(dataDir, 'knob-fx'), { recursive: true, force: true });
+	const staleFx = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
+	assert.notEqual(staleFx.status, 0);
+	assert.match(staleFx.stderr, /compatible_fx.*tube/);
+	write('plugins/fx/plugin.yaml', pluginRecord + 'hosts: [host]\n');
+	fs.rmSync(path.join(dataDir, 'plugins/second'), { recursive: true });
 	fs.unlinkSync(path.join(dataDir, 'apps/player/screenshots/02-screen.png'));
 	result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);

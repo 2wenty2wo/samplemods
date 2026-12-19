@@ -85,6 +85,7 @@ status: experimental
 - **Installation and platform:** Check `install` and `runs_on` against the maker’s instructions. For example, a browser tool that needs no installation uses `install: none` and `runs_on: [browser]`. Leave out either field if you’re unsure.
 - **Hardware and firmware:** Use `status: experimental` for device software without a documented MPC Sample hardware test. Only list firmware the maker supports. Quote the source in a YAML comment. Use `install: sd-card` for files copied to the card, even if a browser helps install them.
 - **Related projects:** Use `requires` for another project that must be installed and `based_on` for a fork that runs instead of the original. Both take lists of catalog IDs. Reserve `compatible` for launchers.
+- **Compatible FX:** For a plugin that offers a choice of companion panels, list the supported Knob FX IDs in `compatible_fx`. Each effect links back automatically. Keep the host app in `hosts`.
 
 **Knob FX** use `install: sd-card`, `runs_on: [device]` and tags including `knob-fx` and `effect`. The stock minimum is `firmware: 1.4.0+` unless the maker requires a newer version. Describe the normal and Shift controls when documented. The catalog can read control labels from supported ZIPs. You don’t need to upload a ZIP or type out a manifest.
 

@@ -55,6 +55,8 @@ export function load({ params }) {
 		}
 		const mod = { ...summary, ...details[summary.id] };
 		const relatedIds = new Set([
+			...(mod.compatible_fx ?? []),
+			...(mod.fx_panels ?? []),
 			...(mod.requires ?? []),
 			...mod.required_by,
 			...(mod.based_on ?? []),

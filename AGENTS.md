@@ -63,6 +63,7 @@ Verify the suggested section against the maker’s README before accepting a dra
 - **`status: experimental`:** when the maker hasn't recorded a test on an MPC Sample, including a tested list that names only other devices. Quote the line.
 - **`based_on`:** when the README says "forked from" or "started from" another project. Quote it.
 - **`compatible`:** boot launchers only (SampleBoot, MP Selector, HS Boot), meaning "this launcher boots these projects". Never use it to cross-link related projects.
+- **`compatible_fx`:** on a companion plugin, list the Knob FX IDs supported individually by its release. Match by repository, not by maker alone. Backlinks are generated. Use `requires` instead for a mandatory effect. Update references when moving or removing an effect.
 - **`install: sd-card`:** for anything copied to the card, even if a web installer does part of it.
 - **`note`:** almost never. Only use it for a real gotcha the page doesn't show. Never repeat firmware, status or the description.
 - **Tags:** never add `ai`, even when the repo topics include it. Knob FX entries carry `knob-fx` and `effect`.
