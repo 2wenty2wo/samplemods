@@ -76,6 +76,8 @@
 		return (ids ?? []).filter((id) => Boolean(id));
 	}
 
+	const fx = $derived(knownIds(mod.compatible_fx));
+	const panels = $derived(knownIds(mod.fx_panels));
 	const groups = $derived.by(() => {
 		/** @type {Array<{ key: string, heading: string, showAllLabel: string, ids: string[], withCompat: boolean }>} */
 		const list = [];
@@ -149,6 +151,24 @@
 				heading: `Runs in (${hosts.length})`,
 				showAllLabel: `Show all ${hosts.length} apps it runs in`,
 				ids: hosts,
+				withCompat: false
+			});
+		}
+		if (fx.length) {
+			list.push({
+				key: 'compatible_fx',
+				heading: `Compatible FX (${fx.length})`,
+				showAllLabel: `Show all ${fx.length} compatible FX`,
+				ids: fx,
+				withCompat: false
+			});
+		}
+		if (panels.length) {
+			list.push({
+				key: 'fx_panels',
+				heading: `Companion panels (${panels.length})`,
+				showAllLabel: `Show all ${panels.length} companion panels`,
+				ids: panels,
 				withCompat: false
 			});
 		}
@@ -232,6 +252,8 @@
 		if (hostCount) {
 			parts.push(`runs in ${hostCount}`);
 		}
+		if (fx.length) parts.push(`${fx.length} compatible FX`);
+		if (panels.length) parts.push(`${panels.length} companion panel${panels.length === 1 ? '' : 's'}`);
 		if (requiresCount) {
 			parts.push(`requires ${requiresCount}`);
 		}

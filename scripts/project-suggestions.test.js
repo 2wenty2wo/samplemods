@@ -74,10 +74,18 @@ if (process.argv.includes('--require-build')) {
 	const rows = JSON.parse(fs.readFileSync('src/lib/data.json', 'utf8'));
 	for (const row of rows) {
 		const related = new Set([row.requires, row.required_by, row.based_on, row.derived,
-			row.compatible, row.launchers, row.hosts, row.plugins].flat());
+			row.compatible, row.launchers, row.hosts, row.plugins, row.compatible_fx, row.fx_panels].flat());
 		const { maker, similar, other } = projectSuggestions(row, rows, related);
 		assert.ok(!similar.length || !other.length, row.id);
 		const html = fs.readFileSync(`build${entryPath(row)}index.html`, 'utf8');
+		for (const [key, title] of [['compatible_fx', 'Compatible FX'], ['fx_panels', 'Companion panels']]) {
+			const group = html.split(`data-group="${key}"`)[1]?.split('</section>')[0];
+			const ids = row[key] ?? [];
+			assert.equal(Boolean(group), ids.length > 0, `${row.id}: ${key}`);
+			if (!ids.length) continue;
+			assert.ok(group.includes(`${title} (${ids.length})`), row.id);
+			for (const id of ids) assert.ok(group.includes(`href="${entryPath(rows.find(r => r.id === id))}"`), id);
+		}
 		assert.doesNotMatch(html, /<h2[^>]*>More (?:multi-fx|eq|nam) effects<\/h2>/, row.id);
 		const headings = [...html.matchAll(/<div class="row-head\b[^>]*>\s*<h2[^>]*\bhw-band-title\b[^>]*>([^<]+)<\/h2>\s*<a[^>]*href="([^"]+)"/g)];
 		assert.equal(headings.length, Number(maker.length > 0) + Number(similar.length + other.length > 0), `${row.id}: heading for each suggestion row`);

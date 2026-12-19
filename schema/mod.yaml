@@ -71,6 +71,13 @@ properties:
     items:
       type: string
       description: Entry ids (kebab-case directory names, across all sections)
+  compatible_fx:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+    description: Knob FX IDs supported individually by a companion plugin, not mandatory installs
   hosts:
     type: array
     minItems: 1

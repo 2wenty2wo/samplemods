@@ -137,6 +137,20 @@ export function pluginFirmwareError({ section, record, file }) {
 	return null;
 }
 
+/** Only the panel declares the relationship. An effect must be optional, not a requirement. */
+export function validatePanelFx({ section, record, file }, entries) {
+	const ids = record.compatible_fx;
+	if (ids === undefined) return;
+	if (section !== 'plugins' || !Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length) {
+		throw new Error(`${file}: compatible_fx needs distinct Knob FX IDs on a plugin`);
+	}
+	for (const id of ids) {
+		if (!entries.some(entry => entry.id === id && entry.section === 'knob-fx') || record.requires?.includes(id)) {
+			throw new Error(`${file}: compatible_fx must reference optional Knob FX, not "${id}"`);
+		}
+	}
+}
+
 /** Validate per-project boot reports and normalize unquoted YAML firmware numbers for consumers. */
 export function normalizeCompatibleFirmware({ id, record, file }, ids) {
 	const normalized = {};
@@ -201,6 +215,7 @@ const entryIds = new Set(entries.map(({ id }) => id));
 for (const entry of entries) {
 	const error = pluginFirmwareError(entry);
 	if (error) throw new Error(error);
+	validatePanelFx(entry, entries);
 	Object.assign(entry.record, normalizeCompatibleFirmware(entry, entryIds));
 }
 const entryNames = new Map(entries.map(({ id, record }) => [id, record.name]));
@@ -420,6 +435,10 @@ for (const { id, section, dir, record: raw, media } of entries) {
 }
 
 for (const mod of mods) {
+	if (mod.section === 'knob-fx') {
+		const panels = mods.filter(m => m.compatible_fx?.includes(mod.id));
+		if (panels.length) mod.fx_panels = panels.map(m => m.id);
+	}
 	mod.required_by = mods
 		.filter((m) => (m.requires ?? []).includes(mod.id))
 		.map((m) => m.id);

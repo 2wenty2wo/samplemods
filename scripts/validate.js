@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { readEntries } from './catalog.js';
-import { normalizeCompatibleFirmware, pluginFirmwareError } from './build-data.js';
+import { normalizeCompatibleFirmware, pluginFirmwareError, validatePanelFx } from './build-data.js';
 import { readCompat } from './compat.js';
 import { watchVersionPattern } from './watch.js';
 import { normalizeVideos, normalizeYoutubeWatch } from './youtube.js';
@@ -138,6 +138,7 @@ for (const { id, section, file, dir, record, media } of entries) {
 		}
 	}
 	try {
+		validatePanelFx({ section, record, file }, entries);
 		normalizeCompatibleFirmware({ id, record, file }, ids);
 		normalizeVideos(record.videos, `${file}`);
 		if (record.youtube_watch !== undefined) normalizeYoutubeWatch(record.youtube_watch, `${file}`);

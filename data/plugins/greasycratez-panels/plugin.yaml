@@ -1,0 +1,97 @@
+name: GreasyCratez Panels
+description: >-
+  Choose from 78 control screens for Melodee 0.11.0 or later and install each alongside its
+  matching GreasyCratez effect. Use − and + to change pages, turn the wheel to pick a row,
+  then adjust its controls with the three knobs.
+repo: keremimo/greasycratez-panels
+# The maker's overview covers the controls and hardware tests without the effect download directory.
+readme_path: docs/DESIGN.md
+author: keremimo
+tags: [effect, companion, controls]
+install: sd-card
+# docs/DESIGN.md: the maker tested every panel on an MPC Sample running Melodee.
+status: stable
+hosts: [melodee-sample]
+# Listed effects from the maker's v0.1.0 panel table, matched by repository.
+compatible_fx:
+  - backspinz
+  - bathhouse
+  - bipolarfeedback
+  - bitbratz
+  - bugz
+  - choruz
+  - colorful
+  - corruptz
+  - crushz
+  - deadstarz
+  - downbad
+  - dualbank
+  - foundandlost
+  - foxhole
+  - gatez
+  - genloss
+  - ghostz
+  - goldz
+  - grazerz
+  - growlz
+  - grudgez
+  - harmonicfet
+  - hauntz
+  - hiddenmessagez
+  - howlz
+  - hybridz
+  - junkz
+  - knockz
+  - linez
+  - loopsy
+  - losthabits
+  - minicosm
+  - moodring
+  - moonwalkz
+  - murmurfx
+  - netherworld
+  - nightterrorz
+  - numbat
+  - oldhabits
+  - overtimez
+  - phatz
+  - puddlez
+  - quaddreamz
+  - quadbank
+  - raindropletz
+  - relapse
+  - riftz
+  - rockz
+  - rodentdrive
+  - scrubz
+  - shadowz
+  - sinewz
+  - skullcrushz
+  - slicez
+  - springz
+  - squashz
+  - squealz
+  - stutterz
+  - swayz
+  - swellz
+  - swoopz
+  - tallyz
+  - tapewormz
+  - thelosthertz
+  - tirefirez
+  - toucheq-8
+  - tralalaz
+  - triadz
+  - twinz
+  - vinylz
+  - vulturez
+  - warpz
+  - weepz
+  - widez
+  - wobblez
+  - wubz
+  - yakz
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT, per LICENSE.

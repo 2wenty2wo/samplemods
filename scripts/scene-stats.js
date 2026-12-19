@@ -65,9 +65,9 @@ export function buildSceneStats(entries, makers, history, { asOf, growth = null,
 	const countBy = (key) => Object.fromEntries([...new Set(entries.map((entry) => entry[key] ?? 'unspecified'))]
 		.sort().map((value) => [value, entries.filter((entry) => (entry[key] ?? 'unspecified') === value).length]));
 	const knownIds = new Set(entries.map((entry) => entry.id));
-	const incoming = new Map(entries.map((entry) => [entry.id, { hosts: 0, requires: 0, based_on: 0, compatibility: 0 }]));
+	const incoming = new Map(entries.map((entry) => [entry.id, { hosts: 0, requires: 0, based_on: 0, compatibility: 0, compatible_fx: 0 }]));
 	for (const entry of entries) {
-		for (const field of ['hosts', 'requires', 'based_on', 'compatible']) {
+		for (const field of ['hosts', 'requires', 'based_on', 'compatible', 'compatible_fx']) {
 			for (const target of new Set(entry[field] ?? [])) {
 				if (target !== entry.id && knownIds.has(target)) incoming.get(target)[field === 'compatible' ? 'compatibility' : field]++;
 			}
