@@ -11,7 +11,7 @@ Enhancements (Beta), Custom Plug-In Support), installed through the microSD card
 
 ## Controls
 
-PEDAL page (the face, as on the pedal):
+PEDAL page (the pedal as a 3D object on a wooden desk, with a control deck beside it):
 
 - **Voice Mixer**: **Square** (the fuzz in your octave), **Subharmonic**, **Oscillator** (each voice's volume).
 - **Level**: master volume (noon = 0 dB, up to +12 dB).
@@ -24,10 +24,11 @@ PEDAL page (the face, as on the pedal):
   +2 m7, +3 Oct) and the three-position **Root** knob (Unison, -1 Oct, -2 Oct: the octave the loop tracks from).
 - **Footswitch** (Engage) and its lamp.
 
-The tables print which row each rotary is on, and a dot marks the chosen Root. The box bolted to the side is ours:
-**Readout** shows every face control's value live; **Ours** holds **Mix** (dry blend; the pedal has none), **Sensitivity**
-(the gate's threshold, -30 to -66 dB), **Depth** (vibrato depth, 0 to 12 semitones) and **Tone** (a low-pass, fully up =
-open).
+The tables print which row each rotary is on, and a dot marks the chosen Root. The knobs, toggles and footswitch on the
+pedal can be touched. The deck beside it is ours: it holds the four Q-Link columns with every control's live value,
+**A** and **B** and **C** repeating the pedal's controls and **D** adding **Mix** (dry blend; the pedal has none),
+**Sensitivity** (the gate's threshold, -30 to -66 dB), **Depth** (vibrato depth, 0 to 12 semitones) and **Tone** (a
+low-pass, fully up = open).
 
 BENT page (circuit bends on the PLL board, all inert while **Bend** is down): **Slip** (the loop loses lock: octave
 lurches), **Jitter** (noise on the VCO's control line), **Leak** (a leaky loop-filter cap: droop and snap every cycle),
@@ -93,14 +94,16 @@ in `process()`; transcendental functions run only every 16 samples.
 
 ## Look
 
-Skin 0.1.0: the pedal's face, upright, measured on the reference photo: the black textured box with the upper two thirds
-printed white, the four black panels (Voice Mixer with its arrow into Level, Subharmonic, Frequency Modulator, Master
-Oscillator), white knurled knobs with spun-aluminium tops, the two white fluted program rotaries in their rings of
-numbered discs beside the octave / interval tables, the big black fluted Level knob, the mini toggles, the Root knob,
-the lamp and the round footswitch. Our spin where the maker's identity stands: the isometric maze becomes a skyline of
-record crates drawn in the same white maze lines, with two rows slipped sideways like a corrupted scan; "Corruptz" in a
-drawn calligraphic hand where the pedal's name sits; "GreasyCratez" and our crate in place of the maker's line. No maker
-name, logo or product name on the skin. Previews in `docs/skin-preview/`.
+Skin 0.2.0: the same face as 0.1.x, now a 3D object on a butcher-block desk: the black textured die-cast box with the
+upper two thirds printed white, the four black panels (Voice Mixer with its arrow into Level, Subharmonic, Frequency
+Modulator, Master Oscillator), white knurled knobs with spun-aluminium tops, the two white fluted program rotaries in
+their rings of numbered discs beside the octave / interval tables, the big black fluted Level knob, the mini toggles, the
+Root knob, the jacks on the top edge, the lamp and the round footswitch. Our spin where the maker's identity stands: the
+isometric maze becomes a skyline of record crates drawn in the same white maze lines, with two rows slipped sideways like
+a corrupted scan; "Corruptz" in a drawn calligraphic hand where the pedal's name sits; the Greasy.wtf mark in place of
+the maker's line. The control deck beside the pedal is ours, in the same black box, white print and black panels. No
+maker name, logo or product name on the skin. Previews in `docs/skin-preview/`; the plates are baked by
+`tools/render_pedal.py` / `tools/render_deck.py` (Blender) and checked in, so a build needs no Blender.
 
 ## Status
 
@@ -129,6 +132,7 @@ affiliated with or endorsed by them.
 
 ## Changes
 
+* **0.2.0** (2026-12-18): Skin only: the pedal is now a 3D object (a path-traced black textured box with real knobs, toggles, jacks and footswitch) on a butcher-block desk, with a control deck beside it that carries the Q-Link columns and live values. Sound, parameters, Q-Link map and behaviour unchanged. Built and checked offline; tested on the MPC Key 61 (MPC OS 3.11.0.12), 2026-12-19.
 * **0.1.3** (2026-12-14): Skin only: the Greasy.wtf mark on the panel and the BENT board. Sound, parameters and behaviour unchanged.
 * **0.1.2** (2026-12-12): Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.1** (2026-12-10): first public release. Skin only versus 0.1.0: the status LEDs glow when on and stay dark when off.
