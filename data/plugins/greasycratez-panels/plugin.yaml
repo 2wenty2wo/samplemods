@@ -1,0 +1,18 @@
+name: GreasyCratez Panels
+description: >-
+  Choose from 78 control screens for Melodee 0.11.0 or later and install each alongside its
+  matching GreasyCratez effect. Use − and + to change pages, turn the wheel to pick a row,
+  then adjust its controls with the three knobs.
+repo: keremimo/greasycratez-panels
+# The maker's overview covers the controls and hardware tests without the effect download directory.
+readme_path: docs/DESIGN.md
+author: keremimo
+tags: [effect, companion, controls]
+install: sd-card
+# docs/DESIGN.md: the maker tested every panel on an MPC Sample running Melodee.
+status: stable
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT, per LICENSE.
