@@ -6,6 +6,7 @@ description: >-
 repo: Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit
 release_prefix: v
 author: Holla-Back-Entertainment
+status: beta
 tags:
   - effects
   - stems
