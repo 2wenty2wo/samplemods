@@ -2782,6 +2782,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "timerizz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/fuzboxz/timerizz/releases/tag/v1.0.2",
+      "repo": "fuzboxz/timerizz",
+      "note": "Normal. Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/fuzboxz/timerizz/releases/tag/v1.0.2",
+      "repo": "fuzboxz/timerizz",
+      "note": "Shift. Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "toxitron": [
     {
       "file": "screenshots/01-graintek-sample-mode.webp",
@@ -3916,6 +3930,32 @@
       "source": "https://github.com/GreasyCratez/Wobblez/releases/tag/v0.1.0",
       "repo": "GreasyCratez/Wobblez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "mpc-drilla": [
+    {
+      "file": "screenshots/01-beat-highway.webp",
+      "source": "https://zwarag.com/drilla/game/web/",
+      "repo": "zwarag/mpc-drilla",
+      "note": "Beat Highway. Captured by Sample Mods from the maker’s browser simulator at its native 320×240 resolution."
+    },
+    {
+      "file": "screenshots/02-menu.webp",
+      "source": "https://zwarag.com/drilla/game/web/",
+      "repo": "zwarag/mpc-drilla",
+      "note": "Main menu. Captured by Sample Mods from the maker’s browser simulator at its native 320×240 resolution."
+    },
+    {
+      "file": "screenshots/03-kick-and-snare.webp",
+      "source": "https://zwarag.com/drilla/game/web/",
+      "repo": "zwarag/mpc-drilla",
+      "note": "Kick and Snare lesson. Captured by Sample Mods from the maker’s browser simulator at its native 320×240 resolution."
+    },
+    {
+      "file": "screenshots/04-meet-your-pads.webp",
+      "source": "https://zwarag.com/drilla/game/web/",
+      "repo": "zwarag/mpc-drilla",
+      "note": "Meet Your Pads. Captured by Sample Mods from the maker’s browser simulator at its native 320×240 resolution."
     }
   ],
   "mpc-quest": [
