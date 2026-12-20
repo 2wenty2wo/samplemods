@@ -432,6 +432,34 @@
       "repo": "jacob-sabella/mpc-addin-sample-draw-handler"
     }
   ],
+  "echo-16-mpc": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/chighja/echo-16-mpc/blob/2dab5171279bb635015f9aed6f238284b3594cc1/releases/echo-16-1.0.0-mpc.zip",
+      "repo": "chighja/echo-16-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/chighja/echo-16-mpc/blob/2dab5171279bb635015f9aed6f238284b3594cc1/releases/echo-16-1.0.0-mpc.zip",
+      "repo": "chighja/echo-16-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "echo-loop-mpc": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/chighja/echo-loop-mpc/blob/0155ec9ca4187c7e9020666555f25cff4ee50f62/releases/echo-loop-1.0.0-mpc.zip",
+      "repo": "chighja/echo-loop-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/chighja/echo-loop-mpc/blob/0155ec9ca4187c7e9020666555f25cff4ee50f62/releases/echo-loop-1.0.0-mpc.zip",
+      "repo": "chighja/echo-loop-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "echo84": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -443,6 +471,20 @@
       "file": "screenshots/02-shift-controls.webp",
       "source": "https://github.com/bartvw/echo84/releases/tag/v1.0.0",
       "repo": "bartvw/echo84",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "fatstack-mpc": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
+      "repo": "cjnolet/fatstack-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
+      "repo": "cjnolet/fatstack-mpc",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
@@ -500,6 +542,34 @@
       "source": "https://github.com/GreasyCratez/Growlz/releases/tag/v0.2.0",
       "repo": "GreasyCratez/Growlz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
+    }
+  ],
+  "gud-haze-mpc": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/chighja/gud-haze-mpc/blob/b7192dd402c12a32ae8c10db5104ab480bd1c856/releases/gudhaze-1.0.1-mpc.zip",
+      "repo": "chighja/gud-haze-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/chighja/gud-haze-mpc/blob/b7192dd402c12a32ae8c10db5104ab480bd1c856/releases/gudhaze-1.0.1-mpc.zip",
+      "repo": "chighja/gud-haze-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "gud-void-mpc": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/chighja/gud-void-mpc/blob/1a6caa01d262743b5e570fd890268b614572cb59/releases/gudvoid-1.0.1-mpc.zip",
+      "repo": "chighja/gud-void-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/chighja/gud-void-mpc/blob/1a6caa01d262743b5e570fd890268b614572cb59/releases/gudvoid-1.0.1-mpc.zip",
+      "repo": "chighja/gud-void-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
   "hauntz": [
@@ -1136,6 +1206,20 @@
       "note": "From the project README (sound-type filter)"
     }
   ],
+  "martian-amphunter-mpc": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/chighja/martian-amphunter-mpc/blob/259fc63666746059d183632c81c8bf1f9a505f55/releases/martian-amphunter-1.2.2-mpc.zip",
+      "repo": "chighja/martian-amphunter-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/chighja/martian-amphunter-mpc/blob/259fc63666746059d183632c81c8bf1f9a505f55/releases/martian-amphunter-1.2.2-mpc.zip",
+      "repo": "chighja/martian-amphunter-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "melodee-chip": [
     {
       "file": "screenshots/01-presets.webp",
@@ -1603,6 +1687,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "mpc-guitar-tuner": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/mahklo/mpc-guitar-tuner/releases/tag/v1.0.0",
+      "repo": "mahklo/mpc-guitar-tuner",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/mahklo/mpc-guitar-tuner/releases/tag/v1.0.0",
+      "repo": "mahklo/mpc-guitar-tuner",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "mpc-minimod": [
     {
       "file": "screenshots/01-autotrim.webp",
@@ -1909,6 +2007,20 @@
       "note": "MPC Sample UI toolkit help demo shot (birds); lossless WebP"
     }
   ],
+  "mpc-vst-liminal-hz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/gmorb/mpc-vst-liminal-hz/releases/tag/v1.5.0",
+      "repo": "gmorb/mpc-vst-liminal-hz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/gmorb/mpc-vst-liminal-hz/releases/tag/v1.5.0",
+      "repo": "gmorb/mpc-vst-liminal-hz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "mpc-vst-plaits": [
     {
       "file": "screenshots/01-plaits-editor.webp",
@@ -2074,6 +2186,20 @@
       "note": "Captured by Sample Mods from padhead.com/tools/"
     }
   ],
+  "phantom-pump": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/audiomyweb/rubikod-xtrim/blob/a9c36bc2a5c3836f480479ed8dc9a10f0a932ac2/downloads/PHANTOM_PUMP_v1.1.0_MPC.zip",
+      "repo": "audiomyweb/rubikod-xtrim",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/audiomyweb/rubikod-xtrim/blob/a9c36bc2a5c3836f480479ed8dc9a10f0a932ac2/downloads/PHANTOM_PUMP_v1.1.0_MPC.zip",
+      "repo": "audiomyweb/rubikod-xtrim",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "phatz": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -2180,6 +2306,20 @@
       "source": "https://github.com/Bruderklang/rotomatic-clap/releases/tag/v0.2.1",
       "repo": "Bruderklang/rotomatic-clap",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Rotomatic v0.2.1 running in Melodee v0.17.1"
+    }
+  ],
+  "series-9-mpc-vst": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/Echoscape/SERIES-9-MPC-VST/releases/tag/Mpc-Vst",
+      "repo": "Echoscape/SERIES-9-MPC-VST",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/Echoscape/SERIES-9-MPC-VST/releases/tag/Mpc-Vst",
+      "repo": "Echoscape/SERIES-9-MPC-VST",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
   "sketchomatic": [
@@ -2690,6 +2830,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "twenty-fx": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/stampman3000-jpg/twenty/releases/tag/v1.1.0",
+      "repo": "stampman3000-jpg/twenty",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/stampman3000-jpg/twenty/releases/tag/v1.1.0",
+      "repo": "stampman3000-jpg/twenty",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "vigobeatz-stems-grid64": [
     {
       "file": "screenshots/01-splash.webp",
@@ -2858,6 +3012,58 @@
       "source": "https://github.com/MartialsArt82/verbal-sample/releases/download/v0.2.2/Verbal-Sample-0.2.2-Previews.zip",
       "repo": "MartialsArt82/verbal-sample",
       "note": "Maker public v0.2.2 preview, rendered by the actual native plugin screen callback (see release validation report); lossless WebP at original 320x218; source archive SHA256 d3b0d350a459c1be72e5550c0fb1fe1b8f6b24ce3f283c1c65542faf3919f214"
+    }
+  ],
+  "voxman": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/stampman3000-jpg/voxman/releases/tag/v1.1.0",
+      "repo": "stampman3000-jpg/voxman",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Voxman"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/stampman3000-jpg/voxman/releases/tag/v1.1.0",
+      "repo": "stampman3000-jpg/voxman",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Voxman"
+    },
+    {
+      "file": "screenshots/03-voxboy.webp",
+      "source": "https://github.com/stampman3000-jpg/voxman/releases/tag/v1.1.0",
+      "repo": "stampman3000-jpg/voxman",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Voxboy"
+    },
+    {
+      "file": "screenshots/04-voxboy-shift.webp",
+      "source": "https://github.com/stampman3000-jpg/voxman/releases/tag/v1.1.0",
+      "repo": "stampman3000-jpg/voxman",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), Voxboy"
+    }
+  ],
+  "voxtron-mpc": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/chighja/voxtron-mpc/blob/02190c6d1afee9c436eddb68bac2ee01b3244ba8/releases/voxtron-1.1.1-mpc.zip",
+      "repo": "chighja/voxtron-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), VOXTRON"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/chighja/voxtron-mpc/blob/02190c6d1afee9c436eddb68bac2ee01b3244ba8/releases/voxtron-1.1.1-mpc.zip",
+      "repo": "chighja/voxtron-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), VOXTRON"
+    },
+    {
+      "file": "screenshots/03-voxtron-send.webp",
+      "source": "https://github.com/chighja/voxtron-mpc/blob/02190c6d1afee9c436eddb68bac2ee01b3244ba8/releases/voxtron-send-1.0.1-mpc.zip",
+      "repo": "chighja/voxtron-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), VOXTRON Send"
+    },
+    {
+      "file": "screenshots/04-voxtron-send-shift.webp",
+      "source": "https://github.com/chighja/voxtron-mpc/blob/02190c6d1afee9c436eddb68bac2ee01b3244ba8/releases/voxtron-send-1.0.1-mpc.zip",
+      "repo": "chighja/voxtron-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8), VOXTRON Send"
     }
   ],
   "widez": [
