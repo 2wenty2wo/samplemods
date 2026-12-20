@@ -8,7 +8,7 @@ release_prefix: hs-effects-sampqol-
 website: https://hsdsb.app/update/#tab-dl
 author: Holla-Back-Entertainment
 author_url: https://www.henryskillz.com
-status: experimental
+status: experimental # Maker README: “No physical Sample has been tested yet.”
 tags:
   - effect
   - vst
@@ -28,5 +28,4 @@ audience: [musician]
 price: free
 source: mixed
 note: >-
-  Eight effects use MIT. Eight are closed source but free for commercial music.
-  SampQOL 0.5.2 listed all 16 in the 1.4.0.8 emulator. Henry tested four as inserts, none on hardware.
+  Eight effects are MIT-licensed. The other eight are closed source and free to use, including in music you sell.
