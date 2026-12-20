@@ -47,6 +47,8 @@ compatible:
   # SYNTHPLE 0.4.18 documents SampleBoot 1.1.0 setup, not a confirmed boot.
   # https://www.algorythmsounds.com/#install
   - synthple
+  # https://github.com/zwarag/mpc-drilla/releases/tag/v0.7.0 documents SampleBoot setup, not a confirmed boot.
+  - mpc-drilla
 compatible_versions:
   # Maker-reported SampleBoot startup fix: https://github.com/briwil/console-mpc/releases/tag/v0.0.27
   console-mpc: 0.0.27 or later
