@@ -965,28 +965,6 @@
       "note": "HS-DSB Remote map grid from the maker site; WebP kept under 500 KB"
     }
   ],
-  "hs-effects-1-4": [
-    {
-      "file": "screenshots/01-hs-heat.webp",
-      "source": "https://www.henryskillz.com/img/dsb/efx-suite/dsb-fx-heat.png",
-      "note": "HS Heat faceplate from the maker site; lossless WebP"
-    },
-    {
-      "file": "screenshots/02-hs-pump.webp",
-      "source": "https://www.henryskillz.com/img/dsb/efx-suite/dsb-fx-pump.png",
-      "note": "HS Pump faceplate from the maker site; lossless WebP"
-    },
-    {
-      "file": "screenshots/03-hs-para-eq.webp",
-      "source": "https://www.henryskillz.com/img/dsb/efx-suite/dsb-fx-para-eq.png",
-      "note": "HS Para EQ faceplate from the maker site; lossless WebP"
-    },
-    {
-      "file": "screenshots/04-hs-saturator.webp",
-      "source": "https://www.henryskillz.com/img/dsb/efx-suite/dsb-fx-saturator.png",
-      "note": "HS Saturator faceplate from the maker site; lossless WebP"
-    }
-  ],
   "hs-plug-and-play-card": [
     {
       "file": "screenshots/01-hs-splash.webp",
@@ -2985,51 +2963,21 @@
   "hs-mpc-free": [
     {
       "file": "screenshots/01-hs-heat.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-heat-vst-v1.0.0",
+      "source": "https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/1ebe02bf5e6f893eb96440d5d6de095bd1dee478/docs/screenshots/in-app-test-2026-12-12/01-hs-heat.png",
       "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+      "note": "Henry Skillz, HS Effects 1.0.0 insert in the MPC Sample emulator (firmware 1.4.0.8, SampQOL 0.5.2). Lossless WebP."
     },
     {
-      "file": "screenshots/02-hs-saturator.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-saturator-vst-v1.0.0",
+      "file": "screenshots/02-hs-crush.webp",
+      "source": "https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/1ebe02bf5e6f893eb96440d5d6de095bd1dee478/docs/screenshots/in-app-test-2026-12-12/02-hs-crush.png",
       "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+      "note": "Henry Skillz, HS Effects 1.0.0 insert in the MPC Sample emulator (firmware 1.4.0.8, SampQOL 0.5.2). Lossless WebP."
     },
     {
       "file": "screenshots/03-hs-talkbox.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-talkbox-vst-v1.0.0",
+      "source": "https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/1ebe02bf5e6f893eb96440d5d6de095bd1dee478/docs/screenshots/in-app-test-2026-12-12/04-hs-talkbox.png",
       "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/04-hs-squash.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-squash-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/05-hs-tube-strip.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-tube-strip-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/06-hs-hf-exciter.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-hf-exciter-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/07-hs-bass-focus.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-bass-focus-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/08-hs-scratch.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-scratch-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+      "note": "Henry Skillz, HS Effects 1.0.0 insert in the MPC Sample emulator (firmware 1.4.0.8, SampQOL 0.5.2). Lossless WebP."
     }
   ],
   "verbal-sample": [

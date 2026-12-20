@@ -732,7 +732,7 @@ try {
 	assert.equal(result.status, 0, result.stderr);
 	assert.ok(!fs.existsSync(path.join(fixture, 'static/media/player/screenshots/02-screen.png')), 'stale generated media must disappear');
 
-	write('tools/kit/tool.yaml', 'name: Kit\ndescription: Full kit\nrepo: owner/kit\nauthor: owner\nrelease_prefix: v\n');
+	write('tools/kit/tool.yaml', 'name: Kit\ndescription: Full kit\nrepo: owner/kit\nauthor: owner\nsource: mixed\nrelease_prefix: v\n');
 	write('tools/boot/tool.yaml', 'name: Boot\ndescription: Boot menu\nrepo: owner/kit\nauthor: owner\nrelease_prefix: boot-\n');
 	write('tools/boot/about.md', '# Boot about');
 	write('guides/manual/guide.yaml', 'name: Manual\ndescription: Kit guide\nrepo: owner/kit\nauthor: owner\n');
@@ -743,6 +743,7 @@ try {
 			releases: [{ tag: 'v1', body: '**New**', html_url: 'https://github.com/owner/player/releases/tag/v1' }]
 		},
 		'owner/kit': {
+			license: 'MIT',
 			latest_release: { tag: 'v2.0.0', published_at: '2026-02-01' },
 			releases: [
 				{ tag: 'v0.8.0', published_at: '2025-11-01', html_url: 'https://example/v0.8', body: 'kit oldest' },
@@ -761,10 +762,15 @@ try {
 	assert.equal(output.find((entry) => entry.id === 'manual').latest_release, null, 'a sibling owns the latest tag');
 	const kit = output.find((entry) => entry.id === 'kit');
 	const boot = output.find((entry) => entry.id === 'boot');
+	assert.equal(kit.source, 'mixed');
+	assert.equal(kit.license, null, 'the repository licence does not cover an entire mixed pack');
+	assert.equal(boot.license, 'MIT', 'other entries in the same repository keep their licence');
 	assert.deepEqual(kit.latest_release, { tag: 'v2.0.0', published_at: '2026-02-01', label: 'v2.0.0' });
 	assert.deepEqual(boot.latest_release, { tag: 'boot-1.1', published_at: '2026-03-01', label: 'boot-1.1' });
 	assert.deepEqual(output.find((entry) => entry.id === 'player').latest_release, { tag: 'v1', published_at: '2026-01-01', label: 'v1' }, 'entries without release_prefix stay on gh.latest_release');
 
+	write('tools/archive/tool.yaml', 'name: Archive\ndescription: Older pack\nrepo: owner/archive\nauthor: owner\nrelease_prefix: pack-\n');
+	write('tools/other/tool.yaml', 'name: Other\ndescription: Other pack\nrepo: owner/archive\nauthor: owner\nrelease_prefix: other-\n');
 	write('apps/prerelease-only/app.yaml', 'name: Pre Only\ndescription: Prerelease only\nrepo: owner/pre-only\nauthor: owner\n');
 	write('apps/stable-wins/app.yaml', 'name: Stable Wins\ndescription: Stable beats newer pre\nrepo: owner/stable-wins\nauthor: owner\n');
 	write('github.json', JSON.stringify({
@@ -784,6 +790,10 @@ try {
 				{ tag: 'v2.0.0', published_at: '2026-02-01', html_url: 'https://example/v2', body: 'kit new' },
 				{ tag: 'docs-1', published_at: '2025-10-01', body: 'guide' }
 			]
+		},
+		'owner/archive': {
+			latest_release: { tag: 'pack-v1', published_at: '2026-01-01' },
+			releases: [{ tag: 'unrelated', published_at: '2026-02-01' }]
 		},
 		'owner/pre-only': {
 			latest_release: null,
@@ -814,6 +824,8 @@ try {
 		'stable latest_release wins over a newer prerelease in the list'
 	);
 
+	assert.equal(output.find(entry => entry.id === 'archive').latest_release?.tag, 'pack-v1', 'use a matching latest tag outside the short release cache');
+	assert.equal(output.find(entry => entry.id === 'other').latest_release, null, 'never fall back to an unrelated tag');
 	const splitDetails = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'), 'utf8'));
 	assert.equal(output.find((entry) => entry.id === 'manual').latest_release.tag, 'docs-1');
 	assert.deepEqual(splitDetails.manual.releases.map(r => r.tag), ['docs-1']);
