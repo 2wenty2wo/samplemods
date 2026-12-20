@@ -1,0 +1,21 @@
+name: AjavLimiterMB
+description: >-
+  Tame peaks across five frequency bands and set a loudness target for your mix. Runs as a Knob
+  FX on the MPC Sample, with Input, Ceiling and Auto on the knobs and Target, Amount and Release
+  on Shift.
+# No project licence found. docs/SDK-LICENSE.txt and the bundled THIRD_PARTY_LICENSES.txt cover inMusic’s SDK only.
+source: available
+repo: sxbox6621-oss/AjavLimiterMB
+author: sxbox6621-oss
+tags: [knob-fx, effect, limiter, mastering]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# Plugin README: “For MPC Sample (firmware v1.4.0+)”; root README: “| Physical hardware | Pending qualification |”.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download AjavLimiterMB 1.1.0
+    url: https://raw.githubusercontent.com/sxbox6621-oss/AjavLimiterMB/ec362b2a8cd36de9d594b44ea52c9e2cc99acc2d/dist/ajavlimitermb-1.1.0-mpc.zip
+    pin_reason: The package selector does not cover the dist/ directory.

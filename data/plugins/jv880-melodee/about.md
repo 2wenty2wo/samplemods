@@ -1,0 +1,1 @@
+This version runs in Melodee. Check the [maker’s setup instructions](https://github.com/zikajk/jv880-melodee#readme) for the required ROM filenames before installing. The [licence](https://github.com/zikajk/jv880-melodee/blob/main/LICENSE) restricts commercial use.

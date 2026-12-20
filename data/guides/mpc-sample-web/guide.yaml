@@ -1,0 +1,14 @@
+name: 敲敲取樣 · 一台就夠
+description: >-
+  These Traditional Chinese lessons from Vanture Co., Ltd. show how to sample sounds, arrange a song
+  and perform live on the MPC Sample. Follow the highlighted controls on an interactive panel
+  or look up a shortcut.
+# No project licence found. The About page’s CC0 reference concerns sample material, not the site or lessons.
+source: available
+repo: jimmylee719/mpc-sample-web
+author: jimmylee719
+website: https://mpc-sample-web.vercel.app/
+tags: [chinese, lessons, beginner, reference, shortcuts]
+install: none
+runs_on: [browser, docs]
+audience: [musician, curious]

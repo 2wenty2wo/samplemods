@@ -1,0 +1,16 @@
+name: hdslave Echelon
+description: >-
+  Play chords and sequence eight steps with an eight-oscillator CLAP synth.
+  Use − and + to switch pages, including STEPS, where the knobs set pitch, gate and velocity.
+# LICENSE.txt: hdslave Plug-in License 1.0 allows private changes and commercial music, not unrestricted redistribution.
+source: available
+repo: hdslave/hdslave-Echelon-Synth
+release_prefix: v # MPC Sample releases use v; sp16-v is for the SP-16.
+author: hdslave
+# The MPC Sample README documents hdslaveOS 0.11 controls and the Melodee screen interface.
+hosts: [melodee-sample, hdslaveos]
+status: experimental # v0.4.10 release: “Validated in software. Physical hardware testing is pending.”
+tags: [synth, sequencer, clap]
+runs_on: [device]
+install: sd-card
+audience: [musician]
