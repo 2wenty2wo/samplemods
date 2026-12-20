@@ -59,8 +59,9 @@ compatible_firmware:
   # "An MPC Sample on firmware 1.3.0"; Console v0.0.27+ fixes startup through SampleBoot.
   # https://consoleforthesample.com/sampleboot.html
   console-mpc: [1.3]
-  # https://sampleboot.com/#works-with lists MPC 600 S “v1.7b – v2.1A” as tested on 1.3.0.12.
-  mpc-600-s: [1.3]
+  # SampleBoot tested MPC 600 S on both lines, including v2.2L on 1.4.0.8 before direct SD boot.
+  # https://github.com/pxcm/SampleBoot#works-with
+  mpc-600-s: [1.3, 1.4]
   # "MPC Sample on firmware 1.3.0.12, 1.4.0.7 or 1.4.0.8." / "Start SampleBoot and choose MPC Calculator."
   # https://github.com/2wenty2wo/MPC-Calculator/blob/v0.1.1-beta/release/README.txt
   # Maker-supported installation; other Power handlers on 1.4 remain unverified on hardware.
