@@ -1,0 +1,24 @@
+name: VOXTRON & VOXTRON Send
+description: >-
+  Shape a vocal with VOXTRON’s built-in string or chord sounds, or use VOXTRON Send to feed the
+  vocoder a synth or bass track. VOXTRON runs as a Knob FX on the MPC Sample, with Wet/Dry,
+  Formant and Focus on the knobs and Tilt, Sibil and Output on Shift.
+repo: chighja/voxtron-mpc
+author: BIG1990
+# README: “built on Voxman by Stampman3000” and “Built on Voxboy by Stampman3000”.
+based_on: [voxman]
+tags: [knob-fx, effect, vocoder, vocal]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “on the MPC Sample as Knob FX (firmware 1.4.0 or later)”; no Sample hardware test reported.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download VOXTRON 1.1.1
+    url: https://raw.githubusercontent.com/chighja/voxtron-mpc/02190c6d1afee9c436eddb68bac2ee01b3244ba8/releases/voxtron-1.1.1-mpc.zip
+    pin_reason: The package selector does not cover the releases/ directory.
+  - label: Download VOXTRON Send 1.0.1
+    url: https://raw.githubusercontent.com/chighja/voxtron-mpc/02190c6d1afee9c436eddb68bac2ee01b3244ba8/releases/voxtron-send-1.0.1-mpc.zip
+    pin_reason: The package selector does not cover the releases/ directory.

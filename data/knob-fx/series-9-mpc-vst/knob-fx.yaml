@@ -1,0 +1,19 @@
+name: Series 9
+description: >-
+  Turn guitar chords into organ, string or electric piano sounds without converting them to
+  MIDI. Runs as a Knob FX on the MPC Sample, with Effect, Mod and Ctrl on the knobs and Voice,
+  Engine and Dry on Shift.
+repo: Echoscape/SERIES-9-MPC-VST
+author: Echoscape
+tags: [knob-fx, effect, guitar, synth]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “MPC Sample Knob FX” lists both rows of controls, not a Sample test.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download Series 9 1.0.0
+    url: https://github.com/Echoscape/SERIES-9-MPC-VST/releases/download/Mpc-Vst/Series.9.1.0.0.MPC.zip
+    pin_reason: Select the MPC build rather than the source ZIP; the release uses a non-version tag and a .MPC.zip suffix.

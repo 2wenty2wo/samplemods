@@ -1,0 +1,14 @@
+name: Guitar Tuner
+description: >-
+  Tune one string at a time and see how sharp or flat it is, with the option to mute the output.
+  On the MPC Sample, the Knob FX readouts are Note, Tune and Freq, with A4 Ref and Mute on
+  Shift.
+repo: mahklo/mpc-guitar-tuner
+author: mahklo
+tags: [knob-fx, effect, guitar, tuner]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “Tested on an MPC Sample running Melodee firmware.” Stock Knob FX was not tested.
+audience: [musician]

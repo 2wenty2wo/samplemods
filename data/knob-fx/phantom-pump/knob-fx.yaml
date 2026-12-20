@@ -1,0 +1,20 @@
+name: PHANTOM PUMP
+description: >-
+  Make a bass line or pad pump in time with the beat without routing a kick to a sidechain. Runs
+  as a Knob FX on the MPC Sample, with Depth, Rate and Shape on the knobs and Hold, Recover and
+  Mix on Shift.
+repo: audiomyweb/rubikod-xtrim
+author: MÜSSLIN / RubiKod Records
+source: closed
+tags: [knob-fx, effect, dynamics, rhythm]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# Packaged README: “Knob FX MPC Sample” on 1.4.0+; maker reports no hardware validation for this target.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download PHANTOM PUMP 1.1.0
+    url: https://raw.githubusercontent.com/audiomyweb/rubikod-xtrim/a9c36bc2a5c3836f480479ed8dc9a10f0a932ac2/downloads/PHANTOM_PUMP_v1.1.0_MPC.zip
+    pin_reason: The package selector cannot match the underscores around the version in the PUMP filename.

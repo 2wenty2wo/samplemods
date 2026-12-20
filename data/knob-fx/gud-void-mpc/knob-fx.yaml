@@ -1,0 +1,18 @@
+name: GUDvoid
+description: >-
+  Layer tape echo and stereo delay with shimmer or reverse reverb. Runs as a Knob FX on the MPC
+  Sample, with Echo, Delay and Reverb on the knobs and Repeats, Feedback and VerbType on Shift.
+repo: chighja/gud-void-mpc
+author: BIG1990
+tags: [knob-fx, effect, delay, reverb, multi-fx]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “on the MPC Sample as Knob FX (firmware 1.4.0 or later)”; no Sample hardware test reported.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download GUDvoid 1.0.1
+    url: https://raw.githubusercontent.com/chighja/gud-void-mpc/1a6caa01d262743b5e570fd890268b614572cb59/releases/gudvoid-1.0.1-mpc.zip
+    pin_reason: The package selector does not cover the releases/ directory.

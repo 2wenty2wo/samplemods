@@ -1,0 +1,20 @@
+name: Fatstack
+description: >-
+  Thicken drums or bass with stereo saturation and peak compression, then blend the result with
+  the dry signal. The Knob FX mapping puts Fatness, Color and Gain on the knobs
+  and Output, AutoGain and Mix on Shift.
+repo: cjnolet/fatstack-mpc
+author: FreqHeads
+tags: [knob-fx, effect, saturation, compression]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v0.2.19 documents Sample installation.
+# v1.1.0 still maps both knob rows; the README reports XL testing, not a Sample hardware test.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download Fatstack 1.1.0
+    url: https://github.com/cjnolet/fatstack-mpc/releases/download/fatstack-mpc-v1.1.0/Fatstack-1.1.0-mpc-aarch64.zip
+    pin_reason: The release selector cannot match the verified portable -mpc-aarch64.zip build.

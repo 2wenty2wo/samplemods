@@ -1,0 +1,19 @@
+name: Twenty FX
+description: >-
+  Sweep a loop through MS-20-style low-pass and high-pass filters, then mix in delay and reverb.
+  Runs as a Knob FX on the MPC Sample, with LP Cut, LP Peak and HP Cut on the knobs and HP Peak,
+  Delay and Reverb on Shift.
+repo: stampman3000-jpg/twenty
+author: Stampman3000
+tags: [knob-fx, effect, filter, delay, reverb]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README maps “The FX controls on MPC Sample” but the test log covers only the instrument on MPC One.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download Twenty FX 1.1.0
+    url: https://github.com/stampman3000-jpg/twenty/releases/download/v1.1.0/Twenty-FX-1.1.0-mpc-aarch64.zip
+    pin_reason: The release selector cannot match the portable Twenty FX -mpc-aarch64.zip build.
