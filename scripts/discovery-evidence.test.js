@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assess } from './discovery-evidence.js';
+import { request } from './check-star-list.js';
 
 const repo = 'maker/echo';
 const support = 'Runs on the Akai MPC Sample.';
@@ -11,18 +12,52 @@ const asset = (name = 'Echo-MPC-Sample.zip') => ({
 });
 const stable = { draft: false, prerelease: false, tag_name: 'v1', assets: [asset()] };
 
-async function check(doc, release, fetchImpl = assert.fail) {
+const treeEndpoint = `repos/${repo}/git/trees/HEAD?recursive=1`;
+async function check(doc, release, fetchImpl = assert.fail, tree) {
 	const calls = [];
 	const result = await assess(repo, async endpoint => {
 		calls.push(endpoint);
+		if (endpoint === treeEndpoint) return tree;
 		return endpoint.endsWith('/readme') ? doc : release;
 	}, fetchImpl);
-	assert.deepEqual(calls.sort(), [`repos/${repo}/readme`, `repos/${repo}/releases/latest`]);
+	const expected = [`repos/${repo}/readme`, `repos/${repo}/releases/latest`];
+	if (tree !== undefined) expected.push(treeEndpoint);
+	assert.deepEqual(calls, expected);
 	return result;
 }
 
-test('missing release waits without a download', async () => {
-	assert.match(await check(readme(support), null), /^Waiting — /);
+const blob = path => ({ path, type: 'blob', mode: '100644', size: 123 });
+const files = (...tree) => ({ truncated: false, tree });
+
+test('missing release with a Sample mention surfaces committed MPC ZIP names for review only', async () => {
+	for (const paths of [['releases/delay-1.0.0-mpc.zip'], ['dist/pad-mpc.zip', 'dist/pad-send-mpc.zip'],
+		['downloads/FX_v1.0.0_MPC.zip'], ['echo-mpc-sample.zip']]) {
+		const tree = files(...paths.map(blob));
+		assert.equal(await check(readme('MPC Sample knob mappings'), null, assert.fail, tree),
+			'Waiting — committed MPC ZIP found, review package and support');
+	}
+	assert.equal(await check(readme(support), null, assert.fail, files()), 'Waiting — no stable release');
+});
+
+test('committed hints require regular files and complete evidence, not an archive download', async () => {
+	const doc = readme(support);
+	const file = blob('dist/echo-mpc.zip');
+	const invalid = files(...['desktop-mpc.zip', 'echo-beta-mpc.zip', '../echo-mpc.zip', 'echo-MPC-X.zip'].map(blob),
+		...[{ mode: '120000' }, { type: 'tree' }, { size: 0 }, { size: '123' }, { path: null }]
+			.map(change => ({ ...file, ...change })));
+	assert.equal(await check(doc, null, assert.fail, invalid), 'Waiting — no stable release');
+	for (const tree of [null, {}, { ...files(file), truncated: true }]) {
+		assert.equal(await check(doc, null, assert.fail, tree), 'Waiting — evidence unavailable');
+	}
+	assert.equal(await check(readme('MPC Sample is incompatible.'), null), 'Waiting — MPC Sample incompatibility stated');
+});
+
+test('recursive tree reads cap streamed metadata and set a timeout', async t => {
+	const fetch = t.mock.method(globalThis, 'fetch', () => new Response(JSON.stringify({ padding: 'x'.repeat(2 * 1024 * 1024) })));
+	await assert.rejects(request(treeEndpoint, 'fixture'), /Body over/);
+	assert.ok(fetch.mock.calls[0].arguments[1].signal instanceof AbortSignal);
+	fetch.mock.mockImplementation(() => Response.json(files()));
+	assert.deepEqual(await request(treeEndpoint, 'fixture'), files());
 });
 
 const zip = () => new Response(new Uint8Array([80, 75, 3, 4]), { status: 206 });

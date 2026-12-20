@@ -13,6 +13,16 @@ function exclusion(line) {
 		|| /^mpc sample: (?:it loads, but )?(?:its |the )?small screen is not supported[.:!]/i.test(line);
 }
 
+const unstable = /(?:^|[-_.])(?:alpha|beta|rc|nightly|preview)\d*(?:[-_.]|$)/i;
+
+function committedZip(file) {
+	if (file?.type !== 'blob' || !['100644', '100755'].includes(file.mode) ||
+		!Number.isSafeInteger(file.size) || file.size < 4 || typeof file.path !== 'string') return false;
+	const parts = file.path.split('/');
+	const name = parts.pop();
+	return parts.every(part => /^[\w-][\w.-]*$/.test(part)) && !unstable.test(name) && deviceZipName(name);
+}
+
 export async function assess(repo, get, fetchImpl = globalThis.fetch) {
 	if (!/^[a-z0-9-]+\/[\w-][\w.-]*$/i.test(repo)) return 'Waiting — invalid repository';
 	const doc = await get(`repos/${repo}/readme`);
@@ -29,6 +39,13 @@ export async function assess(repo, get, fetchImpl = globalThis.fetch) {
 		.filter(line => /\bmpc sample\b/i.test(line) && !/^\s*>/.test(line))
 		.map(line => line.trim().replace(/^[-*] +/, ''));
 	if (mentions.length && mentions.every(exclusion)) return INCOMPATIBLE;
+	if (release === null && mentions.length) {
+		const listing = await get(`repos/${repo}/git/trees/HEAD?recursive=1`);
+		if (listing?.truncated !== false || !Array.isArray(listing.tree)) return 'Waiting — evidence unavailable';
+		if (listing.tree.some(committedZip)) {
+			return 'Waiting — committed MPC ZIP found, review package and support';
+		}
+	}
 	if (release?.draft !== false || release.prerelease !== false) return 'Waiting — no stable release';
 	if (!sampleClaims(documents, repo.split('/')[1]).length) return 'Waiting — MPC Sample support unclear';
 	const url = deviceZip(repo, release);
@@ -101,13 +118,16 @@ export function sampleClaims(documents, project, extraClaim = () => false, vetoT
 	return claims;
 }
 
-export function deviceZip(repo, { tag_name: tag, assets }, { allowSdk = false, aarch64 = false } = {}) {
-	if (!Array.isArray(assets) || typeof tag !== 'string' || !/^[\w-][\w.-]*$/.test(tag)) return;
-	const unstable = /(?:^|[-_.])(?:alpha|beta|rc|nightly|preview)\d*(?:[-_.]|$)/i;
+function deviceZipName(name, allowSdk = false, aarch64 = false) {
 	const desktop = /(?:desktop|source|src|macos|darwin|osx|windows|linux|x64|x86|amd64|intel|vst|standalone|(?:^|[-_.])(?:mac|win)\d*(?:[-_.]|$))/i;
 	const target = aarch64 ? /-mpc-aarch64\.zip$/i : /(?:^|[-_.])mpc(?:[-_.]?sample)?(?:[-_.]v\d+(?:\.\d+)*)?\.zip$/i;
-	const matches = assets.filter(a => /^[\w-][\w.-]*\.zip$/i.test(a?.name) && !desktop.test(a.name) &&
-		(target.test(a.name) || (allowSdk && !aarch64 && /-mpc-sdk\.zip$/i.test(a.name))));
+	return /^[\w-][\w.-]*\.zip$/i.test(name) && !desktop.test(name) &&
+		(target.test(name) || (allowSdk && !aarch64 && /-mpc-sdk\.zip$/i.test(name)));
+}
+
+export function deviceZip(repo, { tag_name: tag, assets }, { allowSdk = false, aarch64 = false } = {}) {
+	if (!Array.isArray(assets) || typeof tag !== 'string' || !/^[\w-][\w.-]*$/.test(tag)) return;
+	const matches = assets.filter(a => deviceZipName(a?.name, allowSdk, aarch64));
 	if (matches.length !== 1 || unstable.test(tag)) return;
 	const [file] = matches;
 	if (file.state !== 'uploaded' || !Number.isSafeInteger(file.size) || file.size < 4 || unstable.test(file.name)) return;

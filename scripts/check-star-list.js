@@ -469,8 +469,10 @@ export function compareRepositories(starred, catalog, catalogRepo = '2wenty2wo/s
 }
 
 export async function request(endpoint, token, method = 'GET', body) {
+	const tree = endpoint.includes('/git/trees/');
 	const response = await fetch(`https://api.github.com/${endpoint}`, {
 		method,
+		...(tree ? { signal: AbortSignal.timeout(5000) } : {}),
 		headers: {
 			Accept: 'application/vnd.github+json',
 			Authorization: `Bearer ${token}`,
@@ -479,7 +481,7 @@ export async function request(endpoint, token, method = 'GET', body) {
 		},
 		...(body ? { body: JSON.stringify(body) } : {})
 	});
-	const data = await response.json();
+	const data = tree ? JSON.parse(await readBody(response)) : await response.json();
 	if (!response.ok || data.errors?.length) {
 		const detail = data.errors?.map((error) => `${error.type ?? ''} ${error.message}`).join('; ') ?? data.message;
 		const error = new Error(`GitHub ${endpoint}: HTTP ${response.status}: ${detail}`);
