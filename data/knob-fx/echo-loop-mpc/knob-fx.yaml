@@ -1,0 +1,19 @@
+name: ECHO-Loop
+description: >-
+  Record and overdub stereo phrases up to 30 seconds long, then reverse the loop or change its
+  speed. Runs as a Knob FX on the MPC Sample, with Level, Decay and Output on the knobs and
+  Loop, Speed and Reverse on Shift.
+repo: chighja/echo-loop-mpc
+author: BIG1990
+tags: [knob-fx, effect, looper]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “on the MPC Sample as Knob FX (firmware 1.4.0 or later)”; no Sample hardware test reported.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download ECHO-Loop 1.0.0
+    url: https://raw.githubusercontent.com/chighja/echo-loop-mpc/0155ec9ca4187c7e9020666555f25cff4ee50f62/releases/echo-loop-1.0.0-mpc.zip
+    pin_reason: The package selector does not cover the releases/ directory.

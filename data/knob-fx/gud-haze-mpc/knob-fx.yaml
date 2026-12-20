@@ -1,0 +1,19 @@
+name: GUDhaze
+description: >-
+  Thicken a part with chorus, sweep it with a phaser or flanger, or add vibrato and tremolo.
+  Runs as a Knob FX on the MPC Sample, with Chorus, Phaser and Flanger on the knobs and Vibrato,
+  Tremolo and Output on Shift.
+repo: chighja/gud-haze-mpc
+author: BIG1990
+tags: [knob-fx, effect, modulation, chorus, tremolo]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “on the MPC Sample as Knob FX (firmware 1.4.0 or later)”; no Sample hardware test reported.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download GUDhaze 1.0.1
+    url: https://raw.githubusercontent.com/chighja/gud-haze-mpc/b7192dd402c12a32ae8c10db5104ab480bd1c856/releases/gudhaze-1.0.1-mpc.zip
+    pin_reason: The package selector does not cover the releases/ directory.

@@ -1,0 +1,17 @@
+name: MPC-Ekran
+description: >-
+  Mirror the MPC Sample screen and use touch controls for the knobs, encoder and fader on an
+  Android 8+ phone or tablet. Install the SD card files, then connect over USB-C networking
+  and open Chrome or the optional Android app.
+repo: voyagersquare/MPC-Ekran
+author: voyagersquare
+tags: [remote, screen]
+install: sd-card
+firmware: 1.4.0+ # README: “firmware **v1.4+**”
+runs_on: [device, browser]
+audience: [musician]
+downloads:
+  - label: SD card files (required)
+    url: https://raw.githubusercontent.com/voyagersquare/MPC-Ekran/main/dist/mpc-ekran-sd-card.zip
+  - label: Android APK (optional)
+    url: https://raw.githubusercontent.com/voyagersquare/MPC-Ekran/main/dist/MPC-Ekran-v1.0.apk

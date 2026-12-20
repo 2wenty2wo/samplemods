@@ -1,0 +1,19 @@
+name: ECHO-16
+description: >-
+  Switch between 15 delay models, from tape echoes to ping-pong and reverse repeats. Runs as a
+  Knob FX on the MPC Sample, with Time, Repeats and Mix on the knobs and Tweak, Tweez and Model
+  on Shift.
+repo: chighja/echo-16-mpc
+author: BIG1990
+tags: [knob-fx, effect, delay, tape]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “on the MPC Sample as Knob FX (firmware 1.4.0 or later)”; no Sample hardware test reported.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download ECHO-16 1.0.0
+    url: https://raw.githubusercontent.com/chighja/echo-16-mpc/2dab5171279bb635015f9aed6f238284b3594cc1/releases/echo-16-1.0.0-mpc.zip
+    pin_reason: The package selector does not cover the releases/ directory.

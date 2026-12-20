@@ -1,0 +1,19 @@
+name: Martian AmpHunter
+description: >-
+  Play guitar through Neural Amp Modeler captures and cabinet impulse responses, then shape the
+  tone with a three-band EQ. Runs as a Knob FX on the MPC Sample, with Model, Input and Output
+  on the knobs and Bass, Middle and Treble on Shift.
+repo: chighja/martian-amphunter-mpc
+author: BIG1990
+tags: [knob-fx, effect, guitar, nam, neural-amp-modeler]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “on the MPC Sample as Knob FX (firmware 1.4.0 or later)”; no Sample hardware test reported.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download Martian AmpHunter 1.2.2
+    url: https://raw.githubusercontent.com/chighja/martian-amphunter-mpc/259fc63666746059d183632c81c8bf1f9a505f55/releases/martian-amphunter-1.2.2-mpc.zip
+    pin_reason: The package selector does not cover the releases/ directory.

@@ -1,0 +1,22 @@
+name: Voxman & Voxboy
+description: >-
+  Turn vocals or drums into a string vocoder part with Voxman, or use Voxboy to send it a
+  different sound from another track. Voxman runs as a Knob FX on the MPC Sample, with Wet/Dry,
+  Formant and Ensemble on the knobs and Focus/Q, Sibil. and Source on Shift.
+repo: stampman3000-jpg/voxman
+author: Stampman3000
+tags: [knob-fx, effect, vocoder, vocal]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “Both effects also include **MPC Sample Knob FX** mappings”; tests cite MPC One only.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download Voxman 1.1.0
+    url: https://github.com/stampman3000-jpg/voxman/releases/download/v1.1.0/Voxman-1.1.0-mpc-aarch64.zip
+    pin_reason: The release selector does not support the portable -mpc-aarch64.zip suffix.
+  - label: Download Voxboy 1.1.0
+    url: https://github.com/stampman3000-jpg/voxman/releases/download/v1.1.0/Voxboy-1.1.0-mpc-aarch64.zip
+    pin_reason: The release selector does not support the portable -mpc-aarch64.zip suffix.

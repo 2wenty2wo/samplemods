@@ -1,0 +1,19 @@
+name: Liminal Hz
+description: >-
+  Put a sound in a room or hall with convolution reverb and trim the tail to fit the beat. Runs
+  as a Knob FX on the MPC Sample, with Preset, Length and Mix on the knobs and Pre-dly, Low Cut
+  and High Cut on Shift.
+repo: gmorb/mpc-vst-liminal-hz
+author: Gm0rb
+tags: [knob-fx, effect, convolution, reverb]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# README: “firmware 1.4.0 or later, not tried yet”.
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download Liminal Hz 1.5.0
+    url: https://github.com/gmorb/mpc-vst-liminal-hz/releases/download/v1.5.0/Liminal-Hz-1.5.0-MPC-OS-3.10.1.zip
+    pin_reason: The aarch64 installer lacks knob mappings; the mapped MPC OS ZIP does not match a release selector.
