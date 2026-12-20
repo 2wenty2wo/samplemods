@@ -117,9 +117,9 @@
   },
   "page:synthple:https://www.algorythmsounds.com/#download": {
     "url": "https://www.algorythmsounds.com/#download",
-    "fingerprint": "5f92840e6e72a49c9780bb57d0c14ca187a7839efe24fca5da57116fe28b346f",
-    "text": "Catalog 0.4.0.01 Fix 9 → website 0.4.0.01 Fix 9 (matches catalog)\nMarker: PUBLIC BETA",
-    "checked_at": "2026-12-14T12:02:31.904Z"
+    "fingerprint": "ea2a10afa37ed5a19c048819c6ffe345bcda2152c4182402cc4962fb8465be63",
+    "text": "Cannot identify a unique download version. Check the page and release marker.",
+    "checked_at": "2026-12-20T04:48:40.430Z"
   },
   "youtube-video:1s8VxS7-nQ0": {
     "url": "https://www.youtube.com/watch?v=1s8VxS7-nQ0",
