@@ -1,6 +1,6 @@
 # GRIDZILLA 1.4 R3 for Akai MPC Sample
 
-Build, play, arrange and mix a full beat on the MPC Sample. GRIDZILLA adds a full-screen Arranger, per-pad effects, live looping and standalone startup from your SD card.
+Build, play, arrange and mix a full beat on the MPC Sample. GRIDZILLA adds a full-screen Arranger, per-pad effects, live looping and hands-free startup with a prepared SD card.
 
 ## 🟢 [Download GRIDZILLA 1.4 R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
 
@@ -10,23 +10,23 @@ Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and n
 
 GitHub’s automatic “Source code” downloads contain only documentation, licenses and images. No application source code is included.
 
-**[Hands-free startup](INSTALLATION.md#hands-free-startup)** · Approve Autorun once during setup. After installation succeeds, leave the card inserted and power on. No further button presses are needed. If another app has an `autorun.sh` at the top of the card, use a separate card or back up that script first. Moving it disables that app’s automatic startup.
+**Setup changed in R3.** Installation and removal require a trusted Mac or Linux computer and an existing SSH connection to the MPC with a verified host key and administrator access. Leave your current installation in place if you don’t have that connection.
 
-**[Tested on an MPC Sample](INSTALLATION.md#hardware-test-results)** · R3 started hands-free at 20 seconds. Audio was ready at about 26 seconds. All 16 Bank A sounds in the 909 Crisp kit responded to MIDI. The player also confirmed pad response and audible sound. A 36-hit beat at 100 BPM played without clipping or dropped frames in the stereo USB recording.
+1. [Verify the ZIP](INSTALLATION.md#verify-the-download). Extract it on your computer. Save your work and use a spare card with at least 1 GiB free.
+2. [Prepare the SD card](INSTALLATION.md#install) with the computer installer. Start the MPC without the card, then check and activate it from the computer.
+3. After the installer confirms activation, power off and insert the prepared card. Later starts are [hands-free](INSTALLATION.md#hands-free-startup). **Decline any SD Autorun prompt.**
 
-> [!IMPORTANT]
-> Back up your SD card, leave at least **1 GiB free** and use a spare card for the first install. The updated computer installer passed 14 checks on simulated cards. Clean-card setup and full recovery with this update remain untested on hardware.
-
-![GRIDZILLA](gridzilla-logo.png)
+[Already on R3?](INSTALLATION.md#upgrading-to-r3) Download the updated ZIP and follow both setup steps. The installer reuses matching banks. Keep the installer on the computer for [removal](INSTALLATION.md#disable-or-remove-automatic-startup).
 
 ## What changed in R3
 
-- The updated Mac and Linux installer detects competing startup scripts and offers a verified backup. If R3 already starts hands-free, you can keep your current installation.
-- The launcher skips a second start when GRIDZILLA is already running.
-- The installer checks the launcher and setup files before copying them. The runtime also checks bank checksum fields and preset folder paths.
-- Upgrades keep earlier releases on the card. All 69 compiled files and 30 sound banks in R3 match the December 11 build.
+- **[Master inserts](INSTALLATION.md#master-channel)** · New projects start empty. Reopening a project clears a recognized automatic three-effect chain. Edited chains stay in place. An exact manual copy of the default can also match.
+- **[Note Repeat in Grid](INSTALLATION.md#set-the-note-repeat-rate)** · Hold NOTE REPEAT and press B2 for **1/16** without changing views. B1 selects 1/8 and B3 selects 1/32.
+- **[Startup](INSTALLATION.md#hands-free-startup)** · The MPC checks the installed runtime before launch. GRIDZILLA artwork appears after the MPC logo. The prepared card holds sound banks and user files.
 
-**Upgrading to R3?** Follow the [upgrade steps](INSTALLATION.md#upgrading-to-r3). Keep the supplied `Articulation-Live-1274fb3d-r2` folder. R3 still uses it for the live mixer.
+**[Test results](INSTALLATION.md#hardware-test-results)** · The new package passed 38 setup checks and 69 simulated startup checks. Earlier MPC tests confirmed 1/16 in Grid, four empty Master slots after reopening a project, loading artwork and audible pad playback. The combined update still needs a full hardware test and a fresh Daybreak scan.
+
+![GRIDZILLA](gridzilla-logo.png)
 
 ## Workstation features
 
@@ -36,7 +36,7 @@ GitHub’s automatic “Source code” downloads contain only documentation, lic
 | Grid and Melodic | Edit drum hits and pitched MIDI. Snap notes, copy and paste, undo and redo. |
 | Arranger and looping | Build a song from sequences, move sections and loop a passage while you work. |
 | Instruments | Browse sound banks and play one-pad chords from triads through 13ths. |
-| Mixer and inserts | Adjust faders, mute or solo channels, and add effects to pads or the master. New songs start with four empty Master insert slots. Saved projects keep their effects. |
+| Mixer and inserts | Adjust faders, mute or solo channels, and add effects to pads or the master. New songs start with four empty Master insert slots. [See how default chains are handled.](INSTALLATION.md#master-channel) |
 | FX automation | Record moves live or place Flex Beat on/off points on individual pads. |
 | Live articulation | Hear a preset before applying it with a [compatible catalog](INSTALLATION.md#optional-articulation-catalog). |
 
@@ -82,6 +82,6 @@ Henry Skillz's DSP is credited under its included MIT notice. Roboto Mono notice
 
 ## Verification
 
-All 14 shell scripts passed syntax checks and ShellCheck. All 113 internal checksums matched. ClamAV detected no malware in the ZIP or its unpacked files. See [how to verify your download](INSTALLATION.md#verify-the-download) before installation.
+All five shell scripts passed syntax checks and ShellCheck. All 122 internal checksums matched. ClamAV detected no malware in the ZIP or its unpacked files. See [how to verify your download](INSTALLATION.md#verify-the-download) before installation.
 
 [Official GRIDZILLA site](https://zootedandrebooted.github.io/GRIDZILLA/) · [R3 release notes](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest) · [Download the R3 ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
