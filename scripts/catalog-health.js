@@ -44,6 +44,7 @@ export function render(entries, github, state, readme, old = '') {
 			}
 		}
 		if (record.release_prefix && !record.downloads?.length && Array.isArray(meta?.releases) &&
+			!meta.latest_release?.tag?.startsWith(record.release_prefix) &&
 			!meta.releases.some(r => r.tag.startsWith(record.release_prefix))) {
 			flag(1, 'Release prefix has no matching cached release; check the download', record.release_prefix);
 		}

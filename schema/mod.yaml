@@ -64,8 +64,8 @@ properties:
     maxLength: 160
   source:
     type: string
-    enum: [open, available, closed]
-    description: Use available for publicly readable source with restricted or unspecified reuse rights. Defaults to open with a GitHub repo, otherwise closed.
+    enum: [open, available, mixed, closed]
+    description: Use available for publicly readable source with restricted or unspecified reuse rights, or mixed for bundles with both open and closed components. Defaults to open with a GitHub repo, otherwise closed.
   tags:
     type: array
     items:

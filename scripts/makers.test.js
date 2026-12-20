@@ -39,6 +39,13 @@ assert.equal(makers[0].releases[0].entryId, 'two', 'more specific release prefix
 const sharedTags = ['v1', 'v2'].map(tag => ({
 	repo: 'maker/shared', key: `maker/shared:${tag}`, tag, html_url: `https://github.com/Maker/shared/releases/tag/${tag}`
 }));
+const unrelated = { ...sharedTags[0], key: 'maker/shared:other', tag: 'other', published_at: '2026-11-18' };
+const historyWithOther = { releases: [...sharedTags, unrelated] };
+const [scoped] = buildMakers(projects, historyWithOther);
+assert.equal(scoped.release_count, 2);
+assert.equal(scoped.latest_release_at, null);
+const [fallback] = buildMakers([{ ...projects[0], release_prefix: undefined }, projects[1]], historyWithOther);
+assert.equal(fallback.releases.find(r => r.tag === 'other').entryId, 'one');
 const [mixed] = buildMakers([projects[0], { ...projects[1], status: 'removed' }], { releases: sharedTags });
 assert.deepEqual(mixed.releases.map(r => [r.entryId, r.html_url]), [['one', sharedTags[0].html_url], ['two', null]]);
 assert.ok(sharedTags[1].html_url, 'do not mutate the history used by other entries');

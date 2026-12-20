@@ -387,7 +387,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		last_commit_at: gh.last_commit_at ?? null,
 		contributors: gh.contributors ?? null,
 		open_issues: gh.open_issues ?? null,
-		license: gh.license ?? null,
+		license: raw.source === 'mixed' ? null : gh.license ?? null,
 		latest_release: (() => {
 			/** @param {{ tag?: string, published_at?: string | null, html_url?: string | null, name?: string | null, label?: string } | null} base */
 			const withLabel = (base) => {
@@ -405,7 +405,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 				if (raw.release_prefix) {
 					return newestMatching
 						? withLabel({ tag: newestMatching.tag, published_at: newestMatching.published_at, name: newestMatching.name })
-						: null;
+						: withLabel(gh.latest_release && matches(gh.latest_release.tag) ? gh.latest_release : null);
 				}
 				// GitHub /releases/latest skips prereleases; fall back to the newest listed release.
 				const fallback = newestMatching
