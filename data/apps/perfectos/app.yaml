@@ -1,0 +1,13 @@
+name: Perfectos
+description: >-
+  A learning-first groovebox OS for the Akai MPC Sample, built from the community's best open tools.
+  Fork of Melodee by Kerem Kiliç (Ellic Studio).
+repo: cparfait/perfectos
+author: cparfait
+runs_on:
+  - device
+install: sd-card
+audience:
+  - musician
+price: free
+source: open
