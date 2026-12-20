@@ -1,7 +1,7 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "entries": {
       "sampqol-os": {
         "versions": "0.1.4.7 – 0.5.2",
@@ -54,9 +54,9 @@
       "rhythmer-os": {
         "versions": "0.2.0 – 0.4.0",
         "status": "Works",
-        "checked_by": "Tested; 1.4: user report",
+        "checked_by": "Tested",
         "notes": "Keep its Rhythmer and Samples folders at the card root",
-        "versions_1_4": "0.3.0"
+        "versions_1_4": "0.3.0 – 0.4.0"
       },
       "sxl": {
         "versions": "alpha.0.1.0",
@@ -65,19 +65,19 @@
         "notes": "Install it with the SampleBoot option of its installer, or see MPC SXL",
         "versions_1_4": "✓"
       },
+      "dsb": {
+        "versions": "Pro RC16b",
+        "status": "Works",
+        "checked_by": "Tested",
+        "notes": "Its zip is meant for the card root: make a folder in autorun/mods/ (for example DSB-Pro) and put everything from the zip in it (autorun, HS-OS and the rest), plus an empty sampleboot.inplace file. Without that file DSB can't reach the folders at the card root",
+        "versions_1_4": "1.0 Beta"
+      },
       "mpc-calculator": {
         "versions": "0.1.1-beta",
         "status": "Works",
         "checked_by": "Tested",
         "notes": "",
         "versions_1_4": "0.1.1-beta"
-      },
-      "dsb": {
-        "versions": "–",
-        "status": "–",
-        "checked_by": "Tested",
-        "notes": "Like D.S.B Pro: its own folder in autorun/mods/ with everything from the zip, plus an empty sampleboot.inplace file",
-        "versions_1_4": "1.0 Beta"
       }
     },
     "stock": {

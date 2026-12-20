@@ -2,6 +2,8 @@
 
 Four effect plugins by Auxiox, for **Akai MPC standalone hardware** and for **desktop DAWs** (VST3, AU and a standalone app on macOS), built from one codebase so they sound the same everywhere.
 
+**Site:** [auxiox.com/plugins](https://auxiox.com/plugins): each plugin's screens, programs, install steps and downloads.
+
 | | |
 |---|---|
 | ![Azoth](desktop/screenshots/Azoth/00-main.png) | ![Calcinator](desktop/screenshots/Calcinator/00-main.png) |

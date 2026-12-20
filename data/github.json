@@ -443,8 +443,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-19T14:30:24Z",
-    "last_commit_at": "2026-12-19T14:30:20Z",
+    "pushed_at": "2026-12-20T09:17:20Z",
+    "last_commit_at": "2026-12-20T09:17:13Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -6378,8 +6378,8 @@
     "database_id": 1452320825,
     "stars": 7,
     "forks": 2,
-    "pushed_at": "2026-12-19T04:32:18Z",
-    "last_commit_at": "2026-12-19T04:32:18Z",
+    "pushed_at": "2026-12-20T10:05:55Z",
+    "last_commit_at": "2026-12-20T10:05:54Z",
     "contributors": 2,
     "open_issues": 2,
     "license": "MIT",
@@ -6594,7 +6594,7 @@
     "pushed_at": "2026-12-20T03:19:34Z",
     "last_commit_at": "2026-12-20T03:19:31Z",
     "contributors": 3,
-    "open_issues": 32,
+    "open_issues": 33,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -7636,12 +7636,12 @@
     "database_id": 1474080809,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-14T19:29:57Z",
-    "last_commit_at": "2026-12-14T19:29:56Z",
+    "pushed_at": "2026-12-20T08:55:12Z",
+    "last_commit_at": "2026-12-20T08:55:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "Apache-2.0",
-    "description": "Standalone beatmaking workstation for Akai MPC Sample: up to 128 pad tracks, advanced step editing, live looping, per-pad FX and Flex Beat automation.",
+    "description": "GRIDZILLA 1.4 R3 for Akai MPC Sample firmware 1.4.0.8. Download the compiled workstation with automatic startup, up to 128 pad tracks, live looping, per-pad effects and Flex Beat automation.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
@@ -7651,11 +7651,11 @@
     "releases": [
       {
         "tag": "v1.4.0",
-        "name": "GRIDZILLA 1.4 — Automatic Startup",
+        "name": "GRIDZILLA 1.4 R3 — Hands-free startup",
         "prerelease": false,
         "published_at": "2026-11-27T06:56:53Z",
         "html_url": "https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/tag/v1.4.0",
-        "body": "## GRIDZILLA: a complete beatmaking workstation on the MPC Sample\n\nKeep the pad-first feel of the MPC Sample and bring MPC Live III–style production tools to it. Build, play, arrange and mix a whole beat on the hardware, without a computer in the session.\n\nCompiled build for **Akai MPC Sample 1.4.0.8 (d87ac8c12e9)**, with the standalone automatic-startup installer included.\n\nDownload **GRIDZILLA-1.4.zip** below. Enable Developer Mode and Custom Plug-In Support, install once, and accept the initial Autorun installation prompt. The installer removes that prompt entry. Future restarts load Gridzilla automatically with the SD card inserted, without a Mac or another Yes press.\n\n- **Up to 128 pad tracks:** Arrange up to 128 pad lanes across banks A–H. These are individual pad lanes, not 128 independent drum programs.\n- **Advanced step editing and piano roll:** Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.\n- **Full-song Arranger and live looping:** Build a song from sequences, edit the timeline and loop a section live while you work.\n- **Plugin instruments and one-pad chords:** Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.\n- **Live mixing and per-pad inserts:** Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.\n- **FX and Flex Beat automation:** Record FX moves live or place individual Flex Beat on/off points where you want them in the song.\n- **Live articulation preview:** Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.\n\n[Installation and removal guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [GRIDZILLA gallery and HS plugin screenshots](https://github.com/ZootedandRebooted/GRIDZILLA-1.4#gridzilla-gallery)\n\n[New Mixer, Arranger, and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) · [Landing page](https://zootedandrebooted.github.io/GRIDZILLA/#latest-screens)\n\nThe December 11 ZIP matches the tested MPC build with live articulation preview. A freshly installed physical card boot of this specific ZIP was not rerun; see the attached verification report for what passed.\n\nThe package contains compiled application files, required runtime/install scripts, documentation and license notices. **No application source code is included.** GitHub’s automatic “Source code” links contain only the documentation/image repository.\n\nSHA-256 for GRIDZILLA-1.4.zip:\n```text\nb300a2459dbe93e155f9de682f46476bac6ae1a5d7df499d057e429e12f08180\n```\n\n### Prior package verification\n\nThe earlier startup installer passed physical install, removal and restart checks. The December 11 package passed archive, installer and clean/update directory checks. Its runtime was matched against the user-tested MPC build. See the attached verification report.\n",
+        "body": "## GRIDZILLA 1.4 R3 for Akai MPC Sample\n\n**For firmware 1.4.0.8 (d87ac8c12e9)** · December 20, 2026\n\n[Download GRIDZILLA 1.4 R3 (ZIP)](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip) · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)\n\n**[Hands-free startup](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hands-free-startup)** · Approve Autorun once during setup. After installation succeeds, leave the card inserted and power on. No further button presses are needed. If another app has an `autorun.sh` at the top of the card, use a separate card or back up that script first. Moving it disables that app’s automatic startup.\n\n**[Tested on an MPC Sample](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hardware-test-results)** · R3 started hands-free at 20 seconds. Audio was ready at about 26 seconds. All 16 Bank A sounds in the 909 Crisp kit responded to MIDI. The player also confirmed pad response and audible sound. A 36-hit beat at 100 BPM played without clipping or dropped frames in the stereo USB recording.\n\n### What changed\n\nThe updated computer installer can back up a competing startup script and check the copy before moving the original. If R3 already starts hands-free, no reinstall is needed. All 69 compiled files, 30 sound banks and on-device startup files are unchanged. New songs start with four empty Master insert slots. Saved projects keep their effects.\n\n### Install\n\n1. Back up the SD card, leave at least 1 GiB free and check the ZIP against the SHA-256 below. Use a spare card for the first install.\n2. Extract the ZIP and read the [installation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#install). Enable Developer Mode and Custom Plug-In Support on the MPC. Keep all supplied folders together, including the live mixer folder ending in `-r2`.\n3. Prepare the card and approve the one-time installer on the MPC. Check for success before restarting. Allow about 20–30 seconds on the stock screen.\n\nThe updated computer installer passed 14 checks on simulated cards. The MPC test used an installed R3 system. Clean-card setup and full recovery with this update remain untested on hardware.\n\n### SHA-256 for GRIDZILLA-1.4.zip\n\n```text\n4e7ccca7ea13cce92fce03aa2a94b8534625b524ed998c0686d1289030191f51\n```\n\n### Workstation features\n\n- **Up to 128 pad tracks**  \n  Arrange up to 128 pad lanes across banks A–H. Each lane represents one pad.\n- **Advanced step editing and piano roll**  \n  Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.\n- **Full-song Arranger and live looping**  \n  Build a song from sequences, edit the timeline and loop a section live while you work.\n- **Plugin instruments and one-pad chords**  \n  Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.\n- **Live mixing and per-pad inserts**  \n  Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.\n- **FX and Flex Beat automation**  \n  Record FX moves live or place individual Flex Beat on/off points where you want them in the song.\n- **Live articulation preview**  \n  Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.\n\n[Installation and removal guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [GRIDZILLA gallery and HS plugin screenshots](https://github.com/ZootedandRebooted/GRIDZILLA-1.4#gridzilla-gallery)\n\n[R3 Mixer, Arranger and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) · [Official GRIDZILLA website](https://zootedandrebooted.github.io/GRIDZILLA/) · [Upgrading to R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#upgrading-to-r3)\n\nThe application is distributed in compiled form with required installation and runtime scripts, documentation and licenses. **No application source code is included.** GitHub’s automatic source archives contain only documentation, license notices and images.\n",
         "truncated": false
       }
     ],
@@ -7700,8 +7700,8 @@
     "database_id": 1493013943,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-11T19:17:11Z",
-    "last_commit_at": "2026-12-11T19:17:08Z",
+    "pushed_at": "2026-12-20T08:07:11Z",
+    "last_commit_at": "2026-12-20T08:06:07Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -8788,8 +8788,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-20T05:14:14Z",
-    "last_commit_at": "2026-12-20T05:14:12Z",
+    "pushed_at": "2026-12-20T07:20:15Z",
+    "last_commit_at": "2026-12-20T07:20:13Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -8803,9 +8803,9 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-20 05:01 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-20 07:14 UTC)",
         "prerelease": true,
-        "published_at": "2026-12-20T05:01:17Z",
+        "published_at": "2026-12-20T07:15:06Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
@@ -10634,6 +10634,45 @@
     ],
     "archived": false
   },
+  "hdslave/hdslave-Echelon-Synth": {
+    "full_name": "hdslave/hdslave-Echelon-Synth",
+    "database_id": 1499926073,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-19T21:23:03Z",
+    "last_commit_at": "2026-12-19T21:17:07Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "hdslave Echelon: an eight-oscillator paraphonic CLAP synth for the Akai MPC Sample and the SP-16. Eight oscillators of one model play as a stack or as eight notes, with a percussion voice, two filters, a Drone latch and a spring reverb that feeds back.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.4.10",
+      "published_at": "2026-12-19T12:59:02Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.4.10",
+        "name": "hdslave Echelon 0.4.10 (MPC Sample)",
+        "prerelease": false,
+        "published_at": "2026-12-19T12:59:02Z",
+        "html_url": "https://github.com/hdslave/hdslave-Echelon-Synth/releases/tag/v0.4.10",
+        "body": "Wire Strike adds a sustained metallic FM hit.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `d47805833c5173fe3895b284f34a54fb886a5134`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-Echelon-MPC-Sample-v0.4.10.zip` is `fb8531725c81ee235f5dec000f62ba976ad01c040770c34e13414276cab9cddc`.\n",
+        "truncated": false
+      },
+      {
+        "tag": "sp16-v0.4.10",
+        "name": "hdslave Echelon 0.4.10 (SP-16)",
+        "prerelease": false,
+        "published_at": "2026-12-19T12:58:54Z",
+        "html_url": "https://github.com/hdslave/hdslave-Echelon-Synth/releases/tag/sp16-v0.4.10",
+        "body": "Wire Strike adds a sustained metallic FM hit.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `d47805833c5173fe3895b284f34a54fb886a5134`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `Echelon-0.4.10-SP-16.zip` is `2eb4963393ad4c5f9aa9100e9d8503db967dcb8cfd2fb6a6c769e950133988ad`.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "hdslave/hdslave-Foundry-Drum-Machine": {
     "full_name": "hdslave/hdslave-Foundry-Drum-Machine",
     "database_id": 1466360060,
@@ -11709,8 +11748,8 @@
     "database_id": 1457968069,
     "stars": 24,
     "forks": 0,
-    "pushed_at": "2026-12-10T16:18:50Z",
-    "last_commit_at": "2026-12-10T16:15:50Z",
+    "pushed_at": "2026-12-20T09:45:26Z",
+    "last_commit_at": "2026-12-20T09:42:55Z",
     "contributors": 2,
     "open_issues": 3,
     "license": "AGPL-3.0",
@@ -11718,10 +11757,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.4.0",
-      "published_at": "2026-12-10T15:26:59Z"
+      "tag": "v0.5.0",
+      "published_at": "2026-12-20T09:45:26Z"
     },
     "releases": [
+      {
+        "tag": "v0.5.0",
+        "name": "RHYTHMER OS 0.5.0 for MPC Sample — Performance Update",
+        "prerelease": false,
+        "published_at": "2026-12-20T09:45:26Z",
+        "html_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/tag/v0.5.0",
+        "body": "Take a four-bar loop from the pads to a finished arrangement.\n\n- **KIT LANE** — Generate a rhythm for one Rhythmer Kit pad. Shape density, ghost notes, syncopation and the end fill. Listen in context before applying or reverting.\n- **KEEP PERF** — Turn the last 1, 2, 4 or 8 bars of a Break performance into a separate clip. End at the last complete bar or keep the exact stop point.\n- **MIX SNAPSHOTS** — Store up to 16 mixes per project. Recall them in time or move freely between two saved mixes with the physical fader.\n- **ARRANGE SONG** — Select four consecutive tracks to build seven sections in 16, 40 or 64 bars. Add a Break clip to selected sections and undo the append in one step.\n\n[Watch Your first groove and follow the score](https://jazzyrhythmer.github.io/mpc-sample/manual/quickstart.html) · [Manual](https://jazzyrhythmer.github.io/mpc-sample/manual/)\n\nBack up the entire card and open a copy of your project first. Download **RHYTHMER-OS-0.5.0-SD.zip** and follow the [installation guide](https://jazzyrhythmer.github.io/mpc-sample/installer/) for stock firmware 1.3.0.12, 1.4.0.7 or 1.4.0.8. Source archives are for developers.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.4.0",
         "name": "RHYTHMER OS 0.4.0",
@@ -11738,15 +11786,6 @@
         "published_at": "2026-11-25T19:52:03Z",
         "html_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/tag/v0.3.0",
         "body": "RHYTHMER OS 0.3.0 — 24 engine entries, 69 complete kits and MPC Sample 1.4 support.\n\n## New sounds\n\n- **Amino**: wavetable synthesis with 324 original presets.\n- **Fizzik**: physical-modeling synthesis with 31 original presets.\n- **33 new Rhythmer Kits**: 32 sixteen-pad kits built from Weird Dreams’ original banks, plus one KrautDrums kit containing all 16 original voices. 69 complete kits in total.\n\n## Performance and workflow\n\nBreak PERF held effects, A/B switching and Return follow RHYTHMER OS for FM-1 more closely. Effects remain active while switching performance pages; performance-pad velocity no longer lowers the break’s level.\n\nMore consistent parameter groups, clearer selected-pad controls and sequencer lighting, and refinements to track switching, cancellation and Back navigation across GEN, Acid and Break. Preset restoration, parameter displays, control matching and save/recovery fixes are included.\n\n## Installation\n\n**Use `RHYTHMER-OS-0.3.0-SD.zip`, the full SD package.** The new plug-ins and catalogue must accompany the application. Back up the whole card and save projects before updating. Merge the supplied contents; preserve your own projects, recordings, samples and user sounds.\n\nSupported stock firmware: **1.3.0.12, 1.4.0.7 and 1.4.0.8**. An official firmware update is not required.\n\nOn stock **1.4**, enable **Developer Mode** under **SHIFT + Pad 8 (MIDI CONFIG) → Dev Enhancements (Beta)** before direct installation. The standalone installation uses the supplied root `autorun.sh`, `autorun/` and `Rhythmer/`. Accept the stock autorun prompt. On **1.3.0.12**, copy `autorun/` and `Rhythmer/` to the card root.\n\n**Boot-manager users:** preserve the manager’s root launcher and follow its version-specific instructions. This full SD ZIP is a standalone package, not a boot-manager app ZIP. It does not establish compatibility with every boot manager or firmware combination.\n\nOn 1.4, audio is 44.1 kHz and Screen Mirror streams over the USB-C network at `rhythmer.local/mirror`. On 1.3.0.12, Screen Mirror appears as a USB camera. No break recordings are bundled.\n\n[Installation guide](https://jazzyrhythmer.github.io/mpc-sample/installer/) · [Manual](https://jazzyrhythmer.github.io/mpc-sample/manual/) · [Engine collection and audio](https://jazzyrhythmer.github.io/mpc-sample/#engines)\n\n## Verification and source\n\nEarly beta. This release is software-validated; physical-device installation has not been verified. Keep backups and try a copy of an existing project before relying on it.\n\nThe matching application source, engine-port sources, notices and checksums accompany the release. Each source project retains its own licence; consult it before reuse. The support-source archive provides the corresponding source for bundled support libraries. These support-library sources are unchanged from 0.2.0; the matching application and engine sources are in the separate 0.3.0 archives.\n\nBuilt on **Melodee by Kerem Kiliç (Ellic Studio)**, with thanks to the original engine authors and open-source communities. New engine sources: [Amino](https://github.com/klaine/amino), [Fizzik](https://github.com/filliformes/fizzik-move), [Weird Dreams](https://github.com/filliformes/weird-dreams-move), [KrautDrums](https://github.com/filliformes/krautdrums-move).\n\nFree and open source.\nRHYTHMER OS — by Jazzy Rhythmer\n\n\n## 0.3.0 package refresh — 26 November\n\nThe version remains 0.3.0. The full SD ZIP now includes a track-type layout correction and the current illustrated manual, including Mixer and Track Setup entry paths. Download the refreshed ZIP and its matching checksum when updating. Engine binaries and sound content are unchanged. The attached SOURCE ZIP and the default branch contain the matching revised source; the original v0.3.0 tag remains the initial release snapshot.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.2.0",
-        "name": "RHYTHMER OS 0.2.0 — New sounds. Better flow.",
-        "prerelease": true,
-        "published_at": "2026-11-17T04:12:34Z",
-        "html_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/tag/v0.2.0",
-        "body": "# RHYTHMER OS 0.2.0\n## New sounds. Better flow.\n\nMore sounds to explore, more direct editing, and a smoother path from your first note to a finished groove.\n\nRHYTHMER OS 0.2.0 brings two new instruments, an updated FMini-1, refined Rhythmer Kit editing, and improvements throughout the track, Acid and Break workflows. Built for exploring Jungle, Techno, House and IDM on your MPC Sample.\n\n### Meet your new instruments\n\n- **Frodhes:** expressive electric pianos, vibraphone and marimba, with 57 original factory programs.\n- **Tenebrae:** eight oscillator models spanning basses, leads, pads, keys and more, with 164 programs including Init.\n- **FMini-1:** updated to the original 2.6.0 engine, with revised filter response, contour shaping and optimizations, retaining its 200 original factory presets.\n\n### Start a track. Change direction.\n\nTRACK SETUP brings instrument replacement, track types, MPC kit loading and track deletion into one visible menu. Change an instrument or track type while keeping your patterns; delete a track through its separate confirmation.\n\nPress the encoder on an engine-less track to choose its type. On a Sample Kit, pressing it on an empty pad opens sample loading for that pad, including when the whole kit is empty. On-screen hints show the next step.\n\nChange instruments directly from the preset list. Switch tracks while browsing and the screen follows the selected track. Preset browsing wraps from the last sound back to the first, in both directions.\n\nB2 SENDS stays visible in BASIC. Its confirmation can enable FULL and open SENDS directly, or cancel without changing modes. Existing repeat-rate, MOVE/COPY and back controls retain their priority.\n\n### Find a break. Keep the groove.\n\nBrowse loops with ORIGINAL or tempo-synchronised SYNC audition before loading them. Replacing a source preserves your existing patterns and performance settings, with clear confirmation when changing the source's bar count.\n\nBREAK GEN and BRK PERF have clearer entry, return and loading controls. Pattern Hold, CHOP, LOOP and STRETCH have more explicit operating hints, while Variation and Stretch feedback show when the performance actions are active.\n\nLoop audition remains separate from the track's musical state, so you can explore another source while keeping your current groove intact.\n\n### Your pad. Your sound.\n\nRhythmer Kit's EDIT list starts with the selected pad's native **Volume**, followed by its supported Pan, Tune or Decay controls. Related parameters stay together in rows of three, with the whole-kit filter on the next row.\n\nP01–P16 labels identify the pad you are editing; ALL PADS identifies the kit-wide filter. The 36 complete sixteen-pad factory kits retain their mixed-engine flexibility, pad-source replacement and User Kit saving.\n\nMute individual Rhythmer Kit pads with MUTE + pad, solo a pad with SHIFT + pad in mute mode, and clear project mutes with SHIFT + MUTE. Pad LEDs show the state, which is kept in the project without changing the kit's sound settings. TRACKS retains whole-track mute. Existing release and effect tails decay naturally.\n\n### Shape it. Save it. Come back to it.\n\nParameter names and ordering are refined across oscillator, filter, envelope, LFO, modulation and effects controls. Source, Destination and Amount stay together, and named choices make settings such as Key Tracking and Polarity easier to read.\n\nOpen SAVE SOUND or PAD SOURCE from EDIT, save to one of 64 User Sound or User Kit slots, and reload your sounds from the preset list—even in another project. Save the project separately to keep its patterns and arrangement.\n\n### Save where you choose\n\nFirst SAVE and SAVE AS let you choose a folder and name. Further SAVE presses update that file. Opening another project or starting NEW offers SAVE, DISCARD or CANCEL instead of automatically overwriting your manual save.\n\nIdle autosave updates one separate recovery entry per project under Rhythmer/Autosave. On the Project home screen, SHIFT + B3 RECOVERY opens the list; load a recovered copy and SAVE it deliberately.\n\n### Build a chord progression\n\nCHORD GEN is a separate instrument-track generator alongside the existing GENERATE Tn / MUTATE Tn workflow. Choose a genre, progression family, 1–8 chord changes and 1–16 bars; adjust rhythmic density, chord complexity, energy, voicing and register, then play the result as Block chords, an arpeggio or a strum.\n\nIt follows the project's key and scale by default. Local overrides affect only the generated part. Jazz and neo-soul profiles add extended harmony and voice leading. NEW CHORDS chooses another progression; MUTATE CHORDS keeps the progression while varying articulation. Generation keeps the instrument and other tracks, with Undo/Redo.\n\nRhythmer Kit retains genre-based drum generation; Acid and Break keep their dedicated generators. The illustrated manual and First Groove guide explain which command to use and how to return from each page.\n\n### Acid, ready to play\n\nAcid GEN keeps its NEW/MUTATE generation behavior while presenting its musical settings across two pages, without exposed seed controls.\n\nEight original Aphex choices join the Hortator Acid palette: **Acid Squelch, Lead Scream, Whistle Lead, Resonant Spike, Acid Seq, Reso Bass, Filter Cry and Techno Pulse**. Their native sound controls remain available for editing.\n\n### Refinements\n\nA steadier external MIDI BPM display keeps whole-number tempos clean while retaining meaningful fractional readings. The actual sync algorithm is unchanged. Rhythmer Kit animation flows across pad changes, and contextual Note Repeat and ARP controls remain available.\n\n### Fixes\n\n- Preset loading, parameter mapping, pad labels and state restoration.\n- Track navigation, Back, confirmation, loading cancellation and Undo/Redo.\n- Break playback, performance controls and held-command handling.\n- User Sound/User Kit saving and error feedback.\n\n### Make your first groove\n\nThe manual and **Your first groove with RHYTHMER OS.** guide cover the current navigation, track types, sound saving, independent Chord GEN and the Break workflow, with visual controls and step-by-step instructions.\n\n[Download & Installation](https://jazzyrhythmer.github.io/mpc-sample/installer/) · [Manual](https://jazzyrhythmer.github.io/mpc-sample/manual/) · [Your first groove](https://jazzyrhythmer.github.io/mpc-sample/manual/quickstart.html)\n\nRHYTHMER OS remains early beta software. Back up your SD card before installing, follow the installation guide, and keep sharing what feels good and what could work better.\n\nBuilt on Melodee by Kerem Kiliç / Ellic Studio, with thanks to the original engine developers and open-source contributors. Original authorship, licenses and credits are retained.\n\n**RHYTHMER OS — by Jazzy Rhythmer**\n\n*In search of feel-good rhythms.*\n",
         "truncated": false
       }
     ],
@@ -11874,6 +11913,23 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "jimmylee719/mpc-sample-web": {
+    "full_name": "jimmylee719/mpc-sample-web",
+    "database_id": 1327749184,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-14T02:58:44Z",
+    "last_commit_at": "2026-12-14T02:58:42Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": null,
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
     "archived": false
   },
   "jiripisa/mpcraft": {
@@ -12289,12 +12345,12 @@
   "keremimo/melodee-sample": {
     "full_name": "keremimo/melodee-sample",
     "database_id": 1453175677,
-    "stars": 116,
-    "forks": 20,
+    "stars": 118,
+    "forks": 19,
     "pushed_at": "2026-12-19T10:57:53Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 20,
+    "open_issues": 19,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -12961,8 +13017,8 @@
     "database_id": 1498509696,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-17T11:42:40Z",
-    "last_commit_at": "2026-12-17T11:42:38Z",
+    "pushed_at": "2026-12-20T11:10:28Z",
+    "last_commit_at": "2026-12-20T11:10:23Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -12970,10 +13026,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.2.0",
-      "published_at": "2026-12-17T11:39:43Z"
+      "tag": "v1.2.1",
+      "published_at": "2026-12-20T11:10:42Z"
     },
     "releases": [
+      {
+        "tag": "v1.2.1",
+        "name": "Claw Chain 1.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-20T11:10:42Z",
+        "html_url": "https://github.com/moo-audio/claw-chain/releases/tag/v1.2.1",
+        "body": "**No more clicks.**\n\n![Claw Chain on MPC](https://raw.githubusercontent.com/moo-audio/claw-chain/a0cf8a4f1fabc2c14ff16372a1355450d4235cc7/docs/screenshots/catalog-card.png)\n\n### New in 1.2.1\nEverything that could click while the track plays is now faded:\n- **Choosing a program** while the track plays no longer clicks (the filters used to be cleared under the sound).\n- **Mode** (Target / Key) switches with a short fade.\n- **Listen** (Full track / Band only) crossfades.\n- **Turning Low or High** while the key ducks the track: a band leaving the range lets its cut go with Release instead of jumping back. In Band only the band follows the knobs smoothly.\n- **Edge FX**: changing the effect or switching it Off fades the old one out and the new one in.\n- **Level** glides.\n\nThe sound with the knobs at rest is unchanged.\n\n### Requirements\nMPC OS 3.10.1+ with External Plugin Support (Preferences > Enhancements).\n\n### Tested\nMPC Live III (Gen2) and MPC One (Gen1), MPC OS 3.11.0, plus the SDK's host simulator and the plugin's two-instance link test (all pass). Gen1 MPCs are the slowest: keep an eye on the CPU meter with several instances.\n\n### Install\nDownload **claw-chain-1.2.1-mpc-sdk.zip** below (not \"Source code\"). Unzip and copy the `Moo - VST - Claw Chain` folder into `VST2 Plugins` on your MPC drive (see INSTALL.txt inside the zip).\n",
+        "truncated": false
+      },
       {
         "tag": "v1.2.0",
         "name": "Claw Chain 1.2.0",
@@ -12991,24 +13056,15 @@
         "html_url": "https://github.com/moo-audio/claw-chain/releases/tag/v1.1.0",
         "body": "**See the key, choose how closely the cut follows it.**\n\n![Claw Chain on MPC](https://raw.githubusercontent.com/moo-audio/claw-chain/b5e1e7ccc42f125a32f9c052e5ac49639d0d3109/docs/screenshots/catalog-card.png)\n\n### New in 1.1.0\n- **Key Follow** (MONITOR page): how closely the cut follows the key's spectrum. 100%: only where the key plays, so a kick with its lows filtered off leaves the bass's lows alone. 0%: the whole Low..High range alike, like a plain ducker. Default 50%. Every preset sets its own (Full Pump 0%, Vocal Space 75%...).\n- **Key marks on the spectrum**: a Target now draws the key's level over every band, so you see the key's curve right on top of what it cuts.\n- **Tap the legend to hide a layer**: Outside the band, Cut by the key and Key can each be hidden (the item reads \"(hidden)\"); the bars after the cut always stay.\n- **Calmer picture**: bars outside Low..High are a dusty rose instead of grey, so the band you work on stands out.\n- **FX page**: the Live view switch is gone (the display is always live).\n\n### Upgrading from 1.0.0\nA project saved with 1.0.0 opens with Key Follow at 100% (the old, unused slot it reuses). Turn it down to taste.\n\n### Requirements\nMPC OS 3.10.1+ with External Plugin Support (Preferences > Enhancements).\n\n### Tested\n1.1.0: the SDK's host simulator and the plugin's two-instance link test (all pass), and installed in MPC 3 desktop (Windows). On hardware, 1.0.0 was tested on MPC Live III (Gen2) and MPC One (Gen1), MPC OS 3.11.0; 1.1.0 has not been re-tested on hardware yet.\n\n### Install\nDownload **claw-chain-1.1.0-mpc-sdk.zip** below (not \"Source code\"). Unzip and copy the `Moo - VST - Claw Chain` folder into `VST2 Plugins` on your MPC drive (see INSTALL.txt inside the zip).\n",
         "truncated": false
-      },
-      {
-        "tag": "v1.0.0",
-        "name": "Claw Chain 1.0.0",
-        "prerelease": false,
-        "published_at": "2026-12-16T22:50:59Z",
-        "html_url": "https://github.com/moo-audio/claw-chain/releases/tag/v1.0.0",
-        "body": "**Make room for the kick only where it actually plays.**\n\nClassic sidechain pumps the whole track. Claw Chain splits it into 12 bands and ducks only the ones the key is using, so your bass keeps its body above the kick and the mix stays loud and clear.\n\n![Claw Chain on MPC](https://raw.githubusercontent.com/moo-audio/claw-chain/b5e1e7ccc42f125a32f9c052e5ac49639d0d3109/docs/screenshots/catalog-card.png)\n\n### Set it up in a minute\n1. Put Claw Chain on the kick track and set Mode to **Key**.\n2. Put it on the bass (or any track that should make room) and leave it on **Target**, same Link.\n3. Set the range with **Low / High** and how hard with **Amount**. Watch it work on the **MONITOR** page.\n\n### What's inside\n- **Amount, Threshold, Attack, Release**: from a gentle carve to a hard pump.\n- **Live spectrum**: see exactly what the key cuts, band by band.\n- **Edge FX**: Drive, Bloom, Ring and Crush on the ducked edge, with Tail and a tempo-synced LFO. They play only while the key hits.\n- **One Key, many Targets**: up to 8 independent Links per project.\n- **Light when idle**: when the tracks are silent the filters sleep, and the first sound wakes them with no change in the sound.\n- **10 presets**: Kick vs Bass, Vocal Space, Snare Pocket, Hat Hole, Full Pump, Gentle Glue and more, three of them with edge FX. Knob FX mappings included.\n\n### Requirements\nMPC OS 3.10.1+ with External Plugin Support (Preferences > Enhancements).\n\n### Tested on\nMPC Live III (Gen2) and MPC One (Gen1), MPC OS 3.11.0, and MPC 3 desktop (Windows). Gen1 MPCs are the slowest: keep an eye on the CPU meter with several instances.\n\n### Install\nDownload **claw-chain-1.0.0-mpc-sdk.zip** below (not \"Source code\"). Unzip and copy the `Moo - VST - Claw Chain` folder into `VST2 Plugins` on your MPC drive (see INSTALL.txt inside the zip).\n\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "claw-chain": {
         "latest": {
-          "fingerprint": "sha256:6aca39e4cf2ee9a1574d5cbcefc2f33a2349172a53bd78b3f27f787f296ca636",
+          "fingerprint": "sha256:edcbedb773ac6b686c297f49c6696d9e784a2bb57beea4856c3a0e5bdb284a4a",
           "controls": {
             "name": "Claw Chain",
-            "version": "1.2.0",
+            "version": "1.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -13106,11 +13162,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 246,
-    "forks": 160,
-    "pushed_at": "2026-12-20T04:17:40Z",
-    "last_commit_at": "2026-12-20T02:22:59Z",
-    "contributors": 136,
-    "open_issues": 45,
+    "forks": 161,
+    "pushed_at": "2026-12-20T10:59:19Z",
+    "last_commit_at": "2026-12-20T10:59:19Z",
+    "contributors": 137,
+    "open_issues": 41,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -13155,8 +13211,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-20T03:55:39Z",
-    "last_commit_at": "2026-12-20T03:55:36Z",
+    "pushed_at": "2026-12-20T10:03:32Z",
+    "last_commit_at": "2026-12-20T10:03:29Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -13313,10 +13369,10 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 50,
+    "stars": 51,
     "forks": 3,
-    "pushed_at": "2026-12-19T23:07:55Z",
-    "last_commit_at": "2026-12-19T23:07:53Z",
+    "pushed_at": "2026-12-20T10:41:14Z",
+    "last_commit_at": "2026-12-20T10:41:12Z",
     "contributors": 2,
     "open_issues": 3,
     "license": null,
@@ -13568,7 +13624,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 163,
+    "stars": 164,
     "forks": 11,
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
@@ -13784,6 +13840,23 @@
     ],
     "archived": false
   },
+  "sxbox6621-oss/AjavLimiterMB": {
+    "full_name": "sxbox6621-oss/AjavLimiterMB",
+    "database_id": 1499789725,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-16T21:25:19Z",
+    "last_commit_at": "2026-12-16T21:25:13Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "MultiBand limiter",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
+    "archived": false
+  },
   "tarikcampos/MPC-Sample-Toolkit": {
     "full_name": "tarikcampos/MPC-Sample-Toolkit",
     "database_id": 1314672439,
@@ -13871,10 +13944,10 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-19T23:42:32Z",
+    "pushed_at": "2026-12-20T05:22:33Z",
     "last_commit_at": "2026-12-19T23:42:30Z",
     "contributors": 1,
-    "open_issues": 18,
+    "open_issues": 20,
     "license": null,
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
@@ -13974,6 +14047,45 @@
         "published_at": "2026-11-21T21:28:59Z",
         "html_url": "https://github.com/zay2001-beatsbylonza/GPP-Link/releases/tag/v1.2.0",
         "body": "GPP Link 1.2.0 — the RECEIVED tab\r\n\r\nNew: RECEIVED tab (cassette side B)\r\n- See everything your MPC has received: the files in From Computer, newest first, with a files-received counter\r\n- Turn Received and press PLAY to hear a received beat on the cassette (your computer converts it; nothing is kept there)\r\n- SEND TO FOLDER and SEND TO GET PRODUCERS PAID on this tab send the received beat\r\n- Load received beats in the MPC browser: MPC User > From Computer\r\n\r\nNew look\r\n- The bars on the cassette bounce to the sound: bass on the left, highs on the right, red tips when it's loud\r\n- Pickers show the file name big and yellow (full width on the long bars) with a 3 / 48 counter, no slider bar\r\n- BEATS BY LONZA sticker on the cassette\r\n\r\nBetter to use\r\n- Browse while you listen: turning a Q-Link or the data wheel keeps the beat playing. PLAY on another beat switches to it; PLAY on the same beat stops it\r\n- Q-Links only scroll the lists, so a knob turned by accident never sends a file or starts the tape\r\n- The Q-Link highlight is a thin strip instead of a box over the controls\r\n- Tip: tap a list and turn the data wheel to scroll without the MPC's Q-Link sidebar\r\n- Lists keep the beat you picked when new files arrive\r\n\r\nUpdate both parts: the hub on your computer and the plugin on your MPCs (the RECEIVED tab's cassette needs the new hub).\r\nInstall the plugin on the MPC's internal drive (MPC User > VST2 Plugins) on the Live III and XL.\r\n\r\nDownloads\r\n- GPP-Link-Mac.zip: the hub for your Mac (if your beats aren't in Music/Beats, set BEATS_FOLDER in Start GPP Link.command)\r\n- GPP-Link-Windows.zip: the hub for a Windows 10/11 PC (read \"Windows - Read Me First.txt\" inside)\r\n- GPP-Link-1.2.0-mpc-sdk.zip: the plugin folder for any MPC on OS 3.10.1, copy it into VST2 Plugins\r\n- The -mpc-armv7 / -mpc-aarch64 zips are used by the Open MPC Plugin Manager\r\n\r\nTested on the MPC Live III, MPC OS 3.10.1.\r\n\r\nMPC is a trademark of Akai Professional. GPP Link is not affiliated with Akai.\r\n\r\n— BeatsbyLonza",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "zikajk/jv880-melodee": {
+    "full_name": "zikajk/jv880-melodee",
+    "database_id": 1501869372,
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-12-18T11:36:46Z",
+    "last_commit_at": "2026-12-18T11:34:30Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Unofficial JV-880 Split Glass instrument for Melodee on the MPC Sample. Non-commercial. No ROMs included.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "split-glass-1.0.1",
+      "published_at": "2026-12-18T11:36:46Z"
+    },
+    "releases": [
+      {
+        "tag": "split-glass-1.0.1",
+        "name": "JV-880 Split Glass 1.0.1 for Melodee on MPC Sample",
+        "prerelease": false,
+        "published_at": "2026-12-18T11:36:46Z",
+        "html_url": "https://github.com/zikajk/jv880-melodee/releases/tag/split-glass-1.0.1",
+        "body": "Download **JV880-Split-Glass-Melodee.zip** below. Use the attached ZIP, not the automatic source archives. For Melodee on the Akai MPC Sample (ARM64), not stock firmware. Free, non-commercial and unofficial. No ROMs included.\n\n**Updating from 1.0.0:** Back up your projects and plug-in folder first. Merge the new files into the existing folder. Keep `jv880-roms/` intact, including your favourites. The index rebuilds on first launch. Keep the original expansion set for older projects until you have checked and resaved them.\n\n### Changes\n- Fixed cutoff rounding and FXM depth. Aligned all 105 EDIT rows with PANEL. The last AMP envelope row uses K2 for LEVEL.\n- Protected favourite writes across tracks. MIDI and project loading cannot trigger the panel's delete action. Incomplete project data and bad patch indexes are rejected.\n- Improved patch recall, LAST EDIT and card selection. Newly saved expansion patches track the card image and local patch number.\n- Removed the mixer wait when audio runs short. Separated live MIDI from control updates and reserved space for note releases.\n\nUse push, minus, wheel, plus and wheel to choose a bank and patch if Melodee takes SHIFT for fine adjustment. Use real-time recording for exports. See INSTALL.txt and source/README.md for details.\n\nTested on desktop and with the packaged ARM64 binary under QEMU. This update has not been tested on physical MPC hardware.\n\nSHA-256: `37783d834181ca2bf1530001a119a890e457ae377703f821c44533c253fad3c0`\n",
+        "truncated": false
+      },
+      {
+        "tag": "split-glass-1.0.0",
+        "name": "JV-880 Split Glass 1.0.0 for Melodee on MPC Sample",
+        "prerelease": false,
+        "published_at": "2026-12-18T10:17:50Z",
+        "html_url": "https://github.com/zikajk/jv880-melodee/releases/tag/split-glass-1.0.0",
+        "body": "Download **JV880-Split-Glass-Melodee.zip** under Assets, not the automatic source archives. Extract it and read `INSTALL.txt`. Copy only `sd88me - VST - JV-880` to `Melodee/Plugins/`. It shares the upstream plug-in ID, so back up an existing installation rather than installing both.\n\nThis is an unofficial ARM64 port of sd88me's JV-880 2.0.4 for Melodee, not stock firmware. It needs your own lawfully obtained JV-880 v1.0.0 ROMs. No ROMs, patch data or expansion cards are included. The ZIP includes the complete source and notices. Non-commercial use and redistribution only, subject to the included licence.\n\nThe release build passed panel and audio tests on desktop and an ARM64 audio test under emulation. This exact build has not been tested on hardware.\n\nSHA-256: `5534a4e337efa6e4e4a29b321105a28f05b92629940bd087747e3af397ecc53a`\n\n",
         "truncated": false
       }
     ],

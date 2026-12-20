@@ -1,40 +1,48 @@
-# GRIDZILLA | A complete beatmaking workstation on the MPC Sample
+# GRIDZILLA 1.4 R3 for Akai MPC Sample
 
-Keep the pad-first feel of the MPC Sample and bring MPC Live III–style production tools to it. Build, play, arrange and mix a whole beat on the hardware, without a computer in the session.
+Build, play, arrange and mix a full beat on the MPC Sample. GRIDZILLA adds a full-screen Arranger, per-pad effects, live looping and standalone startup from your SD card.
 
-[Official Gridzilla site](https://zootedandrebooted.github.io/GRIDZILLA/)
+## 🟢 [Download GRIDZILLA 1.4 R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
 
-## 🟢 [DOWNLOAD GRIDZILLA FOR FIRMWARE 1.4](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/download/v1.4.0/GRIDZILLA-1.4.zip)
+**Firmware 1.4.0.8 (`d87ac8c12e9`)** · **[Installation and recovery](INSTALLATION.md)** · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)
 
-> [!TIP]
-> **Firmware 1.4 is ready.** The download includes the automatic-startup installer and all nine Henry Skillz effects.
-> [Open the 1.4 repository](https://github.com/ZootedandRebooted/GRIDZILLA-1.4) · [Read the 1.4 installation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md)
+Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and nine Henry Skillz effects.
+
+GitHub’s automatic “Source code” downloads contain only documentation, licenses and images. No application source code is included.
+
+**[Hands-free startup](INSTALLATION.md#hands-free-startup)** · Approve Autorun once during setup. After installation succeeds, leave the card inserted and power on. No further button presses are needed. If another app has an `autorun.sh` at the top of the card, use a separate card or back up that script first. Moving it disables that app’s automatic startup.
+
+**[Tested on an MPC Sample](INSTALLATION.md#hardware-test-results)** · R3 started hands-free at 20 seconds. Audio was ready at about 26 seconds. All 16 Bank A sounds in the 909 Crisp kit responded to MIDI. The player also confirmed pad response and audible sound. A 36-hit beat at 100 BPM played without clipping or dropped frames in the stereo USB recording.
+
+> [!IMPORTANT]
+> Back up your SD card, leave at least **1 GiB free** and use a spare card for the first install. The updated computer installer passed 14 checks on simulated cards. Clean-card setup and full recovery with this update remain untested on hardware.
 
 ![GRIDZILLA](gridzilla-logo.png)
 
-**Gridzilla for Akai MPC Sample firmware 1.4.0.8 (d87ac8c12e9), with standalone automatic startup.**
+## What changed in R3
 
-Download the compiled package from [Releases](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest). Install once, restart with the SD card inserted, and Gridzilla loads automatically—no Mac connection and no recurring Autorun confirmation.
+- The updated Mac and Linux installer detects competing startup scripts and offers a verified backup. If R3 already starts hands-free, you can keep your current installation.
+- The launcher skips a second start when GRIDZILLA is already running.
+- The installer checks the launcher and setup files before copying them. The runtime also checks bank checksum fields and preset folder paths.
+- Upgrades keep earlier releases on the card. All 69 compiled files and 30 sound banks in R3 match the December 11 build.
+
+**Upgrading to R3?** Follow the [upgrade steps](INSTALLATION.md#upgrading-to-r3). Keep the supplied `Articulation-Live-1274fb3d-r2` folder. R3 still uses it for the live mixer.
 
 ## Workstation features
 
-- **Up to 128 pad tracks:** Arrange up to 128 pad lanes across banks A–H. These are individual pad lanes, not 128 independent drum programs.
-- **Advanced step editing and piano roll:** Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.
-- **Full-song Arranger and live looping:** Build a song from sequences, edit the timeline and loop a section live while you work.
-- **Plugin instruments and one-pad chords:** Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.
-- **Live mixing and per-pad inserts:** Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.
-- **FX and Flex Beat automation:** Record FX moves live or place individual Flex Beat on/off points where you want them in the song.
-- **Live articulation preview:** Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.
-
-The download includes the standalone startup installer and removal tool. New songs start with empty master insert slots.
-
-**Installation requires one initial Autorun Yes confirmation.** That installer removes itself from the SD root after success. Later restarts need no confirmation. Enable Developer Mode and Custom Plug-In Support before installation. Read the [installation and recovery guide](INSTALLATION.md).
-
-This repository contains documentation and images. Release downloads contain compiled runtime files and the scripts needed to install and launch them. **Application source code is not included.** GitHub's automatically generated “Source code” archives contain only this documentation repository; download `GRIDZILLA-1.4.zip` for the application.
+| Tool | What you can do |
+| --- | --- |
+| Pad tracks | Arrange up to 128 individual pad lanes across banks A–H. |
+| Grid and Melodic | Edit drum hits and pitched MIDI. Snap notes, copy and paste, undo and redo. |
+| Arranger and looping | Build a song from sequences, move sections and loop a passage while you work. |
+| Instruments | Browse sound banks and play one-pad chords from triads through 13ths. |
+| Mixer and inserts | Adjust faders, mute or solo channels, and add effects to pads or the master. New songs start with four empty Master insert slots. Saved projects keep their effects. |
+| FX automation | Record moves live or place Flex Beat on/off points on individual pads. |
+| Live articulation | Hear a preset before applying it with a [compatible catalog](INSTALLATION.md#optional-articulation-catalog). |
 
 ## New Mixer, Arranger and Articulation Preview
 
-The December 11 public ZIP matches the tested MPC build, including live articulation preview. Screens below illustrate the controls; some labels may reflect an earlier test build.
+R3 includes live articulation preview. Some labels in these illustrations may differ from the display on your MPC.
 
 | Full-screen Arranger | Mixer |
 | --- | --- |
@@ -42,11 +50,11 @@ The December 11 public ZIP matches the tested MPC build, including live articula
 | Insert folders | Articulation Preview |
 | ![Insert picker with only FX and Articulation](screens/insert-folders.png) | ![Articulation browser with Preview above the right button](screens/articulation-preview.png) |
 
-The physical fader adjusts the selected channel. In Articulation, play the focused pad to hear the highlighted preset; click the encoder to apply, or back out to restore the original. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
+Use the physical fader to adjust the selected channel. In Articulation, play the focused pad to hear the highlighted preset. Click the encoder to apply it or press **Back** to restore the original. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
 
 ## Gridzilla gallery
 
-These screens show the interfaces carried forward from the firmware 1.3 release into the current public 1.4 download.
+Explore the Grid, Arranger, Mixer, insert slots, Melodic editor and instruments.
 
 | Grid | Arranger |
 | --- | --- |
@@ -58,9 +66,9 @@ These screens show the interfaces carried forward from the firmware 1.3 release 
 
 ## Henry Skillz plugins
 
-Open **SHIFT + PAD 5 → pad or MASTER → Inserts**. The three knobs edit the displayed controls; the middle soft button changes pages and the right button toggles bypass.
+Open **SHIFT + PAD 5 → pad or MASTER → Inserts**. Turn the three knobs to edit the displayed controls. The middle soft button changes pages and the right button toggles bypass.
 
-These HS images come from the existing Gridzilla integration: seven MPC screen captures, plus the Saturator and Bass Focus rendered editor frames. They show the editors carried forward into 1.4.
+Seven images below are MPC screen captures. Saturator and Bass Focus use rendered previews.
 
 | Heat | Pump | Bus Compressor |
 | --- | --- | --- |
@@ -74,6 +82,6 @@ Henry Skillz's DSP is credited under its included MIT notice. Roboto Mono notice
 
 ## Verification
 
-The 1.4 runtime passed native MPC qualification covering editing, Undo/Redo, save/reload, instruments, routing, Flex Beat, all nine Henry effects, audio checks and orderly shutdown. Standalone automatic startup was verified through full restarts, including a physical restart disconnected from the Mac. Checksums accompany the downloadable package.
+All 14 shell scripts passed syntax checks and ShellCheck. All 113 internal checksums matched. ClamAV detected no malware in the ZIP or its unpacked files. See [how to verify your download](INSTALLATION.md#verify-the-download) before installation.
 
-The previous firmware 1.3 release remains available in the [original GRIDZILLA repository](https://github.com/ZootedandRebooted/GRIDZILLA).
+[Official GRIDZILLA site](https://zootedandrebooted.github.io/GRIDZILLA/) · [R3 release notes](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest) · [Download the R3 ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
