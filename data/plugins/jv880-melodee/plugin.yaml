@@ -1,0 +1,18 @@
+name: JV-880 Split Glass for Melodee
+description: >-
+  Play JV-880 patches from the pads in zikajk’s unofficial port of sd88me’s instrument.
+  Turn the wheel to change patches or press − and + to cycle through FILTER, SHAPE, SPACE and TONES.
+# LICENSE and NOTICES.md: original MAME-derived non-commercial terms, not modern MAME.
+source: available
+readme_link_only: true
+repo: zikajk/jv880-melodee
+author: zikajk
+hosts: [melodee-sample]
+status: experimental # Split Glass 1.0.1 release: “This update has not been tested on physical MPC hardware.”
+tags: [synth, rompler, vst]
+runs_on: [device]
+install: sd-card
+audience: [musician]
+note: >-
+  Non-commercial use only. Supply all five JV-880 v1.0.0 ROM files you have the right to use. None are included.
+  Do not install alongside another JV88 build.

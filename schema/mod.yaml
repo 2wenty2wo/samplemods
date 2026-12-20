@@ -4,6 +4,7 @@ type: object
 additionalProperties: false
 dependentRequired:
   readme_path: [repo]
+  readme_link_only: [repo]
 required:
   - name
   - description
@@ -26,6 +27,9 @@ properties:
     description: >-
       Only releases whose tag starts with this prefix belong to this entry; for repos that ship
       more than one product
+  readme_link_only:
+    type: boolean
+    description: Link to the current upstream README instead of republishing it when reuse rights are unclear.
   readme_path:
     type: string
     pattern: ^(?!.*(?:^|\/)\.{1,2}(?:\/|$))(?!.*\/\/)[A-Za-z0-9._-][A-Za-z0-9._ \/-]*\.(?:md|MD|markdown)$
@@ -60,8 +64,8 @@ properties:
     maxLength: 160
   source:
     type: string
-    enum: [open, closed]
-    description: Defaults to open with a GitHub repo, otherwise closed
+    enum: [open, available, closed]
+    description: Use available for publicly readable source with restricted or unspecified reuse rights. Defaults to open with a GitHub repo, otherwise closed.
   tags:
     type: array
     items:

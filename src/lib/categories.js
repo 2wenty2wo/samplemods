@@ -724,6 +724,7 @@ export function priceFact(price, note) {
  * @param {string | null | undefined} source
  */
 export function sourceFact(source) {
+  if (source === "available") return "Source available";
   return source === "closed" ? "Closed source" : "Open source";
 }
 

@@ -14,6 +14,20 @@
     }
   ],
   "agent-mod-guide": [],
+  "ajavlimitermb": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/sxbox6621-oss/AjavLimiterMB/blob/ec362b2a8cd36de9d594b44ea52c9e2cc99acc2d/dist/ajavlimitermb-1.1.0-mpc.zip",
+      "repo": "sxbox6621-oss/AjavLimiterMB",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/sxbox6621-oss/AjavLimiterMB/blob/ec362b2a8cd36de9d594b44ea52c9e2cc99acc2d/dist/ajavlimitermb-1.1.0-mpc.zip",
+      "repo": "sxbox6621-oss/AjavLimiterMB",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "am-mod": [
     {
       "file": "screenshots/01-am-mod-splash.webp",
@@ -586,6 +600,26 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
     }
   ],
+  "hdslave-echelon-synth": [
+    {
+      "file": "screenshots/01-play.webp",
+      "source": "https://github.com/hdslave/hdslave-Echelon-Synth/releases/tag/v0.4.10",
+      "repo": "hdslave/hdslave-Echelon-Synth",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (Melodee v0.17.1)"
+    },
+    {
+      "file": "screenshots/02-steps.webp",
+      "source": "https://github.com/hdslave/hdslave-Echelon-Synth/releases/tag/v0.4.10",
+      "repo": "hdslave/hdslave-Echelon-Synth",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (Melodee v0.17.1)"
+    },
+    {
+      "file": "screenshots/03-keys.webp",
+      "source": "https://github.com/hdslave/hdslave-Echelon-Synth/releases/tag/v0.4.10",
+      "repo": "hdslave/hdslave-Echelon-Synth",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (Melodee v0.17.1)"
+    }
+  ],
   "howlz": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -1041,6 +1075,14 @@
       "source": "https://github.com/GreasyCratez/Junkz/releases/tag/v0.2.0",
       "repo": "GreasyCratez/Junkz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
+    }
+  ],
+  "jv880-melodee": [
+    {
+      "file": "screenshots/01-rom-setup.webp",
+      "source": "https://github.com/zikajk/jv880-melodee/releases/tag/split-glass-1.0.1",
+      "repo": "zikajk/jv880-melodee",
+      "note": "ROM setup screen without ROMs. Captured by Sample Mods in Virtual MPC Sample (Melodee v0.17.1)."
     }
   ],
   "kaosample": [
@@ -1914,6 +1956,14 @@
       "file": "screenshots/01-og.webp",
       "note": "Site OG image; the Android product page publishes no product screenshots",
       "source": "https://killaviccheatcodes.app/og-image.png"
+    }
+  ],
+  "mpc-sample-web": [
+    {
+      "file": "screenshots/01-overview.webp",
+      "source": "https://mpc-sample-web.vercel.app/",
+      "repo": "jimmylee719/mpc-sample-web",
+      "note": "Captured by Sample Mods in Chromium at 960 × 720."
     }
   ],
   "mpc-samplex": [

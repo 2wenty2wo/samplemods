@@ -291,7 +291,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 	const sourcePath = (fromRepo && raw.readme_path) || gh.readme_path || 'README.md';
 	const removedRepo = raw.status === 'removed' ? raw.repo : null;
 	const markdownOptions = { repo: raw.repo, website: raw.website, status: raw.status, branch: gh.default_branch ?? 'main', readmePath: sourcePath, name: raw.name };
-	const readmeText = !fs.existsSync(readmePath) ? ''
+	const readmeText = raw.readme_link_only || !fs.existsSync(readmePath) ? ''
 		: fromRepo ? readmeForEntry(fs.readFileSync(readmePath, 'utf8'), raw.readme_path)
 			: fs.readFileSync(readmePath, 'utf8');
 	const ghReleases = [...(gh.releases ?? [])].sort((a, b) => {
@@ -321,6 +321,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		...(controls.length && raw.status !== 'removed' ? { plugin_controls: controls } : {}),
 		readme_html: readmeText ? renderMarkdown(readmeText, markdownOptions) : '',
 		readme_from_repo: fromRepo,
+		...(raw.readme_link_only ? { readme_link_only: true } : {}),
 		// The About footer links to the file actually shown, not the root README.
 		readme_url: fromRepo && raw.readme_path && !removedRepo
 			? `https://github.com/${raw.repo}/blob/${encodeURIComponent(markdownOptions.branch)}/${raw.readme_path.split('/').map(encodeURIComponent).join('/')}`
