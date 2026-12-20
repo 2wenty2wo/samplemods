@@ -973,6 +973,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Crumbz": {
+    "full_name": "GreasyCratez/Crumbz",
+    "database_id": 1503450620,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-19T19:17:52Z",
+    "last_commit_at": "2026-12-19T19:17:52Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "An 8-bit converter box with a draggable clock, eight keys that mute or flip each bit, and a multimode filter, plus wave shapers, delay, pitch and an eight-step filter sequencer.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-19T16:21:54Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Crumbz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-19T16:21:54Z",
+        "html_url": "https://github.com/GreasyCratez/Crumbz/releases/tag/v0.1.0",
+        "body": "Crumbz 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "crumbz": {
+        "latest": {
+          "fingerprint": "sha256:cb43d6178fdb1fc7afde9ae6e342d46e02dd62d49b02136bb2a0b28589f25982",
+          "controls": {
+            "name": "Crumbz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Drive",
+              "Clock",
+              "Naked"
+            ],
+            "shiftKnobs": [
+              "Freq",
+              "Q",
+              "Bit Set"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Crushz": {
     "full_name": "GreasyCratez/Crushz",
     "database_id": 1496646549,
@@ -8685,8 +8741,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-19T22:55:22Z",
-    "last_commit_at": "2026-12-19T22:52:09Z",
+    "pushed_at": "2026-12-20T00:23:15Z",
+    "last_commit_at": "2026-12-20T00:23:12Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -8700,9 +8756,9 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-19 22:55 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-20 00:13 UTC)",
         "prerelease": true,
-        "published_at": "2026-12-19T22:55:23Z",
+        "published_at": "2026-12-20T00:13:15Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
@@ -11714,8 +11770,8 @@
     "database_id": 1410436897,
     "stars": 319,
     "forks": 38,
-    "pushed_at": "2026-12-19T23:11:52Z",
-    "last_commit_at": "2026-12-19T23:11:52Z",
+    "pushed_at": "2026-12-20T00:23:42Z",
+    "last_commit_at": "2026-12-20T00:23:42Z",
     "contributors": 4,
     "open_issues": 29,
     "license": "GPL-3.0",
@@ -12751,10 +12807,10 @@
     "database_id": 1383422545,
     "stars": 246,
     "forks": 160,
-    "pushed_at": "2026-12-19T22:49:11Z",
-    "last_commit_at": "2026-12-19T22:19:13Z",
+    "pushed_at": "2026-12-20T00:04:21Z",
+    "last_commit_at": "2026-12-20T00:04:21Z",
     "contributors": 135,
-    "open_issues": 49,
+    "open_issues": 45,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -12799,8 +12855,8 @@
     "database_id": 1441450389,
     "stars": 8,
     "forks": 2,
-    "pushed_at": "2026-12-19T22:50:04Z",
-    "last_commit_at": "2026-12-19T22:50:02Z",
+    "pushed_at": "2026-12-19T23:53:50Z",
+    "last_commit_at": "2026-12-19T23:53:47Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -13419,11 +13475,11 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-16T03:03:12Z",
-    "last_commit_at": "2026-12-16T03:02:05Z",
+    "pushed_at": "2026-12-19T23:42:32Z",
+    "last_commit_at": "2026-12-19T23:42:30Z",
     "contributors": 1,
     "open_issues": 18,
-    "license": "MIT",
+    "license": null,
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
     "readme_path": "README.md",
