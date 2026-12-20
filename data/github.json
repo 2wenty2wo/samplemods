@@ -8788,8 +8788,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-20T04:45:01Z",
-    "last_commit_at": "2026-12-20T04:44:59Z",
+    "pushed_at": "2026-12-20T05:14:14Z",
+    "last_commit_at": "2026-12-20T05:14:12Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -8803,9 +8803,9 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-20 04:41 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-20 05:01 UTC)",
         "prerelease": true,
-        "published_at": "2026-12-20T04:41:53Z",
+        "published_at": "2026-12-20T05:01:17Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
@@ -11023,8 +11023,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-20T04:35:22Z",
-    "last_commit_at": "2026-12-20T04:35:07Z",
+    "pushed_at": "2026-12-20T05:07:11Z",
+    "last_commit_at": "2026-12-20T05:07:09Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -11032,10 +11032,28 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.9.30",
-      "published_at": "2026-12-19T12:46:31Z"
+      "tag": "v0.9.31",
+      "published_at": "2026-12-20T05:07:07Z"
     },
     "releases": [
+      {
+        "tag": "v0.9.31",
+        "name": "hdslave Slink 0.9.31 (MPC Sample)",
+        "prerelease": false,
+        "published_at": "2026-12-20T05:07:07Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.31",
+        "body": "## MPC Sample\n\nSlink 0.9.31 reduces faint alias tones that could appear between harmonics on low notes with low Cutoff and high Drive. The Drive curve and gain are unchanged. Existing projects and presets keep their saved settings.\n\nThe MPC Sample build passed the audio fingerprint, sanitizer and hdslaveOS CLAP host checks. Physical hardware testing is pending.\n\nExtract the ZIP at the root of your MPC Sample SD card. Keep the installed filename so existing projects can find the plug-in.\n\n| Download | SHA-256 |\n| --- | --- |\n| [hdslave-Slink-MPC-Sample-v0.9.31.zip](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.31/hdslave-Slink-MPC-Sample-v0.9.31.zip) | `340a3e17a29ca2ae9af0c77333233d498f20e91b4ee9ce0e5a830df77db4b78d` |\n\nBuilt from [`6771af3`](https://github.com/hdslave/hdslave-Slink-Synth/commit/6771af3cff6b969d02758fc098f35822f414dae9).\n",
+        "truncated": false
+      },
+      {
+        "tag": "sp16-v0.9.31",
+        "name": "hdslave Slink 0.9.31 (SP-16)",
+        "prerelease": false,
+        "published_at": "2026-12-20T05:07:01Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.31",
+        "body": "## SP-16\n\nSlink 0.9.31 reduces faint alias tones that could appear between harmonics on low notes with low Cutoff and high Drive. The Drive curve and gain are unchanged. Existing projects and presets keep their saved settings.\n\nThe SP-16 build skips extra correction work between oscillator transitions. On the 70% Drive square-wave test it used 8.7% fewer guest instructions on average than 0.9.30 in Cortex-A9 QEMU. The optimization matched every audio fingerprint from the initial alias correction.\n\nThe SP-16 host, audio fingerprint and compatibility checks passed in QEMU. Physical hardware testing is pending.\n\nExtract the ZIP at the root of your DriftOS stick. Keep the installed filename so existing projects can find the plug-in.\n\n| Download | SHA-256 |\n| --- | --- |\n| [Slink-0.9.31-SP-16.zip](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.31/Slink-0.9.31-SP-16.zip) | `8a61315012887668a03645edcc749ae150e3e8572d33043bc746ce3fee0fdc7d` |\n\nBuilt from [`6771af3`](https://github.com/hdslave/hdslave-Slink-Synth/commit/6771af3cff6b969d02758fc098f35822f414dae9).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.9.30",
         "name": "hdslave Slink 0.9.30 (MPC Sample)",
@@ -11043,24 +11061,6 @@
         "published_at": "2026-12-19T12:46:31Z",
         "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.30",
         "body": "Velvet Saw Alt and Wire Square Alt add two alternate MIDI bass sounds.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `c2a92a2e6adc0fe986ba06191dafb53bd79ba181`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-Slink-MPC-Sample-v0.9.30.zip` is `1213e4240567bfcb830d60106bace9c89456585581550bf5a730ca3bbfae936e`.\n",
-        "truncated": false
-      },
-      {
-        "tag": "sp16-v0.9.30",
-        "name": "hdslave Slink 0.9.30 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-19T12:46:21Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.30",
-        "body": "Velvet Saw Alt and Wire Square Alt add two alternate MIDI bass sounds.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `c2a92a2e6adc0fe986ba06191dafb53bd79ba181`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `Slink-0.9.30-SP-16.zip` is `b790c88aa400fb3f48a5c33844fb49a838b51a3851e352fa28f537b9b0686ee2`.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.9.28",
-        "name": "Slink 0.9.28 for MPC Sample, SP-16, macOS and Windows",
-        "prerelease": false,
-        "published_at": "2026-12-10T01:56:06Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.28",
-        "body": "Slink 0.9.28 is one release for MPC Sample, DriftOS on SP-16, macOS and Windows. Harmonic Minor and Melodic Minor Asc follow the pentatonics on every edition. A saved scale choice keeps its tuning. The existing audio fingerprints and the SP-16 panel match the previous release of each edition.\n\n## MPC Sample\n\nExtract the ZIP at the root of the SD card. Keep the filename `hdslave TB-MPC-3-P-0.clap`.\n\n| Download | SHA-256 |\n| --- | --- |\n| [Slink-0.9.28-MPC-Sample.zip](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-MPC-Sample.zip) | `76f264400f0a231995883836fb57697e4080a865319add5a76c9a826eaee54c4` |\n\n## SP-16\n\nExtract the ZIP at the root of the USB stick. Keep the filename `Plugins/TB-MPC-3-P-0.clap`.\n\n| Download | SHA-256 |\n| --- | --- |\n| [Slink-0.9.28-SP-16.zip](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-SP-16.zip) | `2e996a65dac069329fa7d875502e57d4ca0d3e01041feffd2f3c72aa00c6378a` |\n\n## macOS\n\nmacOS 11 or later, Apple Silicon and Intel. Each download is one universal plug-in, ad-hoc signed and unnotarized. Quit the DAW, unpack, and copy the bundle into its plug-in folder.\n\n| Download | SHA-256 |\n| --- | --- |\n| [CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-macOS-universal-CLAP.zip) | `89bc10927e568ef6a25b89840cbff5df51e2756a7c75901bc794b5cd4c0e732d` |\n| [VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-macOS-universal-VST3.zip) | `e6b4712ad88b7bac8c9a53be409ffebc56842554ed887aae79fdfbfa5e2fa76e` |\n\nCopy `Slink.clap` to `~/Library/Audio/Plug-Ins/CLAP/`. Copy `Slink.vst3` to `~/Library/Audio/Plug-Ins/VST3/`.\n\n## Windows\n\nWindows x64. The CLAP and the VST3 are separate downloads. Each DLL is linked statically and carries the MinGW-w64 runtime notices in `Slink/licenses/windows/`.\n\n| Download | SHA-256 |\n| --- | --- |\n| [CLAP](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-Windows-x64-CLAP.zip) | `e1fea21d50ae01afde0f71fb34eff4b5d3669b0df8239c32a832094616018634` |\n| [VST3](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/Slink-0.9.28-Windows-x64-VST3.zip) | `edbf62c72e0980565e71a11bed94447746a33a806552d4a95353c6b8c1a02ec5` |\n\nQuit the DAW. Copy `Slink.clap` to `C:\\Program Files\\Common Files\\CLAP\\`. Copy the `Slink.vst3` folder to `C:\\Program Files\\Common Files\\VST3\\`.\n\n[SHA-256 checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/SHA256SUMS.txt) · [Desktop format checksums](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.28/SHA256SUMS-individual.txt)\n\n## Scales\n\nHarmonic Minor and Melodic Minor Asc sit after the pentatonics. Folk and Japanese keep their tunings at new positions in the list. **6-ED2** and **Bohlen-Pierce =** recall as **Whole tone** and **13-ED (2 or 3)**. Host automation that stores the old numeric value for Folk, Japanese, or either retired duplicate needs updating. An older build plays Harmonic Minor as Aeolian and Melodic Minor Asc as Dorian.\n\n## On each edition\n\n- **MPC Sample and desktop.** A settled release runs the same envelope steps in a batch up to the next knob update. Callgrind on the MPC build, 375 blocks of 128 frames, counted 623 instructions after stopping and 15,375 on a typical sequence, against 630 and 16,405 for the same tree with the per-sample idle path. Twin Peak stayed at 40,044 and both LFOs at 56,009.\n- **SP-16.** The voice render is the 0.9.27 code. Under Cortex-A9 QEMU, 26,721 host checks passed and all 85 audio fingerprints match. The 1,286-frame panel check matched 0.9.27 on every page (`pix=501f94fc0577191f`, `rects=1eeef2328233edaa`, 0 dirty-rect violations). Glibc symbol versions stay within 2.13.\n- **Desktop state.** After a CLAP host loads a project, Slink asks it to reread the parameter values. The VST3 adapter already updates the host inside `setState`.\n\n## Verification\n\n- MPC Sample: 1,615,511 host checks passed, reference 532 passed, fingerprints 0 changed and 0 new. AddressSanitizer and UBSan were clean. hdslaveOS host-check passed.\n- SP-16: `sp16-check-glibc` passed. Host checks 26,721 passed. Fingerprints 0 changed and 0 new.\n- macOS: the universal CLAP and VST3 passed host, preset, editor and VST3 comparison checks on Apple Silicon and under Rosetta. The unpacked bundles satisfy their signatures.\n- Windows binaries were cross-built here and were not run in a Windows DAW.\n- A physical SP-16, a physical MPC Sample, and playback by ear were not tested.\n\nMelodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). [Plug-in license](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.28/LICENSE.txt)\n",
         "truncated": false
       }
     ],
