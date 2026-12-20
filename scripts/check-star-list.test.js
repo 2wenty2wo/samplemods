@@ -436,7 +436,7 @@ try {
 			reviewCount++;
 			return ['Verify: @example <img>'];
 		},
-		validate: (candidate) => {
+		validate: async (candidate) => {
 			validationCount++;
 			assert.equal(candidate.yaml, content ?? draft.yaml);
 			return { passed, output: passed ? 'All tests passed.' : 'schema <bad> & invalid' };
@@ -488,10 +488,14 @@ const tempRoot = fs.realpathSync(os.tmpdir());
 const validationWorkspace = fs.mkdtempSync(path.join(tempRoot, 'mpc-star-list-test-'));
 try {
 	fs.writeFileSync(path.join(validationWorkspace, 'package.json'), JSON.stringify({ scripts: { test: 'node -e "process.exit(0)"' } }));
-	assert.equal(validateDraft(draft, validationWorkspace).passed, true);
+	// GitHub can close idle connections while npm test runs. Let Node process those events.
+	let yieldedDuringValidation = false;
+	setImmediate(() => { yieldedDuringValidation = fs.existsSync(path.join(validationWorkspace, draft.path)); });
+	assert.equal((await validateDraft(draft, validationWorkspace)).passed, true);
+	assert.ok(yieldedDuringValidation, 'validation must not block socket cleanup');
 	assert.ok(!fs.existsSync(path.join(validationWorkspace, draft.path)), 'successful validation must restore the catalog');
 	fs.writeFileSync(path.join(validationWorkspace, 'package.json'), JSON.stringify({ scripts: { test: 'node -e "console.error(123);process.exit(1)"' } }));
-	const failure = validateDraft(draft, validationWorkspace);
+	const failure = await validateDraft(draft, validationWorkspace);
 	assert.equal(failure.passed, false);
 	assert.match(failure.output, /123/);
 	assert.ok(!fs.existsSync(path.join(validationWorkspace, draft.path)), 'failed validation must restore the catalog');
@@ -680,7 +684,7 @@ globalThis.fetch = async (url, options) => {
   }
   return baseFetch(url, options);
 };
-childProcess.spawnSync = () => ({status:0, stdout:'ok'});
+childProcess.execFile = (cmd, args, options, callback) => callback(null, 'ok', '');
 childProcess.execFileSync = (cmd, args) => {
   if (cmd === 'gh' && args[1] === 'list') return '[]';
   if (cmd !== 'gh' || args[1] !== 'create' || releases !== 1) throw Error('Unexpected creation path');
