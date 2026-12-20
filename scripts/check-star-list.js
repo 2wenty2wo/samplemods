@@ -2,7 +2,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
 import { randomUUID } from 'node:crypto';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { stripVTControlCharacters } from 'node:util';
 import yaml from 'js-yaml';
@@ -320,17 +320,22 @@ export function formatPullRequestBody(draft, listUrl, validation = null) {
 	return lines.join('\n');
 }
 
-export function validateDraft(draft, workspace = root) {
+export async function validateDraft(draft, workspace = root) {
 	const file = path.join(workspace, draft.path);
 	const dir = path.dirname(file);
 	if (fs.existsSync(dir)) throw new Error(`Entry directory already exists: ${dir}`);
 	fs.mkdirSync(dir, { recursive: true });
 	try {
 		fs.writeFileSync(file, draft.yaml, { flag: 'wx' });
-		const result = spawnSync(process.platform === 'win32' ? 'cmd.exe' : 'npm', process.platform === 'win32' ? ['/d', '/s', '/c', 'npm test'] : ['test'], {
-			cwd: workspace, encoding: 'utf8', maxBuffer: 1024 * 1024
+		// Keep processing idle GitHub socket closures during long validation runs.
+		const windows = process.platform === 'win32';
+		return await new Promise(resolve => {
+			execFile(windows ? 'cmd.exe' : 'npm', windows ? ['/d', '/s', '/c', 'npm test'] : ['test'], {
+				cwd: workspace, encoding: 'utf8', maxBuffer: 1024 * 1024
+			}, (error, stdout, stderr) => {
+				resolve({ passed: !error, output: [stdout, stderr || error?.message].filter(Boolean).join('\n') });
+			});
 		});
-		return { passed: result.status === 0, output: [result.stdout, result.stderr, result.error?.message].filter(Boolean).join('\n') };
 	} finally {
 		if (fs.existsSync(file)) fs.unlinkSync(file);
 		fs.rmdirSync(dir);
@@ -371,7 +376,7 @@ export async function syncPullRequest(token, repository, draft, listUrl, { gh = 
 	const previous = branch && await optionalRequest(`${base}/contents/${draft.path}?ref=${encodeURIComponent(draft.branch)}`, token);
 	if (previous) candidate = { ...draft, yaml: Buffer.from(previous.content, 'base64').toString('utf8') };
 	let validation;
-	try { validation = validate(candidate); }
+	try { validation = await validate(candidate); }
 	catch (error) { validation = { passed: false, output: error.message }; }
 	if (!branch) {
 		const main = await request(`${base}/git/ref/heads/main`, token);
