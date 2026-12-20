@@ -1,6 +1,6 @@
 # hdslave Foundry
 
-**Current release 0.7.2** with SP-16 build 0.7.2-sp16.1. Studio 808 Alt, Studio 909 Alt and Studio 606 Alt join the original kits. Kick Punch, Snap Time and Asymmetry are neutral on older projects.
+**Current release 0.7.2** with SP-16 build 0.7.2-sp16.3. The SP-16 build reduces work on the first strike after silence and the next audio callback. Studio 808 Alt, Studio 909 Alt and Studio 606 Alt join the original kits. Kick Punch, Snap Time and Asymmetry are neutral on older projects.
 
 > **Work in progress.**
 
@@ -31,7 +31,7 @@ The SP-16 build shares the voice engine, twelve kits, 709 parameter IDs and stat
 
 [Install, pad mapping and controls](docs/control-guides/sp16/README.md) · [Build and verify the SP-16 ZIP](#build-for-sp-16)
 
-**Downloads** · [SP-16 0.7.2-sp16.1](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/sp16-v0.7.2-sp16.1/Foundry-0.7.2-sp16.1-SP-16.zip) · [MPC Sample 0.7.2](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/v0.7.2/hdslave-Foundry-MPC-Sample-v0.7.2.zip)
+**Downloads** · [SP-16 0.7.2-sp16.3](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/sp16-v0.7.2-sp16.3/Foundry-0.7.2-sp16.3-SP-16.zip) · [MPC Sample 0.7.2](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/v0.7.2/hdslave-Foundry-MPC-Sample-v0.7.2.zip)
 
 ## Annotated control guides
 
@@ -483,7 +483,7 @@ instructions the A55 retires a cycle on this code; Melodee's plug-in load figure
 
 ## Build for SP-16
 
-Version `0.7.1-sp16.15` targets [sp16plugins 0.2](https://github.com/hdslave/sp16plugins) with both versions of the screen extension.
+Build `0.7.2-sp16.3` targets [sp16plugins 0.2](https://github.com/hdslave/sp16plugins) with both versions of the screen extension.
 Use the GCC 11 SP-16 toolchain image with QEMU and the glibc 2.13 sysroot. The build tools use libpng for the artwork and
 FreeType (via `pkg-config`) for the bundled Barlow fonts. Both run during the build. The plug-in draws from packed glyphs,
 panel strips and dial samples in the binary. In an arm64 Linux container,
@@ -492,8 +492,8 @@ and package the unit binary with the guide and licences. Adjust the SDK checkout
 
 ```sh
 sdk="$HOME/src/sp16plugins"
-DOCKER_CONTEXT=colima FOUNDRY_IMAGE=sp16-toolchain:gcc11-egl ./build.sh -j2 sp16-test sp16-preview
-tools/package-sp16.sh "$sdk" build/Foundry-sp16.clap build/Foundry-0.7.1-sp16.15.zip
+DOCKER_CONTEXT=colima FOUNDRY_IMAGE=sp16-toolchain:gcc11-egl ./build.sh -j2 sp16-test sp16-neon-parity sp16-preview
+tools/package-sp16.sh "$sdk" build/Foundry-sp16.clap build/Foundry-0.7.2-sp16.3-SP-16.zip
 ```
 
 The install ZIP places the unit binary at `Plugins/Foundry.clap`. The desktop preview uses
@@ -592,7 +592,119 @@ Version `0.7.1-sp16.15` fixes three rare cases on the host side. None of them ch
 - Pads no longer flash old hits as new after the host resets the plug-in.
 - A pad tapped just as the host puts a quiet plug-in to sleep now plays when it wakes.
 
-The ARMv7 binaries used for the comparison have these SHA-256 digests.
+Build `0.7.2-sp16.2` keeps the phase comparisons for toms, hats, cymbals and reverb
+in NEON lanes. The 808 oscillator checks the falling edge first. Moving only the reverb
+or delay return updates the gain directly when the effect was configured in the same
+audio mode.
+
+With GCC 11 and Cortex-A9 QEMU at 44.1 kHz and 64 frames, the Techno 909 double
+strike used **8.2% fewer guest instructions at peak** than `0.7.2-sp16.1`.
+The test restrikes all 16 pads 12 samples after the first hit. Across 64 such follow-up
+hits in a longer passage, the peak fell from 319,427 to 293,867.
+Every mix and side-chain hash matched in 49 scenes, including all 12 kits.
+
+Across 57,638 measured callbacks, total guest instructions fell 6.44%.
+Both the mean and peak fell in 46 scenes. Idle, bypass and the single kick held steady.
+Some individual callbacks in six kit patterns cost more. The 5,815 increases
+were at most 256 instructions each.
+
+| Scene | sp16.1 mean / peak | sp16.2 mean / peak |
+| --- | ---: | ---: |
+| 16 pads | 275,315.6 / 294,424 | 249,763.6 / 268,872 |
+| Double strike | 275,323.4 / 312,686 | 249,771.4 / 287,130 |
+| Two hits 7 samples apart | 275,662.5 / 314,129 | 250,110.5 / 288,573 |
+| Double strike from silence | 127,136.5 / 642,498 | 115,682.2 / 616,939 |
+| Unchanged kit tune every sample | 275,397.0 / 306,145 | 249,845.0 / 280,593 |
+| Bent 808 pattern | 88,961.3 / 201,465 | 88,241.1 / 199,413 |
+| Both return levels moving every sample for one block | 131,227.5 / 2,115,936 | 103,140.3 / 208,480 |
+
+The highest two-callback total moved from return automation to the first double strike
+from silence. Within each scene the largest adjacent pair fell or stayed the same.
+Each entry is the largest sum of guest instructions over two consecutive calls in that scene.
+
+| Scene | sp16.1 worst pair | sp16.2 worst pair |
+| --- | ---: | ---: |
+| Double strike from silence | 924,180 | 873,069 |
+| Double strike with voices already active | 594,187 | 543,079 |
+| Two hits 7 samples apart | 595,572 | 544,464 |
+| Passage with 64 double strikes | 600,866 | 549,754 |
+| Both return levels moving | 2,234,316 | 311,824 |
+
+The 12 kit patterns and the longer passage each had lower 99th and 99.9th percentiles.
+For the passage, the 99th percentile fell from 311,951 to 286,391 guest instructions
+across 3,374 calls. Each of the 64 follow-up calls took fewer instructions. Twelve of the
+second strikes landed in the next callback.
+
+The return automation test moves both faders for 64 frames in Big Room. Its peak shows
+the cost of that burst. The average includes the surrounding callbacks with steady settings.
+
+The model warms both 32 KiB four-way L1 caches over blocks 48–127, then measures block 128.
+Each pair shows the short and long guest stack layouts. The line size is 32 bytes.
+All four working sets fit within 1,024 distinct data lines, so the lower bound from
+capacity alone is zero fills.
+
+| Block 128 | sp16.1 dense | sp16.2 dense | sp16.1 double | sp16.2 double |
+| --- | ---: | ---: | ---: | ---: |
+| Guest instructions | 294,346 | 268,794 | 312,686 | 287,130 |
+| Distinct data lines | 775 / 776 | 769 / 770 | 796 / 797 | 790 / 791 |
+| L1 data misses | 387 / 386 | 374 / 375 | 428 / 427 | 415 / 416 |
+| L1 instruction misses | 248 | 231 | 491 | 440 |
+
+These counts cover the plug-in's processing call. Timing and listening on a physical SP-16
+remain open.
+
+#### First strikes in 0.7.2-sp16.3
+
+The ARMv7 build prepares the kit's circuit coefficients and level gains at activation.
+It uses a temporary voice so the first pad still starts with the same oscillator phases,
+noise and envelope state. Edits invalidate the affected values. After a clear, the reverb
+writes its pre-delay and advances its clocks without reading the empty feedback network.
+It resumes full processing before a tap can reach the first input.
+
+These are Cortex-A9 QEMU guest instructions at 44.1 kHz, 64 frames, in DriftOS audio
+mode. The Techno 909 kit has OH Choke off. After 128 silent blocks, the first strike
+lands on frame 8,192. The double strike repeats all 16 pads 12 samples later, in the
+same block. The next block contains no new notes.
+
+| Strike | Build | First block | Next block | Sum |
+| --- | --- | ---: | ---: | ---: |
+| Four pads | sp16.2 | 222,726 | 116,418 | 339,144 |
+| Four pads | sp16.3 | 91,193 | 80,710 | 171,903 |
+| All 16 pads | sp16.2 | 598,715 | 256,000 | 854,715 |
+| All 16 pads | sp16.3 | 241,067 | 220,292 | 461,359 |
+| All 16 twice | sp16.2 | 616,939 | 256,130 | 873,069 |
+| All 16 twice | sp16.3 | 259,111 | 220,422 | 479,533 |
+
+The first two blocks of the double strike used **45.1% fewer guest instructions**.
+The most expensive adjacent pair in that scene now starts at block 139 and totals
+504,483. Every one of the 57,638 measured calls in the 49 scenes took fewer instructions
+than its counterpart in sp16.2. All mix and side-chain hashes matched. The highest
+remaining pair was 620,330 with simultaneous decay edits and a full strike.
+The 64-strike passage peaked at 289,477 per call, down from 293,867. Both the 99th
+and 99.9th percentiles fell in the passage and in each of the 12 kit patterns.
+
+The same L1 model gives the following counts on the short and long stack layouts.
+The second block of the cold double strike incurs 50 more instruction misses. The two
+blocks together fall from 1,681 to 1,220 instruction misses.
+
+| Block | Build | Instructions | Distinct data lines | L1 data misses | L1 instruction misses |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Cold double, 128 | sp16.2 | 616,939 | 955 / 957 | 930 / 932 | 1,619 |
+| Cold double, 128 | sp16.3 | 259,111 | 720 / 722 | 662 / 662 | 1,108 |
+| Cold double, 129 | sp16.2 | 256,130 | 579 / 579 | 149 / 148 | 62 |
+| Cold double, 129 | sp16.3 | 220,422 | 459 / 459 | 56 / 56 | 112 |
+| Active 16 pads, 128 | sp16.2 | 268,794 | 769 / 770 | 374 / 375 | 231 |
+| Active 16 pads, 128 | sp16.3 | 264,615 | 753 / 754 | 373 / 374 | 238 |
+| Active double, 128 | sp16.2 | 287,130 | 790 / 791 | 415 / 416 | 440 |
+| Active double, 128 | sp16.3 | 282,736 | 774 / 775 | 401 / 402 | 359 |
+
+The callback counts exclude activation. A separate run with flush-to-zero off at
+activation and on for audio measured the tradeoff. Activation rose from 813,316 to
+1,155,890 guest instructions. A reset immediately before the double strike rose
+from 296,189 to 298,687. Even after that reset the first two audio blocks fell
+from 873,106 to 543,762. Physical SP-16 timing and listening remain open.
+
+The ARMv7 binaries used for the comparisons have these SHA-256 digests.
 
 | Build | SHA-256 |
 | --- | --- |
@@ -611,9 +723,13 @@ The ARMv7 binaries used for the comparison have these SHA-256 digests.
 | `0.7.1-sp16.13` | `a890e968250248419cf8d95b42e6d7aeed3b67cc476f8b614df6c560285c0670` |
 | `0.7.1-sp16.14` | `b662817497664e540936c3a8e56fef82d4e22a12b6ef92a0fd378e71a1521059` |
 | `0.7.1-sp16.15` | `5391f1ffbc52629de486c8b09cdf345246b61eafa3fb0d4230279194da896f14` |
+| `0.7.2-sp16.1` | `9da0bec4b6878142f52877348c1f0b57f0a83b0cf515b319ed2694441195059d` |
+| `0.7.2-sp16.2` | `cafca4b64326ffcbd42613a7cac573d08930daf186147e8faadac3978e154097` |
+| `0.7.2-sp16.3` | `7737b17818b07eef213eb919853887e39477392849bf15ae656508b73498ddc9` |
 
-`make sp16-test` includes the normal ARM fingerprints and five checks with DriftOS's rounding
-and flush settings:
+`make sp16-test` checks all 97 normal ARM renders and runs six targeted checks with
+DriftOS's rounding and flush settings.
+
 1. Nine block lengths with repeated strikes, model changes, modulation and automation.
 2. Live circuit edits, pitch changes and mix ramps at 7, 37 and 64 frames.
 3. Edits around delayed strikes and control ticks at 1, 7, 16, 37, 64 and 128 frames.
@@ -621,12 +737,19 @@ and flush settings:
    compared against `0.7.1-sp16.4`.
 5. At seven block sizes, leaving and re-entering the plain hit path, with a stopped probability
    draw, live choke edits and duck ramps, compared against `0.7.1-sp16.5`.
+6. Cold double strikes with and without live edits to a voice and the reverb,
+   compared against `0.7.2-sp16.2` at 1, 7, 37, 64 and 128 frames. The 37-frame case includes a reset.
 
-The normal fingerprints run without flush-to-zero, so they never take the NEON paths.
-`make sp16-neon-parity` covers those. It runs all 97 scenarios with DriftOS's settings, plus five
-scenarios in which the host repeats a value at every frame on a settled voice, a ducked voice and a
-drive-only voice. It then compares them with the same unit build compiled without NEON, which runs
-the plain code shared with the MPC edition. All 102 renders must match.
+The normal ARM tests run without flush-to-zero, so they exercise the scalar path.
+`make sp16-test` also runs `make sp16-driftos-check`. It compares the complete mix and
+side-chain fingerprint list with [106 renders](tests/fingerprint-sp16-driftos.txt) from
+the released `0.7.2-sp16.1` ARM binary in DriftOS audio mode. The extra nine renders
+cover repeated automation at five block sizes and a high-pitch sweep at 1, 7, 37 and
+64 frames. The sweep switches models and reverb modulation while both return levels move.
+A missing render, non-finite sample or mismatch between the two key channels fails the test.
+
+`make sp16-neon-parity` also builds the plug-in without NEON and compares all 106
+renders under the same floating-point settings. Both builds must match the release.
 
 ### SP-16 artwork and validation
 
@@ -638,8 +761,8 @@ node -e "require('sharp')('assets/sp16/foundry.svg').flatten({background:'#0c131
 
 The ARM tests check four-way drags across all 172 encoder pages, 96 mixer cells and eight LIVE readouts. They also exercise four XY pairs, interrupted gestures, preset changes and note choking.
 Rendering tests check panel margins, card colours and incremental redraws at the edges of the XY pad. They write panel captures
-and `Foundry-demo.wav` under `build/sp16/`. The ARMv7-A build has 97 audio hashes in
-`tests/fingerprint-sp16.txt`. The MPC has its own reference hashes. See [Audio checks](#audio-checks) for the changes in 0.7.1.
+and `Foundry-demo.wav` under `build/sp16/`. The ARMv7-A build keeps its 97 default-mode hashes in
+`tests/fingerprint-sp16.txt` and its 106 DriftOS hashes in `tests/fingerprint-sp16-driftos.txt`. The MPC has its own reference hashes. See [Audio checks](#audio-checks) for the changes in 0.7.1.
 
 For the independent [conformance checker](https://github.com/hdslave/sp16plugins/tree/main/conformance), mount that SDK at
 `/sdk` and this repository at `/work` in the toolchain container. Run from `/work` after making the ZIP.
@@ -650,7 +773,7 @@ cmake -S /sdk -B build/check-arm -DCMAKE_BUILD_TYPE=Release -DSP16PLUGINS_BUILD_
 cmake --build build/check-arm --target sp16plugins-check -j2
 check=build/check-arm/conformance/sp16plugins-check
 qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --unit -j 2 build/Foundry-sp16.clap
-qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --zip build/Foundry-0.7.1-sp16.15.zip
+qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --zip build/Foundry-0.7.2-sp16.3-SP-16.zip
 ```
 
 Software checks cover the ARM binary and DriftOS host integration. Physical SP-16 touch response and CPU load remain untested.
