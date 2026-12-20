@@ -1,1 +1,0 @@
-Open the [Traditional Chinese lessons](https://mpc-sample-web.vercel.app/) in your browser. Use the interactive panel to find the controls on your MPC Sample as you work through a lesson. No installation is needed.

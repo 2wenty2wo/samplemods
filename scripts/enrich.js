@@ -181,7 +181,7 @@ await runInspections(inspectionBudget);
 // readme_path overrides: one file per entry from the repo's default branch, so entries sharing a repo can differ.
 const overrides = new Map();
 for (const { id, record } of entries) {
-	if (!record.repo || !record.readme_path || retainedRepos.has(record.repo)) continue;
+	if (!record.repo || !record.readme_path || record.readme_link_only || retainedRepos.has(record.repo)) continue;
 	if (!README_PATH_RE.test(record.readme_path)) throw new Error(`${id}: invalid readme_path ${record.readme_path}`);
 	const branch = github[record.repo]?.default_branch;
 	const file = record.readme_path.split('/').map(encodeURIComponent).join('/');
@@ -206,7 +206,7 @@ console.log(`Fetched ${catalogContributors.length} catalog contributor(s); ★${
 fs.mkdirSync(readmeDir, { recursive: true });
 const keep = new Set();
 for (const { id, dir, record } of entries) {
-	if (!record.repo) continue;
+	if (!record.repo || record.readme_link_only) continue;
 	if (retainedRepos.has(record.repo)) {
 		const file = `${id}.md`;
 		const cached = path.join(readmeDir, file);
@@ -249,8 +249,8 @@ if (process.env.CATALOG_HEALTH === '1') {
 	const repos = repoState(entries, missingRepos, retainedRepos, old.repos);
 	const downloads = await checkDownloads(entries, github, old.downloads);
 	const failed = {};
-	for (const { id, record: { repo, readme_path } } of entries) {
-		if (!repo || !readme_path) continue;
+	for (const { id, record: { repo, readme_path, readme_link_only } } of entries) {
+		if (!repo || !readme_path || readme_link_only) continue;
 		// A skipped request is not a recovery. Only retain evidence for the same source.
 		const prior = old.failed?.[id];
 		if (overrides.get(id) === null || (retainedRepos.has(repo) && prior?.repo === repo && prior.path === readme_path)) {

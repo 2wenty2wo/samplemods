@@ -49,7 +49,7 @@ export function render(entries, github, state, readme, old = '') {
 		}
 		const failure = state.failed?.[id];
 		const failed = record.readme_path && failure?.repo === repo && failure?.path === record.readme_path;
-		if (meta && (failed || !seen || seen === 'returned')) {
+		if (meta && !record.readme_link_only && (failed || !seen || seen === 'returned')) {
 			if (!readme(id, record, section).trim()) flag(record.readme_path ? 1 : 2, 'Missing README content', record.readme_path);
 			else if (failed) flag(1, 'README refresh failed; check the configured path', record.readme_path);
 		}

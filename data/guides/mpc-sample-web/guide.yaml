@@ -5,6 +5,7 @@ description: >-
   or look up a shortcut.
 # No project licence found. The About page’s CC0 reference concerns sample material, not the site or lessons.
 source: available
+readme_link_only: true
 repo: jimmylee719/mpc-sample-web
 author: jimmylee719
 website: https://mpc-sample-web.vercel.app/

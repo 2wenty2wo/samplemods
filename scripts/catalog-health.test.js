@@ -82,6 +82,7 @@ assert.match(links(2, 'Maker/App', links(0).replaceAll('[ ]', '[x]')), /\[x\].*R
 assert.match(links(2), /404 or 410/);
 assert.doesNotMatch(links(1), /404 or 410/);
 assert.match(links(1), /README refresh failed/);
+assert.doesNotMatch(health.render([{ ...link, record: { ...link.record, readme_link_only: true } }], gh, {}, () => ''), /Missing README content/);
 assert.doesNotMatch(health.render([link, { ...link, id: 'second', record: { ...link.record, release_prefix: 'other' } }], gh, {}, () => 'ok'), /overlap/);
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'health-'));

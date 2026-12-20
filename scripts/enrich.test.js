@@ -216,6 +216,13 @@ try {
 	fs.writeFileSync(path.join(fixture, 'data', 'tools', 'a-boot', 'tool.yaml'), 'repo: owner/a\nrelease_prefix: boot-\nreadme_path: docs/Boot Guide.md\n');
 	fs.mkdirSync(path.join(fixture, 'data', 'apps', 'a-port'), { recursive: true });
 	fs.writeFileSync(path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml'), 'repo: owner/a\nrelease_prefix: v\nreadme_path: ports/mpc-sample/README.md\n');
+	const portFile = path.join(fixture, 'data', 'apps', 'a-port', 'app.yaml');
+	const portConfig = fs.readFileSync(portFile, 'utf8');
+	fs.appendFileSync(portFile, 'readme_link_only: true\n');
+	fs.writeFileSync(cache('a-port'), marked('ports/mpc-sample/README.md'));
+	assert.equal(run({ EXPECT_PREFIX: '1' }).status, 0);
+	assert.ok(!fs.existsSync(cache('a-port')), 'link-only entries must not retain a README copy');
+	fs.writeFileSync(portFile, portConfig);
 	const perEntry = run({ EXPECT_PREFIX: '1' });
 	assert.equal(perEntry.status, 0, perEntry.stderr);
 	assert.equal(fs.readFileSync(readme, 'utf8'), '# A\nREADME', 'entries without readme_path keep the root README');

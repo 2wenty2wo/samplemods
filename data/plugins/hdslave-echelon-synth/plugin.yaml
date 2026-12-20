@@ -4,6 +4,7 @@ description: >-
   Use − and + to switch pages, including STEPS, where the knobs set pitch, gate and velocity.
 # LICENSE.txt: hdslave Plug-in License 1.0 allows private changes and commercial music, not unrestricted redistribution.
 source: available
+readme_link_only: true
 repo: hdslave/hdslave-Echelon-Synth
 release_prefix: v # MPC Sample releases use v; sp16-v is for the SP-16.
 author: hdslave

@@ -600,6 +600,14 @@ try {
 	assert.match(forkHtml, /href="https:\/\/github.com\/owner\/fork\/blob\/main\/ports\/mpc-sample\/src\/main.cpp"/);
 	assert.match(forkHtml, /href="https:\/\/github.com\/owner\/fork\/blob\/main\/LICENSE"/);
 	assert.match(forkHtml, /src="https:\/\/raw.githubusercontent.com\/owner\/fork\/main\/docs\/controls.svg"/);
+	write('apps/fork/app.yaml', forkRecord + 'readme_link_only: true\nreadme_path: ports/mpc-sample/README.md\n');
+	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')]).status, 0);
+	const linkedFork = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).fork;
+	assert.equal(linkedFork.readme_html, '', 'do not publish a stale copy for link-only documentation');
+	assert.equal(linkedFork.readme_link_only, true);
+	assert.equal(linkedFork.readme_url, 'https://github.com/owner/fork/blob/main/ports/mpc-sample/README.md');
+	assert.equal(validate().status, 0);
+	write('apps/fork/app.yaml', forkRecord + 'readme_path: ports/mpc-sample/README.md\n');
 	write('readme/fork.md', '# Root README for another device\n');
 	assert.equal(spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' }).status, 0);
 	forkHtml = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).fork.readme_html;

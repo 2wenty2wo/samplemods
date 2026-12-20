@@ -5,6 +5,8 @@ description: >-
   on Shift.
 # No project licence found. docs/SDK-LICENSE.txt and the bundled THIRD_PARTY_LICENSES.txt cover inMusic’s SDK only.
 source: available
+readme_link_only: true
+readme_path: plugins/AjavLimiterMB/README.md
 repo: sxbox6621-oss/AjavLimiterMB
 author: sxbox6621-oss
 tags: [knob-fx, effect, limiter, mastering]

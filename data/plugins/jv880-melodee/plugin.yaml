@@ -4,6 +4,7 @@ description: >-
   Turn the wheel to change patches or press − and + to cycle through FILTER, SHAPE, SPACE and TONES.
 # LICENSE and NOTICES.md: original MAME-derived non-commercial terms, not modern MAME.
 source: available
+readme_link_only: true
 repo: zikajk/jv880-melodee
 author: zikajk
 hosts: [melodee-sample]

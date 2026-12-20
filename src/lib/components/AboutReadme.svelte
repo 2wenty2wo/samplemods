@@ -116,8 +116,8 @@
 		<div class="readme-card readme-empty">
 			{#if mod.repo && mod.status !== 'removed'}
 				<p>
-					No project notes here yet. See the project on
-					<a href="https://github.com/{mod.repo}" target="_blank" rel="noopener noreferrer">
+					{mod.readme_link_only ? 'Read the project documentation on' : 'No project notes here yet. See the project on'}
+					<a href={mod.readme_url ?? `https://github.com/${mod.repo}#readme`} target="_blank" rel="noopener noreferrer">
 						GitHub&nbsp;<ExternalIcon />
 					</a>.
 				</p>
