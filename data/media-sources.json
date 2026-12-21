@@ -533,14 +533,14 @@
   "fatstack-mpc": [
     {
       "file": "screenshots/01-knob-fx.webp",
-      "source": "https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
-      "repo": "cjnolet/fatstack-mpc",
+      "source": "https://github.com/freqheads/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
+      "repo": "freqheads/fatstack-mpc",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     },
     {
       "file": "screenshots/02-shift-controls.webp",
-      "source": "https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
-      "repo": "cjnolet/fatstack-mpc",
+      "source": "https://github.com/freqheads/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
+      "repo": "freqheads/fatstack-mpc",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
