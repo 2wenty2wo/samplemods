@@ -580,7 +580,7 @@
   "GreasyCratez/Bathhouse": {
     "full_name": "GreasyCratez/Bathhouse",
     "database_id": 1485002112,
-    "stars": 3,
+    "stars": 4,
     "forks": 0,
     "pushed_at": "2026-12-20T23:05:09Z",
     "last_commit_at": "2026-12-20T23:05:05Z",
@@ -1172,6 +1172,62 @@
               "Mech",
               "Cutoff",
               "Phat"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Curvez": {
+    "full_name": "GreasyCratez/Curvez",
+    "database_id": 1504986866,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-21T01:01:46Z",
+    "last_commit_at": "2026-12-21T00:50:56Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Eight effects in a row, each one moved by a curve you pick or draw with a finger, locked to the tempo or started by the hits in your sound.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-21T01:01:49Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Curvez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-21T01:01:49Z",
+        "html_url": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0",
+        "body": "Curvez 0.1.0: first public release. Time, drive, noise, filter, crush, volume, pan and width, each moved by its own curve, in any order. 41 programs and a circuit-bent BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "curvez": {
+        "latest": {
+          "fingerprint": "sha256:5185805a1b1563104588d7b573a58926b51d575893bb0dc02571895a935bb08d",
+          "controls": {
+            "name": "Curvez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pump",
+              "Time",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Filter",
+              "Drive",
+              "Speed"
             ],
             "changes": []
           }
@@ -3385,6 +3441,36 @@
         }
       }
     },
+    "archived": false
+  },
+  "GreasyCratez/NineLivez": {
+    "full_name": "GreasyCratez/NineLivez",
+    "database_id": 1504992040,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-21T01:10:05Z",
+    "last_commit_at": "2026-12-21T00:56:44Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Play guitar, bass or keys into it and nine old-tape voices, from strings and brass to choirs, follow your notes.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.5",
+      "published_at": "2026-12-21T01:10:09Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.5",
+        "name": "Nine Livez 0.1.5",
+        "prerelease": false,
+        "published_at": "2026-12-21T01:10:09Z",
+        "html_url": "https://github.com/GreasyCratez/NineLivez/releases/tag/v0.1.5",
+        "body": "Nine Livez 0.1.5: first public release. A polyphonic tape-replay voice pedal with nine voices made from CC0 recordings (choirs synthesised) and a BENT page of circuit bends.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "GreasyCratez/Numbat": {
@@ -9196,8 +9282,8 @@
     "database_id": 1440737653,
     "stars": 13,
     "forks": 0,
-    "pushed_at": "2026-11-29T09:10:28Z",
-    "last_commit_at": "2026-11-29T04:13:27Z",
+    "pushed_at": "2026-12-21T06:40:16Z",
+    "last_commit_at": "2026-12-21T06:40:14Z",
     "contributors": 2,
     "open_issues": 2,
     "license": "CC-BY-4.0",
@@ -13576,7 +13662,7 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 247,
+    "stars": 248,
     "forks": 161,
     "pushed_at": "2026-12-21T05:01:05Z",
     "last_commit_at": "2026-12-21T02:33:44Z",
