@@ -443,8 +443,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-20T09:17:20Z",
-    "last_commit_at": "2026-12-20T09:17:13Z",
+    "pushed_at": "2026-12-21T01:16:28Z",
+    "last_commit_at": "2026-12-21T01:16:25Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -938,6 +938,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Clampz": {
+    "full_name": "GreasyCratez/Clampz",
+    "database_id": 1504914661,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-20T23:06:36Z",
+    "last_commit_at": "2026-12-20T22:56:21Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A compressor with a live picture of the sound being squeezed and six compression styles on one page of sixteen controls.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-20T23:06:39Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Clampz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-20T23:06:39Z",
+        "html_url": "https://github.com/GreasyCratez/Clampz/releases/tag/v0.2.1",
+        "body": "Clampz 0.2.1: first public release. A visual compressor with six styles (Clean, Glue, Punch, Smooth, Tube, Smash), Bass Safe, lookahead, limiter, auto gain and a Hear Cut switch, plus 14 programs and MPC Sample Knob FX.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "clampz": {
+        "latest": {
+          "fingerprint": "sha256:52f2d1a3f7743a9927b216ad63aaba4a2bb2adb1c8d5293919f81072c09691e0",
+          "controls": {
+            "name": "Clampz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Squeeze",
+              "Style",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Attack",
+              "Release",
+              "BassSafe"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Corruptz": {
     "full_name": "GreasyCratez/Corruptz",
     "database_id": 1491375000,
@@ -1272,6 +1328,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Driftz": {
+    "full_name": "GreasyCratez/Driftz",
+    "database_id": 1504916494,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-20T23:09:28Z",
+    "last_commit_at": "2026-12-20T23:01:09Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A stereo memory effect with drifting delays, diffuse halls and granular scatter on one long tape.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-20T23:09:30Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Driftz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-20T23:09:30Z",
+        "html_url": "https://github.com/GreasyCratez/Driftz/releases/tag/v0.1.0",
+        "body": "Driftz 0.1.0: first public release. Twelve engines (Duo and Quad delay lines, three halls, three granular modes) on a shared 44.7 second tape, with Blur, Drift, Drive, suppress-or-compress, high and low cut, Reverse, Erase and Record, six programs and MPC Sample Knob FX. The Linux sanitizer check does not pass yet and is not claimed.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "driftz": {
+        "latest": {
+          "fingerprint": "sha256:cffd41ee3776919104561bd2e2d7b5b1af2a1352a0022b35e31e6ed66cefb0ec",
+          "controls": {
+            "name": "Driftz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Engine",
+              "FB",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Blur",
+              "Drift",
+              "Rev"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/DualBank": {
     "full_name": "GreasyCratez/DualBank",
     "database_id": 1484993054,
@@ -1354,6 +1466,62 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "GreasyCratez/Echoz": {
+    "full_name": "GreasyCratez/Echoz",
+    "database_id": 1504915554,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-20T23:08:02Z",
+    "last_commit_at": "2026-12-20T22:59:21Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A spread-echo ambience effect that is neither delay nor reverb, with hold-to-freeze and a circuit-bent page.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-20T23:08:05Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Echoz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-20T23:08:05Z",
+        "html_url": "https://github.com/GreasyCratez/Echoz/releases/tag/v0.1.0",
+        "body": "Echoz 0.1.0: first public release. A six-band spread echo with E.Level, Tone, Feedback and S-Time, hold to freeze, Pedal, Lush and Laser voices, an echo-field display, 20 programs, a BENT page and MPC Sample Knob FX.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "echoz": {
+        "latest": {
+          "fingerprint": "sha256:892e3107fb0e9dfc3aeef7ad25ebe432894ddc03e213f19d502d8cc6f26ca6c3",
+          "controls": {
+            "name": "Echoz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "E.Level",
+              "Feedback",
+              "S-Time"
+            ],
+            "shiftKnobs": [
+              "Tone",
+              "Voice",
+              "Motion"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/FoundAndLost": {
@@ -7780,8 +7948,8 @@
     "database_id": 1474080809,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-20T23:17:07Z",
-    "last_commit_at": "2026-12-20T23:11:40Z",
+    "pushed_at": "2026-12-21T00:54:27Z",
+    "last_commit_at": "2026-12-21T00:50:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "Apache-2.0",
@@ -7795,11 +7963,11 @@
     "releases": [
       {
         "tag": "v1.4.0",
-        "name": "GRIDZILLA 1.4 R3 · Computer setup and Master inserts",
+        "name": "GRIDZILLA 1.4 R3 · Mixer, Grid scrolling and Select All in Row",
         "prerelease": false,
         "published_at": "2026-11-27T06:56:53Z",
         "html_url": "https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/tag/v1.4.0",
-        "body": "## [Download GRIDZILLA 1.4 R3 (ZIP)](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)\n\n**MPC Sample firmware 1.4.0.8 (`d87ac8c12e9`)** · 770 MiB · [Installation and recovery](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)\n\n**Setup changed in R3.** Installation and removal require a trusted Mac or Linux computer and an existing SSH connection to the MPC with a verified host key and administrator access. Leave your current installation in place if you don’t have that connection.\n\n1. [Verify the ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#verify-the-download). Extract it on your computer. Save your work and use a spare card with at least 1 GiB free.\n2. [Prepare the SD card](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#install) with the computer installer. Start the MPC without the card, then check and activate it from the computer.\n3. After the installer confirms activation, power off and insert the prepared card. Later starts are [hands-free](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hands-free-startup). **Decline any SD Autorun prompt.**\n\n[Already on R3?](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#upgrading-to-r3) Download the updated ZIP and follow both setup steps. The installer reuses matching banks. Keep the installer on the computer for [removal](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#disable-or-remove-automatic-startup).\n\n## What changed in R3\n\n- **[Master inserts](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#master-channel)** · New projects start empty. Reopening a project clears a recognized automatic three-effect chain. Edited chains stay in place. An exact manual copy of the default can also match.\n- **[Note Repeat in Grid](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#set-the-note-repeat-rate)** · Hold NOTE REPEAT and press B2 for **1/16** without changing views. B1 selects 1/8 and B3 selects 1/32.\n- **[Startup](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hands-free-startup)** · The MPC checks the installed runtime before launch. GRIDZILLA artwork appears after the MPC logo. The prepared card holds sound banks and user files.\n\n**[Test results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hardware-test-results)** · The new package passed 38 setup checks and 69 simulated startup checks. Earlier MPC tests confirmed 1/16 in Grid, four empty Master slots after reopening a project, loading artwork and audible pad playback. The combined update still needs a full hardware test and a fresh Daybreak scan.\n\n### SHA-256 for GRIDZILLA-1.4.zip\n\n`47d0ee5194ddd0c67caa114ec4780f6299989f10ea18f8314428a9c332c2942b`\n\n### Workstation features\n\n- **Up to 128 pad tracks**  \n  Arrange up to 128 pad lanes across banks A–H. Each lane represents one pad.\n- **Advanced step editing and piano roll**  \n  Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.\n- **Full-song Arranger and live looping**  \n  Build a song from sequences, edit the timeline and loop a section live while you work.\n- **Plugin instruments and one-pad chords**  \n  Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.\n- **Live mixing and per-pad inserts**  \n  Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.\n- **FX and Flex Beat automation**  \n  Record FX moves live or place individual Flex Beat on/off points where you want them in the song.\n- **Live articulation preview**  \n  Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.\n\n[Installation and removal guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [GRIDZILLA gallery and HS plugin screenshots](https://github.com/ZootedandRebooted/GRIDZILLA-1.4#gridzilla-gallery)\n\n[R3 Mixer, Arranger and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) · [Official GRIDZILLA website](https://zootedandrebooted.github.io/GRIDZILLA/) · [Upgrading to R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#upgrading-to-r3)\n\nThe application is distributed in compiled form with required installation and runtime scripts, documentation and licenses. **No application source code is included.** GitHub’s automatic source archives contain only documentation, license notices and images.\n",
+        "body": "## [Download GRIDZILLA 1.4 R3 (ZIP)](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)\n\n**MPC Sample firmware 1.4.0.8 (`d87ac8c12e9`)** · 770 MiB · [Installation and recovery](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)\n\n**Setup changed in R3.** Installation and removal require a trusted Mac or Linux computer and an existing SSH connection to the MPC with a verified host key and administrator access. Leave your current installation in place if you don’t have that connection.\n\n1. [Verify the ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#verify-the-download). Extract it on your computer. Save your work and use a spare card with at least 1 GiB free.\n2. [Prepare the SD card](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#install) with the computer installer. Start the MPC without the card, then check and activate it from the computer.\n3. After the installer confirms activation, power off and insert the prepared card. Later starts are [hands-free](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hands-free-startup). **Decline any SD Autorun prompt.**\n\n[Already on R3?](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#upgrading-to-r3) The filename is unchanged. Download this update and follow **both setup steps**. The installer reuses matching banks. Keep the installer on the computer for [removal](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#disable-or-remove-automatic-startup).\n\n## What changed in R3\n\n- **[Mixer](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#read-the-mixer-levels)** · The physical fader changes the selected pad’s level and keeps Mixer open. Each strip shows its audio peak in dBFS for about 0.6 seconds. The number beside the fader shows the level setting.\n- **[Grid scrolling](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#scroll-through-grid)** · Turn the wheel quickly in either direction while stopped. The red cursor moves through visible steps and note outlines follow the selection when you change pads. Fast turns can combine wheel movements.\n- **[Select All in Row](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#select-all-in-row)** · With playback and recording stopped, open Pad Bank Tools and apply **Select All in Row**. Grid highlights the whole row across bars and closes the menu. Reopen Tools for Velocity, Nudge, Length, Transpose MIDI or Tune Pad on drum pads. **Back** leaves the row selected.\n- **[Master inserts](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#master-channel)** · New projects start empty. Reopening a project clears a recognized automatic three-effect chain. Edited chains stay in place. An exact manual copy of the default can also match.\n- **[Note Repeat in Grid](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#set-the-note-repeat-rate)** · Hold NOTE REPEAT and press B2 for **1/16** without changing views. B1 selects 1/8 and B3 selects 1/32.\n- **[Startup](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hands-free-startup)** · The MPC checks the installed runtime before launch. GRIDZILLA artwork appears after the MPC logo. The prepared card holds sound banks and user files.\n\n**[Test results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hardware-test-results)** · On an MPC Sample, Mixer stayed open during fader moves, a single hit read −12.0 dBFS and all 107 accepted cursor steps appeared. Select All highlighted 68 notes without editing them. The package passed 40 setup checks and 69 startup simulations. The combined update still needs a full hardware test and a fresh Daybreak scan.\n\n### SHA-256 for GRIDZILLA-1.4.zip\n\n`a4b6605f347917cd43ae32c8b7620b3e12428a2c9bd497ed599089a7104f316c`\n\n### Workstation features\n\n- **Up to 128 pad tracks**  \n  Arrange up to 128 pad lanes across banks A–H. Each lane represents one pad.\n- **Advanced step editing and piano roll**  \n  Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.\n- **Full-song Arranger and live looping**  \n  Build a song from sequences, edit the timeline and loop a section live while you work.\n- **Plugin instruments and one-pad chords**  \n  Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.\n- **Live mixing and per-pad inserts**  \n  Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.\n- **FX and Flex Beat automation**  \n  Record FX moves live or place individual Flex Beat on/off points where you want them in the song.\n- **Live articulation preview**  \n  Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.\n\n[Installation and removal guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [GRIDZILLA gallery and HS plugin screenshots](https://github.com/ZootedandRebooted/GRIDZILLA-1.4#gridzilla-gallery)\n\n[R3 Mixer, Arranger and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) · [Official GRIDZILLA website](https://zootedandrebooted.github.io/GRIDZILLA/) · [Upgrading to R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#upgrading-to-r3)\n\nThe application is distributed in compiled form with required installation and runtime scripts, documentation and licenses. **No application source code is included.** GitHub’s automatic source archives contain only documentation, license notices and images.\n",
         "truncated": false
       }
     ],
@@ -12318,8 +12486,8 @@
     "database_id": 1410436897,
     "stars": 319,
     "forks": 38,
-    "pushed_at": "2026-12-20T23:31:55Z",
-    "last_commit_at": "2026-12-20T23:31:55Z",
+    "pushed_at": "2026-12-21T01:08:19Z",
+    "last_commit_at": "2026-12-21T01:08:18Z",
     "contributors": 4,
     "open_issues": 29,
     "license": "GPL-3.0",
@@ -13413,7 +13581,7 @@
     "pushed_at": "2026-12-20T22:17:54Z",
     "last_commit_at": "2026-12-20T22:17:54Z",
     "contributors": 138,
-    "open_issues": 51,
+    "open_issues": 59,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
