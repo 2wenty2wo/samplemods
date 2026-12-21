@@ -3179,6 +3179,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "curvez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Curvez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Curvez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "custommpc": [
     {
       "file": "screenshots/01-sample-view.webp",
@@ -3704,6 +3718,20 @@
       "source": "https://github.com/GreasyCratez/NightTerrorz/releases/tag/v0.3.0",
       "repo": "GreasyCratez/NightTerrorz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "ninelivez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/NineLivez/releases/tag/v0.1.5",
+      "repo": "GreasyCratez/NineLivez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/NineLivez/releases/tag/v0.1.5",
+      "repo": "GreasyCratez/NineLivez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "numbat": [
