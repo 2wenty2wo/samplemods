@@ -188,6 +188,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "clampz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Clampz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Clampz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Clampz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Clampz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "claw-chain": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -429,6 +443,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with DualBank 2 0.3.1 (official mpc-aarch64 release asset), SHIFT held; lossless WebP, native 320x240"
     }
   ],
+  "driftz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Driftz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Driftz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Driftz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Driftz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "draw-handler": [
     {
       "file": "screenshots/01-stompbox-page.gif",
@@ -444,6 +472,20 @@
       "file": "screenshots/03-tuner-page.webp",
       "source": "https://raw.githubusercontent.com/jacob-sabella/mpc-addin-sample-draw-handler/HEAD/docs/screenshots/tuner-page.png",
       "repo": "jacob-sabella/mpc-addin-sample-draw-handler"
+    }
+  ],
+  "echoz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Echoz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Echoz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Echoz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Echoz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "echo-16-mpc": [
