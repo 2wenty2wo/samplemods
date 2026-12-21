@@ -1,18 +1,17 @@
 name: GreasyCratez Panels
 description: >-
-  Choose from 78 control screens for Melodee 0.11.0 or later and install each alongside its
-  matching GreasyCratez effect. Use − and + to change pages, turn the wheel to pick a row,
-  then adjust its controls with the three knobs.
+  These panels give GreasyCratez effects dedicated control screens in Melodee.
+  Use − and + to change pages, turn the wheel to pick a row, then adjust its controls with the knobs.
 repo: keremimo/greasycratez-panels
 # The maker's overview covers the controls and hardware tests without the effect download directory.
 readme_path: docs/DESIGN.md
 author: keremimo
 tags: [effect, companion, controls]
 install: sd-card
-# docs/DESIGN.md: the maker tested every panel on an MPC Sample running Melodee.
+# docs/DESIGN.md: the original panels were tested on an MPC Sample; the new ones on a computer.
 status: stable
 hosts: [melodee-sample]
-# Listed effects from the maker's v0.1.0 panel table, matched by repository.
+# Listed effects from the maker's v0.2.0 effects.txt, matched by repository.
 compatible_fx:
   - backspinz
   - bathhouse
@@ -20,12 +19,17 @@ compatible_fx:
   - bitbratz
   - bugz
   - choruz
+  - clampz
   - colorful
   - corruptz
+  - crumbz
   - crushz
+  - curvez
   - deadstarz
   - downbad
+  - driftz
   - dualbank
+  - echoz
   - foundandlost
   - foxhole
   - gatez
@@ -40,6 +44,7 @@ compatible_fx:
   - hiddenmessagez
   - howlz
   - hybridz
+  - isotopez
   - junkz
   - knockz
   - linez
@@ -48,29 +53,36 @@ compatible_fx:
   - minicosm
   - moodring
   - moonwalkz
+  - mothz
   - murmurfx
   - netherworld
   - nightterrorz
+  - ninelivez
   - numbat
   - oldhabits
   - overtimez
   - phatz
+  - prismz
   - puddlez
   - quaddreamz
   - quadbank
   - raindropletz
   - relapse
+  - rexz
   - riftz
   - rockz
   - rodentdrive
   - scrubz
   - shadowz
   - sinewz
+  - sitarz
   - skullcrushz
   - slicez
+  - spacez
   - springz
   - squashz
   - squealz
+  - stadiumz
   - stutterz
   - swayz
   - swellz
@@ -78,6 +90,7 @@ compatible_fx:
   - tallyz
   - tapewormz
   - thelosthertz
+  - tidez
   - tirefirez
   - toucheq-8
   - tralalaz
