@@ -10,6 +10,8 @@ Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and n
 
 GitHub’s automatic “Source code” downloads contain only documentation, licenses and images. No application source code is included.
 
+**Latest R3 update** · [Select All in Row](INSTALLATION.md#select-all-in-row) keeps the last note outlined as you scroll. This download also addresses two Daybreak findings affecting plug-ins and preset folders. [Read the upgrade notes](INSTALLATION.md#security-and-row-selection-update).
+
 **Setup changed in R3.** Installation and removal require a trusted Mac or Linux computer and an existing SSH connection to the MPC with a verified host key and administrator access. Leave your current installation in place if you don’t have that connection.
 
 1. [Verify the ZIP](INSTALLATION.md#verify-the-download). Extract it on your computer. Save your work and use a spare card with at least 1 GiB free.
@@ -20,14 +22,17 @@ GitHub’s automatic “Source code” downloads contain only documentation, lic
 
 ## What changed in R3
 
+- **[Select All in Row](INSTALLATION.md#select-all-in-row)** · With playback and recording stopped, choose **Select All in Row → Apply** in Pad Bank Tools. Grid closes the menu and outlines every hit on the pad across bars. Reopen Tools for Velocity, Nudge, Length, Transpose MIDI or Tune Pad. Press **Back** to keep the selection without editing.
+- **[Plug-ins and presets](INSTALLATION.md#security-and-row-selection-update)** · GRIDZILLA uses verified copies of recognized older effects and refuses unknown SD plug-ins. Use regular folders for Henry Skillz presets. Symbolic links are blocked.
 - **[Mixer](INSTALLATION.md#read-the-mixer-levels)** · The physical fader changes the selected pad’s level and keeps Mixer open. Each strip shows its audio peak in dBFS for about 0.6 seconds. The number beside the fader shows the level setting.
 - **[Grid scrolling](INSTALLATION.md#scroll-through-grid)** · Turn the wheel quickly in either direction while stopped. The red cursor moves through visible steps and note outlines follow the selection when you change pads. Fast turns can combine wheel movements.
-- **[Select All in Row](INSTALLATION.md#select-all-in-row)** · With playback and recording stopped, open Pad Bank Tools and apply **Select All in Row**. Grid highlights the whole row across bars and closes the menu. Reopen Tools for Velocity, Nudge, Length, Transpose MIDI or Tune Pad on drum pads. **Back** leaves the row selected.
 - **[Master inserts](INSTALLATION.md#master-channel)** · New projects start empty. Reopening a project clears a recognized automatic three-effect chain. Edited chains stay in place. An exact manual copy of the default can also match.
 - **[Note Repeat in Grid](INSTALLATION.md#set-the-note-repeat-rate)** · Hold NOTE REPEAT and press B2 for **1/16** without changing views. B1 selects 1/8 and B3 selects 1/32.
 - **[Startup](INSTALLATION.md#hands-free-startup)** · The MPC checks the installed runtime before launch. GRIDZILLA artwork appears after the MPC logo. The prepared card holds sound banks and user files.
 
-**[Test results](INSTALLATION.md#hardware-test-results)** · On an MPC Sample, Mixer stayed open during fader moves, a single hit read −12.0 dBFS and all 107 accepted cursor steps appeared. Select All highlighted 68 notes without editing them. The package passed 40 setup checks and 69 startup simulations. The combined update still needs a full hardware test and a fresh Daybreak scan.
+**[Test results](INSTALLATION.md#hardware-test-results)** · On an MPC Sample, Grid kept all 68 B01 notes selected across eight bars. All five notes in bar 1 showed white outlines, including the last hit. No notes changed. Earlier tests confirmed Mixer stayed open during fader moves, one hit read −12.0 dBFS and Grid displayed all 107 accepted cursor steps.
+
+The updated package passed 40 setup checks and 69 startup simulations. Daybreak scanned the previous ZIP. The two fixes passed local tests. A repeat Daybreak scan and a full hardware test of this combined build are pending.
 
 ![GRIDZILLA](gridzilla-logo.png)
 
