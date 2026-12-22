@@ -117,9 +117,9 @@
   },
   "page:synthple:https://www.algorythmsounds.com/#download": {
     "url": "https://www.algorythmsounds.com/#download",
-    "fingerprint": "85adb3eba11511d1c492d60cd4dbfae07f389789e878aae16311b18646bf0284",
-    "text": "Catalog 0.4.18 → website 0.5.2 (verify change)\nMarker: PUBLIC BETA",
-    "checked_at": "2026-12-21T15:44:53.220Z"
+    "fingerprint": "e0c40d5f7f4d9cdde384b4d457891d8f157e073dfdd69c16e47cbf00fb538bbc",
+    "text": "Catalog 0.5.2 → website 0.5.2 (matches catalog)\nMarker: PUBLIC BETA",
+    "checked_at": "2026-12-22T06:37:24.202Z"
   },
   "youtube-video:1s8VxS7-nQ0": {
     "url": "https://www.youtube.com/watch?v=1s8VxS7-nQ0",
