@@ -1,7 +1,7 @@
 name: SYNTHPLE
 description: >-
-  Adds seven synths, a vocoder and an eight-slot looper to the stock MPC Sample OS.
-  Arrange samples and synth parts across 16 tracks, edit notes in the piano roll and export a stereo WAV.
+  Play synths and multisampled acoustic instruments alongside your samples, layer vocal loops and sing through a vocoder.
+  Edit notes in the piano roll, arrange tracks and export the song as a stereo WAV.
 author: Algorythm Sounds
 author_url: https://www.algorythmsounds.com/
 website: https://www.algorythmsounds.com/
@@ -11,7 +11,7 @@ downloads:
 watch_pages:
   - https://www.algorythmsounds.com/#download
 watch_release_after: PUBLIC BETA
-version: "0.4.18" # Official download and undated https://www.algorythmsounds.com/downloads/CHANGELOG.txt
+version: "0.5.2" # Official download and undated https://www.algorythmsounds.com/downloads/CHANGELOG.txt
 status: beta
 firmware: 1.4.0.8 # https://www.algorythmsounds.com/#install
 install: sd-card
@@ -20,4 +20,3 @@ audience: [musician]
 tags: [synth, sequencer, vocoder, looper, mixer, pitch, vocal]
 price: free
 source: closed
-note: Voice settings and looper audio are not saved with the project.
