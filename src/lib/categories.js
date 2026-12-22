@@ -50,6 +50,7 @@ export const SECTION_EXPLAINERS = {
   dev: "SDKs, libraries and platform source code for building your own MPC Sample projects.",
 };
 
+/** @type {Record<string, string>} */
 export const SECTION_GLOW = {
   mods: "#FF4D7D",
   apps: "#2EE65A",
@@ -61,6 +62,7 @@ export const SECTION_GLOW = {
   dev: "#1DA1DB",
 };
 
+/** @type {Record<string, string>} */
 export const SECTION_TINTS = {
   mods: "#E8A0B4",
   apps: "#A8E8B8",
@@ -142,7 +144,11 @@ export function firmwareFilterGlow(fw) {
   return FIRMWARE_FILTER_GLOW[fw] ?? "#FF8A1E";
 }
 
-/** Homepage filter: membership in `firmware_lines`; `none` = no lines. */
+/**
+ * Homepage filter: membership in `firmware_lines`; `none` = no lines.
+ * @param {{ firmware_lines?: string[] } | null | undefined} mod
+ * @param {string} firmware
+ */
 export function matchesFirmwareFilter(mod, firmware) {
   const lines = Array.isArray(mod?.firmware_lines) ? mod.firmware_lines : [];
   if (!firmware) return true;
@@ -186,7 +192,7 @@ export const SORT_OPTIONS = [
 
 /**
  * A sorted copy of `entries` for a SORT_OPTIONS value; anything else sorts by name.
- * @template {{ name: string, stars?: number | null, added?: string | null }} T
+ * @template {Parameters<typeof updatedAt>[0] & { name: string, stars?: number | null, added?: string | null }} T
  * @param {T[]} entries
  * @param {string} sort
  * @returns {T[]}
@@ -229,6 +235,7 @@ export function hiddenFilterCount({ firmware, sort } = {}) {
 }
 
 /** Catalog YAML filename per section (matches scripts/catalog.js). */
+/** @type {Record<string, string>} */
 export const SECTION_YAML_FILES = {
   mods: "mod.yaml",
   apps: "app.yaml",
@@ -565,9 +572,8 @@ export function githubBootReportIssueUrl(entryUrl = "", launcher = "", firmware 
  */
 export function bootReportEligible(entry) {
   return (
-    Boolean(entry) &&
-    entry.install === "sd-card" &&
-    BOOTABLE_SECTIONS.includes(entry.section)
+    entry?.install === "sd-card" &&
+    BOOTABLE_SECTIONS.includes(entry.section ?? "")
   );
 }
 

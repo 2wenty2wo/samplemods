@@ -1,6 +1,8 @@
 <script>
 	import { formatCatalogDate } from '#lib/format-date.js';
 	import { releaseTimeline, releaseHistoryTitle } from '#lib/release-timeline.js';
+	/** @typedef {import('#lib/release-timeline.js').HistoryRelease} HistoryRelease */
+	/** @type {{ mod: { id: string, name: string, status?: string | null }, history: HistoryRelease[] }} */
 	let { mod, history } = $props();
 	let hydrated = $state(false);
 	let expanded = $state(false);
@@ -10,7 +12,7 @@
 	$effect(() => { hydrated = true; });
 </script>
 
-{#snippet releaseContents(release)}
+{#snippet releaseContents(/** @type {HistoryRelease} */ release)}
 	{@const title = releaseHistoryTitle(mod.name, release)}
 	<div class="history-identity">
 		<span class="screen-badge date history-tag" title={release.tag}>{release.tag}</span>
@@ -30,7 +32,7 @@
 			</button>
 		{/if}
 	</div>
-	{#if timeline.points.length > 1}
+	{#if timeline.points.length > 1 && timeline.first && timeline.last}
 		<div class="history-axis mpc-lcd">
 			<svg viewBox="0 0 600 44" preserveAspectRatio="none" role="img"
 				aria-label="{timeline.points.length} dated releases from {formatCatalogDate(timeline.first.published_at)} to {formatCatalogDate(timeline.last.published_at)}">

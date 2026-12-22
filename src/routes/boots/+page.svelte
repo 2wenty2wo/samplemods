@@ -21,6 +21,9 @@
 	import { filterBootsMatrix } from '#lib/boots-matrix.js';
 	import { assetUrl } from '#lib/media.js';
 
+	/** @typedef {import('#lib/boots-matrix.js').BootRow} BootRow */
+	/** @typedef {import('#lib/boots-matrix.js').BootColumn} BootColumn */
+	/** @type {import('./$types').PageProps} */
 	let { data } = $props();
 	const matrix = $derived(data.matrix);
 
@@ -74,7 +77,7 @@
 
 </script>
 
-{#snippet entryThumb(entry, w)}
+{#snippet entryThumb(/** @type {BootRow} */ entry, /** @type {number} */ w)}
 	{@const media = thumb(entry)}
 	<span class="bezel-screen entry-thumb" style="width: {w}px; border-width: 1.5px" aria-hidden="true">
 		{#if media.src}
@@ -91,7 +94,7 @@
 	</span>
 {/snippet}
 
-{#snippet launcherThumb(entry)}
+{#snippet launcherThumb(/** @type {BootColumn} */ entry)}
 	{@const media = thumb(entry)}
 	<span class="bezel-screen" style="width: 2.75rem; border-width: 2px" aria-hidden="true">
 		{#if media.src}
@@ -108,7 +111,7 @@
 	</span>
 {/snippet}
 
-{#snippet cellBody(row, col, line, chip = false)}
+{#snippet cellBody(/** @type {BootRow} */ row, /** @type {BootColumn} */ col, /** @type {string} */ line, chip = false)}
 	{@const cell = row.cells[col.id]}
 	<BootFirmwareStatus
 		state={cell?.states[line] ?? 'none'}

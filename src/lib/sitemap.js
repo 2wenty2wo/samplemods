@@ -16,7 +16,7 @@ export function entryLastmod(entry) {
 
 /**
  * Canonical sitemap URLs: home, releases, makers, boots, about, privacy, licence, submit, and every entry (not legacy /mod/ stubs).
- * @param {Array<{ id: string, section: string, pushed_at?: string | null, released?: string | null, latest_release?: { published_at?: string | null } | null }>} entries
+ * @param {Array<{ id: string, section: string, author: string, pushed_at?: string | null, released?: string | null, latest_release?: { published_at?: string | null } | null }>} entries
  * @param {string} [base='']
  */
 export function buildSitemapEntries(entries, base = '') {
@@ -33,6 +33,7 @@ export function buildSitemapEntries(entries, base = '') {
 	];
 
 	for (const entry of [...entries].sort((a, b) => a.id.localeCompare(b.id))) {
+		/** @type {typeof pages[number]} */
 		const item = { loc: absoluteUrl(entryPath(entry), base) };
 		const lastmod = entryLastmod(entry);
 		if (lastmod) item.lastmod = lastmod;

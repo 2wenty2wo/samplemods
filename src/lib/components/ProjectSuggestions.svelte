@@ -5,8 +5,11 @@
 	import { assetUrl } from '#lib/media.js';
 	import ProjectSplash from '#lib/components/ProjectSplash.svelte';
 
+	/** @typedef {ReturnType<typeof import('#lib/server/project-suggestions.js').projectSuggestions>} Suggestions */
+	/** @type {{ mod: { section: string, author: string }, suggestions: Suggestions }} */
 	let { mod, suggestions } = $props();
 	const section = $derived(mod.section === 'dev' ? 'developer projects' : sectionLabel(mod.section));
+	/** @param {string} tag */
 	function featureLabel(tag) {
 		if (tag === 'multi-fx') return 'multi-FX';
 		return ['eq', 'nam', 'midi', 'fm', 'sdk', 'ui', 'xpj'].includes(tag) ? tag.toUpperCase() : tag;
@@ -16,7 +19,13 @@
 	const sectionHref = $derived(`/?section=${sectionSingular(mod.section)}`);
 </script>
 
-{#snippet row(kind, cards, title, href, link)}
+{#snippet row(
+	/** @type {keyof Suggestions} */ kind,
+	/** @type {Suggestions['maker']} */ cards,
+	/** @type {string} */ title,
+	/** @type {string} */ href,
+	/** @type {string} */ link
+)}
 	<section class="suggestion-row">
 		<div class="row-head">
 			<h2 class="silk-heading hw-band-title">{title}</h2>
@@ -52,7 +61,7 @@
 			{@render row('maker', suggestions.maker, `More by ${mod.author}`, makerPath(mod.author), 'All projects')}
 		{/if}
 		{#if suggestions.similar.length}
-			{@render row('similar', suggestions.similar, sharedEffect ? `More ${featureLabel(feature)}${feature === 'multi-fx' ? '' : ' effects'}` : `Similar ${section}`, sectionHref, `All ${section}`)}
+			{@render row('similar', suggestions.similar, sharedEffect && feature ? `More ${featureLabel(feature)}${feature === 'multi-fx' ? '' : ' effects'}` : `Similar ${section}`, sectionHref, `All ${section}`)}
 		{:else if suggestions.other.length}
 			{@render row('other', suggestions.other, `Other ${section}`, sectionHref, `All ${section}`)}
 		{/if}

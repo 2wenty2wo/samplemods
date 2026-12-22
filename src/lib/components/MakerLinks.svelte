@@ -8,9 +8,10 @@
 	import BandcampLogo from '#lib/BandcampLogo.svelte';
 	import Globe from '#lib/Globe.svelte';
 
-	/** @type {{ links?: Record<string, string> }} */
+	/** @type {{ links?: Record<string, string | undefined> }} */
 	let { links = {} } = $props();
 
+	/** @type {Record<string, [typeof GithubLogo, string]>} */
 	const brands = {
 		github: [GithubLogo, 'GitHub'],
 		website: [Globe, 'Website'],

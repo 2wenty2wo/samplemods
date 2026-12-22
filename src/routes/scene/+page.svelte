@@ -32,6 +32,7 @@
 
 	// —— 1. Honest zero-baseline Catalog Growth SVG geometry ——
 	const growthChart = $derived.by(() => {
+		/** @type {Array<{ date: string, cumulative_entries: number }> | null} */
 		const pts = scene.catalog_growth;
 		if (!Array.isArray(pts) || pts.length < 2) return null;
 		const W = 500;
@@ -73,6 +74,7 @@
 
 	// —— 2. Honest zero-baseline Weekly Releases Bar Chart ——
 	const weeklyChart = $derived.by(() => {
+		/** @type {Array<{ week_start: string, release_count: number, partial: boolean }>} */
 		const weeks = scene.releases_per_week_since_tracking ?? [];
 		if (!weeks.length) return null;
 		const W = 500;
@@ -117,6 +119,7 @@
 		Math.max(...(scene.section_totals ?? []).map((s) => s.entries), 1)
 	);
 
+	/** @type {Record<string, { label: string, color: string }>} */
 	const fwMeta = {
 		'1.3': { label: '1.3 only', color: 'var(--mpc-screen-amber)' },
 		'1.4': { label: '1.4 only', color: 'var(--mpc-btn-green)' },

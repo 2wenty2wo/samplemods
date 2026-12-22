@@ -27,7 +27,10 @@
 
 	/** @type {{
 	 *   mod: any,
-	 *   byId: Record<string, any>,
+	 *   byId: Record<string, {
+	 *     id: string, section: string, name: string, screenshots: string[], logo: string | null,
+	 *     firmware_lines?: string[], imported_compat_row?: CompatRow
+	 *   }>,
 	 *   compatibleIds: string[],
 	 *   launcherIds: string[],
 	 *   bootReportUrl?: string,

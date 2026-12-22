@@ -25,20 +25,21 @@
 	let tailWrapEl = $state();
 
 	$effect(() => {
-		if (!tailEl) return;
+		const tail = tailEl;
+		if (!tail) return;
 		if (readmeExpanded) {
-			tailEl.removeAttribute('hidden');
+			tail.removeAttribute('hidden');
 		} else if (
 			typeof window !== 'undefined' &&
 			window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		) {
-			tailEl.setAttribute('hidden', 'until-found');
+			tail.setAttribute('hidden', 'until-found');
 		}
 		const handleBeforeMatch = () => {
 			readmeExpanded = true;
 		};
-		tailEl.addEventListener('beforematch', handleBeforeMatch);
-		return () => tailEl.removeEventListener('beforematch', handleBeforeMatch);
+		tail.addEventListener('beforematch', handleBeforeMatch);
+		return () => tail.removeEventListener('beforematch', handleBeforeMatch);
 	});
 
 	/** @param {TransitionEvent} e */

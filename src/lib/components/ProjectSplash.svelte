@@ -1,7 +1,7 @@
 <script>
 	import { sectionSingularLabel } from '#lib/categories.js';
 
-	let { project, children } = $props();
+	let { project, children = undefined } = $props();
 </script>
 
 <span class="splash-fallback">

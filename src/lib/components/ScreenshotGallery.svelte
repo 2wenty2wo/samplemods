@@ -30,9 +30,8 @@
 		const firstRevealed = split.visible.length;
 		expanded = true;
 		await tick();
-		/** @type {HTMLButtonElement | undefined} */
 		const target = gridEl?.querySelectorAll('button.shot-thumb-btn')[firstRevealed];
-		target?.focus();
+		if (target instanceof HTMLButtonElement) target.focus();
 	}
 
 	async function collapse() {

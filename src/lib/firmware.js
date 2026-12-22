@@ -77,8 +77,8 @@ export function firmwareMetaFromLines(lines) {
 
 /**
  * Collect launcher-reported firmware lines per catalog entry from boots-matrix + compat.json.
- * @param {Array<Record<string, any>>} mods
- * @param {Record<string, { entries?: Record<string, any> }> | null | undefined} compatFile
+ * @param {import('./boots-matrix.js').BootEntry[]} mods
+ * @param {import('./boots-matrix.js').BootCompat | null | undefined} compatFile
  * @returns {Map<string, Array<'1.3' | '1.4'>>}
  */
 export function launcherFirmwareByEntry(mods, compatFile = {}) {
@@ -118,6 +118,12 @@ export function launcherCompatMeta(compatFile = {}) {
 /**
  * Format Details from the shared boot states; do not infer firmware from version labels.
  * Imported rows keep their firmware-specific versions; manual labels cite only confirmed lines.
+ * @param {string} projectName
+ * @param {string} launcherName
+ * @param {import('./boots-matrix.js').BootVersions | null | undefined} row
+ * @param {{ only14?: boolean, fw14Build?: string | null } | null | undefined} meta
+ * @param {import('./boots-matrix.js').BootStates} states
+ * @param {boolean} [imported]
  */
 export function formatBootDetailsLines(projectName, launcherName, row, meta, states, imported = true) {
 	const ok = Object.keys(states).filter((fw) => states[fw] === 'ok');

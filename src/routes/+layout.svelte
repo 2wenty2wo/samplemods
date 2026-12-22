@@ -72,13 +72,16 @@
 
 	onMount(() => {
 		const sheet = document.querySelector('link#dark-theme');
+		if (!(sheet instanceof HTMLLinkElement)) return;
 		index = Math.max(0, modes.findIndex(item => item.media === sheet.media));
 		ready = true;
 	});
 
 	function toggleTheme() {
+		const sheet = document.querySelector('link#dark-theme');
+		if (!(sheet instanceof HTMLLinkElement)) return;
 		index = next;
-		document.querySelector('link#dark-theme').media = mode.media;
+		sheet.media = mode.media;
 		try {
 			if (mode.name === 'Auto') localStorage.removeItem('samplemods-theme');
 			else localStorage.setItem('samplemods-theme', mode.name.toLowerCase());

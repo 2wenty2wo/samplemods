@@ -55,6 +55,7 @@ export function releaseItemUrl(release, base = '') {
  *   entryPath: string,
  *   section: string,
  *   tag: string,
+ *   label?: string | null,
  *   published_at: string | null,
  *   excerpt: string
  * }>} releases newest-first from getAllReleases()
