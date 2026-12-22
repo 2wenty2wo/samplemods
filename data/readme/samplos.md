@@ -4,7 +4,7 @@ SamplOS is a standalone sampling, sequencing, and arranging environment for the 
 
 [Latest GitHub release](https://github.com/AldanisVigo/SamplOS-Releases/releases/latest) · [SamplOS installer](https://mpcpluginlab.com/samplos) · [Plugin SDK ZIP](sdk/samplos-plugin-sdk-1.0%2Be80fbf2e.zip)
 
-Current installer **v0.1.0-beta.157-instruments.28**.
+Current installer **v0.1.0-beta.157-instruments.29**.
 
 [AI Sample Generation](#ai-sample-generation) · [External MIDI](#external-midi) · [Recording setup](#recording-and-input-setup) · [Expansions and Keygroups](#mpc-expansions-and-keygroups) · [Arranger](#arranger) · [Mixer](#mixers-and-routing) · [Insert FX](#inserts-and-effects)
 
@@ -18,7 +18,7 @@ There is still a risk of device damage, including bricking, especially if you us
 Use SamplOS at your own risk. To the extent permitted by applicable law, the SamplOS developers and distributors assume no responsibility for any bricked or damaged MPC Sample device resulting from the installation or use of the software.
 
 ### Choose an install ZIP
-Open Downloads on the SamplOS page and choose Download ZIP. The installer is available without an account. The installer is available without an account. Check the firmware and installation steps in the ZIP’s README.txt. Instruments and effects are available separately in the plugin catalog.
+Open Downloads on the SamplOS page and choose Download ZIP. The installer is available without an account. Check the firmware and installation steps in the ZIP’s README.txt. Instruments and effects are available separately in the plugin catalog.
 
 ### Copy the install to the card
 Back up your microSD card. If the MPC Sample already reads it, keep its format and volume name. Extract the ZIP, then copy its autorun and SamplOS folders to the card root. Merge SamplOS with any existing SamplOS folder to keep projects and recordings. On firmware 1.4.0.8, also copy the separate autorun.sh to the card root and follow the Developer Mode steps in README.txt. For an update, replace both startup items that apply to your firmware. Leave projects, recordings, expansions, and optional packs in place. SamplOS renames the legacy data folder to SamplOS when that name is available. If both folders exist, keep both.
@@ -49,6 +49,17 @@ During playback, Main and the sequence grid flash the pads hit by the selected s
 Q controls whether recording is quantized. TC shows whether a time-correction division is set. Full Level plays live pads at full velocity. CPU and MEM report device usage.
 
 ## Changelog
+
+### v0.1.0-beta.157-instruments.29
+
+- **MP3 samples.** Search and preview WAV and MP3 files, load MP3s onto pads, and import them into Arranger. MP3s up to fifteen minutes are supported.
+- **Knob FX recording.** Takes capture the initial assigned effects and amounts from bar 1 beat 1.
+- **Explode drum clips.** In Arranger, select a drum clip, press SHIFT + Pad 13, then B3 to create an independent clip per pad in a collapsible folder. Press B2 to collapse or expand it.
+- **Sequence audition.** Press SHIFT + PLAY in Piano Roll or Drum Grid to switch between the current sequence alone and the sequence with the Arranger at project tempo.
+- **Pad Mixer.** Mix all eight pad banks (A–H), with eight insert slots per pad and the built-in Arranger Mixer effects available on every pad.
+- **Expansion search.** SamplOS stores expansion and sample search catalogs on the SD card so subsequent searches can reuse indexed pack, program and sample information.
+- **Project previews.** Automatic project previews start off. Enable them with K1 or audition the selected project manually with a pad.
+- **On-board manual.** The offline illustrated guide covers the new features and their hardware shortcuts.
 
 ### v0.1.0-beta.157-instruments.28
 
@@ -146,7 +157,7 @@ Q controls whether recording is quantized. TC shows whether a time-correction di
 - Pads flash when notes play on Main and in the Arranger. Set each pad's color with K3 on the Pad tab.
 - In Chop, press SHIFT + ERASE to toggle zero-crossing snap for markers and reduce clicks at slice boundaries.
 - Browse MPC Expansions on the card with artwork and kit previews. Audition kit sounds on the pads before loading and open imported layers with SHIFT + B3 on the Pad tab. Improved WAV lookup for third-party kits, including filenames with extra spaces and longer WAVs.
-- Press SHIFT + B1 in the sample browser to enter a keyword with the pads. Press SHIFT + B3 to match the results to the project's key and tempo. Moving through WAV results previews the highlighted sound.
+- Press SHIFT + B1 in the sample browser to enter a keyword with the pads. Press SHIFT + B3 to match the results to the project's key and tempo. Moving through WAV or MP3 results previews the highlighted sound.
 
 ### v0.1.0-beta.157-instruments.18
 
@@ -236,6 +247,8 @@ Export the expansion from MPC Desktop to the SD card, or copy its unpacked folde
 2. Turn the encoder to browse covers. Press **B2 Search**, type an expansion or program name, and press **B3 Search**. The blue pads type letters and the green pads edit the query. Press **B3** or push the encoder on a pack to open it.
 3. In the program list, use **SHIFT + B2** to refine the search. Drum kits and keygroups appear in the same list. **[KG]** labels a keygroup. **B1** backs out one level.
 
+After the first scan, SamplOS saves the expansion and program catalog in **SamplOS/Cache/expansion-index.xml** on the SD card. It checks for changed directories and program metadata whenever you reopen MPC Expansions. From the pack list, use **SHIFT + B3** to rebuild the catalog if you have copied or edited expansions and a change is missing. This also forces the regular Sample Browser's SD file index to rebuild on your next keyword search.
+
 ### Audition a kit, then load it
 Highlight a drum kit and press **B2 Preview**. Turn **K1** to enable or disable automatic previews and use **K3** for preview volume. If there's no kit demo, B2 auditions a WAV from the kit when available. Tap the hardware pads to audition the highlighted kit and use **PAD BANK** to hear its other banks. These are temporary preview sounds.
 
@@ -260,9 +273,9 @@ Keep the .xpm and its WAVs together on the card. If you see **Missing or ambiguo
 ![The browser shows five files. The highlighted WAV is ready to preview or load to the destination pad.](manual-images/browser.png)
 
 ### Fill pads from one browser
-Press SAMPLE SELECT or B3 on Main. Turn the wheel to highlight a source, folder or WAV. Push to open the source or folder. B1 moves back, then returns to the previous screen from the root.
+Press SAMPLE SELECT or B3 on Main. Turn the wheel to highlight a source, folder, WAV or MP3. Push to open the source or folder. B1 moves back, then returns to the previous screen from the root.
 
-Tap a pad to choose its destination, then push on the highlighted WAV or press B3. Tap a loaded pad to hear its assigned sound. Hold SHIFT while tapping to pitch-preview the highlighted file. K1 controls automatic preview and K3 sets preview volume. B2 opens a folder.
+Tap a pad to choose its destination, then push on the highlighted audio file or press B3. MP3 files up to fifteen minutes can be loaded onto pads. Tap a loaded pad to hear its assigned sound. Hold SHIFT while tapping to pitch-preview the highlighted file. K1 controls automatic preview and K3 sets preview volume. B2 opens a folder.
 
 ### Set a sample's volume from Main
 Tap a pad with a sample, then move the hardware fader. The slider beside the
@@ -283,7 +296,7 @@ In Arranger, an audio-track browser loads an audio clip to the timeline. Elsewhe
 
 In the sample browser, press **SHIFT + B1** for keyword search and enter a name with the pad keypad. Press **SHIFT + B3** to open **Match Samples** from the current folder or keyword results. The target tempo follows the current sequence or the Arranger, depending on where you opened the browser. K1 sets the target note and K2 chooses Major or Minor.
 
-Turn the encoder to browse ranked WAVs. Press **B2** or **PLAY** to audition, use **SHIFT + B2** to toggle automatic audition, and set preview level with **K3**. Choose the destination pad before pressing **B3** or pushing the encoder to load. In the Arranger audio browser, loading places the WAV on the timeline. If a scan reaches its limit, open a narrower folder and try again.
+Turn the encoder to browse ranked audio files. Press **B2** or **PLAY** to audition, use **SHIFT + B2** to toggle automatic audition, and set preview level with **K3**. Choose the destination pad before pressing **B3** or pushing the encoder to load. In the Arranger audio browser, loading places the audio on the timeline. If a scan reaches its limit, open a narrower folder and try again.
 
 ### AI Sample Generation
 
@@ -542,7 +555,11 @@ Use B3 in the grid to pick the time-correction division. The T options are tripl
 ![Drum grid rows represent pad lanes. The focused cell shows where the encoder will act.](manual-images/drum-grid.png)
 
 ### Move around the grid
-Press SEQ to open Piano Roll (pitches). Press SHIFT + B1 to switch to Drum Grid (pad lanes), then press it again to return to Piano Roll. Both views edit the same sequence. Turn the wheel to move the cursor in time. Hold SHIFT and turn to move through rows. The Move and Note Length tools provide dedicated controls for changing selected notes.
+Press SEQ to open Piano Roll (pitches). Press SHIFT + B1 to switch to Drum Grid (pad lanes), then press it again to return to Piano Roll.
+
+In either grid, press **SHIFT + PLAY** to switch between **SEQ ONLY** and **SEQ + ARR**. The current mode appears below the grid. PLAY starts the selected sequence, and in combined mode it also plays other Arranger patterns and audio tracks at the project tempo, starting from the Arranger cursor or the active Arranger loop. If the selected sequence already appears in the Arranger, only its grid audition plays it once. Toggle while running to hear the backing tracks without restarting the sequence. SEQ REC still records into the selected sequence. K2 continues to edit the sequence BPM for solo playback.
+
+Both views edit the same sequence. Turn the wheel to move the cursor in time. Hold SHIFT and turn to move through rows. The Move and Note Length tools provide dedicated controls for changing selected notes.
 
 B2 cycles time zoom. SHIFT + fader changes time zoom directly. With no notes selected, the fader changes the number of visible rows.
 
@@ -879,6 +896,10 @@ Move the fader to change how many tracks are visible at once. Hold SHIFT and mov
 
 K2 toggles Follow. Follow On scrolls with playback. Turn Follow off to keep the current area visible while you edit. SHIFT + K2 cycles the selected track color.
 
+### Explode a drum clip
+
+Stop playback and select a drum clip in Arranger. Press **SHIFT + Pad 13** to open the Cut tool, then **B3** to explode the clip. Each used pad gets its own sequence and clip on a separate track inside a folder. The other uses of the original sequence are preserved. Select any member of the folder and press **B2** in the Cut tool to collapse or expand it. The folder controls timeline visibility. Each child track retains its own mixer channel, and track inserts operate on the individual sounds after exploding. Existing track automation stays on the original track. Explosion requires enough empty tracks and sequence slots.
+
 ### Choose a track type
 New project tracks default to **Mix**. A Mix track can hold WAV clips, drum sequences and instrument sequences. To restrict a track, hold SHIFT and push the encoder, then choose Drum, Instrument or Audio. A type change is accepted only if it works with the clips already on the row.
 
@@ -903,7 +924,7 @@ If it overlaps a clip on that track, press B3 (Replace) to replace only the cove
 Put the cursor over a MIDI clip and push the encoder to select the clip and make its sequence active. Press **SEQ** to edit its notes in the Drum Grid or Piano Roll. Use SHIFT + Pad 12 to return to the arrangement. Selecting an audio clip keeps the current sequence selected.
 
 ### Import a WAV at the playhead
-On a Mix or Audio track in Arranger, press **SAMPLE SELECT** to open the sounds browser. Browse to a WAV and push the encoder to place an audio clip at the playhead. When stopped, the edit cursor sets the position. Pad 8 auditions the original pitch and K3 sets preview volume.
+On a Mix or Audio track in Arranger, press **SAMPLE SELECT** to open the sounds browser. Browse to a WAV or MP3 and push the encoder to place an audio clip at the playhead. When stopped, the edit cursor sets the position. Pad 8 auditions the original pitch and K3 sets preview volume. MP3 files up to fifteen minutes can be loaded onto pads or imported onto the Arranger. Arranger imports create a WAV in `SamplOS/Imported Audio` for streaming playback.
 
 **SHIFT + SAMPLE SELECT** opens instruments on a Mix track. When importing from a Drum or Instrument track, the browser chooses an available Mix or Audio row.
 
@@ -1082,7 +1103,7 @@ Bus Compressor, Limiter, Pumper, Transient Shaper, Noise Gate and Soft Clipper s
 Tape adds movement and coloration. Vinyl adds surface noise and pops. Bitcrusher reduces resolution. MPC 3000, MPC 60, SP-1200 and SP-1200 Ring are vintage-inspired treatments.
 
 ### Record a performance
-In Arranger, cue the bar where you want to begin. Press KNOB FX, then SEQ REC. If stopped, playback starts at the cursor. Move an assigned knob to start a take. Moving a different assigned knob ends that clip and starts another while recording stays armed. Press SEQ REC again to end the take and keep playback going. STOP ends the take and stops transport.
+Press KNOB FX, set the initial amounts for the assigned effects, then press SEQ REC. Playback and the take start at bar 1 beat 1, capturing the initial effects before you turn any knob. Move any of the assigned knobs during the take. Press SEQ REC again to end the take and keep playback going. STOP ends the take and stops transport.
 
 ### Recorded takes in Arranger
 ![The red Knob FX lane below the drum tracks shows two recorded takes.](manual-images/knob-fx-arranger.png)
@@ -1229,7 +1250,13 @@ wanted printed effects, check REC WET and audition the IN inserts first.
 ![The arranger mixer has track and bus channels. The action strip follows the selected channel.](manual-images/mixer.png)
 
 ### Pad mixer and signal flow
-MUTE outside Arranger opens the mixer for the current sequence. SampleKits and SmartKits use the Pad Mixer. Select a pad to set its volume, pan, inserts and mute/solo. PAD FX opens inserts.
+MUTE outside Arranger opens the mixer for the current sequence. SampleKits and SmartKits use the Pad Mixer, with independent channels for all 128 pads (A1–H16). Turn the encoder to move across bank boundaries or press PAD BANK to jump to the next bank. The mixer shows eight channels at a time and labels them with their banks. Use K1 or the fader for volume, K2 for pan, B2 for mute and B3 for solo on the selected channel.
+
+In the mute view, tapping a physical pad toggles its mute and SHIFT + pad toggles solo. To select a channel without changing its mute or solo, turn the encoder.
+
+The Pad Mixer includes the Arranger Mixer’s built-in effects, including Pitch Correct, modulation, Tape, Amp Sim, Rotary Speaker, advanced delays, Multiband Comp, and the other utility, filter and dynamics effects. Each pad has independent settings.
+
+Press PAD FX to open the selected pad's eight insert slots. In the insert list, turn the encoder to choose a slot, hold SHIFT and turn to choose an effect, or use +/− to select another pad across the banks. PAD BANK also changes the bank while in inserts. Push the encoder to edit the selected effect and use B1 to return to the insert list, then to the Pad Mixer.
 
 Sample and mixer level controls use a logarithmic taper. On channels with gain above unity, 0 dB is three-quarters up the throw. The top gives about +6 dB, and the bottom silences the channel. Instrument output reaches 0 dB at the top.
 
@@ -1548,7 +1575,7 @@ Choosing another project or confirming a new project brings up a warning if the 
 
 A saved Arranger preview captures up to 30 seconds from the same master mix used for export. Main Volume controls listening level when you audition it. Press STOP during preview rendering to skip that step after the project is saved. Save the project again to refresh an older preview.
 
-Turn the wheel to highlight a project. K1 toggles automatic preview as you browse. Tap a pad to audition the highlighted project. K3 sets preview level in both browsers, and Main Volume controls the listening level. Push or B2 opens the confirmation. Press B2 again to replace the current project or B1 to cancel.
+Turn the wheel to highlight a project. Automatic project preview starts off. Use K1 to enable it as you browse or tap a pad to audition the highlighted project. K3 sets preview level in both browsers, and Main Volume controls the listening level. Push or B2 opens the confirmation. Press B2 again to replace the current project or B1 to cancel.
 
 Project files keep the arrangement, samples and markers, instrument settings, mix and effects, lyrics and performance settings. SHIFT + B2 opens the New Project prompt. Press B2 to create an empty project or B1 to go back. After creation, SamplOS returns to Main and shows **New project created**. Press B1 to dismiss the confirmation. A new project starts with empty insert chains on the Pad Mixer, IN, Arranger tracks, submixes, returns and master. Recall a Channel Preset to set up several inserts at once. To delete the highlighted project, press ERASE, then B2 to confirm or B1 to go back.
 
@@ -1754,7 +1781,7 @@ Check CPU and MEM on Main. Bounce heavily processed Arranger tracks to audio whe
 Use the IN monitoring toggle to isolate whether clicks come from the live input chain or project playback. Check the source selection and cable before changing inserts.
 
 ### Missing files, video or audio
-Return the SD card from Card Access before opening projects, browsing or recording. If a saved sample is missing, check that its source WAV is still at the expected path.
+Return the SD card from Card Access before opening projects, browsing or recording. If a saved sample is missing, check that its original audio file is still at the expected path.
 
 USB video requires View or Control, a data cable and camera access. USB audio is a separate input on the computer. Quit other apps using the MPC webcam if the video is unavailable.
 
