@@ -49,6 +49,9 @@ compatible:
   - synthple
   # https://github.com/zwarag/mpc-drilla/releases/tag/v0.7.0 documents SampleBoot setup, not a confirmed boot.
   - mpc-drilla
+  # Setup only; no firmware-specific boot confirmed.
+  # https://github.com/AldanisVigo/SamplOS-Releases/blob/55e0e234078d1f98ec9210ede131b94c49c71775/README.md#use-samplos-with-sampleboot
+  - samplos
 compatible_versions:
   # Maker-reported SampleBoot startup fix: https://github.com/briwil/console-mpc/releases/tag/v0.0.27
   console-mpc: 0.0.27 or later
