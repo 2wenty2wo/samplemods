@@ -50,6 +50,8 @@ compatible:
   # Setup only; no firmware-specific boot confirmed.
   # https://github.com/AldanisVigo/SamplOS-Releases/blob/55e0e234078d1f98ec9210ede131b94c49c71775/README.md#use-samplos-with-sampleboot
   - samplos
+  # https://github.com/cparfait/perfectos#install documents setup, not a firmware-specific test.
+  - perfectos
 compatible_versions:
   # Maker-reported SampleBoot startup fix: https://github.com/briwil/console-mpc/releases/tag/v0.0.27
   console-mpc: 0.0.27 or later

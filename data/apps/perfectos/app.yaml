@@ -1,0 +1,22 @@
+name: Perfect'OS
+description: >-
+  Learn to make beats with on-screen lessons on the MPC Sample. Practise timing with a rhythm game,
+  chop samples and turn songs into playable kits.
+repo: cparfait/perfectos
+author: cparfait
+# README: "Perfect'OS is a fork of **Melodee by Kerem Kiliç (Ellic Studio)**"
+based_on: [melodee-sample]
+# https://github.com/cparfait/perfectos#install lists these MPC Sample builds.
+firmware: 1.3.0.12, 1.4.0.7, 1.4.0.8
+install: sd-card
+runs_on: [device]
+audience: [musician]
+tags: [groovebox, sequencer, sampler, rhythm]
+price: free
+source: open
+# No packaged release. README: "If none is there yet, [build it from source](#build-from-source)."
+status: experimental
+note: No ready-to-install ZIP is available. Building from source requires Docker and Python. Packaging the SD card files requires your own signing key.
+downloads:
+  - label: Build from source
+    url: https://github.com/cparfait/perfectos#build-from-source
