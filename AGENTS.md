@@ -88,7 +88,7 @@ Keep compatibility updates to a one-line YAML edit that contributors can make in
 ## Screenshots
 
 - Catalog screenshots and artwork in `screenshots/` are **WebP only**. Prefer lossless compression when the image stays within the 500 KB guideline.
-- **MPC Sample screen:** Use a real 320×240 capture from the MPC Sample, not another MPC’s touchscreen.
+- **MPC Sample screen:** Use a native 320×240 capture from MPC Sample hardware or an emulator running MPC Sample firmware. Credit the source and name the emulator if used. An emulator capture does not establish hardware testing. Don’t use another MPC’s touchscreen.
 - **Desktop and browser interfaces:** Use a genuine screenshot or official artwork from the maker at its native resolution. This includes interactive guides. Don’t resize these images to 320×240.
 - No mockups or cropped video frames.
 - Only show publicly released builds. Use images you have permission to publish.

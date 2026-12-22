@@ -1,0 +1,17 @@
+name: CartRack InfeKt for MPC Sample
+description: >-
+  Play synth patches in Melodee, star your favorites and save variations across projects.
+  Press B1 to cycle to EDIT, where you can blend oscillators, shape the filters and add shimmer.
+repo: aTanguay/MPCSample_InfeKtSynth
+author: aTanguay
+readme_link_only: true
+tags: [synth, fm, vst]
+install: sd-card
+# RELEASE.md: "Public beta". README: "Version 0.2.0 was played on hardware."
+status: beta
+# RELEASE.md: "Melodee on MPC Sample is the target." DFOS is unverified.
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # AGPL-3.0-only port; factory patches have separate terms in factory/CREDITS.txt.

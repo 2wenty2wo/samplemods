@@ -116,7 +116,7 @@ The first button selects one matching ZIP from a stable release such as `Echo-v1
 
 Use media you have permission to publish. Show a publicly released build.
 
-- **MPC Sample screen:** Use a real 320×240 capture from the MPC Sample, not another MPC’s touchscreen.
+- **MPC Sample screen:** Use a native 320×240 capture from MPC Sample hardware or an emulator running MPC Sample firmware. Credit the source and name the emulator if used. An emulator capture does not establish hardware testing. Don’t use another MPC’s touchscreen.
 - **Desktop and browser interfaces:** Use a genuine screenshot or official artwork from the maker at its native resolution. This includes interactive guides. Don’t resize these images to 320×240.
 - No mockups or cropped video frames.
 - Save screenshots and artwork as WebP files in the entry’s `screenshots/` folder. Aim for 500 KB or less per image.
