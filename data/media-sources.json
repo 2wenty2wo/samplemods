@@ -188,6 +188,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "clampz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Clampz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Clampz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Clampz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Clampz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "claw-chain": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -429,6 +443,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with DualBank 2 0.3.1 (official mpc-aarch64 release asset), SHIFT held; lossless WebP, native 320x240"
     }
   ],
+  "driftz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Driftz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Driftz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Driftz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Driftz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "draw-handler": [
     {
       "file": "screenshots/01-stompbox-page.gif",
@@ -444,6 +472,20 @@
       "file": "screenshots/03-tuner-page.webp",
       "source": "https://raw.githubusercontent.com/jacob-sabella/mpc-addin-sample-draw-handler/HEAD/docs/screenshots/tuner-page.png",
       "repo": "jacob-sabella/mpc-addin-sample-draw-handler"
+    }
+  ],
+  "echoz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Echoz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Echoz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Echoz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Echoz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "echo-16-mpc": [
@@ -491,14 +533,14 @@
   "fatstack-mpc": [
     {
       "file": "screenshots/01-knob-fx.webp",
-      "source": "https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
-      "repo": "cjnolet/fatstack-mpc",
+      "source": "https://github.com/freqheads/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
+      "repo": "freqheads/fatstack-mpc",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     },
     {
       "file": "screenshots/02-shift-controls.webp",
-      "source": "https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
-      "repo": "cjnolet/fatstack-mpc",
+      "source": "https://github.com/freqheads/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0",
+      "repo": "freqheads/fatstack-mpc",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
@@ -963,28 +1005,6 @@
       "file": "screenshots/03-remote-map.webp",
       "source": "https://www.henryskillz.com/img/dsb/dsb-remote-map.webp",
       "note": "HS-DSB Remote map grid from the maker site; WebP kept under 500 KB"
-    }
-  ],
-  "hs-effects-1-4": [
-    {
-      "file": "screenshots/01-hs-heat.webp",
-      "source": "https://www.henryskillz.com/img/dsb/efx-suite/dsb-fx-heat.png",
-      "note": "HS Heat faceplate from the maker site; lossless WebP"
-    },
-    {
-      "file": "screenshots/02-hs-pump.webp",
-      "source": "https://www.henryskillz.com/img/dsb/efx-suite/dsb-fx-pump.png",
-      "note": "HS Pump faceplate from the maker site; lossless WebP"
-    },
-    {
-      "file": "screenshots/03-hs-para-eq.webp",
-      "source": "https://www.henryskillz.com/img/dsb/efx-suite/dsb-fx-para-eq.png",
-      "note": "HS Para EQ faceplate from the maker site; lossless WebP"
-    },
-    {
-      "file": "screenshots/04-hs-saturator.webp",
-      "source": "https://www.henryskillz.com/img/dsb/efx-suite/dsb-fx-saturator.png",
-      "note": "HS Saturator faceplate from the maker site; lossless WebP"
     }
   ],
   "hs-plug-and-play-card": [
@@ -2584,6 +2604,20 @@
       "repo": "jacob-sabella/mpc-addin-sample-scalemode"
     }
   ],
+  "silver-voice-mpc": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/chighja/silver-voice-mpc/blob/2df17172fd9ca868b856fbdf5ece55dbcae1535f/releases/silvervoice-1.0.0-mpc.zip",
+      "repo": "chighja/silver-voice-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/chighja/silver-voice-mpc/blob/2df17172fd9ca868b856fbdf5ece55dbcae1535f/releases/silvervoice-1.0.0-mpc.zip",
+      "repo": "chighja/silver-voice-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
   "sinewz": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -2804,6 +2838,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "timerizz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/fuzboxz/timerizz/releases/tag/v1.0.2",
+      "repo": "fuzboxz/timerizz",
+      "note": "Normal. Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/fuzboxz/timerizz/releases/tag/v1.0.2",
+      "repo": "fuzboxz/timerizz",
+      "note": "Shift. Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "toxitron": [
     {
       "file": "screenshots/01-graintek-sample-mode.webp",
@@ -2985,51 +3033,21 @@
   "hs-mpc-free": [
     {
       "file": "screenshots/01-hs-heat.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-heat-vst-v1.0.0",
+      "source": "https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/1ebe02bf5e6f893eb96440d5d6de095bd1dee478/docs/screenshots/in-app-test-2026-12-12/01-hs-heat.png",
       "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+      "note": "Henry Skillz, HS Effects 1.0.0 insert in the MPC Sample emulator (firmware 1.4.0.8, SampQOL 0.5.2). Lossless WebP."
     },
     {
-      "file": "screenshots/02-hs-saturator.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-saturator-vst-v1.0.0",
+      "file": "screenshots/02-hs-crush.webp",
+      "source": "https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/1ebe02bf5e6f893eb96440d5d6de095bd1dee478/docs/screenshots/in-app-test-2026-12-12/02-hs-crush.png",
       "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+      "note": "Henry Skillz, HS Effects 1.0.0 insert in the MPC Sample emulator (firmware 1.4.0.8, SampQOL 0.5.2). Lossless WebP."
     },
     {
       "file": "screenshots/03-hs-talkbox.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-talkbox-vst-v1.0.0",
+      "source": "https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/1ebe02bf5e6f893eb96440d5d6de095bd1dee478/docs/screenshots/in-app-test-2026-12-12/04-hs-talkbox.png",
       "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/04-hs-squash.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-squash-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/05-hs-tube-strip.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-tube-strip-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/06-hs-hf-exciter.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-hf-exciter-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/07-hs-bass-focus.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-bass-focus-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
-    },
-    {
-      "file": "screenshots/08-hs-scratch.webp",
-      "source": "https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-scratch-vst-v1.0.0",
-      "repo": "Holla-Back-Entertainment/hs-mpc-free",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Public v1.0.0 ARM64 release; unmodified stock-host UI exposes generic parameter labels. Lossless WebP, 320x240."
+      "note": "Henry Skillz, HS Effects 1.0.0 insert in the MPC Sample emulator (firmware 1.4.0.8, SampQOL 0.5.2). Lossless WebP."
     }
   ],
   "verbal-sample": [
@@ -3159,6 +3177,20 @@
       "source": "https://github.com/GreasyCratez/Corruptz/releases/tag/v0.1.1",
       "repo": "GreasyCratez/Corruptz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "curvez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Curvez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Curvez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "custommpc": [
@@ -3688,6 +3720,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "ninelivez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/NineLivez/releases/tag/v0.1.5",
+      "repo": "GreasyCratez/NineLivez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/NineLivez/releases/tag/v0.1.5",
+      "repo": "GreasyCratez/NineLivez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "numbat": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -3968,6 +4014,32 @@
       "source": "https://github.com/GreasyCratez/Wobblez/releases/tag/v0.1.0",
       "repo": "GreasyCratez/Wobblez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "mpc-drilla": [
+    {
+      "file": "screenshots/01-beat-highway.webp",
+      "source": "https://zwarag.com/drilla/game/web/",
+      "repo": "zwarag/mpc-drilla",
+      "note": "Beat Highway. Captured by Sample Mods from the maker’s browser simulator at its native 320×240 resolution."
+    },
+    {
+      "file": "screenshots/02-menu.webp",
+      "source": "https://zwarag.com/drilla/game/web/",
+      "repo": "zwarag/mpc-drilla",
+      "note": "Main menu. Captured by Sample Mods from the maker’s browser simulator at its native 320×240 resolution."
+    },
+    {
+      "file": "screenshots/03-kick-and-snare.webp",
+      "source": "https://zwarag.com/drilla/game/web/",
+      "repo": "zwarag/mpc-drilla",
+      "note": "Kick and Snare lesson. Captured by Sample Mods from the maker’s browser simulator at its native 320×240 resolution."
+    },
+    {
+      "file": "screenshots/04-meet-your-pads.webp",
+      "source": "https://zwarag.com/drilla/game/web/",
+      "repo": "zwarag/mpc-drilla",
+      "note": "Meet Your Pads. Captured by Sample Mods from the maker’s browser simulator at its native 320×240 resolution."
     }
   ],
   "mpc-quest": [

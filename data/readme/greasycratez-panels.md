@@ -7,6 +7,9 @@ before it, moved in with its own code. Every panel was run on an MPC
 Sample (Melodee, firmware 1.3) the same day: fits its effect, every page, every row turned; a draw takes 3 to 6 ms
 there on average. QuadBank, Loopsy and TouchEQ-8 were also used live on a track's effect chain.
 
+Since 2026-12-21 there are 92: 14 new effects, and the releases in effects.txt for the rest. These were run on the real
+effects on a computer, not yet on an MPC Sample.
+
 ## Goal
 
 Screens for GreasyCratez's effects on the MPC Sample (320 x 240), in one repository, later served from

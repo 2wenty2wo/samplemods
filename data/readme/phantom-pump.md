@@ -80,6 +80,12 @@ MPC hardware behavior cannot be guaranteed from computer tests alone.
 
 Historical Orbital v1.2 assets and release notes remain in this repository for reference. Compiled downloads are now also available in downloads/; this repository does not publish the source code.
 
+## About the creator / Collaborations
+
+**Yannick Muslin — MÜSSLIN / RubiKod Records.** Independent electronic music producer and creative prototyper, exploring music technology, sound design and SDK-based tools. Open to paid sound design, product testing, creative prototyping and other professional collaborations.
+
+[Professional portfolio / Collaborations](https://www.musslin.com/collaborations) · [Portfolio français](https://www.musslin.com/collaborations-fr) · [Deutsches Portfolio](https://www.musslin.com/collaborations-de)
+
 ## Support
 
 [Optional PayPal contribution](https://www.paypal.com/paypalme/YannickMusslin) · [MÜSSLIN](https://www.musslin.com)

@@ -1,40 +1,56 @@
-# GRIDZILLA | A complete beatmaking workstation on the MPC Sample
+# GRIDZILLA 1.4 R3 for Akai MPC Sample
 
-Keep the pad-first feel of the MPC Sample and bring MPC Live III–style production tools to it. Build, play, arrange and mix a whole beat on the hardware, without a computer in the session.
+Build, play, arrange and mix a full beat on the MPC Sample. GRIDZILLA adds a full-screen Arranger, per-pad effects, live looping and hands-free startup with a prepared SD card.
 
-[Official Gridzilla site](https://zootedandrebooted.github.io/GRIDZILLA/)
+## 🟢 [Download GRIDZILLA 1.4 R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
 
-## 🟢 [DOWNLOAD GRIDZILLA FOR FIRMWARE 1.4](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/download/v1.4.0/GRIDZILLA-1.4.zip)
+**Firmware 1.4.0.8 (`d87ac8c12e9`)** · **[Installation and recovery](INSTALLATION.md)** · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)
 
-> [!TIP]
-> **Firmware 1.4 is ready.** The download includes the automatic-startup installer and all nine Henry Skillz effects.
-> [Open the 1.4 repository](https://github.com/ZootedandRebooted/GRIDZILLA-1.4) · [Read the 1.4 installation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md)
+Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and nine Henry Skillz effects.
+
+GitHub’s automatic “Source code” downloads contain only documentation, licenses and images. No application source code is included.
+
+**Latest R3 update** · [Select All in Row](INSTALLATION.md#select-all-in-row) keeps the last note outlined as you scroll. This download also addresses two Daybreak findings affecting plug-ins and preset folders. [Read the upgrade notes](INSTALLATION.md#security-and-row-selection-update).
+
+**Setup changed in R3.** Installation and removal require a trusted Mac or Linux computer and an existing SSH connection to the MPC with a verified host key and administrator access. Leave your current installation in place if you don’t have that connection.
+
+1. [Verify the ZIP](INSTALLATION.md#verify-the-download). Extract it on your computer. Save your work and use a spare card with at least 1 GiB free.
+2. [Prepare the SD card](INSTALLATION.md#install) with the computer installer. Start the MPC without the card, then check and activate it from the computer.
+3. After the installer confirms activation, power off and insert the prepared card. Later starts are [hands-free](INSTALLATION.md#hands-free-startup). **Decline any SD Autorun prompt.**
+
+[Already on R3?](INSTALLATION.md#upgrading-to-r3) The filename is unchanged. Download this update and follow **both setup steps**. The installer reuses matching banks. Keep the installer on the computer for [removal](INSTALLATION.md#disable-or-remove-automatic-startup).
+
+## What changed in R3
+
+- **[Select All in Row](INSTALLATION.md#select-all-in-row)** · With playback and recording stopped, choose **Select All in Row → Apply** in Pad Bank Tools. Grid closes the menu and outlines every hit on the pad across bars. Reopen Tools for Velocity, Nudge, Length, Transpose MIDI or Tune Pad. Press **Back** to keep the selection without editing.
+- **[Plug-ins and presets](INSTALLATION.md#security-and-row-selection-update)** · GRIDZILLA uses verified copies of recognized older effects and refuses unknown SD plug-ins. Use regular folders for Henry Skillz presets. Symbolic links are blocked.
+- **[Mixer](INSTALLATION.md#read-the-mixer-levels)** · The physical fader changes the selected pad’s level and keeps Mixer open. Each strip shows its audio peak in dBFS for about 0.6 seconds. The number beside the fader shows the level setting.
+- **[Grid scrolling](INSTALLATION.md#scroll-through-grid)** · Turn the wheel quickly in either direction while stopped. The red cursor moves through visible steps and note outlines follow the selection when you change pads. Fast turns can combine wheel movements.
+- **[Master inserts](INSTALLATION.md#master-channel)** · New projects start empty. Reopening a project clears a recognized automatic three-effect chain. Edited chains stay in place. An exact manual copy of the default can also match.
+- **[Note Repeat in Grid](INSTALLATION.md#set-the-note-repeat-rate)** · Hold NOTE REPEAT and press B2 for **1/16** without changing views. B1 selects 1/8 and B3 selects 1/32.
+- **[Startup](INSTALLATION.md#hands-free-startup)** · The MPC checks the installed runtime before launch. GRIDZILLA artwork appears after the MPC logo. The prepared card holds sound banks and user files.
+
+**[Test results](INSTALLATION.md#hardware-test-results)** · On an MPC Sample, Grid kept all 68 B01 notes selected across eight bars. All five notes in bar 1 showed white outlines, including the last hit. No notes changed. Earlier tests confirmed Mixer stayed open during fader moves, one hit read −12.0 dBFS and Grid displayed all 107 accepted cursor steps.
+
+The updated package passed 40 setup checks and 69 startup simulations. Daybreak scanned the previous ZIP. The two fixes passed local tests. A repeat Daybreak scan and a full hardware test of this combined build are pending.
 
 ![GRIDZILLA](gridzilla-logo.png)
 
-**Gridzilla for Akai MPC Sample firmware 1.4.0.8 (d87ac8c12e9), with standalone automatic startup.**
-
-Download the compiled package from [Releases](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest). Install once, restart with the SD card inserted, and Gridzilla loads automatically—no Mac connection and no recurring Autorun confirmation.
-
 ## Workstation features
 
-- **Up to 128 pad tracks:** Arrange up to 128 pad lanes across banks A–H. These are individual pad lanes, not 128 independent drum programs.
-- **Advanced step editing and piano roll:** Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.
-- **Full-song Arranger and live looping:** Build a song from sequences, edit the timeline and loop a section live while you work.
-- **Plugin instruments and one-pad chords:** Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.
-- **Live mixing and per-pad inserts:** Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.
-- **FX and Flex Beat automation:** Record FX moves live or place individual Flex Beat on/off points where you want them in the song.
-- **Live articulation preview:** Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.
-
-The download includes the standalone startup installer and removal tool. New songs start with empty master insert slots.
-
-**Installation requires one initial Autorun Yes confirmation.** That installer removes itself from the SD root after success. Later restarts need no confirmation. Enable Developer Mode and Custom Plug-In Support before installation. Read the [installation and recovery guide](INSTALLATION.md).
-
-This repository contains documentation and images. Release downloads contain compiled runtime files and the scripts needed to install and launch them. **Application source code is not included.** GitHub's automatically generated “Source code” archives contain only this documentation repository; download `GRIDZILLA-1.4.zip` for the application.
+| Tool | What you can do |
+| --- | --- |
+| Pad tracks | Arrange up to 128 individual pad lanes across banks A–H. |
+| Grid and Melodic | Edit drum hits and pitched MIDI. Snap notes, copy and paste, undo and redo. |
+| Arranger and looping | Build a song from sequences, move sections and loop a passage while you work. |
+| Instruments | Browse sound banks and play one-pad chords from triads through 13ths. |
+| Mixer and inserts | Adjust faders, mute or solo channels, and add effects to pads or the master. New songs start with four empty Master insert slots. [See how default chains are handled.](INSTALLATION.md#master-channel) |
+| FX automation | Record moves live or place Flex Beat on/off points on individual pads. |
+| Live articulation | Hear a preset before applying it with a [compatible catalog](INSTALLATION.md#optional-articulation-catalog). |
 
 ## New Mixer, Arranger and Articulation Preview
 
-The December 11 public ZIP matches the tested MPC build, including live articulation preview. Screens below illustrate the controls; some labels may reflect an earlier test build.
+R3 includes live articulation preview. Some labels in these illustrations may differ from the display on your MPC.
 
 | Full-screen Arranger | Mixer |
 | --- | --- |
@@ -42,11 +58,11 @@ The December 11 public ZIP matches the tested MPC build, including live articula
 | Insert folders | Articulation Preview |
 | ![Insert picker with only FX and Articulation](screens/insert-folders.png) | ![Articulation browser with Preview above the right button](screens/articulation-preview.png) |
 
-The physical fader adjusts the selected channel. In Articulation, play the focused pad to hear the highlighted preset; click the encoder to apply, or back out to restore the original. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
+Use the physical fader to adjust the selected channel. In Articulation, play the focused pad to hear the highlighted preset. Click the encoder to apply it or press **Back** to restore the original. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
 
 ## Gridzilla gallery
 
-These screens show the interfaces carried forward from the firmware 1.3 release into the current public 1.4 download.
+Explore the Grid, Arranger, Mixer, insert slots, Melodic editor and instruments.
 
 | Grid | Arranger |
 | --- | --- |
@@ -58,9 +74,9 @@ These screens show the interfaces carried forward from the firmware 1.3 release 
 
 ## Henry Skillz plugins
 
-Open **SHIFT + PAD 5 → pad or MASTER → Inserts**. The three knobs edit the displayed controls; the middle soft button changes pages and the right button toggles bypass.
+Open **SHIFT + PAD 5 → pad or MASTER → Inserts**. Turn the three knobs to edit the displayed controls. The middle soft button changes pages and the right button toggles bypass.
 
-These HS images come from the existing Gridzilla integration: seven MPC screen captures, plus the Saturator and Bass Focus rendered editor frames. They show the editors carried forward into 1.4.
+Seven images below are MPC screen captures. Saturator and Bass Focus use rendered previews.
 
 | Heat | Pump | Bus Compressor |
 | --- | --- | --- |
@@ -74,6 +90,6 @@ Henry Skillz's DSP is credited under its included MIT notice. Roboto Mono notice
 
 ## Verification
 
-The 1.4 runtime passed native MPC qualification covering editing, Undo/Redo, save/reload, instruments, routing, Flex Beat, all nine Henry effects, audio checks and orderly shutdown. Standalone automatic startup was verified through full restarts, including a physical restart disconnected from the Mac. Checksums accompany the downloadable package.
+All five shell scripts passed syntax checks and ShellCheck. All 122 internal checksums matched. ClamAV detected no malware in the ZIP or its unpacked files. See [how to verify your download](INSTALLATION.md#verify-the-download) before installation.
 
-The previous firmware 1.3 release remains available in the [original GRIDZILLA repository](https://github.com/ZootedandRebooted/GRIDZILLA).
+[Official GRIDZILLA site](https://zootedandrebooted.github.io/GRIDZILLA/) · [R3 release notes](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest) · [Download the R3 ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)

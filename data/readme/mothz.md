@@ -1,4 +1,4 @@
-# Mothz 0.1.0
+# Mothz 0.2.0
 
 ![Mothz](docs/screenshots/mothz.png)
 
@@ -36,17 +36,18 @@ Tap MIX again for BENT. Xtal introduces drift, Rot cross-bleeds the stereo chann
 - Save the MPC project with the lanes in PLAY or STOP. The plugin state contains all four takes as stereo 16-bit PCM and the controls. Finish overdubbing before saving for a consistent pass. A restored REC or DUB request starts in safe playback to protect the saved audio. Choose PLAY before issuing a fresh REC or DUB command.
 - A factory program changes the controls and selects Live while retaining completed takes in the open instance. Return to PLAY to hear them. No audio files ship in the presets. The live history, playhead positions and reverb tails are temporary.
 - Maximum stored audio is 46,080,000 bytes at 48 kHz. Loading and saving temporarily require more memory. Use matching sample rates when reopening projects. At higher rates the fixed capacity shortens available time.
-- This is a stereo effect driven by audio, with original DSP inspired by the dual-looper workflow. There is no external sample editor, standalone slot browser, direct MIDI clock input or playable MIDI oscillator. The graphics inside the pads are decorative. The position markers and parameter values are live.
+- This is a stereo effect driven by audio, with original DSP. There is no external sample editor, standalone slot browser, direct MIDI clock input or playable MIDI oscillator. The position markers and parameter values on the pads are live.
 - MPC Sample Knob FX mapping uses Mix, A Position and A Grain, with A Mode, A Tune and A Spray on Shift. Use firmware 1.4.0+ with Dev Enhancements (Beta) and Custom Plug-In Support under MIDI Config. Install via microSD in SD Card Access mode. Only the six mapped controls are available there. Untested on Sample.
 
 ## Build and verification
 
 Place this folder under plugins/Mothz in the MPC Plugin SDK 1.2. With Pillow and the SDK's Zig toolchain, run `python tools/build_all.py`. Run `python tests/demo.py` with NumPy to render the original 16-second example through the native build. The first two seconds are dry, the next four are loop playback, then the pads, direction and pitch move.
 
-Both ARM targets passed SDK validation. The Windows test host passed 19 checks. The DSP suite passed 28 checks, and all eight factory programs passed the level, wet and preset reporting checks. Windows host timing averaged about 1% per block in the latest run. That is a PC measurement. Version 0.1.0 was tested on an MPC Key 61 (see tested.json). MPC CPU with several lanes in heavy grain settings, multi-finger XY tracking and long takes on 64-bit hardware are not otherwise verified. See docs/Verification.md for the offline checks recorded before the device test.
+Both ARM targets passed SDK validation. The Windows test host passed 19 checks. The DSP suite passed 28 checks, and all eight factory programs passed the level, wet and preset reporting checks. Windows host timing averaged about 1% per block in the latest run. That is a PC measurement. Version 0.2.0 was tested on an MPC Key 61 (MPC OS 3.11.0.12, see tested.json); 0.2.0 changes the skin only, the sound is unchanged from 0.1.0. MPC CPU with several lanes in heavy grain settings, multi-finger XY tracking and long takes on 64-bit hardware are not otherwise verified. See docs/Verification.md for the offline checks recorded for 0.1.0 before its device test.
 
 ## Changes
 
+- 0.2.0: skin only; sound, parameters, programs and Q-Links unchanged. 3D synth-chassis UI redesign (charcoal-slate panel, matte walnut cheeks, machined pewter-collar knobs with engraved pointers, recessed glass readouts, backlit transport keys, and uniform square capacitive-glass XY touch pads without the decorative center swirl).
 - 0.1.0: first public release.
 
 ## Contact

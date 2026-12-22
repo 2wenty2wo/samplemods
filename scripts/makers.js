@@ -57,13 +57,14 @@ export function buildMakers(entries, history, profiles = {}, entryDetails = {}) 
 				recorded.set(key, { ...release, key, repo: null, entryId: project.id });
 			}
 		}
-		const releases = [...recorded.values()].map((release) => {
+		const releases = [...recorded.values()].flatMap((release) => {
 			const candidates = projects.filter((entry) => release.repo
 				? entry.repo && canonicalRepo(entry.repo) === release.repo
 				: entry.id === release.entryId);
 			// A shared repository's more specific prefix wins; count each tag only once.
 			const project = candidates.filter((entry) => !entry.release_prefix || release.tag.startsWith(entry.release_prefix))
-				.sort((a, b) => (b.release_prefix?.length ?? 0) - (a.release_prefix?.length ?? 0))[0] ?? candidates[0];
+				.sort((a, b) => (b.release_prefix?.length ?? 0) - (a.release_prefix?.length ?? 0))[0];
+			if (!project) return [];
 			return {
 				...release, author: name, entryId: project.id, entryName: project.name, entryPath: entryPath(project),
 				section: project.section, status: project.status ?? null,

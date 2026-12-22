@@ -1,0 +1,17 @@
+name: MPC Drilla
+description: >-
+  Practise finger drumming with 31 lessons and see which pads you hit early or late.
+  Repeat tricky bars or follow a guided 30-minute session.
+repo: zwarag/mpc-drilla
+website: https://zwarag.com/drilla/
+author: Harrys Kavan
+based_on: [mpc-quest] # README: “An independent fork of MPC Quest”.
+runs_on: [device, browser]
+install: sd-card
+firmware: 1.4.0.8 # v0.7.0 release: “targeting firmware 1.4.0.8”.
+status: experimental # v0.7.0: “Built and tested in the simulator; this exact build has not yet been playtested on hardware.”
+tags: [training, rhythm, finger-drumming]
+audience: [musician]
+note: >-
+  For SampleBoot, extract the entire MPC Drilla folder from mpc-drilla.zip into autorun/mods/.
+  Don't replace the card’s root autorun.sh.

@@ -4,7 +4,11 @@ Add weight, warmth, and punch to drums, bass, synths, and full mixes. Fatstack b
 
 ![Fatstack MPC interface preview](mpc-skin/skin-preview.png)
 
-*MPC interface preview.*
+*MPC 1.2 interface preview composed from the shipped artwork.*
+
+**New in 1.2:** estimated decoded UI image memory drops from **54.30 MB to
+8.48 MB (84.4%)**, while keeping the full-resolution background and existing
+meter scale. [Release notes](RELEASE_NOTES.md).
 
 ## Shape your sound
 
@@ -14,12 +18,12 @@ Add weight, warmth, and punch to drums, bass, synths, and full mixes. Fatstack b
 
 On MPC, **Mix** blends the effect with your original signal, **Auto Gain** helps balance the level, and **Output** sets the final volume. **Oversampling** helps reduce unwanted high-frequency artifacts when you push the effect harder. It starts at 1×; 2×, 4×, and 8× are optional.
 
-Tested on MPC XL (Gen2), MPC OS 3.11.0.12. The 1.1.0 hardware check covers the UI, audio, controls, presets, popups, Q-Links and project save/reload. Gen1 hardware is unverified.
+Version 1.2.0 is user-verified on MPC XL (Gen2), MPC OS 3.11.0.12, including the updated UI. The earlier 1.1.0 check also covered audio, controls, presets, popups, Q-Links and project save/reload. Gen1 hardware remains unverified. [Release validation](measurements/releases/1.2.0/README.md).
 
 ## Get Fatstack
 
-- **MPC:** [Download the MPC plugin](https://github.com/cjnolet/fatstack-mpc/releases).
-- **macOS VST3:** [Download the universal Mac VST3](https://github.com/cjnolet/fatstack-mpc/releases/tag/fatstack-mpc-v1.1.0) or [build from source](desktop/README.md).
+- **MPC:** [Download the MPC plugin](https://github.com/freqheads/fatstack-mpc/releases).
+- **macOS VST3:** [Download the universal Mac VST3](https://github.com/freqheads/fatstack-mpc/releases/tag/fatstack-mpc-v1.2.0) or [build from source](desktop/README.md).
 
 ### Install on MPC
 
@@ -34,11 +38,78 @@ Requires **MPC OS 3.10.1 or later** with External Plugin Support.
 
 Add Fatstack to a track or bus. Start with modest Fatness and Color near zero, then raise Fatness for more body and add Color to taste. Adjust Output to match the level when comparing with bypass. On MPC, lower Mix to blend a stronger effect with the dry signal.
 
+## Signal chain
+
+The shared audio core processes the stereo signal in this order:
+
+```mermaid
+flowchart LR
+    I[Input] --> H[Two high-pass filters]
+    H --> E[Color EQ]
+    E --> G[Gain]
+    G --> C[Stereo-linked compression]
+    C --> M[Fatness makeup]
+    M --> L[Soft limiting]
+    L --> O[Output trim]
+```
+
+Fatness controls compression and makeup; Color shapes the EQ and limiter knee.
+The MPC wrapper adds optional oversampling around the core, Auto Gain on the wet
+signal, and an aligned dry/wet Mix. On MPC, Output trim follows Mix; the dry and
+wet paths share the declared 32-frame latency. The desktop wrapper exposes the
+four core controls.
+
+## Close to Sausage Fattener
+
+Fatstack is very close sonically to Sausage Fattener. In the final qualification,
+all 285 native and 81 Mac VST3 recordings matched sample for sample under the
+tested conditions. The panels overlap; this is not an exhaustive identity claim.
+
+![Summary of measured Fatstack and Sausage Fattener matching](docs/images/closeness-summary.png)
+
+[Comparison details and remaining limits](docs/RESEARCH.md).
+
 ## More information
 
 - [User guide](docs/USER_GUIDE.md)
 - [Build from source](docs/BUILD.md)
 - [Release notes](RELEASE_NOTES.md)
-- [Current original-binary matching results](measurements/binary100-refinement-2026-12-18/README.md)
+- [Developer guide](docs/DEVELOPMENT.md)
+- [Sound and validation](docs/RESEARCH.md)
+- [Research archive](measurements/README.md)
+- [All documentation](docs/README.md)
 
 [MIT license](LICENSE) · [Third-party notices](plugins/Fatstack/Content/THIRD_PARTY_NOTICES.txt)
+
+## DSP experiments
+
+Development measurements use [FreqHeads DSP Lab](https://github.com/freqheads/dsp-lab).
+See [experiment setup and usage](docs/DSP_LAB.md) for the pinned installation,
+existing commands, and contribution guidance. Released plugins install normally
+without DSP Lab.
+
+## Fatstack assistant skill
+
+The [Fatstack skill](skills/fatstack/SKILL.md) helps with controls, installation,
+builds, development and comparisons with Sausage Fattener. To install it for
+Codex, copy the versioned skill folder into your local skills directory:
+
+```sh
+mkdir -p ~/.codex/skills
+cp -R skills/fatstack ~/.codex/skills/
+```
+
+If a Fatstack skill is already installed, compare it before replacing it. Start
+a new Codex session to discover the skill, then ask, for example:
+
+> Use $fatstack to build and validate the MPC plugin.
+
+> Use $fatstack to help me compare Fatstack with Sausage Fattener.
+
+The skill requires **DSP Lab for all reusable infrastructure components**.
+Shared capture, signal, audio I/O, metrics, temporary-storage and experiment
+mechanisms belong in DSP Lab; Fatstack-specific DSP, recipes, mappings and
+acceptance policies stay here. [Tooling setup](docs/DSP_LAB.md) describes the
+pinned dependency. Ordinary plugin users do not need DSP Lab or Python.
+
+Developer reference: [shared runtime DSP integration](docs/RUNTIME_DSP.md).

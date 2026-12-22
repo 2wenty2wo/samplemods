@@ -1,0 +1,21 @@
+name: SilverVoice
+description: >-
+  A vocoder for vocal samples. Adjust Formant, MicGain and Output with the three knobs.
+  Hold Shift to select the bus, switch the sound source or adjust consonants.
+repo: chighja/silver-voice-mpc
+author: BIG1990
+tags: [knob-fx, effect, vocoder, vocal]
+runs_on: [device]
+install: sd-card
+# inMusic MPC Plugin Builder SDK, docs/knob-fx.md: “v1.4.0 or later”.
+firmware: 1.4.0+
+# SilverVoice 1.0.0: both control pages loaded in Virtual MPC Sample 1.4.0.8. No hardware test.
+status: experimental
+audience: [musician]
+note: >-
+  Hold Shift and turn the middle knob to Noise for a whisper effect. The default Synth setting expects
+  SilverVoice Keys, a separate instrument not confirmed to run on the MPC Sample.
+downloads:
+  - label: Download SilverVoice 1.0.0
+    url: https://raw.githubusercontent.com/chighja/silver-voice-mpc/2df17172fd9ca868b856fbdf5ece55dbcae1535f/releases/silvervoice-1.0.0-mpc.zip
+    pin_reason: The package selector does not cover the releases/ directory.

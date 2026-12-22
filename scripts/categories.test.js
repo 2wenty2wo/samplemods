@@ -470,6 +470,7 @@ assert.equal(priceFact("paid", "€9"), "Paid · €9");
 assert.equal(sourceFact("closed"), "Closed source");
 assert.equal(sourceFact("open"), "Open source");
 assert.equal(sourceFact("available"), "Source available");
+assert.equal(sourceFact("mixed"), "Mixed source");
 assert.equal(sourceFact(null), "Open source");
 
 assert.equal(initials("MPC Sample DOOM"), "DO");
