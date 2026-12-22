@@ -4497,5 +4497,33 @@
       "repo": "keremimo/greasycratez-panels",
       "note": "Cover artwork assembled by Sample Mods from keremimo’s v0.1.0 panel previews, based on GreasyCratez’s skins. Each tile is the original 320×218 artwork, not a full device capture. From left to right: Wubz, Backspinz, Loopsy; Overtimez, TouchEQ-8, Grazerz; OilSlickz, MoodRing, DownBad."
     }
+  ],
+  "infekt": [
+    {
+      "file": "screenshots/01-patch-library.webp",
+      "source": "https://github.com/aTanguay/MPCSample_InfeKtSynth/releases/tag/pre-release",
+      "repo": "aTanguay/MPCSample_InfeKtSynth",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with InfeKt 0.2.1 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-edit.webp",
+      "source": "https://github.com/aTanguay/MPCSample_InfeKtSynth/releases/tag/pre-release",
+      "repo": "aTanguay/MPCSample_InfeKtSynth",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with InfeKt 0.2.1 in Melodee 0.17.1."
+    }
+  ],
+  "amp-detonator": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/veltrea/amp-detonator/releases/tag/v0.9.1",
+      "repo": "veltrea/amp-detonator",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/veltrea/amp-detonator/releases/tag/v0.9.1",
+      "repo": "veltrea/amp-detonator",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
   ]
 }

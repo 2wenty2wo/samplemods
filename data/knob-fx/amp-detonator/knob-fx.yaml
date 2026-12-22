@@ -1,0 +1,13 @@
+name: AMP Detonator
+description: >-
+  Push guitar or bass into high-gain distortion and switch speaker cabinets without the
+  booster, delay or reverb available on larger MPCs. Runs as a Knob FX on the MPC Sample,
+  with Gain, Treble and Output on the knobs and Gate, Bass and Cab on Shift.
+repo: veltrea/amp-detonator
+author: veltrea
+tags: [knob-fx, effect, guitar, distortion]
+install: sd-card
+firmware: 1.4.0+ # README: "On the MPC Sample it runs as Knob FX (firmware 1.4.0 or later; MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support)."
+runs_on: [device]
+audience: [musician]
+status: experimental # v0.9.1 docs/manual/MANUAL.md: "It has been tested on the MPC One". No Sample test reported.
