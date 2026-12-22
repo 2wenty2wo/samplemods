@@ -1,8 +1,8 @@
 name: SamplOS
 description: >-
   A standalone sampler, sequencer, arranger, and mixer for the Akai MPC Sample.
-  Separate samples into four stems, set fractional BPM, and edit color-coded
-  Piano Roll notes.
+  Search and load MP3s, separate samples into four stems, mix all 128 pads,
+  and explode drum clips into collapsible folders.
 repo: AldanisVigo/SamplOS-Releases
 website: https://mpcpluginlab.com/samplos
 author: AldanisVigo
