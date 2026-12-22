@@ -35,7 +35,6 @@ manual.
 - Select, name, explode and delete tracks and sequences. Duplicate a track
 - Mute groups for tracks and submixes. Mute Type: Audio (stops at once) or
   Event (the notes ring out)
-- Move a track: hold **PAD BANK** and push **-** or **+**
 
 **Mixing and export**
 - Mixer with inserts on pads, tracks, 8 submixes and the master (**PAD FX**)

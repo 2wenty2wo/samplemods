@@ -536,7 +536,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:02:44Z",
         "html_url": "https://github.com/GreasyCratez/Backspinz/releases/tag/v0.1.4",
-        "body": "The circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Backspinz-0.1.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -610,7 +610,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:01:34Z",
         "html_url": "https://github.com/GreasyCratez/Bathhouse/releases/tag/v0.1.3",
-        "body": "The circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bathhouse-0.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -684,7 +684,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:25:10Z",
         "html_url": "https://github.com/GreasyCratez/BipolarFeedback/releases/tag/v0.2.1",
-        "body": "New 3D pedal skin on a wooden table, with a control deck for the Q-Link columns (0.2.0). BENT Skin is now an asymmetric waveshape with a DC blocker, so it works at normal levels (0.2.1). Sound with BENT off, parameters, Q-Links and MPC Sample knobs unchanged. Tested on MPC Key 61 (3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bipolar-Feedback-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNew 3D pedal skin on a wooden table, with a control deck for the Q-Link columns (0.2.0). BENT Skin is now an asymmetric waveshape with a DC blocker, so it works at normal levels (0.2.1). Sound with BENT off, parameters, Q-Links and MPC Sample knobs unchanged. Tested on MPC Key 61 (3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -758,7 +758,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:08:40Z",
         "html_url": "https://github.com/GreasyCratez/Bitbratz/releases/tag/v0.2.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. The six sequencer step knobs now sit on the HIDDEN page. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bitbratz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. The six sequencer step knobs now sit on the HIDDEN page. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -832,7 +832,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:27:22Z",
         "html_url": "https://github.com/GreasyCratez/Bugz/releases/tag/v0.2.0",
-        "body": "New 3D pedal skin with a control deck for the Q-Link columns. Fixes a crash in RING mode at high carrier settings. Sound, parameters and Q-Links otherwise unchanged. Tested on MPC Key 61 (3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bugz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNew 3D pedal skin with a control deck for the Q-Link columns. Fixes a crash in RING mode at high carrier settings. Sound, parameters and Q-Links otherwise unchanged. Tested on MPC Key 61 (3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -906,7 +906,7 @@
         "prerelease": false,
         "published_at": "2026-12-13T04:07:02Z",
         "html_url": "https://github.com/GreasyCratez/Choruz/releases/tag/v0.2.2",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Choruz-0.2.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nPicking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -971,7 +971,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:06:39Z",
         "html_url": "https://github.com/GreasyCratez/Clampz/releases/tag/v0.2.1",
-        "body": "Clampz 0.2.1: first public release. A visual compressor with six styles (Clean, Glue, Punch, Smooth, Tube, Smash), Bass Safe, lookahead, limiter, auto gain and a Hear Cut switch, plus 14 programs and MPC Sample Knob FX.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Clampz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nClampz 0.2.1: first public release. A visual compressor with six styles (Clean, Glue, Punch, Smooth, Tube, Smash), Bass Safe, lookahead, limiter, auto gain and a Hear Cut switch, plus 14 programs and MPC Sample Knob FX.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1027,7 +1027,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:08:32Z",
         "html_url": "https://github.com/GreasyCratez/Corruptz/releases/tag/v0.2.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Corruptz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -1101,7 +1101,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T16:21:54Z",
         "html_url": "https://github.com/GreasyCratez/Crumbz/releases/tag/v0.1.0",
-        "body": "Crumbz 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Crumbz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nCrumbz 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1157,7 +1157,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:02:18Z",
         "html_url": "https://github.com/GreasyCratez/Crushz/releases/tag/v0.1.2",
-        "body": "First public release. Tube and mech distortion, resonant low-pass, one-knob compressor with PHAT, 29 programs, Low Keep, stereo width and a BENT page. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1+; also runs on the MPC Sample as Knob FX.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Crushz-0.1.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release. Tube and mech distortion, resonant low-pass, one-knob compressor with PHAT, 29 programs, Low Keep, stereo width and a BENT page. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1+; also runs on the MPC Sample as Knob FX.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1213,7 +1213,7 @@
         "prerelease": false,
         "published_at": "2026-12-21T01:01:49Z",
         "html_url": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0",
-        "body": "Curvez 0.1.0: first public release. Time, drive, noise, filter, crush, volume, pan and width, each moved by its own curve, in any order. 41 programs and a circuit-bent BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Curvez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nCurvez 0.1.0: first public release. Time, drive, noise, filter, crush, volume, pan and width, each moved by its own curve, in any order. 41 programs and a circuit-bent BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1269,7 +1269,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:34:55Z",
         "html_url": "https://github.com/GreasyCratez/DeadStarz/releases/tag/v0.2.0",
-        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Dead-Starz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nnew 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1343,7 +1343,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:05:31Z",
         "html_url": "https://github.com/GreasyCratez/DownBad/releases/tag/v0.2.2",
-        "body": "The effect is never louder than the input: the two MIX legs are now equal power and a wet-level governor holds the effect at or below the level you played (not applied while BENT HOWL is up). The BENT page carries the Greasy.wtf mark. Saved projects get a little quieter at noon MIX and on the loudest wet settings. Tested on MPC Key 61 (firmware 3.10.1.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `DownBad-0.2.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe effect is never louder than the input: the two MIX legs are now equal power and a wet-level governor holds the effect at or below the level you played (not applied while BENT HOWL is up). The BENT page carries the Greasy.wtf mark. Saved projects get a little quieter at noon MIX and on the loudest wet settings. Tested on MPC Key 61 (firmware 3.10.1.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1417,7 +1417,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:09:30Z",
         "html_url": "https://github.com/GreasyCratez/Driftz/releases/tag/v0.1.0",
-        "body": "Driftz 0.1.0: first public release. Twelve engines (Duo and Quad delay lines, three halls, three granular modes) on a shared 44.7 second tape, with Blur, Drift, Drive, suppress-or-compress, high and low cut, Reverse, Erase and Record, six programs and MPC Sample Knob FX. The Linux sanitizer check does not pass yet and is not claimed.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Driftz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nDriftz 0.1.0: first public release. Twelve engines (Duo and Quad delay lines, three halls, three granular modes) on a shared 44.7 second tape, with Blur, Drift, Drive, suppress-or-compress, high and low cut, Reverse, Erase and Record, six programs and MPC Sample Knob FX. The Linux sanitizer check does not pass yet and is not claimed.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1454,8 +1454,8 @@
     "database_id": 1484993054,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-21T18:55:35Z",
-    "last_commit_at": "2026-12-21T18:52:51Z",
+    "pushed_at": "2026-12-22T16:52:11Z",
+    "last_commit_at": "2026-12-22T16:50:17Z",
     "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
@@ -1473,7 +1473,7 @@
         "prerelease": false,
         "published_at": "2026-12-21T18:55:38Z",
         "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-sc-send-v0.1.5",
-        "body": "The plugin's Q-Link file listed 4 of the 16 knobs, and the MPC ignores such a file; it now lists all 16. Sound and parameters unchanged. This build has not been tried on an MPC yet.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `DualBank-SC-Send-0.1.5-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe plugin's Q-Link file listed 4 of the 16 knobs, and the MPC ignores such a file; it now lists all 16. Sound and parameters unchanged. This build has not been tried on an MPC yet.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -1500,7 +1500,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:38:12Z",
         "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.4",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `DualBank-2-0.3.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -1566,7 +1566,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:08:05Z",
         "html_url": "https://github.com/GreasyCratez/Echoz/releases/tag/v0.1.0",
-        "body": "Echoz 0.1.0: first public release. A six-band spread echo with E.Level, Tone, Feedback and S-Time, hold to freeze, Pedal, Lush and Laser voices, an echo-field display, 20 programs, a BENT page and MPC Sample Knob FX.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Echoz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nEchoz 0.1.0: first public release. A six-band spread echo with E.Level, Tone, Feedback and S-Time, hold to freeze, Pedal, Lush and Laser voices, an echo-field display, 20 programs, a BENT page and MPC Sample Knob FX.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -1622,7 +1622,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:01:40Z",
         "html_url": "https://github.com/GreasyCratez/FoundAndLost/releases/tag/v0.1.4",
-        "body": "The circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Found-Lost-0.1.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -1696,7 +1696,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:08:49Z",
         "html_url": "https://github.com/GreasyCratez/Foxhole/releases/tag/v0.2.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. The knob values now read on the control deck. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Foxhole-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. The knob values now read on the control deck. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -1761,7 +1761,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:08:56Z",
         "html_url": "https://github.com/GreasyCratez/Gatez/releases/tag/v0.2.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Gatez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -1826,7 +1826,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:01:46Z",
         "html_url": "https://github.com/GreasyCratez/GenLoss/releases/tag/v0.3.2",
-        "body": "The circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `GenLoss-0.3.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -1900,7 +1900,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:09:05Z",
         "html_url": "https://github.com/GreasyCratez/Ghostz/releases/tag/v0.3.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Ghostz-0.3.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -1974,7 +1974,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:02:48Z",
         "html_url": "https://github.com/GreasyCratez/Goldz/releases/tag/v0.1.3",
-        "body": "The circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Goldz-0.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe circuit-bent BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -2048,7 +2048,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:04:13Z",
         "html_url": "https://github.com/GreasyCratez/Grazerz/releases/tag/v0.2.0",
-        "body": "Grazerz 0.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Grazerz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nGrazerz 0.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -2104,7 +2104,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:29:13Z",
         "html_url": "https://github.com/GreasyCratez/Growlz/releases/tag/v0.2.1",
-        "body": "Width now makes real stereo from a mono source (opposite-polarity side from the 6.5 ms delayed mid; mono sum and level kept).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Growlz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nWidth now makes real stereo from a mono source (opposite-polarity side from the 6.5 ms delayed mid; mono sum and level kept).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2169,7 +2169,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:06:07Z",
         "html_url": "https://github.com/GreasyCratez/Grudgez/releases/tag/v0.2.0",
-        "body": "New 3D pedal skin with the Greasy.wtf mark. Skin only; sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Grudgez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNew 3D pedal skin with the Greasy.wtf mark. Skin only; sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -2243,7 +2243,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:29:41Z",
         "html_url": "https://github.com/GreasyCratez/HarmonicFet/releases/tag/v1.2.2",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `HarmonicFet-1.2.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2317,7 +2317,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:29:17Z",
         "html_url": "https://github.com/GreasyCratez/Hauntz/releases/tag/v0.2.1",
-        "body": "BENT Slip fixed: sample-and-hold random pole offset (2-8 Hz, glided) so the pole count audibly wanders.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Hauntz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nBENT Slip fixed: sample-and-hold random pole offset (2-8 Hz, glided) so the pole count audibly wanders.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2382,7 +2382,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:28Z",
         "html_url": "https://github.com/GreasyCratez/HiddenMessagez/releases/tag/v0.4.0",
-        "body": "the PEDAL page is a 3D pedal with a control deck (see Skin), with the Greasy.wtf mark. Skin only: sound, parameters, programs, Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Hidden-Messagez-0.4.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe PEDAL page is a 3D pedal with a control deck (see Skin), with the Greasy.wtf mark. Skin only: sound, parameters, programs, Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2456,7 +2456,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:38Z",
         "html_url": "https://github.com/GreasyCratez/Howlz/releases/tag/v0.2.0",
-        "body": "First public release. 3D pedal skin; Hang, Drive, Tone, Sway, Width and a BENT page.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Howlz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release. 3D pedal skin; Hang, Drive, Tone, Sway, Width and a BENT page.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -2512,7 +2512,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:09:15Z",
         "html_url": "https://github.com/GreasyCratez/Hybridz/releases/tag/v0.2.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Hybridz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -2586,7 +2586,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T17:48:09Z",
         "html_url": "https://github.com/GreasyCratez/Isotopez/releases/tag/v0.1.0",
-        "body": "Isotopez 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Isotopez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nIsotopez 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -2642,7 +2642,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:29:19Z",
         "html_url": "https://github.com/GreasyCratez/Junkz/releases/tag/v0.2.0",
-        "body": "Junkz 0.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Junkz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nJunkz 0.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -2698,7 +2698,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:04:20Z",
         "html_url": "https://github.com/GreasyCratez/Knockz/releases/tag/v0.1.3",
-        "body": "The Greasy.wtf mark replaces the crate icon on the panel. Skin only; sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Knockz-0.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe Greasy.wtf mark replaces the crate icon on the panel. Skin only; sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2772,7 +2772,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:30:20Z",
         "html_url": "https://github.com/GreasyCratez/Linez/releases/tag/v1.1.3",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Linez-1.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2846,7 +2846,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:03:33Z",
         "html_url": "https://github.com/GreasyCratez/Loopsy/releases/tag/v0.1.2",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Loopsy-0.1.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -2920,7 +2920,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:33:09Z",
         "html_url": "https://github.com/GreasyCratez/LostHabits/releases/tag/v0.2.4",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Lost-Habits-0.2.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -2994,7 +2994,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:09:24Z",
         "html_url": "https://github.com/GreasyCratez/Minicosm/releases/tag/v1.3.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. On PEDAL the effect names are no longer separate tap targets (drag or double tap; tap them on EFFECT). Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Minicosm-1.3.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. On PEDAL the effect names are no longer separate tap targets (drag or double tap; tap them on EFFECT). Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -3059,7 +3059,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:03:39Z",
         "html_url": "https://github.com/GreasyCratez/MoodRing/releases/tag/v0.3.2",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `MoodRing-0.3.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -3133,7 +3133,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:24:38Z",
         "html_url": "https://github.com/GreasyCratez/Moonwalkz/releases/tag/v0.3.1",
-        "body": "a new 3D pedal skin (PEDAL, ALT and GLOBAL tabs) and transparent bypass: with Engage off the dry signal no longer goes through Level.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Moonwalkz-0.3.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\na new 3D pedal skin (PEDAL, ALT and GLOBAL tabs) and transparent bypass: with Engage off the dry signal no longer goes through Level.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3207,7 +3207,7 @@
         "prerelease": false,
         "published_at": "2026-12-21T18:55:41Z",
         "html_url": "https://github.com/GreasyCratez/Mothz/releases/tag/v0.2.0",
-        "body": "New 3D look: a charcoal panel with walnut cheeks, machined knobs and four square glass XY pads. Sound, parameters and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Mothz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNew 3D look: a charcoal panel with walnut cheeks, machined knobs and four square glass XY pads. Sound, parameters and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -3272,7 +3272,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T02:45:55Z",
         "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.3",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Tested on an MPC Key 61 (2026-12-14).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Murmur-FX-0.3.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nPicking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. Built and checked on a computer (host simulator and SDK validator). Tested on an MPC Key 61 (2026-12-14).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3346,7 +3346,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:03:45Z",
         "html_url": "https://github.com/GreasyCratez/Netherworld/releases/tag/v0.1.5",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Netherworld-0.1.5-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -3420,7 +3420,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:40Z",
         "html_url": "https://github.com/GreasyCratez/NightTerrorz/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D pedal (midnight-indigo enamel box, seven tall knobs, a 3-way Pattern toggle, the dream-eater picture window, a lamp and the Engage footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Night-Terrorz-0.4.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe PEDAL page is redrawn as a 3D pedal (midnight-indigo enamel box, seven tall knobs, a 3-way Pattern toggle, the dream-eater picture window, a lamp and the Engage footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3494,7 +3494,7 @@
         "prerelease": false,
         "published_at": "2026-12-21T18:55:43Z",
         "html_url": "https://github.com/GreasyCratez/NineLivez/releases/tag/v0.2.0",
-        "body": "New 3D pedal on a wood desk with a black control deck. Sound, parameters, programs and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Nine-Livez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNew 3D pedal on a wood desk with a black control deck. Sound, parameters, programs and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -3533,7 +3533,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:05:16Z",
         "html_url": "https://github.com/GreasyCratez/Numbat/releases/tag/v0.2.3",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Numbat-0.2.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -3607,7 +3607,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:50Z",
         "html_url": "https://github.com/GreasyCratez/OilSlickz/releases/tag/v0.2.0",
-        "body": "First public release (renamed from OilSlickz). New 3D pedal skin.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Colorful-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release (renamed from OilSlickz). New 3D pedal skin.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -3663,7 +3663,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:05:39Z",
         "html_url": "https://github.com/GreasyCratez/OldHabits/releases/tag/v0.2.4",
-        "body": "Test build for the crash still reported on 64-bit MPCs (GitHub issue #2): on MPC hardware the plugin no longer declares or sends MIDI, and its background thread starts later and stops earlier. This is not confirmed as the cause and issue #2 stays open; please report whether 0.2.4 still crashes on a Live III, XL, One G2 or Key 37 G2. Sound, parameters and projects are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Old-Habits-0.2.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nTest build for the crash still reported on 64-bit MPCs (GitHub issue #2): on MPC hardware the plugin no longer declares or sends MIDI, and its background thread starts later and stops earlier. This is not confirmed as the cause and issue #2 stays open; please report whether 0.2.4 still crashes on a Live III, XL, One G2 or Key 37 G2. Sound, parameters and projects are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -3737,7 +3737,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:05:23Z",
         "html_url": "https://github.com/GreasyCratez/Overtimez/releases/tag/v0.1.4",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Overtimez-0.1.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -3811,7 +3811,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:12:00Z",
         "html_url": "https://github.com/GreasyCratez/Phatz/releases/tag/v0.1.1",
-        "body": "First public release of Phatz 0.1.1. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Phatz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release of Phatz 0.1.1. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -3867,7 +3867,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T20:37:46Z",
         "html_url": "https://github.com/GreasyCratez/Prismz/releases/tag/v0.1.1",
-        "body": "Prismz 0.1.1: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Prismz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nPrismz 0.1.1: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -3923,7 +3923,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:24:48Z",
         "html_url": "https://github.com/GreasyCratez/Puddlez/releases/tag/v0.2.0",
-        "body": "a new 3D pedal face on the PEDAL page and a control deck for the Q-Links. Skin only: sound, parameters and presets unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Puddlez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\na new 3D pedal face on the PEDAL page and a control deck for the Q-Links. Skin only: sound, parameters and presets unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -3978,8 +3978,8 @@
     "database_id": 1484952300,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-18T17:39:48Z",
-    "last_commit_at": "2026-12-18T17:39:16Z",
+    "pushed_at": "2026-12-22T16:52:11Z",
+    "last_commit_at": "2026-12-22T16:50:17Z",
     "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
@@ -3997,7 +3997,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:31:04Z",
         "html_url": "https://github.com/GreasyCratez/QuadBank/releases/tag/v0.1.4",
-        "body": "the Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `QuadBank-0.1.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4071,7 +4071,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:17:34Z",
         "html_url": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.3",
-        "body": "Skin only: the Greasy.wtf mark on the BENT board. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Quad-Dreamz-0.2.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSkin only: the Greasy.wtf mark on the BENT board. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4145,7 +4145,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:08:25Z",
         "html_url": "https://github.com/GreasyCratez/RainDropletz/releases/tag/v0.2.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `RainDropletz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -4219,7 +4219,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:25:06Z",
         "html_url": "https://github.com/GreasyCratez/Relapse/releases/tag/v0.1.4",
-        "body": "BENT Whine is now clearly audible at full (added to the wet output after the compander and tone filter). Off and Bend Off paths unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Relapse-0.1.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nBENT Whine is now clearly audible at full (added to the wet output after the compander and tone filter). Off and Bend Off paths unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4293,7 +4293,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T15:55:40Z",
         "html_url": "https://github.com/GreasyCratez/Rexz/releases/tag/v0.1.1",
-        "body": "First release. Tested on the MPC Key 61 (MPC OS 3.11.0.12).\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Rexz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst release. Tested on the MPC Key 61 (MPC OS 3.11.0.12).\n",
         "truncated": false
       }
     ],
@@ -4349,7 +4349,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:05:50Z",
         "html_url": "https://github.com/GreasyCratez/Riftz/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D pedal (cream enamel box, tall knobs, a 2-way TUBE toggle, two lamps and footswitches) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Riftz-0.4.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe PEDAL page is redrawn as a 3D pedal (cream enamel box, tall knobs, a 2-way TUBE toggle, two lamps and footswitches) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4423,7 +4423,7 @@
         "prerelease": false,
         "published_at": "2026-12-21T18:55:01Z",
         "html_url": "https://github.com/GreasyCratez/Rockz/releases/tag/v0.2.2",
-        "body": "Internal clean-up only (a compiler warning fixed in the source). Sound, parameters, look and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Rockz-0.2.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nInternal clean-up only (a compiler warning fixed in the source). Sound, parameters, look and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -4497,7 +4497,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:01:23Z",
         "html_url": "https://github.com/GreasyCratez/RodentDrive/releases/tag/v1.2.0",
-        "body": "New 3D skin: the PEDAL page is a rendered black stompbox (three knurled knobs, a red LED that lights while engaged, a tappable chrome footswitch) beside a control deck holding the Q-Link columns. New heavy logo and label font. Sound, parameters and Q-Links unchanged. Tested on the MPC Key 61 (MPC OS 3.10.1.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Rodent-Drive-1.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNew 3D skin: the PEDAL page is a rendered black stompbox (three knurled knobs, a red LED that lights while engaged, a tappable chrome footswitch) beside a control deck holding the Q-Link columns. New heavy logo and label font. Sound, parameters and Q-Links unchanged. Tested on the MPC Key 61 (MPC OS 3.10.1.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4552,8 +4552,8 @@
     "database_id": 1491892032,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-17T14:23:25Z",
-    "last_commit_at": "2026-12-17T14:23:01Z",
+    "pushed_at": "2026-12-22T16:52:12Z",
+    "last_commit_at": "2026-12-22T16:50:18Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4571,7 +4571,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:23:28Z",
         "html_url": "https://github.com/GreasyCratez/Scrubz/releases/tag/v0.1.4",
-        "body": "Default LEVEL is now 94 (-1 dB) so the default tone sits inside the level window; the Greasy.wtf mark replaces the crate icon on the BENT board. Tested on an MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Scrubz-0.1.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nDefault LEVEL is now 94 (-1 dB) so the default tone sits inside the level window; the Greasy.wtf mark replaces the crate icon on the BENT board. Tested on an MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4645,7 +4645,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:09:51Z",
         "html_url": "https://github.com/GreasyCratez/Shadowz/releases/tag/v0.2.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. The Q-Link columns moved from the pedal face to the deck; the mapping is the same. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Shadowz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. The Q-Link columns moved from the pedal face to the deck; the mapping is the same. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -4719,7 +4719,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:09:41Z",
         "html_url": "https://github.com/GreasyCratez/Sinewz/releases/tag/v0.3.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Sinewz-0.3.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -4784,7 +4784,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T14:31:46Z",
         "html_url": "https://github.com/GreasyCratez/Sitarz/releases/tag/v0.2.0",
-        "body": "First public release. Tested on the MPC Key 61 (MPC OS 3.11.0.12). An electric-sitar effect with sympathetic strings tuned to a key and scale, drone footswitch, decay, 24 programs and a BENT page. Please report what you hear.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Sitarz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release. Tested on the MPC Key 61 (MPC OS 3.11.0.12). An electric-sitar effect with sympathetic strings tuned to a key and scale, drone footswitch, decay, 24 programs and a BENT page. Please report what you hear.\n",
         "truncated": false
       }
     ],
@@ -4840,7 +4840,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:06:01Z",
         "html_url": "https://github.com/GreasyCratez/Skullcrushz/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D pedal (blood-red enamel box, six tall knobs, a 3-way Weapon toggle, the skull and hammer picture window, a lamp and the Engage footswitch) with a control deck beside it. The plugin.json description no longer carries a maker credit. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Skullcrushz-0.4.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe PEDAL page is redrawn as a 3D pedal (blood-red enamel box, six tall knobs, a 3-way Weapon toggle, the skull and hammer picture window, a lamp and the Engage footswitch) with a control deck beside it. The plugin.json description no longer carries a maker credit. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4914,7 +4914,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:23:38Z",
         "html_url": "https://github.com/GreasyCratez/Slicez/releases/tag/v0.2.0",
-        "body": "New 3D pedal skin: rendered enclosure, real knobs with engraved pointers, raised pad with the Greasy.wtf mark. No parameter, Q-Link or sound change. Tested on an MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Slicez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNew 3D pedal skin: rendered enclosure, real knobs with engraved pointers, raised pad with the Greasy.wtf mark. No parameter, Q-Link or sound change. Tested on an MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -4988,7 +4988,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T20:39:03Z",
         "html_url": "https://github.com/GreasyCratez/Spacez/releases/tag/v0.2.1",
-        "body": "Spacez 0.2.1: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Spacez-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSpacez 0.2.1: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -5044,7 +5044,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:09:33Z",
         "html_url": "https://github.com/GreasyCratez/Springz/releases/tag/v1.5.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Springz-1.5.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -5118,7 +5118,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:35:21Z",
         "html_url": "https://github.com/GreasyCratez/Squashz/releases/tag/v0.2.0",
-        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Squashz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nnew 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5192,7 +5192,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T15:36:01Z",
         "html_url": "https://github.com/GreasyCratez/Squealz/releases/tag/v0.2.0",
-        "body": "Skin only: the PEDAL page is now a Blender-rendered 3D pedal on an oak table, with a control deck holding the four Q-Link columns and a card of five settings. Sound, parameters and the BENT page are unchanged. Built and tested offline; not yet run on an MPC.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Squealz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSkin only: the PEDAL page is now a Blender-rendered 3D pedal on an oak table, with a control deck holding the four Q-Link columns and a card of five settings. Sound, parameters and the BENT page are unchanged. Built and tested offline; not yet run on an MPC.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5266,7 +5266,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T15:59:54Z",
         "html_url": "https://github.com/GreasyCratez/Stadiumz/releases/tag/v0.1.0",
-        "body": "First release. Tested on the MPC Key 61 (MPC OS 3.11.0.12).\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Stadiumz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst release. Tested on the MPC Key 61 (MPC OS 3.11.0.12).\n",
         "truncated": false
       }
     ],
@@ -5322,7 +5322,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:11:33Z",
         "html_url": "https://github.com/GreasyCratez/Stutterz/releases/tag/v0.1.4",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Stutterz-0.1.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -5396,7 +5396,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T03:00:56Z",
         "html_url": "https://github.com/GreasyCratez/Swayz/releases/tag/v1.2.0",
-        "body": "Swayz 1.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Swayz-1.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSwayz 1.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -5452,7 +5452,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T17:04:08Z",
         "html_url": "https://github.com/GreasyCratez/Swellz/releases/tag/v0.1.2",
-        "body": "First public release of Swellz 0.1.2. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Also runs on the MPC Sample as Knob FX. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Swellz-0.1.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release of Swellz 0.1.2. Tested on MPC Key 61 (firmware 3.10.1.12). Requires MPC OS 3.10.1 or later with External Plugin Support enabled. Install: unzip the zip for your MPC (armv7 = 32-bit, aarch64 = 64-bit) and copy the plugin folder into VST2 Plugins on the drive. Also runs on the MPC Sample as Knob FX. Details in the README.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -5508,7 +5508,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:06:14Z",
         "html_url": "https://github.com/GreasyCratez/Swoopz/releases/tag/v0.2.0",
-        "body": "First public release. New 3D pedal skin. Expression pedal support is not implemented yet.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Swoopz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release. New 3D pedal skin. Expression pedal support is not implemented yet.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -5564,7 +5564,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T15:36:19Z",
         "html_url": "https://github.com/GreasyCratez/Tallyz/releases/tag/v0.2.0",
-        "body": "A new 3D skin: the pedal rendered as a real object on an oak tabletop, with real knobs, toggles, lamps and footswitches, the deck and the notebook lying beside it. Skin only: sound, parameters and Q-Links unchanged. Not yet tested on a device at this version.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tallyz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D skin: the pedal rendered as a real object on an oak tabletop, with real knobs, toggles, lamps and footswitches, the deck and the notebook lying beside it. Skin only: sound, parameters and Q-Links unchanged. Not yet tested on a device at this version.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5638,7 +5638,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:06:12Z",
         "html_url": "https://github.com/GreasyCratez/Tapewormz/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D pedal (mustard enamel box, tall knobs, the worm in its cassette, lamp and footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tapewormz-0.4.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe PEDAL page is redrawn as a 3D pedal (mustard enamel box, tall knobs, the worm in its cassette, lamp and footswitch) with a control deck beside it. Skin only: the sound, the parameters, the Q-Links and the BENT page are unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5712,7 +5712,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:11:42Z",
         "html_url": "https://github.com/GreasyCratez/TheLostHertz/releases/tag/v1.1.3",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `The-Lost-Hertz-1.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -5786,7 +5786,7 @@
         "prerelease": false,
         "published_at": "2026-12-18T17:46:53Z",
         "html_url": "https://github.com/GreasyCratez/Tidez/releases/tag/v0.1.0",
-        "body": "Tidez 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tidez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nTidez 0.1.0: first public release. See the README for what it does and how to install it.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -5842,7 +5842,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:06:23Z",
         "html_url": "https://github.com/GreasyCratez/TireFirez/releases/tag/v0.4.0",
-        "body": "the PEDAL page is redrawn as a 3D stompbox with a control deck (skin only; sound, parameters and Q-Links unchanged).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tire-Firez-0.4.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe PEDAL page is redrawn as a 3D stompbox with a control deck (skin only; sound, parameters and Q-Links unchanged).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -5916,7 +5916,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T18:45:02Z",
         "html_url": "https://github.com/GreasyCratez/TouchEQ-8/releases/tag/v0.2.2",
-        "body": "New installer only. It now picks the drive that already holds your plugins, instead of an empty `VST2 Plugins` folder on another drive.\n\nThe plugin itself is the same as 0.2.1: the sound code and the screens are the same files, and your projects and settings are not affected.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `TouchEQ-8-0.2.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNew installer only. It now picks the drive that already holds your plugins, instead of an empty `VST2 Plugins` folder on another drive.\n\nThe plugin itself is the same as 0.2.1: the sound code and the screens are the same files, and your projects and settings are not affected.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -5990,7 +5990,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:21:47Z",
         "html_url": "https://github.com/GreasyCratez/Tralalaz/releases/tag/v0.2.0",
-        "body": "Skin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark. Sound, parameters and Q-Links are unchanged from 0.1.3. Tested on MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tralalaz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSkin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark. Sound, parameters and Q-Links are unchanged from 0.1.3. Tested on MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -6064,7 +6064,7 @@
         "prerelease": false,
         "published_at": "2026-12-17T14:24:26Z",
         "html_url": "https://github.com/GreasyCratez/Triadz/releases/tag/v0.2.0",
-        "body": "Skin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark; ALT shows the same pedal in graphite. Sound, parameters, presets and Q-Links are unchanged. Tested on MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Triadz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSkin only: a new 3D pedal skin on a wooden table with the Greasy.wtf mark; ALT shows the same pedal in graphite. Sound, parameters, presets and Q-Links are unchanged. Tested on MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -6138,7 +6138,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:34:16Z",
         "html_url": "https://github.com/GreasyCratez/Twinz/releases/tag/v0.1.3",
-        "body": "stops the bent squeal loop running away to NaN (stress-tested); the Greasy.wtf mark replaces the old logo.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Twinz-0.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nstops the bent squeal loop running away to NaN (stress-tested); the Greasy.wtf mark replaces the old logo.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -6212,7 +6212,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:11:50Z",
         "html_url": "https://github.com/GreasyCratez/Vinylz/releases/tag/v0.1.3",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Vinylz-0.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -6286,7 +6286,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:11:58Z",
         "html_url": "https://github.com/GreasyCratez/Vulturez/releases/tag/v0.1.3",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Vulturez-0.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -6360,7 +6360,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:36:13Z",
         "html_url": "https://github.com/GreasyCratez/Warpz/releases/tag/v0.2.0",
-        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Warpz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nnew 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -6434,7 +6434,7 @@
         "prerelease": false,
         "published_at": "2026-12-14T20:36:56Z",
         "html_url": "https://github.com/GreasyCratez/Weepz/releases/tag/v0.4.0",
-        "body": "new 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Weepz-0.4.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nnew 3D pedal skin with the Greasy.wtf mark; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       },
       {
@@ -6508,7 +6508,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:09:58Z",
         "html_url": "https://github.com/GreasyCratez/Widez/releases/tag/v0.2.0",
-        "body": "A new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Widez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -6582,7 +6582,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:12:06Z",
         "html_url": "https://github.com/GreasyCratez/Wobblez/releases/tag/v0.1.3",
-        "body": "The BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Wobblez-0.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
       },
       {
@@ -6656,7 +6656,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:54:39Z",
         "html_url": "https://github.com/GreasyCratez/Wubz/releases/tag/v0.1.0",
-        "body": "Wubz 0.1.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Wubz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nWubz 0.1.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -6693,8 +6693,8 @@
     "database_id": 1497173496,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-19T19:19:26Z",
-    "last_commit_at": "2026-12-19T19:19:26Z",
+    "pushed_at": "2026-12-22T16:52:11Z",
+    "last_commit_at": "2026-12-22T16:50:18Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -6712,7 +6712,7 @@
         "prerelease": false,
         "published_at": "2026-12-15T02:42:08Z",
         "html_url": "https://github.com/GreasyCratez/Yakz/releases/tag/v0.3.0",
-        "body": "Yakz 0.3.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Yakz-0.3.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nYakz 0.3.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
       }
     ],
@@ -8099,6 +8099,33 @@
         "published_at": "2026-11-27T06:56:53Z",
         "html_url": "https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/tag/v1.4.0",
         "body": "## [Download GRIDZILLA 1.4 R3 (ZIP)](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)\n\n**MPC Sample firmware 1.4.0.8 (`d87ac8c12e9`)** · 770 MiB · [Installation and recovery](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)\n\n**Latest R3 update** · [Select All in Row](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#select-all-in-row) keeps the last note outlined as you scroll. This download also addresses two Daybreak findings affecting plug-ins and preset folders. [Read the upgrade notes](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#security-and-row-selection-update).\n\n**Setup changed in R3.** Installation and removal require a trusted Mac or Linux computer and an existing SSH connection to the MPC with a verified host key and administrator access. Leave your current installation in place if you don’t have that connection.\n\n1. [Verify the ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#verify-the-download). Extract it on your computer. Save your work and use a spare card with at least 1 GiB free.\n2. [Prepare the SD card](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#install) with the computer installer. Start the MPC without the card, then check and activate it from the computer.\n3. After the installer confirms activation, power off and insert the prepared card. Later starts are [hands-free](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hands-free-startup). **Decline any SD Autorun prompt.**\n\n[Already on R3?](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#upgrading-to-r3) The filename is unchanged. Download this update and follow **both setup steps**. The installer reuses matching banks. Keep the installer on the computer for [removal](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#disable-or-remove-automatic-startup).\n\n## What changed in R3\n\n- **[Select All in Row](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#select-all-in-row)** · With playback and recording stopped, choose **Select All in Row → Apply** in Pad Bank Tools. Grid closes the menu and outlines every hit on the pad across bars. Reopen Tools for Velocity, Nudge, Length, Transpose MIDI or Tune Pad. Press **Back** to keep the selection without editing.\n- **[Plug-ins and presets](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#security-and-row-selection-update)** · GRIDZILLA uses verified copies of recognized older effects and refuses unknown SD plug-ins. Use regular folders for Henry Skillz presets. Symbolic links are blocked.\n- **[Mixer](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#read-the-mixer-levels)** · The physical fader changes the selected pad’s level and keeps Mixer open. Each strip shows its audio peak in dBFS for about 0.6 seconds. The number beside the fader shows the level setting.\n- **[Grid scrolling](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#scroll-through-grid)** · Turn the wheel quickly in either direction while stopped. The red cursor moves through visible steps and note outlines follow the selection when you change pads. Fast turns can combine wheel movements.\n- **[Master inserts](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#master-channel)** · New projects start empty. Reopening a project clears a recognized automatic three-effect chain. Edited chains stay in place. An exact manual copy of the default can also match.\n- **[Note Repeat in Grid](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#set-the-note-repeat-rate)** · Hold NOTE REPEAT and press B2 for **1/16** without changing views. B1 selects 1/8 and B3 selects 1/32.\n- **[Startup](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hands-free-startup)** · The MPC checks the installed runtime before launch. GRIDZILLA artwork appears after the MPC logo. The prepared card holds sound banks and user files.\n\n**[Test results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#hardware-test-results)** · On an MPC Sample, Grid kept all 68 B01 notes selected across eight bars. All five notes in bar 1 showed white outlines, including the last hit. No notes changed. Earlier tests confirmed Mixer stayed open during fader moves, one hit read −12.0 dBFS and Grid displayed all 107 accepted cursor steps.\n\nThe updated package passed 40 setup checks and 69 startup simulations. Daybreak scanned the previous ZIP. The two fixes passed local tests. A repeat Daybreak scan and a full hardware test of this combined build are pending.\n\n### SHA-256 for GRIDZILLA-1.4.zip\n\n`42af40f2e508320734d63613e6d3b0c7b0ff9ca024b2d6c6199ab134815c834d`\n\n### Workstation features\n\n- **Up to 128 pad tracks**  \n  Arrange up to 128 pad lanes across banks A–H. Each lane represents one pad.\n- **Advanced step editing and piano roll**  \n  Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.\n- **Full-song Arranger and live looping**  \n  Build a song from sequences, edit the timeline and loop a section live while you work.\n- **Plugin instruments and one-pad chords**  \n  Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.\n- **Live mixing and per-pad inserts**  \n  Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.\n- **FX and Flex Beat automation**  \n  Record FX moves live or place individual Flex Beat on/off points where you want them in the song.\n- **Live articulation preview**  \n  Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.\n\n[Installation and removal guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md) · [GRIDZILLA gallery and HS plugin screenshots](https://github.com/ZootedandRebooted/GRIDZILLA-1.4#gridzilla-gallery)\n\n[R3 Mixer, Arranger and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) · [Official GRIDZILLA website](https://zootedandrebooted.github.io/GRIDZILLA/) · [Upgrading to R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/INSTALLATION.md#upgrading-to-r3)\n\nThe application is distributed in compiled form with required installation and runtime scripts, documentation and licenses. **No application source code is included.** GitHub’s automatic source archives contain only documentation, license notices and images.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "aTanguay/MPCSample_InfeKtSynth": {
+    "full_name": "aTanguay/MPCSample_InfeKtSynth",
+    "database_id": 1506604157,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-22T05:24:15Z",
+    "last_commit_at": "2026-12-22T05:24:12Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "AGPL-3.0",
+    "description": "The great InfeKt synth, ported for the MPC Sample Melodee",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [
+      {
+        "tag": "pre-release",
+        "name": "Working pass",
+        "prerelease": true,
+        "published_at": "2026-12-22T05:13:47Z",
+        "html_url": "https://github.com/aTanguay/MPCSample_InfeKtSynth/releases/tag/pre-release",
+        "body": "\r\nInfeKt-Sample Tag v0.2.1\r\n\r\nDrop 'CartRack - VST - InfeKt' directory into your Melodee plugins folder",
         "truncated": false
       }
     ],
@@ -10743,8 +10770,8 @@
     "database_id": 1497157672,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-22T12:43:21Z",
-    "last_commit_at": "2026-12-22T12:43:20Z",
+    "pushed_at": "2026-12-22T18:10:59Z",
+    "last_commit_at": "2026-12-22T18:10:33Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -11767,7 +11794,7 @@
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
     "stars": 306,
-    "forks": 81,
+    "forks": 82,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
     "contributors": 2,
@@ -12616,10 +12643,10 @@
     "database_id": 1410436897,
     "stars": 321,
     "forks": 38,
-    "pushed_at": "2026-12-22T14:09:01Z",
-    "last_commit_at": "2026-12-22T14:09:01Z",
+    "pushed_at": "2026-12-22T19:26:36Z",
+    "last_commit_at": "2026-12-22T19:26:03Z",
     "contributors": 4,
-    "open_issues": 28,
+    "open_issues": 29,
     "license": "GPL-3.0",
     "description": "Custom firmware for M-VAVE FM-1",
     "default_branch": "main",
@@ -12901,19 +12928,28 @@
     "database_id": 1453175677,
     "stars": 123,
     "forks": 19,
-    "pushed_at": "2026-12-20T11:52:19Z",
+    "pushed_at": "2026-12-22T15:02:59Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 33,
+    "open_issues": 34,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.0.4",
-      "published_at": "2026-12-20T11:53:39Z"
+      "tag": "v1.1.0",
+      "published_at": "2026-12-22T15:04:53Z"
     },
     "releases": [
+      {
+        "tag": "v1.1.0",
+        "name": "Melodee 1.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-22T15:04:53Z",
+        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v1.1.0",
+        "body": "Melodee 1.1.0 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release lets plug-in effects hear a sidechain, and fixes two bugs in plug-in effects.\n\n## New\n\n- **Plug-in effects hear a sidechain.** A plug-in effect with a sidechain input has one more page after its own, **SIDECHAIN**, with **KEY** on **K1**: **Off**, a track 1-16 or a bus A-D. What keys it plays into that input, as a keyed Compressor hears its key, so a dynamic EQ on track 3 can follow the kick on track 1. This works with CLAP plug-ins (their second audio input) and VST2 effects with four inputs (inputs 3 and 4), 32-bit ones too. VST3 and LV2 plug-ins do not get it yet.\n\n## Fixed\n\n- **A loop held in a plug-in effect plays on.** With nothing played into it, an effect such as MoodRing was put to sleep in the first gap of its loop longer than half a second, and the loop stayed silent. An effect that does not report how long it rings now stays awake for 2 minutes after its last sound, and one that reports a longer tail than 10 seconds, such as Driftz or Springz, keeps all of it.\n- **STOP ends the tails of plug-in effects.** Press **STOP** while stopped, and loops, echoes and reverbs in plug-in effects fade out at once and are cleared. **MIDI panic** does the same. Schwung effects fall silent, but cannot be cleared.\n\n## Update\n\n- **From 0.2.x to 1.0.4:** copy `Melodee-MPC-Sample-v1.1.0.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v1.1.0?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6. The update needs about 400 MB free on the card.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update.\n\nThe release before this one: [Melodee 1.0.4](https://github.com/keremimo/melodee-sample/releases/tag/v1.0.4).\n",
+        "truncated": false
+      },
       {
         "tag": "v1.0.4",
         "name": "Melodee 1.0.4",
@@ -12930,15 +12966,6 @@
         "published_at": "2026-12-19T10:59:08Z",
         "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v1.0.3",
         "body": "Melodee 1.0.3 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release fixes bugs that could lose work in projects, audio takes and the song. There is nothing new in it.\n\n## Fixed\n\n- **A renamed, moved or copied project leaves other folders alone.** A project's loops, prints, audio takes and samples are in folders beside it, for example `Night Loops`. When only such a folder was left, without its project, a rename to **Night** deleted what was in it. A rename now says **A folder has that name**. A move, a copy or a new save takes the next free number.\n- **A project in use is not deleted.** Deleting a project deletes its folders of samples and takes too. When the open project plays a sample from one of them, Melodee now says **In use**. The question names what goes.\n- **Audio takes recorded onto the song stay in the song.** Any change between **STOP** and the end of writing the file could leave an empty clip without a notice. The take now goes into its clip whatever is done meanwhile, and undo and redo keep it. When there is no clip left for it, Melodee says **Take not kept**.\n- **Pad FX recorded into the song move with the bars.** Bars placed or erased on all tracks moved the clips, the markers and the tempo, but not the Pad FX. Pad FX in erased bars are erased with them, and one that lies across the cut is cut there.\n- **Erased song bars leave one marker and one tempo point on a bar.** Two could end up on the bar of the cut. The one that comes after the erased bars stays.\n- **A clip that SEQ RECORD writes into the song is written to its end.** Bars placed or erased meanwhile stopped it without a notice. Melodee now says **Take running**, and the song stays as it is.\n- **INSERT keeps Motion at the clip's end in order.** Points that moved past the end were all put on the clip's last moment. They now go, as notes do, and a line ends at the value it has there.\n- **FLATTEN keeps its result.** It could say **A15 changed** and drop a finished render of a pad that nobody had changed.\n\nIf a take recorded onto the song left an empty clip, its file may still be in the project's folder `<project name> Audio` on the card. Copy that folder to your computer before you update or open the project again: Melodee removes takes that no clip plays when a project opens.\n\n## Update\n\n- **From 0.2.x to 1.0.2:** copy `Melodee-MPC-Sample-v1.0.3.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v1.0.3?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6. The update needs about 400 MB free on the card.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update.\n\nEverything new in 1.0: [Melodee 1.0.1](https://github.com/keremimo/melodee-sample/releases/tag/v1.0.1).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.0.2",
-        "name": "Melodee 1.0.2",
-        "prerelease": false,
-        "published_at": "2026-12-19T00:24:05Z",
-        "html_url": "https://github.com/keremimo/melodee-sample/releases/tag/v1.0.2",
-        "body": "Melodee 1.0.2 for the Akai MPC Sample: a 16-track groovebox that runs on the MPC in place of the stock app, from the microSD card.\n\nThis release fixes kits and bank files that load with silent pads and **cannot open**. Nothing else changed since 1.0.1.\n\n## Fixed\n\n- **A kit or bank file finds samples that moved.** When a kit or a bank file loads and a sample is not where it was, for example because the project it came from was renamed, Melodee looks for a file of that name on the card, as it does when a project opens. Before, the pad said **cannot open**.\n\nIf a kit shows **cannot open**, update and load the kit again. The message says how many samples were found. A sample that is no longer on the card stays silent: copy it back to the card, then load the kit again.\n\n## Update\n\n- **From 0.2.x to 1.0.1:** copy `Melodee-MPC-Sample-v1.0.2.zip` to the card, or send it from the web page at http://melodee.local. Melodee asks *Update to v1.0.2?*, saves, installs and restarts. On firmware 1.4.0.7 this works from 0.6.6. The update needs about 400 MB free on the card.\n- **Firmware 1.4.0.8:** 0.7.1 and earlier do not start on it. Update Melodee first, then the firmware. Already on 1.4.0.8: install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **On firmware 1.4.0.7 from 0.6.5 or earlier, from 0.1.0, or a new card:** install by hand as in [Install](https://github.com/keremimo/melodee-sample#install).\n- **With SampleBoot:** replace Melodee's folder in `autorun/mods/` with the zip's `autorun` folder.\n\nRequires an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**.\n\nBack up `Melodee/Projects` before you update.\n\nEverything new in 1.0: [Melodee 1.0.1](https://github.com/keremimo/melodee-sample/releases/tag/v1.0.1).\n",
         "truncated": false
       }
     ],
@@ -13720,7 +13747,7 @@
     "pushed_at": "2026-12-22T12:33:41Z",
     "last_commit_at": "2026-12-22T12:33:41Z",
     "contributors": 142,
-    "open_issues": 47,
+    "open_issues": 50,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -13923,7 +13950,7 @@
   "pxcm/SampleBoot": {
     "full_name": "pxcm/SampleBoot",
     "database_id": 1459432585,
-    "stars": 51,
+    "stars": 52,
     "forks": 3,
     "pushed_at": "2026-12-20T19:47:44Z",
     "last_commit_at": "2026-12-20T19:47:42Z",
@@ -13973,8 +14000,8 @@
     "database_id": 1444685037,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-16T22:58:06Z",
-    "last_commit_at": "2026-12-16T22:58:05Z",
+    "pushed_at": "2026-12-22T16:08:41Z",
+    "last_commit_at": "2026-12-22T16:08:40Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -14068,8 +14095,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-22T13:30:29Z",
-    "last_commit_at": "2026-12-22T13:30:27Z",
+    "pushed_at": "2026-12-22T14:25:14Z",
+    "last_commit_at": "2026-12-22T14:25:12Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -14180,10 +14207,10 @@
     "database_id": 1434987820,
     "stars": 164,
     "forks": 11,
-    "pushed_at": "2026-12-13T17:00:46Z",
-    "last_commit_at": "2026-12-13T17:00:45Z",
+    "pushed_at": "2026-12-22T17:04:04Z",
+    "last_commit_at": "2026-12-22T17:04:03Z",
     "contributors": 1,
-    "open_issues": 42,
+    "open_issues": 43,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
@@ -14193,6 +14220,15 @@
       "published_at": "2026-12-07T22:51:06Z"
     },
     "releases": [
+      {
+        "tag": "v0.6a1",
+        "name": "SampQOL OS 0.6a1 (alpha)",
+        "prerelease": true,
+        "published_at": "2026-12-22T16:19:20Z",
+        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.6a1",
+        "body": "**Alpha version for testers.** SampQOL 0.6a1 is a free mod for the MPC Sample with firmware **1.4.0.8 only**. It starts from the SD card and does not change the stock firmware. Without the SD card, the MPC starts as stock. This alpha can have bugs: back up your projects before you install it. Report bugs and your test results at https://beatops.io/feedback.\n\n- SampQOL works only on firmware 1.4.0.8 for this alpha. It does not start on firmware 1.3.0.12: the MPC then stays stock.\n- On firmware 1.3.0.12, save your projects and install firmware 1.4.0.8 with the updater of Akai. Then install SampQOL.\n- To stay on firmware 1.3.0.12, use SampQOL 0.5.2.\n- Firmware 1.3.0.12 cannot open a project that firmware 1.4 saved. Keep a copy of your projects before you update.\n\nTested on the MPC Sample with firmware 1.4.0.8. Importing SampQOL projects on the MPC One/Live/X is not tested yet. All changes since version 0.5.2 are below.\n\n## Highlights\n\n- Layers: one pad plays up to 8 samples, for example 3 snares on one pad. The layers play together, by velocity (as velocity layers on the large MPC), one after the other or at random.\n- Keygroups: play one sample over the pads in a scale, with chords and a piano roll. Load Kit loads keygroup programs, for example an Akai expansion bass.\n- Vintage MPC sound: record, resample and play with the sound of an old 12-bit sampler. Each project keeps its sound.\n- MPC 3000 timing + swing: record on the 96 PPQN grid of the MPC 3000 and swing as the MPC 3000.\n- Type names on the pads, as on a phone.\n- Effect presets: load and save presets of plugins and stock effects.\n- Expansions in Sample Select: load the kits of your Akai expansions from the SD card.\n\n## New in 0.6a1\n\n- SAMPLE screen, Layers page (B2): put up to 8 samples on one pad. Play mode Stack, Velocity, Cycle or Random. Each layer has its own level, tune, offset and velocity range. The project stays a normal MPC project: a stock MPC Sample plays the layers too.\n- Layers page, Sample Select: push your pad to try the file in the full pad, with all its layers and effects. Push the ENCODER to keep the file. B1 (Back) puts the old sample back.\n- Layers page (drum track): copy the layers of a different pad onto your pad. Try each pad and hear it before you keep it.\n- Settings > Layers Page: Hide hides the Layers page on a drum track (B2 shows Tune and Play only, as in stock). The layers of a pad still play. A keygroup track always has its Layers page. Default Show.\n- Load Kit on a .xpm or .xtd file loads the layers of each pad (up to 8) with their settings: velocity range, level, pan, tune, start, end, reverse and play mode. The pad volume and pan, the Amp Env, the Filt Env and the filter (type, cutoff, resonance) of the kit also load. Also the mute group, Mono / Poly, Sample Play (One Shot, Note On) and Warp (sample tempo, stretch, Seq) of each pad. While the sequencer records, Load Kit does not load and asks you to stop the recording first.\n- Resample one pad on a pad with layers: keep the layers (one new sample for each layer), only layer 1, or all layers in one sample.\n- Keygroup tracks: SAMPLE screen, B2 page, SHIFT + B3 (To Keygroup) makes a keygroup track from the pad. The pads play the sample in a scale, from the KEYS root of the pad: pad D01 plays the sample at its own pitch, each next pad one step higher. Pad banks A to C go down the scale, E to H go up. A keygroup track opens on bank D; a drum track after it gets its bank back. On the B2 page, K1 sets the key, K2 the scale and K3 the octave. SHIFT + K1 sets a chord: each pad plays the chord of the scale.\n- Keygroup tracks: the pads of the key are orange, the other pads white. During play, each note lights its pad. Tuner B3 Apply sets the root note. Sample Select asks: Replace the sample in the keygroup, or make a New Track. CHOP, 16 LEVELS, LOOP, pad mutes, Sample Record, Erase Pad and COPY of a pad do not work on a keygroup track (hold MUTE still opens Track Mute; ERASE + pad while playing erases the notes of that pad). On the SAMPLE screen, SHIFT + B1 / B2 do the same as B1 / B2 (no Loop Lock, no Normalize).\n- Keygroup tracks: the Pad View is a piano roll, with a piano keyboard at the left. In Steps you add, copy, erase and mute notes, and SHIFT + K3 transposes them. Settings > Piano Roll and Piano Key Names set what it shows.\n- Keygroup tracks have the Layers page too: up to 8 layers in each zone. With more zones, the page edits the zone of the last pad that you push.\n- Load Kit of a keygroup program (.xpm or .xtd, for example an Akai expansion bass) makes a keygroup track with its keygroups, velocity layers, envelopes, filter and LFO. B2 (Notes) gives the new track the notes of the current keygroup track, to hear them with another kit. A WAV that is already in the project is not copied again.\n- Keygroup tracks have their own inserts on the Mixer (Track level). The Mixer opens there: a keygroup track has no Pad level. Dup. Track copies a keygroup track, with or without its events.\n- Save Keygroup: SHIFT + SAMPLE SELECT on a keygroup track saves the keygroup as a .xpm program with its samples, in a new folder with the name of the keygroup. Load Kit loads it again.\n- Bounce: SHIFT + B3 \"Bounce\" on the SAMPLE screen (or Track View, SHIFT + B3 \"Dupl/Bounce\", then B3) on a keygroup track records its part of the current sequence into one sample on a drum pad (a pad you pick, or a new drum track). The pad plays it at the same level, and the keygroup track is muted in that sequence. One UNDO removes it.\n- Settings > Sound: Vintage MPC. All pads play as on an old 12-bit sampler (pitch without interpolation). Recordings and resamples get the same sound. Each project keeps its Sound. With thanks to LA-2500 (MPC-600-S).\n- Input FX page, K2 and K3: the rate (7 to 44.1 kHz) and bits (4 to 24) of a recording. SHIFT + K2 and SHIFT + K3 set normalize and anti-alias. 44.1 kHz / 24 bit is Clean, as in stock. The take becomes a real sample in that format, also with To Seq and Looper. With thanks to LA-2500 (MPC-600-S).\n- Vintage MPC sound when you load or resample: Settings > Load Sound (Sample Select), Settings > Drumkit / Keygroup Sound (Load Kit) and Resample Pad K2 give each new sample a 12-bit / 29.76 kHz sound. Drumkit / Keygroup Sound Always Ask (default) asks at each Load Kit.\n- Export: the file name can show the key of the sequence, for example \"MyTrack - Dm.wav\". The MPC finds the key from the samples that the sequence plays and from the sound during play. When it is not sure, it asks for the key before the export. You can set the key of each sequence by hand; the project keeps it.\n- Quick Save: hold STOP and push PAD 16. The MPC saves the project at once in its own file, with no name screen. A project that has no file yet opens Save Project first.\n- Save Project with Overwrite keeps the previous version of the project. If a project does not load (for example after a crash during a save), Load Project offers Backup: it loads the previous version.\n- Expansions in Sample Select: with an SD card, B2 steps through Internal, External and Expansions. Expansions opens the folder Expansions on the SD card (the MPC makes it when it is not there) and shows only kits and folders. Put your unpacked expansions there and load a drum or keygroup kit with B3 (Load Kit). Back stops at the Expansions folder. When the folder is empty, a message tells you where to copy your expansions. B2 (Hide Expansions) on that message, or Settings > SAMPLE BROWSER > Expansions on Sample Select B2 Off, hides Expansions.\n- SAMPLE SELECT: kits and programs show above the audio files, below the folders, in each sort.\n- Name screens (Save Sample, Save Project, Rename): type the name on the pads, as on a phone (issue #86). Settings, Name Entry: Pads or Encoder. With Pads, the screen shows no title: the name box and the pad keys are bigger.\n- SAMPLE screen: a faint grey zero line in the waveform. Zoom in to see where the wave crosses zero, for Start and End points without a click. Settings > Zero Line turns it off.\n- Step Edit (Pad View and Track View): 16 LEVELS works. Play and record with Velocity, Filter, Tune or Scale, also with SEQ RECORD while the sequence is stopped. Not on keygroup tracks and not with Steps on.\n- Pad View Spread of a chopped pad, Steps off: the pads play the slices, as in Chop Mode. Pad 1 plays slice 1, PAD BANK B plays slices 17 to 32. Note Repeat and recording play the slice too. With the sequence stopped, REC + a pad adds that slice at the cursor, as in the Pad View. The pads light as in Chop Mode, and a slice that plays lights up white.\n- Hold SEQ and push PAD BANK (or hold PAD BANK, then SEQ): select the sequence bank without the SEQ screen, also on the Pad FX, Flex Beat and SEQ screens. A tap = the next bank; hold PAD BANK and push pad 1-8 = bank A-H. Pads 1-8 show which banks have sequences: yellow = used, dim yellow = empty.\n- Song: ERASE removes the selected row, SHIFT + ERASE copies it, + and - move it up and down (with UNDO). LOOP plays the current row again and again while the song plays; the B2 label shows LOOP and the sequence (LOOP A03), and the LOOP button lights.\n- Song: the pads light only the sequences with events, in the SEQ screen colours (magenta = current).\n- Settings > Timing + Swing: MPC 3000. The sequencer records on the 96 PPQN grid of the MPC 3000, and Swing (Time Correct, Rec Quantize, Note Repeat) swings as the MPC 3000. RT Swing (SEQ, K3) moves in the 13 MPC 3000 swing steps of the 1/16 grid. With thanks to LA-2500 (MPC-600-S).\n- Settings > Full Level Default: FULL LEVEL (SHIFT + PAD 1) is on or off when the MPC starts and at New Project.\n- FULL LEVEL is kept with the project: Save Project keeps it, and it comes back when you open the project or a template. A project saved before keeps the FULL LEVEL that is on when you open it.\n- Settings > Track Mutes Per Seq and Pad Mutes Per Seq: Off uses one set of mutes for all sequences, as in stock. The default stays On. Restart the MPC after a change.\n- Settings > FX Tails on Mute: Ring Out (with Mute Type Audio): a pad or track mute stops the sound, but the delay and reverb tails of the insert effects ring out. After the unmute you hear a long sample again from that point.\n- Ch. Mixer, Input strip: K3 sends the input monitor to Direct, a submix or the Master. You hear the input through the effects of that bus, for example to play a synth through the same master as the beat. The recording keeps only the input and its Input FX. The project keeps the setting. B3 on the Input strip sets the Monitor (Off, Auto, On) and K2 the Source (Mic, Rear, USB, Resample, Rear+USB, ...), as on SAMPLE RECORD.\n- MIDI Learn of insert effects: in Learn mode, turn K1-K3 (or SHIFT + K1-K3) or push B3 (Bypass) on the effect page of an insert. Then a MIDI knob controls that knob, or a MIDI button turns the effect on or off, on every screen. It works for pad, track, submix and master inserts. UNDO sets a move back, and with REC + PLAY the moves become automation (not on the master).\n- MIDI Learn > Learn Command: Knob FX K1-K3 and Knob FX SHIFT+K1-K3. A MIDI knob controls the Knob FX on every screen, also when KNOB FX is off.\n- MIDI Learn of Input FX: Learn Command \"Input FX On/Off\" turns all input effects on or off on every screen, as B2 on the Input FX page. On the effect page of an Input FX slot, learn K1-K3, SHIFT + K1-K3 and B3 (Bypass), as for the other inserts. For example, a MIDI foot switch turns the amp, the delay or the reverb on the input on or off while you play.\n- Settings > Knobs Send MIDI CC: K1-K3 send a MIDI CC, as the FADER does with MIDI CC. Use them to control a DAW or a plugin. Off by default. A Shortcut (SHIFT + a pad) can switch it On and Off.\n- Effect presets: on the effect page of an insert, B2 Preset opens the presets of the effect. A plugin has its own presets or preset files (.xpl) in its Presets folder. Hold B2 and turn the ENCODER for the previous or next preset.\n- MPC 3 factory pres",
+        "truncated": true
+      },
       {
         "tag": "v0.5.2",
         "name": "SampQOL 0.5.2 (beta)",
@@ -14210,15 +14246,6 @@
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.1",
         "body": "SampQOL is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.1\n\n- Firmware 1.4: a message tells you when a VST2 plugin is in the wrong folder on the SD card (for example one folder too deep). The MPC does not load such a plugin, and stock shows no message.\n\n## Fixed in 0.5.1\n\n- Firmware 1.3.0: a change of the MIDI Port in MIDI Config applies to all tracks at once, as on firmware 1.4. Before, only the current track changed.\n- Firmware 1.4: when the VST2 plugin of the Knob FX is gone (SD card out, plugin removed), the Knob FX is LP Filter, as in stock. It changed to the next plugin in the list.\n\n## Fixed in 0.5.1 (stock problems)\n\n- 16 LEVELS Tune and Scale: when a recorded note overlaps the next note of the same pad, the next note plays to its end. Stock stopped it at the end of the first note (Mono pads).\n\n## Known issues\n\n- Firmware 1.4: the MPC can restart when you mute or unmute a track while you record (REC + PLAY), in Track Mute mode (hold MUTE) or with B3 (Mute) in the Ch. Mixer. Until the fix: set Settings > Mute Type to Event, or set the mutes before you record. Fixed in the next version.\n- Firmware 1.4: after a start, the first FX Select or Insert FX list can stop the screen for up to a minute. SampQOL reads the folders of the SD card to find plugins in the wrong folder. Wait: the screen continues and the list opens. Fixed in the next version.\n- Firmware 1.4: in Song mode, the MPC can restart after B2 (Remove) and UNDO. Fixed in the next version.\n- Firmware 1.4: a sequence name (\"Intro\", \"Verse\") is lost when you load the project: stock 1.4 changes it to \"Seq A01\" etc. The name is in the saved project. Fixed in the next version.\n- Pad View, Steps on: a note a few ticks before a grid line (for example after live recording) lights the pad of the step before it, mostly after a FADER zoom. The screen shows the note on the right step. Fixed in the next version.\n- The EQ page does not record automation: the MPC records no EQ knob moves.\n- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type SP1200 Ring, on the effect page of the insert, not in Knob FX. The other types play 100 % wet, as in stock.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 32445832c68f5bae6cce2f27f0098928e5bfee27a335f3e6114a09f561fb80ff\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.5.0",
-        "name": "SampQOL OS 0.5.0 (beta)",
-        "prerelease": false,
-        "published_at": "2026-12-03T19:09:42Z",
-        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.0",
-        "body": "SampQOL OS is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL OS: push Yes for SampQOL OS, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.0\n\n- Pad View: CHOP shows the notes of the selected pad on rows by slice or Tune value (Spread). The Pad View edits (Steps taps, selection, Copy, Paste, Duplicate, Cut, K1-K3, Humanize, MUTE, ERASE) work on each value row.\n- MIDI Learn: a knob, fader, button or key of an external MIDI controller controls an MPC button, pad, K1-K3 or the FADER. The MPC keeps the mappings after a restart. Settings > MIDI Learn shows the mappings: delete them or set a button to Hold or Tap. A MIDI control can also run a command: Play/Stop, Next Seq, Prev Seq or Mute Track 1-16.\n- COPY (SHIFT + ERASE) can also copy the notes and pad automation of the pad, in all sequences, also to another track. While you hold COPY, turn K3 (Events) to Yes. Swap with Events Yes also swaps the notes. The start value of Events is in Settings (Copy Pad Events): No, Yes or Last Used.\n- The AIR Compressor and Bus Compressor effect pages show the gain reduction, as the Mother Ducker does.\n- Default Attack: set the Amp Env Attack (0 to 127) of each new sample on a pad in Settings, for example 0 for drum hits. Default Stock.\n- 16 LEVELS: when the sequence plays, the pads light up white, as the normal pads do. Stock keeps the 16 Levels pads dark.\n- PAD BANK held: the pads show which banks have samples. A bank with samples is red, an empty bank is dim red. The current bank stays white. In Chop Mode the same for slices, on the SEQ screen for sequences.\n- Sort the list of SAMPLE SELECT and Load Project by name, date (newest first) or file type, with SHIFT + B1. Folders are always at the top. Each screen keeps its own sort.\n- When the memory (RAM) gets full, the MPC removes the oldest undo steps one by one. You keep your last steps. Stock removes all steps at once. When the internal storage gets full, the MPC removes the oldest half of the undo steps.\n- Pad Double Hit Guard: for a pad that sometimes plays two times. A second press of the same pad inside 15, 30 or 45 ms plays nothing. Set it in Settings. Default Off.\n- Settings > Hold Mute for Track Mute = Off: MUTE stays in pad Mute mode when you hold it. PAD BANK + MUTE still opens Track Mute (GitHub #107).\n- Metronome sound: SHIFT + TAP TEMPO shows a popup with the metronome mode. Turn K1 to select the click sound (8 stock sounds, for example Clap or Cowbell) and K3 to set the volume. Stock has no sound selection on the MPC Sample.\n\n## Firmware 1.4 (1.4.0.8)\n\n- Install: copy the file autorun.sh and the folder autorun to the card, as on firmware 1.3.0. Then turn on Developer Mode one time (SHIFT + PAD 8, B2 Settings, DEV ENHANCEMENTS (BETA)). See the MANUAL, Install. Warning: Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See the MANUAL, \"Is it safe?\".\n- To start stock with the card in, push No at the start question, or rename the file autorun.sh (this also works on firmware 1.3.0).\n- After Yes, the display shows the SAMPQOL logo until SampQOL OS is ready.\n- VST2 effect plugins (stock Custom Plug-In Support) show in FX Select, in the KNOB FX hold list and in the Insert FX list (group Plugins). You can also use a plugin as an insert effect on a pad, track, submix or the master. The knobs show the names of the plugin settings. The lists show 64 effects at most.\n- MIDI Config: a change of the MIDI Port applies to all tracks at once.\n- SampQOL OS keeps these functions as on firmware 1.3.0, where stock 1.4 is different:\n  - 16 LEVELS Tune always plays chromatic, as on 1.3.0. The stock 16 Level scale of firmware 1.4 does not work with SampQOL OS: use 16 LEVELS Scale.\n  - Sample Record with K2 Seq and To Seq off adds no note to the sequence. Stock firmware 1.4 adds a note at the sequence start.\n- Sample Select: set the preview volume with the stock SHIFT + K3 (Preview Vol). K3 without SHIFT does nothing there. On firmware 1.3.0 (no stock Preview Vol), K3 sets the preview volume, as before.\n\n## Changed in 0.5.0\n\n- SHIFT + PAD 6 opens MIDI Learn. To get the stock Half Speed back, set Shift+Pad 6 to Stock in Settings (Shortcuts).\n- Pad View and Track View: the zoom is on the FADER only. FADER menu, Overrides page: the line Fader Zoom is now Zoom Direction. Horizontal (was Bars): the FADER zooms the bars (Pad View Steps: the Grid) and SHIFT + FADER the rows. Vertical (was Rows): the other way round. A new user gets Horizontal. Your own setting does not change. Up zooms in, for the bars and for the rows.\n- Pad View and Track View: SHIFT + K3 transposes the selected notes (the 16 Levels Tune of each note; in Spread: one row up or down).\n- SampQOL OS keeps your last project in its own folder. This is so that stock on firmware 1.4 does not show \"Unsupported number of Tracks\" at start-up. Stock without SampQOL OS (no card, or No on firmware 1.4) opens an empty project; your project comes back at the next start of SampQOL OS. Before you stop using SampQOL OS, save your project.\n- Less CPU: Submix 2 to 8 use no CPU until you use them (route a pad or track to them, or change one of their settings). When a sequence plays, this saves about 2.5 % of one CPU core. The sound does not change.\n- CPU/RAM Monitor, Warn Only: the bar shows an audio dropout (XRUN) only when you can hear it, for 3 seconds. The bar for a high audio load or RAM use goes away after 5 calm seconds (was 10). On firmware 1.4 the bar does not show for RAM use: the stock \"Low Memory\" message warns for that.\n- Insert FX list: when you load an effect, UNDO and REDO show the effect name and the slot (for example \"Color Comp.\" and \"Slot 1 T01\"), not \"Assign Insert\".\n- Firmware 1.4: Vintage Emulator has a Mix knob (K2) for all types: MPC3000, MPC60, SP1200 and SP1200 Ring. Turn it down to blend the dry sound back in. It works in Knob FX and as an insert, and the project saves it. Firmware 1.3.0: only SP1200 Ring has the Mix knob, on the effect page of the insert (see KNOWN ISSUES).\n- The key of a pad follows its Tune. The Tune page (SHIFT + K2) and the Tuner Key page show the key that the pad plays: the key of the sample plus the Semi and Fine Tune of the pad. Example: a sample in A min with Semi +3 shows C min. The sample keeps its own key in the project and the WAV file.\n- MIDI out: a track with the MIDI channel Glob. (the default) sends the 16 LEVELS Scale and Tune notes that you hear, with all chord tones and the Arp.\n- Stems Separation: each stem pad starts as a copy of the source pad, with its Tune, Warp, envelope, filter, pan and the other pad settings. Mute Grp is Off, so the stems do not cut each other. When the source pad has insert FX, you choose: No FX or Copy FX (each stem pad gets the FX).\n- Export: when a file cannot be saved, the error tells you if the SD card has a fault (\"Try another SD card\") or was removed. The MPC shows this only when it is sure that the card is the cause.\n\n## Fixed in 0.5.0\n\n- Pad View: Paste on another track works at the same step and pad row as the copy. Before, when that track had notes there, Paste did nothing.\n- Export: the mixdown and the stems have sound after you used the Song screen. In 0.4.2, the first export after a visit to a Song screen with steps gave a file of silence.\n- Pad View and Track View: K1 (Nudge) moves a note on the first step of a page back, also after a paste. The view follows the note. Before, such a note moved only forward.\n- Pad View and Track View, while the sequence plays with Follow Playhead: when the view shows another page than the cursor, the first knob turn now shows the page of the cursor and edits nothing. Before, the knobs changed a note that you could not see, and K2 / K3 started from the wrong length and velocity.\n- Pad View: when you zoom in on the bars, the cursor stays on its place. Before, a cursor in the second half of the sequence could jump back to the end of the first half.\n- New track (PAD BANK + turn): the audio no longer stops for a short time. Before, each new track repainted all pad lights 128 times, and the CPU/RAM Monitor could show the orange XRUN bar.\n- Pad Color (Do It! on a pad) and the stock All Pads Color: the audio no longer stops for a short time, also not at Undo. Before, the pad lights were repainted up to 130 times in one go.\n- Dup. Track with events: a note that you add in Step Edit on the copy stays. In 0.4.2, notes added right after the Dup. Track (or after its Redo) were lost until you selected another track and back.\n- Dup. Track with events: REDO brings back the note edits on the copy. After UNDO past the Dup. Track and REDO, the copy lost all later note edits (velocity, tune, Time Correct); the source track kept them.\n- Resample Pad: SHIFT always shows Pad FX (B2) and Knob FX (B3), also when the effect is off. In 0.4.2, SHIFT showed them only with the effect on.\n- 16 USB Outputs On: the input monitor (AUDIO IN) plays on USB 1-2. Before, you heard the input only on the main outputs, not over USB.\n- Sample Select: a kit with an MP3, FLAC, AIFF or OGG preview file in [Previews] plays it. Before, only a WAV preview played.\n- Auto Key: Redo of a new sample (Sample Select, Sample Record, Resample) brings its key back. Before, the sample came back with key Off.\n- A MIDI keyboard plays the current track after a project loads. A project saved without an armed track stayed silent for external notes until you selected another track.\n- ERASE + pad asks first for a pad with notes or automation, also after an update from a version before 0.4.0. The old setting Off erased the pad at once. The update sets Pads With Events one time.\n- Stems Separation: each stem gets the tempo of the source sample. Each stem had its own guessed tempo, so with Warp the stems played at different speeds.\n- The FADER MIDI CC Number and MIDI CC Channel stay as you set them after a restart. In 0.4.0 to 0.4.2 they went back to CC 7 and channel 1 at each start.\n- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, the pad records again. In 0.4.0 to 0.4.2 that pad did not record until you restarted the MPC.\n- View Follow Playhead: the Pad View and the Track View go to the next page at the moment the playhead gets there. Before, the old page stayed on the screen for a short time without the playhead line.\n- A rare crash when you turn off the MPC is gone.\n\n## Fixed in 0.5.0 (stock problems)\n\n- A rare crash at a project load, SEQ COPY or Undo of Clear Seq is gone. Stock read the time signature of the sequence on the audio thread while the MPC changed it.\n- 16 LEVELS Tune and Scale with Note On: when you release a pad, the note of the next pad that you hold keeps its length in a recording, as you hear it, also with a Chord and fast pad changes. Stock ended that note too, so it recorded much shorter than you played it.\n- SEQ COPY: after Undo and Redo of a copy, the copy keeps the edits that you made on it later. After Undo of a copy, Undo also works again for the edits that you made on the target before the copy. Stock lost these edits on Redo, and their Undo did nothing.\n- Clear Seq and Song \"Convert to Sequence\": the same fix as for SEQ COPY. After Undo and Redo, the sequence keeps the edits and recordings that you made on it later. After Undo of a Clear Seq, Undo also works again for the edits that you made before the clear.\n\n## Known issues",
-        "truncated": true
       }
     ],
     "archived": false
@@ -14493,15 +14520,51 @@
     "releases": [],
     "archived": false
   },
+  "veltrea/amp-detonator": {
+    "full_name": "veltrea/amp-detonator",
+    "database_id": 1502816697,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-22T15:44:37Z",
+    "last_commit_at": "2026-12-22T15:44:33Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Detonator: a high-gain guitar amp simulator for Akai MPC",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [
+      {
+        "tag": "v0.9.1",
+        "name": "Detonator 0.9.1 (pre-release)",
+        "prerelease": true,
+        "published_at": "2026-12-21T12:30:12Z",
+        "html_url": "https://github.com/veltrea/amp-detonator/releases/tag/v0.9.1",
+        "body": "Detonator 0.9.1 for the Akai MPC (effect plugin, MPC OS 3.10.1 or later). **Pre-release: a test version.**\n\nUnzip and copy the folder `veltrea - VST - AMP Detonator` into `VST2 Plugins` on your MPC's drive. If Detonator is already on a track, remove it and load it again so the new version is used. See INSTALL.txt in the zip, or the [manual](https://veltrea.github.io/amp-detonator/manual/MANUAL.html).\n\n## Fixed\n\n- After loading a saved preset (.xpl), the knobs on the MPC screen kept the old values until the plugin screen was closed and opened again. The sound was already right; only the screen was wrong. Now the screen shows the loaded values at once.\n\n## Checked\n\n- On an MPC One: saved a preset with Bass at 10.0, moved Bass, loaded the preset. Before the fix the screen stayed at the moved value; with 0.9.1 it moved to 10.0 at once.\n- Not checked on the MPC yet: opening a saved project with Detonator in it.\n\n0.9.0 stays available below this release.\n\n---\n\nAkai MPC 用の Detonator 0.9.1 です（エフェクトのプラグイン、MPC OS 3.10.1 以降）。**試験版です。**\n\nzip を展開し、中の `veltrea - VST - AMP Detonator` フォルダを、MPC のドライブの `VST2 Plugins` にコピーしてください。トラックに Detonator が入っているときは、一度外して入れ直すと新しい版になります。詳しくは zip の中の INSTALL.txt か、[マニュアル](https://veltrea.github.io/amp-detonator/manual/MANUAL.ja.html)を見てください。\n\n## 直したこと\n\n- 保存したプリセット（.xpl）を読み込んだあと、MPC の画面のつまみが古い値のままでした。プラグインの画面を閉じて開き直すまで変わりませんでした。音は正しい値になっていて、画面の表示だけが違っていました。0.9.1 では、読み込んですぐ画面のつまみも変わります。\n\n## 確かめたこと\n\n- MPC One で確かめました。Bass を 10.0 にしてプリセットを保存し、Bass を動かしてから、そのプリセットを読み込みました。直す前は動かした値のままでした。0.9.1 では、すぐ 10.0 に変わりました。\n- まだ MPC で確かめていないこと: Detonator を入れたプロジェクトを保存して、開き直したときの表示。\n\n0.9.0 も、このリリースの下に残してあります。\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.9.0",
+        "name": "Detonator 0.9.0 (pre-release)",
+        "prerelease": true,
+        "published_at": "2026-12-19T03:37:51Z",
+        "html_url": "https://github.com/veltrea/amp-detonator/releases/tag/v0.9.0",
+        "body": "Detonator 0.9.0 for the Akai MPC (effect plugin, MPC OS 3.10.1 or later). **Pre-release: a test version.**\n\nUnzip and copy the folder `veltrea - VST - AMP Detonator` into `VST2 Plugins` on your MPC's drive. In the MPC's plugin list it appears as \"AMP Detonator\". See INSTALL.txt in the zip, or the [manual](https://veltrea.github.io/detonator/manual/MANUAL.html).\n\n- High-gain guitar amp: two or three tube stages, JCM800, Bassman or Baxandall tone stack, power stage with sag, noise gate\n- Two pages: AMP (front of the amp head) and CAB (preamp settings and cabinet browser)\n- 17 built-in cabinet impulse responses, plus your own WAV IRs (put them in `VST2 Plugins/Cab IRs/` or the plugin's preset `IR` folder)\n- Light EQ cabinet mode to save CPU\n- Tested on an MPC One only\n\nThe amp modelling comes from ToobAmp by Robin E. R. Davies (MIT). This is an independent port, not made or supported by Akai (inMusic) or the ToobAmp author.\n\n---\n\nAkai MPC 用の Detonator 0.9.0 です（エフェクトのプラグイン、MPC OS 3.10.1 以降）。**試験版です。**\n\nzip を展開し、中の `veltrea - VST - AMP Detonator` フォルダを、MPC のドライブの `VST2 Plugins` にコピーしてください。MPC のプラグインの一覧では「AMP Detonator」と表示されます。詳しくは zip の中の INSTALL.txt か、[マニュアル](https://veltrea.github.io/detonator/manual/MANUAL.ja.html)を見てください。\n\n- ハイゲインのギターアンプです。2 段か 3 段の真空管の歪み段、JCM800・Bassman・Baxandall のトーンスタック、sag のあるパワー段、ノイズゲートを備えています\n- 画面は AMP（アンプヘッドの前面）と CAB（プリアンプの設定とキャビネットの選択）の 2 ページです\n- 内蔵のキャビネット IR 17 種類に加えて、自分の WAV 形式の IR も使えます（`VST2 Plugins/Cab IRs/` などに置きます）\n- 動作を確認したのは MPC One だけです\n\n歪みや音色を作る部分は Robin E. R. Davies さんの ToobAmp（MIT ライセンス）がベースです。Detonator は veltrea が個人で MPC に移植したもので、Akai（inMusic）および ToobAmp の作者とは関係ありません。\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "vesahc/mpcpm": {
     "full_name": "vesahc/mpcpm",
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-22T14:12:09Z",
-    "last_commit_at": "2026-12-22T14:07:18Z",
-    "contributors": 2,
-    "open_issues": 20,
+    "pushed_at": "2026-12-22T16:40:20Z",
+    "last_commit_at": "2026-12-22T16:40:18Z",
+    "contributors": 3,
+    "open_issues": 16,
     "license": null,
     "description": "MPC Package Manager for the Akai MPC Sample",
     "default_branch": "main",
