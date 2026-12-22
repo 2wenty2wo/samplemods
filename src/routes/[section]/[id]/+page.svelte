@@ -1,9 +1,9 @@
 <script>
-	import { base } from '$app/paths';
+	import { withBase, basePath } from '#lib/site-paths.js';
 	import { page } from '$app/state';
-	import { SITE_NAME } from '$lib/site.js';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage, entryShareImage } from '$lib/seo.js';
+	import { SITE_NAME } from '#lib/site.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage, entryShareImage } from '#lib/seo.js';
 	import {
 		sectionGlow,
 		githubEditEntryUrl,
@@ -15,21 +15,21 @@
 		audienceLabel,
 		hostnameOf,
 		priceBadge
-	} from '$lib/categories.js';
-	import { isBootLauncher } from '$lib/boots-matrix.js';
-	import { assetUrl } from '$lib/media.js';
-	import DetailHero from '$lib/components/DetailHero.svelte';
-	import EntryQuickFacts from '$lib/components/EntryQuickFacts.svelte';
-	import RelatedEntries from '$lib/components/RelatedEntries.svelte';
-	import ScreenshotGallery from '$lib/components/ScreenshotGallery.svelte';
-	import VideoGallery from '$lib/components/VideoGallery.svelte';
-	import AboutReadme from '$lib/components/AboutReadme.svelte';
-	import PluginControls from '$lib/components/PluginControls.svelte';
-	import ReleasesList from '$lib/components/ReleasesList.svelte';
-	import Comments from '$lib/components/Comments.svelte';
-	import ProjectSuggestions from '$lib/components/ProjectSuggestions.svelte';
-	import EntryLightbox from '$lib/components/EntryLightbox.svelte';
-	import { formatCatalogDate } from '$lib/format-date.js';
+	} from '#lib/categories.js';
+	import { isBootLauncher } from '#lib/boots-matrix.js';
+	import { assetUrl } from '#lib/media.js';
+	import DetailHero from '#lib/components/DetailHero.svelte';
+	import EntryQuickFacts from '#lib/components/EntryQuickFacts.svelte';
+	import RelatedEntries from '#lib/components/RelatedEntries.svelte';
+	import ScreenshotGallery from '#lib/components/ScreenshotGallery.svelte';
+	import VideoGallery from '#lib/components/VideoGallery.svelte';
+	import AboutReadme from '#lib/components/AboutReadme.svelte';
+	import PluginControls from '#lib/components/PluginControls.svelte';
+	import ReleasesList from '#lib/components/ReleasesList.svelte';
+	import Comments from '#lib/components/Comments.svelte';
+	import ProjectSuggestions from '#lib/components/ProjectSuggestions.svelte';
+	import EntryLightbox from '#lib/components/EntryLightbox.svelte';
+	import { formatCatalogDate } from '#lib/format-date.js';
 
 	let { data } = $props();
 	const mod = $derived(data.mod ?? {});
@@ -42,11 +42,11 @@
 	const priceChip = $derived(priceBadge(mod.price));
 	const siteHost = $derived(hostnameOf(mod.website));
 	const shareImage = $derived(
-		data.redirectTo ? defaultShareImage(base) : entryShareImage(mod, base)
+		data.redirectTo ? defaultShareImage(basePath()) : entryShareImage(mod, basePath())
 	);
 	const detailTitle = $derived(`${mod.name} · ${SITE_NAME}`);
 	const detailUrl = $derived(
-		absoluteUrl(data.redirectTo ? data.redirectTo : data.canonicalPath, base)
+		absoluteUrl(data.redirectTo ? data.redirectTo : data.canonicalPath, basePath())
 	);
 	const editOnGithubUrl = $derived(
 		mod.id && mod.section ? githubEditEntryUrl({ id: mod.id, section: mod.section }) : '#'
@@ -134,7 +134,7 @@
 
 	$effect(() => {
 		if (data.redirectTo && typeof window !== 'undefined') {
-			window.location.replace(`${base}${data.redirectTo}`);
+			window.location.replace(withBase(data.redirectTo));
 		}
 	});
 
@@ -264,7 +264,7 @@
 	image={shareImage}
 	type={data.redirectTo ? 'website' : 'article'}
 	noindex={!!data.redirectTo}
-	refreshTo={data.redirectTo ? `${base}${data.redirectTo}` : null}
+	refreshTo={data.redirectTo ? withBase(data.redirectTo) : null}
 />
 
 {#if data.redirectTo}
@@ -274,7 +274,7 @@
 			<h1 class="redirect-title">Redirecting {data.id}…</h1>
 			<p class="redirect-copy">
 				This project now lives at
-				<a href="{base}{data.redirectTo}"><code>{base}{data.redirectTo}</code></a>.
+				<a href={withBase(data.redirectTo)}><code>{withBase(data.redirectTo)}</code></a>.
 			</p>
 		</div>
 	</div>

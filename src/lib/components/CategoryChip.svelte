@@ -1,6 +1,6 @@
 <script>
-	import SectionIcon from '$lib/SectionIcon.svelte';
-	import { sectionGlow, sectionSingularLabel } from '$lib/categories.js';
+	import SectionIcon from '#lib/SectionIcon.svelte';
+	import { sectionGlow, sectionSingularLabel } from '#lib/categories.js';
 
 	/** @type {{ section: string, id?: string, class?: string }} */
 	let { section, id = undefined, class: className = '' } = $props();

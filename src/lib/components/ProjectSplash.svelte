@@ -1,5 +1,5 @@
 <script>
-	import { sectionSingularLabel } from '$lib/categories.js';
+	import { sectionSingularLabel } from '#lib/categories.js';
 
 	let { project, children } = $props();
 </script>

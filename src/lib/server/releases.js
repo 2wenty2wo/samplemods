@@ -1,7 +1,7 @@
-import mods from '$lib/data.json';
-import details from '$lib/server/details.json';
-import { entryPath } from '$lib/categories.js';
-import { releaseDisplayLabel } from '$lib/release-label.js';
+import mods from '#lib/data.json';
+import details from '#lib/server/details.json';
+import { entryPath } from '#lib/categories.js';
+import { releaseDisplayLabel } from '#lib/release-label.js';
 
 /**
  * Strip HTML tags and headings to build a clean one-line plain-text excerpt.

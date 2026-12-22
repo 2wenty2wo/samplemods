@@ -1,10 +1,10 @@
 import { error } from '@sveltejs/kit';
-import mods from '$lib/data.json';
+import mods from '#lib/data.json';
 import compat from '../../../../data/compat.json';
-import details from '$lib/server/details.json';
-import { SECTION_SINGULAR, sectionSingular, entryPath } from '$lib/categories.js';
-import { projectSuggestions } from '$lib/server/project-suggestions.js';
-import { launcherCompatMeta } from '$lib/firmware.js';
+import details from '#lib/server/details.json';
+import { SECTION_SINGULAR, sectionSingular, entryPath } from '#lib/categories.js';
+import { projectSuggestions } from '#lib/server/project-suggestions.js';
+import { launcherCompatMeta } from '#lib/firmware.js';
 
 const COMPAT_LAUNCHER_META = launcherCompatMeta(compat);
 

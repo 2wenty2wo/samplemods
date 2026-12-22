@@ -1,20 +1,20 @@
 <script>
-	import DownloadIcon from '$lib/DownloadIcon.svelte';
-	import GithubLogo from '$lib/GithubLogo.svelte';
-	import Globe from '$lib/Globe.svelte';
-	import RedditLogo from '$lib/RedditLogo.svelte';
-	import { base } from '$app/paths';
-	import { makerPath } from '$lib/makers.js';
-	import StarIcon from '$lib/StarIcon.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import ProjectSplash from '$lib/components/ProjectSplash.svelte';
-	import InstallIcon from '$lib/InstallIcon.svelte';
+	import DownloadIcon from '#lib/DownloadIcon.svelte';
+	import GithubLogo from '#lib/GithubLogo.svelte';
+	import Globe from '#lib/Globe.svelte';
+	import RedditLogo from '#lib/RedditLogo.svelte';
+	import { withBase } from '#lib/site-paths.js';
+	import { makerPath } from '#lib/makers.js';
+	import StarIcon from '#lib/StarIcon.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import ProjectSplash from '#lib/components/ProjectSplash.svelte';
+	import InstallIcon from '#lib/InstallIcon.svelte';
 	import {
 		entryPath,
 		sectionLabel,
 		sectionSingular,
 		websiteDuplicatesGithubRepo
-	} from '$lib/categories.js';
+	} from '#lib/categories.js';
 
 	/** @type {{
 	 *   mod: any,
@@ -52,15 +52,15 @@
 		<nav class="breadcrumbs" aria-label="Breadcrumb">
 			<ol>
 				<li>
-					<a class="crumb-link" href="{base}/">Catalog</a>
+					<a class="crumb-link" href={withBase('/')}>Catalog</a>
 				</li>
 				<li>
-					<a class="crumb-link" href="{base}/?section={sectionSingular(mod.section)}">
+					<a class="crumb-link" href={withBase(`/?section=${sectionSingular(mod.section)}`)}>
 						{sectionLabel(mod.section)}
 					</a>
 				</li>
 				<li>
-					<a class="crumb-current" href="{base}{entryPath(mod)}" aria-current="page">{mod.name}</a>
+					<a class="crumb-current" href={withBase(entryPath(mod))} aria-current="page">{mod.name}</a>
 				</li>
 			</ol>
 		</nav>
@@ -126,7 +126,7 @@
 				<h1 class="detail-title">{mod.name}</h1>
 				<p class="detail-byline">
 					by
-					<a href="{base}{makerPath(mod.author)}">{mod.author}</a>
+					<a href={withBase(makerPath(mod.author))}>{mod.author}</a>
 					{#if mod.repo && mod.status !== 'removed'}
 						<span class="byline-sep">·</span>
 						<a

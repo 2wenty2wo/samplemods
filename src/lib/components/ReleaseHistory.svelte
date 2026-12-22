@@ -1,6 +1,6 @@
 <script>
-	import { formatCatalogDate } from '$lib/format-date.js';
-	import { releaseTimeline, releaseHistoryTitle } from '$lib/release-timeline.js';
+	import { formatCatalogDate } from '#lib/format-date.js';
+	import { releaseTimeline, releaseHistoryTitle } from '#lib/release-timeline.js';
 	let { mod, history } = $props();
 	let hydrated = $state(false);
 	let expanded = $state(false);

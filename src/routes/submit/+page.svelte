@@ -1,13 +1,13 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import submitMascot from '$lib/mascots/submit.svg?raw';
-	import { base } from '$app/paths';
-	import CaretIcon from '$lib/CaretIcon.svelte';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-	import SectionIcon from '$lib/SectionIcon.svelte';
-	import { SITE_NAME } from '$lib/site.js';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
+	import { padSweep } from '#lib/padSweep.js';
+	import submitMascot from '#lib/mascots/submit.svg?raw';
+	import { withBase, basePath } from '#lib/site-paths.js';
+	import CaretIcon from '#lib/CaretIcon.svelte';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
+	import SectionIcon from '#lib/SectionIcon.svelte';
+	import { SITE_NAME } from '#lib/site.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 	import {
 		EDIT_ENTRY_LABEL,
 		SECTIONS,
@@ -18,7 +18,7 @@
 		githubNewEntryUrl,
 		githubNewEntryIssueUrl,
 		githubChangeEntryIssueUrl
-	} from '$lib/categories.js';
+	} from '#lib/categories.js';
 
 	const title = `Submit a Project · ${SITE_NAME}`;
 	const description = `Add or update a catalog project on GitHub. Open a pull request or suggest a change using an issue form.`;
@@ -51,14 +51,14 @@
 <SeoHead
 	{title}
 	{description}
-	url={absoluteUrl('/submit/', base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl('/submit/', basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <section class="mpc-hero-band" aria-label="Contributing guide">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← Catalog</a>
+			<a href={withBase('/')}>← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen submit-screen">
 			<div class="submit-rays" aria-hidden="true"></div>
@@ -163,8 +163,8 @@
 				GitHub opens the listing file. Make your changes and propose a pull request.
 			</p>
 			<div class="card-actions">
-				<a class="hw-action-btn blue" href="{base}/">Find a project</a>
-				<a class="hw-action-btn grey" href="{base}/makers/">Browse makers</a>
+				<a class="hw-action-btn blue" href={withBase('/')}>Find a project</a>
+				<a class="hw-action-btn grey" href={withBase('/makers/')}>Browse makers</a>
 			</div>
 		</article>
 	</div>

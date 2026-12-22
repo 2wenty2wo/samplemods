@@ -1,7 +1,7 @@
 <script>
 	import { tick } from 'svelte';
 	import autoAnimate from '@formkit/auto-animate';
-	import { partitionMediaTiles } from '$lib/media-gallery.js';
+	import { partitionMediaTiles } from '#lib/media-gallery.js';
 
 	/** @type {{
 	 *   resetKey?: string,

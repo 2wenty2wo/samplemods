@@ -64,8 +64,8 @@ try {
 	const giscusUrl = pathToFileURL(path.join(root, 'src/lib/giscus.js')).href;
 	const commentsPath = compileSvelte('src/lib/components/Comments.svelte', 'Comments.mjs', (code) =>
 		code
-			.replaceAll('$lib/ExternalIcon.svelte', iconUrl)
-			.replaceAll('$lib/giscus.js', giscusUrl)
+			.replaceAll('#lib/ExternalIcon.svelte', iconUrl)
+			.replaceAll('#lib/giscus.js', giscusUrl)
 	);
 	const { default: Comments } = await import(pathToFileURL(commentsPath).href);
 

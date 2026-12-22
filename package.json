@@ -4,6 +4,12 @@
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "predev": "node scripts/build-data.js",
     "dev": "vite dev",
@@ -11,6 +17,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "validate": "node scripts/validate.js",
+    "check": "node scripts/build-data.js && svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
     "test": "node scripts/validate.js && node scripts/makers.test.js && node scripts/project-suggestions.test.js && node scripts/scene-stats.test.js && node scripts/release-timeline.test.js && node scripts/render-markdown.test.js && node scripts/catalog.test.js && node scripts/catalog-contributors.test.js && node scripts/downloads.test.js && python3 scripts/test_plugin.py && node scripts/plugin-controls.test.js && node scripts/enrich.test.js && node scripts/enrich-404-issue.test.js && node scripts/catalog-health.test.js && node scripts/rename-repairs.test.js && node scripts/download-match.test.js && node scripts/release-repair.test.js && node scripts/download-repairs.test.js && node scripts/health-downloads.test.js && node scripts/firmware-decisions.test.js && node scripts/firmware-watch.test.js && node scripts/discover.test.js && node scripts/discovery-queue.test.js && node scripts/discovery-evidence.test.js && node scripts/compat.test.js && node scripts/boots-matrix.test.js && node scripts/boot-report.test.js && node scripts/firmware.test.js && node scripts/check-star-list.test.js && node scripts/submission.test.js && node scripts/check-pr-files.test.js && node scripts/watch.test.js && node scripts/suggest-status.test.js && node scripts/enrich-catchup.test.js && node scripts/enrich-on-push.test.js && node scripts/seo.test.js && node scripts/rss.test.js && node scripts/latest-releases-strip.test.js && node scripts/format-date.test.js && node scripts/categories.test.js && node scripts/youtube.test.js && node scripts/comments.test.js && node scripts/media-gallery.test.js",
     "coverage": "c8 --reporter=lcov --reporter=text-summary npm test",
     "enrich": "node scripts/enrich.js",
@@ -22,17 +29,19 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/michroma": "^5.3.0",
-    "@sveltejs/adapter-static": "^3.0.8",
-    "@sveltejs/kit": "^2.21.0",
-    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.6.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "ajv": "^8.17.1",
     "c8": "^12.0.0",
     "js-yaml": "^4.1.0",
     "marked": "^18.2.0",
     "sanitize-html": "^2.18.2",
     "sharp": "^0.35.6",
-    "svelte": "^5.28.0",
-    "vite": "^6.3.0"
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.0",
+    "vite": "^8.4.5"
   },
   "dependencies": {
     "@formkit/auto-animate": "^0.11.0"

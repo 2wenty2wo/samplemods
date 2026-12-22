@@ -1,9 +1,9 @@
 <script>
-	import { base } from '$app/paths';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-	import InstallIcon from '$lib/InstallIcon.svelte';
-	import { EDIT_ENTRY_LABEL, entryPath, priceFact, sourceFact } from '$lib/categories.js';
-	import { formatQuickFactsFirmware } from '$lib/firmware.js';
+	import { withBase } from '#lib/site-paths.js';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
+	import InstallIcon from '#lib/InstallIcon.svelte';
+	import { EDIT_ENTRY_LABEL, entryPath, priceFact, sourceFact } from '#lib/categories.js';
+	import { formatQuickFactsFirmware } from '#lib/firmware.js';
 
 	/** @type {{
 	 *   mod: any,
@@ -67,7 +67,7 @@
 				{#each mod.requires as reqId, idx}
 					{#if idx > 0}, {/if}
 					{#if byId[reqId]}
-						<a href="{base}{entryPath(byId[reqId])}">{byId[reqId].name}</a>
+						<a href={withBase(entryPath(byId[reqId]))}>{byId[reqId].name}</a>
 					{:else}
 						<code>{reqId}</code>
 					{/if}

@@ -1,16 +1,16 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import releaseMascot from '$lib/mascots/release.svg?raw';
+	import { padSweep } from '#lib/padSweep.js';
+	import releaseMascot from '#lib/mascots/release.svg?raw';
 	import autoAnimate from '@formkit/auto-animate';
-	import { base } from '$app/paths';
-	import { SITE_NAME } from '$lib/site.js';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { SECTIONS, sectionLabel } from '$lib/categories.js';
-	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
-	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
-	import RssIcon from '$lib/RssIcon.svelte';
-	import { formatCatalogDate, utcDayKey } from '$lib/format-date.js';
+	import { withBase, basePath } from '#lib/site-paths.js';
+	import { SITE_NAME } from '#lib/site.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
+	import { SECTIONS, sectionLabel } from '#lib/categories.js';
+	import ReleaseRow from '#lib/components/ReleaseRow.svelte';
+	import SectionFilterButtons from '#lib/components/SectionFilterButtons.svelte';
+	import RssIcon from '#lib/RssIcon.svelte';
+	import { formatCatalogDate, utcDayKey } from '#lib/format-date.js';
 
 	let { data } = $props();
 	const releases = $derived(data.releases ?? []);
@@ -80,14 +80,14 @@
 <SeoHead
 	{title}
 	{description}
-	url={absoluteUrl('/releases/', base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl('/releases/', basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <section class="mpc-hero-band" aria-label="Release feed overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← Catalog</a>
+			<a href={withBase('/')}>← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen release-screen">
 			<div class="release-rays" aria-hidden="true"></div>
@@ -101,7 +101,7 @@
 				ordered by release date.
 			</p>
 			<p class="page-rss">
-				<a href="{base}/releases.xml"><RssIcon /> <span>RSS feed</span></a>
+				<a href={withBase('/releases.xml')}><RssIcon /> <span>RSS feed</span></a>
 			</p>
 		</div>
 	</div>

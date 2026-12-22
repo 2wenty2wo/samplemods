@@ -1,20 +1,20 @@
 <script>
-	import { base } from '$app/paths';
-	import CaretIcon from '$lib/CaretIcon.svelte';
-	import CheckIcon from '$lib/CheckIcon.svelte';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-	import BootFirmwareStatus from '$lib/components/BootFirmwareStatus.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import { bootFirmwareState } from '$lib/boots-matrix.js';
+	import { withBase, basePath } from '#lib/site-paths.js';
+	import CaretIcon from '#lib/CaretIcon.svelte';
+	import CheckIcon from '#lib/CheckIcon.svelte';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
+	import BootFirmwareStatus from '#lib/components/BootFirmwareStatus.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import { bootFirmwareState } from '#lib/boots-matrix.js';
 	import {
 		sectionGlow,
 		entryPath,
 		githubBootReportIssueUrl,
 		initials
-	} from '$lib/categories.js';
-	import { assetUrl } from '$lib/media.js';
-	import { absoluteUrl } from '$lib/seo.js';
-	import { formatBootDetailsLines } from '$lib/firmware.js';
+	} from '#lib/categories.js';
+	import { assetUrl } from '#lib/media.js';
+	import { absoluteUrl } from '#lib/seo.js';
+	import { formatBootDetailsLines } from '#lib/firmware.js';
 
 	/** Show the ECOSYSTEM summary when an entry has at least this many related links. */
 	const ECOSYSTEM_THRESHOLD = 5;
@@ -54,7 +54,7 @@
 		mod?.section === 'tools' && (mod.tags ?? []).includes('boot-menu')
 	);
 	const entryUrl = $derived(
-		mod?.id && mod?.section ? absoluteUrl(entryPath(mod), base) : ''
+		mod?.id && mod?.section ? absoluteUrl(entryPath(mod), basePath()) : ''
 	);
 
 	/** @param {{ logo?: string | null, screenshots?: string[] }} entry */
@@ -298,7 +298,7 @@
 					{#if hasMatrixLink}
 						<a
 							class="related-head-link"
-							href="{base}/boots/"
+							href={withBase('/boots/')}
 							aria-label="Compare launchers"
 						>Compare launchers →</a>
 					{/if}
@@ -320,7 +320,7 @@
 							{#if rel}
 								{@const media = rowMedia(rel)}
 								<div class="related-row" class:related-row-boots={isBootsRow} style="--pad-glow: {sectionGlow(rel.section)}">
-									<a class="related-row-link" href="{base}{entryPath(rel)}">
+									<a class="related-row-link" href={withBase(entryPath(rel))}>
 										<div class="related-thumb" aria-hidden="true">
 											{#if media.src}
 												<img

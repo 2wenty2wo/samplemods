@@ -1,10 +1,10 @@
 <script>
-	import { base } from '$app/paths';
-	import { CATALOG_GITHUB_REPO, githubChangeEntryIssueUrl } from '$lib/categories.js';
-	import { formatCatalogDate } from '$lib/format-date.js';
-	import { CONTACT_EMAIL, SITE_NAME } from '$lib/site.js';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
+	import { withBase, basePath } from '#lib/site-paths.js';
+	import { CATALOG_GITHUB_REPO, githubChangeEntryIssueUrl } from '#lib/categories.js';
+	import { formatCatalogDate } from '#lib/format-date.js';
+	import { CONTACT_EMAIL, SITE_NAME } from '#lib/site.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 
 	const updated = '2026-12-15';
 	const description = `What ${SITE_NAME} publishes, what your browser shares and how to request a change.`;
@@ -13,14 +13,14 @@
 <SeoHead
 	title={`Privacy · ${SITE_NAME}`}
 	{description}
-	url={absoluteUrl('/privacy/', base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl('/privacy/', basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <section class="mpc-hero-band" aria-label="Privacy">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← Catalog</a>
+			<a href={withBase('/')}>← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen">
 			<p class="mpc-hero-kicker">{SITE_NAME}</p>
@@ -45,11 +45,11 @@
 		<h2>What we publish about makers</h2>
 		<p>
 			We use public project websites, GitHub repositories and community submissions to describe
-			projects and credit their creators. Listings and <a href="{base}/makers/">maker profiles</a>
+			projects and credit their creators. Listings and <a href={withBase('/makers/')}>maker profiles</a>
 			can include names, usernames, profile images, links, screenshots and release notes.
 		</p>
 		<p>
-			Anyone can download the <a href="{base}/catalog.json">catalog data</a>, including maker names.
+			Anyone can download the <a href={withBase('/catalog.json')}>catalog data</a>, including maker names.
 			We refresh some details automatically, so a change at the source may also appear here.
 		</p>
 	</article>
@@ -145,7 +145,7 @@
 		</p>
 		<h2>Public listing changes</h2>
 		<p>
-			Find your project in the <a href="{base}/">catalog</a> to see what we publish about you.
+			Find your project in the <a href={withBase('/')}>catalog</a> to see what we publish about you.
 			<strong>Our GitHub issues and discussions are public.</strong> Don’t share private information there.
 		</p>
 		<p>

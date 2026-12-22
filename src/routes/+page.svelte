@@ -2,12 +2,12 @@
 	import { tick } from 'svelte';
 	import autoAnimate from '@formkit/auto-animate';
 	import { afterNavigate } from '$app/navigation';
-	import { base } from '$app/paths';
-	import mods from '$lib/data.json';
+	import { basePath } from '#lib/site-paths.js';
+	import mods from '#lib/data.json';
 	import catalogContributors from '../../data/contributors.json';
-	import { SITE_NAME } from '$lib/site.js';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
+	import { SITE_NAME } from '#lib/site.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 	import {
 		SECTIONS,
 		sectionFromParam,
@@ -17,12 +17,12 @@
 		firmwareFilterParam,
 		matchesFirmwareFilter,
 		sortEntries
-	} from '$lib/categories.js';
-	import HomeHero from '$lib/components/HomeHero.svelte';
-	import LatestReleasesStrip from '$lib/components/LatestReleasesStrip.svelte';
-	import CatalogFilterBar from '$lib/components/CatalogFilterBar.svelte';
-	import EntryCard from '$lib/components/EntryCard.svelte';
-	import ContributorsBand from '$lib/components/ContributorsBand.svelte';
+	} from '#lib/categories.js';
+	import HomeHero from '#lib/components/HomeHero.svelte';
+	import LatestReleasesStrip from '#lib/components/LatestReleasesStrip.svelte';
+	import CatalogFilterBar from '#lib/components/CatalogFilterBar.svelte';
+	import EntryCard from '#lib/components/EntryCard.svelte';
+	import ContributorsBand from '#lib/components/ContributorsBand.svelte';
 
 	let { data } = $props();
 	const latestReleases = $derived(data?.latestReleases ?? []);
@@ -171,8 +171,8 @@
 <SeoHead
 	title={homeTitle}
 	description={homeDescription}
-	url={absoluteUrl('/', base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl('/', basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <HomeHero />

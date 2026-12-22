@@ -1,16 +1,16 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import crownMascot from '$lib/mascots/crown.svg?raw';
+	import { padSweep } from '#lib/padSweep.js';
+	import crownMascot from '#lib/mascots/crown.svg?raw';
 	import autoAnimate from '@formkit/auto-animate';
-	import { base } from '$app/paths';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import SearchIcon from '$lib/SearchIcon.svelte';
-	import StarIcon from '$lib/StarIcon.svelte';
-	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { initials } from '$lib/categories.js';
-	import { assetUrl } from '$lib/media.js';
+	import { withBase, basePath } from '#lib/site-paths.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import SearchIcon from '#lib/SearchIcon.svelte';
+	import StarIcon from '#lib/StarIcon.svelte';
+	import RockerSwitch from '#lib/components/RockerSwitch.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
+	import { initials } from '#lib/categories.js';
+	import { assetUrl } from '#lib/media.js';
 
 	let { data } = $props();
 	let query = $state('');
@@ -51,14 +51,14 @@
 <SeoHead
 	title="Makers · Sample Mods"
 	description="The makers behind the MPC Sample community catalog."
-	url={absoluteUrl('/makers/', base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl('/makers/', basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <section class="mpc-hero-band" aria-label="Makers overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← Catalog</a>
+			<a href={withBase('/')}>← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen makers-screen">
 			<div class="makers-rays" aria-hidden="true"></div>
@@ -110,7 +110,7 @@
 		<ul class="makers-grid" use:autoAnimate={{ duration: 200, easing: 'ease-out' }}>
 			{#each visibleMakers as maker (maker.id)}
 				<li>
-					<a class="maker-row mpc-panel" href="{base}/maker/{maker.id}/">
+					<a class="maker-row mpc-panel" href={withBase(`/maker/${maker.id}/`)}>
 						{#if maker.thumbs?.length}
 							<div class="maker-bg-collage" aria-hidden="true">
 								<div class="collage-track" class:is-single={maker.thumbs.length === 1}>

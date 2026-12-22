@@ -1,4 +1,4 @@
-import profiles from '$lib/server/makers.json';
+import profiles from '#lib/server/makers.json';
 
 /** @param {{ entry_count: number, name: string }} a @param {{ entry_count: number, name: string }} b */
 function byProjectsThenName(a, b) {

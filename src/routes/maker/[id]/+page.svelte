@@ -1,14 +1,14 @@
 <script>
-	import { base } from '$app/paths';
+	import { withBase, basePath } from '#lib/site-paths.js';
 	import { page } from '$app/state';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { sectionLabel, initials, SORT_OPTIONS, sortEntries } from '$lib/categories.js';
-	import { formatCatalogDate } from '$lib/format-date.js';
-	import EntryCard from '$lib/components/EntryCard.svelte';
-	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
-	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
-	import MakerLinks from '$lib/components/MakerLinks.svelte';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
+	import { sectionLabel, initials, SORT_OPTIONS, sortEntries } from '#lib/categories.js';
+	import { formatCatalogDate } from '#lib/format-date.js';
+	import EntryCard from '#lib/components/EntryCard.svelte';
+	import SectionFilterButtons from '#lib/components/SectionFilterButtons.svelte';
+	import ReleaseRow from '#lib/components/ReleaseRow.svelte';
+	import MakerLinks from '#lib/components/MakerLinks.svelte';
 
 	let { data } = $props();
 	const maker = $derived(data.maker);
@@ -59,14 +59,14 @@
 <SeoHead
 	title="{maker.name} · Makers · Sample Mods"
 	description="Explore {maker.entry_count} MPC Sample {maker.entry_count === 1 ? 'project' : 'projects'} by {maker.name} and their recorded releases."
-	url={absoluteUrl(`/maker/${maker.id}/`, base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl(`/maker/${maker.id}/`, basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <section class="mpc-hero-band" aria-label="Maker overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/makers/">← All makers</a>
+			<a href={withBase('/makers/')}>← All makers</a>
 		</div>
 		<div class="mpc-hero-screen">
 			<div class="maker-top">

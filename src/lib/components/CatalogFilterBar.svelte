@@ -1,8 +1,8 @@
 <script>
-	import SearchIcon from '$lib/SearchIcon.svelte';
-	import CaretIcon from '$lib/CaretIcon.svelte';
-	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
-	import SectionFilterButtons from '$lib/components/SectionFilterButtons.svelte';
+	import SearchIcon from '#lib/SearchIcon.svelte';
+	import CaretIcon from '#lib/CaretIcon.svelte';
+	import RockerSwitch from '#lib/components/RockerSwitch.svelte';
+	import SectionFilterButtons from '#lib/components/SectionFilterButtons.svelte';
 	import {
 		SECTIONS,
 		sectionGlow,
@@ -13,7 +13,7 @@
 		firmwareFilterGlow,
 		hiddenFilterCount,
 		SORT_OPTIONS
-	} from '$lib/categories.js';
+	} from '#lib/categories.js';
 
 	/** @type {{
 	 *   section: string,

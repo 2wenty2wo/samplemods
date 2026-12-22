@@ -1,6 +1,6 @@
-import mods from '$lib/data.json';
+import mods from '#lib/data.json';
 import compat from '../../../data/compat.json';
-import { buildBootsMatrix } from '$lib/boots-matrix.js';
+import { buildBootsMatrix } from '#lib/boots-matrix.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export function load() {

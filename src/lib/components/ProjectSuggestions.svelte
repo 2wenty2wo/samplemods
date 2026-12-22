@@ -1,9 +1,9 @@
 <script>
-	import { base } from '$app/paths';
-	import { entryPath, sectionGlow, sectionLabel, sectionSingular } from '$lib/categories.js';
-	import { makerPath } from '$lib/makers.js';
-	import { assetUrl } from '$lib/media.js';
-	import ProjectSplash from '$lib/components/ProjectSplash.svelte';
+	import { withBase } from '#lib/site-paths.js';
+	import { entryPath, sectionGlow, sectionLabel, sectionSingular } from '#lib/categories.js';
+	import { makerPath } from '#lib/makers.js';
+	import { assetUrl } from '#lib/media.js';
+	import ProjectSplash from '#lib/components/ProjectSplash.svelte';
 
 	let { mod, suggestions } = $props();
 	const section = $derived(mod.section === 'dev' ? 'developer projects' : sectionLabel(mod.section));
@@ -20,11 +20,11 @@
 	<section class="suggestion-row">
 		<div class="row-head">
 			<h2 class="silk-heading hw-band-title">{title}</h2>
-			<a href="{base}{href}">{link} <span aria-hidden="true">→</span></a>
+			<a href={withBase(href)}>{link} <span aria-hidden="true">→</span></a>
 		</div>
 		<div class="projects">
 			{#each cards as card (card.id)}
-				<a class="pad-card" data-suggestion={kind} href="{base}{entryPath(card)}" style="--pad-glow: {sectionGlow(card.section)}">
+				<a class="pad-card" data-suggestion={kind} href={withBase(entryPath(card))} style="--pad-glow: {sectionGlow(card.section)}">
 					<span class="bezel-screen" aria-hidden="true">
 						{#if card.image}
 							<img class="screen-img" src={assetUrl(card.image)} loading="lazy" alt="" />

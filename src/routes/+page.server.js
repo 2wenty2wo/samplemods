@@ -1,10 +1,10 @@
-import mods from '$lib/data.json';
-import { entryPath } from '$lib/categories.js';
-import { getAllReleases } from '$lib/server/releases.js';
+import mods from '#lib/data.json';
+import { entryPath } from '#lib/categories.js';
+import { getAllReleases } from '#lib/server/releases.js';
 import {
 	latestReleasesOnePerEntry,
 	selectNewestCatalogEntries
-} from '$lib/latest-releases-strip.js';
+} from '#lib/latest-releases-strip.js';
 
 /** @param {any} entry */
 function toNewEntryRow(entry) {

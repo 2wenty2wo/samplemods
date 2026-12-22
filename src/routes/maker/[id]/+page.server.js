@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import catalog from '$lib/data.json';
-import profiles from '$lib/server/makers.json';
+import catalog from '#lib/data.json';
+import profiles from '#lib/server/makers.json';
 
 export function entries() {
 	return profiles.makers.map((maker) => ({ id: maker.id }));

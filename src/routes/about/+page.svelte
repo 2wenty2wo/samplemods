@@ -1,12 +1,12 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import aboutMascot from '$lib/mascots/about.svg?raw';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-	import { base } from '$app/paths';
-	import { SITE_NAME } from '$lib/site.js';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { EDIT_ENTRY_LABEL, githubChangeEntryIssueUrl } from '$lib/categories.js';
+	import { padSweep } from '#lib/padSweep.js';
+	import aboutMascot from '#lib/mascots/about.svg?raw';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
+	import { withBase, basePath } from '#lib/site-paths.js';
+	import { SITE_NAME } from '#lib/site.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
+	import { EDIT_ENTRY_LABEL, githubChangeEntryIssueUrl } from '#lib/categories.js';
 
 	let { data } = $props();
 	const counts = $derived(data.counts);
@@ -19,14 +19,14 @@
 <SeoHead
 	{title}
 	{description}
-	url={absoluteUrl('/about/', base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl('/about/', basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <section class="mpc-hero-band" aria-label="About this project">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← Catalog</a>
+			<a href={withBase('/')}>← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen about-screen">
 			<div class="about-rays" aria-hidden="true"></div>
@@ -71,7 +71,7 @@
 			to request a correction, an image change or removal of a listing.
 		</p>
 		<div class="info-actions">
-			<a class="hw-action-btn orange" href="{base}/submit/">Submit or edit a project</a>
+			<a class="hw-action-btn orange" href={withBase('/submit/')}>Submit or edit a project</a>
 			<a
 				class="hw-action-btn grey"
 				href={changeEntryIssueUrl}
@@ -80,7 +80,7 @@
 			>
 				<span>Issue form&nbsp;<ExternalIcon /></span>
 			</a>
-			<a class="hw-action-btn grey" href="{base}/makers/">Browse makers</a>
+			<a class="hw-action-btn grey" href={withBase('/makers/')}>Browse makers</a>
 		</div>
 	</article>
 
@@ -88,11 +88,11 @@
 		<h2>Public data</h2>
 		<p>
 			Building an installer or companion tool? Use the static JSON catalog or the release RSS feed.
-			See the <a href="{base}/licence/">licence and credit example</a> before reusing the data.
+			See the <a href={withBase('/licence/')}>licence and credit example</a> before reusing the data.
 		</p>
 		<div class="info-actions">
-			<a class="hw-action-btn blue" href="{base}/catalog.json">View /catalog.json</a>
-			<a class="hw-action-btn grey" href="{base}/releases.xml">RSS feed</a>
+			<a class="hw-action-btn blue" href={withBase('/catalog.json')}>View /catalog.json</a>
+			<a class="hw-action-btn grey" href={withBase('/releases.xml')}>RSS feed</a>
 		</div>
 	</article>
 

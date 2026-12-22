@@ -1,9 +1,9 @@
 <script>
-	import CaretIcon from '$lib/CaretIcon.svelte';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-import { hostnameOf } from '$lib/categories.js';
-	import EntryProse from '$lib/components/EntryProse.svelte';
-	import ReleaseHistory from '$lib/components/ReleaseHistory.svelte';
+	import CaretIcon from '#lib/CaretIcon.svelte';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
+import { hostnameOf } from '#lib/categories.js';
+	import EntryProse from '#lib/components/EntryProse.svelte';
+	import ReleaseHistory from '#lib/components/ReleaseHistory.svelte';
 
 	/** @type {{
 	 *   mod: any,
