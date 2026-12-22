@@ -1,25 +1,25 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import sdcardMascot from '$lib/mascots/sdcard.svg?raw';
+	import { padSweep } from '#lib/padSweep.js';
+	import sdcardMascot from '#lib/mascots/sdcard.svg?raw';
 	import { afterNavigate } from '$app/navigation';
-	import { base } from '$app/paths';
+	import { withBase, basePath } from '#lib/site-paths.js';
 	import { page } from '$app/state';
-	import BootFirmwareStatus from '$lib/components/BootFirmwareStatus.svelte';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import Comments from '$lib/components/Comments.svelte';
-	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
-	import { SITE_NAME } from '$lib/site.js';
+	import BootFirmwareStatus from '#lib/components/BootFirmwareStatus.svelte';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import Comments from '#lib/components/Comments.svelte';
+	import RockerSwitch from '#lib/components/RockerSwitch.svelte';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
+	import { SITE_NAME } from '#lib/site.js';
 	import {
 		firmwareFilterGlow,
 		firmwareFromParam,
 		githubBootReportIssueUrl,
 		initials
-	} from '$lib/categories.js';
-	import { filterBootsMatrix } from '$lib/boots-matrix.js';
-	import { assetUrl } from '$lib/media.js';
+	} from '#lib/categories.js';
+	import { filterBootsMatrix } from '#lib/boots-matrix.js';
+	import { assetUrl } from '#lib/media.js';
 
 	let { data } = $props();
 	const matrix = $derived(data.matrix);
@@ -114,16 +114,16 @@
 		state={cell?.states[line] ?? 'none'}
 		firmware={chip ? line : undefined}
 		title={cell?.titles[line] ?? `Not listed on ${line}`}
-		reportUrl={githubBootReportIssueUrl(absoluteUrl(row.path, base), col.name, line, row.name)}
+		reportUrl={githubBootReportIssueUrl(absoluteUrl(row.path, basePath()), col.name, line, row.name)}
 	/>
 {/snippet}
 
-<SeoHead {title} {description} url={absoluteUrl('/boots/', base)} image={defaultShareImage(base)} />
+<SeoHead {title} {description} url={absoluteUrl('/boots/', basePath())} image={defaultShareImage(basePath())} />
 
 <section class="mpc-hero-band boots-hero-band" aria-label="Launcher compatibility overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← Catalog</a>
+			<a href={withBase('/')}>← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen boots-hero-screen">
 			<div class="boots-accent-stripe" aria-hidden="true"></div>
@@ -185,7 +185,7 @@
 								class="col-launcher"
 								class:is-archived={col.archived}
 							>
-								<a href="{base}{col.path}" class="launcher-head">
+								<a href={withBase(col.path)} class="launcher-head">
 									{@render launcherThumb(col)}
 									<span class="launcher-name">{col.name}</span>
 									{#if col.archived}
@@ -207,7 +207,7 @@
 					{#each filtered.rows as row (row.id)}
 						<tr>
 							<th scope="row" class="row-entry">
-								<a href="{base}{row.path}" class="entry-link">
+								<a href={withBase(row.path)} class="entry-link">
 									{@render entryThumb(row, 40)}
 									<span class="entry-text">
 										<span class="entry-name">{row.name}</span>
@@ -235,7 +235,7 @@
 	<ul class="matrix-mobile">
 		{#each filtered.rows as row (row.id)}
 			<li class="mobile-card mpc-panel">
-				<a href="{base}{row.path}" class="entry-link mobile-head">
+				<a href={withBase(row.path)} class="entry-link mobile-head">
 					{@render entryThumb(row, 44)}
 					<span class="entry-text">
 						<span class="entry-name">{row.name}</span>
@@ -245,7 +245,7 @@
 				<div class="mobile-grid mpc-tray">
 					{#each filtered.columns as col (col.id)}
 						<div class="mobile-cell">
-							<a href="{base}{col.path}" class="mobile-launcher">
+							<a href={withBase(col.path)} class="mobile-launcher">
 								{col.name}
 								{#if col.archived}
 									<span class="badge-status archived">Archived</span>

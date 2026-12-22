@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { SECTIONS, sectionSingular } from '$lib/categories.js';
+import { SECTIONS, sectionSingular } from '#lib/categories.js';
 
 /** Plural section paths like /mods/ → home filter. Static routes (makers, boots, …) win over this param. */
 export function entries() {

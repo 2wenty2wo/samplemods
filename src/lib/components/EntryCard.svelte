@@ -1,19 +1,19 @@
 <script>
-import { base } from '$app/paths';
-	import { makerPath } from '$lib/makers.js';
-	import StarIcon from '$lib/StarIcon.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import ProjectSplash from '$lib/components/ProjectSplash.svelte';
-	import InstallIcon from '$lib/InstallIcon.svelte';
+import { withBase } from '#lib/site-paths.js';
+	import { makerPath } from '#lib/makers.js';
+	import StarIcon from '#lib/StarIcon.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import ProjectSplash from '#lib/components/ProjectSplash.svelte';
+	import InstallIcon from '#lib/InstallIcon.svelte';
 	import {
 		sectionGlow,
 		entryPath,
 		installLabel,
 		priceBadge,
 		updatedAt
-	} from '$lib/categories.js';
-	import { assetUrl } from '$lib/media.js';
-	import { formatCatalogDate } from '$lib/format-date.js';
+	} from '#lib/categories.js';
+	import { assetUrl } from '#lib/media.js';
+	import { formatCatalogDate } from '#lib/format-date.js';
 
 	/** @type {{
 	 *   mod: any,
@@ -111,7 +111,7 @@ import { base } from '$app/paths';
 	</div>
 
 	<div class="card-body">
-		<h2 id="card-title-{mod.id}" class="card-title"><a class="card-primary" href="{base}{entryPath(mod)}">{mod.name}</a></h2>
+		<h2 id="card-title-{mod.id}" class="card-title"><a class="card-primary" href={withBase(entryPath(mod))}>{mod.name}</a></h2>
 		{#if mod.security_notice}
 			<strong class="security-flag">Security notice</strong>
 		{/if}
@@ -122,7 +122,7 @@ import { base } from '$app/paths';
 	</div>
 
 	<div class="card-footer">
-		<a class="card-author" href="{base}{makerPath(mod.author)}">{mod.author}</a>
+		<a class="card-author" href={withBase(makerPath(mod.author))}>{mod.author}</a>
 		<div class="card-readout">
 			{#if mod.stars != null}
 				<span class="screen-badge stars">

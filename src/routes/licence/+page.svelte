@@ -1,10 +1,10 @@
 <script>
-	import { base } from '$app/paths';
+	import { withBase, basePath } from '#lib/site-paths.js';
 	import { onMount } from 'svelte';
-	import { CATALOG_GITHUB_REPO } from '$lib/categories.js';
-	import { SITE_NAME } from '$lib/site.js';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
+	import { CATALOG_GITHUB_REPO } from '#lib/categories.js';
+	import { SITE_NAME } from '#lib/site.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 
 	const cc = 'https://creativecommons.org/licenses/by/4.0/';
 	const credit = `Catalog data from ${SITE_NAME} (${absoluteUrl('/')}) under CC BY 4.0 (${cc})`;
@@ -28,14 +28,14 @@
 <SeoHead
 	title={`Licence · ${SITE_NAME}`}
 	description={`How to reuse ${SITE_NAME} catalog data, give credit and check which material belongs to others.`}
-	url={absoluteUrl('/licence/', base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl('/licence/', basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <section class="mpc-hero-band" aria-label="Licence">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← Catalog</a>
+			<a href={withBase('/')}>← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen">
 			<p class="mpc-hero-kicker">{SITE_NAME}</p>
@@ -51,7 +51,7 @@
 		<p>
 			You can share and adapt our listings, descriptions and compiled metadata, including in
 			commercial projects, under <a href={cc}>Creative Commons Attribution 4.0 (CC BY 4.0)</a>.
-			This covers the data we write and compile, not everything in the <a href="{base}/catalog.json">JSON catalog</a>.
+			This covers the data we write and compile, not everything in the <a href={withBase('/catalog.json')}>JSON catalog</a>.
 		</p>
 	</article>
 

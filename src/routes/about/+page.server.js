@@ -1,6 +1,6 @@
-import mods from '$lib/data.json';
-import profiles from '$lib/server/makers.json';
-import { SECTIONS } from '$lib/categories.js';
+import mods from '#lib/data.json';
+import profiles from '#lib/server/makers.json';
+import { SECTIONS } from '#lib/categories.js';
 
 export function load() {
 	return {

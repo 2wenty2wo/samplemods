@@ -27,10 +27,12 @@ jobs:
       - name: Check bot-owned and generated files
         if: github.event_name == 'pull_request'
         run: node scripts/check-pr-files.js
+      - name: Type check the site
+        run: npm run check
       - name: Validate catalog and scripts
         run: npm run coverage
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
           files: coverage/lcov.info

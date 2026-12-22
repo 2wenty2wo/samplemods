@@ -1,18 +1,18 @@
 <script>
-	import CaretIcon from '$lib/CaretIcon.svelte';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
+	import CaretIcon from '#lib/CaretIcon.svelte';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
-	import { makerPath } from '$lib/makers.js';
+	import { withBase } from '#lib/site-paths.js';
+	import { makerPath } from '#lib/makers.js';
 	import {
 		sectionGlow,
 		initials,
 		hostnameOf
-	} from '$lib/categories.js';
-	import { assetUrl } from '$lib/media.js';
-	import { formatCatalogDate, formatRelativeDay } from '$lib/format-date.js';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import EntryProse from '$lib/components/EntryProse.svelte';
+	} from '#lib/categories.js';
+	import { assetUrl } from '#lib/media.js';
+	import { formatCatalogDate, formatRelativeDay } from '#lib/format-date.js';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import EntryProse from '#lib/components/EntryProse.svelte';
 
 	/** @type {{
 	 *   rel: {
@@ -92,7 +92,7 @@
 		<!-- The whole row is one link to the entry page. -->
 		<a
 			class="compact-grid"
-			href="{base}{rel.entryPath}"
+			href={withBase(rel.entryPath)}
 			aria-labelledby="rel-name-{rel.key} rel-section-{rel.key}"
 		>
 			<div class="release-thumb-link compact-thumb">
@@ -153,7 +153,7 @@
 {:else}
 	<article class="release-row mpc-panel" style="--pad-glow: {glow}">
 		<div class="release-row-main">
-			<a class="release-thumb-link" href="{base}{rel.entryPath}" aria-label={rel.entryName}>
+			<a class="release-thumb-link" href={withBase(rel.entryPath)} aria-label={rel.entryName}>
 				<div class="bezel-screen release-bezel">
 					{#if thumbSrc}
 						<img
@@ -172,10 +172,10 @@
 			<div class="release-row-info">
 				<div class="release-row-header">
 					<div class="release-row-title-group">
-						<a class="release-entry-link" href="{base}{rel.entryPath}" title={rel.entryName}>
+						<a class="release-entry-link" href={withBase(rel.entryPath)} title={rel.entryName}>
 							{rel.entryName}
 						</a>
-						{#if rel.author}<span class="maker-byline">by <a href="{base}{makerPath(rel.author)}">{rel.author}</a></span>{/if}
+						{#if rel.author}<span class="maker-byline">by <a href={withBase(makerPath(rel.author))}>{rel.author}</a></span>{/if}
 						<CategoryChip section={rel.section} />
 						{#if rel.html_url && rel.status !== 'removed'}
 							<a

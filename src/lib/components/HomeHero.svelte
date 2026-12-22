@@ -1,6 +1,6 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import winkMascot from '$lib/mascots/wink.svg?raw';
+	import { padSweep } from '#lib/padSweep.js';
+	import winkMascot from '#lib/mascots/wink.svg?raw';
 </script>
 
 <section class="mpc-hero-band hero-band" aria-label="Catalog overview">

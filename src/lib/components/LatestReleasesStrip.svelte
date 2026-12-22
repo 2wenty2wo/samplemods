@@ -1,8 +1,8 @@
 <script>
-	import { base } from '$app/paths';
-	import ReleaseRow from '$lib/components/ReleaseRow.svelte';
-	import RockerSwitch from '$lib/components/RockerSwitch.svelte';
-	import RssIcon from '$lib/RssIcon.svelte';
+	import { withBase } from '#lib/site-paths.js';
+	import ReleaseRow from '#lib/components/ReleaseRow.svelte';
+	import RockerSwitch from '#lib/components/RockerSwitch.svelte';
+	import RssIcon from '#lib/RssIcon.svelte';
 
 	/** @type {{ releases: any[], newEntries?: any[] }} */
 	let { releases, newEntries = [] } = $props();
@@ -57,11 +57,11 @@
 							<h2 class="silk-heading hw-band-title">Latest releases</h2>
 							<p class="hw-band-sub">
 								<span class="strip-count">{releases.length} newest ·</span>
-								<a href="{base}/releases/">See all releases →</a>
+								<a href={withBase('/releases/')}>See all releases →</a>
 								·
 								<a
 									class="rss-link"
-									href="{base}/releases.xml"
+									href={withBase('/releases.xml')}
 									aria-label="RSS feed of latest releases"
 									title="RSS feed"
 								><RssIcon /></a>

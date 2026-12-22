@@ -1,6 +1,6 @@
 <script>
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-	import EntryProse from '$lib/components/EntryProse.svelte';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
+	import EntryProse from '#lib/components/EntryProse.svelte';
 
 	/** @type {{
 	 *   mod: any,

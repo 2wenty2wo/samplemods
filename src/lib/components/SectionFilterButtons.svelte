@@ -1,6 +1,6 @@
 <script>
-	import SectionIcon from '$lib/SectionIcon.svelte';
-	import { sectionGlow, sectionLabel } from '$lib/categories.js';
+	import SectionIcon from '#lib/SectionIcon.svelte';
+	import { sectionGlow, sectionLabel } from '#lib/categories.js';
 
 	/** @type {{
 	 *   sections: string[],

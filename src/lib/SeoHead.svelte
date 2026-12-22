@@ -1,5 +1,5 @@
 <script>
-	import { SITE_NAME } from '$lib/site.js';
+	import { SITE_NAME } from '#lib/site.js';
 
 	/**
 	 * @typedef {{ url: string, width?: number, height?: number, alt?: string }} ShareImage

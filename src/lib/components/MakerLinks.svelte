@@ -1,12 +1,12 @@
 <script>
-	import GithubLogo from '$lib/GithubLogo.svelte';
-	import DiscordLogo from '$lib/DiscordLogo.svelte';
-	import YoutubeLogo from '$lib/YoutubeLogo.svelte';
-	import RedditLogo from '$lib/RedditLogo.svelte';
-	import XLogo from '$lib/XLogo.svelte';
-	import InstagramLogo from '$lib/InstagramLogo.svelte';
-	import BandcampLogo from '$lib/BandcampLogo.svelte';
-	import Globe from '$lib/Globe.svelte';
+	import GithubLogo from '#lib/GithubLogo.svelte';
+	import DiscordLogo from '#lib/DiscordLogo.svelte';
+	import YoutubeLogo from '#lib/YoutubeLogo.svelte';
+	import RedditLogo from '#lib/RedditLogo.svelte';
+	import XLogo from '#lib/XLogo.svelte';
+	import InstagramLogo from '#lib/InstagramLogo.svelte';
+	import BandcampLogo from '#lib/BandcampLogo.svelte';
+	import Globe from '#lib/Globe.svelte';
 
 	/** @type {{ links?: Record<string, string> }} */
 	let { links = {} } = $props();

@@ -629,12 +629,12 @@ try {
 	fs.copyFileSync(path.join(root, 'src/lib/categories.js'), path.join(fixture, 'src/lib/categories.js'));
 	if (!fs.existsSync(path.join(dataDir, 'compat.json'))) write('compat.json', '{}');
 	const route = fs.readFileSync(path.join(root, 'src/routes/[section]/[id]/+page.server.js'), 'utf8')
-		.replace("'$lib/data.json'", "'../src/lib/data.json' with { type: 'json' }")
+		.replace("'#lib/data.json'", "'../src/lib/data.json' with { type: 'json' }")
 		.replace("'../../../../data/compat.json'", "'../data/compat.json' with { type: 'json' }")
-		.replace("'$lib/server/details.json'", "'../src/lib/server/details.json' with { type: 'json' }")
-		.replace("'$lib/categories.js'", "'../src/lib/categories.js'")
-		.replace("'$lib/server/project-suggestions.js'", `'${pathToFileURL(path.join(root, 'src/lib/server/project-suggestions.js')).href}'`)
-		.replace("'$lib/firmware.js'", "'../src/lib/firmware.js'");
+		.replace("'#lib/server/details.json'", "'../src/lib/server/details.json' with { type: 'json' }")
+		.replace("'#lib/categories.js'", "'../src/lib/categories.js'")
+		.replace("'#lib/server/project-suggestions.js'", `'${pathToFileURL(path.join(root, 'src/lib/server/project-suggestions.js')).href}'`)
+		.replace("'#lib/firmware.js'", "'../src/lib/firmware.js'");
 	fs.writeFileSync(path.join(fixture, 'scripts/detail-route.js'), route);
 	const { load, entries: detailEntries } = await import(pathToFileURL(path.join(fixture, 'scripts/detail-route.js')).href);
 	assert.ok(

@@ -1,14 +1,14 @@
 <script>
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
-	import { SITE_NAME } from '$lib/site.js';
+	import { withBase } from '#lib/site-paths.js';
+	import { SITE_NAME } from '#lib/site.js';
 
 	let { data } = $props();
-	const target = $derived(`${base}/?section=${data.sectionParam}`);
+	const target = $derived(withBase(`/?section=${data.sectionParam}`));
 
 	$effect(() => {
-		if (browser) goto(target, { replaceState: true });
+		if (browser) goto(target, { replace: true });
 	});
 </script>
 

@@ -1,7 +1,7 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import heartMascot from '$lib/mascots/heart.svg?raw';
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
+	import { padSweep } from '#lib/padSweep.js';
+	import heartMascot from '#lib/mascots/heart.svg?raw';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
 	/** @type {{
 	 *   contributors: Array<{ login: string, html_url: string, avatar_url: string, contributions: number }>,
 	 *   contributorPeopleLabel: string

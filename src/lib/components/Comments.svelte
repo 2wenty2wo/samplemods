@@ -1,6 +1,6 @@
 <script>
-	import ExternalIcon from '$lib/ExternalIcon.svelte';
-	import { GISCUS, GISCUS_SCRIPT_SRC, giscusScriptAttributes } from '$lib/giscus.js';
+	import ExternalIcon from '#lib/ExternalIcon.svelte';
+	import { GISCUS, GISCUS_SCRIPT_SRC, giscusScriptAttributes } from '#lib/giscus.js';
 
 	/** @type {{
 	 *   pathname: string,

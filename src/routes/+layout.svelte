@@ -1,17 +1,17 @@
 <script>
-	import { base } from '$app/paths';
+	import { withBase } from '#lib/site-paths.js';
 	import { page } from '$app/state';
-	import { CONTACT_EMAIL, SITE_NAME } from '$lib/site.js';
-	import { CATALOG_GITHUB_REPO, SECTIONS, sectionLabel, sectionSingular } from '$lib/categories.js';
-	import catalogMeta from '$lib/catalog-meta.json';
-	import LogoMark from '$lib/LogoMark.svelte';
-	import { padSweep } from '$lib/padSweep.js';
+	import { CONTACT_EMAIL, SITE_NAME } from '#lib/site.js';
+	import { CATALOG_GITHUB_REPO, SECTIONS, sectionLabel, sectionSingular } from '#lib/categories.js';
+	import catalogMeta from '#lib/catalog-meta.json';
+	import LogoMark from '#lib/LogoMark.svelte';
+	import { padSweep } from '#lib/padSweep.js';
 	import { onMount } from 'svelte';
-	import CircleHalfIcon from '$lib/CircleHalfIcon.svelte';
-	import MoonIcon from '$lib/MoonIcon.svelte';
-	import SunIcon from '$lib/SunIcon.svelte';
-	import GithubLogo from '$lib/GithubLogo.svelte';
-	import StarIcon from '$lib/StarIcon.svelte';
+	import CircleHalfIcon from '#lib/CircleHalfIcon.svelte';
+	import MoonIcon from '#lib/MoonIcon.svelte';
+	import SunIcon from '#lib/SunIcon.svelte';
+	import GithubLogo from '#lib/GithubLogo.svelte';
+	import StarIcon from '#lib/StarIcon.svelte';
 	import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 	import interLatin600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
 	import interLatin700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
@@ -26,7 +26,7 @@
 	import '@fontsource-variable/archivo/wdth.css';
 	import '@fontsource-variable/archivo/wdth-italic.css';
 	import '@fontsource-variable/jetbrains-mono/wght.css';
-	import '$lib/font-fallbacks.css';
+	import '#lib/font-fallbacks.css';
 	import '../app.css';
 
 	let { children } = $props();
@@ -44,7 +44,7 @@
 	/** @param {string} path */
 	function navCurrent(path) {
 		const current = page.url.pathname.replace(/\/+$/, '') || '/';
-		const target = `${base}${path}`.replace(/\/+$/, '') || '/';
+		const target = withBase(path).replace(/\/+$/, '') || '/';
 		return current === target ? 'page' : undefined;
 	}
 
@@ -115,7 +115,7 @@
 		rel="alternate"
 		type="application/rss+xml"
 		title="Sample Mods: latest releases"
-		href="{base}/releases.xml"
+		href={withBase('/releases.xml')}
 	/>
 </svelte:head>
 
@@ -123,7 +123,7 @@
 
 <header class="site-topbar">
 	<div class="site-topbar-inner">
-		<a class="brand-lockup" href="{base}/" aria-current={navCurrent('/')} use:padSweep>
+		<a class="brand-lockup" href={withBase('/')} aria-current={navCurrent('/')} use:padSweep>
 			<LogoMark class="brand-mark" />
 			<span class="wordmark">{SITE_NAME}</span>
 		</a>
@@ -131,7 +131,7 @@
 		<nav class="site-nav" aria-label="Primary">
 			<ul id="primary-menu" class="nav-links" class:open={menuOpen}>
 				{#each navLinks as [path, label] (path)}
-					<li><a class="nav-link" href="{base}{path}" aria-current={navCurrent(path)}>{label}</a></li>
+					<li><a class="nav-link" href={withBase(path)} aria-current={navCurrent(path)}>{label}</a></li>
 				{/each}
 			</ul>
 			<button
@@ -204,18 +204,18 @@
 
 			<nav class="footer-nav" aria-labelledby="footer-explore">
 				<span class="footer-sections-label" id="footer-explore">Explore</span>
-				<a href="{base}/">Catalog</a>
-				<a href="{base}/releases/">Releases</a>
-				<a href="{base}/makers/">Makers</a>
-				<a href="{base}/boots/">Launchers</a>
-				<a href="{base}/scene/">Scene</a>
-				<a href="{base}/submit/">Submit</a>
+				<a href={withBase('/')}>Catalog</a>
+				<a href={withBase('/releases/')}>Releases</a>
+				<a href={withBase('/makers/')}>Makers</a>
+				<a href={withBase('/boots/')}>Launchers</a>
+				<a href={withBase('/scene/')}>Scene</a>
+				<a href={withBase('/submit/')}>Submit</a>
 			</nav>
 
 			<nav class="footer-sections" aria-labelledby="footer-browse">
 				<span class="footer-sections-label" id="footer-browse">Browse sections</span>
 				{#each SECTIONS as sec (sec)}
-					<a href="{base}/?section={sectionSingular(sec)}"
+					<a href={withBase(`/?section=${sectionSingular(sec)}`)}
 						>{sec === 'dev' ? 'Dev' : sectionLabel(sec)}</a
 					>
 				{/each}
@@ -226,20 +226,20 @@
 	<div class="footer-bottom">
 		<div class="site-footer-inner footer-bottom-inner">
 			<nav class="footer-info" aria-label="Site information">
-				<a href="{base}/about/">About</a>
-				<a href="{base}/privacy/">Privacy</a>
-				<a href="{base}/licence/">Licence</a>
+				<a href={withBase('/about/')}>About</a>
+				<a href={withBase('/privacy/')}>Privacy</a>
+				<a href={withBase('/licence/')}>Licence</a>
 			</nav>
 			<nav class="footer-data-links" aria-label="Contact and resources">
 				<a href="mailto:{CONTACT_EMAIL}">Contact</a>
-				<a href="{base}/releases.xml">RSS feed</a>
-				<a href="{base}/catalog.json">Public JSON</a>
+				<a href={withBase('/releases.xml')}>RSS feed</a>
+				<a href={withBase('/catalog.json')}>Public JSON</a>
 			</nav>
 			<p class="footer-disclaimer">
 				An independent, community-maintained index of mods, apps, games, tools and
 				guides for the Akai MPC Sample. Not affiliated with or endorsed by Akai Professional /
 				inMusic Brands. Installing mods or firmware is at your
-				<a href="{base}/about/">own risk</a>.
+				<a href={withBase('/about/')}>own risk</a>.
 			</p>
 		</div>
 	</div>

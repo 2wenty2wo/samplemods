@@ -1,5 +1,5 @@
 <script>
-	import CheckIcon from '$lib/CheckIcon.svelte';
+	import CheckIcon from '#lib/CheckIcon.svelte';
 
 	/** @type {{ state: 'ok' | 'fail' | 'unknown' | 'none', firmware?: string, title?: string, reportUrl?: string }} */
 	let { state, firmware = '', title = '', reportUrl = '' } = $props();

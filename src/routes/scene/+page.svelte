@@ -1,17 +1,17 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import rapperMascot from '$lib/mascots/rapper.svg?raw';
-	import { base } from '$app/paths';
-	import SeoHead from '$lib/SeoHead.svelte';
-	import CategoryChip from '$lib/components/CategoryChip.svelte';
-	import { absoluteUrl, defaultShareImage } from '$lib/seo.js';
+	import { padSweep } from '#lib/padSweep.js';
+	import rapperMascot from '#lib/mascots/rapper.svg?raw';
+	import { withBase, basePath } from '#lib/site-paths.js';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 	import {
 		sectionGlow,
 		sectionSingular,
 		initials
-	} from '$lib/categories.js';
-	import { assetUrl } from '$lib/media.js';
-	import { formatCatalogDate } from '$lib/format-date.js';
+	} from '#lib/categories.js';
+	import { assetUrl } from '#lib/media.js';
+	import { formatCatalogDate } from '#lib/format-date.js';
 
 	let { data } = $props();
 	const scene = $derived(data.scene);
@@ -147,14 +147,14 @@
 <SeoHead
 	title="State of the scene · Sample Mods"
 	description="Measured overview of the Akai MPC Sample modding scene: {scene.totals.entries} catalog projects, {scene.totals.makers} makers, and {scene.totals.releases} tracked GitHub releases."
-	url={absoluteUrl('/scene/', base)}
-	image={defaultShareImage(base)}
+	url={absoluteUrl('/scene/', basePath())}
+	image={defaultShareImage(basePath())}
 />
 
 <section class="mpc-hero-band" aria-label="State of the scene overview">
 	<div class="mpc-hero-inner">
 		<div class="hero-crumb">
-			<a href="{base}/">← Catalog</a>
+			<a href={withBase('/')}>← Catalog</a>
 		</div>
 		<div class="mpc-hero-screen scene-screen">
 			<div class="scene-rays" aria-hidden="true"></div>
@@ -180,7 +180,7 @@
 					<span class="scene-stat-word">releases</span>
 				</span>
 				<span class="scene-stat-sep" aria-hidden="true">/</span>
-				<a class="scene-stat scene-stat-link" href="{base}/makers/" style="--accent: var(--mpc-btn-orange)">
+				<a class="scene-stat scene-stat-link" href={withBase('/makers/')} style="--accent: var(--mpc-btn-orange)">
 					<strong class="scene-stat-num">{scene.totals.makers}</strong>
 					<span class="scene-stat-word">makers →</span>
 				</a>
@@ -382,7 +382,7 @@
 			</div>
 			<div class="hbar-list">
 				{#each scene.section_totals as item (item.section)}
-					<a class="hbar-row" href="{base}/?section={sectionSingular(item.section)}">
+					<a class="hbar-row" href={withBase(`/?section=${sectionSingular(item.section)}`)}>
 						<span class="hbar-label">{item.label}</span>
 						<span class="hbar-track" aria-hidden="true">
 							<span
@@ -425,7 +425,7 @@
 			<p class="panel-foot">
 				<strong>{fwLine13}</strong> projects listed for 1.3 · <strong>{fwLine14}</strong>
 				listed for 1.4 ({fwBoth} listed for both).
-				<a href="{base}/boots/">See launcher compatibility →</a>
+				<a href={withBase('/boots/')}>See launcher compatibility →</a>
 			</p>
 		</section>
 	</div>
@@ -442,7 +442,7 @@
 				{#each topHubs as hub (hub.id)}
 					{@const src = thumbUrl(hub.screenshot)}
 					<li>
-						<a class="rank-row" href="{base}{hub.path}">
+						<a class="rank-row" href={withBase(hub.path)}>
 							<div class="rank-left">
 								{#if src}
 									<img class="rank-thumb" {src} alt="" width="36" height="27" loading="lazy" />
@@ -463,7 +463,7 @@
 			</ul>
 			<p class="panel-foot">
 				Launcher boot support across 25 targets is mapped in
-				<a href="{base}/boots/">What boots what →</a>
+				<a href={withBase('/boots/')}>What boots what →</a>
 			</p>
 		</section>
 
@@ -475,7 +475,7 @@
 			<ul class="rank-list mpc-tray mpc-tray-list">
 				{#each activeMakers as maker (maker.id)}
 					<li>
-						<a class="rank-row" href="{base}/maker/{maker.id}/">
+						<a class="rank-row" href={withBase(`/maker/${maker.id}/`)}>
 							<div class="rank-left">
 								{#if maker.avatar}
 									<img
@@ -507,7 +507,7 @@
 				{/each}
 			</ul>
 			<p class="panel-foot">
-				<a href="{base}/makers/">Browse all {scene.totals.makers} makers →</a>
+				<a href={withBase('/makers/')}>Browse all {scene.totals.makers} makers →</a>
 			</p>
 		</section>
 	</div>
@@ -539,7 +539,7 @@
 					{#each nonGithubRecords as rec (rec.id)}
 						<li class="ng-row">
 							<div class="ng-left">
-								<a class="ng-name" href="{base}{rec.path}">{rec.name}</a>
+								<a class="ng-name" href={withBase(rec.path)}>{rec.name}</a>
 								<CategoryChip section={rec.section} class="rank-chip" />
 							</div>
 							<div class="ng-meta">

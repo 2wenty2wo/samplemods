@@ -1,11 +1,11 @@
 <script>
-	import { padSweep } from '$lib/padSweep.js';
-	import shrugMascot from '$lib/mascots/shrug.svg?raw';
-	import { base } from '$app/paths';
+	import { padSweep } from '#lib/padSweep.js';
+	import shrugMascot from '#lib/mascots/shrug.svg?raw';
+	import { withBase } from '#lib/site-paths.js';
 	import { page } from '$app/state';
-	import { SITE_NAME } from '$lib/site.js';
-	import { SECTIONS, sectionLabel, sectionSingular } from '$lib/categories.js';
-	import SearchIcon from '$lib/SearchIcon.svelte';
+	import { SITE_NAME } from '#lib/site.js';
+	import { SECTIONS, sectionLabel, sectionSingular } from '#lib/categories.js';
+	import SearchIcon from '#lib/SearchIcon.svelte';
 
 	const is404 = $derived(page.status === 404);
 </script>
@@ -44,7 +44,7 @@
 <div class="wrap">
 	<div class="error-deck mpc-panel">
 		{#if is404}
-			<form class="error-search" method="get" action="{base}/">
+			<form class="error-search" method="get" action={withBase('/')}>
 				<label class="silk-label" for="error-search">SEARCH CATALOG</label>
 				<div class="error-search-row">
 					<div class="deck-search-wrap">
@@ -70,12 +70,12 @@
 				<span class="silk-label error-browse-label">OR BROWSE</span>
 			{/if}
 			<div class="error-browse-btns">
-				<a class="hw-action-btn blue" href="{base}/">All projects</a>
-				<a class="hw-btn" href="{base}/releases/">Latest releases</a>
-				<a class="hw-btn" href="{base}/makers/">Makers</a>
-				<a class="hw-btn" href="{base}/boots/">Launchers</a>
+				<a class="hw-action-btn blue" href={withBase('/')}>All projects</a>
+				<a class="hw-btn" href={withBase('/releases/')}>Latest releases</a>
+				<a class="hw-btn" href={withBase('/makers/')}>Makers</a>
+				<a class="hw-btn" href={withBase('/boots/')}>Launchers</a>
 				{#each SECTIONS as sec (sec)}
-					<a class="hw-btn" href="{base}/?section={sectionSingular(sec)}"
+					<a class="hw-btn" href={withBase(`/?section=${sectionSingular(sec)}`)}
 						>{sec === 'dev' ? 'Dev' : sectionLabel(sec)}</a
 					>
 				{/each}
