@@ -219,7 +219,8 @@
 			{/if}
 			<p>
 				Only share images you have permission to publish. Show a publicly released build.
-				For the MPC Sample screen, use a real 320×240 capture. For desktop apps and browser projects,
+				Use a native 320×240 capture from MPC Sample hardware or an emulator running MPC Sample firmware. Credit the source and name the emulator if used. An emulator capture does not establish hardware testing.
+				For desktop apps and browser projects,
 				including interactive guides, use a screenshot or the maker’s official artwork at its native resolution.
 				Don’t use mockups or cropped video frames.
 			</p>
