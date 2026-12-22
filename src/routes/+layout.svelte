@@ -72,13 +72,16 @@
 
 	onMount(() => {
 		const sheet = document.querySelector('link#dark-theme');
+		if (!(sheet instanceof HTMLLinkElement)) return;
 		index = Math.max(0, modes.findIndex(item => item.media === sheet.media));
 		ready = true;
 	});
 
 	function toggleTheme() {
+		const sheet = document.querySelector('link#dark-theme');
+		if (!(sheet instanceof HTMLLinkElement)) return;
 		index = next;
-		document.querySelector('link#dark-theme').media = mode.media;
+		sheet.media = mode.media;
 		try {
 			if (mode.name === 'Auto') localStorage.removeItem('samplemods-theme');
 			else localStorage.setItem('samplemods-theme', mode.name.toLowerCase());
@@ -123,13 +126,13 @@
 
 <header class="site-topbar">
 	<div class="site-topbar-inner">
-		<a class="brand-lockup" href={withBase('/')} aria-current={navCurrent('/')} use:padSweep>
+		<a class="brand-lockup" href={withBase('/')} aria-current={navCurrent('/')} {@attach padSweep}>
 			<LogoMark class="brand-mark" />
 			<span class="wordmark">{SITE_NAME}</span>
 		</a>
 
 		<nav class="site-nav" aria-label="Primary">
-			<ul id="primary-menu" class="nav-links" class:open={menuOpen}>
+			<ul id="primary-menu" class={['nav-links', { open: menuOpen }]}>
 				{#each navLinks as [path, label] (path)}
 					<li><a class="nav-link" href={withBase(path)} aria-current={navCurrent(path)}>{label}</a></li>
 				{/each}
@@ -177,7 +180,7 @@
 	<div class="footer-top">
 		<div class="site-footer-inner">
 			<div class="footer-row-main">
-				<div class="footer-brand" use:padSweep>
+				<div class="footer-brand" {@attach padSweep}>
 					<LogoMark class="footer-mark" />
 					<p class="wordmark footer-wordmark">{SITE_NAME}</p>
 				</div>

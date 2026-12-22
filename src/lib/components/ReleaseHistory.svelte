@@ -1,6 +1,8 @@
 <script>
 	import { formatCatalogDate } from '#lib/format-date.js';
 	import { releaseTimeline, releaseHistoryTitle } from '#lib/release-timeline.js';
+	/** @typedef {import('#lib/release-timeline.js').HistoryRelease} HistoryRelease */
+	/** @type {{ mod: { id: string, name: string, status?: string | null }, history: HistoryRelease[] }} */
 	let { mod, history } = $props();
 	let hydrated = $state(false);
 	let expanded = $state(false);
@@ -10,8 +12,8 @@
 	$effect(() => { hydrated = true; });
 </script>
 
-{#snippet releaseContents(release)}
-	{@const title = releaseHistoryTitle(mod.name, release)}
+{#snippet releaseContents(/** @type {HistoryRelease} */ release)}
+	{const title = $derived(releaseHistoryTitle(mod.name, release))}
 	<div class="history-identity">
 		<span class="screen-badge date history-tag" title={release.tag}>{release.tag}</span>
 		<span class="history-name" {title}>{title}</span>
@@ -21,7 +23,7 @@
 	{:else}<span class="unknown-date">Date unknown</span>{/if}
 {/snippet}
 
-<div class="release-history mpc-panel" class:hydrated class:is-expanded={expanded}>
+<div class={['release-history mpc-panel', { hydrated, 'is-expanded': expanded }]}>
 	<div class="history-header">
 		<h3>{history.length} known releases</h3>
 		{#if hydrated}
@@ -30,13 +32,13 @@
 			</button>
 		{/if}
 	</div>
-	{#if timeline.points.length > 1}
+	{#if timeline.points.length > 1 && timeline.first && timeline.last}
 		<div class="history-axis mpc-lcd">
 			<svg viewBox="0 0 600 44" preserveAspectRatio="none" role="img"
 				aria-label="{timeline.points.length} dated releases from {formatCatalogDate(timeline.first.published_at)} to {formatCatalogDate(timeline.last.published_at)}">
 				<line class="axis-line" x1="8" y1="22" x2="592" y2="22" />
 				{#each timeline.points as point (point.tag)}
-					<line class="release-mark" class:is-newest={point.tag === timeline.last.tag}
+					<line class={['release-mark', { 'is-newest': point.tag === timeline.last.tag }]}
 						x1={point.x} x2={point.x} y1="12" y2="32" vector-effect="non-scaling-stroke">
 						<title>{point.tag} · {formatCatalogDate(point.published_at)}</title>
 					</line>

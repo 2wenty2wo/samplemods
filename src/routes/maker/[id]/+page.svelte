@@ -31,7 +31,12 @@
 			sort
 		)
 	);
-	const activity = $derived(showAll ? maker.releases : maker.releases.slice(0, 5));
+	// JSON widens the thumbnail discriminator to string.
+	/** @typedef {import('svelte').ComponentProps<typeof ReleaseRow>['rel']['thumb']['kind']} ThumbKind */
+	const activity = $derived.by(() => {
+		const rows = showAll ? maker.releases : maker.releases.slice(0, 5);
+		return /** @type {typeof rows & Array<{ thumb: { kind: ThumbKind } }>} */ (rows);
+	});
 
 	/** @param {string[]} sections */
 	function formatSectionList(sections) {

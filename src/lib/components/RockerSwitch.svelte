@@ -77,15 +77,13 @@
 </script>
 
 <div
-	class="rocker"
-	class:pill-ready={pillReady}
+	class={['rocker', { 'pill-ready': pillReady }]}
 	bind:this={rockerEl}
 	role="group"
 	aria-label={ariaLabel}
 >
 	<span
-		class="rocker-pill"
-		class:animate={pillAnimate}
+		class={['rocker-pill', { animate: pillAnimate }]}
 		style="--btn-lit: {pillLit}; transform: translateX({pillX}px); width: {pillW}px;"
 		aria-hidden="true"
 	></span>

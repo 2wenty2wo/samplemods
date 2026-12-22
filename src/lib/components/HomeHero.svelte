@@ -1,5 +1,5 @@
 <script>
-	import { padSweep } from '#lib/padSweep.js';
+	import { padSweepOnView } from '#lib/padSweep.js';
 	import winkMascot from '#lib/mascots/wink.svg?raw';
 </script>
 
@@ -16,7 +16,7 @@
 				</div>
 
 				<div class="hero-mascot-slot" aria-hidden="true">
-					<div class="hero-mascot-img mascot" use:padSweep={'view'}>{@html winkMascot}</div>
+					<div class="hero-mascot-img mascot" {@attach padSweepOnView}>{@html winkMascot}</div>
 				</div>
 			</div>
 		</div>

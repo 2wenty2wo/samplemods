@@ -1,5 +1,5 @@
 <script>
-	import { padSweep } from '#lib/padSweep.js';
+	import { padSweepOnView } from '#lib/padSweep.js';
 	import rapperMascot from '#lib/mascots/rapper.svg?raw';
 	import { withBase, basePath } from '#lib/site-paths.js';
 	import SeoHead from '#lib/SeoHead.svelte';
@@ -32,6 +32,7 @@
 
 	// —— 1. Honest zero-baseline Catalog Growth SVG geometry ——
 	const growthChart = $derived.by(() => {
+		/** @type {Array<{ date: string, cumulative_entries: number }> | null} */
 		const pts = scene.catalog_growth;
 		if (!Array.isArray(pts) || pts.length < 2) return null;
 		const W = 500;
@@ -73,6 +74,7 @@
 
 	// —— 2. Honest zero-baseline Weekly Releases Bar Chart ——
 	const weeklyChart = $derived.by(() => {
+		/** @type {Array<{ week_start: string, release_count: number, partial: boolean }>} */
 		const weeks = scene.releases_per_week_since_tracking ?? [];
 		if (!weeks.length) return null;
 		const W = 500;
@@ -117,6 +119,7 @@
 		Math.max(...(scene.section_totals ?? []).map((s) => s.entries), 1)
 	);
 
+	/** @type {Record<string, { label: string, color: string }>} */
 	const fwMeta = {
 		'1.3': { label: '1.3 only', color: 'var(--mpc-screen-amber)' },
 		'1.4': { label: '1.4 only', color: 'var(--mpc-btn-green)' },
@@ -159,7 +162,7 @@
 		<div class="mpc-hero-screen scene-screen">
 			<div class="scene-rays" aria-hidden="true"></div>
 			<div class="scene-mascot-slot" aria-hidden="true">
-				<div class="scene-mascot-img mascot" style="aspect-ratio: 1122 / 1270" use:padSweep={'view'}>{@html rapperMascot}</div>
+				<div class="scene-mascot-img mascot" style="aspect-ratio: 1122 / 1270" {@attach padSweepOnView}>{@html rapperMascot}</div>
 			</div>
 			<div class="mpc-hero-top">
 				<div>
@@ -403,7 +406,7 @@
 			</div>
 			<div class="fw-stack" role="img" aria-label="Share of projects by recorded firmware support">
 				{#each scene.firmware_split.exclusive as item (item.key)}
-					{@const meta = fwMeta[item.key] ?? { label: item.key, color: '#7a7d87' }}
+					{const meta = $derived(fwMeta[item.key] ?? { label: item.key, color: '#7a7d87' })}
 					<div
 						style="width: {((item.entries / scene.totals.entries) * 100).toFixed(2)}%; background: {meta.color};"
 						title="{meta.label}: {item.entries}"
@@ -412,7 +415,7 @@
 			</div>
 			<div class="fw-legend">
 				{#each scene.firmware_split.exclusive as item (item.key)}
-					{@const meta = fwMeta[item.key] ?? { label: item.key, color: '#7a7d87' }}
+					{const meta = $derived(fwMeta[item.key] ?? { label: item.key, color: '#7a7d87' })}
 					<div class="fw-leg-item">
 						<span class="fw-leg-label">
 							<i class="fw-swatch" style="background: {meta.color};"></i>
@@ -440,7 +443,7 @@
 			</div>
 			<ul class="rank-list mpc-tray mpc-tray-list">
 				{#each topHubs as hub (hub.id)}
-					{@const src = thumbUrl(hub.screenshot)}
+					{const src = $derived(thumbUrl(hub.screenshot))}
 					<li>
 						<a class="rank-row" href={withBase(hub.path)}>
 							<div class="rank-left">

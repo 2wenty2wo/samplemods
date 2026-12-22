@@ -6,7 +6,6 @@ import { releaseDisplayLabel } from '#lib/release-label.js';
 /**
  * Strip HTML tags and headings to build a clean one-line plain-text excerpt.
  * @param {string | null | undefined} html
- * @param {string} [fallback='']
  * @returns {string}
  */
 export function releaseExcerpt(html) {
@@ -27,8 +26,12 @@ export function releaseExcerpt(html) {
 
 /**
  * Flatten and sort all releases across every catalog entry (newest first).
- * @param {Array<any>} [entries=mods]
- * @param {Record<string, any>} [entryDetails=details]
+ * @param {Array<{ id: string, name: string, author: string, section: string,
+ *   status?: string | null, repo?: string | null, screenshots?: string[], logo?: string | null }>} [entries=mods]
+ * @param {Record<string, { releases?: Array<{
+ *   tag: string, name?: string | null, label?: string, published_at?: string | null,
+ *   html_url?: string | null, body_html?: string | null, prerelease?: boolean, truncated?: boolean
+ * }> }>} [entryDetails=details]
  */
 export function getAllReleases(entries = mods, entryDetails = details) {
 	/** @type {Array<{

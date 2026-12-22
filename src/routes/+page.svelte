@@ -1,5 +1,6 @@
 <script>
 	import { tick } from 'svelte';
+	import { fromAction } from 'svelte/attachments';
 	import autoAnimate from '@formkit/auto-animate';
 	import { afterNavigate } from '$app/navigation';
 	import { basePath } from '#lib/site-paths.js';
@@ -208,7 +209,7 @@
 			</div>
 		</div>
 	{:else}
-		<ul class="card-grid" use:animateGrid>
+		<ul class="card-grid" {@attach fromAction(animateGrid)}>
 			{#each filtered as mod (mod.id)}
 				<li class="card-item">
 					<EntryCard {mod} {pixelatedUrls} {onScreenImageLoad} layout={cardLayout} />

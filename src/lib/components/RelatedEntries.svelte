@@ -27,7 +27,10 @@
 
 	/** @type {{
 	 *   mod: any,
-	 *   byId: Record<string, any>,
+	 *   byId: Record<string, {
+	 *     id: string, section: string, name: string, screenshots: string[], logo: string | null,
+	 *     firmware_lines?: string[], imported_compat_row?: CompatRow
+	 *   }>,
 	 *   compatibleIds: string[],
 	 *   launcherIds: string[],
 	 *   bootReportUrl?: string,
@@ -275,7 +278,7 @@
 </script>
 
 {#if showEcosystem || groups.length}
-	<div class="related-stack mpc-panel" class:hydrated>
+	<div class={['related-stack mpc-panel', { hydrated }]}>
 		{#if showEcosystem && ecosystemLine}
 			<section class="detail-section ecosystem-summary" aria-label="Related projects">
 				<h2 class="silk-heading">Related projects</h2>
@@ -286,11 +289,10 @@
 		{/if}
 
 		{#each groups as group (group.key)}
-			{@const open = !hydrated || isExpanded(group.key) || group.ids.length <= ROW_CAP}
-			{@const hasMatrixLink = group.key === 'boots' || (group.key === 'compatible' && modIsBootLauncher)}
+			{const open = $derived(!hydrated || isExpanded(group.key) || group.ids.length <= ROW_CAP)}
+			{const hasMatrixLink = $derived(group.key === 'boots' || (group.key === 'compatible' && modIsBootLauncher))}
 			<section
-				class="detail-section related-group"
-				class:is-expanded={open}
+				class={['detail-section related-group', { 'is-expanded': open }]}
 				data-group={group.key}
 			>
 				<div class="related-group-head">
@@ -306,26 +308,26 @@
 				{#if group.ids.length}
 				<ul class="related-row-list mpc-tray mpc-tray-list">
 					{#each group.ids as id, index}
-						{@const rel = byId[id]}
-						{@const row = group.withCompat ? compatRows?.[id] : null}
-						{@const isBootsRow = group.key === 'boots'}
-						{@const importedRow = isBootsRow ? (rel?.imported_compat_row ?? null) : null}
-						{@const bootStates = isBootsRow && rel ? Object.fromEntries(
+						{const rel = $derived(byId[id])}
+						{const row = $derived(group.withCompat ? compatRows?.[id] : null)}
+						{const isBootsRow = $derived(group.key === 'boots')}
+						{const importedRow = $derived(isBootsRow ? (rel?.imported_compat_row ?? null) : null)}
+						{const bootStates = $derived(isBootsRow && rel ? Object.fromEntries(
 							(rel.firmware_lines ?? []).map((line) => [line, bootFirmwareState(rel, mod.id, line, importedRow, mod.firmware_lines)])
-						) : {}}
-						{@const hasBootDetails =
-							isBootsRow && Boolean(row?.versions || row?.versions_1_4 || row?.notes || Object.values(bootStates).includes('fail'))}
-						{@const capped = index >= ROW_CAP}
-						<li class="related-row-item" class:is-capped={capped}>
+						) : {})}
+						{const hasBootDetails = $derived(
+							isBootsRow && Boolean(row?.versions || row?.versions_1_4 || row?.notes || Object.values(bootStates).includes('fail'))
+						)}
+						{const capped = $derived(index >= ROW_CAP)}
+						<li class={['related-row-item', { 'is-capped': capped }]}>
 							{#if rel}
-								{@const media = rowMedia(rel)}
-								<div class="related-row" class:related-row-boots={isBootsRow} style="--pad-glow: {sectionGlow(rel.section)}">
+								{const media = $derived(rowMedia(rel))}
+								<div class={['related-row', { 'related-row-boots': isBootsRow }]} style="--pad-glow: {sectionGlow(rel.section)}">
 									<a class="related-row-link" href={withBase(entryPath(rel))}>
 										<div class="related-thumb" aria-hidden="true">
 											{#if media.src}
 												<img
-													class="screen-img"
-													class:is-logo={media.kind === 'logo'}
+													class={['screen-img', { 'is-logo': media.kind === 'logo' }]}
 													src={media.src}
 													alt=""
 													loading="lazy"
@@ -366,14 +368,14 @@
 									{/if}
 								</div>
 								{#if hasBootDetails}
-									{@const summaryLines = formatBootDetailsLines(
+									{const summaryLines = $derived(formatBootDetailsLines(
 										mod.name,
 										rel.name,
 										row,
 										{ ...compatMeta?.[rel.id], only14: rel.firmware_lines?.length === 1 && rel.firmware_lines[0] === '1.4' },
 										bootStates, Boolean(importedRow)
-									)}
-									{@const sourceUrl = importedRow ? compatMeta?.[rel.id]?.source : ''}
+									))}
+									{const sourceUrl = $derived(importedRow ? compatMeta?.[rel.id]?.source : '')}
 									<details class="boot-details">
 										<summary class="boot-details-summary">
 											<CaretIcon />

@@ -149,8 +149,7 @@
 				</p>
 				<button
 					type="button"
-					class="reset-link"
-					class:is-hidden={!(section || firmware || query)}
+					class={['reset-link', { 'is-hidden': !(section || firmware || query) }]}
 					tabindex={section || firmware || query ? 0 : -1}
 					aria-hidden={!(section || firmware || query) ? 'true' : undefined}
 					onclick={() => {
@@ -189,7 +188,7 @@
 					class="section-explainer"
 					style="--explainer-accent: {displayedAccent || 'var(--mpc-btn-orange)'}"
 				>
-					<span class="explainer-text" class:is-swapping={explainerSwapping}>
+					<span class={['explainer-text', { 'is-swapping': explainerSwapping }]}>
 						{displayedExplainer || '\u00a0'}
 					</span>
 				</p>
@@ -197,7 +196,7 @@
 		</div>
 	</div>
 
-	<div class="deck-bottom-row" class:more-open={moreOpen}>
+	<div class={['deck-bottom-row', { 'more-open': moreOpen }]}>
 		<div class="deck-field search-field">
 			<label class="silk-label" for="mod-search">SEARCH CATALOG</label>
 			<div class="deck-search-wrap">

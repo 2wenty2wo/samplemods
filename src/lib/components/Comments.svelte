@@ -15,22 +15,18 @@
 	/**
 	 * Inject Giscus's own script tag directly into the mount container (no wrapper library).
 	 * @param {HTMLElement} node
-	 * @param {Record<string, string>} scriptAttrs
 	 */
-	function mountGiscus(node, scriptAttrs) {
+	function mountGiscus(node) {
+		if (!attrs) return;
 		const script = document.createElement('script');
 		script.src = GISCUS_SCRIPT_SRC;
 		script.async = true;
 		script.crossOrigin = 'anonymous';
-		for (const [key, value] of Object.entries(scriptAttrs)) {
+		for (const [key, value] of Object.entries(attrs)) {
 			script.setAttribute(key, value);
 		}
 		node.appendChild(script);
-		return {
-			destroy() {
-				node.replaceChildren();
-			}
-		};
+		return () => node.replaceChildren();
 	}
 </script>
 
@@ -52,7 +48,7 @@
 			{/if}
 		</p>
 		{#key pathname}
-			<div class="giscus-mount" use:mountGiscus={attrs}></div>
+			<div class="giscus-mount" {@attach mountGiscus}></div>
 		{/key}
 	</section>
 {/if}

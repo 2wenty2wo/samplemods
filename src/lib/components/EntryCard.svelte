@@ -58,8 +58,7 @@ import { withBase } from '#lib/site-paths.js';
 </script>
 
 <article
-	class="pad-card"
-	class:is-row={layout === 'row'}
+	class={['pad-card', { 'is-row': layout === 'row' }]}
 	style="--pad-glow: {sectionGlow(mod.section)}"
 	aria-labelledby="card-section-{mod.id} card-title-{mod.id}"
 	aria-describedby={hostByline ? `card-plugin-${mod.id}` : undefined}
@@ -68,9 +67,10 @@ import { withBase } from '#lib/site-paths.js';
 	<div class="bezel-screen card-screen">
 		{#if media.src}
 			<img
-				class="screen-img"
-				class:is-logo={media.kind === 'logo'}
-				class:pixelated={media.kind === 'shot' && pixelatedUrls[media.src]}
+				class={['screen-img', {
+					'is-logo': media.kind === 'logo',
+					pixelated: media.kind === 'shot' && pixelatedUrls[media.src]
+				}]}
 				src={media.src}
 				alt=""
 				loading="lazy"

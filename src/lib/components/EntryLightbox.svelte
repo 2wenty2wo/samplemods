@@ -96,8 +96,7 @@
 	{:else if current?.kind === 'image'}
 		<div class="bezel-screen lightbox-screen">
 			<img
-				class="screen-img"
-				class:pixelated={pixelatedUrls[current.src]}
+				class={['screen-img', { pixelated: pixelatedUrls[current.src] }]}
 				src={current.src}
 				alt={current.alt}
 				fetchpriority="low"

@@ -32,13 +32,14 @@
 	import { formatCatalogDate } from '#lib/format-date.js';
 
 	let { data } = $props();
+	/** @type {Partial<NonNullable<typeof data.mod>>} */
 	const mod = $derived(data.mod ?? {});
 	const byId = $derived(Object.fromEntries((data.mods ?? []).map((m) => [m.id, m])));
 	const logoSrc = $derived(assetUrl(mod.logo));
-	const shots = $derived((mod.screenshots ?? []).map((p) => assetUrl(p)).filter(Boolean));
+	const shots = $derived((mod.screenshots ?? []).map((p) => assetUrl(p)).filter((src) => src !== null));
 	const videos = $derived(mod.videos ?? []);
 	const install = $derived(installLabel(mod.install));
-	const glow = $derived(sectionGlow(mod.section));
+	const glow = $derived(sectionGlow(mod.section ?? ''));
 	const priceChip = $derived(priceBadge(mod.price));
 	const siteHost = $derived(hostnameOf(mod.website));
 	const shareImage = $derived(
@@ -46,7 +47,7 @@
 	);
 	const detailTitle = $derived(`${mod.name} · ${SITE_NAME}`);
 	const detailUrl = $derived(
-		absoluteUrl(data.redirectTo ? data.redirectTo : data.canonicalPath, basePath())
+		absoluteUrl(data.redirectTo ?? data.canonicalPath, basePath())
 	);
 	const editOnGithubUrl = $derived(
 		mod.id && mod.section ? githubEditEntryUrl({ id: mod.id, section: mod.section }) : '#'
@@ -259,7 +260,7 @@
 
 <SeoHead
 	title={data.redirectTo ? `Redirecting · ${SITE_NAME}` : detailTitle}
-	description={data.redirectTo ? `This project moved to ${data.redirectTo}.` : mod.description}
+	description={data.redirectTo ? `This project moved to ${data.redirectTo}.` : mod.description ?? ''}
 	url={detailUrl}
 	image={shareImage}
 	type={data.redirectTo ? 'website' : 'article'}
@@ -341,7 +342,9 @@
 				repo={mod.repo && mod.status !== 'removed' ? mod.repo : null}
 			/>
 		</div>
-		<ProjectSuggestions {mod} suggestions={data.suggestions} />
+		{#if data.mod && data.suggestions}
+			<ProjectSuggestions mod={data.mod} suggestions={data.suggestions} />
+		{/if}
 	</article>
 
 	<EntryLightbox

@@ -88,7 +88,7 @@
 </script>
 
 {#if compact}
-	<article class="release-row is-compact" class:no-version={!showVersion} style="--pad-glow: {glow}">
+	<article class={['release-row is-compact', { 'no-version': !showVersion }]} style="--pad-glow: {glow}">
 		<!-- The whole row is one link to the entry page. -->
 		<a
 			class="compact-grid"
@@ -99,8 +99,7 @@
 				<div class="bezel-screen release-bezel">
 					{#if thumbSrc}
 						<img
-							class="screen-img"
-							class:is-logo={rel.thumb?.kind === 'logo'}
+							class={['screen-img', { 'is-logo': rel.thumb?.kind === 'logo' }]}
 							src={thumbSrc}
 							alt=""
 							loading="lazy"
@@ -129,8 +128,7 @@
 			{#if fullDate}
 				<!-- Compact: hide until onMount sets `now` so absolute→relative text never flashes. -->
 				<time
-					class="release-pub-date compact-date"
-					class:date-ready={dateReady}
+					class={['release-pub-date compact-date', { 'date-ready': dateReady }]}
 					datetime={rel.published_at ?? ''}
 					title={dateTitle ?? fullDate}
 					aria-label={fullDate}
@@ -157,8 +155,7 @@
 				<div class="bezel-screen release-bezel">
 					{#if thumbSrc}
 						<img
-							class="screen-img"
-							class:is-logo={rel.thumb?.kind === 'logo'}
+							class={['screen-img', { 'is-logo': rel.thumb?.kind === 'logo' }]}
 							src={thumbSrc}
 							alt=""
 							loading="lazy"

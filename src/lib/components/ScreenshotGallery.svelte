@@ -1,5 +1,6 @@
 <script>
 	import { tick } from 'svelte';
+	import { fromAction } from 'svelte/attachments';
 	import autoAnimate from '@formkit/auto-animate';
 	import { partitionMediaTiles } from '#lib/media-gallery.js';
 
@@ -30,9 +31,8 @@
 		const firstRevealed = split.visible.length;
 		expanded = true;
 		await tick();
-		/** @type {HTMLButtonElement | undefined} */
 		const target = gridEl?.querySelectorAll('button.shot-thumb-btn')[firstRevealed];
-		target?.focus();
+		if (target instanceof HTMLButtonElement) target.focus();
 	}
 
 	async function collapse() {
@@ -64,7 +64,7 @@
 			bind:this={gridEl}
 			class="shot-grid"
 			style="--media-cols: {mediaCols}"
-			use:autoAnimate={{ duration: 200, easing: 'ease-out' }}
+			{@attach fromAction(autoAnimate, () => ({ duration: 200, easing: 'ease-out' }))}
 		>
 			{#each split.visible as src, i (src)}
 				<li>
@@ -74,8 +74,7 @@
 						onclick={(e) => openLightbox(src, `${mod.name} screenshot ${i + 1}`, e.currentTarget)}
 					>
 						<img
-							class="screen-img"
-							class:pixelated={pixelatedUrls[src]}
+							class={['screen-img', { pixelated: pixelatedUrls[src] }]}
 							{src}
 							alt="{mod.name} screenshot {i + 1}"
 							onload={(e) => onScreenImageLoad(e, src)}
@@ -95,15 +94,15 @@
 						onclick={expand}
 					>
 						<span
-							class="mosaic-grid"
-							class:is-two={split.collage.length === 2}
-							class:is-three={split.collage.length === 3}
+							class={['mosaic-grid', {
+								'is-two': split.collage.length === 2,
+								'is-three': split.collage.length === 3
+							}]}
 							aria-hidden="true"
 						>
 							{#each split.collage as thumb (thumb)}
 								<img
-									class="mosaic-img"
-									class:pixelated={pixelatedUrls[thumb]}
+									class={['mosaic-img', { pixelated: pixelatedUrls[thumb] }]}
 									src={thumb}
 									alt=""
 									loading="lazy"

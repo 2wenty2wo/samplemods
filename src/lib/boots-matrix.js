@@ -6,6 +6,26 @@
 
 import { entryPath } from './categories.js';
 
+/**
+ * @typedef {{ versions?: string | null, versions_1_4?: string | null }} BootVersions
+ * @typedef {Record<string, { entries?: Record<string, BootVersions>, source?: string }>} BootCompat
+ * @typedef {{
+ *   firmware_lines?: string[], compatible?: string[],
+ *   no_boot?: Record<string, string[] | undefined>, compatible_firmware?: Record<string, string[] | undefined>
+ * }} BootEvidence
+ * @typedef {BootEvidence & {
+ *   id: string, name: string, section: string, tags?: string[], status?: string | null,
+ *   archived?: boolean | null, logo?: string | null, screenshots?: string[]
+ * }} BootEntry
+ * @typedef {Record<string, ReturnType<typeof bootFirmwareState>>} BootStates
+ * @typedef {{
+ *   id: string, name: string, section: string, path: string, status: string | null,
+ *   logo: string | null, screenshot: string | null
+ * }} MatrixEntry
+ * @typedef {MatrixEntry & { archived: boolean, firmware_lines: string[] }} BootColumn
+ * @typedef {MatrixEntry & { cells: Record<string, ReturnType<typeof buildCell> | null> }} BootRow
+ */
+
 /** Preferred column order; archived launchers still sort last within unknowns. */
 const LAUNCHER_ORDER = ['sampleboot', 'mpselector', 'hs-boot', 'mpc-boot-thingy'];
 
@@ -23,7 +43,7 @@ function hasVersion(value) {
 }
 
 /**
- * @param {Array<{ id: string }>} launchers
+ * @param {BootEntry[]} launchers
  */
 function sortLaunchers(launchers) {
 	return [...launchers].sort((a, b) => {
@@ -42,6 +62,12 @@ function sortLaunchers(launchers) {
 /**
  * One boot result per launcher, project and firmware. Failure wins; a version label
  * alone is never firmware evidence. Inputs use normalized catalog firmware strings.
+ * @param {BootEvidence} launcher
+ * @param {string} targetId
+ * @param {string} fw
+ * @param {BootVersions | null} [importedRow]
+ * @param {string[]} [targetLines]
+ * @returns {'ok' | 'fail' | 'unknown' | 'none'}
  */
 export function bootFirmwareState(launcher, targetId, fw, importedRow = null, targetLines = []) {
 	const lines = launcher.firmware_lines ?? [];
@@ -52,12 +78,19 @@ export function bootFirmwareState(launcher, targetId, fw, importedRow = null, ta
 	return targetLines.length && !targetLines.includes(fw) ? 'none' : 'unknown';
 }
 
+/**
+ * @param {BootEntry} launcher
+ * @param {BootEntry} target
+ * @param {BootVersions | null} importedRow
+ */
 function buildCell(launcher, target, importedRow) {
+	/** @type {BootStates} */
 	const states = {};
+	/** @type {Record<string, string>} */
 	const titles = {};
 	for (const fw of launcher.firmware_lines ?? []) {
 		const state = bootFirmwareState(launcher, target.id, fw, importedRow, target.firmware_lines);
-		const version = fw === '1.3' || launcher.firmware_lines.length === 1
+		const version = fw === '1.3' || launcher.firmware_lines?.length === 1
 			? importedRow?.versions : importedRow?.versions_1_4;
 		const label = { ok: 'Boots', fail: "Didn't boot", unknown: 'Not confirmed', none: 'Not listed' }[state];
 		states[fw] = state;
@@ -67,8 +100,8 @@ function buildCell(launcher, target, importedRow) {
 }
 
 /**
- * @param {Array<Record<string, any>>} mods
- * @param {Record<string, { entries?: Record<string, any> }> | null | undefined} compatFile
+ * @param {BootEntry[]} mods
+ * @param {BootCompat | null | undefined} compatFile
  */
 export function buildBootsMatrix(mods, compatFile = {}) {
 	const byId = Object.fromEntries(mods.map((m) => [m.id, m]));
@@ -86,17 +119,7 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 		.map((id) => byId[id])
 		.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 
-	/** @type {Array<{
-	 *   id: string,
-	 *   name: string,
-	 *   section: string,
-	 *   path: string,
-	 *   status: string | null,
-	 *   archived: boolean,
-	 *   firmware_lines: string[],
-	 *   logo: string | null,
-	 *   screenshot: string | null
-	 * }>} */
+	/** @type {BootColumn[]} */
 	const columns = launchers.map((launcher) => {
 		const archived = Boolean(launcher.archived) || launcher.status === 'removed';
 		const firmware_lines = launcher.firmware_lines ?? [];
@@ -118,8 +141,9 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 	/** @type {Set<string>} */
 	const rowsWith14 = new Set();
 
+	/** @type {BootRow[]} */
 	const rows = targets.map((target) => {
-		/** @type {Record<string, ReturnType<typeof buildCell> | null>} */
+		/** @type {BootRow['cells']} */
 		const cells = {};
 		for (const launcher of launchers) {
 			const listed = (launcher.compatible ?? []).includes(target.id);
@@ -158,7 +182,11 @@ export function buildBootsMatrix(mods, compatFile = {}) {
 	};
 }
 
-/** Hide other firmware columns, keeping confirmed and unconfirmed applicable pairs. */
+/**
+ * Hide other firmware columns, keeping confirmed and unconfirmed applicable pairs.
+ * @param {{ columns: BootColumn[], rows: BootRow[] }} matrix
+ * @param {string} fw
+ */
 export function filterBootsMatrix(matrix, fw) {
 	const columns = matrix.columns
 		.map((col) => ({ ...col, firmware_lines: col.firmware_lines.filter((line) => !fw || line === fw) }))

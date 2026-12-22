@@ -32,7 +32,7 @@
 </script>
 
 {#if releases.length || newEntries.length}
-	<div class="hw-band top-strips-wrap" class:is-paired={hasBoth} class:is-hydrated={hydrated}>
+	<div class={['hw-band top-strips-wrap', { 'is-paired': hasBoth, 'is-hydrated': hydrated }]}>
 		{#if hasBoth}
 			<div class="mobile-strip-rocker">
 				<RockerSwitch
@@ -43,12 +43,11 @@
 			</div>
 		{/if}
 
-		<div class="top-strips-grid" class:is-paired={hasBoth}>
+		<div class={['top-strips-grid', { 'is-paired': hasBoth }]}>
 			{#if releases.length}
 				<section
 					id="strip-panel-releases"
-					class="strip-panel latest-releases-band"
-					class:mobile-hidden={hasBoth && hydrated && mobileTab !== 'releases'}
+					class={['strip-panel latest-releases-band', { 'mobile-hidden': hasBoth && hydrated && mobileTab !== 'releases' }]}
 					style="--band-led: var(--mpc-btn-orange)"
 					aria-label="Latest releases"
 				>
@@ -81,8 +80,7 @@
 			{#if newEntries.length}
 				<section
 					id="strip-panel-new"
-					class="strip-panel new-entries-band"
-					class:mobile-hidden={hasBoth && hydrated && mobileTab !== 'new'}
+					class={['strip-panel new-entries-band', { 'mobile-hidden': hasBoth && hydrated && mobileTab !== 'new' }]}
 					style="--band-led: var(--mpc-btn-green)"
 					aria-label="New in the catalog"
 				>

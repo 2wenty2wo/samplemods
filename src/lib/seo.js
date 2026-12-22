@@ -32,20 +32,21 @@ export function absoluteAssetUrl(rel, base = '') {
 
 /**
  * Pick the best share image for an entry, falling back to the site default.
- * @param {{ screenshots?: string[], logo?: string | null }} entry
+ * @param {{ name?: string, screenshots?: string[], logo?: string | null }} entry
  * @param {string} [base='']
  */
 export function entryShareImage(entry, base = '') {
-	const shot = entry.screenshots?.[0];
+	const shot = absoluteAssetUrl(entry.screenshots?.[0], base);
 	if (shot) {
 		return {
-			url: absoluteAssetUrl(shot, base),
+			url: shot,
 			alt: `${entry.name ?? 'Entry'} screenshot`
 		};
 	}
-	if (entry.logo) {
+	const logo = absoluteAssetUrl(entry.logo, base);
+	if (logo) {
 		return {
-			url: absoluteAssetUrl(entry.logo, base),
+			url: logo,
 			alt: `${entry.name ?? 'Entry'} logo`
 		};
 	}
