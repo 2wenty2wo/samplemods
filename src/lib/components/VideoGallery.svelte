@@ -1,5 +1,6 @@
 <script>
 	import { tick } from 'svelte';
+	import { fromAction } from 'svelte/attachments';
 	import autoAnimate from '@formkit/auto-animate';
 	import { partitionMediaTiles } from '#lib/media-gallery.js';
 
@@ -61,7 +62,7 @@
 			bind:this={gridEl}
 			class="video-grid"
 			style="--media-cols: {mediaCols}"
-			use:autoAnimate={{ duration: 200, easing: 'ease-out' }}
+			{@attach fromAction(autoAnimate, () => ({ duration: 200, easing: 'ease-out' }))}
 		>
 			{#each split.visible as video (video.id)}
 				<li class="video-item">
@@ -97,9 +98,10 @@
 						onclick={expand}
 					>
 						<span
-							class="mosaic-grid"
-							class:is-two={split.collage.length === 2}
-							class:is-three={split.collage.length === 3}
+							class={['mosaic-grid', {
+								'is-two': split.collage.length === 2,
+								'is-three': split.collage.length === 3
+							}]}
 							aria-hidden="true"
 						>
 							{#each split.collage as thumb (thumb.id)}

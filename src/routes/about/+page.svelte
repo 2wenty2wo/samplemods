@@ -1,5 +1,5 @@
 <script>
-	import { padSweep } from '#lib/padSweep.js';
+	import { padSweepOnView } from '#lib/padSweep.js';
 	import aboutMascot from '#lib/mascots/about.svg?raw';
 	import ExternalIcon from '#lib/ExternalIcon.svelte';
 	import { withBase, basePath } from '#lib/site-paths.js';
@@ -31,7 +31,7 @@
 		<div class="mpc-hero-screen about-screen">
 			<div class="about-rays" aria-hidden="true"></div>
 			<div class="about-mascot-slot" aria-hidden="true">
-				<div class="about-mascot-img mascot" style="aspect-ratio: 1182 / 1205" use:padSweep={'view'}>{@html aboutMascot}</div>
+				<div class="about-mascot-img mascot" style="aspect-ratio: 1182 / 1205" {@attach padSweepOnView}>{@html aboutMascot}</div>
 			</div>
 			<p class="mpc-hero-kicker">ABOUT THIS PROJECT</p>
 			<h1 class="mpc-hero-title">About {SITE_NAME}</h1>

@@ -1,5 +1,5 @@
 <script>
-	import { padSweep } from '#lib/padSweep.js';
+	import { padSweepOnView } from '#lib/padSweep.js';
 	import heartMascot from '#lib/mascots/heart.svg?raw';
 	import ExternalIcon from '#lib/ExternalIcon.svelte';
 	/** @type {{
@@ -21,7 +21,7 @@
 </script>
 
 <section class="hw-band contributors-band" aria-label="Contributors">
-	<div class="contributors-mascot mascot" style="aspect-ratio: 1047 / 1199" use:padSweep={'view'}>{@html heartMascot}</div>
+	<div class="contributors-mascot mascot" style="aspect-ratio: 1047 / 1199" {@attach padSweepOnView}>{@html heartMascot}</div>
 	<div class="hw-band-inner">
 		<div class="hw-band-head">
 			<h2 class="silk-heading hw-band-title">Contributors</h2>

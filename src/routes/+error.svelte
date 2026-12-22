@@ -1,5 +1,5 @@
 <script>
-	import { padSweep } from '#lib/padSweep.js';
+	import { padSweepOnView } from '#lib/padSweep.js';
 	import shrugMascot from '#lib/mascots/shrug.svg?raw';
 	import { withBase } from '#lib/site-paths.js';
 	import { page } from '$app/state';
@@ -20,7 +20,7 @@
 		<div class="mpc-hero-screen error-screen">
 			<div class="error-rays" aria-hidden="true"></div>
 			<div class="error-mascot-slot" aria-hidden="true">
-				<div class="error-mascot-img mascot" style="aspect-ratio: 1212 / 1207" use:padSweep={'view'}>{@html shrugMascot}</div>
+				<div class="error-mascot-img mascot" style="aspect-ratio: 1212 / 1207" {@attach padSweepOnView}>{@html shrugMascot}</div>
 			</div>
 			<div class="error-kicker-row">
 				<p class="mpc-hero-kicker">ERROR {page.status}</p>
@@ -65,7 +65,7 @@
 			</form>
 		{/if}
 
-		<div class="error-browse" class:has-divider={is404}>
+		<div class={['error-browse', { 'has-divider': is404 }]}>
 			{#if is404}
 				<span class="silk-label error-browse-label">OR BROWSE</span>
 			{/if}

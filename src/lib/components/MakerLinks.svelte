@@ -31,7 +31,7 @@
 {#if entries.length}
 	<div class="maker-links">
 		{#each entries as [key, href] (key)}
-			{@const Icon = brands[key][0]}
+			{const Icon = $derived(brands[key][0])}
 			<a class="maker-link-pill" href={href} target="_blank" rel="noopener noreferrer">
 				<Icon /><span>{brands[key][1]}</span>
 			</a>

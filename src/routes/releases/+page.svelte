@@ -1,5 +1,6 @@
 <script>
-	import { padSweep } from '#lib/padSweep.js';
+	import { padSweepOnView } from '#lib/padSweep.js';
+	import { fromAction } from 'svelte/attachments';
 	import releaseMascot from '#lib/mascots/release.svg?raw';
 	import autoAnimate from '@formkit/auto-animate';
 	import { withBase, basePath } from '#lib/site-paths.js';
@@ -92,7 +93,7 @@
 		<div class="mpc-hero-screen release-screen">
 			<div class="release-rays" aria-hidden="true"></div>
 			<div class="release-mascot-slot" aria-hidden="true">
-				<div class="release-mascot-img mascot" style="aspect-ratio: 1489 / 980" use:padSweep={'view'}>{@html releaseMascot}</div>
+				<div class="release-mascot-img mascot" style="aspect-ratio: 1489 / 980" {@attach padSweepOnView}>{@html releaseMascot}</div>
 			</div>
 			<p class="mpc-hero-kicker">RELEASE FEED</p>
 			<h1 class="mpc-hero-title">Latest Releases</h1>
@@ -141,11 +142,11 @@
 			<p class="empty-title">No releases found in this section.</p>
 		</div>
 	{:else}
-		<div class="day-groups" use:autoAnimate={feedAnimation}>
+		<div class="day-groups" {@attach fromAction(autoAnimate, () => feedAnimation)}>
 			{#each grouped as group (group.day)}
 				<section class="detail-section day-section" aria-label={group.label}>
 					<h2 class="silk-heading day-heading">{group.label}</h2>
-					<ul class="release-feed-list" use:autoAnimate={feedAnimation}>
+					<ul class="release-feed-list" {@attach fromAction(autoAnimate, () => feedAnimation)}>
 						{#each group.items as rel (rel.key)}
 							<li>
 								<ReleaseRow {rel} />

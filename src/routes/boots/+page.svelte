@@ -1,5 +1,5 @@
 <script>
-	import { padSweep } from '#lib/padSweep.js';
+	import { padSweepOnView } from '#lib/padSweep.js';
 	import sdcardMascot from '#lib/mascots/sdcard.svg?raw';
 	import { afterNavigate } from '$app/navigation';
 	import { withBase, basePath } from '#lib/site-paths.js';
@@ -78,12 +78,11 @@
 </script>
 
 {#snippet entryThumb(/** @type {BootRow} */ entry, /** @type {number} */ w)}
-	{@const media = thumb(entry)}
+	{const media = $derived(thumb(entry))}
 	<span class="bezel-screen entry-thumb" style="width: {w}px; border-width: 1.5px" aria-hidden="true">
 		{#if media.src}
 			<img
-				class="screen-img"
-				class:is-logo={media.kind === 'logo'}
+				class={['screen-img', { 'is-logo': media.kind === 'logo' }]}
 				src={media.src}
 				alt=""
 				loading="lazy"
@@ -95,12 +94,11 @@
 {/snippet}
 
 {#snippet launcherThumb(/** @type {BootColumn} */ entry)}
-	{@const media = thumb(entry)}
+	{const media = $derived(thumb(entry))}
 	<span class="bezel-screen" style="width: 2.75rem; border-width: 2px" aria-hidden="true">
 		{#if media.src}
 			<img
-				class="screen-img"
-				class:is-logo={media.kind === 'logo'}
+				class={['screen-img', { 'is-logo': media.kind === 'logo' }]}
 				src={media.src}
 				alt=""
 				loading="lazy"
@@ -112,7 +110,7 @@
 {/snippet}
 
 {#snippet cellBody(/** @type {BootRow} */ row, /** @type {BootColumn} */ col, /** @type {string} */ line, chip = false)}
-	{@const cell = row.cells[col.id]}
+	{const cell = $derived(row.cells[col.id])}
 	<BootFirmwareStatus
 		state={cell?.states[line] ?? 'none'}
 		firmware={chip ? line : undefined}
@@ -138,7 +136,7 @@
 				</div>
 
 				<div class="boots-mascot-slot" aria-hidden="true">
-					<div class="boots-mascot-img mascot" style="aspect-ratio: 1476 / 885" use:padSweep={'view'}>{@html sdcardMascot}</div>
+					<div class="boots-mascot-img mascot" style="aspect-ratio: 1476 / 885" {@attach padSweepOnView}>{@html sdcardMascot}</div>
 				</div>
 			</div>
 		</div>
@@ -185,8 +183,7 @@
 							<th
 								scope="colgroup"
 								colspan={col.firmware_lines.length}
-								class="col-launcher"
-								class:is-archived={col.archived}
+								class={['col-launcher', { 'is-archived': col.archived }]}
 							>
 								<a href={withBase(col.path)} class="launcher-head">
 									{@render launcherThumb(col)}
@@ -201,7 +198,7 @@
 					<tr>
 						{#each filtered.columns as col (col.id)}
 							{#each col.firmware_lines as line, index (line)}
-								<th scope="col" class="col-fw" class:launcher-start={index === 0}>FW {line}</th>
+								<th scope="col" class={['col-fw', { 'launcher-start': index === 0 }]}>FW {line}</th>
 							{/each}
 						{/each}
 					</tr>
@@ -220,7 +217,7 @@
 							</th>
 							{#each filtered.columns as col (col.id)}
 								{#each col.firmware_lines as line, index (line)}
-									<td class="cell" class:launcher-start={index === 0} class:is-archived={col.archived}>
+									<td class={['cell', { 'launcher-start': index === 0, 'is-archived': col.archived }]}>
 										{@render cellBody(row, col, line)}
 									</td>
 								{/each}

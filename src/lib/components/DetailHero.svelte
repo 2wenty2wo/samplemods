@@ -70,17 +70,17 @@
 			<div class="hero-screen-col">
 				<button
 					type="button"
-					class="bezel-screen hero-bezel"
-					class:is-clickable={!!heroMedia.src}
+					class={['bezel-screen hero-bezel', { 'is-clickable': !!heroMedia.src }]}
 					disabled={!heroMedia.src}
 					onclick={() => heroMedia.src && openLightbox(heroMedia.src, `${mod.name} preview`)}
 					aria-label={heroMedia.src ? `Enlarge ${mod.name} preview` : undefined}
 				>
 					{#if heroMedia.src}
 						<img
-							class="screen-img"
-							class:is-logo={heroMedia.kind === 'logo'}
-							class:pixelated={heroMedia.kind === 'shot' && pixelatedUrls[heroMedia.src]}
+							class={['screen-img', {
+								'is-logo': heroMedia.kind === 'logo',
+								pixelated: heroMedia.kind === 'shot' && pixelatedUrls[heroMedia.src]
+							}]}
 							src={heroMedia.src}
 							alt="{mod.name} screen capture"
 							width="320"

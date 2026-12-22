@@ -1,5 +1,6 @@
 <script>
-	import { padSweep } from '#lib/padSweep.js';
+	import { padSweepOnView } from '#lib/padSweep.js';
+	import { fromAction } from 'svelte/attachments';
 	import crownMascot from '#lib/mascots/crown.svg?raw';
 	import autoAnimate from '@formkit/auto-animate';
 	import { withBase, basePath } from '#lib/site-paths.js';
@@ -63,7 +64,7 @@
 		<div class="mpc-hero-screen makers-screen">
 			<div class="makers-rays" aria-hidden="true"></div>
 			<div class="makers-mascot-slot" aria-hidden="true">
-				<div class="makers-mascot-img mascot" style="aspect-ratio: 1089 / 1264" use:padSweep={'view'}>{@html crownMascot}</div>
+				<div class="makers-mascot-img mascot" style="aspect-ratio: 1089 / 1264" {@attach padSweepOnView}>{@html crownMascot}</div>
 			</div>
 			<div class="mpc-hero-top">
 				<div class="hero-copy">
@@ -107,13 +108,13 @@
 		<p class="results-line" role="status" aria-live="polite">
 			Showing <strong>{visibleMakers.length}</strong> of {data.makers.length} makers
 		</p>
-		<ul class="makers-grid" use:autoAnimate={{ duration: 200, easing: 'ease-out' }}>
+		<ul class="makers-grid" {@attach fromAction(autoAnimate, () => ({ duration: 200, easing: 'ease-out' }))}>
 			{#each visibleMakers as maker (maker.id)}
 				<li>
 					<a class="maker-row mpc-panel" href={withBase(`/maker/${maker.id}/`)}>
 						{#if maker.thumbs?.length}
 							<div class="maker-bg-collage" aria-hidden="true">
-								<div class="collage-track" class:is-single={maker.thumbs.length === 1}>
+								<div class={['collage-track', { 'is-single': maker.thumbs.length === 1 }]}>
 									{#each maker.thumbs as thumb (thumb)}
 										<span class="collage-tile">
 											<img
