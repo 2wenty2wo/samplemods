@@ -443,8 +443,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-21T15:23:10Z",
-    "last_commit_at": "2026-12-21T15:22:53Z",
+    "pushed_at": "2026-12-21T17:04:10Z",
+    "last_commit_at": "2026-12-21T16:45:26Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -1445,8 +1445,8 @@
     "database_id": 1484993054,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-18T17:39:40Z",
-    "last_commit_at": "2026-12-18T17:39:13Z",
+    "pushed_at": "2026-12-21T18:55:35Z",
+    "last_commit_at": "2026-12-21T18:52:51Z",
     "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
@@ -1454,10 +1454,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "dualbank-2-v0.3.4",
-      "published_at": "2026-12-14T20:38:12Z"
+      "tag": "dualbank-sc-send-v0.1.5",
+      "published_at": "2026-12-21T18:55:38Z"
     },
     "releases": [
+      {
+        "tag": "dualbank-sc-send-v0.1.5",
+        "name": "DualBank SC Send 0.1.5",
+        "prerelease": false,
+        "published_at": "2026-12-21T18:55:38Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-sc-send-v0.1.5",
+        "body": "The plugin's Q-Link file listed 4 of the 16 knobs, and the MPC ignores such a file; it now lists all 16. Sound and parameters unchanged. This build has not been tried on an MPC yet.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      },
       {
         "tag": "dualbank-sc-send-v0.1.4",
         "name": "DualBank SC Send 0.1.4",
@@ -3170,8 +3179,8 @@
     "database_id": 1502368915,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-19T19:18:26Z",
-    "last_commit_at": "2026-12-19T19:18:26Z",
+    "pushed_at": "2026-12-21T18:55:38Z",
+    "last_commit_at": "2026-12-21T18:49:18Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3179,10 +3188,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-18T17:45:29Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-21T18:55:41Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Mothz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-21T18:55:41Z",
+        "html_url": "https://github.com/GreasyCratez/Mothz/releases/tag/v0.2.0",
+        "body": "New 3D look: a charcoal panel with walnut cheeks, machined knobs and four square glass XY pads. Sound, parameters and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Mothz 0.1.0",
@@ -3196,10 +3214,10 @@
     "inspections": {
       "mothz": {
         "latest": {
-          "fingerprint": "sha256:af1a20b7a9f6b014f387255b4abc2842c857cdb55931e79b3748b69e65e733c1",
+          "fingerprint": "sha256:56dbddeb225ec0dace231e9d09bf16d12485638874d8e12a8e48af24075f2bd5",
           "controls": {
             "name": "Mothz",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3448,8 +3466,8 @@
     "database_id": 1504992040,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-21T01:10:05Z",
-    "last_commit_at": "2026-12-21T00:56:44Z",
+    "pushed_at": "2026-12-21T18:55:38Z",
+    "last_commit_at": "2026-12-21T18:50:44Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3457,10 +3475,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.5",
-      "published_at": "2026-12-21T01:10:09Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-21T18:55:43Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Nine Livez 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-21T18:55:43Z",
+        "html_url": "https://github.com/GreasyCratez/NineLivez/releases/tag/v0.2.0",
+        "body": "New 3D pedal on a wood desk with a black control deck. Sound, parameters, programs and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.5",
         "name": "Nine Livez 0.1.5",
@@ -4368,8 +4395,8 @@
     "database_id": 1497178792,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-19T19:18:46Z",
-    "last_commit_at": "2026-12-19T19:18:46Z",
+    "pushed_at": "2026-12-21T18:54:59Z",
+    "last_commit_at": "2026-12-21T18:54:02Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4377,10 +4404,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.1",
-      "published_at": "2026-12-17T14:23:20Z"
+      "tag": "v0.2.2",
+      "published_at": "2026-12-21T18:55:01Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.2",
+        "name": "Rockz 0.2.2",
+        "prerelease": false,
+        "published_at": "2026-12-21T18:55:01Z",
+        "html_url": "https://github.com/GreasyCratez/Rockz/releases/tag/v0.2.2",
+        "body": "Internal clean-up only (a compiler warning fixed in the source). Sound, parameters, look and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.2.1",
         "name": "Rockz 0.2.1",
@@ -4403,10 +4439,10 @@
     "inspections": {
       "rockz": {
         "latest": {
-          "fingerprint": "sha256:2a53d66cb7215e91d365dcaac4671ff611b6da971bf970994aeebbcf58238e31",
+          "fingerprint": "sha256:a1792222f0d062ca27adb82a9c4ed4ee2fd682b15e52d92003cfdc2c525d005f",
           "controls": {
             "name": "Rockz",
-            "version": "0.2.1",
+            "version": "0.2.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -10537,8 +10573,8 @@
     "database_id": 1290369582,
     "stars": 9,
     "forks": 0,
-    "pushed_at": "2026-12-21T02:46:25Z",
-    "last_commit_at": "2026-12-15T04:58:30Z",
+    "pushed_at": "2026-12-21T17:47:29Z",
+    "last_commit_at": "2026-12-21T17:47:28Z",
     "contributors": 3,
     "open_issues": 4,
     "license": "MIT",
@@ -10546,10 +10582,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.26",
-      "published_at": "2026-12-15T04:56:47Z"
+      "tag": "v0.1.27",
+      "published_at": "2026-12-21T17:50:27Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.27",
+        "name": "Le Resampler v0.1.27",
+        "prerelease": false,
+        "published_at": "2026-12-21T17:50:27Z",
+        "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.27",
+        "body": "## Le Resampler v0.1.27\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
+        "truncated": false
+      },
       {
         "tag": "v0.1.26",
         "name": "Le Resampler v0.1.26",
@@ -10566,15 +10611,6 @@
         "published_at": "2026-12-07T21:43:51Z",
         "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.25",
         "body": "## Le Resampler v0.1.25\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.24",
-        "name": "Le Resampler v0.1.24",
-        "prerelease": false,
-        "published_at": "2026-11-30T21:14:46Z",
-        "html_url": "https://github.com/flug/Le-Resampler/releases/tag/v0.1.24",
-        "body": "## Le Resampler v0.1.24\n\nAutomatic weekly release.\nSee the [commit history](https://github.com/flug/Le-Resampler/commits/main) for details.\n\n## Downloads\n\n| Platform | File |\n|----------|------|\n| macOS (Universal — Apple Silicon + Intel) | `Le Resampler_*_universal.dmg` |\n| Windows | `Le Resampler_*_x64-setup.exe` |\n| Linux | `le-resampler_*_amd64.AppImage` |\n\n## macOS — Homebrew\n\n```bash\nbrew tap flugv1/Le-Resampler https://github.com/flugv1/Le-Resampler\nbrew install --cask le-resampler\n```\n\n[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/flugv1t)",
         "truncated": false
       }
     ],
@@ -10681,8 +10717,8 @@
     "database_id": 1497157672,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-20T18:37:31Z",
-    "last_commit_at": "2026-12-20T18:33:41Z",
+    "pushed_at": "2026-12-21T20:46:21Z",
+    "last_commit_at": "2026-12-21T20:46:20Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -10690,10 +10726,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "fatstack-mpc-v1.1.0",
-      "published_at": "2026-12-19T03:40:00Z"
+      "tag": "fatstack-mpc-v1.2.0",
+      "published_at": "2026-12-21T20:42:24Z"
     },
     "releases": [
+      {
+        "tag": "fatstack-mpc-v1.2.0",
+        "name": "Fatstack 1.2.0 — Smaller MPC UI, clearer controls",
+        "prerelease": false,
+        "published_at": "2026-12-21T20:42:24Z",
+        "html_url": "https://github.com/freqheads/fatstack-mpc/releases/tag/fatstack-mpc-v1.2.0",
+        "body": "# Fatstack 1.2.0\n\nFatstack by FreqHeads adds weight, warmth and punch through stereo saturation, peak compression and tone shaping. It is very close sonically to Sausage Fattener.\n\n- Reduce estimated decoded MPC UI image memory from **54.30 MB to 8.48 MB — an 84.4% reduction** (51.79 MiB → 8.08 MiB). Shared artwork, cropped full-resolution ring tiles and narrow meter strips preserve the full-resolution background, original meter scale and all 65 animation positions. This is an RGBA asset estimate; actual process RAM includes host overhead and buffers.\n- Add crisp orange outlines showing which control the data wheel will change, with narrow Output focus and tightly fitted footer labels. Tapping Oversampling, Auto Gain or Mix labels focuses the corresponding control.\n- Restore reliable knob touch handling, popup backgrounds and selected Oversampling artwork. Meter bars now release immediately after clipping while the separate red clip indication holds for 750 ms.\n- Preserve sound, plugin identity, parameter IDs, seven factory presets, saved-project compatibility and 1× oversampling defaults. Shared runtime building blocks use the pinned DSP Lab implementation.\n\n**Device verified:** the exact final SDK ZIP was installed on MPC XL (Gen2), OS 3.11.0.12, all 76 files were verified by readback, the MPC app restarted, and the user accepted the final UI on December 21, 2026. Gen1 hardware and measured CPU/RAM remain unverified. Native/sanitizer, skin, package and universal Mac functional/state checks pass; both OpenMPC CPU archives pass catalog checks with zero warnings. A fresh meter/audio regression compares 11,624,580 samples exactly. Existing sound-comparison studies remain the evidence for reference matching; no new comparison campaign is claimed.\n\nMPC requires OS 3.10.1+ with Enable Enhancements and External Plugin Support. For manual installation, use **Fatstack-1.2.0-mpc-sdk.zip** or **Fatstack-1.2.0-mpc.zip**, extract the complete plugin folder into `VST2 Plugins`, save your project, then restart the MPC app. ARMv7 and AArch64 archives support OpenMPC installers.\n\nThe Mac download is a universal Apple Silicon/Intel VST3 for macOS 11+, locally ad-hoc signed and not notarized. The desktop-source ZIP contains corresponding plugin and pinned dependency sources and build instructions. Original plugin code is MIT; dependency licences are included.\n\nSee **VALIDATION.json** and **SHA256SUMS** for exact artifact hashes and check scope, and the [source release record](https://github.com/freqheads/fatstack-mpc/tree/fatstack-mpc-v1.2.0/measurements/releases/1.2.0) for details.\n",
+        "truncated": false
+      },
       {
         "tag": "fatstack-mpc-v1.1.0",
         "name": "Fatstack 1.1",
@@ -10710,15 +10755,6 @@
         "published_at": "2026-12-18T20:53:03Z",
         "html_url": "https://github.com/freqheads/fatstack-mpc/releases/tag/fatstack-mpc-v1.0.0",
         "body": "# Fatstack 1.0.0\n\nFatstack by FreqHeads adds weight, warmth and punch through stereo saturation and peak compression. Shape the sound with Gain, Fatness and Color, then use Mix, Auto Gain and Output to balance it.\n\n- New instances and all seven factory presets select 1× oversampling. Optional 2×, 4× and 8× modes remain available.\n- Smaller 65-frame UI filmstrips keep every texture below 16384 pixels while preserving the MPC page layout and touch targets.\n- Gain spans −36…+36 dB, with the Gain–Fatness–Color control order and corrected normalized mapping.\n- Saved projects retain explicit oversampling settings; factory presets preserve Output trim. Parameter IDs and plugin identity remain stable.\n\nRequires MPC OS 3.10.1+ with External Plugin Support. Original code is MIT licensed; third-party notices are included. ARMv7 and AArch64 catalog archives pass with zero warnings. Native and sanitizer checks cover presets, popups, meters, idle recovery and DSP parity.\n\n**Gen2 verified:** user-tested on MPC XL, OS 3.11.0.12, December 18, 2026. UI fit, 1× defaults, audio/controls, all presets, popups, Q-Links and project save/reload passed. Gen1 is unverified.\n\nExisting normalized Gain automation from the earlier narrower range changes behavior away from the center; saved plain-value Gain settings preserve their level within Float precision. Fatstack remains an approximate independent response model, with no sample-identity or inaudibility claim.\n\nDownloads: `Fatstack-1.0.0-mpc.zip` is the original SDK folder for manual copying or the official SDK installer. OpenMPC uses the per-CPU `armv7` / `aarch64` archives; `mpc-sdk` is the converted universal alternative. See SHA256SUMS and VALIDATION.json.\n",
-        "truncated": false
-      },
-      {
-        "tag": "fatstack-mpc-v0.2.19",
-        "name": "Fatstack 0.2.19 — MPC preview",
-        "prerelease": true,
-        "published_at": "2026-12-15T21:51:08Z",
-        "html_url": "https://github.com/freqheads/fatstack-mpc/releases/tag/fatstack-mpc-v0.2.19",
-        "body": "Fatstack 0.2.19 by FreqHeads is an MPC effect under the MIT license.\n\nMake your leads bigger, your bass hit harder, and your drums demand attention. Fatstack adds body, punch, and attitude to put your sound front and center.\n\nFatstack adds weight, warmth, and punch to drums, bass, synths, and full mixes through saturation and peak compression. Shape the tone with Fatness and Color, blend the effect with Mix, and manage levels with Auto Gain, a dedicated output fader, and stereo peak meters. Oversampling helps keep higher frequencies clean as you push the effect harder.\n\n- Plugin display name is Fatstack, with FreqHeads as manufacturer.\n- Oversampling opens a labeled popup and closes after selecting any row, including the current choice.\n- MIX opens a horizontal slider and closes about 400 ms after changes stop; both popups also close on an outside tap.\n- Popup dismissal works without host idle callbacks or active audio processing.\n- Output spans -24 to +12 dB; stereo meters span -60 to +6 dBFS with upper clipping bars. Factory presets preserve Output.\n- Defaults: 4x oversampling, Auto Gain Off, Mix 100%; unchanged CnFs UID, 17 parameter IDs and 32-frame latency.\n\nRequires MPC OS 3.10.1 or later with Enable Enhancements and External Plugin Support. MPC Sample Knob FX require firmware 1.4.0+ and microSD installation; the Sample does not show this skin.\n\nThe 0.2.18 skin and popup repair were confirmed by the user on an MPC XL running OS 3.11.0.12 on December 15, 2026. Version 0.2.19 changes only the display-name/tab caption and descriptive metadata; this exact version has not been installed. It is published as a prerelease, without a new tested.json or Verified claim. Gen1 hardware and device CPU remain unmeasured. The screenshot is an offline composition of native assets.\n\nNative, ARM32 and ARM64 builds, canonical parity, saved-state/preset, no-idle popup, audio, clipping, Auto Gain and sanitizer checks cover the release. Per-CPU OpenMPC archives use current upstream installer templates, preserve the SDK paths and include MIT/BSD notices. Five established filmstrips exceed the recommended 16384-pixel height; the checker warnings are disclosed. No bundled audio, ROMs or proprietary firmware is included.\n",
         "truncated": false
       }
     ],
@@ -10944,8 +10980,8 @@
     "database_id": 1456080083,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-17T00:28:26Z",
-    "last_commit_at": "2026-12-16T05:18:14Z",
+    "pushed_at": "2026-12-21T19:38:45Z",
+    "last_commit_at": "2026-12-21T19:33:28Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -10964,7 +11000,7 @@
     "pushed_at": "2026-11-27T00:39:39Z",
     "last_commit_at": "2026-11-27T00:39:39Z",
     "contributors": 3,
-    "open_issues": 1,
+    "open_issues": 2,
     "license": "MIT",
     "description": "Liminal Hz for MPC OS - Convolution reverb plugin",
     "default_branch": "main",
@@ -11161,8 +11197,8 @@
     "database_id": 1466360060,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-20T15:08:58Z",
-    "last_commit_at": "2026-12-20T15:08:22Z",
+    "pushed_at": "2026-12-21T17:24:21Z",
+    "last_commit_at": "2026-12-21T17:24:18Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -11174,6 +11210,15 @@
       "published_at": "2026-12-19T12:45:21Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.7.2-sp16.4",
+        "name": "hdslave Foundry 0.7.2-sp16.4 (SP-16)",
+        "prerelease": false,
+        "published_at": "2026-12-21T17:23:54Z",
+        "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/sp16-v0.7.2-sp16.4",
+        "body": "Foundry's SP-16 build now keeps a drum's earlier hit ringing when the same drum is struck again with Choke off. Each drum keeps its own attack voice and a shared pool of sixteen tail slots carries earlier hits. A choke group, a note-specific choke and a track-wide choke still cut their hits, and one trigger's flam and sub-step rolls keep their original retriggering. The desktop and MPC Sample builds are unchanged.\n\nAll 97 standard and 106 DriftOS audio fingerprints were regenerated for this change because repeated hits now sum their old tail and their new strike. The NEON and non-NEON ARM builds match across all 106 DriftOS renders, and the desktop build's fingerprints are unchanged. These were software tests under ARM emulation. Physical SP-16 timing and listening are pending.\n\nRepeated-hit scenes cost more on the SP-16: in Cortex-A9 QEMU at 44.1 kHz and 64 frames, the dense repeated-hit scene peaked at 523,648 guest instructions per call, up from 282,736, while a single strike per drum kept its sound and nearly the same cost.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `2fab5290148839e83117ffc9ac0e1cf2a7ca55ab`.\n\nSHA-256 for `Foundry-0.7.2-sp16.4-SP-16.zip` is `34bbf2ae130d68e82e82d8c9d6d6d1cb1399d9f576e736d53fcb0d30846214ae`.\n",
+        "truncated": false
+      },
       {
         "tag": "sp16-v0.7.2-sp16.3",
         "name": "hdslave Foundry 0.7.2-sp16.3 (SP-16)",
@@ -11190,15 +11235,6 @@
         "published_at": "2026-12-19T12:45:21Z",
         "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/v0.7.2",
         "body": "Studio 808 Alt, Studio 909 Alt and Studio 606 Alt join the original kits. Kick Punch, Snap Time and Asymmetry are neutral on older projects.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `8e4b58fd8a05bebc6037bfdf97d3c4d30a71032b`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-Foundry-MPC-Sample-v0.7.2.zip` is `99f07ff9db18635c84086e3147f2b84f916ee55e76381915b61fea19d5b1daaf`.\n",
-        "truncated": false
-      },
-      {
-        "tag": "sp16-v0.7.2-sp16.1",
-        "name": "hdslave Foundry 0.7.2-sp16.1 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-19T12:45:11Z",
-        "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/sp16-v0.7.2-sp16.1",
-        "body": "Studio 808 Alt, Studio 909 Alt and Studio 606 Alt join the original kits. Kick Punch, Snap Time and Asymmetry are neutral on older projects.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `8e4b58fd8a05bebc6037bfdf97d3c4d30a71032b`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `Foundry-0.7.2-sp16.1-SP-16.zip` is `e31991399a247f9c6f6fe63fe1982bb6eccfa23bfcc260e7bf05d816aee7fccf`.\n",
         "truncated": false
       }
     ],
@@ -11704,8 +11740,8 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 305,
-    "forks": 80,
+    "stars": 306,
+    "forks": 81,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
     "contributors": 2,
@@ -11890,7 +11926,7 @@
   "jacob-sabella/mpc-addin-remote": {
     "full_name": "jacob-sabella/mpc-addin-remote",
     "database_id": 1403287848,
-    "stars": 12,
+    "stars": 13,
     "forks": 5,
     "pushed_at": "2026-12-20T15:27:05Z",
     "last_commit_at": "2026-12-20T15:10:41Z",
@@ -12552,12 +12588,12 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 320,
+    "stars": 321,
     "forks": 38,
-    "pushed_at": "2026-12-21T15:20:43Z",
-    "last_commit_at": "2026-12-21T15:20:42Z",
+    "pushed_at": "2026-12-22T00:40:23Z",
+    "last_commit_at": "2026-12-22T00:40:23Z",
     "contributors": 4,
-    "open_issues": 29,
+    "open_issues": 30,
     "license": "GPL-3.0",
     "description": "Custom firmware for M-VAVE FM-1",
     "default_branch": "main",
@@ -12742,7 +12778,7 @@
   "keremimo/greasycratez-panels": {
     "full_name": "keremimo/greasycratez-panels",
     "database_id": 1500670718,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-12-21T13:49:09Z",
     "last_commit_at": "2026-12-21T13:19:46Z",
@@ -12842,7 +12878,7 @@
     "pushed_at": "2026-12-20T11:52:19Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 21,
+    "open_issues": 26,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -13654,11 +13690,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 248,
-    "forks": 162,
-    "pushed_at": "2026-12-21T12:28:55Z",
-    "last_commit_at": "2026-12-21T12:28:55Z",
-    "contributors": 139,
-    "open_issues": 51,
+    "forks": 163,
+    "pushed_at": "2026-12-21T23:19:03Z",
+    "last_commit_at": "2026-12-21T23:19:03Z",
+    "contributors": 140,
+    "open_issues": 56,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -13703,8 +13739,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-21T13:38:14Z",
-    "last_commit_at": "2026-12-21T13:38:09Z",
+    "pushed_at": "2026-12-22T00:00:37Z",
+    "last_commit_at": "2026-12-22T00:00:34Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -14121,7 +14157,7 @@
     "pushed_at": "2026-12-13T17:00:46Z",
     "last_commit_at": "2026-12-13T17:00:45Z",
     "contributors": 1,
-    "open_issues": 43,
+    "open_issues": 42,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
