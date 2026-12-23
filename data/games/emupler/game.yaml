@@ -1,0 +1,19 @@
+name: EMUPLER
+description: >-
+  A retro game launcher and media toolkit for the MPC Sample. Load supported ROMs
+  from the SD card, use the built-in Player and Studio, and try five original games.
+repo: OSCILLUNE/emupler
+website: https://oscillune.github.io/emupler/
+author: OSCILLUNE
+tags: [emulator, retro-gaming, games]
+install: sd-card
+# Maker README: "0.2.0 · AKAI MPC Sample firmware 1.4.0.8 tested".
+# https://github.com/OSCILLUNE/emupler#readme
+firmware: 1.4.0.8
+runs_on: [device]
+audience: [player, musician]
+status: beta
+price: free
+source: mixed
+note: Application and cores have separate software licenses; bundled games have an image-only grant. Bring authorized ROMs and any required BIOS.
+readme_link_only: true

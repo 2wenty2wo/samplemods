@@ -26,6 +26,7 @@ body:
         - SampleBoot
         - MP Selector
         - HS Boot
+        - Antonio the Bouncer
     validations:
       required: true
   - type: dropdown

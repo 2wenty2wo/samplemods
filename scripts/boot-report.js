@@ -8,7 +8,7 @@ import { computeFirmwareStatus, normalizeCompatibleFirmware } from './build-data
 import { request, optionalRequest, markdownText } from './check-star-list.js';
 import { bootFirmwareState } from '../src/lib/boots-matrix.js';
 
-const LAUNCHERS = new Map([['SampleBoot', 'sampleboot'], ['MP Selector', 'mpselector'], ['HS Boot', 'hs-boot']]);
+const LAUNCHERS = new Map([['SampleBoot', 'sampleboot'], ['MP Selector', 'mpselector'], ['HS Boot', 'hs-boot'], ['Antonio the Bouncer', 'atb']]);
 const FIELDS = ['Entry', 'Launcher', 'Firmware', 'Entry version', 'Launcher version', 'Result', 'Notes'];
 const MARKER = '<!-- boot-report-bot -->';
 const REPORTS_PER_AUTHOR_PER_WEEK = 5;
@@ -32,7 +32,7 @@ export function parseBootReport(body, entries) {
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || !entry) throw new Error('Please enter a Sample Mods project URL or an existing project ID.');
 	const launcherId = LAUNCHERS.get(fields.Launcher);
 	const launcher = entries.find((entry) => entry.id === launcherId && entry.section === 'tools');
-	if (!launcher) throw new Error('Please choose SampleBoot, MP Selector or HS Boot as the launcher.');
+	if (!launcher) throw new Error('Please choose SampleBoot, MP Selector, HS Boot or Antonio the Bouncer as the launcher.');
 	if (id === launcherId) throw new Error('Please enter the project you launched, rather than the launcher itself.');
 	const firmware = fields.Firmware;
 	if (!['1.3', '1.4'].includes(firmware)) throw new Error('Please choose firmware 1.3 or 1.4 before a PR can be opened.');

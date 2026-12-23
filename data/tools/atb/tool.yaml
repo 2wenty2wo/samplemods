@@ -1,0 +1,28 @@
+name: Antonio the Bouncer
+description: >-
+  A configurable SD-card boot selector for the MPC Sample. Pick an installed mod or
+  return to stock using the DATA encoder or pads; menu entries are plain text.
+repo: OSCILLUNE/atb
+author: OSCILLUNE
+tags: [boot-menu, launcher]
+install: sd-card
+# Maker README: "Version 0.1.0 · Internal build 0.1.0.2 · Physical MPC tested".
+# https://github.com/OSCILLUNE/atb#compatibility-and-recovery
+firmware: 1.4.0.8
+runs_on: [device]
+audience: [musician, player, developer]
+status: beta
+price: free
+source: open
+note: Launcher source is GPL-3.0-or-later; artwork reuse is scoped separately. Back up the entire SD card.
+readme_link_only: true
+# Maker README confirms launches of these three projects on physical firmware 1.4.0.8.
+# https://github.com/OSCILLUNE/atb#compatibility-and-recovery
+compatible:
+  - arpeggigator
+  - sampleterm
+  - emupler
+compatible_firmware:
+  arpeggigator: [1.4]
+  sampleterm: [1.4]
+  emupler: [1.4]
