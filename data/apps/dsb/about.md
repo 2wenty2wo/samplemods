@@ -4,4 +4,4 @@ DSB (Drums. Sample. Bass.) is a standalone music workstation by Henry Skillz. It
 
 Use a spare exFAT card if you can. The [installation guide](https://hsdsb.app/install) includes the download, checksum and SD card updater. Keep the ZIP intact for the updater. The package includes HS Boot and detects the firmware when the card starts.
 
-The [maker’s compatibility page](https://hsdsb.app/compatibility) reports hardware tests on both firmware lines. The 1.0 Public Beta package notes describe hardware testing on 1.3 and emulator testing only on 1.4. Neither source identifies exact firmware builds.
+The maker tested the 1.1 Public Beta on firmware 1.4. The same download includes a build for 1.3, but the maker hasn’t tested this update on 1.3 yet.
