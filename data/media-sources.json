@@ -4693,5 +4693,33 @@
       "repo": "veltrea/amp-detonator",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
+  ],
+  "atb": [
+    {
+      "file": "screenshots/01-splash.webp",
+      "note": "Official native 320×240 splash artwork rendered by ATB; not a hardware or VM capture. Source checked at commit 691ad9ae13f5047c5e2dee6c141858c7f77b14b8.",
+      "repo": "OSCILLUNE/atb",
+      "source": "https://github.com/OSCILLUNE/atb/blob/main/docs/atb-splash.png"
+    },
+    {
+      "file": "screenshots/02-menu.webp",
+      "note": "Official native 320×240 LCD capture from Virtual MPC Sample, firmware 1.4.0.8, ATB build 0.1.0.2. Not a hardware capture. Source checked at commit 691ad9ae13f5047c5e2dee6c141858c7f77b14b8.",
+      "repo": "OSCILLUNE/atb",
+      "source": "https://github.com/OSCILLUNE/atb/blob/main/docs/atb-menu.png"
+    }
+  ],
+  "emupler": [
+    {
+      "file": "screenshots/00-banner.webp",
+      "note": "Official OSCILLUNE promotional cover artwork for EMUPLER. Illustrative image, not a hardware capture or performance benchmark. Source checked at commit 4ab497d5c8f258945b528c89d1b407d6c25fbf02.",
+      "repo": "OSCILLUNE/emupler",
+      "source": "https://github.com/OSCILLUNE/emupler/blob/main/media/emupler-catalog-cover.png"
+    },
+    {
+      "file": "screenshots/01-menu.webp",
+      "source": "https://github.com/OSCILLUNE/emupler/releases/tag/v0.2.0",
+      "repo": "OSCILLUNE/emupler",
+      "note": "Captured by OSCILLUNE directly from the Virtual MPC Sample LCD (firmware 1.4.0.8), exact EMUPLER 0.2.0.69 public installer. Native 320×240; no cropping or video frame. Not a physical hardware capture."
+    }
   ]
 }
