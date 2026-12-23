@@ -40,3 +40,9 @@ jobs:
           files: coverage/lcov.info
           disable_search: true
           fail_ci_if_error: false
+      - name: Build for browser tests if not already built
+        run: test -f build/index.html || npm run build
+      - name: Test desktop and mobile in Chromium
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          npm run test:browser
