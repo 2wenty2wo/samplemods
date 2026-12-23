@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { parseBootReport, editBootReport, syncBootReport } from './boot-report.js';
 
 const entries = [

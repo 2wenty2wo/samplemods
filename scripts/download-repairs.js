@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { render } from './catalog-health.js';
 import { request } from './check-star-list.js';

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { git, publishRepairs } from './publish-repairs.js';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { readEntries, GITHUB_REPO_RE, SECTION_FILES } from './catalog.js';
 import { repoId, cataloguedRepoNames, request } from './check-star-list.js';
 

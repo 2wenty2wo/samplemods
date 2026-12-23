@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { readEntries, SECTION_FILES } from './catalog.js';
 import { createCatalogPullRequest, httpUrl, markdownText, readBody, repoId } from './check-star-list.js';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';

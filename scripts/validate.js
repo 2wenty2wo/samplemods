@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { readEntries } from './catalog.js';
 import { normalizeCompatibleFirmware, pluginFirmwareError, validatePanelFx } from './build-data.js';
