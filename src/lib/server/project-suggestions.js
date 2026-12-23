@@ -9,9 +9,7 @@ const generic = new Set([
 ]);
 
 /**
- * @typedef {{ id: string, name: string, author: string, section: string,
- *   status?: string | null, archived?: boolean | null, tags?: string[],
- *   hosts?: string[], thumbs?: string[], logo?: string | null }} Project
+ * @import { Project } from '../catalog-types.js'
  * @typedef {{ entry: Project, sameSection: boolean, tags: string[], shared: string[], order: string }} Candidate
  */
 

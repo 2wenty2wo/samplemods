@@ -21,14 +21,13 @@
 	/** Visible rows per group before SHOW ALL (after hydration). */
 	const ROW_CAP = 4;
 
-	/** @typedef {{ checked_by: string, versions: string, notes: string, status?: string, versions_1_4?: string }} CompatRow */
+	/** @import { CatalogEntry, CompatRow } from '#lib/catalog-types.js' */
 
 	/** @typedef {{ source?: string, fw14Build?: string | null, only14?: boolean }} CompatMeta */
 
 	/** @type {{
 	 *   mod: any,
-	 *   byId: Record<string, {
-	 *     id: string, section: string, name: string, screenshots: string[], logo: string | null,
+	 *   byId: Record<string, Pick<CatalogEntry, 'id' | 'section' | 'name' | 'screenshots' | 'logo'> & {
 	 *     firmware_lines?: string[], imported_compat_row?: CompatRow
 	 *   }>,
 	 *   compatibleIds: string[],
