@@ -22,6 +22,17 @@ source: open
 # Release notes for MPC Calculator v0.1.0-beta: launches via MP Selector (also stock autorun / SampleBoot).
 compatible:
   - mpc-calculator
+  - mpc-drilla
+  - mpc-quest
+compatible_versions:
+  mpc-drilla: v0.7.0 (source build)
+  mpc-quest: v0.5.0 (source build)
+compatible_firmware:
+  # Maker instructions for MP Selector 1.3.1 or newer on 1.4.0.8, not hardware reports.
+  # https://github.com/zwarag/mpc-drilla/blob/v0.7.0/README.md — Alternative A.
+  mpc-drilla: [1.4]
+  # https://github.com/mattaereal/mpc-quest/blob/eba98b3103ed545f5d69915990ce083bcd0f8b3e/README.md — Option A.
+  mpc-quest: [1.4]
 videos:
   - title: MP Selector Day One Update
     url: https://www.youtube.com/watch?v=9XfHbTKA4xs

@@ -26,6 +26,7 @@ redirect_from: [dsb-boot]
 # Hardware: 1.3 source lineage 19 Nov 2026; first 1.4 Sample run 26 Nov 2026; Classic/Carousel on 1.4.0.8.
 compatible:
   - dsb
+  - fm1exxlsample
   - henryskillz-mod-kit # same author; boots a SampQOL card with D.S.B installed
   - sampqol-os
   - mpc-simple
@@ -40,12 +41,20 @@ compatible:
   - sxl
 compatible_versions:
   # https://hsdsb.app/install — the public kit includes the HS Boot picker, not the separate RC build.
-  dsb: 1.0 Public Beta
+  dsb: 1.1 Public Beta
+  # https://hsdsb.app/update/ — FM-1 boot menu and SampQOL OS panels, not the cover list.
+  fm1exxlsample: v0.0.4-test
+  sampqol-os: v0.5.2
   # Upstream release notes and readme.txt, see https://github.com/jsensurreal/mpc-sxl-releases/releases/tag/alpha.0.1.0
   sxl: alpha.0.1.0
 compatible_firmware:
-  # https://hsdsb.app/install documents the bundled loader on both lines; see DSB for test details.
+  # https://hsdsb.app/install — the maker tested 1.1 on 1.4; the 1.3 build is untested.
   dsb: [1.3, 1.4]
+  # https://hsdsb.app/update/ — FM-1 boot menu support only; no hardware test claimed.
+  fm1exxlsample: [1.3]
+  # The updater directs both lines to pick SampQOL in HS Boot. This is not the 1.4-only alpha.
+  # https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.2
+  sampqol-os: [1.3, 1.4]
   # "This kit is for firmware 1.3.0 (1.3.0.12) only." Existing D.S.B/HS Boot pair; single-firmware project.
   # https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit#readme
   henryskillz-mod-kit: [1.3]
