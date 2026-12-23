@@ -2,7 +2,7 @@
 
 <a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
 
-<img src="https://oscillune.github.io/SampleTERM/assets/sampleterm-banner.webp?v=blue-check" alt="SampleTERM and SampleCHECK by OSCILLUNE: the original MPC and terminal artwork with the blue SampleCHECK scanner mascot facing inward" width="760">
+<img src="https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/main/docs/assets/sampleterm-banner.webp" alt="SampleTERM and SampleCHECK by OSCILLUNE: the original MPC and terminal artwork with the blue SampleCHECK scanner mascot facing inward" width="760">
 
 # SampleTERM
 
@@ -223,20 +223,48 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 </tr></table>
 <!-- YT-WIDGET:END -->
 
-## Also by OSCILLUNE: ArpeggiGator
+## Also by OSCILLUNE
 
-<div align="center">
+<table align="center">
+<tr>
+<td align="center" width="50%"><a href="https://oscillune.github.io/ArpeggiGator/"><img src="https://raw.githubusercontent.com/OSCILLUNE/ArpeggiGator/main/assets/readme-user-banner.webp" height="180" alt="ArpeggiGator"></a></td>
+<td align="center" width="50%"><a href="https://oscillune.github.io/emupler/"><img src="https://raw.githubusercontent.com/OSCILLUNE/emupler/main/media/emupler-catalog-cover.png" height="180" alt="EMUPLER"></a></td>
+</tr>
+<tr>
+<td align="center">Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.</td>
+<td align="center">Retro game launcher and media tools for the AKAI MPC Sample. Load ROMs directly from your SD card.</td>
+</tr>
+<tr>
+<td align="center"><a href="https://oscillune.github.io/ArpeggiGator/">Website ↗</a></td>
+<td align="center"><a href="https://oscillune.github.io/emupler/">Website ↗</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/OSCILLUNE/ArpeggiGator">GitHub ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/emupler">GitHub ↗</a></td>
+</tr>
+</table>
 
-<a href="https://oscillune.github.io/ArpeggiGator/"><img src="docs/assets/arpeggigator-banner.webp" width="360" alt="ArpeggiGator by OSCILLUNE"></a>
-
-Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.
-
-[ArpeggiGator project website ↗](https://oscillune.github.io/ArpeggiGator/) · [User Manual ↗](https://oscillune.github.io/ArpeggiGator/user-manual.html)
-
-</div>
+<table align="center">
+<tr>
+<td align="center" width="50%"><a href="https://github.com/OSCILLUNE/atb#readme"><img src="https://raw.githubusercontent.com/OSCILLUNE/atb/main/docs/atb-splash-3x.png" height="180" alt="Antonio the Bouncer"></a></td>
+<td align="center" width="50%"><a href="https://github.com/OSCILLUNE/hit-speed#readme"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
+</tr>
+<tr>
+<td align="center">One SD card. Pick which installed mod starts on your AKAI MPC Sample, or return to the original interface.</td>
+<td align="center">An original PlayStation homebrew arcade racer with five courses, four drivers and an original soundtrack.</td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/OSCILLUNE/atb/releases/tag/v0.1.0">Downloads ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md">Downloads ↗</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/OSCILLUNE/atb">GitHub ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed">GitHub ↗</a></td>
+</tr>
+</table>
 
 ## Download
 
 [SD-card ZIP, source archives and SHA-256](docs/DOWNLOADS.md) · [Release history](https://github.com/OSCILLUNE/SampleTERM/releases)
 
-[Contributor orientation](BOARDING.md) · [GPL-3.0-or-later](LICENSE) · [Third-party notices](docs/THIRD-PARTY.md) · [ArpeggiGator](https://github.com/OSCILLUNE/ArpeggiGator)
+[Contributor orientation](BOARDING.md) · [GPL-3.0-or-later](LICENSE) · [Third-party notices](docs/THIRD-PARTY.md) · [ArpeggiGator](https://github.com/OSCILLUNE/ArpeggiGator) · [EMUPLER](https://github.com/OSCILLUNE/emupler)

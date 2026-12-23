@@ -1,8 +1,11 @@
 {
   "repos": {
+    "sxbox6621-oss/AjavLimiterMB": 1,
     "Echoscape/Drop-Zone-MPC": 2,
     "kandl/peacock": 2
   },
-  "downloads": {},
+  "downloads": {
+    "https://raw.githubusercontent.com/sxbox6621-oss/AjavLimiterMB/ec362b2a8cd36de9d594b44ea52c9e2cc99acc2d/dist/ajavlimitermb-1.1.0-mpc.zip": 1
+  },
   "failed": {}
 }
