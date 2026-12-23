@@ -1,0 +1,16 @@
+root = true
+
+[*.{js,svelte,ts,json,yaml,yml}]
+end_of_line = lf
+insert_final_newline = true
+
+[*.{js,svelte,ts}]
+indent_style = tab
+
+[*.{json,yaml,yml}]
+indent_style = space
+indent_size = 2
+
+[jsconfig.json]
+indent_style = tab
+indent_size = tab

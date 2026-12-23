@@ -6,20 +6,8 @@ import { SECTION_SINGULAR, sectionSingular, entryPath } from '#lib/categories.js
 import { projectSuggestions } from '#lib/server/project-suggestions.js';
 import { launcherCompatMeta } from '#lib/firmware.js';
 
-/** @typedef {{ checked_by: string, versions: string, notes: string, status?: string, versions_1_4?: string }} CompatRow */
-/** @typedef {Record<string, string[] | undefined>} FirmwareById */
-/** @type {Array<{
- *   id: string, section: string, name: string, description: string, author: string,
- *   status?: string, price?: string, install?: string, website?: string, repo?: string,
- *   tags?: string[], runs_on?: string[], audience?: string[], redirect_from?: string[],
- *   screenshots: string[], logo: string | null, thumbs?: string[],
- *   latest_release: { tag?: string, html_url?: string | null } | null,
- *   last_commit_at: string | null, pushed_at: string | null,
- *   compatible_fx?: string[], fx_panels?: string[], requires?: string[], required_by: string[],
- *   based_on?: string[], derived?: string[], compatible?: string[], launchers?: string[],
- *   hosts?: string[], plugins?: string[], firmware_lines: string[],
- *   compatible_firmware?: FirmwareById, no_boot?: FirmwareById
- * }>} */
+/** @import { CatalogEntry, CompatRow, LauncherCompat } from '#lib/catalog-types.js' */
+/** @type {CatalogEntry[]} */
 const mods = catalog;
 /** @type {Record<string, {
  *   readme_html: string, videos?: Array<{ id: string, title: string }>,
@@ -27,7 +15,7 @@ const mods = catalog;
  *   plugin_controls?: Array<{ name: string, knobs: (string | null)[], shiftKnobs: (string | null)[], changes: string[] }>
  * }>} */
 const details = entryDetails;
-/** @type {Record<string, { source?: string, entries?: Record<string, CompatRow> }>} */
+/** @type {LauncherCompat} */
 const compat = launcherData;
 
 const COMPAT_LAUNCHER_META = launcherCompatMeta(compat);

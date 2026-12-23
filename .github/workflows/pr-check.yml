@@ -31,6 +31,8 @@ jobs:
         run: npm run check
       - name: Validate catalog and scripts
         run: npm run coverage
+      - name: Build and check the production site
+        run: npm run build
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:

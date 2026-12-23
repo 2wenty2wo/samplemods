@@ -132,7 +132,9 @@ Use Node.js 24, npm and Python 3. From the repository root, run `npm ci` once to
 | --- | --- |
 | Catalog data | `npm run validate` |
 | Every PR prepared locally | `npm test` |
-| Site code or new media | `npm run build` as well |
+| Site code or new media | `npm run check` and `npm run build` as well |
+
+PR checks also build the production site and check local links, fragments and media. Warnings fail the type check. Put new JavaScript tests in `scripts/*.test.js` and Python tests in `scripts/test_*.py` for automatic discovery.
 
 For UI changes, follow the [theme guide](docs/theme-spec.md) and include desktop and 390px-wide previews in the PR.
 

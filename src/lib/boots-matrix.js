@@ -7,16 +7,10 @@
 import { entryPath } from './categories.js';
 
 /**
- * @typedef {{ versions?: string | null, versions_1_4?: string | null }} BootVersions
- * @typedef {Record<string, { entries?: Record<string, BootVersions>, source?: string }>} BootCompat
- * @typedef {{
- *   firmware_lines?: string[], compatible?: string[],
- *   no_boot?: Record<string, string[] | undefined>, compatible_firmware?: Record<string, string[] | undefined>
- * }} BootEvidence
- * @typedef {BootEvidence & {
- *   id: string, name: string, section: string, tags?: string[], status?: string | null,
- *   archived?: boolean | null, logo?: string | null, screenshots?: string[]
- * }} BootEntry
+ * @import { BootEvidence, LauncherCompat } from './catalog-types.js'
+ * @typedef {import('./catalog-types.js').BootEntry} BootEntry
+ * @typedef {import('./catalog-types.js').BootVersions} BootVersions
+ * @typedef {LauncherCompat<BootVersions>} BootCompat
  * @typedef {Record<string, ReturnType<typeof bootFirmwareState>>} BootStates
  * @typedef {{
  *   id: string, name: string, section: string, path: string, status: string | null,
