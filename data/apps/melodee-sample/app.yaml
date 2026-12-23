@@ -3,6 +3,7 @@ description: >-
   A 16-track MPC Sample groovebox with drum kits, sampled instruments, VST instruments and effects,
   MIDI tracks, patterns, scenes and song arrangement.
 repo: keremimo/melodee-sample
+release_prefix: v # App releases only; note-models-1 contains models, not the app.
 author: keremimo
 tags:
   - groovebox
