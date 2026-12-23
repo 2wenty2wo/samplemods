@@ -3,6 +3,7 @@ description: >-
   Hdslave Reverie: a pad and chord CLAP synth for the Akai MPC Sample. The pads play jazzy, soulful
   chord progressions on morphing wavetables with an X/Y Motion path and shimmer reverb.
 repo: hdslave/hdslave-Reverie-Synth
+release_prefix: v # Includes MPC Sample builds; desktop-v and sp16-v are separate releases.
 author: hdslave
 tags: [synth, chords]
 runs_on: [device]
