@@ -4706,14 +4706,50 @@
       "note": "Official native 320×240 LCD capture from Virtual MPC Sample, firmware 1.4.0.8, ATB build 0.1.0.2. Not a hardware capture. Source checked at commit 691ad9ae13f5047c5e2dee6c141858c7f77b14b8.",
       "repo": "OSCILLUNE/atb",
       "source": "https://github.com/OSCILLUNE/atb/blob/main/docs/atb-menu.png"
+    },
+    {
+      "file": "screenshots/03-on-the-list.webp",
+      "source": "https://github.com/OSCILLUNE/atb#readme",
+      "repo": "OSCILLUNE/atb",
+      "note": "Native 320×240 transition capture by OSCILLUNE from Virtual MPC Sample (firmware 1.4.0.8), released ATB internal build 0.1.0.2. Not a physical hardware capture."
     }
   ],
   "emupler": [
     {
-      "file": "screenshots/01-menu.webp",
-      "source": "https://github.com/OSCILLUNE/emupler/releases/tag/v0.2.0",
+      "file": "screenshots/01-home.webp",
+      "source": "https://github.com/OSCILLUNE/emupler/blob/main/media/screenshots/01-home.webp",
       "repo": "OSCILLUNE/emupler",
-      "note": "Captured by OSCILLUNE directly from the Virtual MPC Sample LCD (firmware 1.4.0.8), exact EMUPLER 0.2.0.69 public installer. Native 320×240; no cropping or video frame. Not a physical hardware capture."
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (firmware 1.4.0.8), exact released EMUPLER 0.2.0.69. Home menu. Not a physical hardware capture."
+    },
+    {
+      "file": "screenshots/02-splash.webp",
+      "source": "https://github.com/OSCILLUNE/emupler/blob/main/media/screenshots/02-splash.webp",
+      "repo": "OSCILLUNE/emupler",
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (firmware 1.4.0.8), exact released EMUPLER 0.2.0.69. Boot splash displayed by the running launcher. Not a physical hardware capture."
+    },
+    {
+      "file": "screenshots/03-interface.webp",
+      "source": "https://github.com/OSCILLUNE/emupler/blob/main/media/screenshots/03-interface.webp",
+      "repo": "OSCILLUNE/emupler",
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (firmware 1.4.0.8), exact released EMUPLER 0.2.0.69. Interface preferences, Midnight Blue theme. Not a physical hardware capture."
+    },
+    {
+      "file": "screenshots/04-playstation.webp",
+      "source": "https://github.com/OSCILLUNE/emupler/blob/main/media/screenshots/04-playstation.webp",
+      "repo": "OSCILLUNE/emupler",
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (firmware 1.4.0.8), exact released EMUPLER 0.2.0.69. PlayStation library, Mint theme. Not a physical hardware capture."
+    },
+    {
+      "file": "screenshots/05-barefoot.webp",
+      "source": "https://github.com/OSCILLUNE/emupler/blob/main/media/screenshots/05-barefoot.webp",
+      "repo": "OSCILLUNE/emupler",
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (firmware 1.4.0.8), exact released EMUPLER 0.2.0.69. Bundled original HIT SPEED, Bombardino GT driving course 04 Barefoot Inferno. Not a physical hardware capture."
+    },
+    {
+      "file": "screenshots/06-bios.webp",
+      "source": "https://github.com/OSCILLUNE/emupler/blob/main/media/screenshots/06-bios.webp",
+      "repo": "OSCILLUNE/emupler",
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (firmware 1.4.0.8), exact released EMUPLER 0.2.0.69. BIOS status, Lime theme. Not a physical hardware capture."
     }
   ]
 }
