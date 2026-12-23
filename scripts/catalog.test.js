@@ -771,8 +771,8 @@ try {
 
 	write('tools/archive/tool.yaml', 'name: Archive\ndescription: Older pack\nrepo: owner/archive\nauthor: owner\nrelease_prefix: pack-\n');
 	write('tools/other/tool.yaml', 'name: Other\ndescription: Other pack\nrepo: owner/archive\nauthor: owner\nrelease_prefix: other-\n');
-	write('apps/prerelease-only/app.yaml', 'name: Pre Only\ndescription: Prerelease only\nrepo: owner/pre-only\nauthor: owner\n');
-	write('apps/stable-wins/app.yaml', 'name: Stable Wins\ndescription: Stable beats newer pre\nrepo: owner/stable-wins\nauthor: owner\n');
+	write('apps/prerelease-only/app.yaml', 'name: Pre Only\ndescription: Prerelease only\nrepo: owner/pre-only\nauthor: owner\nfirmware: 1.3.0.12, 1.4.0.8\nrelease_firmware:\n  v0.1.0-alpha.2: 1.3.0.12\n');
+	write('apps/stable-wins/app.yaml', 'name: Stable Wins\ndescription: Stable beats newer pre\nrepo: owner/stable-wins\nauthor: owner\nfirmware: 1.3.0.12, 1.4.0.8\nrelease_firmware:\n  v1.1.0-beta.1: 1.4.0.8\n');
 	write('github.json', JSON.stringify({
 		'owner/player': {
 			default_branch: 'develop', readme_path: 'docs/README.md', contributors: 4, open_issues: 2,
@@ -815,7 +815,7 @@ try {
 	output = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/data.json'), 'utf8'));
 	assert.deepEqual(
 		output.find((entry) => entry.id === 'prerelease-only').latest_release,
-		{ tag: 'v0.1.0-alpha.2', published_at: '2026-04-02', label: 'v0.1.0-alpha.2' },
+		{ tag: 'v0.1.0-alpha.2', published_at: '2026-04-02', label: 'v0.1.0-alpha.2 · FW 1.3 only' },
 		'prerelease-only repos fall back to newest listed release'
 	);
 	assert.deepEqual(
@@ -827,6 +827,18 @@ try {
 	assert.equal(output.find(entry => entry.id === 'archive').latest_release?.tag, 'pack-v1', 'use a matching latest tag outside the short release cache');
 	assert.equal(output.find(entry => entry.id === 'other').latest_release, null, 'never fall back to an unrelated tag');
 	const splitDetails = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'), 'utf8'));
+	const exported = JSON.parse(fs.readFileSync(path.join(fixture, 'static/catalog.json')));
+	const dual = exported.find(entry => entry.id === 'stable-wins');
+	assert.deepEqual(dual.firmware_lines, ['1.3', '1.4']);
+	assert.deepEqual(dual.release_firmware, { 'v1.1.0-beta.1': '1.4.0.8' });
+	const makers = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/makers.json'))).makers;
+	const activity = makers.flatMap(m => m.releases).filter(row => row.entryId === dual.id);
+	for (const rows of [splitDetails[dual.id].releases, splitDetails[dual.id].release_history, activity]) {
+		assert.deepEqual(rows.map(row => [row.tag, row.label]), [
+			['v1.1.0-beta.1', 'v1.1.0-beta.1 · FW 1.4 only'], ['v1.0.0', 'v1.0.0']
+		]);
+	}
+	assert.equal(splitDetails['prerelease-only'].releases[1].label, 'v0.1.0-alpha.1', 'no inference from another alpha');
 	assert.equal(output.find((entry) => entry.id === 'manual').latest_release.tag, 'docs-1');
 	assert.deepEqual(splitDetails.manual.releases.map(r => r.tag), ['docs-1']);
 	assert.deepEqual(splitDetails.manual.release_history.map(r => r.tag), ['docs-1']);

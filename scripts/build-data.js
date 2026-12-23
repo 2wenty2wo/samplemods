@@ -331,7 +331,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 			? shownReleases.map(({ body, ...release }) => ({
 				...release,
 				...(raw.status === 'removed' ? { html_url: null } : {}),
-				label: releaseDisplayLabel(release.tag, release.name),
+				label: releaseDisplayLabel(release.tag, release.name, raw.release_firmware),
 				body_html: renderMarkdown(body, { ...markdownOptions, readmePath: 'README.md', name: '' })
 			}))
 			: watchReleases
@@ -398,7 +398,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 				return {
 					...base,
 					...(targetsGithubRepo(base.html_url, removedRepo) && { html_url: null }),
-					label: match?.label ?? releaseDisplayLabel(base.tag, name)
+					label: match?.label ?? releaseDisplayLabel(base.tag, name, raw.release_firmware)
 				};
 			};
 			if (raw.repo) {

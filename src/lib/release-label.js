@@ -4,12 +4,14 @@
  *
  * @param {string | null | undefined} tag
  * @param {string | null | undefined} name
+ * @param {Record<string, string>} [firmwareByTag] Exact tag to required firmware build.
  * @returns {string}
  */
-export function releaseDisplayLabel(tag, name) {
+export function releaseDisplayLabel(tag, name, firmwareByTag) {
 	const t = String(tag ?? '').trim();
 	const n = String(name ?? '').trim();
-	if (/\d/.test(t)) return t || n;
-	if (/\bv\d+\b|\b\d+\.\d+\b/i.test(n)) return n;
-	return t || n;
+	const label = !/\d/.test(t) && /\bv\d+\b|\b\d+\.\d+\b/i.test(n) ? n : t || n;
+	if (!tag || !firmwareByTag || !Object.hasOwn(firmwareByTag, tag)) return label;
+	const line = firmwareByTag[tag].split('.').slice(0, 2).join('.');
+	return `${label} · FW ${line} only`;
 }
