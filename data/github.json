@@ -512,6 +512,62 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Ampz": {
+    "full_name": "GreasyCratez/Ampz",
+    "database_id": 1507984693,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T01:58:33Z",
+    "last_commit_at": "2026-12-23T01:37:51Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Guitar amps and speaker cabinets for any sound, from classic stacks to an oil drum, a gramophone and a toy robot.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-23T01:58:36Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Ampz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-23T01:58:36Z",
+        "html_url": "https://github.com/GreasyCratez/Ampz/releases/tag/v0.1.0",
+        "body": "First public release: ten amps, twenty cabinets, two-cabinet and two-amp modes, 36 programs, a BENT page and MPC Sample Knob FX.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Ampz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "ampz": {
+        "latest": {
+          "fingerprint": "sha256:5373df71a8094c4cd22dbd407f7bd914587f3c7dd5caf9a28cc4e5e3ee18f4a1",
+          "controls": {
+            "name": "Ampz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Gain",
+              "Cabinet",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Amp",
+              "Treble",
+              "Wild"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Backspinz": {
     "full_name": "GreasyCratez/Backspinz",
     "database_id": 1491407915,
@@ -578,6 +634,62 @@
               "Feedback",
               "Offset",
               "Filter"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Bandz": {
+    "full_name": "GreasyCratez/Bandz",
+    "database_id": 1508072875,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T03:43:29Z",
+    "last_commit_at": "2026-12-23T02:30:25Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A steep band pass or band reject filter with an XY pad, a left/right spread and an LFO.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-23T03:43:31Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Bandz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:43:31Z",
+        "html_url": "https://github.com/GreasyCratez/Bandz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bandz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: a steep band pass / band reject filter with XY pad, spread, LFO and 12 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "bandz": {
+        "latest": {
+          "fingerprint": "sha256:d8685aa090516fee910d99e77b3e5a0a7e081923bc144b667951e5bddc6419e2",
+          "controls": {
+            "name": "Bandz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Center",
+              "Width",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Reso",
+              "LFO Dpth",
+              "LFO Rate"
             ],
             "changes": []
           }
@@ -995,6 +1107,62 @@
               "Attack",
               "Release",
               "BassSafe"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Combz": {
+    "full_name": "GreasyCratez/Combz",
+    "database_id": 1508078439,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T03:49:38Z",
+    "last_commit_at": "2026-12-23T02:30:28Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Five tuned comb filters that make anything you feed them ring at a chord.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-23T03:49:40Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Combz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:49:40Z",
+        "html_url": "https://github.com/GreasyCratez/Combz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Combz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: five tuned combs, eleven chord tunings, Hold and 12 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "combz": {
+        "latest": {
+          "fingerprint": "sha256:dc9296510ec6d8d14025057c87d7acae9ce542b6603cb4a8321648d5fd2a9e32",
+          "controls": {
+            "name": "Combz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pitch",
+              "Reso",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Chord",
+              "Damp",
+              "Spread"
             ],
             "changes": []
           }
@@ -1542,6 +1710,62 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Dustz": {
+    "full_name": "GreasyCratez/Dustz",
+    "database_id": 1508062540,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T03:31:12Z",
+    "last_commit_at": "2026-12-23T02:23:25Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A phrase sampler's effects section in one box: vinyl, cassette, saturation, echo, reverb, slicer, looper, pitch and more, any of them at once.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-23T03:31:17Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Dustz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:31:17Z",
+        "html_url": "https://github.com/GreasyCratez/Dustz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Dustz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: sixteen effects that can all run together, 36 programs and a circuit-bent BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "dustz": {
+        "latest": {
+          "fingerprint": "sha256:d8ae5cf46d2a0bb436bd8f80ff61cb99f46148e20e0eee4f31af10fc57402f88",
+          "controls": {
+            "name": "Dustz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Comp",
+              "Noise",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "WowFlut",
+              "WarmDrv",
+              "Cutoff"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Echoz": {
     "full_name": "GreasyCratez/Echoz",
     "database_id": 1504915554,
@@ -1729,6 +1953,62 @@
               "Pitch",
               "Thresh",
               "Preamp"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Frostz": {
+    "full_name": "GreasyCratez/Frostz",
+    "database_id": 1508083777,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T03:55:46Z",
+    "last_commit_at": "2026-12-23T02:30:32Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A freezer that plays up to sixteen loops from the last six seconds of your sound.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-23T03:55:48Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Frostz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:55:48Z",
+        "html_url": "https://github.com/GreasyCratez/Frostz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Frostz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: a six-second freezer with up to sixteen loops and 12 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "frostz": {
+        "latest": {
+          "fingerprint": "sha256:543dad6d5ecdb88d5d971cf72841f268a18dae7bbcb9ddba7d98f8c0a34df5e8",
+          "controls": {
+            "name": "Frostz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Position",
+              "Width",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Pitch",
+              "Loops",
+              "Detune"
             ],
             "changes": []
           }
@@ -3722,6 +4002,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Orbitz": {
+    "full_name": "GreasyCratez/Orbitz",
+    "database_id": 1508088802,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T04:01:53Z",
+    "last_commit_at": "2026-12-23T02:30:35Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Sends your sound circling around you, bending in pitch as it passes.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-23T04:01:56Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Orbitz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-23T04:01:56Z",
+        "html_url": "https://github.com/GreasyCratez/Orbitz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Orbitz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: a Doppler orbit with XY pad, five path shapes and 12 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "orbitz": {
+        "latest": {
+          "fingerprint": "sha256:04c3e7fd2f91a8e53224d55b8f01bb6266539d9c1caef4ed15791b6594910764",
+          "controls": {
+            "name": "Orbitz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Speed",
+              "Radius",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Doppler",
+              "Distance",
+              "Size"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Overtimez": {
     "full_name": "GreasyCratez/Overtimez",
     "database_id": 1491434760,
@@ -3771,10 +4107,10 @@
     "inspections": {
       "overtimez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:ddea1ee3e05dbe6df9b22624a8b88a839bbd07d8110e55b192af255bf92923a0",
+          "controls": {
             "name": "Overtimez",
-            "version": "0.1.4",
+            "version": "0.3.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -3974,6 +4310,62 @@
               "Damp",
               "LPG",
               "Delay"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Pumpz": {
+    "full_name": "GreasyCratez/Pumpz",
+    "database_id": 1508057505,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T03:25:02Z",
+    "last_commit_at": "2026-12-23T02:25:00Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A two-channel rack compressor, limiter and gate that can pump on the MPC clock without a kick track.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-23T03:25:05Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Pumpz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:25:05Z",
+        "html_url": "https://github.com/GreasyCratez/Pumpz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Pumpz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: RMS or peak compression with gate, a ghost-kick side chain, 24 programs and a BENT page; runs on the MPC Sample as Knob FX.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Pumpz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "pumpz": {
+        "latest": {
+          "fingerprint": "sha256:277d8eb935ccc46f58beee3f41c6512dd85fbc83bbc7b7f798787e8c283e8972",
+          "controls": {
+            "name": "Pumpz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Thresh",
+              "Ratio",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Attack",
+              "Release",
+              "Output"
             ],
             "changes": []
           }
@@ -4253,10 +4645,10 @@
     "inspections": {
       "relapse": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:9dba4ddcc7384da70c307862f8071a7516179d977bcb18ba511c144dd4b37fa4",
+          "controls": {
             "name": "Relapse",
-            "version": "0.1.4",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4270,6 +4662,62 @@
               "Tone",
               "Depth",
               "Rate"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Resonz": {
+    "full_name": "GreasyCratez/Resonz",
+    "database_id": 1508026275,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T02:48:13Z",
+    "last_commit_at": "2026-12-23T02:25:46Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A bank of up to 32 resonators that turns drums into chimes and noise into chords.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-23T02:48:16Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Resonz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-23T02:48:16Z",
+        "html_url": "https://github.com/GreasyCratez/Resonz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Resonz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: a bank of up to 32 resonators with an XY pad, six scales, random retuning and 12 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Resonz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "resonz": {
+        "latest": {
+          "fingerprint": "sha256:88ddad4c871902002dc4a08e979f14fda29a0ded0414ca26b40e3aec2e4c661b",
+          "controls": {
+            "name": "Resonz",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Center",
+              "Span",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Reso",
+              "Filters",
+              "Random"
             ],
             "changes": []
           }
@@ -4605,10 +5053,10 @@
     "inspections": {
       "scrubz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:81c12992cd21b310aeff69748d468e46b76c14ffa95f833e20d1369e579b837c",
+          "controls": {
             "name": "Scrubz",
-            "version": "0.1.4",
+            "version": "0.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4696,6 +5144,62 @@
               "Mode",
               "Width",
               "Sync"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Shufflez": {
+    "full_name": "GreasyCratez/Shufflez",
+    "database_id": 1508031485,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T02:54:21Z",
+    "last_commit_at": "2026-12-23T02:25:49Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Cuts random fragments out of what it just heard and plays them back with pitch slides, reversals and freeze.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-23T02:54:24Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Shufflez 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-23T02:54:24Z",
+        "html_url": "https://github.com/GreasyCratez/Shufflez/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Shufflez-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: a micro-montage shuffler with pitch slides, feedback, Reverse, Freeze and 12 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Shufflez/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "shufflez": {
+        "latest": {
+          "fingerprint": "sha256:9e760c38296aa30398fe5f142989ea50ae5aeb30061da7e66edb48e6c2ba2c62",
+          "controls": {
+            "name": "Shufflez",
+            "version": "0.2.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Fragment",
+              "Delay",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Pitch In",
+              "PitchOut",
+              "Feedback"
             ],
             "changes": []
           }
@@ -5024,6 +5528,80 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Spiralz": {
+    "full_name": "GreasyCratez/Spiralz",
+    "database_id": 1508036675,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T03:00:29Z",
+    "last_commit_at": "2026-12-23T02:25:53Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Two pitch shifters in feedback loops, so notes climb, fall and pile up into spirals.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-23T03:00:32Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Spiralz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:00:32Z",
+        "html_url": "https://github.com/GreasyCratez/Spiralz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Spiralz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: two pitch shifters in delay feedback loops, with cross feedback, modulation and 12 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Spiralz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "spiralz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Spirez": {
+    "full_name": "GreasyCratez/Spirez",
+    "database_id": 1508067664,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T03:37:21Z",
+    "last_commit_at": "2026-12-23T02:23:27Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Micro loops feed a cathedral reverb with resonant filters you set by hand, play with your picking or leave to an LFO.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-23T03:37:24Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Spirez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:37:24Z",
+        "html_url": "https://github.com/GreasyCratez/Spirez/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Spirez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: a stereo reverberant filter with half-speed Stretch, eight scenes, 21 programs and a circuit-bent BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "spirez": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -5376,6 +5954,43 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Swarmz": {
+    "full_name": "GreasyCratez/Swarmz",
+    "database_id": 1508041935,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T03:06:37Z",
+    "last_commit_at": "2026-12-23T02:25:56Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A multitap delay of up to 64 echoes that you shape as one swarm.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-23T03:06:40Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Swarmz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:06:40Z",
+        "html_url": "https://github.com/GreasyCratez/Swarmz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Swarmz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFirst public release: a multitap delay of up to 64 echoes with two curves, random scatter, Duck, Freeze and 12 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Swarmz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "swarmz": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -7271,8 +7886,8 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-22T23:23:40Z",
-    "last_commit_at": "2026-12-22T23:23:37Z",
+    "pushed_at": "2026-12-23T09:35:00Z",
+    "last_commit_at": "2026-12-23T09:34:24Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -7290,16 +7905,7 @@
         "prerelease": false,
         "published_at": "2026-12-11T08:34:45Z",
         "html_url": "https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.2.0",
-        "body": "SampleTERM v0.2.0 brings **SampleCHECK**, the on-device diagnostics module, to the pad-operated Bash terminal for **AKAI MPC Sample firmware 1.4.0.8**.\n\n- Hold **SHIFT** and tap **SAMPLE** to inspect system/storage status, pad response, keys and knobs, LCD patterns, audio input/output, networking, and USB.\n- Save the LCD with **SHIFT+B2** or collect a single diagnostic TXT with **SHIFT+B3** in SampleCHECK.\n- Type faster with a latched character grid, dedicated Tab, `/` and `-`, repeat Backspace, and 50 Bash presets.\n- Nine LCD themes, more RGB pad and panel effects, and an 11-page on-device Help.\n\n**Install:** Download **SampleTERM-v0.2.0.zip** (not the generated source archive), compare its SHA-256, and follow the [User Manual](https://github.com/OSCILLUNE/SampleTERM/blob/v0.2.0/docs/USER-MANUAL.md). Back up your card and move any existing autorun aside. Uses the official Developer Mode; firmware 1.3.0.12 is not supported. Bash runs as root: commands you run can change files.\n\nThe owner tested the pre-release SD build on a physical MPC Sample. The public package replaces one unsupported BusyBox preset with `ip link`; the exact release ZIP passed emulator QA on 1.4.0.8.\n\n[Full changelog](https://github.com/OSCILLUNE/SampleTERM/blob/v0.2.0/CHANGELOG.md#v020) · [Project website](https://oscillune.github.io/SampleTERM/) · [Earlier v0.1.12 public beta](https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12)\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.12",
-        "name": "SampleTERM v0.1.12 — Beta",
-        "prerelease": false,
-        "published_at": "2026-12-06T21:37:18Z",
-        "html_url": "https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12",
-        "body": "First GPL-3.0-or-later beta built from independent DRM and MIDI implementations.\n\n**Firmware:** AKAI MPC Sample **1.4.0.8** via official Developer Mode. v0.1.12 passed emulator QA; the owner also reported successful operation on one physical MPC Sample after receiving the exact same SD package. The hardware test was not an exhaustive compatibility check. Firmware 1.3.0.12 did not load in QA and is out of scope.\n\n<!-- OSCILLUNE release links -->\n[![OSCILLUNE Home](https://img.shields.io/badge/OSCILLUNE%20Home-51417F?style=flat-square)](https://oscillune.github.io/) [![ArpeggiGator Home](https://img.shields.io/badge/ArpeggiGator%20Home-62468B?style=flat-square)](https://oscillune.github.io/ArpeggiGator/) [![SampleTERM Home](https://img.shields.io/badge/SampleTERM%20Home-146864?style=flat-square)](https://oscillune.github.io/SampleTERM/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-93413C?style=flat-square)](https://ko-fi.com/arpeggigator) [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-77385F?style=flat-square)](https://github.com/sponsors/OSCILLUNE)\n<!-- /OSCILLUNE release links -->\n\nDownload **SampleTERM-v0.1.12.zip** for the SD card. Verify it against SHA256SUMS. The accompanying archives contain the corresponding SampleTERM source and the exact Debian sources for the included Bash and libtinfo components.\n\nThis opens a real root shell. Back up your card, projects and samples. No firmware or factory content is bundled.",
+        "body": "**Maintenance update:** Public version **0.2.0**; INFO identifies internal build **0.2.0.1**, tested by the owner on a physical MPC Sample. No new features. Verify the refreshed assets against `SHA256SUMS`; use the explicit corresponding-source attachment for the installer.\n\nSampleTERM v0.2.0 brings **SampleCHECK**, the on-device diagnostics module, to the pad-operated Bash terminal for **AKAI MPC Sample firmware 1.4.0.8**.\n\n- Hold **SHIFT** and tap **SAMPLE** to inspect system/storage status, pad response, keys and knobs, LCD patterns, audio input/output, networking, and USB.\n- Save the LCD with **SHIFT+B2** or collect a single diagnostic TXT with **SHIFT+B3** in SampleCHECK.\n- Type faster with a latched character grid, dedicated Tab, `/` and `-`, repeat Backspace, and 50 Bash presets.\n- Nine LCD themes, more RGB pad and panel effects, and an 11-page on-device Help.\n\n**Install:** Download **SampleTERM-v0.2.0.zip** (not the generated source archive), compare its SHA-256, and follow the [User Manual](https://github.com/OSCILLUNE/SampleTERM/blob/v0.2.0/docs/USER-MANUAL.md). Back up your card and move any existing autorun aside. Uses the official Developer Mode; firmware 1.3.0.12 is not supported. Bash runs as root: commands you run can change files.\n\nThe owner tested the pre-release SD build on a physical MPC Sample. The public package replaces one unsupported BusyBox preset with `ip link`; the exact release ZIP passed emulator QA on 1.4.0.8.\n\n[Full changelog](https://github.com/OSCILLUNE/SampleTERM/blob/v0.2.0/CHANGELOG.md#v020) · [Project website](https://oscillune.github.io/SampleTERM/) · [Earlier v0.1.12 public beta](https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12)\n",
         "truncated": false
       }
     ],
@@ -9267,8 +9873,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-21T05:49:40Z",
-    "last_commit_at": "2026-12-21T05:49:37Z",
+    "pushed_at": "2026-12-23T06:59:39Z",
+    "last_commit_at": "2026-12-23T06:57:23Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -9282,9 +9888,9 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-21 05:40 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-23 06:59 UTC)",
         "prerelease": true,
-        "published_at": "2026-12-21T05:40:58Z",
+        "published_at": "2026-12-23T06:59:40Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
@@ -11499,8 +12105,8 @@
     "database_id": 1467071759,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-19T21:23:00Z",
-    "last_commit_at": "2026-12-19T21:17:07Z",
+    "pushed_at": "2026-12-23T09:30:40Z",
+    "last_commit_at": "2026-12-23T08:36:36Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -11595,8 +12201,8 @@
     "database_id": 1467117816,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-21T01:50:12Z",
-    "last_commit_at": "2026-12-21T01:47:02Z",
+    "pushed_at": "2026-12-23T09:30:33Z",
+    "last_commit_at": "2026-12-23T07:46:41Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -11785,7 +12391,7 @@
   "inmusic-software/az0x-open-source": {
     "full_name": "inmusic-software/az0x-open-source",
     "database_id": 1445866743,
-    "stars": 258,
+    "stars": 259,
     "forks": 28,
     "pushed_at": "2026-11-25T14:00:03Z",
     "last_commit_at": "2026-11-24T19:23:57Z",
@@ -12940,7 +13546,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 34,
+    "open_issues": 35,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -13753,10 +14359,10 @@
     "database_id": 1383422545,
     "stars": 248,
     "forks": 165,
-    "pushed_at": "2026-12-23T06:04:29Z",
+    "pushed_at": "2026-12-23T08:13:21Z",
     "last_commit_at": "2026-12-23T06:04:28Z",
     "contributors": 143,
-    "open_issues": 74,
+    "open_issues": 76,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -13801,8 +14407,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-23T06:04:19Z",
-    "last_commit_at": "2026-12-23T06:04:15Z",
+    "pushed_at": "2026-12-23T08:08:06Z",
+    "last_commit_at": "2026-12-23T08:07:59Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -14104,8 +14710,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-22T14:25:14Z",
-    "last_commit_at": "2026-12-22T14:25:12Z",
+    "pushed_at": "2026-12-23T07:59:21Z",
+    "last_commit_at": "2026-12-23T07:53:33Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",

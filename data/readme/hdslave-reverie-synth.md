@@ -36,7 +36,7 @@ Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melo
 
 Inspired by Korg's M3 workstation (its X/Y MOTION pad, dual-oscillator programs, and chord-trigger pads), Reverie is an original design, not a model of the M3. Korg and M3 are trademarks of their owner; this plug-in is not made or endorsed by Korg. The Factory bank uses the chords of the M3's factory pad chord sets and of the chord sets of Pioneer DJ's TORAIZ SQUID sequencer (below); their names are Reverie's own. Pioneer DJ, TORAIZ and SQUID are trademarks of their owner, who does not make or endorse this plug-in either.
 
-Hosts list it as **hdslave Reverie** (id `com.hdslave.reverie`, version 0.6.12 in this source build). Physical MPC Sample testing of this build remains open.
+Hosts list it as **hdslave Reverie** (id `com.hdslave.reverie`, version 0.6.13 in this source build). Physical MPC Sample testing of this build remains open.
 
 ## Donate
 
@@ -59,6 +59,9 @@ licence files from `licenses/` beside it (as the staged card holds them: `hdslav
 Pick it on a PLUGIN track (SYNTH on Stage): Plugin, hdslave, hdslave Reverie. hdslaveOS reads Reverie's embedded drum map and sets the track to Drums. On stock Melodee 0.7.1 select Drums on Keys. With Drums selected, pad A01 is note 36, A16 note 51, whatever the key or the octave, and
 hdslaveOS names them Chord 1-8 and Lift 1-8. The custom screen uses `melodee.screen/1` on Melodee 0.7 and hdslaveOS based on it. Open Edit on the plug-in track for the host controls, or select PANEL on Stage for Reverie’s Chords page.
 
+Copy `assets/picker.png` beside it as `hdslave Reverie.png`: hdslaveOS 1.1 shows it in the Plug-ins picker. Other hosts
+ignore it.
+
 ## The pads
 
 ![Velvet Night chords lighting up the pads and keyboard in hdslaveOS](docs/reverie-chords.webp)
@@ -68,6 +71,18 @@ hdslaveOS names them Chord 1-8 and Lift 1-8. The custom screen uses `melodee.scr
 | A01-A08 (the bottom two rows) | the progression's eight chords, in order |
 | A09-A16 (the top two rows) | the same eight chords **lifted**: voiced higher, each above its own chord, with one colour tone more where it fits |
 | bank B (notes 52-67) | the sixteen again, an octave up; bank C two octaves up; the notes below 36 an octave down per bank |
+
+**Ring prints and pots.** Since 0.6.13 Reverie tells the host how long its Delay and Reverb can ring after the last
+chord (none with both off), so hdslaveOS's Ring print waits for the next repeat instead of ending in the gap before it.
+It is an upper bound. How much of it a Ring print renders is the host's choice: older hdslaveOS versions stop after ten
+seconds of ringing, newer ones go on for up to 30 when the reported tail is longer than ten. The reported tail does not
+change when Reverie sleeps. A page edit and a host value (a pot, automation) for one control in the same block no longer
+leave the host showing the page's value while Reverie plays the host's. Neither has been run on the MPC yet.
+
+**Pad lights.** Since 0.6.13, on a host with the screen SDK's `pads()` (hdslaveOS and Melodee 1.1), the pads look as
+they do on the Chords page: the chords blue, the lifts green, a held or latched chord amber. In Key Mode the pads keep
+the host's own lights. The colours are the **Drums** pad layout's: another layout, picked on the Keys page, plays other
+notes under them. Not yet run on the MPC.
 
 A chord sounds while its pad is held. A pad struck again while it still holds its chord (Melodee sends on, on, off
 when a step repeats) starts the chord fresh and lets the old one ring out. Two strikes of one pad on the same sample
@@ -460,7 +475,10 @@ DRIFT makes each oscillator wander in pitch, slowly, as analog ones do (up to 20
 **Filter.** LP 12, LP 24, BP or HP (a state-variable filter, stereo), CUTOFF, RESO, ENV (the filter envelope's
 depth, up to 6 octaves either way), KEYTRK and VEL (soft notes darker). LP 24 is two stages, the first without
 resonance; switched back to LP 24 while a chord sounds, its second stage starts clean, as on the first switch.
-(Before 0.6.4 it resumed from where it stopped, a burst: a peak of 0.976 against 0.794.) **Envelopes:** amplitude and filter, each
+(Before 0.6.4 it resumed from where it stopped, a burst: a peak of 0.976 against 0.794.) Since 0.6.13 a new filter
+type or oscillator wave, picked or brought by another sound, crossfades under the notes that sound, over 128 samples
+(2.7 ms at 48 kHz); before, the output stepped there, a click. Another change within that time waits for its end. A new
+UNISON, OCT or Motion destination takes effect at once on held notes. Not yet run on the MPC. **Envelopes:** amplitude and filter, each
 ATTACK, DECAY, SUSTAIN, RELEASE (up to 20 s).
 
 **LFO.** One a note, each starting at its own phase (so a chord shimmers rather than wobbles together): SHAPE (Sine,
@@ -523,6 +541,8 @@ Undertow Wah layers a low Choir oscillator with Hollow Pulse. A 315 ms filter en
 - **Cloud Loom** swells from pitched breath into airy octave harmonics, with a high-pass filter and a long shimmer tail.
 
 ## Cost
+
+MPC 0.6.13 takes 120 to 123 more instructions per 128-frame block than 0.6.12 while it plays (both in one `tools/bench.sh` run, four seconds: worst 685,303 to 685,423, storm 711,871 to 711,994, pad 198,429 to 198,549, typical 251,171 to 251,291) and 56 more when silent (2,408 to 2,464). They go to the crossfade's checks for a new filter type or wave, the reported tail and the page's values under a host's. The next paragraph's figures are from an earlier run, in which 0.6.12's storm and silent each came out one instruction apart from these.
 
 MPC 0.6.12 adds the strum release described under STRUM. In `tools/bench.sh`'s four-second Callgrind runs against 0.6.11, the worst, pad and typical modes each take 4 more instructions per 128-frame block (worst: 685,299 to 685,303), storm takes 48 more (711,822 to 711,870), and silent stays at 2,409. The release's two new functions run only while a strummed note let go early is waiting, and they stay out of line so the event handler and the control tick keep their code.
 
@@ -587,8 +607,12 @@ image in the `colima-melodee` Docker context; start it with `colima start melode
   (at a block's start, twelve at once, a chord never taking its own notes, five chords on one sample taking the
   earliest one's), state recall across the Original, Factory and Mood banks, the effects cleared sounding exactly as
   wiped ones (and All Sound Off on 16 channels costing what one does), LP 24 left and come back to while a chord
-  sounds (the same to the bit whatever its second stage did before), tuning at 44.1, 48 and 96 kHz, bounded output
-  at every extreme, sleeping, and the page (it writes `build/screen-*.png`). It also checks the voicing table
+  sounds (the same to the bit whatever its second stage did before), every change of filter type and 120 changes of
+  sound under a held chord (no step from sample to sample larger than twice the sound's own, and the same at any block
+  size), tuning at 44.1, 48 and 96 kHz, bounded output
+  at every extreme, sleeping, the reported tail (never shorter than Delay, Reverb and Shimmer measure, none when they
+  are off, and the host told when it changes), a page edit and a host value for one control in one block or flush, and
+  the page (it writes `build/screen-*.png`). It also checks the voicing table
   against the search, set by set.
 - `tests/fingerprint.cpp` compares 80 stereo renders with the 77 reference hashes in `tests/fingerprint.txt`.
   The two chord-hit scenes cover voice stealing. The block-size check renders the same passage at 1, 37, 128 and
@@ -601,4 +625,4 @@ image in the `colima-melodee` Docker context; start it with `colima start melode
 ## Licence
 
 The page uses Barlow SemiBold (SIL Open Font License, `licenses/OFL-barlow.txt`);
-the CLAP headers are MIT (`third_party/clap/LICENSE`); `src/melodee_screen.h` is MIT.
+the CLAP headers are MIT (`third_party/clap/LICENSE`); `src/melodee_screen.h` and `src/sample_screen.h` are MIT.
