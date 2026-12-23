@@ -54,7 +54,7 @@ export function buildEntryReleaseHistories(entries, history, entryDetails = {}) 
 			const published = release.published_at || previous?.published_at || null;
 			recorded.set(release.tag, {
 				tag: release.tag, name,
-				label: releaseDisplayLabel(release.tag, name),
+				label: releaseDisplayLabel(release.tag, name, entry.release_firmware),
 				published_at: published && Number.isFinite(Date.parse(published)) ? published : null,
 				html_url: entry.status === 'removed' ? null : release.html_url || previous?.html_url || null,
 				prerelease: release.prerelease ?? previous?.prerelease ?? false

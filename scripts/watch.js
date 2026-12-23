@@ -160,7 +160,7 @@ export function manualReleases(raw, items) {
 	}
 	return rows.map((row) => ({
 		...row,
-		label: releaseDisplayLabel(row.tag, row.name),
+		label: releaseDisplayLabel(row.tag, row.name, raw.release_firmware),
 		prerelease: /(?:^|[\s._-])(?:alpha|beta|rc)/i.test(row.tag),
 		body_html: ''
 	}));

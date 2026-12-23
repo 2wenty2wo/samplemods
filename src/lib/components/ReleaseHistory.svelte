@@ -1,9 +1,15 @@
 <script>
+	import { releaseDisplayLabel } from '#lib/release-label.js';
 	import { formatCatalogDate } from '#lib/format-date.js';
 	import { releaseTimeline, releaseHistoryTitle } from '#lib/release-timeline.js';
 	/** @typedef {import('#lib/release-timeline.js').HistoryRelease} HistoryRelease */
-	/** @type {{ mod: { id: string, name: string, status?: string | null }, history: HistoryRelease[] }} */
+	/** @type {{ mod: { id: string, name: string, status?: string | null, release_firmware?: Record<string, string> }, history: HistoryRelease[] }} */
 	let { mod, history } = $props();
+	/** Keep raw history tags unless the release has a firmware restriction.
+	 * @param {HistoryRelease} release */
+	function historyTag(release) {
+		return releaseDisplayLabel(release.tag, null, mod.release_firmware);
+	}
 	let hydrated = $state(false);
 	let expanded = $state(false);
 	const timeline = $derived(releaseTimeline(history));
@@ -14,8 +20,9 @@
 
 {#snippet releaseContents(/** @type {HistoryRelease} */ release)}
 	{const title = $derived(releaseHistoryTitle(mod.name, release))}
+	{const tag = $derived(historyTag(release))}
 	<div class="history-identity">
-		<span class="screen-badge date history-tag" title={release.tag}>{release.tag}</span>
+		<span class={['screen-badge date history-tag', { qualified: tag !== release.tag }]} title={tag}>{tag}</span>
 		<span class="history-name" {title}>{title}</span>
 	</div>
 	{#if formatCatalogDate(release.published_at)}
@@ -40,13 +47,13 @@
 				{#each timeline.points as point (point.tag)}
 					<line class={['release-mark', { 'is-newest': point.tag === timeline.last.tag }]}
 						x1={point.x} x2={point.x} y1="12" y2="32" vector-effect="non-scaling-stroke">
-						<title>{point.tag} · {formatCatalogDate(point.published_at)}</title>
+						<title>{historyTag(point)} · {formatCatalogDate(point.published_at)}</title>
 					</line>
 				{/each}
 			</svg>
 			<div class="axis-labels">
-				<span>{formatCatalogDate(timeline.first.published_at)} <span class="axis-tag">({timeline.first.tag})</span></span>
-				<span class="latest-label">{formatCatalogDate(timeline.last.published_at)} <span class="axis-tag">({timeline.last.tag})</span></span>
+				<span>{formatCatalogDate(timeline.first.published_at)} <span class="axis-tag">({historyTag(timeline.first)})</span></span>
+				<span class="latest-label">{formatCatalogDate(timeline.last.published_at)} <span class="axis-tag">({historyTag(timeline.last)})</span></span>
 			</div>
 		</div>
 	{/if}
@@ -84,6 +91,7 @@
 	.history-row a:hover .history-name { text-decoration: underline; }
 	.history-identity { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
 	.history-tag { display: block; flex-shrink: 0; max-width: 50%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.history-tag.qualified { white-space: normal; overflow-wrap: anywhere; }
 	.history-name { min-width: 0; font: 700 0.82rem var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	time, .unknown-date { font: 0.68rem var(--font-mono); color: var(--mpc-silkscreen-muted); white-space: nowrap; }
 	.release-history.hydrated:not(.is-expanded) .history-list { display: none; }

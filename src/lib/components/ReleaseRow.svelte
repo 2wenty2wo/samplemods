@@ -3,6 +3,7 @@
 	import ExternalIcon from '#lib/ExternalIcon.svelte';
 	import { onMount } from 'svelte';
 	import { withBase } from '#lib/site-paths.js';
+	import { releaseDisplayLabel } from '#lib/release-label.js';
 	import { makerPath } from '#lib/makers.js';
 	import {
 		sectionGlow,
@@ -117,7 +118,10 @@
 
 			{#if showVersion && (rel.label ?? rel.tag)}
 				<div class="compact-version-wrap">
-					<span class="screen-badge date compact-tag" title={rel.label ?? rel.tag}>{rel.label ?? rel.tag}</span>
+					<span class={['screen-badge date compact-tag', {
+						qualified: rel.label != null && rel.label !== releaseDisplayLabel(rel.tag, rel.name)
+					}]}
+						title={rel.label ?? rel.tag}>{rel.label ?? rel.tag}</span>
 					{#if showPrerelease && rel.prerelease}
 						<span class="badge-status beta compact-prerelease">Pre-release</span>
 					{/if}
@@ -317,6 +321,8 @@
 		gap: 0.3rem;
 		min-width: 0;
 	}
+
+	.compact-tag.qualified { white-space: normal; overflow-wrap: anywhere; }
 
 	.compact-tag {
 		display: inline-block;

@@ -4,6 +4,7 @@ type: object
 additionalProperties: false
 dependentRequired:
   readme_path: [repo]
+  release_firmware: [firmware]
   readme_link_only: [repo]
 required:
   - name
@@ -133,6 +134,14 @@ properties:
   firmware:
     type: string
     description: Tested MPC Sample firmware version
+  release_firmware:
+    description: Exact release tag to required MPC Sample firmware build, only for single-line exceptions
+    type: object
+    minProperties: 1
+    propertyNames: { pattern: '^\S(?:.*\S)?$' }
+    additionalProperties:
+      type: string
+      pattern: '^1\.[34]\.\d+\.\d+$'
   firmware_ignore:
     type: array
     uniqueItems: true
