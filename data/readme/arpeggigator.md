@@ -22,11 +22,11 @@
 
 **[Project website](https://oscillune.github.io/ArpeggiGator/)** · **[User Manual (v0.1.2.1)](https://oscillune.github.io/ArpeggiGator/user-manual.html)** · **[Archived manual (v0.1.1.3)](https://github.com/OSCILLUNE/ArpeggiGator/blob/main/docs/USERS-MANUAL-0.1.1.3.md)**
 
-❤️ SPONSOR: <a href="https://github.com/sponsors/OSCILLUNE"><img src="assets/github-red.svg" alt="GITHUB" width="62" height="16"></a> / <a href="https://ko-fi.com/arpeggigator"><img src="assets/kofi-red.svg" alt="KOFI" width="39" height="16"></a> ☕
+❤️ SPONSOR: <a href="https://github.com/sponsors/OSCILLUNE"><img src="assets/github-red.svg" alt="GITHUB" width="62" height="16"></a> / <a href="https://ko-fi.com/oscillune"><img src="assets/kofi-red.svg" alt="KOFI" width="39" height="16"></a> ☕
 
 **<span style="color:#2563eb">DOWNLOAD</span>** — see the [Download](#download) section: **v0.1.2.1** (latest / default), **v0.1.1.3** (previous, 1.3.0.12 only) and **v0.0.7.12** (stable, 1.3.0.12 only), each with an SD-card `.zip` and a separate emulator `.so`.
 
-❤️ SPONSOR: <a href="https://github.com/sponsors/OSCILLUNE"><img src="assets/github-red.svg" alt="GITHUB" width="62" height="16"></a> / <a href="https://ko-fi.com/arpeggigator"><img src="assets/kofi-red.svg" alt="KOFI" width="39" height="16"></a> ☕
+❤️ SPONSOR: <a href="https://github.com/sponsors/OSCILLUNE"><img src="assets/github-red.svg" alt="GITHUB" width="62" height="16"></a> / <a href="https://ko-fi.com/oscillune"><img src="assets/kofi-red.svg" alt="KOFI" width="39" height="16"></a> ☕
 
 <!-- YT-WIDGET:START -->
 **Latest videos — [OSCILLUNE on YouTube](https://www.youtube.com/@oscillune)**
