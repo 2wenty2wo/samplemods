@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { GITHUB_REPO_RE, readEntries } from './catalog.js';
 import { ASSET_PATTERN, PACKAGE_PATH } from './downloads.js';
 import { README_PATH_RE, cachedReadmePath, markReadme, readmeForEntry } from './readme-cache.js';

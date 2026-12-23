@@ -6,6 +6,7 @@ export function entries() {
 	return profiles.makers.map((maker) => ({ id: maker.id }));
 }
 
+/** @type {import('./$types').PageServerLoad} */
 export function load({ params }) {
 	const maker = profiles.makers.find((profile) => profile.id === params.id);
 	if (!maker) error(404, 'Maker not found');

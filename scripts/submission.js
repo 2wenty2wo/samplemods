@@ -1,6 +1,6 @@
 import { Lexer } from 'marked';
 import { scanEntry } from './firmware-watch.js';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { catalogTagVocabulary, draftEntry, repoId } from './check-star-list.js';
 import { sampleClaims, deviceZip, probe } from './discovery-evidence.js';
 

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { makerId } from '../src/lib/makers.js';
 import { canonicalRepo } from './release-history.js';

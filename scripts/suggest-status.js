@@ -4,7 +4,7 @@ import os from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { readEntries, SECTION_FILES } from './catalog.js';
 import { runGh, request, optionalRequest, markdownText } from './check-star-list.js';
 import { readmeForEntry } from './readme-cache.js';

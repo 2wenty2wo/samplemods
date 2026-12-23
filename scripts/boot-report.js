@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { readEntries } from './catalog.js';
 import { readCompat } from './compat.js';
 import { computeFirmwareStatus, normalizeCompatibleFirmware } from './build-data.js';

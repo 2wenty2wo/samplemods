@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { stripVTControlCharacters } from 'node:util';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { readEntries, SECTION_FILES } from './catalog.js';
 
 const TITLE = 'Star list: repos missing from the catalog';

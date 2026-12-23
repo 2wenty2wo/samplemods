@@ -1,4 +1,4 @@
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { GITHUB_REPO_RE, SECTION_FILES } from './catalog.js';
 import { cataloguedRepoNames } from './check-star-list.js';
 import { INCOMPATIBLE, RESEARCH } from './discovery-evidence.js';
