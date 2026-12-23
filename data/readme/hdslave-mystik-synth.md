@@ -59,10 +59,10 @@ Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melo
   microtonal), a seed and Regenerate. While it is on, pads 1-16 play its steps in every bank, so a pattern can be heard step by step.
 - **The effects**: Drive, Crush, a ping-pong Echo synced to the tempo with Absorb in its loop, Space (a spring-like
   tank of dispersive allpasses).
-- **Cost**: about 91,000 instructions a 128-frame block playing (1.9 % of one of the MPC's cores), 2,000 stopped;
+- **Cost**: about 91,000 instructions a 128-frame block playing (1.9 % of one of the MPC's cores), 2,060 stopped;
   a page frame about 380,000 instructions in the PLAY benchmark, redrawing only what moved.
 
-Version 0.4.1. Not yet run on the MPC itself: tested in Melodee's own CLAP host and screen tool (see Testing); the
+Version 0.4.3. Not yet run on the MPC itself: tested in Melodee's own CLAP host and screen tool (see Testing); the
 pads' drum map and banks (0.4) have not been tried on the device either.
 
 ## Donate
@@ -79,19 +79,28 @@ Copy `Mystik.clap` (built as below, or from the card's staging) to the card as
 `Melodee/Plugins/hdslave/hdslave Mystik.clap`, with this README and `LICENSE-OFL-departure-mono.txt`.
 Load it on a plug-in track. The custom screen uses `melodee.screen/1` on Melodee 0.7 and hdslaveOS based on it. Open Edit on the plug-in track or select PANEL on Stage.
 
+Copy `assets/picker.png` beside it as `hdslave Mystik.png`: hdslaveOS 1.1 shows it in the Plug-ins picker. Other hosts
+ignore it.
+
 ## Playing it
 
-Minus and Plus turn the pages; Shift shows what the controls do on the page in view.
+Minus and Plus turn the pages; Shift shows what the controls do on the page in view. hdslaveOS and Melodee keep
+Shift + Push for themselves (Back); from a host that sends it, it is Regenerate on PLAY and plays the picked step on SEQ.
 
 | Page | Picture | Wheel | Push | K1 / K2 / K3 |
 |---|---|---|---|---|
-| PLAY | a chrome smiley whose green enamel follows the vactrol’s light, the ring of steps (accents, slides, the step playing), a phosphor scope, the gate's cutoff now | picks a trio for the pots: TONE, HIT, SKIN, WEIRD, GROOVE, SPACE | Sequencer on/off; Shift + Push: Regenerate | the trio (TONE: Timbre, Decay, Resonance) |
-| SEQ | 16 lanes: pitch, trig, stroke letter, chance; the step playing lit | picks a step | cycles its trig (Rest, Hit, Accent, Slide, Acc+Slide); Shift + Push plays it | its Pitch, Stroke, Chance |
+| PLAY | a chrome smiley whose green enamel follows the vactrol’s light, the ring of steps (accents, slides, the step playing), a phosphor scope, the gate's cutoff now | picks a trio for the pots: TONE, HIT, SKIN, WEIRD, GROOVE, SPACE | Sequencer on/off (Regenerate is a row of MODE) | the trio (TONE: Timbre, Decay, Resonance) |
+| SEQ | 16 lanes: pitch, trig, stroke letter, chance; the step playing lit | picks a step | cycles its trig (Rest, Hit, Accent, Slide, Acc+Slide); with the Sequencer on, its pad plays it | its Pitch, Stroke, Chance |
 | SKIN | the body's modes as struck at Position, the drum head | moves the cursor (Push to edit: the wheel then sets the value, Shift + wheel finely, Minus/Plus coarsely) | edit / done | the cursor's row and the next two |
 | OSC | one cycle of the oscillator as folded, at the gate's present light | as SKIN | | |
 | GATE | the gate's response now (20 Hz to 20 kHz) and the light's last 1.4 s | as SKIN | | |
 | FX | the chain, the echo's taps | as SKIN | | |
 | MODE | the mode at work: the Euclid ring, the Turing register, the automaton's last 16 generations, the bounces, the timeline's strokes | as SKIN (rows a mode does not use are dimmed) | | |
+
+**The step keys and lights (0.4.3).** On SEQ the MPC's **MUTE** key turns the picked step between Rest and Hit, and
+**ERASE** clears it (Rest, pitch 0, Open, chance 100 %). With the Sequencer on, the pads show the sequence: a hit
+violet, an accent pink, a slide blue, a rest almost dark, the step playing lime. With it off they keep the host's own
+lights. Both need a host with the screen SDK's `keys()` and `pads()` (hdslaveOS, Melodee 1.1). Not yet run on the MPC.
 
 Pads and keys. Mystik names its pads for hdslaveOS (a drum map in the plug-in), so a plug-in track plays them as
 Drums: **pads A01-A16 are keys 36-51 whatever the track's octave, key or scale**, the Keys page names them Step 1 to
@@ -181,6 +190,16 @@ Echo Time (1/32 to 1/2, dotted and triplets, at the song's tempo), Repeats (to 1
 clip; a 20 Hz high-pass in the loop keeps DC from building up), Absorb (14 kHz to 600 Hz in the loop), Space (the
 tank's level), Space Decay, Volume.
 
+**Echoes with the song stopped, and Ring prints (0.4.3).** hdslaveOS puts a silent instrument to sleep after half a
+second, so an Echo Time with a longer gap used to lose its repeats once the song stopped: they stood still in the echo
+until the next note. Mystik now asks to be run on while a repeat that can be heard (over -100 dB) is still to come, and
+sleeps after the last one. Repeats that go round with Volume or Echo down, unheard, don't keep it awake; what was still
+ringing when it fell asleep (they, Space, Crush's last sample, the drum itself) is gone when it wakes, not late. Mystik sees that it slept from
+the host's clock (CLAP's `steady_time`, which hdslaveOS runs on meanwhile since 0.9.1); under a host that tells none, they
+still come late. It also tells the host how long Echo and Space can ring (`clap.tail`: none with both off, endless from
+about 96 % Repeats, otherwise an upper bound), so a Ring print waits for the next repeat instead of ending in the gap
+before it; the print still renders ten seconds of ringing at the most. Not yet run on the MPC.
+
 **Sequencer**
 
 | Name | What it does |
@@ -191,7 +210,7 @@ tank's level), Space Decay, Volume.
 | Length | 1-16 steps (Rhythm uses its timeline's) |
 | Direction | Forward, Backward, Ping-Pong, Brownian (a random walk, mostly forward), Random |
 | Swing | 50-75 %: every second step late, as an MPC's swing |
-| Gate | how long a step's gate is held (Hold uses it); a slide after holds it through (if that step then does not play, the gate ends at its time) |
+| Gate | how long a step's gate is held (Hold uses it); a slide after holds it through (if that step then does not play, the gate ends at its time). Bounce has one gate for the whole ball, to 95 % of its cycle |
 | Scale | Chromatic, Major, Minor, Dorian, Phrygian, Hijaz, Bhairav, Pent Minor, Pent Major, Hirajoshi, Pelog, Slendro |
 | Density | Pattern: under 50 % drops hits, over fills rests with ghost notes; Euclid: the pulses; Turing: how many register values play; Automaton: the first generation's cells; Bounce: the bounces |
 | Rotate | where the cycle starts |
@@ -228,7 +247,8 @@ The modes:
   gate, accents and slides. Locked it loops; open it wanders.
 - **Automaton**: an elementary cellular automaton on a ring of Length cells, a generation each pass, live cells
   playing their steps. The MODE page draws its history.
-- **Bounce**: a ball dropped each cycle: its bounces quicken and soften, each playing the next step.
+- **Bounce**: a ball dropped each cycle: its bounces quicken and soften, each playing the next step. Another Seq Mode,
+  by the knob or with a patch loaded, ends the ball there.
 - **Rhythm**: a traditional timeline and its strokes (a doumbek's dum and tek, a tabla's dha and na, a conga's heel,
   toe, slap and open), its pitches from the steps.
 
@@ -608,7 +628,7 @@ Built and tested in Melodee's build image (Debian bookworm, g++ 12) in the Colim
     tools/bench.sh           # instructions a block (callgrind): worst, acid, typical, stopped, a page frame
     ./build.sh fingerprint-update   # only after a change meant to change the sound
 
-- `tests/host.cpp` (1,001,530 checks): the drum map in the binary (16 pads, keys 36-51, named Step 1-16), the description, every parameter's text both ways (a step's Pitch by its note's
+- `tests/host.cpp` (1,319,650 checks): the drum map in the binary (16 pads, keys 36-51, named Step 1-16), the description, every parameter's text both ways (a step's Pitch by its note's
   name too), state (a 0.1 state keeping Human at 0, a newer version refused), presets, the gate held
   to the 292's response at seven settings, the vactrol's timing, steps to the sample (swing too), every sequencer mode,
   stop and Play again, a loop the host tells a block late sounding as one told on time in Turing, Brownian and
@@ -617,7 +637,9 @@ Built and tested in Melodee's build image (Debian bookworm, g++ 12) in the Colim
   moved back under and over a 64th note, a note and a step pad on Play's frame and on Stop's, a
   stop (or the Sequencer off) taking the sequence's queued roll
   and bounce hits while a key's flam completes, the echo at its set time after All Sound Off through the plug-in
-  (a new time sent with the panic too), a state loaded into a
+  (a new time sent with the panic too), every repeat in its time through hdslaveOS's idle gate and the drum asleep
+  after the last, or while a runaway is unheard, what stood still in that sleep (or in a track left out of the song) gone when it wakes, under a held key too, the reported tail (never shorter than Echo and Space measure, none with
+  both off, endless at 105 % Repeats, the host told when it changes), a state loaded into a
   sounding instance settling at once, a press interrupted letting its bend fall back and a fresh hit once it has
   rung out, or after a choke, starting unbent, the same output in blocks of 1, 37, 128 and 4096 frames,
   keys and MIDI, Hold ending with the note (a flam's, roll's or bounce's later hits do not light it again; a key
@@ -663,7 +685,7 @@ Built and tested in Melodee's build image (Debian bookworm, g++ 12) in the Colim
   pages in Melodee's screen, the K1-K3 bindings), with the hdslaveOS checkout mounted read-only.
 
 Cost (callgrind, 128-frame blocks at 48 kHz; about 4.8 million cycles a block on the MPC's 1.8 GHz A55): worst
-97,400, acid 88,600, typical 91,100, stopped 2,000 instructions a block; a PLAY frame while it plays about 380,000.
+97,500, acid 88,700, typical 91,300, stopped 2,060 instructions a block; a PLAY frame while it plays about 380,000.
 The voice runs at twice the rate (a 47-tap half-band filter brings it down, its 12 symmetric pairs as three NEON
 multiply-adds), the membrane is two four-lane vectors, the spring's two sides one two-lane vector,
 the slow parts (pitch, the membrane's angles, the vactrol's time constants, the gate's coefficients) are worked out
@@ -672,4 +694,4 @@ every 8 inner samples and only when they moved, and a silent drum and silent eff
 ## Licence
 
 The page's font is Departure Mono (SIL Open Font License, `licenses/OFL-departure-mono.txt`);
-the CLAP headers are MIT (`third_party/clap/LICENSE`); `src/melodee_screen.h` is MIT.
+the CLAP headers are MIT (`third_party/clap/LICENSE`); `src/melodee_screen.h` and `src/sample_screen.h` are MIT.

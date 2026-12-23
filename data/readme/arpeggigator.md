@@ -14,17 +14,17 @@
 
 <strong style="color:#dc2626">NEW! Now works on BOTH AKAI MPC Sample firmware 1.4 (1.4.0.8) and 1.3 (1.3.0.12) in one universal package!</strong>
 
-**Latest / default: [v0.1.2.1](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.2.1)** — universal dual-firmware release (`1.4.0.8` + `1.3.0.12`), one `.zip` and one `.so`, `SHIFT+B3` firmware readout, `1.4` Developer Mode root `autorun.sh` + `1.3` `autorun/`, `pads-off` + `ExecStopPost` cleanup; `205/205` unit tests (`cargo test --all-targets --locked`), `114+1` SDK tests, `20/20` verifier checks, verified on QA emulators (`1.3` + `1.4`) and confirmed on physical MPC Sample hardware.
+**Previous tested build: [v0.1.2.1](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.3)** — universal dual-firmware release (`1.4.0.8` + `1.3.0.12`), one `.zip` and one `.so`, `SHIFT+B3` firmware readout, `1.4` Developer Mode root `autorun.sh` + `1.3` `autorun/`, `pads-off` + `ExecStopPost` cleanup; `205/205` unit tests (`cargo test --all-targets --locked`), `114+1` SDK tests, `20/20` verifier checks, verified on QA emulators (`1.3` + `1.4`) and confirmed on physical MPC Sample hardware.
 
-**Previous: [v0.1.1.3](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.1.3)** — nine-engine release with BOMBARDINO (**firmware 1.3.0.12 only**; `201/201` unit tests passed in both feature modes).
+**Previous: [v0.1.1.3](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.3)** — nine-engine release with BOMBARDINO (**firmware 1.3.0.12 only**; `201/201` unit tests passed in both feature modes).
 
-**Stable: [v0.0.7.12](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.0.7.12)** — verified 0.0.7.x build (**firmware 1.3.0.12 only**; `116/116` unit tests passed in both feature modes).
+**Stable: [v0.0.7.12](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.3)** — verified 0.0.7.x build (**firmware 1.3.0.12 only**; `116/116` unit tests passed in both feature modes).
 
 **[Project website](https://oscillune.github.io/ArpeggiGator/)** · **[User Manual (v0.1.2.1)](https://oscillune.github.io/ArpeggiGator/user-manual.html)** · **[Archived manual (v0.1.1.3)](https://github.com/OSCILLUNE/ArpeggiGator/blob/main/docs/USERS-MANUAL-0.1.1.3.md)**
 
 ❤️ SPONSOR: <a href="https://github.com/sponsors/OSCILLUNE"><img src="assets/github-red.svg" alt="GITHUB" width="62" height="16"></a> / <a href="https://ko-fi.com/oscillune"><img src="assets/kofi-red.svg" alt="KOFI" width="39" height="16"></a> ☕
 
-**<span style="color:#2563eb">DOWNLOAD</span>** — see the [Download](#download) section: **v0.1.2.1** (latest / default), **v0.1.1.3** (previous, 1.3.0.12 only) and **v0.0.7.12** (stable, 1.3.0.12 only), each with an SD-card `.zip` and a separate emulator `.so`.
+**<span style="color:#2563eb">DOWNLOAD</span>** — see the [Download](#download) section: **v0.1.2.1** (previous baseline), **v0.1.1.3** (previous, 1.3.0.12 only) and **v0.0.7.12** (stable, 1.3.0.12 only), each with an SD-card `.zip` and a separate emulator `.so`.
 
 ❤️ SPONSOR: <a href="https://github.com/sponsors/OSCILLUNE"><img src="assets/github-red.svg" alt="GITHUB" width="62" height="16"></a> / <a href="https://ko-fi.com/oscillune"><img src="assets/kofi-red.svg" alt="KOFI" width="39" height="16"></a> ☕
 
@@ -239,17 +239,17 @@ The three **B** buttons are the soft keys immediately above the MPC display.
 
 ## Installation
 
-> **Compatibility:** **v0.1.2.1** is a **universal dual-firmware** build designed for AKAI MPC Sample firmware **1.4.0.8** and **1.3.0.12**. Verified in both QA emulators (`130x` automated runs, `30 fps`, audio, `5 min` stability, `205/205` unit tests, `114+1` SDK tests, `20/20` verifier checks) and confirmed working on physical hardware. Still **BETA software** — back up everything before installing.
+> **Compatibility:** **v0.1.3** is a **universal dual-firmware** build designed for AKAI MPC Sample firmware **1.4.0.8** and **1.3.0.12**. Earlier dual-firmware QA is historical; this exact release was launched on a physical MPC Sample running **1.4.0.8**. Still **BETA software** — back up everything before installing.
 
 1. **Back up your entire SD card and all your projects** to your computer before making any changes. Preserve your `MPC-Sample/` content folder.
 2. **MOVE / COPY / BACK UP any existing `autorun/` folder and root `autorun.sh`.** If the SD card already has an `autorun/` folder or a root `autorun.sh`, move or copy them to your computer, verify the backup, and remove the old autorun files from the SD card. **NEVER merge new autorun files into an existing `autorun/` folder.**
-3. **Download `arpeggigator-v0.1.2.1.zip`** from the [Download](#download) table below (or choose `v0.1.1.3` / `v0.0.7.12` for 1.3.0.12-only setups). Verify its SHA-256 (`shasum -a 256 arpeggigator-v0.1.2.1.zip`). Only the `.zip` is the SD-card package — **do NOT place `-lab.so` onto the SD card** (`.so` is for emulator / QA-DEV only).
-4. **Extract ALL entries from the ZIP directly to the ROOT of the SD card.** For `v0.1.2.1`, do **not** copy only `autorun/`: firmware `1.4.0.8` requires the root `autorun.sh` alongside `autorun/` (`autorun/arpeggigator.so`, `autorun/autorun.sh`, `autorun/autorun.json`, `autorun/autorun.check`, `autorun/pads-off.sh`, plus `HANDOFF-BEFORE-CARD-INSERT-0.1.2.1.md`). Never place an unextracted `.zip` on the card as the installation.
+3. **Download `arpeggigator-v0.1.3.zip`** from [Download](#download). Verify its SHA-256 before copying. The `-lab.so` is for the emulator, not the physical card.
+4. **Extract ALL entries from the ZIP directly to the ROOT of the SD card.** Do **not** copy only `autorun/`: firmware `1.4.0.8` requires the root `autorun.sh` alongside `autorun/` (`autorun/arpeggigator.so`, `autorun/autorun.sh`, `autorun/autorun.json`, `autorun/autorun.check`, `autorun/pads-off.sh`, plus `HANDOFF-BEFORE-CARD-INSERT-0.1.3.md`). Never place an unextracted `.zip` on the card as the installation.
 5. **Safely eject the SD card**, power off the MPC Sample, insert the card and power it on.
 6. **Firmware setup:**
    - **On firmware `1.4.0.8` (Developer Mode):** open **MIDI Config** (`SHIFT + PAD 8`) → **Dev Enhancements (Beta)** → set **Developer Mode = ON** (`Custom Plug-In Support` may stay **Off**) → perform a **full reboot** of the MPC Sample with the card inserted → when prompted whether to run `autorun.sh`, choose **Yes**. The script is idempotent and installs runtime hooks + `ExecStopPost=-/run/arpeggigator-pads-off.sh` strictly under `/run`.
    - **On firmware `1.3.0.12`:** boots automatically from `autorun/` on the SD card while the card is inserted (no Developer Mode toggle required).
-7. **Open Sample → 16 Levels**, hold **SHIFT**, confirm `v0.1.2.1` on **B2** and `FW 1.3.0.12` or `FW 1.4.0.8` on **B3**, and play.
+7. **Open Sample → 16 Levels**, hold **SHIFT**, confirm `v0.1.3.0` on **B2** and `FW 1.3.0.12` or `FW 1.4.0.8` on **B3**, and play.
 
 **Already using another mod?** ArpeggiGator's `autorun/` folder and root `autorun.sh` replace previous autorun files on that card; do **not** merge mods. Running multiple autorun mods together is not supported or verified.
 
@@ -290,32 +290,23 @@ The first GIF shows the **1.4.0.8** Developer Mode and autorun prompts. On **1.3
 
 ## Download
 
-Three versions are listed — **v0.1.2.1** (latest / default), **v0.1.1.3** (previous, 1.3.0.12 only) and **v0.0.7.12** (stable, 1.3.0.12 only). Each version has exactly two artifacts: the SD-card `.zip` (extract **all** ZIP contents to SD root for `v0.1.2.1`) and the emulator `.so`, supplied separately for QA/DEV.
+Get **v0.1.3** for AKAI MPC Sample. The SD-card ZIP is designed for firmware **1.3.0.12** and **1.4.0.8**; this exact build was launched on physical **1.4.0.8**. The build does not change the engines or firmware support.
 
-<strong style="color:#dc2626">NEW! Now works on BOTH AKAI MPC Sample firmware 1.4 (1.4.0.8) and 1.3 (1.3.0.12) in one universal package!</strong>
+| File | Purpose | SHA-256 |
+| --- | --- | --- |
+| [arpeggigator-v0.1.3.zip](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.3/arpeggigator-v0.1.3.zip) | SD-card installer | `62deb33ac83616a0cc3ca965fa9752236734336428b978b981078c0309fade50` |
+| [arpeggigator-v0.1.3-lab.so](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.3/arpeggigator-v0.1.3-lab.so) | Emulator only, not for the SD card | `c36f4bd7d4591425591747d61f81eb0b309e7ede9f98ba4274406f337a27d81a` |
+| [arpeggigator-v0.1.3-corresponding-source.zip](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.3/arpeggigator-v0.1.3-corresponding-source.zip) | Matching source and licenses | `44c3153132d4e9d451c558a9d27f31ad09f27d486d9fc4394b5bee509cd6faa8` |
 
-| Version | Artifact | Size | Purpose | SHA-256 |
-|:--|:--|:--|:--|:--|
-| **v0.1.2.1** (latest / default) | [`arpeggigator-v0.1.2.1.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.2.1/arpeggigator-v0.1.2.1.zip) | 356,598 B | Ready-to-use universal SD-card package (8 entries) for physical MPC Sample **1.4.0.8** and **1.3.0.12**. Extract all files to SD root. | <code>8dc93dbb8f487ce7</code><br><code>8c47e887f5c94a6d</code><br><code>733781a03bd53927</code><br><code>da1bc063201e31cc</code> |
-| **v0.1.2.1** (latest / default) | [`arpeggigator-v0.1.2.1-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.2.1/arpeggigator-v0.1.2.1-lab.so) | 677,512 B | Emulator / QA-DEV (`1.4.0.8` + `1.3.0.12`) via `python3 lab.py preload …`. **This is not an SD-card package.** | <code>772910c98267d16c</code><br><code>10a94602107585fd</code><br><code>da245e8d6cd677e3</code><br><code>1788f59c21fd69cc</code> |
-| v0.1.1.3 (previous) | [`arpeggigator-v0.1.1.3.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.1.3/arpeggigator-v0.1.1.3.zip) | 352,275 B | SD-card package for physical MPC Sample **1.3.0.12 only**. | <code>5571902cc63d192a</code><br><code>b8ea655c14be49d9</code><br><code>95465b7c5ebdc426</code><br><code>86f95b49643e747d</code> |
-| v0.1.1.3 (previous) | [`arpeggigator-v0.1.1.3-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.1.3/arpeggigator-v0.1.1.3-lab.so) | 676,448 B | Emulator / QA-DEV (**1.3.0.12 only**). **This is not an SD-card package.** | <code>4c5ab3d1272d02e6</code><br><code>7ffca714aaeddb17</code><br><code>1075bda2e89b5969</code><br><code>6c84314a829af064</code> |
-| v0.0.7.12 (stable) | [`arpeggigator-v0.0.7.12.zip`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.0.7.12/arpeggigator-v0.0.7.12.zip) | 321,572 B | SD-card package for physical MPC Sample **1.3.0.12 only**. | <code>c066f1214d4acd80</code><br><code>473af7229d9a9030</code><br><code>491a7461ca0e00f0</code><br><code>2957dd8395d98e2a</code> |
-| v0.0.7.12 (stable) | [`arpeggigator-v0.0.7.12-lab.so`](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.0.7.12/arpeggigator-v0.0.7.12-lab.so) | 611,232 B | Emulator / QA-DEV (**1.3.0.12 only**). **This is not an SD-card package.** | <code>054a1a7fdc8bda7e</code><br><code>325a34d610bec3d7</code><br><code>03e6a54fed1695fd</code><br><code>a58a0d5ffe7f204c</code> |
-
-[Copy-ready SHA-256 checksums (SHA256SUMS)](docs/SHA256SUMS). Verify the chosen package before inserting the card (`shasum -a 256` on macOS, `sha256sum` on Linux):
-
-```
-shasum -a 256 arpeggigator-v0.1.2.1.zip
-```
+[Download all SHA-256 checksums](https://github.com/OSCILLUNE/ArpeggiGator/releases/download/v0.1.3/SHA256SUMS.txt) · [Installation](#installation) · [User manual](docs/USERS-MANUAL-0.1.3.md).
 
 ## Version history
 
 | Version | Status | Summary | Tag |
 |:--|:--|:--|:--|
-| **v0.1.2.1** | **latest / default** | Universal dual-firmware release (`1.4.0.8` + `1.3.0.12`), one `.zip` + one `.so`, `SHIFT+B3` firmware readout, `1.4` root `autorun.sh`, `pads-off` + `ExecStopPost`; `205/205` unit tests (`cargo test --all-targets --locked`), `114+1` SDK tests, `20/20` verifier checks, QA `1.3` + `1.4` + physical MPC verified. | [v0.1.2.1](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.2.1) |
-| v0.1.1.3 | previous | BOMBARDINO engine and approved UI/panel changes (**1.3.0.12 only**); `201/201` unit tests in both feature modes. | [v0.1.1.3](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.1.3) |
-| v0.0.7.12 | stable | Verified 0.0.7.x build (**1.3.0.12 only**); `116/116` unit tests in both feature modes. | [v0.0.7.12](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.0.7.12) |
+| **v0.1.2.1** | **previous baseline** | Universal dual-firmware release (`1.4.0.8` + `1.3.0.12`), one `.zip` + one `.so`, `SHIFT+B3` firmware readout, `1.4` root `autorun.sh`, `pads-off` + `ExecStopPost`; `205/205` unit tests (`cargo test --all-targets --locked`), `114+1` SDK tests, `20/20` verifier checks, QA `1.3` + `1.4` + physical MPC verified. | [v0.1.2.1](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.3) |
+| v0.1.1.3 | previous | BOMBARDINO engine and approved UI/panel changes (**1.3.0.12 only**); `201/201` unit tests in both feature modes. | [v0.1.1.3](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.3) |
+| v0.0.7.12 | stable | Verified 0.0.7.x build (**1.3.0.12 only**); `116/116` unit tests in both feature modes. | [v0.0.7.12](https://github.com/OSCILLUNE/ArpeggiGator/releases/tag/v0.1.3) |
 
 Full release notes: [CHANGELOG.md](CHANGELOG.md). Note: `Cargo.toml` / `Cargo.lock` keep package version `0.0.7-4` while the shipped firmware release / UI label (`VERSION_LABEL`) is `v0.1.2.1`.
 

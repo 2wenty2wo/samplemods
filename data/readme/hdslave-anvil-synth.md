@@ -164,6 +164,8 @@ On **VCF**, **VCA** and **SEQ**, tap a step in the small sequence display, then 
 
 For a quiet patch, raise **MIX → Output Boost** with knob 5 or drag its card. The range is 0 to +12 dB. Boost follows the Volume setting and feeds Anvil’s soft limiter. Projects and saved patches retain the setting. Older states and factory presets start at 0 dB. DriftOS applies track gain afterwards, so watch the mixer meters when raising both.
 
+**TRANSPOSE** on the HOME page moves the whole voice from 0.11.12, on a DriftOS that offers it to plug-ins (`org.sixteen.transpose/1`). It reaches the sequence, the step pads, notes played with Notes: Pitch, Trigger and Audition, from the next hit that starts. The hit sounding and the rest of its step's Ratchet hits keep their pitch. Both oscillators move, whatever Seq Pitch Mod sends the steps' pitch to, and Pitch > Cutoff follows as it does for a higher step. Steps keep their written pitch, and nothing is saved with the sound. A DriftOS without the extension adds TRANSPOSE to the notes it sends, where a key picks a step.
+
 Anvil draws the 780×285 body through `org.sixteen.screen/2` with dirty rectangles, `request_redraw` and optional `clap.timer-support`. It exposes all 15 six-knob banks through `clap.remote-controls` with `suggest_page` and retains `org.sixteen.screen/1` for v1 hosts.
 
 The ARMv7-A softfp build targets glibc 2.13. Under Cortex-A9 emulation, 0.11.10 passed `make sp16-test` and `sp16plugins-check --unit` with one warning for the legacy momentary parameters `Trigger` and `Advance`. With Output Boost at 0 dB, all ten SP-16 audio scenarios matched 0.11.9 bit for bit. Physical SP-16 testing is still pending.
@@ -174,11 +176,13 @@ The 0.11.4 source build paints the same pixels for about a quarter less work on 
 
 0.11.4 also keeps edits made on the SP-16 page when the project is saved. DriftOS and freesp16 0.4.1 save a plug-in's own state only when the plug-in has marked it dirty, and they do not count the page's own value reports as a change, so a drag or a step edit on Anvil's page could be lost on save while an encoder turn was kept. Each finished page gesture or edit now marks the state dirty once: a drag when it is released (or when the page is closed during it), any other edit at once. Moving around the page, the trigger keys and playback mark nothing.
 
+From 0.11.12 the SP-16 build leaves out what only the MPC Sample uses: its three-knob page, that page's font and the pad map. The sound and the SP-16 page are unchanged.
+
 To create a stick ZIP after building, use a local [sp16plugins checkout](https://github.com/hdslave/sp16plugins).
-The ZIP contains `Plugins/Anvil.clap` and `PluginDocs/hdslave Anvil-docs/`.
+The ZIP contains `Plugins/Anvil.clap` and `PluginDocs/hdslave Anvil-docs/`, with the [SP-16 guide](docs/control-guides/sp16/README.md) and the licenses.
 
 ```sh
-tools/package-sp16.sh /path/to/sp16plugins build/Anvil-sp16.clap build/Anvil-0.11.10-SP-16.zip
+tools/package-sp16.sh /path/to/sp16plugins build/Anvil-sp16.clap build/Anvil-0.11.12-SP-16.zip
 ```
 
 | Bank | SP-16 panel | Playback on the earlier interface |
@@ -266,7 +270,8 @@ its own pitch, as before 0.7.0.
 - **What 0.7.0 replaced.** To 0.6.8 a key with Run on played step (key − 36) mod 8, so a key outside 36–51 picked
   a step by that count: after hdslaveOS's octave − / + (12 keys), every pad landed four steps on (hdslaveOS issue 1).
   Step pads now follow the bank rule above. Chromatic play (Run off, Notes: Pitch) is unchanged, to the bit. Anvil
-  has no other way to transpose the sequence from the keys.
+  has no other way to transpose the sequence from the keys; on the SP-16 the track's
+  [TRANSPOSE](#freesp16) does it.
 - Two pads on one frame (hdslaveOS sends a block's MIDI on its first frame) play the louder, whole; on a tie the later.
   A pad on a step's own frame is such a pair too. A pad pressed again plays again; a note-off changes nothing: each hit
   rings out, as a step does.
@@ -348,6 +353,8 @@ In hdslaveOS (hdslave's Melodee fork), Anvil draws its own page in place of the 
   velocity, each pitch read as Quantize plays it, the step playing lit, steps past Length dimmed. The wheel picks a
   step (framed), Push plays it as its pad does while Run is on (with Run off too), K1 and K2 turn its Pitch and
   Velocity, K3 the Cutoff.
+  Since 0.11.11 the MPC's **ERASE** key clears the picked step: Pitch 0 and Velocity 0, a rest. Anvil takes the key on
+  this page alone, on a host that offers it (hdslaveOS, Melodee 1.1), and nowhere else. Not yet run on the MPC.
 - **VCO, MIX, VCF, VCA, PATCH, SEQ**: the panel's knobs by section, the steps beside them.
 
 A host that asks for `org.sixteen.screen/2` (or `org.sixteen.screen/1` on older hosts) gets a different page, 780×285,
@@ -367,7 +374,8 @@ page.
 - A step starts on every multiple of Clock Div counted from the song's top, while the host plays (swung: every second
   one later by Swing). Play from the top starts on step 1, on its first frame; each later step lands on its frame. A
   Play or a jump places the sequence by the song's place: the clock's number from the top, counted round Length.
-- Stop stops the sequence (sounds ring out). Play again starts from where the song is.
+- Stop stops the sequence (sounds ring out), and so does switching Run off; since 0.11.11 a step's Ratchet hits still to
+  come stop with it. Play again starts from where the song is.
 - A jump, or a loop going round, lines the sequence up with the song's place again. A Play or jump landing just past a
   step's start (within a block) plays that step at once.
 - A loop that wraps inside a block is told only at the next block (Melodee tells the song's place at its own blocks,
@@ -417,8 +425,8 @@ Instructions a 128-frame block takes, from `tools/bench.sh` (callgrind):
 
 | Case | Instructions | Share of one A55 core at 1 instruction a cycle |
 |---|---|---|
-| Everything busy (FM, its envelope, sync, pink noise on the cutoff, resonance, the VCA never closing) | about 97,400 | 2.0 % |
-| A short percussive pattern | about 90,700 | 1.9 % |
+| Everything busy (FM, its envelope, sync, pink noise on the cutoff, resonance, the VCA never closing) | about 92,900 | 1.9 % |
+| A short percussive pattern | about 86,400 | 1.8 % |
 | Stopped | about 600 | 0.01 % |
 
 While the VCA is closed between hits the oscillators and filter are skipped. The voice's two samples a frame, and the
@@ -459,7 +467,7 @@ DOCKER_CONTEXT=colima ANVIL_IMAGE=sp16-toolchain:gcc11-egl ./build.sh -j2 sp16-t
 ```
 
 That builds `build/Anvil-sp16.clap`, checks its glibc symbol versions and runs `tests/host.cpp` on it as a Cortex-A9,
-with the pictures of both pages in `build/sp16/`.
+with the pictures of its page in `build/sp16/`.
 
 `tools/bench-sp16.sh PLUGIN.clap...` (in the same image, with a QEMU 7.x `qemu-plugin.h` in `QEMU_PLUGIN_INCLUDE`)
 prints, for each clap and SP-16 scene, the scene's audio hash and the guest instructions per callback; `--cache` models
@@ -530,10 +538,14 @@ Copy `build/Anvil.clap` to `Melodee/Plugins/hdslave/hdslave Anvil.clap` on the c
 folder), then pick it on an empty track: Stage, Plugin, hdslave, hdslave Anvil. It needs only libc and libm, glibc 2.35 or
 newer (the MPC has 2.39).
 
+Copy `assets/picker.png` beside it as `hdslave Anvil.png`: hdslaveOS 1.1 shows it in the Plug-ins picker. Other hosts
+ignore it.
+
 ## Credits
 
 - The screen's type: Departure Mono, copyright 2022–2024 Helena Zhang, SIL Open Font License 1.1
   (`licenses/OFL-departure-mono.txt`); its glyphs are rasterized into `src/ui/font.h`.
-- The screen extension's header, `src/melodee_screen.h`, is Melodee's (`melodee.screen/1`), MIT.
+- The screen extension's headers, `src/melodee_screen.h` and `src/sample_screen.h`, are Melodee's (`melodee.screen/1`, Sample Plugin SDK), MIT.
 - The SP-16 screen extension headers (`third_party/sp16plugins/sixteen/screen.h` and `screen-v1.h`) are from `sp16plugins`, MIT (`licenses/MIT-freesp16-sdk.txt`).
 - CLAP headers: MIT license, `third_party/clap/LICENSE`.
+- The transpose extension header (`third_party/sp16plugins/sixteen/transpose.h`) is from `sp16plugins`, MIT (`licenses/MIT-sp16plugins.txt`).

@@ -33,7 +33,13 @@ Built for the Akai MPC Sample running [Melodee](https://github.com/keremimo/melo
 
 One punchy voice, triggered by MIDI notes (pads, keys, host sequencer) or its built-in Play trigger.
 
-Version 0.2.2. The custom screen uses `melodee.screen/1` on Melodee 0.7 and hdslaveOS based on it. Open Edit on the plug-in track or select PANEL on Stage.
+Version 0.2.4. The custom screen uses `melodee.screen/1` on Melodee 0.7 and hdslaveOS based on it. Open Edit on the plug-in track or select PANEL on Stage.
+
+In 0.2.4, the host no longer shows an older value than the one MoonBass plays. A turn on the page and the host's own
+value (a knob, automation) for one control can arrive in the same block or flush. The host's is the newer, and MoonBass
+played it, but it reported the page's as well, which hdslaveOS then showed. Now the page's is dropped there. On the
+SP-16 a page edit still waiting to be told no longer comes back over the host's value either. The fingerprints are
+unchanged; MoonBass has still not been run on the MPC.
 
 In 0.2.2, a block that runs while a state or preset loads takes the whole load, settled, or none of it. On the MPC a
 preset picked while a track plays loads on the main thread as the audio thread runs blocks. Up to 0.2.1 the load asked
@@ -429,6 +435,8 @@ The tests load the plug-in through the CLAP API and check (about 879,000 checks)
   each asking to be run or flushed again; a waiting release surviving a state or preset load; a flush with no output
   queue while not active asking for nothing; and Play pressed through a flush, active or not, reporting its release
   without playing;
+- a page edit and the host's own value for the same control in one block or one flush: the host's plays, and the page's
+  is never told;
 - a state loaded over a ringing kick settling every glide at the next block; a block run at each step of a load
   (a test build's hook) taking the whole load, settled, or none of it, to the bit, also with a flushed value still
   waiting; and a state from an unknown future version refused untouched;
@@ -456,7 +464,7 @@ flags.
 
 ## Build for SP-16
 
-Version `0.2.2-sp16.4` is MoonBass for the Pioneer TORAIZ SP-16 under DriftOS, built from these same sources with
+Version `0.2.4-sp16.2` is MoonBass for the Pioneer TORAIZ SP-16 under DriftOS, built from these same sources with
 `MOONBASS_SP16`. It keeps the CLAP id, every parameter (ids, ranges and choices), the presets and the state format,
 so a project or preset moves between the two. One default differs: a new SP-16 instance starts with Key Range at All
 Keys (since sp16.2), so a DriftOS pad, which sends MIDI key 60, plays the kick as set; the MPC edition starts on C1-F3.
@@ -465,6 +473,10 @@ In place of Orbital Impact it draws a 780 × 285 page of its own
 only while something moves, and keeps `org.sixteen.screen/1` beside it for older hosts. `clap.remote-controls` lists
 eight pages of up to six knobs that follow the page's tabs (`suggest_page`); Play, a button that springs back, is on none of them
 (the moon, PLAY and the selector's push play the kick). How to use it: [the SP-16 guide](docs/control-guides/sp16/README.md).
+
+Since `0.2.4-sp16.2` this build leaves out what only the MPC uses: Orbital Impact, `melodee.screen/1` and the drum map.
+A tap on a tab asks for its encoder page every time, the tab already shown included. A tap on a choice still counts
+when the finger drifts up to 25 pixels. No fingerprint moved.
 
 **Not yet run on an SP-16.** Everything below ran in software: the ARM build under qemu-arm as a Cortex-A9. Nobody has
 listened to it on a unit, and its touch response and audio load there are untested.
@@ -478,16 +490,17 @@ MOONBASS_IMAGE=sp16-toolchain:gcc11-egl ./build.sh -j2 sp16-test sp16-preview
 ```
 
 ```sh
-tools/package-sp16.sh ~/src/sp16plugins build/MoonBass-sp16.clap build/MoonBass-0.2.2-sp16.4.zip
+tools/package-sp16.sh ~/src/sp16plugins
 ```
 
 - `make sp16` builds `build/MoonBass-sp16.clap`: 32-bit ARM, `-O3 -march=armv7-a -mtune=cortex-a9 -mfpu=neon
   -mfloat-abi=softfp`, needing only libc and libm (glibc 2.13 or older symbols). The ZIP puts it at
-  `Plugins/MoonBass.clap`, with the guide and licences in `PluginDocs/hdslave MoonBass-docs/`.
+  `Plugins/MoonBass.clap`, with the guide and licences in `PluginDocs/hdslave MoonBass-docs/`. It is written to
+  `build/MoonBass-<version>-SP-16.zip`, and the script stops if the binary or the text names the MPC's screen.
 - `make sp16-preview` builds an arm64 Linux copy of the SP-16 edition for DriftOS's Mac preview,
   `build/preview/data/driftos/Plugins/MoonBass.clap`.
 - `make sp16-test` runs `sp16-check-glibc`, then under qemu-arm as a Cortex-A9: the host tests (`tests/host.cpp`, about
-  880,800 checks), the engine checks (`tests/unit.cpp`), the SP-16 page and its glue (`tests/sp16.cpp`, about 11,000
+  884,200 checks), the engine checks (`tests/unit.cpp`), the SP-16 page and its glue (`tests/sp16.cpp`, about 12,400
   checks) and the ARM build's own fingerprint, `tests/fingerprint-sp16.txt` (the same 67 scenarios). GCC 11 for ARMv7
   gives other bits than the MPC's build, so none of its hashes matches `tests/fingerprint.txt`; within the ARM build,
   blocks of 1, 37 and 4096 frames give the same output to the bit. After a change meant to change the sound,
@@ -498,10 +511,12 @@ tools/package-sp16.sh ~/src/sp16plugins build/MoonBass-sp16.clap build/MoonBass-
   version 1's knobs following the page;
 - a drag on each card of each page changes that parameter alone, in one gesture (begin, values, end, each value inside
   it), and marks the host's state once, when it ends; an empty card does nothing; a tap steps a choice (and from the last
-  to the first) and leaves any other card alone; the moon, PLAY and the selector's push play the kick at the next block;
+  to the first), also with the finger drifting up to 25 pixels, and leaves any other card alone; the moon, PLAY and the
+  selector's push play the kick at the next block; a tap on any tab, the shown one too, suggests its encoder page;
 - the page closed during a drag (versions 2 and 1) ends its gesture; a preset loaded during a drag ends it, and the
   drag's later moves change nothing; a 700-move drag with no block to take it keeps every begin's end and tells the
   parameter's last value; a host that takes two events a block gets the rest in order and is asked for more blocks;
+- the host's own value for a parameter with a page edit still queued is the one that stays, the gestures still in pairs;
 - the state saved after page edits loads as the same values, and draws the same page;
 - the canvas, kept by the host as the SDK asks, with guard pixels before, after and beside it (a wider stride): a whole
   render paints it all, opaque, and reports one rectangle; with nothing changed nothing is painted; after every change
@@ -525,7 +540,7 @@ SPEC 6.6 discourages; it is kept for the MPC build's projects) and on the ZIP:
 cmake -S /sdk -B build/check-arm -DCMAKE_BUILD_TYPE=Release -DSP16PLUGINS_BUILD_TEMPLATE=OFF -DCMAKE_TOOLCHAIN_FILE=/sdk/template/cmake/sp16plugins-unit.cmake
 cmake --build build/check-arm --target sp16plugins-check -j2
 qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot build/check-arm/conformance/sp16plugins-check --unit -j 2 build/MoonBass-sp16.clap
-qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot build/check-arm/conformance/sp16plugins-check --zip build/MoonBass-0.2.2-sp16.4.zip
+qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot build/check-arm/conformance/sp16plugins-check --zip build/MoonBass-0.2.4-sp16.2-SP-16.zip
 ```
 
 Cost on the SP-16, from `tools/bench-sp16.sh` (the bench's patches, `tests/bench.cpp`, at 44.1 kHz in 64-frame calls;
@@ -550,3 +565,6 @@ octaves above the Pitch setting ([guide](docs/control-guides/sp16/README.md#whic
 Copy `build/MoonBass.clap` to `Melodee/Plugins/hdslave/hdslave MoonBass.clap` on the card (or the staged card's
 folder), then pick it on an empty track: Stage, Plugin, hdslave, hdslave MoonBass. It needs only libc and libm, glibc 2.35 or
 newer (the MPC has 2.39).
+
+Copy `assets/picker.png` beside it as `hdslave MoonBass.png`: hdslaveOS 1.1 shows it in the Plug-ins picker. Other hosts
+ignore it.
