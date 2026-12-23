@@ -1,0 +1,17 @@
+name: Swarmz
+description: >-
+  Multitap delay of up to 64 echoes with time and level curves, scatter and freeze. Runs as a Knob FX on the MPC Sample, with First, Range and Mix on the knobs and Taps, Feedback and TimeCurv on Shift.
+repo: GreasyCratez/Swarmz
+author: GreasyCratez
+status: experimental # Maker’s tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

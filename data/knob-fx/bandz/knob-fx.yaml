@@ -1,0 +1,17 @@
+name: Bandz
+description: >-
+  Steep band filter with XY pad, stereo spread and LFO. Runs as a Knob FX on the MPC Sample, with Center, Width and Mix on the knobs and Reso, LFO Dpth and LFO Rate on Shift.
+repo: GreasyCratez/Bandz
+author: GreasyCratez
+status: experimental # Maker’s tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - filter
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

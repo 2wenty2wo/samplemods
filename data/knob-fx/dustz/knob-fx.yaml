@@ -1,0 +1,18 @@
+name: Dustz
+description: >-
+  Sixteen stackable sampler-style effects, from vinyl and tape grit to echo, reverb, slicer and pitch. Runs as a Knob FX on the MPC Sample, with Comp, Noise and Mix on the knobs and WowFlut, WarmDrv and Cutoff on Shift.
+repo: GreasyCratez/Dustz
+author: GreasyCratez
+status: experimental # Maker’s tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - multi-fx
+  - lo-fi
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

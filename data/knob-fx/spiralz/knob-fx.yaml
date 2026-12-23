@@ -1,0 +1,17 @@
+name: Spiralz
+description: >-
+  Two pitch shifters in delay feedback loops that make rising and falling spirals. Runs as a Knob FX on the MPC Sample, with Pitch, Interval and Mix on the knobs and Delay, Feedback and Mod Dpth on Shift.
+repo: GreasyCratez/Spiralz
+author: GreasyCratez
+status: experimental # Maker’s tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

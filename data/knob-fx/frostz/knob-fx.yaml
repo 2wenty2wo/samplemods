@@ -1,0 +1,17 @@
+name: Frostz
+description: >-
+  Freeze effect with up to sixteen pitched loops. Runs as a Knob FX on the MPC Sample, with Position, Width and Mix on the knobs and Pitch, Loops and Detune on Shift.
+repo: GreasyCratez/Frostz
+author: GreasyCratez
+status: experimental # Maker’s tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - granular
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

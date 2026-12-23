@@ -1,0 +1,19 @@
+name: Ampz
+description: >-
+  Guitar amp and cabinet effect for any sound: ten amps, ten classic cabinets and ten odd ones. Runs as a Knob FX on the MPC Sample, with Gain, Cabinet and Mix on the knobs and Amp, Treble and Wild on Shift.
+repo: GreasyCratez/Ampz
+author: GreasyCratez
+status: experimental # Maker’s tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - distortion
+  - amp-sim
+  - knob-fx
+  - lo-fi
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

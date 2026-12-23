@@ -1,0 +1,17 @@
+name: Shufflez
+description: >-
+  Micro-montage shuffler with random fragments, pitch slides, feedback and freeze. Runs as a Knob FX on the MPC Sample, with Fragment, Delay and Mix on the knobs and Pitch In, PitchOut and Feedback on Shift.
+repo: GreasyCratez/Shufflez
+author: GreasyCratez
+status: experimental # Maker’s tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - granular
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

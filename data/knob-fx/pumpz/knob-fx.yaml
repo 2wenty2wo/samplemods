@@ -1,0 +1,17 @@
+name: Pumpz
+description: >-
+  Rack-style compressor, limiter and gate with a clock-driven ghost kick for pumping without a side-chain input. Runs as a Knob FX on the MPC Sample, with Thresh, Ratio and Mix on the knobs and Attack, Release and Output on Shift.
+repo: GreasyCratez/Pumpz
+author: GreasyCratez
+status: experimental # Maker’s tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - compressor
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

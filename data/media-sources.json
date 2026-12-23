@@ -1,4 +1,18 @@
 {
+  "1976": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/cristobaldion/1976-mpc/releases/tag/v1.1.3",
+      "repo": "cristobaldion/1976-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.3"
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/cristobaldion/1976-mpc/releases/tag/v1.1.3",
+      "repo": "cristobaldion/1976-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.3"
+    }
+  ],
   "1604-drive": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -48,6 +62,20 @@
       "file": "screenshots/04-steps.webp",
       "source": "https://raw.githubusercontent.com/AlekseyMalykh/am-mod/HEAD/docs/media/steps.gif",
       "repo": "AlekseyMalykh/am-mod"
+    }
+  ],
+  "ampz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Ampz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Ampz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Ampz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Ampz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "arpeggigator": [
@@ -152,6 +180,20 @@
     }
   ],
   "az0x-open-source": [],
+  "bandz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Bandz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Bandz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Bandz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Bandz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "beat-train": [
     {
       "file": "screenshots/01-gameplay.gif",
@@ -228,6 +270,20 @@
       "source": "https://github.com/GreasyCratez/OilSlickz/releases/tag/v0.2.0",
       "repo": "GreasyCratez/OilSlickz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.2.0"
+    }
+  ],
+  "combz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Combz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Combz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Combz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Combz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "compcombo": [
@@ -474,6 +530,20 @@
       "repo": "jacob-sabella/mpc-addin-sample-draw-handler"
     }
   ],
+  "dustz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Dustz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Dustz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Dustz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Dustz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "echoz": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -556,6 +626,20 @@
       "source": "https://github.com/GreasyCratez/Foxhole/releases/tag/v0.1.2",
       "repo": "GreasyCratez/Foxhole",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.2"
+    }
+  ],
+  "frostz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Frostz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Frostz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Frostz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Frostz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "gatez": [
@@ -2225,6 +2309,20 @@
       "note": "Screenshot of the catalog filtered to the MPC Sample (1280×960)"
     }
   ],
+  "orbitz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Orbitz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Orbitz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Orbitz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Orbitz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "overtimez": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -2282,6 +2380,34 @@
       "source": "https://github.com/GreasyCratez/Phatz/releases/tag/v0.1.1",
       "repo": "GreasyCratez/Phatz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.1"
+    }
+  ],
+  "pumpz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Pumpz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Pumpz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Pumpz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Pumpz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
+  "resonz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Resonz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Resonz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Resonz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Resonz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "rhythmer-os": [
@@ -2390,6 +2516,20 @@
       "source": "https://github.com/Echoscape/SERIES-9-MPC-VST/releases/tag/Mpc-Vst",
       "repo": "Echoscape/SERIES-9-MPC-VST",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
+    }
+  ],
+  "shufflez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Shufflez/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Shufflez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Shufflez/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Shufflez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "sketchomatic": [
@@ -2673,6 +2813,34 @@
       "source": "https://gazillionindustries.com/landing-20261010/smplutility/media/lockup.png"
     }
   ],
+  "spiralz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Spiralz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Spiralz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Spiralz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Spiralz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
+  "spirez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Spirez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Spirez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Spirez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Spirez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "squashz": [
     {
       "file": "screenshots/01-knob-fx.webp",
@@ -2711,6 +2879,20 @@
       "file": "screenshots/02-controls.webp",
       "source": "https://store.stpzlab.com/l/stpztube-mpc",
       "note": "STPZTUBE's controls in STPZ LAB's product video (not the MPC Sample screen). Frame from STPZ LAB's product video."
+    }
+  ],
+  "swarmz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Swarmz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Swarmz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Swarmz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Swarmz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "swayz": [
@@ -4066,20 +4248,6 @@
       "source": "https://raw.githubusercontent.com/mattaereal/mpc-quest/eba98b3103ed545f5d69915990ce083bcd0f8b3e/docs/screenshots/07-chop-lab.png",
       "repo": "mattaereal/mpc-quest",
       "note": "From the project README, scaled back from 640x480 to the native 320x240 screen size"
-    }
-  ],
-  "1976": [
-    {
-      "file": "screenshots/01-knob-fx.webp",
-      "source": "https://github.com/cristobaldion/1976-mpc/releases/tag/v1.1.3",
-      "repo": "cristobaldion/1976-mpc",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.3"
-    },
-    {
-      "file": "screenshots/02-shift-controls.webp",
-      "source": "https://github.com/cristobaldion/1976-mpc/releases/tag/v1.1.3",
-      "repo": "cristobaldion/1976-mpc",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.3"
     }
   ],
   "436c-comp": [
