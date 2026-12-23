@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as yaml from 'js-yaml';
 import { parseBootReport, editBootReport, syncBootReport } from './boot-report.js';
 
@@ -6,7 +7,8 @@ const entries = [
 	{ id: 'player', section: 'apps', record: { name: 'Player' } },
 	{ id: 'sampleboot', section: 'tools', record: { firmware: '1.3.0.12, 1.4.0.8' } },
 	{ id: 'mpselector', section: 'tools', record: { firmware: '1.4.0.8' } },
-	{ id: 'hs-boot', section: 'tools', record: { firmware: '1.3.0.12, 1.4.0.8' } }
+	{ id: 'hs-boot', section: 'tools', record: { firmware: '1.3.0.12, 1.4.0.8' } },
+	{ id: 'atb', section: 'tools', record: { firmware: '1.4.0.8' } }
 ];
 const fields = { Entry: 'https://samplemods.com/app/player/', Launcher: 'SampleBoot', Firmware: '1.4', 'Entry version': '_No response_', 'Launcher version': '1.0', Result: 'Booted', Notes: '_No response_' };
 const body = (changes = {}) => Object.entries({ ...fields, ...changes }).map(([key, value]) => `### ${key}\n\n${value}`).join('\n\n');
@@ -24,6 +26,17 @@ for (const changes of [
 ]) assert.throws(() => parseBootReport(body(changes), entries));
 assert.throws(() => parseBootReport(`${body()}\n\n### Firmware\n\n1.3`, entries), /only one Firmware/);
 assert.equal(parseBootReport(body({ Launcher: 'MP Selector' }), entries).launcherId, 'mpselector');
+const launcherForm = yaml.load(readFileSync(new URL('../.github/ISSUE_TEMPLATE/boot-report.yml', import.meta.url), 'utf8'));
+const launcherOptions = launcherForm.body.find((field) => field.id === 'launcher').attributes.options;
+assert.ok(launcherOptions.includes('Antonio the Bouncer'), 'ATB is selectable in the public report form');
+for (const Launcher of launcherOptions) {
+	assert.ok(parseBootReport(body({ Launcher }), entries).launcherId, `form launcher ${Launcher} is accepted by the parser`);
+}
+const atbReport = parseBootReport(body({ Launcher: 'Antonio the Bouncer' }), entries);
+assert.equal(atbReport.launcherId, 'atb');
+assert.equal(parseBootReport(body({ Launcher: 'Antonio the Bouncer', Result: "Didn't boot" }), entries).result, "Didn't boot");
+assert.throws(() => parseBootReport(body({ Launcher: 'Antonio the Bouncer', Firmware: '1.3' }), entries), /does not list firmware 1.3/);
+assert.throws(() => parseBootReport(body({ Launcher: 'Antonio the Bouncer', Entry: 'atb' }), entries), /rather than the launcher itself/);
 
 const source = '# Keep this comment\nname: Launcher\nfirmware: 1.3.0.12, 1.4.0.8\ncompatible:\n  - player # existing pair\ncompatible_firmware:\n  # Keep version evidence\n  player: ["1.3"] # keep inline\nrepo: owner/launcher\n';
 const success = editBootReport(source, report, 10).text;
@@ -69,7 +82,7 @@ function fixture({ issueBody = body(), text = source, pulls = [], branch = false
 			throw Object.assign(new Error('Not found'), { status: 404 });
 		}
 		if (method === 'GET' && url.endsWith('/git/ref/heads/main')) return { object: { sha: 'main-sha' } };
-		if (method === 'GET' && /\/contents\/data\/tools\/(?:sampleboot|mpselector)\/tool\.yaml\?ref=main-sha$/.test(url)) return { encoding: 'base64', content: Buffer.from(text).toString('base64') };
+		if (method === 'GET' && /\/contents\/data\/tools\/(?:sampleboot|mpselector|atb)\/tool\.yaml\?ref=main-sha$/.test(url)) return { encoding: 'base64', content: Buffer.from(text).toString('base64') };
 		if (method === 'GET' && url.endsWith('/git/commits/main-sha')) return { tree: { sha: 'main-tree' } };
 		if (method === 'GET' && url.endsWith('/labels/needs-review')) return { name: 'needs-review' };
 		if (method === 'POST' && url.endsWith('/issues/10/comments')) { comments.push({ id: 1, body: data.body, user: { type: 'Bot' } }); return {}; }
@@ -101,6 +114,12 @@ assert.match(await happy.run(), /already exists/);
 assert.equal(happy.calls.filter((call) => call.method === 'POST' && call.url.endsWith('/pulls')).length, 1);
 assert.equal(happy.comments.length, 1, 'one bot reply is updated');
 assert.ok(!happy.calls.some((call) => call.method === 'PATCH' && call.url.includes('/git/')));
+
+const atb = fixture({ issueBody: body({ Launcher: 'Antonio the Bouncer' }), text: 'name: Antonio the Bouncer\nfirmware: 1.4.0.8\n' });
+assert.match(await atb.run(), /PR opened/);
+const atbTree = atb.calls.find((call) => call.url.endsWith('/git/trees')).data;
+assert.deepEqual(atbTree.tree.map((file) => file.path), ['data/tools/atb/tool.yaml']);
+assert.deepEqual(yaml.load(atbTree.tree[0].content).compatible_firmware, { player: [1.4] });
 
 for (const options of [
 	{ issueBody: body({ Firmware: 'Not sure' }) },

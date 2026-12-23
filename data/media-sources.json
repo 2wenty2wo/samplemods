@@ -4710,12 +4710,6 @@
   ],
   "emupler": [
     {
-      "file": "screenshots/00-banner.webp",
-      "note": "Official OSCILLUNE promotional cover artwork for EMUPLER. Illustrative image, not a hardware capture or performance benchmark. Source checked at commit 4ab497d5c8f258945b528c89d1b407d6c25fbf02.",
-      "repo": "OSCILLUNE/emupler",
-      "source": "https://github.com/OSCILLUNE/emupler/blob/main/media/emupler-catalog-cover.png"
-    },
-    {
       "file": "screenshots/01-menu.webp",
       "source": "https://github.com/OSCILLUNE/emupler/releases/tag/v0.2.0",
       "repo": "OSCILLUNE/emupler",

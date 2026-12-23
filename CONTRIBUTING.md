@@ -32,7 +32,7 @@ A new result for firmware 1.3 or 1.4 can generate a PR for review. A conflicting
 <details>
 <summary>Prefer to edit a launcher listing directly?</summary>
 
-Edit the launcher’s file: [SampleBoot](data/tools/sampleboot/tool.yaml), [MP Selector](data/tools/mpselector/tool.yaml) or [HS Boot](data/tools/hs-boot/tool.yaml). Use the project’s catalog ID, not its display name. Merge these lines into the existing lists rather than replacing them or repeating a key.
+Edit the launcher’s file: [SampleBoot](data/tools/sampleboot/tool.yaml), [MP Selector](data/tools/mpselector/tool.yaml), [HS Boot](data/tools/hs-boot/tool.yaml) or [Antonio the Bouncer](data/tools/atb/tool.yaml). Use the project’s catalog ID, not its display name. Merge these lines into the existing lists rather than replacing them or repeating a key.
 
 ```yaml
 compatible:
