@@ -93,7 +93,6 @@
 		<a
 			class="compact-grid"
 			href={withBase(rel.entryPath)}
-			aria-labelledby="rel-name-{rel.key} rel-section-{rel.key}"
 		>
 			<div class="release-thumb-link compact-thumb">
 				<div class="bezel-screen release-bezel">
@@ -105,7 +104,7 @@
 							loading="lazy"
 						/>
 					{:else}
-						<span class="mini-initials">{initials(rel.entryName)}</span>
+						<span class="mini-initials" aria-hidden="true">{initials(rel.entryName)}</span>
 					{/if}
 				</div>
 			</div>
@@ -131,7 +130,6 @@
 					class={['release-pub-date compact-date', { 'date-ready': dateReady }]}
 					datetime={rel.published_at ?? ''}
 					title={dateTitle ?? fullDate}
-					aria-label={fullDate}
 				>
 					{#if relativeDate && relativeDateShort}
 						<span class="date-full">{relativeDate}</span>
@@ -161,7 +159,7 @@
 							loading="lazy"
 						/>
 					{:else}
-						<span class="mini-initials">{initials(rel.entryName)}</span>
+						<span class="mini-initials" aria-hidden="true">{initials(rel.entryName)}</span>
 					{/if}
 				</div>
 			</a>

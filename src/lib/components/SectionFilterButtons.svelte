@@ -96,8 +96,8 @@
 	}
 
 	.hw-btn[aria-pressed='true'] .btn-count {
-		background: rgb(0 0 0 / 0.16);
-		opacity: 0.95;
+		background: rgb(0 0 0 / 0.06);
+		opacity: 1;
 	}
 
 	@media (max-width: 1120px) {
