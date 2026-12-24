@@ -523,6 +523,34 @@ try {
 	assert.deepEqual(JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos, playerVideos, 'offline build gives the same videos');
 	// A removed project retains its identity and history, not links into the missing repository.
 	const activePlayer = fs.readFileSync(path.join(dataDir, 'apps/player/app.yaml'), 'utf8');
+	// Repeated repository 404s disable its links, not the listing or independent mirrors.
+	write('apps/fork/app.yaml', forkRecord + `status: experimental
+readme_path: docs/README.md
+downloads:
+  - label: Pinned
+    url: https://raw.githubusercontent.com/owner/fork/abc/dist/fork.zip
+`);
+	for (const seen of [2, 1, 'returned']) {
+		write('health.json', JSON.stringify({ repos: { 'owner/fork': seen, 'owner/player': seen } }));
+		const build = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
+		assert.equal(build.status, 0, build.stderr);
+		for (const file of ['src/lib/data.json', 'static/catalog.json']) {
+			const rows = JSON.parse(fs.readFileSync(path.join(fixture, file)));
+			const fork = rows.find(row => row.id === 'fork');
+			assert.equal(fork.downloads.length, seen === 2 ? 0 : 1);
+			assert.equal(fork.status, 'experimental');
+			assert.equal(fork.repo, 'owner/fork');
+			assert.equal(Boolean(fork.repo_unavailable), seen === 2);
+			const player = rows.find(row => row.id === 'player');
+			assert.deepEqual(player.downloads, seen === 2 ? [{ label: 'Manual', url: 'https://example.org/manual' }] : output.find(row => row.id === 'player').downloads);
+		}
+		const detail = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
+		assert.equal(Boolean(detail.fork.readme_url), seen !== 2);
+		assert.equal(Boolean(detail.player.releases[0].html_url), seen !== 2);
+		assert.equal(Boolean(detail.player.release_history[0].html_url), seen !== 2);
+		assert.equal(detail.player.releases[0].body_html.includes('notes.md'), seen !== 2);
+	}
+	write('health.json', '{}');
 	write('apps/player/app.yaml', activePlayer + 'status: removed\nwebsite: https://github.com/owner/player#docs\n');
 	write('apps/fork/app.yaml', forkRecord + 'status: removed\nwebsite: https://maker.example/fork\nreadme_path: docs/README.md\n');
 	const unavailableBuild = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });

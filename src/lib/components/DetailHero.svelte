@@ -127,7 +127,7 @@
 				<p class="detail-byline">
 					by
 					<a href={withBase(makerPath(mod.author))}>{mod.author}</a>
-					{#if mod.repo && mod.status !== 'removed'}
+					{#if mod.repo && !mod.repo_unavailable && mod.status !== 'removed'}
 						<span class="byline-sep">·</span>
 						<a
 							href="https://github.com/{mod.repo}"
@@ -142,7 +142,7 @@
 				{#if hostByline}
 					<p class="detail-byline">{hostByline}</p>
 				{/if}
-				{#if mod.status === 'removed'}
+				{#if mod.repo_unavailable || mod.status === 'removed'}
 					<p class="detail-removed-note">
 						{mod.repo ? 'This repository is unavailable.' : 'This project is unavailable.'} Details are from the last update.
 					</p>
@@ -159,7 +159,7 @@
 				{/if}
 
 				<div class="hero-actions">
-					{#if mod.repo && mod.status !== 'removed'}
+					{#if mod.repo && !mod.repo_unavailable && mod.status !== 'removed'}
 						<a
 							class="hw-action-btn blue"
 							href="https://github.com/{mod.repo}"
@@ -181,7 +181,7 @@
 						</a>
 					{/if}
 
-					{#if mod.website && mod.repo && mod.status !== 'removed' && !websiteDuplicatesGithubRepo(mod.website, mod.repo)}
+					{#if mod.website && mod.repo && !mod.repo_unavailable && mod.status !== 'removed' && !websiteDuplicatesGithubRepo(mod.website, mod.repo)}
 						<a
 							class="hw-action-btn grey"
 							href={mod.website}

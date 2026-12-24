@@ -34,6 +34,7 @@ export interface CatalogEntry extends Project, BootEntry {
 	install?: string;
 	website?: string;
 	repo?: string;
+	repo_unavailable?: boolean;
 	runs_on?: string[];
 	audience?: string[];
 	redirect_from?: string[];

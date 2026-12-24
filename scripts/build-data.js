@@ -31,6 +31,8 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const mediaDir = path.join(root, 'static', 'media');
+const healthPath = path.join(root, 'data', 'health.json');
+const repoHealth = fs.existsSync(healthPath) ? JSON.parse(fs.readFileSync(healthPath, 'utf8')).repos : {};
 const githubPath = path.join(root, 'data', 'github.json');
 const watchPath = path.join(root, 'data', 'watch.json');
 const contributorsPath = path.join(root, 'data', 'contributors.json');
@@ -289,8 +291,9 @@ for (const { id, section, dir, record: raw, media } of entries) {
 	const fromRepo = readmePath === mirroredReadmePath;
 	// A readme_path README resolves its relative links and images from its own folder.
 	const sourcePath = (fromRepo && raw.readme_path) || gh.readme_path || 'README.md';
-	const removedRepo = raw.status === 'removed' ? raw.repo : null;
-	const markdownOptions = { repo: raw.repo, website: raw.website, status: raw.status, branch: gh.default_branch ?? 'main', readmePath: sourcePath, name: raw.name };
+	// Two repository 404s suppress links until recovery, without changing editorial status.
+	const unavailableRepo = raw.status === 'removed' || repoHealth?.[raw.repo] === 2 ? raw.repo : null;
+	const markdownOptions = { repo: raw.repo, website: raw.website, status: raw.status, repoUnavailable: !!unavailableRepo, branch: gh.default_branch ?? 'main', readmePath: sourcePath, name: raw.name };
 	const readmeText = raw.readme_link_only || !fs.existsSync(readmePath) ? ''
 		: fromRepo ? readmeForEntry(fs.readFileSync(readmePath, 'utf8'), raw.readme_path)
 			: fs.readFileSync(readmePath, 'utf8');
@@ -323,14 +326,14 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		readme_from_repo: fromRepo,
 		...(raw.readme_link_only ? { readme_link_only: true } : {}),
 		// The About footer links to the file actually shown, not the root README.
-		readme_url: fromRepo && raw.readme_path && !removedRepo
+		readme_url: fromRepo && raw.readme_path && !unavailableRepo
 			? `https://github.com/${raw.repo}/blob/${encodeURIComponent(markdownOptions.branch)}/${raw.readme_path.split('/').map(encodeURIComponent).join('/')}`
 			: null,
 		...(videos.length ? { videos } : {}),
 		releases: raw.repo
 			? shownReleases.map(({ body, ...release }) => ({
 				...release,
-				...(raw.status === 'removed' ? { html_url: null } : {}),
+				...(unavailableRepo && { html_url: null }),
 				label: releaseDisplayLabel(release.tag, release.name, raw.release_firmware),
 				body_html: renderMarkdown(body, { ...markdownOptions, readmePath: 'README.md', name: '' })
 			}))
@@ -365,11 +368,12 @@ for (const { id, section, dir, record: raw, media } of entries) {
 		id,
 		section,
 		...raw,
+		...(unavailableRepo && { repo_unavailable: true }),
 		// Filter once for both website fallbacks and the public catalog. Keep the repo for recovery.
-		...(targetsGithubRepo(raw.website, removedRepo) && { website: undefined }),
+		...(targetsGithubRepo(raw.website, unavailableRepo) && { website: undefined }),
 		...(raw.downloads && { downloads: raw.downloads.flatMap(row => {
 			const url = row.url ?? gh.packages?.[packageKey(row)]?.url;
-			return url && !targetsGithubRepo(url, removedRepo) ? [{ label: row.label, url }] : [];
+			return url && !targetsGithubRepo(url, unavailableRepo) ? [{ label: row.label, url }] : [];
 		}) }),
 		...fwMeta,
 		...(raw.hosts?.length
@@ -397,7 +401,7 @@ for (const { id, section, dir, record: raw, media } of entries) {
 				const name = match?.name ?? base.name ?? null;
 				return {
 					...base,
-					...(targetsGithubRepo(base.html_url, removedRepo) && { html_url: null }),
+					...(targetsGithubRepo(base.html_url, unavailableRepo) && { html_url: null }),
 					label: match?.label ?? releaseDisplayLabel(base.tag, name, raw.release_firmware)
 				};
 			};
