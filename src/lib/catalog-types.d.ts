@@ -10,6 +10,9 @@ interface CatalogItem {
 
 export interface Project extends CatalogItem {
 	author: string;
+	website?: string;
+	repo_unavailable?: boolean;
+	downloads?: { url: string }[];
 	hosts?: string[];
 	thumbs?: string[];
 }
@@ -32,7 +35,6 @@ export interface CatalogEntry extends Project, BootEntry {
 	status?: string;
 	price?: string;
 	install?: string;
-	website?: string;
 	repo?: string;
 	runs_on?: string[];
 	audience?: string[];

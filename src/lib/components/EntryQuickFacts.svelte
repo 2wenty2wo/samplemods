@@ -116,7 +116,7 @@
 			<dd>{mod.contributors}</dd>
 		{/if}
 
-		{#if mod.open_issues != null && mod.repo && mod.status !== 'removed'}
+		{#if mod.open_issues != null && mod.repo && !mod.repo_unavailable && mod.status !== 'removed'}
 			<dt>Open issues &amp; pull requests</dt>
 			<dd>
 				<a

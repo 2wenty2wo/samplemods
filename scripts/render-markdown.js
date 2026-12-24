@@ -5,7 +5,7 @@ import { targetsGithubRepo } from '../src/lib/categories.js';
 const badge = /(?:shields\.io|badgen\.net|badge\.fury\.io|codecov\.io|coveralls\.io|travis-ci\.|\/badge(?:s)?[/.]|\/workflows\/[^?]*badge)/i;
 const titleKey = (text) => text.replace(/\s+v?\d+(?:\.\d+)+(?:[-\w.]*)?\s*$/i, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-export function renderMarkdown(markdown, { repo, website, status, branch = 'main', readmePath = 'README.md', name = '' }) {
+export function renderMarkdown(markdown, { repo, website, status, repoUnavailable = false, branch = 'main', readmePath = 'README.md', name = '' }) {
 	const ref = encodeURIComponent(branch);
 	const linkBase = `https://github.com/${repo}/blob/${ref}/`;
 	const imageBase = `https://raw.githubusercontent.com/${repo}/${ref}/`;
@@ -36,7 +36,7 @@ export function renderMarkdown(markdown, { repo, website, status, branch = 'main
 		},
 		exclusiveFilter: (frame) => {
 			// After resolving relative URLs, keep link text but drop unreachable images.
-			if (status === 'removed' && targetsGithubRepo(frame.attribs.href || frame.attribs.src, repo)) {
+			if ((repoUnavailable || status === 'removed') && targetsGithubRepo(frame.attribs.href || frame.attribs.src, repo)) {
 				return frame.tag === 'a' ? 'excludeTag' : true;
 			}
 			return (frame.tag === 'img' && !frame.attribs.src)

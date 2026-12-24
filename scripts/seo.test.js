@@ -203,7 +203,7 @@ if (requireBuild || hasFreshBuild) {
 			assert.ok(notice < actions.index, `${entry.id}: warn before download actions`);
 			assert.ok(html.slice(notice, actions.index).includes(entry.security_notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;')));
 		}
-		if (entry.status === 'removed' && entry.repo) {
+		if ((entry.repo_unavailable || entry.status === 'removed') && entry.repo) {
 			assert.match(html, /This repository is unavailable\./, `${entry.id}: explain availability without guessing why`);
 			for (const [, url] of html.matchAll(/<(?:a|img)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
 				assert.ok(!targetsGithubRepo(url, entry.repo), `${entry.id}: no links to its unavailable repository`);
@@ -224,6 +224,7 @@ if (requireBuild || hasFreshBuild) {
 		if (
 			entry.repo &&
 			entry.website &&
+			!entry.repo_unavailable &&
 			entry.status !== 'removed' &&
 			!websiteDuplicatesGithubRepo(entry.website, entry.repo)
 		) {

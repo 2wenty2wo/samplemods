@@ -66,7 +66,7 @@
 	const releases = $derived((mod.releases ?? []).slice(0, 3));
 	const latestRelease = $derived(releases[0] ?? mod.latest_release ?? null);
 	const latestReleaseUrl = $derived(
-		mod.status === 'removed'
+		mod.repo_unavailable || mod.status === 'removed'
 			? null
 			: (releases[0]?.html_url ??
 					mod.latest_release?.html_url ??
@@ -339,7 +339,7 @@
 
 			<Comments
 				pathname={page.url.pathname}
-				repo={mod.repo && mod.status !== 'removed' ? mod.repo : null}
+				repo={mod.repo && !mod.repo_unavailable && mod.status !== 'removed' ? mod.repo : null}
 			/>
 		</div>
 		{#if data.mod && data.suggestions}
