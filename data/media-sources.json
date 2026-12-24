@@ -1306,6 +1306,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "m0rph3": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/CLVRK3/m0rph3-mpc/releases/tag/v1.1.0",
+      "repo": "CLVRK3/m0rph3-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/CLVRK3/m0rph3-mpc/releases/tag/v1.1.0",
+      "repo": "CLVRK3/m0rph3-mpc",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "maiaos": [
     {
       "file": "screenshots/01-splash.webp",
@@ -2811,6 +2825,32 @@
       "file": "logo.webp",
       "note": "Official SMPLUTILITY wordmark and companion app tagline from the product page",
       "source": "https://gazillionindustries.com/landing-20261010/smplutility/media/lockup.png"
+    }
+  ],
+  "sp-mpc-sample-fx": [
+    {
+      "file": "screenshots/01-dub-pressure.webp",
+      "source": "https://github.com/stefxy-gif/sp-mpc-sample-fx/releases/tag/v1.0.0",
+      "repo": "stefxy-gif/sp-mpc-sample-fx",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-dub-pressure-shift-controls.webp",
+      "source": "https://github.com/stefxy-gif/sp-mpc-sample-fx/releases/tag/v1.0.0",
+      "repo": "stefxy-gif/sp-mpc-sample-fx",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/03-reese-motion.webp",
+      "source": "https://github.com/stefxy-gif/sp-mpc-sample-fx/releases/tag/v1.0.0",
+      "repo": "stefxy-gif/sp-mpc-sample-fx",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/04-reese-motion-shift-controls.webp",
+      "source": "https://github.com/stefxy-gif/sp-mpc-sample-fx/releases/tag/v1.0.0",
+      "repo": "stefxy-gif/sp-mpc-sample-fx",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
   "spiralz": [
