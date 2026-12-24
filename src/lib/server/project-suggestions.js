@@ -44,6 +44,7 @@ export function projectSuggestions(current, entries, relatedIds = new Set()) {
 	const other = [];
 	for (const entry of entries) {
 		if (entry.id === current.id || relatedIds.has(entry.id) || entry.archived || ['removed', 'archived', 'concept'].includes(entry.status ?? '')) continue;
+		if (entry.repo_unavailable && !entry.website && !entry.downloads?.some(download => download.url)) continue;
 		const sameSection = entry.section === current.section;
 		const sameMaker = entry.author === current.author;
 		if (!sameMaker && !sameSection) continue;

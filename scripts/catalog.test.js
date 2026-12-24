@@ -442,6 +442,7 @@ try {
 	const forkRecord = 'name: Fork\ndescription: Forked from host\nrepo: owner/fork\nauthor: owner\nbased_on: [host]\n';
 	write('apps/fork/app.yaml', forkRecord);
 	const currentZip = 'https://github.com/owner/player/releases/download/FX-v1.1.0/FX-1.1.0-mpc.zip';
+	const releaseUrl = 'https://github.com/owner/player/releases/tag/v1';
 	write('apps/player/app.yaml', playerBase + playerYoutubeRule + `downloads:
   - label: FX
     release_prefix: FX-v
@@ -458,7 +459,7 @@ try {
     url: https://example.org/manual
 `);
 	write('github.json', JSON.stringify({ undefined: { stars: 999, contributors: 999, releases: [{ body: 'Stale release' }] }, 'owner/tube': { inspections: { tube: { latest: { controls: { name: 'Tube', knobs: ['Mix'] } }, pack: { controls: [{ name: 'Echo' }, { name: 'Drive' }] }, pending: { attempts: 1 } } } }, 'owner/player': { packages: { 'FX-v:*-mpc.zip': { url: currentZip } }, default_branch: 'develop', readme_path: 'docs/README.md',
-		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01' }, releases: [{ tag: 'v1', body: '**New** [Notes](notes.md)<iframe>unsafe</iframe>', html_url: 'https://github.com/owner/player/releases/tag/v1' }] } }));
+		contributors: 4, open_issues: 2, last_commit_at: '2026-01-01', latest_release: { tag: 'v1', published_at: '2026-01-01', html_url: releaseUrl }, releases: [{ tag: 'v1', body: '**New** [Notes](notes.md)<iframe>unsafe</iframe>', html_url: releaseUrl }] } }));
 	let result = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);
 	let output = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/data.json')));
@@ -488,7 +489,7 @@ try {
 	assert.equal(player.last_commit_at, '2026-01-01');
 	assert.equal(player.price, 'paid');
 	assert.equal(player.source, 'closed', 'explicit source overrides the repository default');
-	assert.deepEqual(player.latest_release, { tag: 'v1', published_at: '2026-01-01', label: 'v1' }, 'GitHub data overrides manual version/date fields');
+	assert.deepEqual(player.latest_release, { tag: 'v1', published_at: '2026-01-01', label: 'v1', html_url: releaseUrl }, 'GitHub data overrides manual version/date fields');
 	assert.equal(output.find((entry) => entry.id === 'host').source, 'open');
 	const external = output.find((entry) => entry.id === 'external');
 	assert.equal(external.price, 'free');
@@ -521,16 +522,18 @@ try {
 	], { encoding: 'utf8' });
 	assert.equal(offlineBuild.status, 0, offlineBuild.stderr);
 	assert.deepEqual(JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json'))).player.videos, playerVideos, 'offline build gives the same videos');
-	// A removed project retains its identity and history, not links into the missing repository.
 	const activePlayer = fs.readFileSync(path.join(dataDir, 'apps/player/app.yaml'), 'utf8');
 	// Repeated repository 404s disable its links, not the listing or independent mirrors.
+	const playerWebsite = 'https://github.com/owner/player#docs';
+	write('apps/player/app.yaml', activePlayer + `website: ${playerWebsite}\n`);
 	write('apps/fork/app.yaml', forkRecord + `status: experimental
+website: https://maker.example/fork
 readme_path: docs/README.md
 downloads:
   - label: Pinned
     url: https://raw.githubusercontent.com/owner/fork/abc/dist/fork.zip
 `);
-	for (const seen of [2, 1, 'returned']) {
+	for (const seen of [1, 2, undefined]) {
 		write('health.json', JSON.stringify({ repos: { 'owner/fork': seen, 'owner/player': seen } }));
 		const build = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 		assert.equal(build.status, 0, build.stderr);
@@ -540,18 +543,22 @@ downloads:
 			assert.equal(fork.downloads.length, seen === 2 ? 0 : 1);
 			assert.equal(fork.status, 'experimental');
 			assert.equal(fork.repo, 'owner/fork');
+			assert.equal(fork.website, 'https://maker.example/fork');
 			assert.equal(Boolean(fork.repo_unavailable), seen === 2);
 			const player = rows.find(row => row.id === 'player');
+			assert.equal(player.website, seen === 2 ? undefined : playerWebsite);
+			assert.equal(player.latest_release.html_url, seen === 2 ? null : releaseUrl);
 			assert.deepEqual(player.downloads, seen === 2 ? [{ label: 'Manual', url: 'https://example.org/manual' }] : output.find(row => row.id === 'player').downloads);
 		}
 		const detail = JSON.parse(fs.readFileSync(path.join(fixture, 'src/lib/server/details.json')));
 		assert.equal(Boolean(detail.fork.readme_url), seen !== 2);
-		assert.equal(Boolean(detail.player.releases[0].html_url), seen !== 2);
-		assert.equal(Boolean(detail.player.release_history[0].html_url), seen !== 2);
+		assert.equal(detail.player.releases[0].html_url, seen === 2 ? null : releaseUrl);
+		assert.equal(detail.player.release_history[0].html_url, seen === 2 ? null : releaseUrl);
 		assert.equal(detail.player.releases[0].body_html.includes('notes.md'), seen !== 2);
 	}
-	write('health.json', '{}');
-	write('apps/player/app.yaml', activePlayer + 'status: removed\nwebsite: https://github.com/owner/player#docs\n');
+	// A returned repository still needs editorial review before restoring a removed project's links.
+	write('health.json', JSON.stringify({ repos: { 'owner/player': 'returned' } }));
+	write('apps/player/app.yaml', activePlayer + `status: removed\nwebsite: ${playerWebsite}\n`);
 	write('apps/fork/app.yaml', forkRecord + 'status: removed\nwebsite: https://maker.example/fork\nreadme_path: docs/README.md\n');
 	const unavailableBuild = spawnSync(process.execPath, [path.join(fixture, 'scripts/build-data.js')], { encoding: 'utf8' });
 	assert.equal(unavailableBuild.status, 0, unavailableBuild.stderr);
@@ -570,6 +577,7 @@ downloads:
 	assert.equal(unavailable.player.release_history[0].tag, 'v1');
 	assert.match(details.player.releases[0].body_html, /href="[^"]+notes.md"/);
 	assert.match(unavailable.player.releases[0].body_html, /<strong>New<\/strong> Notes/);
+	write('health.json', '{}');
 	write('apps/fork/app.yaml', forkRecord);
 	// Changing or removing the rule takes effect on the next build, without touching the cache.
 	const cacheBefore = fs.readFileSync(path.join(dataDir, 'watch.json'), 'utf8');

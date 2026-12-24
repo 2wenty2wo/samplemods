@@ -17,6 +17,14 @@ const catalog = [current, other, make('sibling'), rival('pack', { tags: ['delay'
 	rival('solo', { tags: ['Delay'], website: 'https://example.org/', thumbs: ['a.webp', 'b.webp'] }),
 	rival('wrong', { section: 'apps' }), rival('empty', { tags: undefined }), rival('off', { status: 'archived' }),
 	rival('dormant', { archived: true }), rival('idea', { status: 'concept' }), rival('delisted', { status: 'removed' })];
+const offline = { repo_unavailable: true };
+const reachable = projectSuggestions(current, [
+	make('closed', offline), rival('missing', { ...offline, downloads: [] }),
+	make('mirror', { ...offline, downloads: [{ url: 'https://example.org/file' }] }),
+	rival('independent', { ...offline, website: 'https://example.org/' })
+]);
+assert.deepEqual(ids(reachable.maker), ['mirror']);
+assert.deepEqual(ids(reachable.similar), ['independent']);
 const picks = projectSuggestions(current, catalog);
 assert.deepEqual(ids(picks.similar), ['solo', 'pack'], 'dedicated matches before bundles, not generic or inactive projects');
 assert.deepEqual(ids(picks.maker), ['sibling', 'guide']);

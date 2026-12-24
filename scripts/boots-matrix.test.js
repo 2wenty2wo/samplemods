@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -122,10 +123,8 @@ assert.ok(fx14.columns.every((c) => c.firmware_lines.join() === '1.4'));
 // Live catalog invariants: survive community compatibility additions and compat.json refreshes.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataFile = path.join(root, 'src/lib/data.json');
-if (!fs.existsSync(dataFile)) {
-	const { execFileSync } = await import('node:child_process');
-	execFileSync(process.execPath, [path.join(root, 'scripts/build-data.js')], { stdio: 'ignore' });
-}
+// Compare current compatibility data with a fresh catalog, not a previous build's snapshot.
+execFileSync(process.execPath, [path.join(root, 'scripts/build-data.js')]);
 
 const mods = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
 const compat = JSON.parse(fs.readFileSync(path.join(root, 'data/compat.json'), 'utf8'));
