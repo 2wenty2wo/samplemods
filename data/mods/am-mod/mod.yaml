@@ -3,6 +3,7 @@ description: >-
   An SD-card mod extending the MPC Sample with pad sequencing, chord modes, scale layouts, folder
   search, per-pad EQ and resampling.
 repo: AlekseyMalykh/am-mod
+release_prefix: r # Mod packages use r tags; installer-* releases contain the installer only.
 author: AlekseyMalykh
 status: beta
 tags:
