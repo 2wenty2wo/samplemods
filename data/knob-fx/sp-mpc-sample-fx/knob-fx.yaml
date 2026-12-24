@@ -1,7 +1,7 @@
 name: Dub Pressure & Reese Motion
 description: >-
-  Send audio into tape echo and reverb with Dub Pressure, then turn down Throw to let the echoes fade.
-  Reese Motion adds drive, stereo detuning and a rhythmic filter sweep while keeping the sub centred.
+  Dub Pressure adds tape echo and reverb, with Throw, Feedback and Time on the knobs and Reverb, Decay and Tone on Shift.
+  Reese Motion adds stereo detuning and a rhythmic filter sweep, with Drive, Detune and Motion on the knobs and Mode, Rate and Mix on Shift.
 repo: stefxy-gif/sp-mpc-sample-fx
 author: SP
 source: closed # MIT-licensed binaries and documentation; no effect source in the v1.0.0 tree or ZIP.
