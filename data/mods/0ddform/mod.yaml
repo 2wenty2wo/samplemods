@@ -1,0 +1,21 @@
+name: 0DDFORM
+description: >-
+  Double-tap SHIFT or choose Project → Mods to open 0DDFORM.
+  Move drum hits on a grid, edit melodies in a piano roll, extract the groove from a break or split a sample into stems.
+author: 0DDFORM
+author_url: https://0ddform.com/
+website: https://0ddform.com/mpc
+downloads:
+  - label: Download release
+    url: https://0ddform.com/mpc#downloads
+watch_pages:
+  - https://0ddform.com/mpc#downloads
+version: "1.0 Beta"
+status: experimental # START-HERE.txt: "0DDFORM 1.0 beta for the Akai MPC Sample" identifies the target, not a documented hardware test.
+firmware: 1.4.0 # START-HERE.txt: "WORKS ONLY ON FIRMWARE 1.4.0 FOR NOW" — https://0ddform.com/sound/documentation
+install: sd-card
+runs_on: [device]
+audience: [musician]
+tags: [sequencer, groove, stems, eq, synth, vocoder]
+price: free
+source: closed # MIT-licensed release, but the maker distributes the mod pack as binaries without the implementation source.
