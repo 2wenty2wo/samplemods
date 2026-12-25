@@ -25,6 +25,7 @@
 	import VideoGallery from '#lib/components/VideoGallery.svelte';
 	import AboutReadme from '#lib/components/AboutReadme.svelte';
 	import PluginControls from '#lib/components/PluginControls.svelte';
+	import { primaryRelease } from '#lib/primary-release.js';
 	import ReleasesList from '#lib/components/ReleasesList.svelte';
 	import Comments from '#lib/components/Comments.svelte';
 	import ProjectSuggestions from '#lib/components/ProjectSuggestions.svelte';
@@ -64,16 +65,7 @@
 		(mod.audience ?? []).map((a) => audienceLabel(a)).filter(Boolean).join(', ')
 	);
 	const releases = $derived((mod.releases ?? []).slice(0, 3));
-	const latestRelease = $derived(releases[0] ?? mod.latest_release ?? null);
-	const latestReleaseUrl = $derived(
-		mod.repo_unavailable || mod.status === 'removed'
-			? null
-			: (releases[0]?.html_url ??
-					mod.latest_release?.html_url ??
-					(mod.repo && mod.latest_release?.tag
-						? `https://github.com/${mod.repo}/releases/tag/${mod.latest_release.tag}`
-						: null))
-	);
+	const { release: latestRelease, url: latestReleaseUrl } = $derived(primaryRelease(mod));
 	const updatedDate = $derived(formatUpdated(mod.last_commit_at ?? mod.pushed_at));
 	const readmeFold = $derived(splitReadmeHtml(mod.readme_html));
 	const isLongReadme = $derived(readmeFold.tail.length > 0);
