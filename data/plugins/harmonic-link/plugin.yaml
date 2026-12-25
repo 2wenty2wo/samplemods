@@ -1,0 +1,14 @@
+name: Harmonic Link
+description: >-
+  Make bass lines, melodies and arpeggios follow a chord track. Set the chord track to Master, then choose how each Follower responds when the chord changes.
+repo: johnphotoholic/Harmonic-Link
+author: yourmind music
+readme_link_only: true
+tags: [clap, midi, chords, harmony]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental  # V0.5 release: “0.5 passes its automated tests but has not yet been confirmed on a real MPC Sample.”

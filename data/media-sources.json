@@ -5075,5 +5075,51 @@
       "repo": "GreasyCratez/Whirlz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
+  ],
+  "progressor": [
+    {
+      "file": "screenshots/01-presets.webp",
+      "source": "https://github.com/johnphotoholic/Progressor/releases/tag/V0.6",
+      "repo": "johnphotoholic/Progressor",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Progressor 0.6.1 beta in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-chords.webp",
+      "source": "https://github.com/johnphotoholic/Progressor/releases/tag/V0.6",
+      "repo": "johnphotoholic/Progressor",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Progressor 0.6.1 beta in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/03-save.webp",
+      "source": "https://github.com/johnphotoholic/Progressor/releases/tag/V0.6",
+      "repo": "johnphotoholic/Progressor",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Progressor 0.6.1 beta in Melodee 0.17.1."
+    }
+  ],
+  "harmonic-link": [
+    {
+      "file": "screenshots/01-harmony.webp",
+      "source": "https://github.com/johnphotoholic/Harmonic-Link/releases/tag/V0.5",
+      "repo": "johnphotoholic/Harmonic-Link",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Harmonic Link 0.5 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-master.webp",
+      "source": "https://github.com/johnphotoholic/Harmonic-Link/releases/tag/V0.5",
+      "repo": "johnphotoholic/Harmonic-Link",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Harmonic Link 0.5 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/03-follower.webp",
+      "source": "https://github.com/johnphotoholic/Harmonic-Link/releases/tag/V0.5",
+      "repo": "johnphotoholic/Harmonic-Link",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Harmonic Link 0.5 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/04-setup.webp",
+      "source": "https://github.com/johnphotoholic/Harmonic-Link/releases/tag/V0.5",
+      "repo": "johnphotoholic/Harmonic-Link",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Harmonic Link 0.5 in Melodee 0.17.1."
+    }
   ]
 }
