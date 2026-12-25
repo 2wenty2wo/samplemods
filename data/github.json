@@ -313,6 +313,62 @@
     ],
     "archived": false
   },
+  "CLVRK3/m0rph3-mpc": {
+    "full_name": "CLVRK3/m0rph3-mpc",
+    "database_id": 1509406930,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T00:23:56Z",
+    "last_commit_at": "2026-12-24T00:23:49Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "M0RPH3 by CLVRKE: 10-module tempo-synced multiband multi-FX VST2 plugin for Akai MPC standalone & MPC Sample",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.1.0",
+      "published_at": "2026-12-24T00:24:01Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.1.0",
+        "name": "M0RPH3 1.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T00:24:01Z",
+        "html_url": "https://github.com/CLVRK3/m0rph3-mpc/releases/tag/v1.1.0",
+        "body": "M0RPH3 v1.1.0 by CLVRKE, built with MPC Plugin SDK 1.2. Tested on an MPC Live III (Gen2, 64-bit) running MPC OS 3.11.0.12.\n\n### Highlights\n- **10 tempo-synced & audio-triggered shaper modules**: Time (HalfTime, Reverse, Stutter, Tape Stop), Drive (Soft, Hard, Tube, Wavefold), Noise (Vinyl, Tape, White, Pink + Env), Dual-SVF Filter (LP24, LP12, BP, HP + Env), Liquid (Stereo Flanger & 4/8/12-stage Phaser), Crush (Bitcrush & Downsample), Volume (Pump & Trance Gate), Auto-Pan, Mid/Side Stereo Width, Bus Glue Compressor & Global Audio Trigger.\n- **3-Band Linkwitz-Riley Multiband Crossover**: Process `Full`, `Low`, `Mid`, or `High` bands independently with a live-reactive spectrum scope.\n- **12 Iconic Shaper Curves + 1-Tap Curve Tiles**: Clickable 4x3 mini-waveform tile strip on every shaper screen, live curve viewports, active-module glowing cards in the top ribbon, and color-coded console strips on MAIN & RACK.\n- **28 Folder-Organized Native `.xpl` Presets** across `Init`, `Rhythm`, `Time`, `Liquid`, `Filter`, `Multiband`, and `Character`.\n- **MPC Sample Knob FX Support**: Dedicated 3+3 hardware knob mapping (`HalfTime`, `Filter`, `Pump` + Shift: `Liquid`, `Drive`, `Crush`).\n\n### Install\n- **OpenMPC Plugin Manager**: Install directly from the catalog once listed.\n- **Manual install (MPC OS 3.10.1+)**: Download `m0rph3-1.1.0-mpc.zip` (or the per-CPU zip for your MPC: `armv7` for Gen1 32-bit, `aarch64` for Gen2 64-bit / MPC Live III / XL), unzip, and copy `CLVRKE - VST - M0RPH3` into `VST2 Plugins` on a drive. Enable **Preferences -> Enhancements (Beta) -> External Plugin Support**.\n- **MPC Sample (firmware v1.4.0+)**: Copy `CLVRKE - VST - M0RPH3` into `VST2 Plugins` on the microSD card in SD Card Access mode with **Dev Enhancements (Beta) -> Custom Plug-In Support** enabled.\n\n### Building from source\nRequires [MPC Plugin SDK 1.2](https://github.com/inmusic-software/mpc-plugin-builder-sdk): place this folder under `plugins/M0RPH3/`, build native once (`python tools/build.py plugins/M0RPH3 --target native`), generate the skin (`python plugins/M0RPH3/make_skin.py`), then run `python tools/build.py plugins/M0RPH3`.\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "m0rph3": {
+        "latest": {
+          "fingerprint": "sha256:2ff91f50d196ec9e2cf501754959c91bba2a3a312f61ba242adc6b9809b7200b",
+          "controls": {
+            "name": "M0RPH3",
+            "version": "1.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "HalfTime",
+              "Filter",
+              "Pump"
+            ],
+            "shiftKnobs": [
+              "Liquid",
+              "Drive",
+              "Crush"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "Daniel-Hillman/dd-mods-releases": {
     "full_name": "Daniel-Hillman/dd-mods-releases",
     "database_id": 1439646065,
@@ -5983,7 +6039,26 @@
     "inspections": {
       "sidebandz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:e719b2ee1f53b14831f87621f8b90654167792d69380cfcf294fb88129f65d46",
+          "controls": {
+            "name": "Sidebandz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Shift",
+              "Feedback",
+              "Blend"
+            ],
+            "shiftKnobs": [
+              "Mixture",
+              "Range",
+              "Delay"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -6289,7 +6364,26 @@
     "inspections": {
       "sneakz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:2df65f2de34c37fdeb1da701d6d3ab8da5001ac5f812f87aaf6c06a326e01631",
+          "controls": {
+            "name": "Sneakz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "A Length",
+              "D Length",
+              "Thresh"
+            ],
+            "shiftKnobs": [
+              "A Curve",
+              "D Curve",
+              "Level"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -7144,7 +7238,26 @@
     "inspections": {
       "tapeheadz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:881650ff5080edefa28c1b518c6e65914f7211796073645e0a6e53bfb9437ec5",
+          "controls": {
+            "name": "Tapeheadz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Rate",
+              "Intens",
+              "Echo"
+            ],
+            "shiftKnobs": [
+              "Mode",
+              "Reverb",
+              "Treble"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -7329,7 +7442,26 @@
     "inspections": {
       "throatz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:fee48779b1080b72ac44b0ca31855c7516c3ef34d636065bcdd9dfabfb8c6841",
+          "controls": {
+            "name": "Throatz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pitch",
+              "Formant",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Doubler",
+              "Vocoder",
+              "Harmony"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -7792,7 +7924,26 @@
     "inspections": {
       "vibez": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:ef6f014b25d5982d776bee0ef16c1c8e84684e447ec10ad9db3a8c6dcc1dae70",
+          "controls": {
+            "name": "Vibez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Speed",
+              "Intens",
+              "Mode"
+            ],
+            "shiftKnobs": [
+              "Throb",
+              "Drive",
+              "Stereo"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -8125,7 +8276,26 @@
     "inspections": {
       "whirlz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:9031b8ab678ba175cec3b1540b63988edf69919cc55b33e3f5a4db99e4fb52e4",
+          "controls": {
+            "name": "Whirlz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Rotor",
+              "Drive",
+              "Dry"
+            ],
+            "shiftKnobs": [
+              "Speed",
+              "Mic Dist",
+              "Ramp"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -16257,6 +16427,36 @@
         "published_at": "2026-11-20T23:18:23Z",
         "html_url": "https://github.com/stampman3000-jpg/voxman/releases/tag/v1.0.0",
         "body": "Voxman and Voxboy 1.0.0 for MPC OS 3.x.\n\nVoxman is the vocoder. Voxboy is the carrier send: put it on the synth or bass track and match the bus.\n\nThe armv7 zip is Gen1. The aarch64 zip is Gen2. The plain mpc.zip files are the Akai SDK folders.",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
+  "stefxy-gif/sp-mpc-sample-fx": {
+    "full_name": "stefxy-gif/sp-mpc-sample-fx",
+    "database_id": 1509078594,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-23T18:34:29Z",
+    "last_commit_at": "2026-12-23T18:33:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Dub Pressure and Reese Motion by SP. Two free effects for the Akai MPC Sample, built for jungle, drum and bass, and dub.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-23T18:34:30Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "name": "Dub Pressure & Reese Motion v1.0.0 for Akai MPC Sample",
+        "prerelease": false,
+        "published_at": "2026-12-23T18:34:30Z",
+        "html_url": "https://github.com/stefxy-gif/sp-mpc-sample-fx/releases/tag/v1.0.0",
+        "body": "Download **SP-MPC-Sample-FX-1.0.0.zip** under Assets. It contains both effects, the installation notes and the English PDF guide. You can install either effect on its own.\r\n\r\n- **Dub Pressure** combines tape-style delay and reverb. Turn down Throw to stop sending new audio while the echoes fade.\r\n- **Reese Motion** adds grit, stereo detuning and a tempo-synced filter to your bass. The processed sub stays centred.\r\n\r\nYou need MPC Sample firmware **1.4.0 or later** with **Custom Plug-In Support** enabled. Unzip the package and copy the complete plugin folders into `VST2 Plugins` at the root of your microSD card. See page 3 of the guide for the full steps.\r\n\r\nBoth effects passed the SDK simulator tests. Testing on a physical MPC Sample is still pending. Please try a blank project first and let me know how it goes.",
         "truncated": false
       }
     ],
