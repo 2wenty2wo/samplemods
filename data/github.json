@@ -515,8 +515,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T17:13:24Z",
-    "last_commit_at": "2026-12-24T17:13:14Z",
+    "pushed_at": "2026-12-25T00:07:27Z",
+    "last_commit_at": "2026-12-25T00:07:20Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -835,6 +835,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Bigfuzz": {
+    "full_name": "GreasyCratez/Bigfuzz",
+    "database_id": 1509607829,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T04:34:28Z",
+    "last_commit_at": "2026-12-24T04:29:37Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A thick, sustaining fuzz with five circuit eras on one switch, a scooped tone stack and a clean low-end blend.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T04:34:30Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Bigfuzz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T04:34:30Z",
+        "html_url": "https://github.com/GreasyCratez/Bigfuzz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Bigfuzz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nBigfuzz 0.1.0: first public release. First release: five fuzz circuit eras, Mids, gate, clean low-end blend, 16 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bigfuzz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "bigfuzz": {
+        "latest": {
+          "fingerprint": "sha256:af642e3135f1703fab9ec185e63eb7beb19b55327e2b1931ecaf495a513eb079",
+          "controls": {
+            "name": "Bigfuzz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Sustain",
+              "Tone",
+              "Volume"
+            ],
+            "shiftKnobs": [
+              "Era",
+              "Mids",
+              "Blend"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/BipolarFeedback": {
     "full_name": "GreasyCratez/BipolarFeedback",
     "database_id": 1490478233,
@@ -983,6 +1039,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Blinkerz": {
+    "full_name": "GreasyCratez/Blinkerz",
+    "database_id": 1509613013,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T04:40:43Z",
+    "last_commit_at": "2026-12-24T04:29:39Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Eight resonant filters that blink on and off to step patterns, free or locked to the tempo.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T04:40:45Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Blinkerz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T04:40:45Z",
+        "html_url": "https://github.com/GreasyCratez/Blinkerz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Blinkerz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nBlinkerz 0.1.0: first public release. First release: two filter sets, 12 patterns each, sweep LFO, stereo spread, 16 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Blinkerz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "blinkerz": {
+        "latest": {
+          "fingerprint": "sha256:84ac8ee3926e9c6d0047487f0621e73d0f6106fcbb277f942b5790867663d946",
+          "controls": {
+            "name": "Blinkerz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pattern",
+              "Rate",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Envelope",
+              "Drive",
+              "LFO"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Bugz": {
     "full_name": "GreasyCratez/Bugz",
     "database_id": 1491427838,
@@ -1049,6 +1161,62 @@
               "X",
               "Y",
               "Samp"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Chainsawz": {
+    "full_name": "GreasyCratez/Chainsawz",
+    "database_id": 1509723565,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T06:41:10Z",
+    "last_commit_at": "2026-12-24T04:37:56Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A buzz-saw distortion with huge lows and upper mids, a clean sub blend for drums and 808s and a fast gate.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T06:41:13Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Chainsawz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T06:41:13Z",
+        "html_url": "https://github.com/GreasyCratez/Chainsawz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Chainsawz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nChainsawz 0.1.0: first public release. First release: Dimed switch, Sub Blend, Rip, Gate, 17 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Chainsawz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "chainsawz": {
+        "latest": {
+          "fingerprint": "sha256:ea439daf9d4e57aac6c3d65a8e8d017c1a651b6fda937fd55f6623318c3a5a20",
+          "controls": {
+            "name": "Chainsawz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Dist",
+              "Low",
+              "High"
+            ],
+            "shiftKnobs": [
+              "Sub",
+              "Gate",
+              "Rip"
             ],
             "changes": []
           }
@@ -1444,7 +1612,7 @@
         "prerelease": false,
         "published_at": "2026-12-24T19:42:20Z",
         "html_url": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.1",
-        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Curvez-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nCurvez 0.1.1: the eight curve pictures are smaller (16,200 px tall instead of 17,280), so they stay under the 16,384 px an MPC can load. Same sound, parameters and saved projects as 0.1.0. Checked on the PC; this version has not been run on an MPC yet.\n\nThe Mac version has not been rebuilt: it is still on the [0.1.0 release](https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0).\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Curvez/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Curvez-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Curvez-0.1.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nCurvez 0.1.1: the eight curve pictures are smaller (16,200 px tall instead of 17,280), so they stay under the 16,384 px an MPC can load. Same sound, parameters and saved projects as 0.1.0. Checked on the PC; this version has not been run on an MPC yet.\n\nThe Mac version has not been rebuilt: it is still on the [0.1.0 release](https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0).\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Curvez/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
         "truncated": false
       },
       {
@@ -2571,6 +2739,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Hairz": {
+    "full_name": "GreasyCratez/Hairz",
+    "database_id": 1509748871,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T07:06:25Z",
+    "last_commit_at": "2026-12-24T04:37:59Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A two-transistor fuzz of the sixties solved as a circuit, with five transistor sets and a guitar volume knob that really cleans it up.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T07:06:28Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Hairz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T07:06:28Z",
+        "html_url": "https://github.com/GreasyCratez/Hairz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Hairz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nHairz 0.1.0: first public release. First release: five transistor sets, Guitar Vol, pickup loading, bias, battery, clean blend, gate and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Hairz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "hairz": {
+        "latest": {
+          "fingerprint": "sha256:823fc174aa86e7b491d4542b8e8550d2dc29651c922bdfc868b7873f14170d0f",
+          "controls": {
+            "name": "Hairz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Fuzz",
+              "Guitar",
+              "Volume"
+            ],
+            "shiftKnobs": [
+              "Type",
+              "Tone",
+              "Blend"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/HarmonicFet": {
     "full_name": "GreasyCratez/HarmonicFet",
     "database_id": 1488753461,
@@ -3109,6 +3333,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Limitz": {
+    "full_name": "GreasyCratez/Limitz",
+    "database_id": 1509634989,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T05:05:44Z",
+    "last_commit_at": "2026-12-24T04:55:48Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A master limiter in a black studio rack, with five styles, a soft clipper and a loudness meter.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T05:05:51Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Limitz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T05:05:51Z",
+        "html_url": "https://github.com/GreasyCratez/Limitz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Limitz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nLimitz 0.1.0: first public release. First release: ceiling limiter, five styles, LUFS and true-peak meter, Match and Hear Cut, 20 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Limitz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "limitz": {
+        "latest": {
+          "fingerprint": "sha256:a4c9f160e742945246059b9b2007585809f6ed1740e5a092cfb522046be6be7d",
+          "controls": {
+            "name": "Limitz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Input",
+              "Ceiling",
+              "Clip"
+            ],
+            "shiftKnobs": [
+              "Release",
+              "Style",
+              "Heat"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Linez": {
     "full_name": "GreasyCratez/Linez",
     "database_id": 1491595930,
@@ -3355,7 +3635,7 @@
         "prerelease": false,
         "published_at": "2026-12-19T07:09:24Z",
         "html_url": "https://github.com/GreasyCratez/Minicosm/releases/tag/v1.3.0",
-        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Minicosm-1.3.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. On PEDAL the effect names are no longer separate tap targets (drag or double tap; tap them on EFFECT). Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Minicosm/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Minicosm-1.3.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Minicosm-1.3.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nA new 3D pedal skin: a rendered pedal on a butcher-block desk with its control deck beside it. On PEDAL the effect names are no longer separate tap targets (drag or double tap; tap them on EFFECT). Sound, parameters and Q-Link assignments are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Minicosm/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
         "truncated": false
       },
       {
@@ -3944,6 +4224,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Octavez": {
+    "full_name": "GreasyCratez/Octavez",
+    "database_id": 1509801896,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T07:57:41Z",
+    "last_commit_at": "2026-12-24T04:55:04Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Polyphonic, organ-like octaves from chords, drums or samples: two down, one down, one up and two up.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T07:57:48Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Octavez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T07:57:48Z",
+        "html_url": "https://github.com/GreasyCratez/Octavez/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Octavez-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nOctavez 0.1.0: first public release. First release: four polyphonic octave voices with swell, resonant low-pass and detune, 17 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Octavez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "octavez": {
+        "latest": {
+          "fingerprint": "sha256:ac560f948dc5c24ee1a6066a0996e894a0c680763a22616615ac707479c5477b",
+          "controls": {
+            "name": "Octavez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "-1 Oct",
+              "+1 Oct",
+              "Dry"
+            ],
+            "shiftKnobs": [
+              "+2 Oct",
+              "Filter",
+              "Detune"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/OilSlickz": {
     "full_name": "GreasyCratez/OilSlickz",
     "database_id": 1496477623,
@@ -4130,6 +4466,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Otterz": {
+    "full_name": "GreasyCratez/Otterz",
+    "database_id": 1509795121,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T07:51:17Z",
+    "last_commit_at": "2026-12-24T04:55:04Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A three-band compressor that pushes loud parts down and lifts quiet parts up at the same time.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T07:51:27Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Otterz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T07:51:27Z",
+        "html_url": "https://github.com/GreasyCratez/Otterz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Otterz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nOtterz 0.1.0: first public release. First release: upward and downward compression in three bands, live band displays you can drag, 21 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Otterz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "otterz": {
+        "latest": {
+          "fingerprint": "sha256:e265dbea56536c0435971d55d9dba5c813bcfbf151152b61a2d4da0f7a842206",
+          "controls": {
+            "name": "Otterz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Depth",
+              "Time",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Upward",
+              "Downward",
+              "Drive"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Overtimez": {
     "full_name": "GreasyCratez/Overtimez",
     "database_id": 1491434760,
@@ -4204,6 +4596,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Pawnz": {
+    "full_name": "GreasyCratez/Pawnz",
+    "database_id": 1509699122,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T06:15:53Z",
+    "last_commit_at": "2026-12-24T04:34:28Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A pawn shop shelf of forty-eight old gadgets to play your sound through, with covers, microphones, rooms and your own impulse responses.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T06:15:57Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Pawnz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T06:15:57Z",
+        "html_url": "https://github.com/GreasyCratez/Pawnz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Pawnz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nPawnz 0.1.0: first public release. First release: 48 gadgets, lines and codecs, gadget surfing in time, your own impulse responses, 78 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Pawnz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "pawnz": {
+        "latest": {
+          "fingerprint": "sha256:ad20a40962689aac6f1135665700081921b63cd6055b78dae1b2161b6181bb59",
+          "controls": {
+            "name": "Pawnz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Gadget",
+              "Volume",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Cover",
+              "Room",
+              "Damage"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Phatz": {
     "full_name": "GreasyCratez/Phatz",
     "database_id": 1496658471,
@@ -4252,6 +4700,62 @@
               "Mech",
               "Cutoff",
               "Mix"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Picklez": {
+    "full_name": "GreasyCratez/Picklez",
+    "database_id": 1509717349,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T06:34:55Z",
+    "last_commit_at": "2026-12-24T04:37:56Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A green mid-hump overdrive with five clipping voices, a boost and a circuit-bent page, keeping your notes clear while it drives.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T06:34:58Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Picklez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T06:34:58Z",
+        "html_url": "https://github.com/GreasyCratez/Picklez/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Picklez-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nPicklez 0.1.0: first public release. First release: five voices, Bass, Mids, Blend, Bite, Tight, Gate, Boost and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Picklez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "picklez": {
+        "latest": {
+          "fingerprint": "sha256:ae13949d6a1b95033b04c457e26eba79eb1b44bbc7e1d2266db915a1464cbcf0",
+          "controls": {
+            "name": "Picklez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Drive",
+              "Tone",
+              "Level"
+            ],
+            "shiftKnobs": [
+              "Voice",
+              "Bass",
+              "Blend"
             ],
             "changes": []
           }
@@ -4798,6 +5302,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Rewindz": {
+    "full_name": "GreasyCratez/Rewindz",
+    "database_id": 1509705215,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T06:22:11Z",
+    "last_commit_at": "2026-12-24T04:34:29Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A video deck and tape machines gone to seed, with saturation, wow, dropouts and chew, and a transport you can stop, rewind and reverse in time.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T06:22:15Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Rewindz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T06:22:15Z",
+        "html_url": "https://github.com/GreasyCratez/Rewindz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Rewindz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nRewindz 0.1.0: first public release. First release: 18 machines, a playable transport with chance and a 16-step timer, 77 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Rewindz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "rewindz": {
+        "latest": {
+          "fingerprint": "sha256:108dbe618dca8491fabb365d0f8625ceea5ed4d4581218ad193596e9bfd67345",
+          "controls": {
+            "name": "Rewindz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Wear",
+              "Wow",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Machine",
+              "Drive",
+              "Chance"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Rexz": {
     "full_name": "GreasyCratez/Rexz",
     "database_id": 1502248406,
@@ -5076,6 +5636,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Rotorz": {
+    "full_name": "GreasyCratez/Rotorz",
+    "database_id": 1509629451,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T04:59:30Z",
+    "last_commit_at": "2026-12-24T04:29:46Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A whole rotary speaker cabinet for any instrument: spinning horn and drum, wooden box, microphones and room.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T04:59:34Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Rotorz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T04:59:34Z",
+        "html_url": "https://github.com/GreasyCratez/Rotorz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Rotorz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nRotorz 0.1.0: first public release. First release: four cabinets, adjustable motors, 21 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Rotorz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "rotorz": {
+        "latest": {
+          "fingerprint": "sha256:633cb586cfccf4b3b3916aa0bb1f6e2b7dae3e68b7d62016f0d698b25b887f5c",
+          "controls": {
+            "name": "Rotorz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Rotor",
+              "Drive",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Mic Dist",
+              "Horn/Drm",
+              "Room"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Scrubz": {
     "full_name": "GreasyCratez/Scrubz",
     "database_id": 1491892032,
@@ -5224,6 +5840,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Shriekz": {
+    "full_name": "GreasyCratez/Shriekz",
+    "database_id": 1509729837,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T06:47:30Z",
+    "last_commit_at": "2026-12-24T04:37:57Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "An octave-up fuzz with three octave circuits, controls that make the octave speak and clean low end underneath.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T06:47:33Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Shriekz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T06:47:33Z",
+        "html_url": "https://github.com/GreasyCratez/Shriekz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Shriekz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nShriekz 0.1.0: first public release. First release: Script, Ringer and Velvet circuits, Focus, Balance, a second octave and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Shriekz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "shriekz": {
+        "latest": {
+          "fingerprint": "sha256:f8590dd11c0ce1eff818d7052705b7e4a17485eba0cb190b8cb651b23f08a35b",
+          "controls": {
+            "name": "Shriekz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Boost",
+              "Focus",
+              "Volume"
+            ],
+            "shiftKnobs": [
+              "Octave",
+              "Circuit",
+              "Blend"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Shufflez": {
     "full_name": "GreasyCratez/Shufflez",
     "database_id": 1508031485,
@@ -5275,6 +5947,43 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Sidebandz": {
+    "full_name": "GreasyCratez/Sidebandz",
+    "database_id": 1509742595,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T07:00:10Z",
+    "last_commit_at": "2026-12-24T04:37:58Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A stereo frequency shifter with through-zero shifts, barber-pole feedback, pitch and detune modes and forward or reverse echoes.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T07:00:13Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Sidebandz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T07:00:13Z",
+        "html_url": "https://github.com/GreasyCratez/Sidebandz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Sidebandz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nSidebandz 0.1.0: first public release. First release: shifter, pitch and detune, two feedback loops, delays, nine modulation waves, dial page and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Sidebandz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "sidebandz": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -5544,6 +6253,43 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Sneakz": {
+    "full_name": "GreasyCratez/Sneakz",
+    "database_id": 1509640408,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T05:12:03Z",
+    "last_commit_at": "2026-12-24T04:29:50Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Attack and decay on a VCA in stereo: turn a stab into a swell or a pad into a pluck.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T05:12:11Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Sneakz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T05:12:11Z",
+        "html_url": "https://github.com/GreasyCratez/Sneakz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Sneakz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nSneakz 0.1.0: first public release. First release: 10 ms to 6 s with curves, fired by playing, hand or clock, or as a tremolo, 22 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Sneakz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "sneakz": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -6367,6 +7113,43 @@
     },
     "archived": false
   },
+  "GreasyCratez/Tapeheadz": {
+    "full_name": "GreasyCratez/Tapeheadz",
+    "database_id": 1509736154,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T06:53:46Z",
+    "last_commit_at": "2026-12-24T04:37:58Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A three-head tape echo with a spring tank, modelled as a machine, with keys to twist it, stop it and layer on the loop.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T06:53:57Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Tapeheadz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T06:53:57Z",
+        "html_url": "https://github.com/GreasyCratez/Tapeheadz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Tapeheadz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nTapeheadz 0.1.0: first public release. First release: twelve modes, Twist, Stop, Cancel, Sound on Sound, head level and pan, tempo sync and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Tapeheadz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "tapeheadz": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Tapewormz": {
     "full_name": "GreasyCratez/Tapewormz",
     "database_id": 1486489867,
@@ -6465,7 +7248,7 @@
         "prerelease": false,
         "published_at": "2026-12-20T23:11:42Z",
         "html_url": "https://github.com/GreasyCratez/TheLostHertz/releases/tag/v1.1.3",
-        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `The-Lost-Hertz-1.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/TheLostHertz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `The-Lost-Hertz-1.1.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `The-Lost-Hertz-1.1.3-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/TheLostHertz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
         "truncated": false
       },
       {
@@ -6510,6 +7293,43 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Throatz": {
+    "full_name": "GreasyCratez/Throatz",
+    "database_id": 1509711207,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T06:28:29Z",
+    "last_commit_at": "2026-12-24T04:27:32Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A voice changer: pitch and formant apart, harmony singers, doubles, a vocoder, a talk box and a speech chip.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T06:28:43Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Throatz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T06:28:43Z",
+        "html_url": "https://github.com/GreasyCratez/Throatz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Throatz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nThroatz 0.1.0: first public release. First release: tuned and robot modes, three harmony singers, up to eight doubles, vocoder, talk box, 58 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Throatz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "throatz": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -6941,6 +7761,43 @@
     },
     "archived": false
   },
+  "GreasyCratez/Vibez": {
+    "full_name": "GreasyCratez/Vibez",
+    "database_id": 1509618479,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T04:46:57Z",
+    "last_commit_at": "2026-12-24T04:29:41Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A lamp-and-photocell swirl with chorus or vibrato, a treadle for speed and the bulb's own slow throb.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T04:47:04Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Vibez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T04:47:04Z",
+        "html_url": "https://github.com/GreasyCratez/Vibez/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Vibez-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nVibez 0.1.0: first public release. First release: chorus and vibrato, tempo sync, stereo second lamp, 17 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Vibez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "vibez": {
+        "latest": {
+          "attempts": 0
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Vinylz": {
     "full_name": "GreasyCratez/Vinylz",
     "database_id": 1484953713,
@@ -7232,6 +8089,43 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Whirlz": {
+    "full_name": "GreasyCratez/Whirlz",
+    "database_id": 1509623900,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T04:53:16Z",
+    "last_commit_at": "2026-12-24T04:29:43Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A spinning horn and drum cabinet for any track, with valve preamp, real motor inertia and two microphones.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T04:53:19Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Whirlz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T04:53:19Z",
+        "html_url": "https://github.com/GreasyCratez/Whirlz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Whirlz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nWhirlz 0.1.0: first public release. First release: slow, fast and brake, tempo-locked fast speed, 16 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Whirlz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "whirlz": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -12434,7 +13328,7 @@
     "database_id": 1467117816,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
+    "pushed_at": "2026-12-24T23:22:10Z",
     "last_commit_at": "2026-12-24T05:27:01Z",
     "contributors": 1,
     "open_issues": 0,
@@ -12713,7 +13607,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 308,
+    "stars": 309,
     "forks": 83,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -13563,8 +14457,8 @@
     "database_id": 1410436897,
     "stars": 324,
     "forks": 39,
-    "pushed_at": "2026-12-24T17:21:17Z",
-    "last_commit_at": "2026-12-24T17:21:17Z",
+    "pushed_at": "2026-12-24T23:22:13Z",
+    "last_commit_at": "2026-12-24T23:22:13Z",
     "contributors": 4,
     "open_issues": 29,
     "license": "GPL-3.0",
@@ -14727,10 +15621,10 @@
     "database_id": 1383422545,
     "stars": 248,
     "forks": 170,
-    "pushed_at": "2026-12-24T22:19:29Z",
-    "last_commit_at": "2026-12-24T22:19:29Z",
-    "contributors": 146,
-    "open_issues": 110,
+    "pushed_at": "2026-12-25T01:18:18Z",
+    "last_commit_at": "2026-12-25T01:18:17Z",
+    "contributors": 150,
+    "open_issues": 99,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -14775,8 +15669,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-24T12:00:18Z",
-    "last_commit_at": "2026-12-24T12:00:14Z",
+    "pushed_at": "2026-12-25T01:35:52Z",
+    "last_commit_at": "2026-12-25T01:35:47Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -15553,8 +16447,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-24T18:56:21Z",
-    "last_commit_at": "2026-12-24T18:56:19Z",
+    "pushed_at": "2026-12-24T23:35:41Z",
+    "last_commit_at": "2026-12-24T23:35:38Z",
     "contributors": 3,
     "open_issues": 16,
     "license": null,
