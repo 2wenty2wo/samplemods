@@ -13,6 +13,38 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.1.3"
     }
   ],
+  "0ddform": [
+    {
+      "file": "screenshots/01-grid.webp",
+      "source": "https://0ddform.com/downloads/0DDFORM-Manual.docx",
+      "note": "Grid by 0DDFORM, 1.0 Beta user guide. CC BY 4.0. Converted to lossless WebP."
+    },
+    {
+      "file": "screenshots/02-visual-eq.webp",
+      "source": "https://0ddform.com/downloads/0DDFORM-Manual.docx",
+      "note": "Visual EQ by 0DDFORM, 1.0 Beta user guide. CC BY 4.0. Converted to lossless WebP."
+    },
+    {
+      "file": "screenshots/03-piano-roll.webp",
+      "source": "https://0ddform.com/downloads/0DDFORM-Manual.docx",
+      "note": "Piano Roll by 0DDFORM, 1.0 Beta user guide. CC BY 4.0. Converted to lossless WebP."
+    },
+    {
+      "file": "screenshots/04-stem-separation.webp",
+      "source": "https://0ddform.com/downloads/0DDFORM-Manual.docx",
+      "note": "Stem Separation by 0DDFORM, 1.0 Beta user guide. CC BY 4.0. Converted to lossless WebP."
+    },
+    {
+      "file": "screenshots/05-ghost-notes.webp",
+      "source": "https://0ddform.com/downloads/0DDFORM-Manual.docx",
+      "note": "Ghost Notes by 0DDFORM, 1.0 Beta user guide. CC BY 4.0. Converted to lossless WebP."
+    },
+    {
+      "file": "screenshots/06-quick-launch.webp",
+      "source": "https://0ddform.com/downloads/0DDFORM-Manual.docx",
+      "note": "Quick Launch by 0DDFORM, 1.0 Beta user guide. CC BY 4.0. Converted to lossless WebP."
+    }
+  ],
   "1604-drive": [
     {
       "file": "screenshots/01-knob-fx.webp",

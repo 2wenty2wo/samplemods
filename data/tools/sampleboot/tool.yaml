@@ -17,8 +17,8 @@ firmware: 1.3.0.12, 1.4.0.8 (v1.0.5+)
 runs_on: [device]
 audience: [musician, player, developer]
 # Upstream tested versions are synced from https://github.com/pxcm/SampleBoot#works-with.
-# ODDFORM 1.2.0 beta (user report) skipped — no catalog entry.
 compatible:
+  - 0ddform
   - sampqol-os
   - melodee-sample
   - mpc-simple
@@ -52,6 +52,7 @@ compatible:
   # https://github.com/cparfait/perfectos#install documents setup, not a firmware-specific test.
   - perfectos
 compatible_versions:
+  0ddform: "1.0 Beta"
   # Maker-reported SampleBoot startup fix: https://github.com/briwil/console-mpc/releases/tag/v0.0.27
   console-mpc: 0.0.27 or later
   # Maker-reported, checked on a physical MPC: https://github.com/AlekseyMalykh/am-mod/releases/tag/r30d-beta3
@@ -63,6 +64,8 @@ compatible_versions:
   # Boot report #285, firmware 1.3, SampleBoot v1.0.6.
   arpeggigator: 0.1.2.1
 compatible_firmware:
+  # https://0ddform.com/sound/documentation specifies firmware 1.4.0 and SampleBoot 1.0.7 or later.
+  0ddform: [1.4]
   # https://zwarag.com/drilla/ — choose MPC Drilla in SampleBoot and follow First Beat on 1.4.0.8.
   # https://github.com/zwarag/mpc-drilla/releases/tag/v0.7.0
   mpc-drilla: [1.4]
