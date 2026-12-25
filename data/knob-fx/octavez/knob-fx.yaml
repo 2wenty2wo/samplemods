@@ -1,0 +1,18 @@
+name: Octavez
+description: >-
+  Layer an octave below and up to two octaves above the dry signal for an organ-like sound. On the MPC Sample, the knobs control -1 Oct, +1 Oct and Dry. Hold Shift for +2 Oct, Filter and Detune.
+repo: GreasyCratez/Octavez
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - pitch
+  - filter
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
