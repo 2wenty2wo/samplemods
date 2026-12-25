@@ -1,0 +1,13 @@
+name: M0RPH3
+description: >-
+  Blend half-time playback, filter sweeps and rhythmic volume changes into a loop.
+  Runs as a Knob FX on the MPC Sample, with HalfTime, Filter and Pump on the knobs and Liquid, Drive and Crush on Shift.
+repo: CLVRK3/m0rph3-mpc
+author: CLVRKE
+source: open
+tags: [knob-fx, effect, filter, distortion, bitcrusher]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+firmware: 1.4.0+ # v1.1.0 release: "MPC Sample (firmware v1.4.0+)"
+status: experimental # v1.1.0 release: "Tested on an MPC Live III (Gen2, 64-bit) running MPC OS 3.11.0.12."

@@ -1,0 +1,13 @@
+name: Dub Pressure & Reese Motion
+description: >-
+  Dub Pressure adds tape echo and reverb, with Throw, Feedback and Time on the knobs and Reverb, Decay and Tone on Shift.
+  Reese Motion adds stereo detuning and a rhythmic filter sweep, with Drive, Detune and Motion on the knobs and Mode, Rate and Mix on Shift.
+repo: stefxy-gif/sp-mpc-sample-fx
+author: SP
+source: closed # MIT-licensed binaries and documentation; no effect source in the v1.0.0 tree or ZIP.
+tags: [knob-fx, effect, delay, reverb, bass, filter]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+firmware: 1.4.0+ # v1.0.0 INSTALL.txt: "You need firmware 1.4.0 or later with Custom Plug-In Support enabled."
+status: experimental # v1.0.0 README: "Physical MPC Sample testing is still pending."
