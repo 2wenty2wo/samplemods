@@ -11,8 +11,8 @@ downloads:
 watch_pages:
   - https://0ddform.com/mpc#downloads
 version: "1.0 Beta"
-status: beta
-firmware: 1.4.0 # https://0ddform.com/sound/documentation and START-HERE.txt specify 1.4.0 only.
+status: experimental # START-HERE.txt: "0DDFORM 1.0 beta for the Akai MPC Sample" identifies the target, not a documented hardware test.
+firmware: 1.4.0 # START-HERE.txt: "WORKS ONLY ON FIRMWARE 1.4.0 FOR NOW" — https://0ddform.com/sound/documentation
 install: sd-card
 runs_on: [device]
 audience: [musician]
