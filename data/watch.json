@@ -61,6 +61,12 @@
       }
     ]
   },
+  "page:0ddform:https://0ddform.com/mpc#downloads": {
+    "url": "https://0ddform.com/mpc#downloads",
+    "fingerprint": "0adabbcc6ef8c24aeb301ab1f8ce8f15a69fa8b138a8d5520499dd6245e44a48",
+    "text": "1.0 Beta · MPC Sample · Firmware 1.4.0 Download 0DDFORM Already using SampleBoot? Download the SampleBoot version\nInstallation instructions User manual\nInstall or update on microSD 0DDFORM / 1.0 BETA\nInstall on microSD .\nTry a desktop browser with folder access, such as Chrome or Edge, or use the ZIP download on this page.",
+    "checked_at": "2026-12-25T05:50:30.313Z"
+  },
   "page:dsb:https://hsdsb.app/install#download": {
     "url": "https://hsdsb.app/install#download",
     "fingerprint": "4f9e51519d8c0f24d34c1f97bc22497097d1e918333b9dd4261b089e4d6bfb6f",
