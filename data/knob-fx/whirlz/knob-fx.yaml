@@ -1,6 +1,6 @@
 name: Whirlz
 description: >-
-  A spinning horn and drum cabinet for any track, with valve preamp, real motor inertia and two microphones. Runs as a Knob FX on the MPC Sample, with A, B and C on the knobs and D, E and F on Shift.
+  Drive a rotary speaker and adjust how quickly it changes speed. On the MPC Sample, the knobs control Rotor, Drive and Dry. Hold Shift for Speed, Mic Dist and Ramp.
 repo: GreasyCratez/Whirlz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

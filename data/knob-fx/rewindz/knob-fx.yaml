@@ -1,6 +1,6 @@
 name: Rewindz
 description: >-
-  A video deck and tape machines gone to seed, with saturation, wow, dropouts and chew, and a transport you can stop, rewind and reverse in time. Runs as a Knob FX on the MPC Sample, with A, B and C on the knobs and D, E and F on Shift.
+  Add tape wear, pitch wobble and saturation to a loop. On the MPC Sample, the knobs control Wear, Wow and Mix. Hold Shift for Machine, Drive and Chance.
 repo: GreasyCratez/Rewindz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

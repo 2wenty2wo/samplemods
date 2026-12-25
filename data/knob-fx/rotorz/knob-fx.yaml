@@ -1,6 +1,6 @@
 name: Rotorz
 description: >-
-  A whole rotary speaker cabinet for any instrument: spinning horn and drum, wooden box, microphones and room. Runs as a Knob FX on the MPC Sample, with A, B and C on the knobs and D, E and F on Shift.
+  Simulate a rotary speaker cabinet and balance the spinning horn against the drum. On the MPC Sample, the knobs control Rotor, Drive and Mix. Hold Shift for Mic Dist, Horn/Drm and Room.
 repo: GreasyCratez/Rotorz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

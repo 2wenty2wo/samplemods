@@ -1,6 +1,6 @@
 name: Shriekz
 description: >-
-  An octave-up fuzz with three octave circuits, controls that make the octave speak and clean low end underneath. Runs as a Knob FX on the MPC Sample, with A, B and C on the knobs and D, E and F on Shift.
+  Add octave-up fuzz and blend it with the clean signal. On the MPC Sample, the knobs control Boost, Focus and Volume. Hold Shift for Octave, Circuit and Blend.
 repo: GreasyCratez/Shriekz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

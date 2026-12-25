@@ -1,6 +1,6 @@
 name: Otterz
 description: >-
-  A three-band compressor that pushes loud parts down and lifts quiet parts up at the same time. Runs as a Knob FX on the MPC Sample, with A, B and C on the knobs and D, E and F on Shift.
+  Compress three bands, lifting quiet sounds and taming loud peaks independently. On the MPC Sample, the knobs control Depth, Time and Mix. Hold Shift for Upward, Downward and Drive.
 repo: GreasyCratez/Otterz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
