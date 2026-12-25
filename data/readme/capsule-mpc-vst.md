@@ -6,8 +6,17 @@
 
 ## Download
 
-Download **[`capsule-1.0.0-mpc.zip`](https://github.com/Echoscape/capsule-mpc/raw/main/download/capsule-1.0.0-mpc.zip)** (also in the [`download`](download/) folder). Unzip it and copy the
-`ECHOSCAPE - VST - Capsule` folder into **VST2 Plugins** on your MPC drive.
+### Capsule 1.0.0: one zip per platform
+
+| File | For |
+|---|---|
+| [Capsule-1.0.0-MPC-Gen1.zip](releases/Capsule-1.0.0-MPC-Gen1.zip) | MPC standalone, 32-bit models (Live, Live II, One, X, Key 61, Force) |
+| [Capsule-1.0.0-MPC-Gen2.zip](releases/Capsule-1.0.0-MPC-Gen2.zip) | MPC standalone, 64-bit models (Live 3, One gen2 and newer) |
+| [Capsule-1.0.0-Windows-VST3.zip](releases/Capsule-1.0.0-Windows-VST3.zip) | Windows 64-bit DAWs, VST3 |
+| [Capsule-1.0.0-Windows-CLAP.zip](releases/Capsule-1.0.0-Windows-CLAP.zip) | Windows 64-bit DAWs, CLAP |
+
+Each zip has an INSTALL.txt. Not sure which MPC zip you need? Install from the ECHOSCAPE Plugin Store, which works on every model.
+The Windows versions open the plugin's own MPC touch-screen skin in their window (75% to 200% size): drag knobs (Shift for fine moves), double-click to reset, right-click a stepped control for its list of values.
 
 ## Screenshots
 
@@ -100,7 +109,6 @@ IRs are generated at runtime. Your own IR files keep their own licences.
 ## Rebuilding the skin
 
 `python3 plugins/Capsule/tools/make_skin.py` then `python tools/build.py plugins/Capsule`.
-
 
 ## Requirements
 
