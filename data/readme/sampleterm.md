@@ -217,9 +217,9 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 [OSCILLUNE on YouTube](https://www.youtube.com/@oscillune)
 
 <table><tr>
+<td align="center"><a href="https://www.youtube.com/watch?v=shFWLUikibo"><img src="https://i.ytimg.com/vi/shFWLUikibo/hqdefault.jpg" alt="" width="180"><br><sub>EMUPLER! A Mod that turns an AKAI MPC SAMPLE into a PSX/SEGA/Nintendo game console!</sub></a></td>
+<td align="center"><a href="https://www.youtube.com/watch?v=WyD1-zcimxU"><img src="https://i.ytimg.com/vi/WyD1-zcimxU/hqdefault.jpg" alt="" width="180"><br><sub>Play Retro Games on Your AKAI MPC Sample with a Mod! | EMUPLER - PSX, SEGA, Nintendo Emulator</sub></a></td>
 <td align="center"><a href="https://www.youtube.com/watch?v=yvymUBuT83M"><img src="https://i.ytimg.com/vi/yvymUBuT83M/hqdefault.jpg" alt="" width="180"><br><sub>Now You can play RETRO GAMES on an MPC Sample! | EMUPLER Firmware Mod - PSX, SEGA, Nintendo Emulator</sub></a></td>
-<td align="center"><a href="https://www.youtube.com/watch?v=h80p32ZJ7UU"><img src="https://i.ytimg.com/vi/h80p32ZJ7UU/hqdefault.jpg" alt="" width="180"><br><sub>ROTATOR Live Jam | ArpeggiGator MOD Test on AKAI MPC Sample</sub></a></td>
-<td align="center"><a href="https://www.youtube.com/watch?v=jVeKL_7nCDs"><img src="https://i.ytimg.com/vi/jVeKL_7nCDs/hqdefault.jpg" alt="" width="180"><br><sub>MUTATOR Live Jam | ArpeggiGator MOD Test on AKAI MPC Sample</sub></a></td>
 </tr></table>
 <!-- YT-WIDGET:END -->
 
@@ -247,7 +247,7 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 <table align="center">
 <tr>
 <td align="center" width="50%"><a href="https://github.com/OSCILLUNE/atb#readme"><img src="https://raw.githubusercontent.com/OSCILLUNE/atb/main/docs/atb-splash-3x.png" height="180" alt="Antonio the Bouncer"></a></td>
-<td align="center" width="50%"><a href="https://github.com/OSCILLUNE/hit-speed#readme"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
+<td align="center" width="50%"><a href="https://oscillune.github.io/hit-speed/"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
 </tr>
 <tr>
 <td align="center">One SD card. Pick which installed mod starts on your AKAI MPC Sample, or return to the original interface.</td>
@@ -255,7 +255,7 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 </tr>
 <tr>
 <td align="center"><a href="https://github.com/OSCILLUNE/atb/releases/tag/v0.1.0">Downloads ↗</a></td>
-<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md">Downloads ↗</a></td>
+<td align="center"><a href="https://oscillune.github.io/hit-speed/">Website ↗</a></td>
 </tr>
 <tr>
 <td align="center"><a href="https://github.com/OSCILLUNE/atb">GitHub ↗</a></td>

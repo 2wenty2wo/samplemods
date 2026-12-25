@@ -14,16 +14,16 @@ The full video manual on YouTube (53 min, in chapters): installation, sequencing
 
 | | |
 |---|---|
-| **[⬇ OS v2.3B (MPC-600-S-OS-v2.3B.zip)](../../releases/latest/download/MPC-600-S-OS-v2.3B.zip)** | SD-card package |
+| **[⬇ OS v2.3C (MPC-600-S-OS-v2.3C.zip)](../../releases/latest/download/MPC-600-S-OS-v2.3C.zip)** | SD-card package |
 | **[⬇ Quick Start (PDF)](../../releases/latest/download/MPC-600-S-Quick-Start.pdf)** | Installation, 3 pages |
-| **[⬇ Operator's Manual v2.3B (PDF)](../../releases/latest/download/MPC-600-S-Manual-v2.3B.pdf)** | Full reference |
+| **[⬇ Operator's Manual v2.3C (PDF)](../../releases/latest/download/MPC-600-S-Manual-v2.3C.pdf)** | Full reference |
 | [⬇ Stems models (107 MB, optional)](../../releases/latest/download/MPC600S-stems.zip) | Required only by the Stems page |
 
 Links resolve to the latest release. Earlier versions: [Releases](../../releases).
 
 ## Install
 
-1. Extract **MPC-600-S-OS-v2.3B.zip**. Copy both the `autorun` folder and the file `autorun.sh` to the SD card root (FAT32 or exFAT). Do not rename or edit them: firmware 1.3 verifies `autorun.check` (SHA-256) before execution.
+1. Extract **MPC-600-S-OS-v2.3C.zip**. Copy both the `autorun` folder and the file `autorun.sh` to the SD card root (FAT32 or exFAT). Do not rename or edit them: firmware 1.3 verifies `autorun.check` (SHA-256) before execution.
 2. Akai firmware 1.4: turn Developer Mode on once (SHIFT + Pad 8, MIDI Config, Dev Enhancements). Firmware 1.3 needs nothing.
 3. Power on with the card inserted. The stock OS boots (1.4 asks whether to run `autorun.sh`: answer Yes, each time); the MPC 600 S stops it and takes over the display and panel.
 4. Stock OS: power off, remove the card. Update: replace `autorun` and `autorun.sh`. User data in `MPC600S/` is not touched.

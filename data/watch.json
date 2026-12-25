@@ -233,6 +233,11 @@
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSMl4d2sT1vxCc6sCldOxxw",
     "videos": [
       {
+        "id": "im403v17pno",
+        "title": "New release of Am MOD 😼",
+        "published_at": "2026-12-25T15:16:40.000Z"
+      },
+      {
         "id": "ru3CSJojUns",
         "title": "AM Mod BIG Update! Firmware 1.4 Support, 16 Henry Skillz FX & MPC Mix Integration",
         "published_at": "2026-12-13T18:32:57.000Z"
@@ -263,7 +268,7 @@
         "published_at": "2026-11-19T21:32:58.000Z"
       }
     ],
-    "checked_at": "2026-12-13T21:52:40.018Z"
+    "checked_at": "2026-12-25T21:44:06.185Z"
   },
   "youtube:UCuJ9BbutHrMuYXZr_j-nDhw": {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuJ9BbutHrMuYXZr_j-nDhw",
