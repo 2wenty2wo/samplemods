@@ -1,0 +1,16 @@
+name: Mixtapez
+description: >-
+  Layer synth tones, factory recordings and your own WAVs. Run them backwards or at half speed, then turn up Age for the sound of worn tape and vinyl.
+  On MPC Sample, copy the complete GreasyCratez - VST - Mixtapez folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Mixtapez on a Plugin track.
+repo: GreasyCratez/Mixtapez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61.” No MPC Sample hardware test claimed.
+# v0.1.0 release directs MPC Sample owners to Melodee: “it runs all our plugins, GUIs included.”
