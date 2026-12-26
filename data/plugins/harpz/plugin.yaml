@@ -1,0 +1,16 @@
+name: Harpz
+description: >-
+  Play a modelled concert harp. Adjust where you pluck each string, switch between fingertip and nail, and let the other strings ring in sympathy.
+  On MPC Sample, copy the complete GreasyCratez - VST - Harpz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Harpz on a Plugin track.
+repo: GreasyCratez/Harpz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, harp]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61 with MPC OS 3.11. Not tried on a 64-bit (Gen2) MPC.” Stock: “It is an instrument, so it does not run on the MPC Sample.”
+# v0.1.1 release on Melodee for MPC Sample: “it runs all our plugins, GUIs included.” No Sample hardware test inferred.

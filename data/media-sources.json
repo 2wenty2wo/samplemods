@@ -5415,5 +5415,19 @@
       "repo": "GreasyCratez/Handz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Handz 0.1.0 in Melodee 0.17.1."
     }
+  ],
+  "harpz": [
+    {
+      "file": "screenshots/01-play.webp",
+      "source": "https://github.com/GreasyCratez/Harpz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Harpz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Harpz 0.1.1 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-strings.webp",
+      "source": "https://github.com/GreasyCratez/Harpz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Harpz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Harpz 0.1.1 in Melodee 0.17.1."
+    }
   ]
 }
