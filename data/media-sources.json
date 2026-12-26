@@ -5317,5 +5317,19 @@
       "repo": "GreasyCratez/Tubez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
+  ],
+  "acidgenez": [
+    {
+      "file": "screenshots/01-filter.webp",
+      "source": "https://github.com/GreasyCratez/AcidGenez/releases/tag/v0.3.1",
+      "repo": "GreasyCratez/AcidGenez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with AcidGenez 0.3.1 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-sequence.webp",
+      "source": "https://github.com/GreasyCratez/AcidGenez/releases/tag/v0.3.1",
+      "repo": "GreasyCratez/AcidGenez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with AcidGenez 0.3.1 in Melodee 0.17.1."
+    }
   ]
 }
