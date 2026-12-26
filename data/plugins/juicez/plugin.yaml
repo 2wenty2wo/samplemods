@@ -1,0 +1,16 @@
+name: Juicez
+description: >-
+  Shape polyphonic synth patches by blending oscillators, sweeping the resonant filter and adding stereo chorus. Play chords or turn them into arpeggios.
+  On MPC Sample, copy the complete GreasyCratez - VST - Juicez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Juicez on a Plugin track.
+repo: GreasyCratez/Juicez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth, arpeggiator]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README on stock support: “Juicez is an instrument, so it does not run on the MPC Sample.”
+# v0.6.1 release on Melodee for MPC Sample: “it runs all our plugins, GUIs included.” No hardware test inferred.

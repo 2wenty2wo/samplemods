@@ -5387,5 +5387,19 @@
       "source": "https://raw.githubusercontent.com/aleph9909/MPC-Sample-Firmware/50731d45b44f14172d5e997cc62f771f8df22892/robot-16/release/robot-16-0.1.0-mpc.zip",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
+  ],
+  "juicez": [
+    {
+      "file": "screenshots/01-dco.webp",
+      "source": "https://github.com/GreasyCratez/Juicez/releases/tag/v0.6.1",
+      "repo": "GreasyCratez/Juicez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Juicez 0.6.1 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-filter.webp",
+      "source": "https://github.com/GreasyCratez/Juicez/releases/tag/v0.6.1",
+      "repo": "GreasyCratez/Juicez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Juicez 0.6.1 in Melodee 0.17.1."
+    }
   ]
 }
