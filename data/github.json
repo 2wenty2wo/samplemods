@@ -5399,6 +5399,45 @@
     },
     "archived": false
   },
+  "GreasyCratez/Palettz": {
+    "full_name": "GreasyCratez/Palettz",
+    "database_id": 1500787521,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-21T18:54:57Z",
+    "last_commit_at": "2026-12-21T18:53:59Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Four-tone synth where every tone has its own wave, filter and two envelopes, with chorus, delay, reverb, 70 programs and a circuit-bent page.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-21T18:55:00Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Palettz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-21T18:55:00Z",
+        "html_url": "https://github.com/GreasyCratez/Palettz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Palettz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Palettz-0.2.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nSounds mode tile and Track Edit icon added. Sound, parameters and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Palettz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.2.0",
+        "name": "Palettz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:32:44Z",
+        "html_url": "https://github.com/GreasyCratez/Palettz/releases/tag/v0.2.0",
+        "body": "Palettz 0.2.0: first public release. See the README for what it does and how to install it.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Pawnz": {
     "full_name": "GreasyCratez/Pawnz",
     "database_id": 1509699122,
@@ -16091,7 +16130,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 56,
+    "open_issues": 59,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -17018,7 +17057,7 @@
     "pushed_at": "2026-12-26T12:45:51Z",
     "last_commit_at": "2026-12-26T12:45:51Z",
     "contributors": 151,
-    "open_issues": 134,
+    "open_issues": 135,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
