@@ -5345,5 +5345,19 @@
       "repo": "GreasyCratez/Ladderz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Ladderz 0.3.2 in Melodee 0.17.1."
     }
+  ],
+  "grandz": [
+    {
+      "file": "screenshots/01-play.webp",
+      "source": "https://github.com/GreasyCratez/Grandz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Grandz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Grandz 0.1.0 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-hammer.webp",
+      "source": "https://github.com/GreasyCratez/Grandz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Grandz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Grandz 0.1.0 in Melodee 0.17.1."
+    }
   ]
 }
