@@ -571,8 +571,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-26T02:06:55Z",
-    "last_commit_at": "2026-12-26T02:06:31Z",
+    "pushed_at": "2026-12-26T16:08:50Z",
+    "last_commit_at": "2026-12-26T16:08:22Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -9746,6 +9746,30 @@
     ],
     "archived": false
   },
+  "MeowMangler/FlexBeat-expansion": {
+    "full_name": "MeowMangler/FlexBeat-expansion",
+    "database_id": 1511688036,
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-12-25T18:30:35Z",
+    "last_commit_at": "2026-12-25T18:30:34Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Flexbeat expansion for mps sample stock OS 1.4. cmd installer included for windows. select SD card drive letter, type y, enter. not tested on 1.3 or mac or any other OS.",
+    "default_branch": "main",
+    "readme_path": null,
+    "latest_release": null,
+    "releases": [],
+    "packages": {
+      "FlexBeatPlus-*-Windows-Test.zip": {
+        "version": "0.1.4",
+        "url": "https://raw.githubusercontent.com/MeowMangler/FlexBeat-expansion/7ce6179bfeb3d29a09aea8884e530bbc4a92c19d/FlexBeatPlus-0.1.4-Windows-Test.zip",
+        "fingerprint": "2a99e0cd3218fb369dfc0b0c8bfaf47501a4241a"
+      }
+    },
+    "archived": false
+  },
   "MeowMangler/MPC-Sample-Plugins-1.4": {
     "full_name": "MeowMangler/MPC-Sample-Plugins-1.4",
     "database_id": 1491013249,
@@ -9898,8 +9922,8 @@
     "database_id": 1508327805,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-25T20:24:46Z",
-    "last_commit_at": "2026-12-25T20:24:45Z",
+    "pushed_at": "2026-12-26T14:40:43Z",
+    "last_commit_at": "2026-12-26T14:39:44Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -9907,10 +9931,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-23T09:11:06Z"
+      "tag": "v0.1.1",
+      "published_at": "2026-12-26T14:40:43Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Antonio the Bouncer 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-26T14:40:43Z",
+        "html_url": "https://github.com/OSCILLUNE/atb/releases/tag/v0.1.1",
+        "body": "# Antonio the Bouncer 0.1.1\n\nInternal build **0.1.1.15** · unofficial beta for **AKAI MPC Sample firmware 1.4.0.8 only**.\n\n- Balanced FIXED/AUTO boot menu pages, up to 32 entries, and 18 color skins.\n- Hide/unhide entries, explicit remove-from-list or dedicated-folder erase confirmation; stock is protected. Back up your entire SD card before using entry management.\n- Configurable stock timeout, About/QR, six manual pages, optional menu theme, and safe return to stock via the stock entry or SHIFT+B3 twice. STOP controls the theme instead of returning to stock.\n- Optional local audio/video Player with audio visualizers, subtitles in standard video mode, seek/rewind, brightness and skin controls. Supported encodings and limits are in README.\n- Independent QA fixes to screen retries, media decoding/seek/end-of-stream behavior, audio continuity, input and settings handling. The owner confirmed physical testing of the release build; the acceptance is not an exhaustive compatibility certification.\n\nDownload **ATB-0.1.1.zip**, read the README and verify DEPLOY-SHA256SUMS.txt before copying files. Preserve your existing mods, user projects and samples. No third-party mods, vendor firmware, game ROMs or BIOS are included.\n\nMatching corresponding source, software notices, and rebuild/relink instructions are attached to this release without additional charge. See BUILD_AND_RELINK.md, SOURCE-SHA256SUMS.txt and SHA256SUMS.txt. The embedded illustration is covered by the project's GPL-3.0-or-later grant to the extent of the owner's rights; the optional theme is a separately authorized aggregate recording.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Antonio the Bouncer 0.1.0",
@@ -10803,6 +10836,33 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
+    "archived": false
+  },
+  "aleph9909/MPC-Sample-Firmware": {
+    "full_name": "aleph9909/MPC-Sample-Firmware",
+    "database_id": 1508803327,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T01:59:59Z",
+    "last_commit_at": "2026-12-24T01:59:59Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": null,
+    "description": null,
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [
+      {
+        "tag": "mpcwarp-v1.0.1-mpcwarp.0.1",
+        "name": "MPCwarp v1.0.1-mpcwarp.0.1",
+        "prerelease": true,
+        "published_at": "2026-12-24T01:10:01Z",
+        "html_url": "https://github.com/aleph9909/MPC-Sample-Firmware/releases/tag/mpcwarp-v1.0.1-mpcwarp.0.1",
+        "body": "## MPCwarp v1.0.1-mpcwarp.0.1\n\n**What it is:** a free app for the **Akai MPC Sample** that runs from the SD card instead of Akai's software. It\ndoesn't change the MPC itself. It's Melodee with one feature added, **Smart Warp**: SHIFT + B2 (FIT LOOP) makes a loop\nmatch your tempo without changing its pitch.\n\n**Install guide, in plain language:** [smart-warp/README.md](https://github.com/aleph9909/MPC-Sample-Firmware/blob/main/smart-warp/README.md)\n\n**Download:** `MPCwarp-MPC-Sample-v1.0.1-mpcwarp.0.1.zip` below. Unzip it and copy `autorun` + `autorun.sh` to the top of the SD card.\n- SHA-256: `42ddd23185a9e50c2db57fa4b078e3c5c7e43a928465c86a683f6af00a0c5ee4`\n- Works on: MPC Sample stock firmware **1.4.0.7 or 1.4.0.8**, with Developer Mode on\n\n**What's new in MPCwarp (December 2026):** Smart Warp (FIT LOOP), its own name and boot art, the web page's name and\nsource link, and these release files. Everything else is Melodee's work as published by its author. See\n`MPCWARP-CHANGES.md` inside the package.\n\n**Credits and licence:**\n- Based on Melodee by Kerem Kilic (Ellic Studio). Copyright (C) 2026 Kerem Kilic (Ellic Studio).\n- MPCwarp is not made, endorsed or supported by Melodee's author or by Akai/inMusic. Feedback and bug reports are\n  welcome [here](https://github.com/aleph9909/MPC-Sample-Firmware/issues); please don't send them to Melodee.\n- Free software under the GNU AGPL-3.0-only with Melodee's additional terms; see `licenses/` in the package. Melodee's\n  logo and boot art are not included.\n- **Complete source code:** `MPCwarp-v1.0.1-mpcwarp.0.1-source.tar.gz` below (SHA-256\n  `0129ffdb739e9f8334de31fbecc1af5c350257183a93acc6a785df00b90946fb`). Patches and build kit are in\n  [`smart-warp/`](https://github.com/aleph9909/MPC-Sample-Firmware/tree/main/smart-warp).\n\n---\n\n*Install at your own risk. As with any mod, back up your SD card first.*\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "audiomyweb/rubikod-xtrim": {
@@ -12147,16 +12207,29 @@
     "database_id": 1500622761,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-18T16:20:56Z",
-    "last_commit_at": "2026-12-18T16:20:09Z",
+    "pushed_at": "2026-12-26T15:30:57Z",
+    "last_commit_at": "2026-12-26T15:30:53Z",
     "contributors": 9,
     "open_issues": 0,
     "license": "AGPL-3.0",
     "description": "A learning-first groovebox OS for the Akai MPC Sample, built from the community's best open tools. Fork of Melodee by Kerem Kiliç (Ellic Studio).",
     "default_branch": "perfectos",
     "readme_path": "README.md",
-    "latest_release": null,
-    "releases": [],
+    "latest_release": {
+      "tag": "v0.4.14",
+      "published_at": "2026-12-26T15:29:03Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.4.14",
+        "name": "Perfect'OS 0.4.14",
+        "prerelease": false,
+        "published_at": "2026-12-26T15:29:03Z",
+        "html_url": "https://github.com/cparfait/perfectos/releases/tag/v0.4.14",
+        "body": "Perfect'OS 0.4.14, a groovebox for the Akai MPC Sample that teaches you to play it, in thirteen languages. It is a fork of [**Melodee by Kerem Kiliç (Ellic Studio)**](https://github.com/keremimo/melodee-sample), and this version is built on Melodee 1.1.0.\n\n## What's new\n\n- **Melodee 1.1.0 is in** (Perfect'OS was on 0.18.1): **Get more** plug-ins from the MPC itself, Schwung's modules, record to notes, internet through a USB Ethernet adapter or an iPhone. The full list, in Melodee's own words, is in [CHANGELOG.md](https://github.com/cparfait/perfectos/blob/v0.4.14/CHANGELOG.md).\n- **The pages are translated** into all twelve languages besides English, not only the lessons and the help. The new screens, the web page's Get more tab and the guide too. No native speaker has read most of them yet: tell us what reads badly.\n- **The last project is offered at start**, not opened by itself.\n- **The boot sound** follows the main volume and no longer saturates the speaker.\n- **File sharing is off** until you turn it on in Settings > SYSTEM > FILE SHARING.\n\nWhat each version changed is in [CHANGELOG-PERFECTOS.md](https://github.com/cparfait/perfectos/blob/v0.4.14/CHANGELOG-PERFECTOS.md).\n\n## Install\n\nYou need an MPC Sample on firmware **1.3.0.12**, **1.4.0.7** or **1.4.0.8**, and a microSD card. On firmware 1.4, turn on **Developer Mode** first (Settings, DEV ENHANCEMENTS page).\n\n1. **Back up your card.** If it has an `autorun` folder, move it somewhere safe.\n2. Download `PerfectOS-MPC-Sample-v0.4.14.zip` below and unzip it.\n3. Copy the `autorun` folder and the `autorun.sh` file to the top level of the card. Do not rename or edit anything inside.\n4. Put the card in the MPC and switch it on. On firmware 1.4, press **Yes** when it asks to run the card's script.\n\nWith SampleBoot, copy only the `autorun` folder into `autorun/mods/` and give it a name. To go back to the stock app, delete `autorun` and `autorun.sh` from the card: nothing on the MPC itself is changed.\n\nTried on one MPC Sample, on firmware 1.4.0.8.\n\n## En français\n\nPerfect'OS transforme le MPC Sample en groovebox qui t'apprend à jouer, avec des leçons parlées. Pour l'installer : sauvegarde ta carte, décompresse le zip, copie le dossier `autorun` et le fichier `autorun.sh` à la racine de la carte, puis allume le sampleur. Le [démarrage rapide](https://github.com/cparfait/perfectos/blob/v0.4.14/docs/fr/QUICKSTART.md) t'emmène jusqu'à ton premier beat.\n\n---\n\nSHA-256: `1cc9e8d315d74786cd04c3f1df527b97ee8f2b2df90a61290f1e9d93ea5b5305`\n\nSource: this tag, with its submodules. Licence: AGPL-3.0; the parts by others are credited in [THIRD_PARTY.md](https://github.com/cparfait/perfectos/blob/v0.4.14/THIRD_PARTY.md). Not affiliated with Akai Professional.\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "cristobaldion/1976-mpc": {
@@ -15586,7 +15659,7 @@
     "database_id": 1410436897,
     "stars": 325,
     "forks": 39,
-    "pushed_at": "2026-12-26T12:06:10Z",
+    "pushed_at": "2026-12-26T15:16:47Z",
     "last_commit_at": "2026-12-26T12:06:10Z",
     "contributors": 4,
     "open_issues": 29,
@@ -15630,6 +15703,15 @@
         "published_at": "2026-12-26T11:26:32Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d0d0aa000002",
         "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-5b831b015bbe",
+        "name": "JIANT FM engine picker 5b831b015bbe",
+        "prerelease": true,
+        "published_at": "2026-12-26T15:16:48Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-5b831b015bbe",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -15892,7 +15974,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 52,
+    "open_issues": 53,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -16535,7 +16617,7 @@
     "pushed_at": "2026-12-10T22:54:09Z",
     "last_commit_at": "2026-12-10T22:53:37Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": "MIT",
     "description": "MPC Quest: A gamified learning experience for the Akai MPC Sample",
     "default_branch": "main",
@@ -16819,7 +16901,7 @@
     "pushed_at": "2026-12-26T12:45:51Z",
     "last_commit_at": "2026-12-26T12:45:51Z",
     "contributors": 151,
-    "open_issues": 130,
+    "open_issues": 133,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17672,8 +17754,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-26T07:24:39Z",
-    "last_commit_at": "2026-12-26T07:24:38Z",
+    "pushed_at": "2026-12-26T14:58:38Z",
+    "last_commit_at": "2026-12-26T14:58:36Z",
     "contributors": 3,
     "open_issues": 16,
     "license": null,
