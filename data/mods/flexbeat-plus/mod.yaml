@@ -1,0 +1,18 @@
+name: FlexBeat+
+description: >-
+  Saving can reset existing FlexBeat patterns and modes to factory defaults.
+  Browse patterns with the encoder, assign them to pads and use Phase, Mutate and Spice to reshape the rhythm as you play.
+repo: MeowMangler/FlexBeat-expansion
+author: MeowMangler
+status: experimental # Packaged README: "This exact package is awaiting hardware confirmation."
+firmware: 1.4.0.8 # Packaged README: "Built for firmware 1.4.0, app 1.4.0.8 only."
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: closed # The maker distributes a patch and compiled helpers, not their source.
+tags: [flexbeat, performance, rhythm, effect]
+note: Back up first and use a disposable project or Save As. Use the Windows installer in the ZIP, not a manual copy.
+downloads:
+  - label: FlexBeat+ — Windows installer
+    path: FlexBeatPlus-*-Windows-Test.zip
