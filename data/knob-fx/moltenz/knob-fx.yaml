@@ -1,0 +1,19 @@
+name: Moltenz
+description: >-
+  High-gain metal distortion with a mid hump into a hard clipper and a three-band EQ with a
+  sweepable middle. Runs as a Knob FX on the MPC Sample, with Dist, Middle and Mid Freq on the knobs
+  and Low, High and Gate on Shift.
+repo: GreasyCratez/Moltenz
+author: GreasyCratez
+status: experimental # Maker's tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - distortion
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
