@@ -4,6 +4,7 @@ description: >-
   a Knob FX on the MPC Sample, with Threshold, Speed and Tilt on the knobs and Output, Mix
   and Auto Gain on SHIFT.
 repo: freqheads/focus-dx-mpc
+readme_path: docs/INSTALL.md
 author: FreqHeads
 tags: [knob-fx, effect, dynamics, mixing]
 runs_on: [device]
