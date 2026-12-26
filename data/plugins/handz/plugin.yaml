@@ -1,0 +1,16 @@
+name: Handz
+description: >-
+  Play modelled hand percussion from the pads, switching between low hits, open tones, slaps and ghost notes. Tune each drum and adjust its ring and level.
+  On MPC Sample, copy the complete GreasyCratez - VST - Handz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Handz on a Plugin track.
+repo: GreasyCratez/Handz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, percussion]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61 (MPC OS 3.11.0.12).” Stock: “It is an instrument, so it does not run on the MPC Sample.”
+# v0.1.0 release on Melodee for MPC Sample: “it runs all our plugins, GUIs included.” No Sample hardware test inferred.

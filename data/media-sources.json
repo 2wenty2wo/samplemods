@@ -5401,5 +5401,19 @@
       "repo": "GreasyCratez/Juicez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Juicez 0.6.1 in Melodee 0.17.1."
     }
+  ],
+  "handz": [
+    {
+      "file": "screenshots/01-play.webp",
+      "source": "https://github.com/GreasyCratez/Handz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Handz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Handz 0.1.0 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-tuning.webp",
+      "source": "https://github.com/GreasyCratez/Handz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Handz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Handz 0.1.0 in Melodee 0.17.1."
+    }
   ]
 }
