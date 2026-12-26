@@ -1,0 +1,26 @@
+name: Robot-16
+description: >-
+  Turn speech or singing into a robot voice without an external synth.
+  Runs as a Knob FX on the MPC Sample, with Pitch, Carrier and Mix on the knobs
+  and Attack, Release and Clarity on Shift.
+repo: aleph9909/MPC-Sample-Firmware
+# Package INSTALL.txt: “by Vulgent”.
+author: Vulgent
+# Exclude MPCwarp releases. Robot-16 currently ships as a committed ZIP, not a tag.
+release_prefix: robot-16-
+readme_path: robot-16/Robot-16/README.md
+readme_link_only: true
+source: available
+price: free
+tags: [knob-fx, effect, vocoder, vocal]
+runs_on: [device]
+install: sd-card
+# Robot-16 README: “MPC Sample with stock firmware **1.4.0 or later**”
+firmware: 1.4.0+
+# Robot-16 README: “The exact ARM64 binary passes 20/20 checks in the official SDK simulator under QEMU.”
+status: experimental
+audience: [musician]
+downloads:
+  - label: Download Robot-16 0.1.0
+    url: https://raw.githubusercontent.com/aleph9909/MPC-Sample-Firmware/50731d45b44f14172d5e997cc62f771f8df22892/robot-16/release/robot-16-0.1.0-mpc.zip
+    pin_reason: The package selector does not cover robot-16/release/.

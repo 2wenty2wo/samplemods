@@ -5373,5 +5373,19 @@
       "source": "https://raw.githubusercontent.com/MeowMangler/FlexBeat-expansion/7ce6179bfeb3d29a09aea8884e530bbc4a92c19d/FlexBeatPlus-0.1.4-Windows-Test.zip",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with FlexBeat+ FlexBeatPlus-0.1.4-Windows-Test.zip."
     }
+  ],
+  "robot-16": [
+    {
+      "repo": "aleph9909/MPC-Sample-Firmware",
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://raw.githubusercontent.com/aleph9909/MPC-Sample-Firmware/50731d45b44f14172d5e997cc62f771f8df22892/robot-16/release/robot-16-0.1.0-mpc.zip",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "repo": "aleph9909/MPC-Sample-Firmware",
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://raw.githubusercontent.com/aleph9909/MPC-Sample-Firmware/50731d45b44f14172d5e997cc62f771f8df22892/robot-16/release/robot-16-0.1.0-mpc.zip",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
   ]
 }
