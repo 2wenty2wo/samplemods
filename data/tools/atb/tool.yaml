@@ -1,28 +1,45 @@
 name: Antonio the Bouncer
 description: >-
-  A configurable SD-card boot selector for the MPC Sample. Pick an installed mod or
-  return to stock using the DATA encoder or pads; menu entries are plain text.
+  A configurable SD-card boot selector for the MPC Sample with 18 color skins,
+  balanced menu pages and an optional local audio/video Player. Pick an installed
+  mod or return to stock using DATA or pads; switch pages with PAD BANK or +/−.
 repo: OSCILLUNE/atb
 author: OSCILLUNE
 tags: [boot-menu, launcher]
 install: sd-card
-# Maker README: "Version 0.1.0 · Internal build 0.1.0.2 · Physical MPC tested".
-# https://github.com/OSCILLUNE/atb#compatibility-and-recovery
+# Maker README: "AKAI MPC Sample firmware 1.4.0.8 only."
+# https://github.com/OSCILLUNE/atb/blob/316fd29374bcee7f5bd99a141e4e4626a4601b3e/README.md#compatibility
 firmware: 1.4.0.8
 runs_on: [device]
 audience: [musician, player, developer]
 status: beta
 price: free
 source: open
-note: Launcher source is GPL-3.0-or-later; artwork reuse is scoped separately. Back up the entire SD card.
-readme_link_only: true
+note: GPL-3.0-or-later covers code and embedded splash to the extent of the maker’s rights. Optional theme authorized for installer distribution only; no standalone grant. Back up the entire SD card.
+# Maker confirmed physical testing of released Antonio 0.1.1.15, firmware 1.4.0.8, 2026-12-26.
+# Fresh-download QEMU ARM64 VM installation/runtime checks also passed on 1.4.0.8.
+# VM handoff tests used dummy launchers; they do not establish additional project boot results.
 # Maker README confirms launches of these three projects on physical firmware 1.4.0.8.
-# https://github.com/OSCILLUNE/atb#compatibility-and-recovery
+# https://github.com/OSCILLUNE/atb/blob/691ad9ae13f5047c5e2dee6c141858c7f77b14b8/README.md#compatibility-and-recovery
 compatible:
   - arpeggigator
   - sampleterm
   - emupler
+  # Maker-reported successful physical boots, 2026-12-25, ATB 0.1.1.1, firmware 1.4.0.8.
+  - sampqol-os
+  - melodee-sample
+  - hdslaveos
+  - rhythmer-os
+  - mpc-600-s
+  - mpc-calculator
 compatible_firmware:
   arpeggigator: [1.4]
   sampleterm: [1.4]
   emupler: [1.4]
+  # Maker-reported physical MPC, ATB 0.1.1.1, firmware 1.4.0.8, 2026-12-25.
+  sampqol-os: [1.4]  # 0.5.2
+  melodee-sample: [1.4]  # 1.1.0
+  hdslaveos: [1.4]  # 1.1.0-hdslave.3
+  rhythmer-os: [1.4]  # 0.5.0
+  mpc-600-s: [1.4]  # 2.3B
+  mpc-calculator: [1.4]  # 0.1.1-beta
