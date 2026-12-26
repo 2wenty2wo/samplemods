@@ -1,0 +1,21 @@
+name: EQ-4
+description: >-
+  Shape the bass, mids and treble of a sample with a parametric EQ. As a Knob FX, turn the
+  knobs for low, mid and high gain, or hold SHIFT for the high-pass cutoff, the other mid
+  band's gain and output level.
+repo: onlydee90s/eq-4
+author: Underdog
+tags: [knob-fx, effect, eq]
+runs_on: [device]
+install: sd-card
+# Maker README: “on the MPC Sample as Knob FX (firmware v1.4.0 or later)”.
+firmware: 1.4.0+
+# README, Tested: “this release is listed without a `tested.json` claim.” No Sample hardware test.
+status: experimental
+audience: [musician]
+# Keep release metadata on the documented Sample build until the standalone test builds are verified.
+release_prefix: v1.1.9
+downloads:
+  - label: Download EQ-4 1.1.9
+    url: https://github.com/onlydee90s/eq-4/releases/download/v1.1.9/EQ-4-1.1.9-mpc-sdk.zip
+    pin_reason: The maker documents this build for Sample. The newer standalone test package describes a bypassed default and maps no bypass knob.
