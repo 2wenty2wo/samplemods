@@ -1,0 +1,16 @@
+name: Grandz
+description: >-
+  Morph between acoustic piano models, adjust the hammer strike and add tape hiss, echo or room ambience without loading samples.
+  On MPC Sample, copy the complete GreasyCratez - VST - Grandz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Grandz on a Plugin track.
+repo: GreasyCratez/Grandz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, piano]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README on stock instruments: “It is an instrument, so it does not run on the MPC Sample.”
+# v0.1.0 release on Melodee for MPC Sample: “it runs all our plugins, GUIs included.” No hardware test inferred.
