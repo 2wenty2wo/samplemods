@@ -1,0 +1,19 @@
+name: Subz
+description: >-
+  Puts a new octave under kicks, 808s and basses, following the source or ringing a note you choose.
+  Runs as a Knob FX on the MPC Sample, with Sub, Tail and Drive on the knobs and Low Boost, Mode and
+  Tune on Shift.
+repo: GreasyCratez/Subz
+author: GreasyCratez
+status: experimental # Maker's tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - pitch
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

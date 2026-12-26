@@ -1,0 +1,19 @@
+name: Mutantz
+description: >-
+  Stereo filter rack with two 24 dB low-pass filters, envelope followers, LFOs, chop and drive. Runs
+  as a Knob FX on the MPC Sample, with Cutoff, Reso and Env on the knobs and Depth, Rate and Mix on
+  Shift.
+repo: GreasyCratez/Mutantz
+author: GreasyCratez
+status: experimental # Maker's tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - filter
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

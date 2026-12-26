@@ -1,0 +1,20 @@
+name: Petalz
+description: >-
+  Rhythm effect made of waves: up to six waves with whole-number ratios open the sound where they
+  agree. Runs as a Knob FX on the MPC Sample, with Petals, Length and Mix on the knobs and Hold,
+  Filter and Pan on Shift.
+repo: GreasyCratez/Petalz
+author: GreasyCratez
+status: experimental # Maker's tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - modulation
+  - tremolo
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
