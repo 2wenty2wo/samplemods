@@ -4781,9 +4781,9 @@
     },
     {
       "file": "screenshots/03-skins.webp",
-      "source": "https://github.com/OSCILLUNE/atb/blob/316fd29374bcee7f5bd99a141e4e4626a4601b3e/docs/atb-skins.png",
+      "source": "https://github.com/OSCILLUNE/atb/releases/tag/v0.1.1",
       "repo": "OSCILLUNE/atb",
-      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (QEMU ARM64, firmware 1.4.0.8), released Antonio 0.1.1 build 0.1.1.15. Skins screen. Not a physical hardware capture."
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (QEMU ARM64, firmware 1.4.0.8), released Antonio 0.1.1 build 0.1.1.15. LAVENDER QUEER menu captured on the released binary with synthetic launcher entries. Not a physical hardware capture."
     },
     {
       "file": "screenshots/04-settings.webp",
@@ -4792,16 +4792,16 @@
       "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (QEMU ARM64, firmware 1.4.0.8), released Antonio 0.1.1 build 0.1.1.15. Settings screen. Not a physical hardware capture."
     },
     {
-      "file": "screenshots/05-about.webp",
-      "source": "https://github.com/OSCILLUNE/atb/blob/316fd29374bcee7f5bd99a141e4e4626a4601b3e/docs/atb-about.png",
+      "file": "screenshots/05-on-the-list.webp",
+      "source": "https://github.com/OSCILLUNE/atb/releases/tag/v0.1.1",
       "repo": "OSCILLUNE/atb",
-      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (QEMU ARM64, firmware 1.4.0.8), released Antonio 0.1.1 build 0.1.1.15. About screen. Not a physical hardware capture."
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (QEMU ARM64, firmware 1.4.0.8), released Antonio 0.1.1 build 0.1.1.15. Selected-entry farewell (synthetic EMUPLER-labelled test launcher). Not a physical hardware capture or proof of a real EMUPLER boot."
     },
     {
       "file": "screenshots/06-player.webp",
-      "source": "https://github.com/OSCILLUNE/atb/blob/316fd29374bcee7f5bd99a141e4e4626a4601b3e/docs/atb-player.png",
+      "source": "https://github.com/OSCILLUNE/atb/releases/tag/v0.1.1",
       "repo": "OSCILLUNE/atb",
-      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (QEMU ARM64, firmware 1.4.0.8), released Antonio 0.1.1 build 0.1.1.15. Player screen. Not a physical hardware capture."
+      "note": "Native 320×240 LCD capture by OSCILLUNE from Virtual MPC Sample (QEMU ARM64, firmware 1.4.0.8), released Antonio 0.1.1 build 0.1.1.15. GENDERFLUID spectrum during playback of the maker-authorized local demo track. Not a physical hardware capture."
     }
   ],
   "emupler": [

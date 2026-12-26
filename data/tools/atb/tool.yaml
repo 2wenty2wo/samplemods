@@ -16,7 +16,9 @@ status: beta
 price: free
 source: open
 note: GPL-3.0-or-later covers code and embedded splash to the extent of the maker’s rights. Optional theme authorized for installer distribution only; no standalone grant. Back up the entire SD card.
-readme_link_only: true
+# Maker confirmed physical testing of released Antonio 0.1.1.15, firmware 1.4.0.8, 2026-12-26.
+# Fresh-download QEMU ARM64 VM installation/runtime checks also passed on 1.4.0.8.
+# VM handoff tests used dummy launchers; they do not establish additional project boot results.
 # Maker README confirms launches of these three projects on physical firmware 1.4.0.8.
 # https://github.com/OSCILLUNE/atb/blob/691ad9ae13f5047c5e2dee6c141858c7f77b14b8/README.md#compatibility-and-recovery
 compatible:
