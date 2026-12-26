@@ -571,8 +571,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-25T15:09:34Z",
-    "last_commit_at": "2026-12-25T15:08:56Z",
+    "pushed_at": "2026-12-26T02:06:55Z",
+    "last_commit_at": "2026-12-26T02:06:31Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -636,8 +636,8 @@
     "database_id": 1507984693,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-23T01:58:33Z",
-    "last_commit_at": "2026-12-23T01:37:51Z",
+    "pushed_at": "2026-12-26T03:10:09Z",
+    "last_commit_at": "2026-12-25T23:30:46Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -645,10 +645,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-23T01:58:36Z"
+      "tag": "v0.1.1",
+      "published_at": "2026-12-26T03:10:24Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Ampz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-26T03:10:24Z",
+        "html_url": "https://github.com/GreasyCratez/Ampz/releases/tag/v0.1.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Ampz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFixes a high whistle (a G, about 392 Hz) that could build up in the Air room while you play. The room rings a little less; everything else is unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Ampz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Ampz 0.1.0",
@@ -662,10 +671,10 @@
     "inspections": {
       "ampz": {
         "latest": {
-          "fingerprint": "sha256:5373df71a8094c4cd22dbd407f7bd914587f3c7dd5caf9a28cc4e5e3ee18f4a1",
+          "fingerprint": "sha256:8572005bfff1923b8625ce6ceba4451207e6817b263d4bdbd48e2a9739d6af7c",
           "controls": {
             "name": "Ampz",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1649,8 +1658,8 @@
     "database_id": 1504986866,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-25T10:01:28Z",
-    "last_commit_at": "2026-12-25T10:01:22Z",
+    "pushed_at": "2026-12-26T03:14:52Z",
+    "last_commit_at": "2026-12-25T23:36:45Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1658,10 +1667,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-25T08:33:10Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-26T03:15:02Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Curvez 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-26T03:15:02Z",
+        "html_url": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Curvez-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nA small internal fix so the Linux check passes. Nothing you can hear or see changes.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Curvez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "Curvez 0.2.0",
@@ -1679,24 +1697,15 @@
         "html_url": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.1",
         "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Curvez-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Curvez-0.1.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nCurvez 0.1.1: the eight curve pictures are smaller (16,200 px tall instead of 17,280), so they stay under the 16,384 px an MPC can load. Same sound, parameters and saved projects as 0.1.0. Checked on the PC; this version has not been run on an MPC yet.\n\nThe Mac version has not been rebuilt: it is still on the [0.1.0 release](https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0).\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included. Download `Curvez-0.1.1-mpc-sample-melodee.zip`: the plugin and its own MPC Sample screens in one zip. Copy the zip to `Melodee/Plugins` on the card and Melodee installs both. The screens need Melodee OS.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Curvez/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.0",
-        "name": "Curvez 0.1.0",
-        "prerelease": false,
-        "published_at": "2026-12-21T01:01:49Z",
-        "html_url": "https://github.com/GreasyCratez/Curvez/releases/tag/v0.1.0",
-        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Curvez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Curvez-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nCurvez 0.1.0: first public release. Time, drive, noise, filter, crush, volume, pan and width, each moved by its own curve, in any order. 41 programs and a circuit-bent BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Curvez/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "curvez": {
         "latest": {
-          "fingerprint": "sha256:51eea619157aabdd2b9e96fb6a8bddfd869a16a20a348b2f9904c2d4d3a3be83",
+          "fingerprint": "sha256:7e96148202876157aa1f0bb13ef45a2bac2b6c325b454b93c08de25df8335857",
           "controls": {
             "name": "Curvez",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -1927,8 +1936,8 @@
     "database_id": 1484993054,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-22T16:52:11Z",
-    "last_commit_at": "2026-12-22T16:50:17Z",
+    "pushed_at": "2026-12-26T03:16:09Z",
+    "last_commit_at": "2026-12-25T23:38:13Z",
     "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
@@ -1936,10 +1945,28 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "dualbank-sc-send-v0.1.5",
-      "published_at": "2026-12-21T18:55:38Z"
+      "tag": "dualbank-sc-send-v0.1.6",
+      "published_at": "2026-12-26T03:16:13Z"
     },
     "releases": [
+      {
+        "tag": "dualbank-sc-send-v0.1.6",
+        "name": "DualBank SC Send 0.1.6",
+        "prerelease": false,
+        "published_at": "2026-12-26T03:16:13Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-sc-send-v0.1.6",
+        "body": "Windows builds only: the audio link to DualBank 2 now works. The MPC sound is unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/DualBank/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
+      {
+        "tag": "dualbank-2-v0.3.5",
+        "name": "DualBank 2 0.3.5",
+        "prerelease": false,
+        "published_at": "2026-12-26T03:15:56Z",
+        "html_url": "https://github.com/GreasyCratez/DualBank/releases/tag/dualbank-2-v0.3.5",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `DualBank-2-0.3.5-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nWindows builds only: the audio link from DualBank SC Send now works between the two plugins. The MPC sound is unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/DualBank/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
       {
         "tag": "dualbank-sc-send-v0.1.5",
         "name": "DualBank SC Send 0.1.5",
@@ -12671,6 +12698,71 @@
     ],
     "archived": false
   },
+  "freqheads/focus-dx-mpc": {
+    "full_name": "freqheads/focus-dx-mpc",
+    "database_id": 1498162503,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T21:22:15Z",
+    "last_commit_at": "2026-12-24T21:20:19Z",
+    "contributors": 1,
+    "open_issues": 2,
+    "license": "MIT",
+    "description": null,
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.2.0",
+      "published_at": "2026-12-23T05:47:39Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.2.0",
+        "name": "Focus DX 1.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-23T05:47:39Z",
+        "html_url": "https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.2.0",
+        "body": "Focus DX helps tracks and mixes sound clearer, tighter and more present. Use its spectral dynamics to rein in boomy bass, smooth harsh peaks, bring out detail and give drums and busy mixes more punch.\n\nThis is the first release under the Focus DX name. Version 1.1.0 was an unpublished development milestone.\n\n- Native MPC graphs, knobs, faders and meters replace the large dynamic image strips.\n- Tilt shelf icons are visible; volume-fader tracks blend into the panel; 0 dB reference lines stay solid above the meters.\n- MPC downloads use the optimized CPU profile from the current preview. Spectrum Off reclaims analysis buffers; Off and Freeze stop FFT scheduling.\n- Shared native/desktop control delivery fixes combined-control automation errors while preserving plugin identity and saved-control formats.\n- No added plugin buffering latency; release native tests measure zero onset delay at 44.1, 48 and 96 kHz.\n\n**Download:** use `FOCUS-Dynamics-1.2.0-mpc-sdk.zip` for a complete ARM32/ARM64 folder-copy install. The armv7 and aarch64 archives are for catalog installers. Legacy archive names are retained for catalog compatibility; the plugin appears as Focus DX.\n\nRequires MPC OS 3.10.1 or later with Enhancements and External Plugin Support enabled. Back up projects and the old plugin folder, keep only one old/new copy installed, and save before restarting the MPC app. See the installation guide for the product-folder rename and rollback.\n\nChecks: 32 CTests, 46 UI tests, 19 native-host checks and 96 bit-exact native/core comparisons pass. Both CPU packages pass current OpenMPC catalog validation without warnings. The current preview UI was accepted on MPC XL / OS 3.11.0.12; an exact 1.2.0 release hardware test, all-device CPU measurements and universal listening equivalence are not claimed.\n\nThe optional desktop VST3 remains a separate experimental source build and is not included in these MPC downloads. Source is MIT licensed; required runtime and installer notices are included.\n\nBoth exact uploaded CPU archives pass install, upgrade and uninstall on Ubuntu, along with their checksums and catalog checks: https://github.com/freqheads/focus-dx-mpc/actions/runs/51259205795\n",
+        "truncated": false
+      },
+      {
+        "tag": "v1.0.0",
+        "name": "FOCUS Dynamics 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-20T03:42:06Z",
+        "html_url": "https://github.com/freqheads/focus-dx-mpc/releases/tag/v1.0.0",
+        "body": "FOCUS Dynamics 1.0.0 by FreqHeads is a stereo spectral dynamics effect for standalone MPC with zero added plugin signal latency.\n\n### Downloads\n\n- `focus-dynamics-1.0.0-mpc.zip`: both ARM builds in the standard `FreqHeads - VST - FOCUS Dynamics` folder, ready to copy into `VST2 Plugins`.\n- `FOCUS-Dynamics-1.0.0-mpc-armv7.zip` and `FOCUS-Dynamics-1.0.0-mpc-aarch64.zip`: CPU-specific portable archives for OpenMPC tooling.\n- `SHA256SUMS` and `VALIDATION.json`: checksums and detailed validation.\n\nRequires MPC OS 3.10.1 or later and External Plugin Support enabled. Save your project before restarting the MPC app. MPC Sample uses the six Knob FX mappings on firmware 1.4.0 or later; that hardware is unverified.\n\n### Features\n\nPriority frequency/gain with Bell, Low-Shelf and High-Shelf shapes; independent Tilt; Threshold, Speed, Knee, Auto Gain, Quick Match, Output and Mix; input trim, stereo meters, spectra Off/Live/Freeze, four presets and a single touchscreen page with Q-Link groups. The corrected Priority graph retains left dB ticks, removes extra labels, rolls off the artificial low-Bell flat segment and adds clipping guards for extreme shelves.\n\n### Verification and compatibility\n\nThe exact 1.0.0 package was installed and all 56 runtime files read back byte-for-byte on MPC XL (Gen2), OS 3.11.0.12. After the approved restart the owner confirmed audio, Priority Bell/shelf extremes and project save/reload passed.\n\nLocal checks pass: native/ARM32/ARM64 builds, 18 configured tests, 8 skin tests, 96 bit-exact native/core audio comparisons and 19 host checks. Independent preview-to-release checks pass 264 bit-exact direct audio cases, 66 bidirectional state restores, 6 legacy restores and all known state extension lengths. UID FQsg, 387 ordered parameters, four programs and state v2 remain compatible.\n\n### Limits and notices\n\nThe catalog checker reports six tall-filmstrip image warnings per CPU archive. These exact assets were accepted on MPC XL; other hardware/renderers remain unqualified. Gen1, measured MPC CPU and device roundtrip latency are unverified. Finite tests do not certify universal or audible identity with IDX Live. The desktop I100 experiment remains an opt-in source build; no desktop binary is shipped here.\n\nOwned source is MIT licensed. SDK notices are preserved, and CPU archives also include the OpenMPC installer MIT notice. No reference audio, vendor screenshots, proprietary reference binaries or proprietary SDK source are distributed.\n",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "focus-dx": {
+        "latest": {
+          "fingerprint": "sha256:19a2fcad0b921c190318f51e179c4540ddfb621b37b181a9bc410b725491cb5e",
+          "controls": {
+            "name": "Focus DX",
+            "version": "1.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Thresh",
+              "Speed",
+              "Tilt"
+            ],
+            "shiftKnobs": [
+              "Output",
+              "Mix",
+              "AutoGain"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "fuzboxz/timerizz": {
     "full_name": "fuzboxz/timerizz",
     "database_id": 1503716214,
@@ -12891,8 +12983,8 @@
     "database_id": 1456080083,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-25T21:00:55Z",
-    "last_commit_at": "2026-12-25T21:00:53Z",
+    "pushed_at": "2026-12-26T02:58:28Z",
+    "last_commit_at": "2026-12-26T02:58:27Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -13507,7 +13599,7 @@
     "database_id": 1467117816,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-24T23:22:10Z",
+    "pushed_at": "2026-12-26T04:11:15Z",
     "last_commit_at": "2026-12-24T05:27:01Z",
     "contributors": 1,
     "open_issues": 0,
@@ -13786,7 +13878,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 310,
+    "stars": 311,
     "forks": 84,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -14721,7 +14813,7 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 324,
+    "stars": 325,
     "forks": 39,
     "pushed_at": "2026-12-25T20:36:50Z",
     "last_commit_at": "2026-12-25T20:36:50Z",
@@ -15020,7 +15112,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 50,
+    "open_issues": 51,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -15711,8 +15803,8 @@
     "database_id": 1481570529,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-06T21:51:55Z",
-    "last_commit_at": "2026-12-06T21:51:27Z",
+    "pushed_at": "2026-12-26T02:45:46Z",
+    "last_commit_at": "2026-12-26T02:45:46Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15891,15 +15983,63 @@
     ],
     "archived": false
   },
+  "onlydee90s/eq-4": {
+    "full_name": "onlydee90s/eq-4",
+    "database_id": 1510003406,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-25T21:14:21Z",
+    "last_commit_at": "2026-12-25T21:13:35Z",
+    "contributors": 2,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": null,
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.1.17",
+      "published_at": "2026-12-25T21:14:21Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.1.17",
+        "name": "EQ-4 v1.1.17",
+        "prerelease": false,
+        "published_at": "2026-12-25T21:14:21Z",
+        "html_url": "https://github.com/onlydee90s/eq-4/releases/tag/v1.1.17",
+        "body": "EQ-4 1.1.17 for Akai MPC (mpc-sdk).\r\n\r\nAsset: EQ-4-1.1.17-mpc-sdk.zip",
+        "truncated": false
+      },
+      {
+        "tag": "v1.1.16",
+        "name": "EQ-4 v1.1.16",
+        "prerelease": false,
+        "published_at": "2026-12-25T20:49:54Z",
+        "html_url": "https://github.com/onlydee90s/eq-4/releases/tag/v1.1.16",
+        "body": "EQ-4 1.1.16 for Akai MPC (mpc-sdk).\r\n\r\nAsset: `EQ-4-1.1.16-mpc-sdk.zip`\r\n\r\nSHA256: `0acdee376b9cea7152033849fc3e17e14c1d142ba4f53c119d05a671cdbcc1d6`",
+        "truncated": false
+      },
+      {
+        "tag": "v1.1.9",
+        "name": "EQ-4 v1.1.9",
+        "prerelease": false,
+        "published_at": "2026-12-24T11:08:41Z",
+        "html_url": "https://github.com/onlydee90s/eq-4/releases/tag/v1.1.9",
+        "body": "EQ-4 1.1.9 for Akai MPC (mpc-sdk).\r\n\r\nAsset: `EQ-4-1.1.9-mpc-sdk.zip`\r\n\r\nSHA256: `b49f39c2f7a0374606ed0973a22561218c8ac1c86134452accaad247a8d39d3c`",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 248,
     "forks": 171,
-    "pushed_at": "2026-12-25T21:07:07Z",
-    "last_commit_at": "2026-12-25T21:07:06Z",
+    "pushed_at": "2026-12-26T04:48:44Z",
+    "last_commit_at": "2026-12-26T04:48:44Z",
     "contributors": 150,
-    "open_issues": 109,
+    "open_issues": 123,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -15944,8 +16084,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-25T21:50:41Z",
-    "last_commit_at": "2026-12-25T21:50:38Z",
+    "pushed_at": "2026-12-26T04:50:15Z",
+    "last_commit_at": "2026-12-26T04:50:11Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -16752,8 +16892,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-25T20:38:54Z",
-    "last_commit_at": "2026-12-25T20:38:53Z",
+    "pushed_at": "2026-12-26T01:20:20Z",
+    "last_commit_at": "2026-12-26T01:20:19Z",
     "contributors": 3,
     "open_issues": 16,
     "license": null,
