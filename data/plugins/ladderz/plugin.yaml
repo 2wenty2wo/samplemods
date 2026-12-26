@@ -1,0 +1,16 @@
+name: Ladderz
+description: >-
+  Patch a modular synth, mix its oscillators and push the mixer into feedback.
+  On MPC Sample, copy the complete GreasyCratez - VST - Ladderz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Ladderz on a Plugin track.
+repo: GreasyCratez/Ladderz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth, modular]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README (0.3.1): “Tested on the MPC Key 61. The figures below were measured on a PC.”
+# v0.3.2 release recommends Melodee for Sample, not stock. Editor verified in Virtual MPC Sample only.
