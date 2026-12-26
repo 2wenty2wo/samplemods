@@ -1,0 +1,16 @@
+name: AcidGenez
+description: >-
+  Breed new acid bass patterns from existing ones, add slides and shape the filter with the knobs.
+  On MPC Sample, copy the complete GreasyCratez - VST - AcidGenez folder from the aarch64 package’s portable folder into Melodee/Plugins and choose AcidGenez on a Plugin track.
+repo: GreasyCratez/AcidGenez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth, bass, sequencer]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “0.3.1 is tested on an MPC Key 61 (MPC OS 3.11). No hardware CPU figure is claimed, and no other MPC model has been tried.”
+# v0.3.1 release recommends Melodee for Sample, not stock. Editor verified in Virtual MPC Sample only.
