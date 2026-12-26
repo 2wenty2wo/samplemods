@@ -3171,6 +3171,36 @@
     },
     "archived": false
   },
+  "GreasyCratez/Handz": {
+    "full_name": "GreasyCratez/Handz",
+    "database_id": 1509675029,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T05:50:05Z",
+    "last_commit_at": "2026-12-24T04:33:40Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Modelled hand percussion: four seats at the table, twenty-five instruments and 24 grooves.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T05:50:08Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Handz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T05:50:08Z",
+        "html_url": "https://github.com/GreasyCratez/Handz/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Handz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nHandz 0.1.0: first public release. First release: congas, tabla, udu, cajon, shakers and more, four modelled strokes each, pads or touch screen, 64 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Handz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/HarmonicFet": {
     "full_name": "GreasyCratez/HarmonicFet",
     "database_id": 1488753461,
@@ -4850,8 +4880,8 @@
     "database_id": 1504992040,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-21T18:55:38Z",
-    "last_commit_at": "2026-12-21T18:50:44Z",
+    "pushed_at": "2026-12-26T18:36:05Z",
+    "last_commit_at": "2026-12-26T18:36:01Z",
     "contributors": 1,
     "open_issues": 1,
     "license": "MIT",
@@ -4859,10 +4889,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-21T18:55:43Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-26T18:36:21Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Nine Livez 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-26T18:36:21Z",
+        "html_url": "https://github.com/GreasyCratez/NineLivez/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Nine-Livez-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFewer wrong and extra notes on sources with strong harmonics, such as acoustic guitar and violin (#1).\n\n- A note has to hold longer before it starts and stops, so notes start about 20 ms later.\n- It reduces false notes, it does not remove them.\n- Checked on the computer only. This version has not been played on an MPC yet; reports are welcome on #1.\n- Sounds, knobs, programs and saved projects are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/NineLivez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "Nine Livez 0.2.0",
@@ -15698,7 +15737,7 @@
     "database_id": 1410436897,
     "stars": 326,
     "forks": 39,
-    "pushed_at": "2026-12-26T16:50:10Z",
+    "pushed_at": "2026-12-26T18:46:06Z",
     "last_commit_at": "2026-12-26T16:50:10Z",
     "contributors": 4,
     "open_issues": 29,
@@ -15708,6 +15747,24 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [
+      {
+        "tag": "eng-f6f58abe732c",
+        "name": "JIANT FM engine picker f6f58abe732c",
+        "prerelease": true,
+        "published_at": "2026-12-26T18:32:07Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-f6f58abe732c",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,INPUT,STRING). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-e209051da6e0",
+        "name": "JIANT FM engine picker e209051da6e0",
+        "prerelease": true,
+        "published_at": "2026-12-26T18:42:40Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-e209051da6e0",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,INPUT,WEST). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
       {
         "tag": "eng-d0d0aa000069",
         "name": "JIANT FM engine picker d0d0aa000069",
@@ -15754,6 +15811,15 @@
         "truncated": false
       },
       {
+        "tag": "eng-60cd807b3c51",
+        "name": "JIANT FM engine picker 60cd807b3c51",
+        "prerelease": true,
+        "published_at": "2026-12-26T18:46:06Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-60cd807b3c51",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (MUTANT,WAVE,WHEEL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-5b831b015bbe",
         "name": "JIANT FM engine picker 5b831b015bbe",
         "prerelease": true,
@@ -15769,33 +15835,6 @@
         "published_at": "2026-12-26T16:37:38Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-0486ee0e19ac",
         "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,LOFI,WAVE). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-sizes-v10966d",
-        "name": "JIANT FM engine picker sizes-v10966d",
-        "prerelease": true,
-        "published_at": "2026-12-25T16:08:01Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes-v10966d",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-sizes-v10966",
-        "name": "JIANT FM engine picker sizes-v10966",
-        "prerelease": true,
-        "published_at": "2026-12-25T19:16:48Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes-v10966",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-48d0c8be8926",
-        "name": "JIANT FM engine picker 48d0c8be8926",
-        "prerelease": true,
-        "published_at": "2026-12-25T20:35:18Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-48d0c8be8926",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -16022,7 +16061,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 54,
+    "open_issues": 55,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -16949,7 +16988,7 @@
     "pushed_at": "2026-12-26T12:45:51Z",
     "last_commit_at": "2026-12-26T12:45:51Z",
     "contributors": 151,
-    "open_issues": 132,
+    "open_issues": 134,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
