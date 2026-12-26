@@ -108,7 +108,7 @@
     "database_id": 1440989235,
     "stars": 27,
     "forks": 2,
-    "pushed_at": "2026-12-25T12:20:32Z",
+    "pushed_at": "2026-12-26T17:30:33Z",
     "last_commit_at": "2026-12-25T12:18:49Z",
     "contributors": 5,
     "open_issues": 3,
@@ -121,6 +121,15 @@
       "published_at": "2026-12-11T20:57:35Z"
     },
     "releases": [
+      {
+        "tag": "r34-rc3",
+        "name": "Am MOD r34 RC3 — Shared Synth & device fixes",
+        "prerelease": true,
+        "published_at": "2026-12-26T17:30:34Z",
+        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r34-rc3",
+        "body": "# Am MOD r34 RC3\r\n\r\n- Один текущий синт из микшера для Sample и новых синтовых MIDI-партий Arrange. MIDI пэдов сохраняет программы; Freeze сохраняет звук. Старые проекты с отдельными сохранёнными инструментами совместимы.\r\n- Живые клавиши и общий синт Arrange проходят через одну цепочку Source Synth FX. Freeze берёт текущие настройки синта, эффекты, громкость, панораму и выход микшера.\r\n- Темп можно применять во время независимого воспроизведения Arrange, вне записи. Новая карта принимается со следующего аудиобуфера с пересчётом окончаний нот. Повторное удержание Tap скрывает редактор/кривую, в том числе после Apply.\r\n- Chop открывает аккорды и для синта. Latch выключен по умолчанию при каждом открытии и у сэмплов, и у синта. Note Repeat включает/выключает арпеджиатор одним нажатием; B-кнопки принадлежат его шторке до следующего нажатия.\r\n- Запись в Loop на пустую подготовленную MIDI-дорожку не требует выбранного блока. Новый маршрут синта подключается без снятия и возврата готовности.\r\n- Cancel сразу убирает окно Freeze. При занятой очереди запуск повторяется; через пять секунд ожидания начала задание отменяется, ошибка отображается после очистки native-очереди. Отменённые и удалённые штатной очередью задания корректно завершают освобождение ресурсов.\r\n- В микшере 16 Levels включает клавиатуру и оставляет инструмент на экране; B2 показывает/скрывает настройки раскладки. У внешних инструментов там нет настроек модулей AM Synth.\r\n- Подписи VST/синтов сохраняют названия пресетов, алгоритмов и единицы плагина. Явные процентные параметры пересчитываются в 0–100 %, в том числе у Braids. Недоступное значение обозначается `...`.\r\n- В компрессоре исключено ошибочное распознавание всех жёлтых пэдов как экрана Sample Record. Ошибка DSP mute groups не подтверждена.\r\n- Сохранены защита памяти Stop/LOW MEMORY и положение нижних K-подписей из RC2. Заставка показывает RC3.\r\n\r\nПроверки: две побайтно одинаковые чистые сборки 179 модулей; host/ARM с санитайзерами; настоящая очередь native execute/Cancel/purge; DSP, маршрутизация, Store и Freeze Save/Load общего синта; полный интерфейс плагинов с пользовательскими rootfs 1.3/1.4. Проверка на физическом MPC ещё предстоит. Это предварительный релиз; RC2 доступен для отката.\r\n\r\nУстановка: установщик 1.7.2 и ZIP для своей прошивки. Для 1.4 нужен собственный проверенный файл приложения Akai 1.3. Прошивка, проекты и коллекция внешних плагинов не распространяются. Программы MPC и автоматизация параметров с кривыми остаются следующими отдельными задачами.\r\n",
+        "truncated": false
+      },
       {
         "tag": "r34-rc2",
         "name": "Am MOD r34 RC2 · memory guard, boot version and Synth navigation",
@@ -200,15 +209,6 @@
         "published_at": "2026-12-01T01:23:11Z",
         "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32b",
         "body": "**Русский:** [полный список изменений](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.ru.md) · **English:** [release notes](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.md) · **Español:** [notas](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.es.md)\n\nFor **Akai MPC Sample firmware 1.3.0.12**. Consolidates Piano Tests 1–5 on r32a. Feature code is identical to Piano Test 5, rebuilt as **r32b**. Arrange remains beta; final r32b hardware validation is pending.\n\n## Changes\n\n- **Sample Record:** Auto/Button start (K3, Auto by default); K1/fader Level, K2 Balance/Pan. Cleared pad targets on entry; assign every enabled source, then Auto waits for Threshold (−60 dB when disabled). Button records immediately, including silence. Recording pads blink red. Press a recording pad to save its group while others continue; a free pad starts that group's next take. Sources on one pad produce one WAV. Stop/close save started takes; an empty wait creates no sample. Fixed stale targets and deferred pad changes across projects.\n- **Input/Synth Mixer:** existing FX Chain left panel and fader, large L/R meters; K1 Balance/Pan, K2 Output, K3 Monitor. Erase + pads 13–16 confirms removal of that FX slot; Pad Bank resets follow the new assignments.\n- **Piano Roll:** Seq Record toggles cursor Write with pad velocity and Grid duration. Shared Step Edit/pattern/Arrange gestures, Note Repeat move on release, Shift+Erase copy/paste, Erase delete, rectangle selection, Tune/Chop and Undo/Redo. Shift+pad selects the nearest note on a row; B2 + pads selects whole rows.\n- **Arrange and transitions:** K1–K3 panel and Grid-aligned drawing; return from Sample to retained Arrange without Stop; corrected synth keyboard/record input ownership and hidden Recorder controls. Ordinary sequence restored after Stop.\n\n## Known issue: editing after leaving a playing Arrange\n\n**Step Edit may remain on service Seq 128. Edits there do not update the song's blocks and may be overwritten when Arrange is rendered again. Do not edit Seq 128.** Stop Arrange and wait for the ordinary sequence to return before editing, or open the intended block from stopped Arrange. Opening a block's Piano Roll during Play remains unavailable.\n\nPlayback/edit separation, a shared coloured transport bar and independent sequence recording over Arrange playback are planned, **not included in r32b**. Other open items: Count In, manual destination pads for Arrange takes, independent Arrange-to-Mixer routing, Piano Roll settings menu, section-name presets and pattern Length/Bars/extension on paste. Saving can pause the same pad group between takes. No separately confirmed Screen Mirror fix.\n\n## Downloads\n\n- **am-mod-r32b.zip** — normal package for the installer; the installer detects direct SD, D.S.B and SampleBoot layouts.\n- **sampleboot-r32b.zip** — manual SampleBoot layout under `autorun/mods/AM-Mod/`. Same library; install one layout, not both. Existing Piano Test modules are separate entries.\n- **MPC-Sample-Mod-Installer.exe** — unchanged installer from r32a.\n- **SHA256SUMS.txt** — checksums for both archives and the installer.\n\n## Validation\n\nAll 16 Test 5 regression reports match the current source hashes, including ARM/QEMU and UBSan checks. Fresh r32b full-library build, stock ARM ELF bootstrap/hook checks and production input routes passed. Both archive layouts contain the same 88 payload files; ZIP integrity, loader signatures, payload hashes and source provenance are verified. Source and reports are included under `SOURCE/`. **Final r32b validation on a physical MPC is still required.**\n",
-        "truncated": false
-      },
-      {
-        "tag": "r32a",
-        "name": "Am MOD r32a",
-        "prerelease": false,
-        "published_at": "2026-11-29T06:16:52Z",
-        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32a",
-        "body": "**Русский:** [RELEASE_NOTES-r32.ru.md](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/RELEASE_NOTES-r32.ru.md) · **Español:** [RELEASE_NOTES-r32.es.md](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/RELEASE_NOTES-r32.es.md)\n\nFor **Akai MPC Sample stock firmware 1.3.0.12**. **r32a replaces r32** (one fix, below) and continues r31a; the installed firmware is never rewritten. **Arrange and recording into Arrange are beta features**: back up your projects before you arrange or record into them.\n\n![Arrange in r32](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r32a/docs/media/r32/arrange-r32.png)\n\n## r32a — fix for the pattern library limit\n\n- **Fixed:** adding a sequence to Arrange could fail with *Pattern library limit* in projects that had been used for a while. Every tap of a sequence pad took a new slot of the 32-pattern library, and deleting the block did not free it. Now all blocks of one sequence share one library entry, and entries that no block uses (and unused empty patterns) are removed automatically when room is needed. Existing projects are repaired the next time you add a block.\n- Clearer messages when Arrange is really full: *Pattern library full (32)*, *Arrange: 32 rows max*, *Arrange: 512 blocks max*.\n- Boot screen and About show r32a.\n\n## In short\n\n- **Several inputs at once.** The Synth and the external inputs (Mic, Rear, USB) are now separate sources with their own level, pan, monitor, effects and output. Sample Record can record them together.\n- **Record audio straight into Arrange.** Takes become audio blocks on the timeline, with a waveform you can see. Arm with Seq Rec, start with Play, punch in and out while the song keeps playing.\n- **Mixer while the song plays.** Open the Mixer from a playing Song or Arrange and go back with B1 without stopping.\n- **A tidier Arrange:** pattern blocks show their notes, the Actions menu is grouped into folders, new button layout, Mute for blocks, a slim title row with the playhead position and the tempo.\n- **Optional FX add-ons** can be loaded from the card (`AmMod/Addons/`). The built-in HS effects are no longer part of Am MOD.\n\n## Inputs and the Mixer\n\n- **Independent sources.** The Synth and the selected external input (Mic, Rear or USB) each have their own page in the Mixer: level, pan or balance, mute, monitor and input meters. Rear can run as one **Stereo** pair or as two separate mono inputs (**Split**).\n- **Source effects and routing.** Every source has its own FX chain and its own output: Master or one of the tracks A–H. Several sources can share a track. The settings are saved with the project.\n- **16 Levels on the Synth page** opens the synth with its keyboard on the pads.\n- **Mixer during playback.** Knob FX opens the Mixer while Song or Arrange plays, and **B1 (now labelled Exit)** returns to the Song / Arrange screen without stopping the music.\n- **Add Effect list:** the K3 filter stays where you left it when you reopen the list or press the slot pad again.\n\n## Sample Record with several sources\n\n- One Start / Stop records all armed sources at once: either a separate WAV per pad, or one mix into a single pad.\n- Each source can be recorded **Dry**, after its own **Source FX**, or after the full **Track FX**.\n- **B2 To Seq** still places the take into the sequence.\n- Settings: click DATA to edit a row, turn to change, click again to save.\n\n## Recording into Arrange (beta)\n\nOpen the recorder in Arrange with **Seq Rec** (armed, ready to record) or **Sample Record** (not armed). The window shows the sources and target tracks.\n\n| Control | Result |\n|---|---|\n| **Seq Rec** | Arm / disarm. The Seq Rec light blinks while armed |\n| **Play** / **Shift+Play** | Start playback and recording from the start / from the cursor |\n| **Stop** or **Seq Rec** during a take | End the take; playback goes on |\n| **Seq Rec** while playing | Punch in: record a new piece from the current position |\n| **Stop**, **Stop** | Stop playback; the second Stop silences everything |\n| **B1** | Back to the Arrange timeline (playback continues) |\n| **B2** | Recorder settings |\n| **B3** | Minimize: keep recording with the normal Arrange view, meters on the recorded rows and a growing clip |\n\n- Takes become **audio blocks** at the position where they were recorded. If a take would overlap a block on its row, it goes to a new row.\n- Audio blocks show their **waveform**. You can trim them (In point and length), cut them with **Chop**, join neighbouring pieces of the same take, and start playback inside a block with Shift+Play.\n- If the sound of a recorded pad was deleted, its block is skipped during playback with a warning (*Missing audio*). Bring the sound back with Undo or by loading the original WAV into that pad.\n- Recording ends at the end of the song.\n\n## Arrange\n\n- **New button layout.** **B2** Follow on / off (the view follows the playhead), **B3** Actions. With Shift: **Shift+B1** Export, **Shift+B2** Range, **Shift+B3** New block. Open a block with **Shift+DATA**, edit its position and length by holding **Note Repeat**.\n- **Grouped Actions.** Pattern, Block, Track and Song are folders: press a folder to open it, press it again to close it. The open folders are remembered.\n- **Mute** mutes the selected blocks, or the block under the cursor. Press it again to unmute. Muted blocks are grey and silent.\n- **Pattern blocks show their notes** as small squares, one row per pad. Audio blocks show their waveform.\n- **A sequence pad adds its block at once**, without a confirmation window.\n- **Empty pattern** fills the free space up to the next block on the row. On an occupied place Arrange says so instead of failing.\n- **Play while playing** restarts from the start, **Shift+Play** from the cursor.\n- **Slim title row** with the playhead (or cursor) position and the tempo; the freed space goes to the rows.\n- **Renaming:** Shift+Erase clears the whole name; when you pick a letter with DATA, the pads switch to the matching keypad (capitals, small letters or digits).\n\n## FX add-ons and the HS effects\n\n- Am MOD can load **optional effect add-ons** from the card: `AmMod/Addons/<name>/addon.so`. They appear in the Add Effect list next to the built-in effects. Without that folder nothing changes. The format is described in `SOURCE/sd-mod-session/src/am_fx_addon.h`.\n- **The built-in HS Saturator, HS Bass Focus and HS Heat are no longer part of Am MOD.** Projects that use them still open; those slots pass the sound through unchanged. Henry Skillz's effects are distributed separately by their author.\n\n## Fixes\n\n- Recording in Arrange could not be stopped, and the end of a take stopped the whole song.\n- Sample Record followed by Stop in Arrange threw you out to the Sample screen.\n- Play and Shift+Play did nothing while the song was playing; the second Stop did not silence the sounds.\n- At the end of the song Arrange now stops the same way as the Stop button: your Song steps are restored only after the transport has stopped.\n- Arrange Record left open behind the Mixer kept the buttons B1–B3, DATA, Seq Rec, the knobs and the fader, so the Sample screen stopped responding.\n- Pressing the free FX slot pad reset the Add Effect filter; HS Saturator showed twice when the HS add-on was installed.\n- 16 Levels did nothing on the Synth page of the Mixer.\n- An empty pattern at the cursor failed with *Invalid pattern operation* when it ran into the next block.\n- Shift+B3 on a minimized recorder opened the recorder instead of Actions.\n- From Input Test 5d–5f: a crash after a recording was saved into Arrange (stock Undo read missing type information), the Power dialog did not take the buttons while a mod window was open, and recording did not start after the sound of a recorded pad had been deleted.\n\n## Status\n\nTested in the QEMU MPC Sample lab (ARM, stock 1.3.0.12 application): recording, punch-in, restart, double Stop, the Mixer during playback, the new Arrange buttons, Mute, grouped Actions, renaming and the FX add-on loader. The recording features were also used on a physical MPC in the Input Test builds up to 5f. **The final r32 package has not been checked on a physical MPC yet.** The waveform of real recordings (the lab microphone is silent) and the pad colours of the text input need a device check.\n\n## Limits\n\n- Recording ends at the end of the song; songs longer than 128 bars are not supported yet.\n- Trimmed or partly played audio blocks are prepared on free pads (they appear as `Arrange-…` samples) and take project memory; they are not cleaned up automatically yet.\n- A block cannot be opened while the song plays.\n- Seq 128 is Arrange's service slot.\n- Stock firmware and older Am MOD versions may drop Arrange data when they re-save a project.\n\n[Arrange guide](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/ARRANGE_GUIDE.md) · [Known limitations](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/KNOWN_ISSUES.md) · [Installation](https://github.com/AlekseyMalykh/am-mod/blob/r32a/docs/INSTALL.md) · [Changelog](https://github.com/AlekseyMalykh/am-mod/blob/r32a/CHANGELOG.md)\n\n## Known issue under investigation\n\nIn the emulator, one long Arrange session (40 blocks, a song longer than 128 bars, a refused recording) crashed while the power button saved the project copy; the mod recovered by itself, but that copy was not written. A short session powered off normally. Save your project with the stock Save before switching off until this is resolved.\n\n## Downloads\n\n- `am-mod-r32a.zip` — the mod package (SHA-256 in `SHA256SUMS.txt`). Install it over r32 or any earlier Am MOD with the installer; your projects are not touched.\n- `MPC-Sample-Mod-Installer.exe` — installer 1.6.0 for Windows. On macOS/Linux use the Python installer from the repository.\n",
         "truncated": false
       }
     ],
@@ -3624,6 +3624,45 @@
         }
       }
     },
+    "archived": false
+  },
+  "GreasyCratez/Juicez": {
+    "full_name": "GreasyCratez/Juicez",
+    "database_id": 1496590836,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-21T18:56:14Z",
+    "last_commit_at": "2026-12-21T18:54:40Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A six-voice polysynth with two DCOs per voice, a resonant filter, stereo chorus, arpeggiator, chord sequencer and 150 programs.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.6.1",
+      "published_at": "2026-12-21T18:56:21Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.6.1",
+        "name": "Juicez 0.6.1",
+        "prerelease": false,
+        "published_at": "2026-12-21T18:56:21Z",
+        "html_url": "https://github.com/GreasyCratez/Juicez/releases/tag/v0.6.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Juicez-0.6.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Juicez-0.6.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nSounds mode tile and Track Edit icon added. Sound, parameters and Q-Links unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Juicez/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.6.0",
+        "name": "Juicez 0.6.0",
+        "prerelease": false,
+        "published_at": "2026-12-17T14:29:44Z",
+        "html_url": "https://github.com/GreasyCratez/Juicez/releases/tag/v0.6.0",
+        "body": "First public release: a six-voice polysynth with two DCOs per voice (sync, metal cross mod), a 24 dB resonant filter with high-pass, two envelopes, delayed LFO, stereo chorus, unison and solo, arpeggiator, a 128-step chord sequencer that saves with the project, a SysEx patch librarian and 150 original programs. Instrument: does not run on the MPC Sample. Tested on MPC Key 61 (MPC OS 3.11.0.12).\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "GreasyCratez/Junkz": {
@@ -9656,12 +9695,12 @@
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
-    "stars": 36,
+    "stars": 37,
     "forks": 7,
     "pushed_at": "2026-12-25T17:30:31Z",
     "last_commit_at": "2026-12-25T17:30:02Z",
     "contributors": 3,
-    "open_issues": 35,
+    "open_issues": 36,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -9922,8 +9961,8 @@
     "database_id": 1508327805,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-26T14:40:43Z",
-    "last_commit_at": "2026-12-26T14:39:44Z",
+    "pushed_at": "2026-12-26T16:20:34Z",
+    "last_commit_at": "2026-12-26T16:20:32Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -15515,7 +15554,7 @@
     "archived": false
   },
   "johnphotoholic/Harmonic-Link": {
-    "full_name": "johnphotoholic/Harmonic-Link",
+    "full_name": "johnphotoholic/Harmonic-Link-for-MPC-Sample",
     "database_id": 1508772159,
     "stars": 0,
     "forks": 0,
@@ -15537,7 +15576,7 @@
         "name": "Harmonic Link 0.5 for MPC Sample running Melodee",
         "prerelease": false,
         "published_at": "2026-12-25T14:43:43Z",
-        "html_url": "https://github.com/johnphotoholic/Harmonic-Link/releases/tag/V0.5",
+        "html_url": "https://github.com/johnphotoholic/Harmonic-Link-for-MPC-Sample/releases/tag/V0.5",
         "body": "# Harmonic Link 0.5\r\n\r\nOne track plays the chords, and your other tracks follow them. Harmonic Link is a MIDI FX for the Akai MPC Sample running Melodee.\r\n\r\n## What's new since 0.4.1\r\n\r\n- **New look:** the design now matches Progressor. You see the chord in large type with its notes, the key, a keyboard and the last four chords.\r\n- **Six new harmony modes:** Scale, Smart, Steps, Degrees, Full Chord and Duet. There are now 12.\r\n- **Three Follower pages:** Follower, Harmony and Setup. Change the page with **-** and **+**.\r\n- **Automatic key detection:** the key is found from your chords.\r\n- **Held notes can move:** long pads and bass notes can change with the chord. This is off by default.\r\n- **Range:** keep a part in the bass, low, middle or high keys, or above, inside or below the Master's chord.\r\n- **Follow:** line your part up with the chord's root, bass note, top note or the key.\r\n- **Chord notes:** use only what the Master plays, or a triad, 7th or 9th built from it.\r\n- **Quick compare:** push the encoder on the first Follower page to switch between your own notes and the harmony.\r\n- **Two-Master warning:** the Master tells you if another track is also a Master.\r\n- **Better timing in LATEST:** a note that got the old chord is corrected one audio block later.\r\n\r\n## How it works\r\n\r\n1. Add Harmonic Link to your chord track and turn **K1** to **MASTER**. The first track is the best place for it, and there is nothing else to set.\r\n2. Add it to each track that should follow and leave **K1** on **FOLLOWER**.\r\n3. Choose the harmony mode with **K2** or the encoder, and the octave with **K3**.\r\n4. Play. The Master needs at least two different notes to set a chord.\r\n\r\nUse one Master at a time.\r\n\r\n## Harmony modes\r\n\r\n| Mode | Good for | What it does |\r\n|---|---|---|\r\n| Root | Bass riffs | Moves your part to the chord's root |\r\n| Chord | Any part | Moves each note to the nearest chord note |\r\n| Smooth | Lines | Uses chord notes that keep your line moving |\r\n| Root+ | Riffs | Moves to the root, then fixes clashes |\r\n| Melody | Leads | Keeps your notes and moves only clashes |\r\n| Bass | Simple bass | Every key plays the chord's lowest note |\r\n| **Scale** (new) | Solos | Moves each note to the nearest note of the chord's scale |\r\n| **Smart** (new) | Melodies | Chord notes on the beat, scale notes in between |\r\n| **Steps** (new) | Arps | White keys climb the chord |\r\n| **Degrees** (new) | Patterns | White keys play the chord's scale from 1 to 7 |\r\n| **Full Chord** (new) | Pads, stabs | Every key plays the whole chord, with 7 voicings and strum |\r\n| **Duet** (new) | Leads | Adds a second voice to your melody |\r\n\r\n## Install\r\n\r\n1. Back up your projects and your old `Harmonic_Link.clap`.\r\n2. Close Melodee.\r\n3. Copy the new `Harmonic_Link.clap` to `Melodee/Plugins/` on the microSD card, replacing the old file. Don't keep both versions there.\r\n4. Start Melodee.\r\n\r\nProjects saved with 0.2 to 0.4.1 open with their settings, and the six older modes play the same notes. If you open a 0.5 project in 0.4.1, the new settings are ignored and the new modes become Bass.\r\n\r\n## Good to know\r\n\r\n- **SYNC** means chord changes line up exactly. If you see **LATEST**, move the Master to the first track.\r\n- The key is an estimate and needs a few chords to settle. You can also choose a fixed scale type in Setup.\r\n- The plug-in can't see chords ahead of time, so a strummed Master chord settles on its last note.\r\n- 0.5 passes its automated tests but has not yet been confirmed on a real MPC Sample.\r\n\r\n## Credits\r\n\r\nBy yourmind music. Built on the Sample Plugin SDK by Kerem Kilic (Ellic Studio), MIT license. Font: Space Grotesk, SIL Open Font License.\r\n\r\n<img width=\"1312\" height=\"904\" alt=\"screens\" src=\"https://github.com/user-attachments/assets/913d0e61-b8e0-4e1e-a205-a67fe2035e92\" />\r\n",
         "truncated": false
       },
@@ -15546,7 +15585,7 @@
         "name": "Harmonic-Link 0.4.1",
         "prerelease": false,
         "published_at": "2026-12-24T17:28:42Z",
-        "html_url": "https://github.com/johnphotoholic/Harmonic-Link/releases/tag/V4.0.1",
+        "html_url": "https://github.com/johnphotoholic/Harmonic-Link-for-MPC-Sample/releases/tag/V4.0.1",
         "body": "# Harmonic Link 0.4 (reworked)\r\n\r\nHarmonic Link is a MIDI effect for the Akai MPC Sample running Melodee. One track plays the chords, and your other tracks follow them.\r\n\r\n## How it works\r\n\r\n1. Add Harmonic Link to your chord track and set **K1** to **Master**. The first track is the best place for it.\r\n2. Add it to one or more melodic tracks and set **K1** to **Follow**.\r\n3. On each Follower, choose the harmony mode with **K2** and the octave (-2 to +2) with **K3**.\r\n4. Play. Each new Follower note is moved to fit the Master's current chord. Notes that are already sounding are not changed.\r\n\r\nUse one Master at a time. In Root and Root+, hold **SHIFT** and turn **K2** to set the reference note your pattern is written around.\r\n\r\n## Harmony modes\r\n\r\n| Mode | Good for | What it does |\r\n|---|---|---|\r\n| Root | Bass patterns | Moves the whole pattern to the chord's root |\r\n| Chord (default) | Any part | Moves each note to the nearest chord note |\r\n| Smooth | Single melodic lines | Uses chord notes and follows the movement of your line |\r\n| **Root+** (new) | Riffs | Works like Root, then corrects notes that clash with the chord |\r\n| **Melody** (new) | Leads | Keeps your notes, and moves only those a semitone from a chord note |\r\n| **Bass** (new) | Simple bass lines | Always plays the lowest note of the Master's chord |\r\n\r\n## What's changed\r\n\r\n- **New:** three harmony modes, Root+, Melody and Bass.\r\n- **Changed:** a single Master note no longer replaces the chord. Followers hold the last chord until the Master plays at least two different notes.\r\n- **Fixed:** Follower chords no longer lose a note when two notes land on the same pitch.\r\n- **Fixed:** Smooth no longer gets stuck on one note.\r\n- **Fixed:** a Follower note could play without harmony if it arrived while the Master was updating.\r\n- **Faster:** lighter note processing and quicker screen drawing.\r\n\r\n## Install\r\n\r\n1. Back up your current `Harmonic_Link.clap`. The new file has the same name and version number.\r\n2. Close Melodee.\r\n3. Copy the new `Harmonic_Link.clap` to `Melodee/Plugins/` on the microSD card, replacing the old file.\r\n4. Restart Melodee.\r\n\r\nProjects saved with the first 0.4 keep their settings.\r\n\r\n## Good to know\r\n\r\n- **SYNC** on a Follower means chord changes line up exactly. **LATEST** means it uses the newest chord it can see. If you see LATEST during playback, put the Master on the first track.\r\n- This is experimental. The first 0.4 works on a real MPC Sample. This rework passes its automated tests but has not yet been confirmed on the device.\r\n\r\n## Credits\r\n\r\nBy yourmind music. Built on the Sample Plugin SDK by Kerem Kilic (Ellic Studio), MIT license.",
         "truncated": false
       },
@@ -15555,7 +15594,7 @@
         "name": "Harmonic-Link 0.4",
         "prerelease": false,
         "published_at": "2026-12-23T14:33:13Z",
-        "html_url": "https://github.com/johnphotoholic/Harmonic-Link/releases/tag/V0.4",
+        "html_url": "https://github.com/johnphotoholic/Harmonic-Link-for-MPC-Sample/releases/tag/V0.4",
         "body": "# Harmonic Link 0.4\r\n\r\n**Make your tracks follow the harmony of your music automatically.**\r\n\r\nHarmonic Link is an open source MIDI FX plugin for Melodee on the Akai MPC Sample, developed by yourmind music.\r\n\r\nIt allows multiple tracks to follow the chord progression of a master track in real time. Create bass lines, melodies and arpeggios that automatically adapt to your chords without modifying the original MIDI sequences.\r\n\r\n## Features\r\n\r\n* Real time harmonisation across multiple tracks\r\n* Automatic chord and root detection\r\n* Support for extended and altered chords\r\n* Support for first, second and third inversions\r\n* Open, Spread, Drop 2 and Drop 1+2 voicing support\r\n* Three harmony modes: Root, Chord and Smooth\r\n* Recognised chord names on the display\r\n* No intentional additional MIDI latency\r\n* A little animated pixel conductor\r\n\r\n## Installation\r\n\r\n1. Download the attached Harmonic Link 0.4 ZIP file.\r\n2. Extract the archive.\r\n3. Install the included CLAP plugin using the standard Melodee plugin installation procedure.\r\n\r\n## Quick Start\r\n\r\n1. Add Harmonic Link to your main chord track and configure it as the Master.\r\n2. Create or record your chord progression.\r\n3. Add Harmonic Link to your bass, melody or arpeggio tracks and configure them as Followers.\r\n4. Select your preferred harmony mode:\r\n   * **Root:** Follow the root of the current chord.\r\n   * **Chord:** Adapt notes to the current chord.\r\n   * **Smooth:** Create smoother harmonic transitions.\r\n5. Start playback and experiment with different chord progressions. Your follower tracks will automatically adapt to the changing harmony.\r\n\r\n## Compatibility\r\n\r\nDeveloped and successfully tested on the Akai MPC Sample running Melodee. The original Akai firmware is not supported.\r\n\r\n## Feedback and Contributions\r\n\r\nThis is the first public release. Feedback, bug reports, feature requests and contributions are very welcome.\r\n\r\nThe complete source code is included. Feel free to explore, modify and develop the project further.\r\n\r\n**Enjoy making music!**\r\n\r\nyourmind music",
         "truncated": false
       }
@@ -15563,7 +15602,7 @@
     "archived": false
   },
   "johnphotoholic/Progressor": {
-    "full_name": "johnphotoholic/Progressor",
+    "full_name": "johnphotoholic/Progressor-for-MPC-Sample",
     "database_id": 1510365911,
     "stars": 0,
     "forks": 0,
@@ -15585,7 +15624,7 @@
         "name": "Progressor 0.6.1 for MPC Sample running Melodee",
         "prerelease": false,
         "published_at": "2026-12-25T13:46:39Z",
-        "html_url": "https://github.com/johnphotoholic/Progressor/releases/tag/V0.6",
+        "html_url": "https://github.com/johnphotoholic/Progressor-for-MPC-Sample/releases/tag/V0.6",
         "body": "# Progressor 0.6.1 beta for the MPC Sample\r\n\r\nA big update since 0.4: **2,965 chord progressions in 46 categories** (0.4 had 523 in 28), and much more control over the chords in your song.\r\n\r\n## New\r\n\r\n- **2,442 more presets.** New categories include Synth Pop, Neo Soul, Drill, UK Garage, Drum & Bass, Synthwave, Afrobeats, K-Pop and nine moods.\r\n- **Real song progressions.** 1,620 presets are based on songs from the American charts of 1958 to 1991, simplified into loops. The screen shows the artist and the year.\r\n- **Add a single chord to your song.** On PRESETS, hold the pad of a chord and push the encoder. Push without a pad still adds the whole progression.\r\n- **Change the octave while you browse.** You no longer have to go to the SETUP page.\r\n- **Change voicing and octave in your song,** for one chord or for all of them. Voicing AS ADDED and octave 0 bring the original chord back.\r\n- **Faster way to a clip.** Every MIDI save also updates one file, `Progressor_000_LATEST.mid`, so you always find your last progression in the same place.\r\n\r\n## New controls: hold SHIFT\r\n\r\n| Page | SHIFT + K1 | SHIFT + K2 | SHIFT + K3 |\r\n| --- | --- | --- | --- |\r\n| **PRESETS** | Push adds all chords or one chord | Extra root | Octave |\r\n| **SONG** | Change this chord or all chords | Voicing | Octave |\r\n\r\nWhile Melodee is playing, holding a pad doesn't add a single chord. Set **SHIFT + K1** to **ONE CHORD** instead. Push then adds the last pad you played.\r\n\r\n## From Progressor to a clip\r\n\r\n1. Go to **SAVE**, choose **MIDI FILE** and push.\r\n2. Select any kit or keygroup track and press **SAMPLE SELECT**. This track isn't changed.\r\n3. In `Melodee/MIDI`, choose **PROGRESSOR_000_LATEST**.\r\n4. Hold **PAD BANK** and press the pad of the track you want.\r\n5. Push. The chords replace the notes in that track's current clip. **SHIFT + −** undoes it.\r\n\r\nIf Progressor is on that track, set **SETUP > PAD INPUT** to **OFF**, so it doesn't take the clip's notes for pad presses.\r\n\r\n## Changed\r\n\r\n- **SHIFT + turn on PRESETS** now jumps ten presets. In 0.4 it changed the genre, which you still do with **K1**.\r\n- **The six DATA styles on the CHORDS page** now learn from Progressor's own library. They no longer use the Microsoft Research tables, because I found no licence that allows sharing them.\r\n\r\n## Fixed\r\n\r\n- Extended chords over another bass now show their full name. C9/E was shown as C/E.\r\n\r\n## Update from 0.4\r\n\r\n1. Back up your projects.\r\n2. Replace `Progressor.clap` in `Melodee/Plugins/Progressor/` on the microSD card.\r\n\r\n- Projects from 0.1 to 0.4 open in this version.\r\n- Your 0.4 presets keep playing the same notes. The exception is a clip that plays a DATA style on the CHORDS page from pad 15 up, because those chords are now in a different order.\r\n- **Projects saved with this version don't open in 0.4**, so keep your backup.\r\n\r\nNew to Progressor? The README explains the installation and all controls.\r\n\r\n## Good to know\r\n\r\nThis is a beta version. The file name still says alpha, but it is the same version. I have tested it on my MPC Sample and it works perfectly for me. The README still says it has not been tried on a real MPC, which is out of date. Please tell me in the issues if something doesn't work for you.\r\n\r\n**Sources:** McGill Billboard annotations (CC0) by J. A. Burgoyne, J. Wild and I. Fujinaga, ISMIR 2011, and free-midi-chords (MIT) by Ludovic Drolez.\r\n<img width=\"1296\" height=\"888\" alt=\"Progressor_0 6_screens\" src=\"https://github.com/user-attachments/assets/9790b70d-c69b-4a93-82ee-b3550fa47fc8\" />\r\n",
         "truncated": false
       },
@@ -15594,7 +15633,7 @@
         "name": "Progressor V 0.4",
         "prerelease": false,
         "published_at": "2026-12-24T16:31:37Z",
-        "html_url": "https://github.com/johnphotoholic/Progressor/releases/tag/V0.4",
+        "html_url": "https://github.com/johnphotoholic/Progressor-for-MPC-Sample/releases/tag/V0.4",
         "body": "# Progressor 0.4 alpha\r\n\r\nProgressor puts chord progressions on the pads of your Akai MPC Sample. It is a MIDI FX plugin for Melodee, by yourmind music. Pick one of 523 presets in 28 genres, play its chords on the pads, loop it in time with your project, and combine presets into your own song. You can then save the result as MIDI, as an MPC progression or as your own preset.\r\n\r\n## Install\r\n\r\n1. Back up your projects.\r\n2. Copy `Progressor.clap` to `Melodee/Plugins/Progressor/` on the microSD card. Replace the old file if you have one.\r\n3. On Stage of an instrument track, press **B2** until **MIDI FX** shows. Push on the **+**, then choose **Plug-ins** and **Progressor**.\r\n4. Hold **SAMPLE** and turn **K3** to set the pad layout to **Drums**. Turn off Melodee's own chord, arp and note repeat.\r\n5. Push the encoder on Progressor to open its full page.\r\n\r\n## Quick start\r\n\r\n1. Turn the encoder to browse the presets. **K1** changes the genre, **K2** the key and **K3** the voicing.\r\n2. Play the chords on the pads, starting at pad A01.\r\n3. Press **MUTE** to start or stop the loop. Keep browsing while it plays to hear other presets.\r\n4. Push the encoder to add the whole progression to your song.\r\n\r\n## The pages\r\n\r\nPress **−** / **+** to change the page.\r\n\r\n| Page | What it does | Controls |\r\n| --- | --- | --- |\r\n| **PRESETS** | Browse and play the presets | Encoder: preset. SHIFT + turn: genre. Push: add to song. K1 genre, K2 key, K3 voicing. ERASE: undo the last song change |\r\n| **SONG** | Edit your progression, up to 64 chords | Encoder: choose a chord. Push: hear it. SHIFT + turn: move it. K1 length, K2 added root, K3 length of new chords. ERASE: remove it |\r\n| **CHORDS** | Find and add single chords | Encoder: next chord. Push: add it after the chord chosen in SONG. K1 style, K2 key, K3 scale. ERASE: undo |\r\n| **SAVE** | Save or clear your song | Encoder: choose. Push: do it |\r\n| **SETUP** | Octave, extra root, pad input, base note, tempo, pads play, auto play | Encoder: choose. K1 to K3: change the settings that are lit |\r\n\r\n**MUTE** loops the preset on the PRESETS page and your song on the other pages. While Melodee plays, the loop follows its bars.\r\n\r\n**Voicings:** PIANO (bass note under close chords), CLOSE (the same without the bass), ROOT (plain root position) and OPEN (spread).\r\n\r\n**Tip:** the pads play the chords of the page you are on. If a clip plays Progressor, set **SETUP > PADS PLAY** to a fixed source so that changing pages does not change the clip's chords.\r\n\r\n## Saving\r\n\r\nSAVE uses your song, or the chosen preset if the song is empty. Existing files are never overwritten.\r\n\r\n| Option | Saved in | Use it for |\r\n| --- | --- | --- |\r\n| **MIDI FILE** | `Melodee/MIDI` | Loading into a clip, with chord lengths |\r\n| **MPC PROGRESSION** | `Melodee/Progressions` | Playing the chords on Melodee's Prog pads |\r\n| **MY PRESET** | `Melodee/Progressor/Presets/MY PRESETS` | Finding it again in the MY PRESETS genre |\r\n\r\nWhen you load the MIDI file on a track with Progressor, set **SETUP > PAD INPUT** to **OFF** or bypass Progressor. Otherwise it treats the notes as pad presses.\r\n\r\n## Use your progression on the Prog pads\r\n\r\n**Prog** is a Melodee pad layout where each pad plays one full chord. It lets you use your progression with any instrument, on other tracks and in other projects, without Progressor.\r\n\r\n1. On the **SAVE** page, choose **MPC PROGRESSION** and push the encoder.\r\n2. Go to an instrument track without Progressor, or bypass Progressor there.\r\n3. Hold **SAMPLE** and turn **K3** to **Prog**.\r\n4. Still holding **SAMPLE**, turn the encoder to your file, for example \"Progressor 001\".\r\n5. Play the pads. While holding **SAMPLE**, **K1** changes the key and **K2** the voicing.\r\n\r\nThe file holds the first 48 chords, 16 on each of pad banks A to C. It stores no chord lengths or timing, so you play the rhythm yourself. Use **MIDI FILE** to keep the timing.\r\n\r\n## Add your own presets\r\n\r\nPut a text file in `Melodee/Progressor/Presets`, with one preset per line:\r\n\r\n```\r\n[JAZZ]\r\nMy Turnaround | C | Dm9 G13:8 Db9:8 Cmaj9\r\n```\r\n\r\nEach line has a name, a key and the chords. A chord lasts one bar unless you add a length in sixteenths, such as `:8` for half a bar. New files are read when the plugin loads.\r\n\r\n## New since 0.3\r\n\r\n- New preset page as the first page, with 523 presets (0.3 had 4)\r\n- Songs of up to 64 chords (was 32), with move, insert and undo\r\n- The loop now follows Melodee's bars\r\n- Clearer text and chord names\r\n- Fixed preset saving, clips changing chords when you switched pages, and a crash after unloading the plugin\r\n\r\n## Good to know\r\n\r\n- This is an alpha version, so please back up your projects and report any problems.\r\n- Projects from 0.1 to 0.3 load in 0.4, but 0.3 cannot open projects saved with 0.4.\r\n- Song titles in the presets show where a progression is commonly heard. The chords are simplified and are not exact transcriptions.",
         "truncated": false
       }
@@ -15657,10 +15696,10 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 325,
+    "stars": 326,
     "forks": 39,
-    "pushed_at": "2026-12-26T15:16:47Z",
-    "last_commit_at": "2026-12-26T12:06:10Z",
+    "pushed_at": "2026-12-26T16:50:10Z",
+    "last_commit_at": "2026-12-26T16:50:10Z",
     "contributors": 4,
     "open_issues": 29,
     "license": "GPL-3.0",
@@ -15669,6 +15708,15 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [
+      {
+        "tag": "eng-d0d0aa000069",
+        "name": "JIANT FM engine picker d0d0aa000069",
+        "prerelease": true,
+        "published_at": "2026-12-26T16:43:10Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d0d0aa000069",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,FORMANT,ANIMAL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
       {
         "tag": "eng-d0d0aa000010",
         "name": "JIANT FM engine picker d0d0aa000010",
@@ -15715,6 +15763,15 @@
         "truncated": false
       },
       {
+        "tag": "eng-0486ee0e19ac",
+        "name": "JIANT FM engine picker 0486ee0e19ac",
+        "prerelease": true,
+        "published_at": "2026-12-26T16:37:38Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-0486ee0e19ac",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,LOFI,WAVE). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-sizes-v10966d",
         "name": "JIANT FM engine picker sizes-v10966d",
         "prerelease": true,
@@ -15739,15 +15796,6 @@
         "published_at": "2026-12-25T20:35:18Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-48d0c8be8926",
         "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "ports-live-V10.9.07-live1",
-        "name": "JIANT FM V10.9.07-live1 for the MPC and Force (preview)",
-        "prerelease": true,
-        "published_at": "2026-12-11T22:36:58Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-live-V10.9.07-live1",
-        "body": "JIANT FM V10.9.07 as the whole instrument of a standalone Akai MPC (Live, Live II, One, One+, X, X SE, Key 37,\nKey 61, Force; Gen2 Live III, One G2, Key 37 G2, XL): JIANT's screen at 2x on the touch screen with the FM-1's buttons,\nencoders and keys around it, the MPC's pads, Q-Links, wheel and buttons as its panel. Free, GPL-3.0-only. Not a\nplugin: it runs in place of the MPC app while you use it, and EXIT gives the MPC app back.\n\n**Preview, not yet tried on an MPC: testers welcome** (please send `JIANT-FM/jiant-fm.log` with a report).\n\nNeeds MPC OS 3.10.1 or later with **Developer mode** on (Preferences > Enhancements > Developer Panel). Unzip\n`JIANT-FM-MPC-<version>.zip` at the top of a USB drive or SD card, **save your project**, insert the drive, answer\n**YES** to AUTORUN SCRIPT. Back: EXIT on the screen, or SHIFT + MAIN held 2 s. Nothing on the MPC is changed;\nturning it off and on always brings it up stock. Uninstall: delete `autorun.sh` and `JIANT-FM/` from the drive.\n\nDetails, the controls per model and what is not yet verified:\n[ports/mpc-live/README.md](https://github.com/juanjiant-bit/JIANT/blob/main/ports/mpc-live/README.md).\n`jiant-fm.json` is the entry for the Open MPC catalog's Alt OS tab (to be submitted once a device report exists).\n",
         "truncated": false
       },
       {
@@ -15974,7 +16022,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 53,
+    "open_issues": 54,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -16901,7 +16949,7 @@
     "pushed_at": "2026-12-26T12:45:51Z",
     "last_commit_at": "2026-12-26T12:45:51Z",
     "contributors": 151,
-    "open_issues": 133,
+    "open_issues": 132,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
