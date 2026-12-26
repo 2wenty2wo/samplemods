@@ -1,0 +1,20 @@
+name: Tubez
+description: >-
+  Passive tube equalizer with broad low and high boosts and cuts, a mid-range unit and tube drive.
+  Runs as a Knob FX on the MPC Sample, with Low Boost, Low Cut and High Boost on the knobs and Low
+  Freq, High Freq and Drive on Shift.
+repo: GreasyCratez/Tubez
+author: GreasyCratez
+status: experimental # Maker's tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - eq
+  - tube
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

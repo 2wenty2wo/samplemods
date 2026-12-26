@@ -1,0 +1,19 @@
+name: Geminiz
+description: >-
+  Double optical phaser with two six-stage phasers and two sweep generators, in parallel, series or
+  true stereo. Runs as a Knob FX on the MPC Sample, with Rate 1, Depth A and Feedback A on the knobs
+  and Rate 2, B Input and Feedback B on Shift.
+repo: GreasyCratez/Geminiz
+author: GreasyCratez
+status: experimental # Maker's tested.json lists only "device": "MPC Key 61".
+tags:
+  - vst
+  - effect
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
