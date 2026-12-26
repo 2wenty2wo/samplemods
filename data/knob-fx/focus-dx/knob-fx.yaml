@@ -1,0 +1,16 @@
+name: Focus DX
+description: >-
+  Tame boomy bass and harsh peaks with spectral dynamics that respond to the music. Runs as
+  a Knob FX on the MPC Sample, with Threshold, Speed and Tilt on the knobs and Output, Mix
+  and Auto Gain on SHIFT.
+repo: freqheads/focus-dx-mpc
+readme_path: docs/INSTALL.md
+author: FreqHeads
+tags: [knob-fx, effect, dynamics, mixing]
+runs_on: [device]
+install: sd-card
+# docs/INSTALL.md: “Knob FX mappings for MPC Sample firmware **1.4.0 or later**.”
+firmware: 1.4.0+
+# docs/INSTALL.md: “MPC Sample hardware has not been verified.”
+status: experimental
+audience: [musician]
