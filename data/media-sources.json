@@ -5359,5 +5359,19 @@
       "repo": "GreasyCratez/Grandz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Grandz 0.1.0 in Melodee 0.17.1."
     }
+  ],
+  "flexbeat-plus": [
+    {
+      "file": "screenshots/01-patterns.webp",
+      "repo": "MeowMangler/FlexBeat-expansion",
+      "source": "https://raw.githubusercontent.com/MeowMangler/FlexBeat-expansion/7ce6179bfeb3d29a09aea8884e530bbc4a92c19d/FlexBeatPlus-0.1.4-Windows-Test.zip",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with FlexBeat+ FlexBeatPlus-0.1.4-Windows-Test.zip."
+    },
+    {
+      "file": "screenshots/02-browser.webp",
+      "repo": "MeowMangler/FlexBeat-expansion",
+      "source": "https://raw.githubusercontent.com/MeowMangler/FlexBeat-expansion/7ce6179bfeb3d29a09aea8884e530bbc4a92c19d/FlexBeatPlus-0.1.4-Windows-Test.zip",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with FlexBeat+ FlexBeatPlus-0.1.4-Windows-Test.zip."
+    }
   ]
 }
