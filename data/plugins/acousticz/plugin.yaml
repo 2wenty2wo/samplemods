@@ -1,0 +1,16 @@
+name: Acousticz
+description: >-
+  Trigger acoustic guitar chords from the pads, program strums or pick individual strings. Change the guitar body and tuning, then add slides or palm muting.
+  On MPC Sample, copy the complete GreasyCratez - VST - Acousticz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Acousticz on a Plugin track.
+repo: GreasyCratez/Acousticz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, guitar]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61 with MPC OS 3.11. Not tried on a 64-bit (Gen2) MPC.” Stock: “It does not run on the MPC Sample.”
+# v0.2.1 release on Melodee for MPC Sample: “it runs all our plugins, GUIs included.” No Sample hardware test inferred.
