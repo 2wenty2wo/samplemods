@@ -3275,6 +3275,36 @@
     },
     "archived": false
   },
+  "GreasyCratez/Harpz": {
+    "full_name": "GreasyCratez/Harpz",
+    "database_id": 1509788287,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T07:44:50Z",
+    "last_commit_at": "2026-12-24T04:22:35Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A concert harp built from physics, with 22 strings to touch, seven pedals, glissandos and a wind that plays the strings.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-24T07:45:03Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Harpz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-24T07:45:03Z",
+        "html_url": "https://github.com/GreasyCratez/Harpz/releases/tag/v0.1.1",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Harpz-0.1.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nHarpz 0.1.1: first public release. First public release: modelled concert harp with 50 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Harpz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Hauntz": {
     "full_name": "GreasyCratez/Hauntz",
     "database_id": 1497157819,
@@ -12053,8 +12083,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-25T04:41:13Z",
-    "last_commit_at": "2026-12-25T04:41:10Z",
+    "pushed_at": "2026-12-26T19:23:59Z",
+    "last_commit_at": "2026-12-26T19:23:57Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -15737,8 +15767,8 @@
     "database_id": 1410436897,
     "stars": 326,
     "forks": 39,
-    "pushed_at": "2026-12-26T18:46:06Z",
-    "last_commit_at": "2026-12-26T16:50:10Z",
+    "pushed_at": "2026-12-26T19:05:09Z",
+    "last_commit_at": "2026-12-26T19:05:09Z",
     "contributors": 4,
     "open_issues": 29,
     "license": "GPL-3.0",
@@ -15829,12 +15859,12 @@
         "truncated": false
       },
       {
-        "tag": "eng-0486ee0e19ac",
-        "name": "JIANT FM engine picker 0486ee0e19ac",
+        "tag": "eng-50e4a8fac108",
+        "name": "JIANT FM engine picker 50e4a8fac108",
         "prerelease": true,
-        "published_at": "2026-12-26T16:37:38Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-0486ee0e19ac",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,LOFI,WAVE). GPL-3.0; source: this commit.",
+        "published_at": "2026-12-26T18:52:51Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-50e4a8fac108",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,INPUT,WEST). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -16061,7 +16091,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 55,
+    "open_issues": 56,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -16984,7 +17014,7 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 248,
-    "forks": 173,
+    "forks": 174,
     "pushed_at": "2026-12-26T12:45:51Z",
     "last_commit_at": "2026-12-26T12:45:51Z",
     "contributors": 151,
@@ -17841,8 +17871,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-26T14:58:38Z",
-    "last_commit_at": "2026-12-26T14:58:36Z",
+    "pushed_at": "2026-12-26T19:28:27Z",
+    "last_commit_at": "2026-12-26T19:28:25Z",
     "contributors": 3,
     "open_issues": 16,
     "license": null,
