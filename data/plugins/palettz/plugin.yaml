@@ -1,0 +1,16 @@
+name: Palettz
+description: >-
+  Layer synth tones with their own waves, tuning, filters and envelopes. Use the BENT page to slow the clock or scramble the wave, then add chorus, delay or reverb.
+  On MPC Sample, copy the complete GreasyCratez - VST - Palettz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Palettz on a Plugin track.
+repo: GreasyCratez/Palettz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “0.2.1 itself has not been on an MPC.” Stock: “This is an **instrument**. It does not run on the MPC Sample.”
+# v0.2.1 release on Melodee for MPC Sample: “it runs all our plugins, GUIs included.” No Sample hardware test inferred.
