@@ -1,0 +1,16 @@
+name: Scenez
+description: >-
+  Choose a mood and root note, then hold a key to play a chord progression. Layer pads and bass with sounds like wind and distant bells, and add a melody that follows the chords.
+  On MPC Sample, copy the complete GreasyCratez - VST - Scenez folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Scenez on a Plugin track.
+repo: GreasyCratez/Scenez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61.” No Sample hardware test claimed.
+# README excludes stock Sample. The v0.1.0 release directs Sample users to Melodee: “it runs all our plugins, GUIs included.”
