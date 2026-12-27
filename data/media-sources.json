@@ -5498,6 +5498,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Magmaz 0.1.0 in Melodee 0.17.1."
     }
   ],
+  "malletz": [
+    {
+      "file": "screenshots/01-play.webp",
+      "source": "https://github.com/GreasyCratez/Malletz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Malletz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Malletz 0.1.1 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-play-2.webp",
+      "source": "https://github.com/GreasyCratez/Malletz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Malletz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Malletz 0.1.1 in Melodee 0.17.1."
+    }
+  ],
   "bassz": [
     {
       "file": "screenshots/01-play.webp",

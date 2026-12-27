@@ -1,0 +1,16 @@
+name: Malletz
+description: >-
+  Morph between marimba and vibraphone, change the mallet and strike point, and play rolls or interlocking patterns.
+  On MPC Sample, copy the complete GreasyCratez - VST - Malletz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Malletz on a Plugin track.
+repo: GreasyCratez/Malletz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, percussion]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61 (MPC OS 3.11.0.12).” No Sample hardware test claimed.
+# README excludes stock Sample. The v0.1.1 release directs Sample users to Melodee: “it runs all our plugins, GUIs included.”
