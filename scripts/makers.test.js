@@ -83,15 +83,70 @@ try {
 	const git = (...args) => execFileSync('git', args, { cwd: repo, stdio: 'pipe' });
 	git('init'); git('config', 'user.email', 'test@example.com'); git('config', 'user.name', 'Test');
 	const github = path.join(repo, 'data/github.json');
-	const first = { 'Maker/shared': { releases: [{ tag: 'v1', name: 'Café 🎵', published_at: '2026-11-14' }] } };
+	const first = { 'old/gone': { latest_release: { tag: 'gone' } }, 'Maker/shared': { releases: [{ tag: 'v1', name: 'Café 🎵', published_at: '2026-11-14' }] } };
 	fs.writeFileSync(github, JSON.stringify(first)); git('add', '.'); git('commit', '-m', 'First snapshot');
 	const second = { 'Maker/shared': { latest_release: { tag: 'v2', published_at: '2026-11-16' }, releases: [{ tag: 'v2', name: 'Second' }] } };
 	fs.writeFileSync(github, JSON.stringify(second)); git('add', '.'); git('commit', '-m', 'Second snapshot');
-	const history = await collectReleaseHistory(repo, second);
+	const timer = globalThis.setTimeout;
+	const previousCache = process.env.RELEASE_HISTORY_CACHE;
+	const sentinel = path.join(directory, 'sentinel.json');
+	fs.writeFileSync(sentinel, 'untouched');
+	let budget, history;
+	try {
+		process.env.RELEASE_HISTORY_CACHE = sentinel;
+		globalThis.setTimeout = (fn, ms) => timer(fn, budget = ms);
+		history = await collectReleaseHistory(repo, second);
+		assert.equal(fs.readFileSync(sentinel, 'utf8'), 'untouched');
+	} finally {
+		globalThis.setTimeout = timer;
+		if (previousCache === undefined) delete process.env.RELEASE_HISTORY_CACHE;
+		else process.env.RELEASE_HISTORY_CACHE = previousCache;
+	}
+	assert.equal(budget, 120_000);
 	assert.equal(history.complete, true);
+	const external = path.join(directory, 'runner-cache.json');
+	assert.equal((await collectReleaseHistory(repo, second, { cache: external })).cacheSaved, true);
+	assert.equal((await collectReleaseHistory(repo, second, { cache: directory, warn: () => {} })).cacheSaved, false);
+	const makerPage = fs.readFileSync(new URL('../src/routes/maker/[id]/+page.svelte', import.meta.url), 'utf8');
+	assert.doesNotMatch(makerPage, /Only current release details/);
 	assert.equal(history.snapshots, 2);
-	assert.equal(history.releases.length, 2);
+	assert.equal(history.releases.length, 3);
 	assert.equal(history.releases.find((release) => release.tag === 'v1').name, 'Café 🎵', 'blob framing uses bytes, not characters');
+	// A fresh runner restores only the successful scan, not generated catalog files.
+	const fresh = path.join(directory, 'fresh');
+	git('clone', repo, fresh);
+	const cache = '.release-history-v1.json';
+	assert.ok(fs.existsSync(path.join(repo, cache)), 'complete history is persisted');
+	const restored = path.join(fresh, cache);
+	fs.copyFileSync(external, restored);
+	const current = { 'maker/shared': { releases: [{ tag: 'v2', name: 'Updated' }, { tag: 'v3' }] } };
+	const messages = [];
+	async function timeout(entries) {
+		globalThis.setTimeout = (fn) => { process.nextTick(fn); };
+		try {
+			return await collectReleaseHistory(fresh, current, { entries, warn: message => messages.push(message) });
+		} finally {
+			globalThis.setTimeout = timer;
+		}
+	}
+	const cached = await timeout();
+	assert.equal(cached.complete, false);
+	assert.equal(cached.snapshots, 2);
+	assert.deepEqual(cached.releases.map(r => r.tag).sort(), ['v1', 'v2', 'v3']);
+	assert.equal(cached.releases.find(r => r.tag === 'v2').name, 'Updated');
+	assert.match(messages.pop(), /timeout.*last good/);
+	assert.deepEqual(fs.readFileSync(restored), fs.readFileSync(path.join(repo, cache)));
+	current['old/gone'] = { latest_release: { tag: 'still-in-metadata' } };
+	const listed = await timeout([{ repo: 'Maker/shared' }, { repo: 'old/gone', status: 'removed' }]);
+	assert.deepEqual(listed.releases.map(r => r.tag).sort(), ['v1', 'v2', 'v3']);
+	delete current['old/gone'];
+	const bad = JSON.parse(fs.readFileSync(restored));
+	bad.releases.push({ repo: 'maker/shared', tag: 'broken' });
+	fs.writeFileSync(restored, JSON.stringify(bad));
+	assert.equal((await timeout()).releases.length, 2, 'reject malformed records without leaking a partial cache');
+	fs.writeFileSync(restored, '{');
+	assert.equal((await timeout()).releases.length, 2);
+	assert.match(messages.pop(), /timeout.*current data\/github.json only/);
 	const shallow = path.join(directory, 'shallow');
 	git('clone', '--depth=1', pathToFileURL(repo).href, shallow);
 	const warnings = [];

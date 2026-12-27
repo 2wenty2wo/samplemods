@@ -39,10 +39,29 @@ jobs:
       - name: Validate
         run: npm run validate
 
+      - name: Restore release history
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: ${{ runner.temp }}/release-history-v1.json
+          key: pages-release-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pages-release-history-v1-
+
       - name: Build
-        run: npm run build
+        id: build
+        run: |
+          npm run build
+          node -p "const { complete, cacheSaved } = require('./src/lib/server/makers.json').history; 'save_history=' + (complete && cacheSaved)" >> "$GITHUB_OUTPUT"
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          RELEASE_HISTORY_CACHE: ${{ runner.temp }}/release-history-v1.json
+
+      - name: Save complete release history
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.build.outputs.save_history == 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: ${{ runner.temp }}/release-history-v1.json
+          key: pages-release-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

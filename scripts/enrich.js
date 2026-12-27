@@ -20,9 +20,30 @@ const readmeDir = path.join(root, 'data', 'readme');
 const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
+// The last core response measures the refresh credential, including on a fatal HTTP error.
+let coreHeaders;
+process.once('exit', () => {
+	const [remaining, limit, reset] = ['remaining', 'limit', 'reset'].map(key =>
+		Number(coreHeaders?.get(`x-ratelimit-${key}`) || NaN));
+	if (![remaining, limit, reset].every(Number.isSafeInteger) || limit <= 0 || remaining < 0 || remaining > limit || reset <= 0) {
+		console.log('ENRICH_QUOTA status=unknown');
+		return;
+	}
+	const low = remaining * 5 < limit;
+	const details = `remaining=${remaining} limit=${limit} reset=${reset}`;
+	console.log(`ENRICH_QUOTA status=${low ? 'low' : 'ok'} ${details}`);
+	if (!low) return;
+	if (process.env.REPORT_REFRESH_QUOTA === '1' && process.env.GITHUB_OUTPUT) {
+		fs.appendFileSync(process.env.GITHUB_OUTPUT, `low_quota=${details}\n`);
+	} else {
+		console.log(`::warning title=ENRICH_QUOTA_LOW::GitHub core quota below 20%: ${details}`);
+	}
+});
+
 async function request(endpoint, optional = false) {
 	for (let attempt = 0; ; attempt += 1) {
 		const response = await fetch(`https://api.github.com/repos/${endpoint}`, { headers });
+		if (response.headers.get('x-ratelimit-resource') === 'core') coreHeaders = response.headers;
 		if (optional && [404, 409].includes(response.status)) return null;
 		if (response.status >= 500 && response.status <= 599 && attempt === 0) {
 			await new Promise((resolve) => setTimeout(resolve, 2000));

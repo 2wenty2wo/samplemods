@@ -1,4 +1,6 @@
 import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { releaseDisplayLabel } from '../src/lib/release-label.js';
 
@@ -68,7 +70,11 @@ export function buildEntryReleaseHistories(entries, history, entryDetails = {}) 
 /** Stream git's length-delimited blobs. Memory is bounded by one snapshot plus unique tags. */
 async function readSnapshots(root, revisions, releases) {
 	const child = spawn('git', ['cat-file', '--batch'], { cwd: root, stdio: ['pipe', 'pipe', 'pipe'] });
-	const timeout = setTimeout(() => child.kill(), 30_000);
+	let timedOut = false;
+	const timeout = setTimeout(() => {
+		timedOut = true;
+		child.kill();
+	}, 120_000);
 	let errorText = '';
 	child.stderr.on('data', (chunk) => { errorText = (errorText + chunk).slice(-2000); });
 	child.stdin.on('error', () => {}); // A killed process may close stdin before the pending write.
@@ -106,32 +112,67 @@ async function readSnapshots(root, revisions, releases) {
 		await done;
 		if (snapshots !== revisions.length || buffer.length) throw new Error('Incomplete release history stream');
 		return snapshots;
+	} catch (error) {
+		if (timedOut) throw new Error('git cat-file timeout');
+		throw error;
 	} finally {
 		clearTimeout(timeout);
 		if (child.exitCode === null) child.kill();
 	}
 }
 
-export async function collectReleaseHistory(root, current, { warn = console.warn } = {}) {
+export async function collectReleaseHistory(root, current, { entries, warn = console.warn, cache = path.join(root, '.release-history-v1.json') } = {}) {
 	const started = performance.now();
+	let revisions = [];
 	const releases = new Map();
 	let snapshots = 0;
 	let complete = false;
+	let cacheSaved = false;
 	try {
 		const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', timeout: 10_000, maxBuffer: 4 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 		if (git(['rev-parse', '--is-shallow-repository']) === 'true') throw new Error('shallow checkout');
-		const revisions = git(['log', '--reverse', '--format=%H', '--', 'data/github.json']).split(/\r?\n/).filter(Boolean);
+		revisions = git(['log', '--reverse', '--format=%H', '--', 'data/github.json']).split(/\r?\n/).filter(Boolean);
 		snapshots = revisions.length ? await readSnapshots(root, revisions, releases) : 0;
 		complete = snapshots > 0;
 		if (!complete) throw new Error('no committed GitHub snapshots');
+		// Cache only committed tags, never working-tree edits or generated listings.
+		const temp = `${cache}.${process.pid}.tmp`;
+		try {
+			fs.writeFileSync(temp, JSON.stringify({ snapshots, revision: revisions.at(-1), releases: [...releases.values()] }), { flag: 'wx' });
+			fs.renameSync(temp, cache);
+			cacheSaved = true;
+		} catch (error) {
+			warn(`Cannot save release history (${error.message}).`);
+		}
 	} catch (error) {
 		releases.clear();
-		snapshots = 0;
-		warn(`Release history unavailable (${error.message}); using current data/github.json only.`);
+		try {
+			const saved = JSON.parse(fs.readFileSync(cache, 'utf8'));
+			if (!Number.isInteger(saved.snapshots) || !saved.revision || revisions[saved.snapshots - 1] !== saved.revision || !Array.isArray(saved.releases)) throw new Error('invalid history');
+			for (const release of saved.releases) {
+				if (typeof release.tag !== 'string' || !release.tag || release.key !== `${release.repo}:${release.tag}` ||
+					typeof release.html_url !== 'string' || !/^https:\/\/github\.com\//i.test(release.html_url) ||
+					typeof release.prerelease !== 'boolean' || typeof (release.name ?? '') !== 'string' ||
+					typeof (release.published_at ?? '') !== 'string') throw new Error('invalid release');
+				releases.set(release.key, release);
+			}
+			snapshots = saved.snapshots;
+		} catch {
+			releases.clear();
+			snapshots = 0;
+		}
+		const source = snapshots ? 'last good history plus current data/github.json' : 'current data/github.json only';
+		warn(`Release history unavailable (${error.message}); using ${source}.`);
 	}
 	mergeReleaseSnapshot(releases, current);
+	if (!complete) {
+		// Metadata may still contain a project removed since the last enrichment.
+		const repos = entries ? entries.filter(e => e.repo && e.status !== 'removed').map(e => e.repo) : Object.keys(current);
+		const active = new Set(repos.map(canonicalRepo));
+		for (const [key, release] of releases) if (!active.has(release.repo)) releases.delete(key);
+	}
 	return {
 		releases: [...releases.values()].sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? '') || a.key.localeCompare(b.key)),
-		complete, snapshots, elapsed_ms: Math.round(performance.now() - started)
+		complete, cacheSaved, snapshots, elapsed_ms: Math.round(performance.now() - started)
 	};
 }
