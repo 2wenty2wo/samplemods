@@ -6,6 +6,10 @@ import {
 	postHeart,
 	heartErrorMessage
 } from '#lib/hearts.js';
+import snapshot from '#lib/hearts-snapshot.json';
+
+/** True when this build baked in heart counts, so Most loved is the default sort from the first paint. */
+export const HEARTS_SNAPSHOT_READY = Object.keys(snapshot).length > 0;
 
 let initialized = false;
 /** @type {Promise<boolean> | null} */
@@ -47,10 +51,15 @@ function ensureBootstrap(base, force = false) {
 
 /** Shared reactive state for anonymous project hearts. */
 export const hearts = $state({
-	/** True only after HEARTS_API_BASE is configured AND GET / counts succeeded. */
-	available: false,
-	/** @type {Record<string, number>} */
-	counts: {},
+	/** True once counts are known: baked in at build time, or loaded live. */
+	available: HEARTS_SNAPSHOT_READY,
+	/** Live counts shown on hearts. @type {Record<string, number>} */
+	counts: { ...snapshot },
+	/**
+	 * Counts used for Most loved order. Fixed for the visit so cards never jump
+	 * when live counts load or a heart is added. @type {Record<string, number>}
+	 */
+	rankCounts: { ...snapshot },
 	/** @type {Record<string, boolean>} */
 	hearted: {},
 	/** @type {Record<string, boolean>} */
@@ -61,7 +70,7 @@ export const hearts = $state({
 
 /**
  * Load all heart counts once per browser session, then bootstrap the voter cookie.
- * Does nothing when HEARTS_API_BASE is empty; leaves hearts hidden if counts fail.
+ * Does nothing when HEARTS_API_BASE is empty; without a build snapshot, hearts stay hidden if counts fail.
  */
 export async function initHearts() {
 	if (initialized || typeof window === 'undefined') return;
@@ -70,12 +79,11 @@ export async function initHearts() {
 	initialized = true;
 
 	const countsResult = await fetchHeartCounts(base);
-	if (!countsResult.ok) {
-		hearts.available = false;
-		return;
-	}
+	// Keep the build snapshot on screen if the live request fails.
+	if (!countsResult.ok) return;
 
 	hearts.counts = countsResult.counts;
+	if (!HEARTS_SNAPSHOT_READY) hearts.rankCounts = { ...countsResult.counts };
 	hearts.available = true;
 
 	await ensureBootstrap(base);

@@ -37,7 +37,7 @@
 		if (!hearts.available && sortBy === 'loved') sortBy = 'projects';
 	});
 	/** @param {{ entry_ids: string[] }} maker */
-	const makerHearts = (maker) => sumHeartCounts(maker.entry_ids, hearts.counts);
+	const makerHearts = (maker) => sumHeartCounts(maker.entry_ids, hearts.rankCounts);
 
 
 	/** @param {{ name: string, entry_ids: string[], entry_count: number, stars: number | null, release_count: number | null }} a
