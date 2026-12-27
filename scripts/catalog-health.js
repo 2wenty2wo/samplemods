@@ -29,9 +29,11 @@ export function render(entries, github, state, readme, old = '') {
 		const { repo, status } = record;
 		const meta = github[repo];
 		const seen = state.repos?.[repo];
-		function flag(level, text, evidence) {
-			const key = createHash('sha256').update(JSON.stringify([id, section, repo, text, evidence])).digest('hex').slice(0, 24);
-			groups[level].push(`- [${checked.has(key) ? 'x' : ' '}] [${id}](https://github.com/2wenty2wo/samplemods/blob/main/data/${section}/${id}/${SECTION_FILES[section]}) — ${text} <!-- health:${key} -->`);
+		function flag(level, text, evidence, previousText) {
+			const keyFor = label => createHash('sha256').update(JSON.stringify([id, section, repo, label, evidence])).digest('hex').slice(0, 24);
+			const key = keyFor(text);
+			const ticked = checked.has(key) || (previousText && checked.has(keyFor(previousText)));
+			groups[level].push(`- [${ticked ? 'x' : ' '}] [${id}](https://github.com/2wenty2wo/samplemods/blob/main/data/${section}/${id}/${SECTION_FILES[section]}) — ${text} <!-- health:${key} -->`);
 		}
 		if (status === 'removed') {
 			if (seen === 'returned') flag(1, 'Removed repository reachable again; verify identity and downloads', meta?.database_id);
@@ -75,11 +77,9 @@ export function render(entries, github, state, readme, old = '') {
 			if (!ids.has(target)) flag(1, `Dependency missing: \`${target}\``);
 			else if (ids.get(target).status === 'removed') flag(1, `Dependency removed: \`${target}\``);
 		}
-		if (['apps', 'games', 'mods', 'plugins', 'knob-fx', 'tools'].includes(section)) {
-			const missing = [];
-			if (!media.some(x => x.startsWith('screenshots/'))) missing.push('screenshot');
-			if (!media.some(x => x.startsWith('logo.'))) missing.push('logo');
-			if (missing.length) flag(2, `Optional: ${missing.join(' and ')}`);
+		if (['apps', 'games', 'mods', 'plugins', 'knob-fx', 'tools'].includes(section) &&
+			!media.some(x => x.startsWith('screenshots/'))) {
+			flag(2, 'Optional: screenshot', undefined, 'Optional: screenshot and logo');
 		}
 	}
 	const lines = ['Tick to acknowledge unchanged evidence. Resolved items disappear. No listings are changed.'];
