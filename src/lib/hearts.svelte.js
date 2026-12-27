@@ -8,8 +8,31 @@ import {
 } from '#lib/hearts.js';
 
 let initialized = false;
-let bootstrapped = false;
+/** @type {Promise<boolean> | null} */
+let bootPromise = null;
 let retryUntil = 0;
+
+/**
+ * One shared bootstrap: sets the voter cookie and loads this visitor's hearts.
+ * Toggles await it so a returning visitor's state is known before flipping.
+ * @param {string} base
+ * @param {boolean} [force] re-run after a 401 (cookie expired or missing)
+ */
+function ensureBootstrap(base, force = false) {
+	if (bootPromise && !force) return bootPromise;
+	bootPromise = bootstrapHearts(base).then((result) => {
+		if (!result.ok) {
+			bootPromise = null;
+			return false;
+		}
+		/** @type {Record<string, boolean>} */
+		const nextHearted = {};
+		for (const id of result.hearted) nextHearted[id] = true;
+		hearts.hearted = nextHearted;
+		return true;
+	});
+	return bootPromise;
+}
 
 /** Shared reactive state for anonymous project hearts. */
 export const hearts = $state({
@@ -44,14 +67,7 @@ export async function initHearts() {
 	hearts.counts = countsResult.counts;
 	hearts.available = true;
 
-	const bootResult = await bootstrapHearts(base);
-	if (bootResult.ok) {
-		bootstrapped = true;
-		/** @type {Record<string, boolean>} */
-		const nextHearted = {};
-		for (const id of bootResult.hearted) nextHearted[id] = true;
-		hearts.hearted = nextHearted;
-	}
+	await ensureBootstrap(base);
 }
 
 /**
@@ -68,22 +84,23 @@ export async function toggleHeart(id) {
 		return;
 	}
 
-	const prevHearted = Boolean(hearts.hearted[id]);
-	const prevCount = hearts.counts[id] ?? 0;
-	const nextHearted = !prevHearted;
-	const nextCount = Math.max(0, prevCount + (nextHearted ? 1 : -1));
-
-	hearts.hearted[id] = nextHearted;
-	hearts.counts[id] = nextCount;
 	hearts.pending[id] = true;
 	hearts.statusMessage = '';
 
 	try {
-		if (!bootstrapped) {
-			const boot = await bootstrapHearts(base);
-			if (boot.ok) bootstrapped = true;
+		// Know this visitor's hearts before deciding which way to flip.
+		await ensureBootstrap(base);
+
+		const prevHearted = Boolean(hearts.hearted[id]);
+		const prevCount = hearts.counts[id] ?? 0;
+		const nextHearted = !prevHearted;
+		hearts.hearted[id] = nextHearted;
+		hearts.counts[id] = Math.max(0, prevCount + (nextHearted ? 1 : -1));
+
+		let result = await postHeart(base, id, nextHearted);
+		if (!result.ok && result.status === 401 && (await ensureBootstrap(base, true))) {
+			result = await postHeart(base, id, nextHearted);
 		}
-		const result = await postHeart(base, id, nextHearted);
 		if (result.ok) {
 			hearts.hearted[id] = result.hearted;
 			hearts.counts[id] = result.count;
