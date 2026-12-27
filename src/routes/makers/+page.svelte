@@ -18,23 +18,35 @@
 
 	let { data } = $props();
 	let query = $state('');
-	/** @type {'projects' | 'stars' | 'releases' | 'name'} */
+	/** @type {'projects' | 'loved' | 'stars' | 'releases' | 'name'} */
 	let sortBy = $state('projects');
 
-	const sortOptions = [
+	const baseSortOptions = [
 		{ value: 'projects', label: 'Projects', lit: 'var(--mpc-btn-orange)' },
 		{ value: 'stars', label: 'Stars', lit: 'var(--mpc-screen-magenta)' },
 		{ value: 'releases', label: 'Releases', lit: 'var(--mpc-screen-cyan)' },
 		{ value: 'name', label: 'Name', lit: 'var(--mpc-screen-yellow)' }
 	];
+	// "Most loved" appears only once heart counts have loaded.
+	const sortOptions = $derived(
+		hearts.available
+			? [baseSortOptions[0], { value: 'loved', label: 'Most loved', lit: 'var(--mpc-btn-orange)' }, ...baseSortOptions.slice(1)]
+			: baseSortOptions
+	);
+	$effect(() => {
+		if (!hearts.available && sortBy === 'loved') sortBy = 'projects';
+	});
+	/** @param {{ entry_ids: string[] }} maker */
+	const makerHearts = (maker) => sumHeartCounts(maker.entry_ids, hearts.counts);
 
 
-	/** @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} a
-	 *  @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} b */
+	/** @param {{ name: string, entry_ids: string[], entry_count: number, stars: number | null, release_count: number | null }} a
+	 *  @param {{ name: string, entry_ids: string[], entry_count: number, stars: number | null, release_count: number | null }} b */
 	function compareMakers(a, b) {
 		let primary = 0;
 		if (sortBy === 'name') return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
-		if (sortBy === 'stars') primary = (b.stars ?? 0) - (a.stars ?? 0);
+		if (sortBy === 'loved') primary = makerHearts(b) - makerHearts(a);
+		else if (sortBy === 'stars') primary = (b.stars ?? 0) - (a.stars ?? 0);
 		else if (sortBy === 'releases') primary = (b.release_count ?? 0) - (a.release_count ?? 0);
 		else primary = b.entry_count - a.entry_count;
 		if (primary !== 0) return primary;
