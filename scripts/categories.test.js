@@ -22,7 +22,9 @@ import {
   newestFirst,
   updatedAt,
   sortEntries,
+  sortOptions,
   SORT_OPTIONS,
+  LOVED_SORT_OPTION,
   hostnameOf,
   humanizeRepoName,
   initials,
@@ -505,13 +507,13 @@ assert.match(
 // including unknown ones. Invariant: count = (firmware is a real filter) + (sort is not Name).
 {
   const firmwares = ["", "1.4", "1.3", "none", "9.9", "1.4 ", null, undefined];
-  const sorts = ["name", "stars", "added", "released", "updated", "bogus", "", null, undefined];
+  const sorts = ["name", "stars", "added", "released", "updated", "loved", "bogus", "", null, undefined];
   for (const firmware of firmwares) {
     for (const sort of sorts) {
       const count = hiddenFilterCount({ firmware, sort });
       const expected =
         (["1.4", "1.3", "none"].includes(firmware) ? 1 : 0) +
-        (["stars", "added", "updated"].includes(sort) ? 1 : 0);
+        (["stars", "added", "updated", "loved"].includes(sort) ? 1 : 0);
       assert.equal(count, expected, `firmware=${firmware} sort=${sort}`);
       assert.ok(Number.isInteger(count) && count >= 0 && count <= 2);
       assert.equal(count === 0, expected === 0, "badge is off exactly when no hidden filter is on");
@@ -557,6 +559,28 @@ assert.match(
   assert.equal(names("bogus"), "ABC");
   assert.equal(list[0].name, "B", "sortEntries does not reorder its input");
   assert.deepEqual(SORT_OPTIONS.map((o) => o.value), ["name", "added", "updated", "stars"]);
+  assert.deepEqual(sortOptions(false).map((o) => o.value), ["name", "added", "updated", "stars"]);
+  assert.deepEqual(sortOptions(true).map((o) => o.value), ["name", "loved", "added", "updated", "stars"]);
+  assert.equal(LOVED_SORT_OPTION.label, "Most loved");
+
+  // "Most loved" sorts by heart count descending, breaking ties by newest added then name.
+  const lovedFixtures = [
+    { id: "old-zero", name: "Alpha", added: "2025-01-01" },
+    { id: "new-zero", name: "Zeta", added: "2026-12-20" },
+    { id: "tied-older", name: "Beta", added: "2026-06-01" },
+    { id: "tied-newer", name: "Gamma", added: "2026-12-01" },
+    { id: "top", name: "Delta", added: "2025-05-01" }
+  ];
+  const counts = { top: 24, "tied-older": 7, "tied-newer": 7 };
+  assert.deepEqual(
+    sortEntries(lovedFixtures, "loved", counts).map((e) => e.id),
+    ["top", "tied-newer", "tied-older", "new-zero", "old-zero"]
+  );
+  // Without counts, "loved" falls back cleanly to alphabetical name order.
+  assert.deepEqual(
+    sortEntries(lovedFixtures, "loved", null).map((e) => e.name),
+    ["Alpha", "Beta", "Delta", "Gamma", "Zeta"]
+  );
 }
 
 // showLimitFromParam: restores ?show=N only above the default page size.

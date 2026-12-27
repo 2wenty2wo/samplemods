@@ -8,7 +8,9 @@
 	import StarIcon from '#lib/StarIcon.svelte';
 	import CategoryChip from '#lib/components/CategoryChip.svelte';
 	import ProjectSplash from '#lib/components/ProjectSplash.svelte';
+	import HeartButton from '#lib/components/HeartButton.svelte';
 	import InstallIcon from '#lib/InstallIcon.svelte';
+	import { hearts } from '#lib/hearts.svelte.js';
 	import {
 		entryPath,
 		sectionLabel,
@@ -112,18 +114,33 @@
 						<span class="badge-status {mod.status}">{mod.status}</span>
 					{/if}
 					{#if mod.stars != null}
-						<span class="screen-badge stars">
-							<StarIcon />{mod.stars}<span class="visually-hidden">
-								{mod.stars === 1 ? ' star' : ' stars'}</span
-							>
-						</span>
+						{#if hearts.available}
+							<span class="screen-badge stars is-secondary-star" title="GitHub stars">
+								<GithubLogo />{mod.stars}<span class="visually-hidden">
+									GitHub {mod.stars === 1 ? 'star' : 'stars'}</span
+								>
+							</span>
+						{:else}
+							<span class="screen-badge stars">
+								<StarIcon />{mod.stars}<span class="visually-hidden">
+									{mod.stars === 1 ? ' star' : ' stars'}</span
+								>
+							</span>
+						{/if}
 					{/if}
 					{#if latestRelease?.tag}
 						<span class="screen-badge date">{latestRelease.label ?? latestRelease.tag}</span>
 					{/if}
 				</div>
 
-				<h1 class="detail-title">{mod.name}</h1>
+				{#if hearts.available}
+					<div class="detail-title-row">
+						<h1 class="detail-title">{mod.name}</h1>
+						<HeartButton id={mod.id} name={mod.name} variant="detail" />
+					</div>
+				{:else}
+					<h1 class="detail-title">{mod.name}</h1>
+				{/if}
 				<p class="detail-byline">
 					by
 					<a href={withBase(makerPath(mod.author))}>{mod.author}</a>
@@ -342,6 +359,30 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.4rem;
+	}
+
+.hero-badges .screen-badge.stars.is-secondary-star {
+		color: #a4acb9;
+		background: rgb(8 9 12 / 0.65);
+		border-color: #262a36;
+		font-size: 0.64rem;
+		font-weight: 600;
+		padding: 0.12rem 0.38rem;
+	}
+
+.hero-badges .screen-badge.stars.is-secondary-star :global(svg) {
+		width: 0.92em;
+		height: 0.92em;
+		margin-right: 0.24em;
+		vertical-align: -0.1em;
+	}
+
+.detail-title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.65rem 1rem;
 	}
 
 .detail-title {

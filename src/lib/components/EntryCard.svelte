@@ -2,9 +2,12 @@
 import { withBase } from '#lib/site-paths.js';
 	import { makerPath } from '#lib/makers.js';
 	import StarIcon from '#lib/StarIcon.svelte';
+	import GithubLogo from '#lib/GithubLogo.svelte';
 	import CategoryChip from '#lib/components/CategoryChip.svelte';
 	import ProjectSplash from '#lib/components/ProjectSplash.svelte';
+	import HeartButton from '#lib/components/HeartButton.svelte';
 	import InstallIcon from '#lib/InstallIcon.svelte';
+	import { hearts } from '#lib/hearts.svelte.js';
 	import {
 		sectionGlow,
 		entryPath,
@@ -55,6 +58,7 @@ import { withBase } from '#lib/site-paths.js';
 				? 'fw-1-3'
 				: ''
 	);
+	const updatedLabel = $derived(formatUpdated(updatedAt(mod)));
 </script>
 
 <article
@@ -121,21 +125,47 @@ import { withBase } from '#lib/site-paths.js';
 		{/if}
 	</div>
 
-	<div class="card-footer">
-		<a class="card-author" href={withBase(makerPath(mod.author))}>{mod.author}</a>
-		<div class="card-readout">
-			{#if mod.stars != null}
-				<span class="screen-badge stars">
-					<StarIcon />{mod.stars}<span class="visually-hidden">
-						{mod.stars === 1 ? ' star' : ' stars'}</span
-					>
-				</span>
-			{/if}
-			{#if formatUpdated(updatedAt(mod))}
-				<span class="screen-badge date" title="Last updated">{formatUpdated(updatedAt(mod))}</span>
-			{/if}
+	{#if hearts.available}
+		<div class="card-footer has-heart">
+			<div class="card-meta-col">
+				<a class="card-author" href={withBase(makerPath(mod.author))}>{mod.author}</a>
+				{#if mod.stars != null || updatedLabel}
+					<div class="card-meta-sub">
+						{#if mod.stars != null}
+							<span class="gh-star-secondary" title="GitHub stars">
+								<GithubLogo />{mod.stars}<span class="visually-hidden">
+									GitHub {mod.stars === 1 ? 'star' : 'stars'}</span
+								>
+							</span>
+						{/if}
+						{#if mod.stars != null && updatedLabel}
+							<span class="meta-sep" aria-hidden="true">·</span>
+						{/if}
+						{#if updatedLabel}
+							<span class="meta-date-secondary" title="Last updated">{updatedLabel}</span>
+						{/if}
+					</div>
+				{/if}
+			</div>
+			<HeartButton id={mod.id} name={mod.name} variant="card" />
 		</div>
-	</div>
+	{:else}
+		<div class="card-footer">
+			<a class="card-author" href={withBase(makerPath(mod.author))}>{mod.author}</a>
+			<div class="card-readout">
+				{#if mod.stars != null}
+					<span class="screen-badge stars">
+						<StarIcon />{mod.stars}<span class="visually-hidden">
+							{mod.stars === 1 ? ' star' : ' stars'}</span
+						>
+					</span>
+				{/if}
+				{#if updatedLabel}
+					<span class="screen-badge date" title="Last updated">{updatedLabel}</span>
+				{/if}
+			</div>
+		</div>
+	{/if}
 </article>
 
 <style>
@@ -206,6 +236,56 @@ import { withBase } from '#lib/site-paths.js';
 		gap: 0.5rem;
 		padding-top: 0.6rem;
 		border-top: 1px solid var(--mpc-pad-card-divider);
+	}
+
+.card-footer.has-heart {
+		padding-top: 0.55rem;
+	}
+
+.card-meta-col {
+		display: flex;
+		flex-direction: column;
+		gap: 0.14rem;
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+.card-meta-sub {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.38rem;
+		min-width: 0;
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		font-weight: 600;
+		color: var(--mpc-silkscreen-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+.gh-star-secondary {
+		display: inline-flex;
+		align-items: center;
+		color: var(--mpc-pad-author);
+		opacity: 0.88;
+		white-space: nowrap;
+	}
+
+.gh-star-secondary :global(svg) {
+		width: 0.92em;
+		height: 0.92em;
+		margin-right: 0.2em;
+		vertical-align: -0.1em;
+	}
+
+.meta-sep {
+		opacity: 0.45;
+	}
+
+.meta-date-secondary {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		opacity: 0.82;
 	}
 
 .card-author {
@@ -302,10 +382,24 @@ import { withBase } from '#lib/site-paths.js';
 		padding-top: 0.35rem;
 	}
 
+	.is-row .card-footer.has-heart {
+		padding-top: 0.32rem;
+		gap: 0.4rem;
+	}
+
+	.is-row .card-meta-col {
+		gap: 0.08rem;
+	}
+
 	/* A 40px-tall tap area for the maker link without making the row taller. */
 	.is-row .card-author {
 		padding-block: 0.7rem;
 		margin-block: -0.7rem;
+	}
+
+	.is-row .card-meta-col .card-author {
+		padding-block: 0.15rem;
+		margin-block: 0;
 	}
 
 	.is-row .card-screen :global(.splash-topbar),
@@ -333,7 +427,9 @@ import { withBase } from '#lib/site-paths.js';
 
 /* Narrowest phones: the date gives way so the maker's name stays readable. */
 @media (max-width: 360px) {
-	.is-row .card-readout :global(.date) {
+	.is-row .card-readout :global(.date),
+	.is-row .meta-date-secondary,
+	.is-row .meta-sep {
 		display: none;
 	}
 }

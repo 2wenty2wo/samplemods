@@ -188,7 +188,7 @@ export function showLimitFromParam(param, fallback = CATALOG_PAGE_SIZE) {
   return parsed;
 }
 
-const ACTIVE_SORTS = new Set(["stars", "added", "updated"]);
+const ACTIVE_SORTS = new Set(["stars", "added", "updated", "loved"]);
 
 /**
  * When an entry last got something new to download: its latest GitHub release,
@@ -208,16 +208,31 @@ export const SORT_OPTIONS = [
   { value: "stars", label: "GitHub stars (most first)" }
 ];
 
+/** Optional sort added right after Name (A–Z) once the hearts API is available. */
+export const LOVED_SORT_OPTION = { value: "loved", label: "Most loved" };
+
+/** @param {boolean} [includeLoved] */
+export function sortOptions(includeLoved = false) {
+  if (!includeLoved) return SORT_OPTIONS;
+  return [SORT_OPTIONS[0], LOVED_SORT_OPTION, ...SORT_OPTIONS.slice(1)];
+}
+
 /**
  * A sorted copy of `entries` for a SORT_OPTIONS value; anything else sorts by name.
- * @template {Parameters<typeof updatedAt>[0] & { name: string, stars?: number | null, added?: string | null }} T
+ * @template {Parameters<typeof updatedAt>[0] & { id?: string, name: string, stars?: number | null, added?: string | null }} T
  * @param {T[]} entries
  * @param {string} sort
+ * @param {Record<string, number> | null} [heartCounts]
  * @returns {T[]}
  */
-export function sortEntries(entries, sort) {
+export function sortEntries(entries, sort, heartCounts = null) {
   const byName = (/** @type {T} */ a, /** @type {T} */ b) => a.name.localeCompare(b.name);
   return [...entries].sort((a, b) => {
+    if (sort === "loved" && heartCounts) {
+      const aCount = a.id ? (heartCounts[a.id] ?? 0) : 0;
+      const bCount = b.id ? (heartCounts[b.id] ?? 0) : 0;
+      return bCount - aCount || newestFirst(a.added, b.added) || byName(a, b);
+    }
     if (sort === "stars") return (b.stars ?? -1) - (a.stars ?? -1) || byName(a, b);
     if (sort === "added") return newestFirst(a.added, b.added) || byName(a, b);
     if (sort === "updated") return newestFirst(updatedAt(a), updatedAt(b)) || byName(a, b);

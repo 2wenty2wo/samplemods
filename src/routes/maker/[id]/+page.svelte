@@ -3,8 +3,9 @@
 	import { page } from '$app/state';
 	import SeoHead from '#lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
-	import { sectionLabel, initials, SORT_OPTIONS, sortEntries } from '#lib/categories.js';
+	import { sectionLabel, initials, sortOptions, sortEntries } from '#lib/categories.js';
 	import { formatCatalogDate } from '#lib/format-date.js';
+	import { hearts } from '#lib/hearts.svelte.js';
 	import EntryCard from '#lib/components/EntryCard.svelte';
 	import SectionFilterButtons from '#lib/components/SectionFilterButtons.svelte';
 	import ReleaseRow from '#lib/components/ReleaseRow.svelte';
@@ -25,10 +26,12 @@
 		showAll = false;
 	});
 
+	const availableSorts = $derived(sortOptions(hearts.available));
 	const projects = $derived(
 		sortEntries(
 			data.projects.filter((entry) => !section || entry.section === section),
-			sort
+			sort,
+			hearts.available ? hearts.counts : null
 		)
 	);
 	// JSON widens the thumbnail discriminator to string.
@@ -146,7 +149,7 @@
 				<div class="sort-field">
 					<label class="silk-label" for="maker-sort">SORT ORDER</label>
 					<select id="maker-sort" class="hw-select sort-select" bind:value={sort}>
-						{#each SORT_OPTIONS as option (option.value)}
+						{#each availableSorts as option (option.value)}
 							<option value={option.value}>{option.label}</option>
 						{/each}
 					</select>

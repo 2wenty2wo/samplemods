@@ -12,6 +12,7 @@
 	import SunIcon from '#lib/SunIcon.svelte';
 	import GithubLogo from '#lib/GithubLogo.svelte';
 	import StarIcon from '#lib/StarIcon.svelte';
+	import { hearts, initHearts } from '#lib/hearts.svelte.js';
 	import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 	import interLatin600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
 	import interLatin700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
@@ -71,6 +72,7 @@
 	let ready = $state(false);
 
 	onMount(() => {
+		initHearts();
 		const sheet = document.querySelector('link#dark-theme');
 		if (!(sheet instanceof HTMLLinkElement)) return;
 		index = Math.max(0, modes.findIndex(item => item.media === sheet.media));
@@ -174,6 +176,7 @@
 
 <main id="main-content" class="site-main" tabindex="-1">
 	{@render children()}
+	<p class="visually-hidden" role="status" aria-live="polite">{hearts.statusMessage}</p>
 </main>
 
 <footer class="site-footer">
