@@ -6,7 +6,7 @@
 	import SeoHead from '#lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 
-	const updated = '2026-12-15';
+	const updated = '2026-12-28';
 	const description = `What ${SITE_NAME} publishes, what your browser shares and how to request a change.`;
 </script>
 
@@ -63,6 +63,26 @@
 		<p>
 			Catalog searches run in your browser. Search terms can appear in your history and in
 			links you share. To share a link without your search, clear the search box before copying it.
+		</p>
+	</article>
+
+	<article class="info-card mpc-panel">
+		<h2>Hearts</h2>
+		<p>
+			Hearting a project needs no account. When a page shows hearts, your browser gets one
+			cookie from hearts.samplemods.com. It holds a random ID, lasts a year from your last
+			visit and is used only for hearts.
+		</p>
+		<p>
+			Our hearts server in Australia saves a scrambled copy of that ID with each project you
+			heart, so it can show which ones you hearted and stop repeat hearts. It doesn’t store your
+			IP address with your hearts. To limit abuse it counts requests from each IP address, keeps
+			only a scrambled copy of the address and deletes those counts within a day. Like any
+			website, the server’s host may log your IP address for security.
+		</p>
+		<p>
+			Clearing cookies for hearts.samplemods.com makes the site forget which projects you
+			hearted. Your hearts still count.
 		</p>
 	</article>
 
