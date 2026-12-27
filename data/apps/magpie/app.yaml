@@ -1,0 +1,16 @@
+name: MAGPIE
+description: >-
+  When updating, keep your MAGPIE folder so you don't lose your projects.
+  Play drums and synths on the pads, slice loops, then sequence tracks and shape them with grains, echo and drive.
+repo: thoughtgrain/magpie
+author: thoughtgrain
+website: https://thoughtgrain.github.io/magpie/
+readme_link_only: true
+status: experimental # Tagged README: "Built, and not proven on hardware yet."
+firmware: 1.3.0.12, 1.4 # MAGPIE-README.txt in the SD release has separate instructions for both.
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+tags: [sampler, synth, drums, sequencer, granular]
