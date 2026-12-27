@@ -8,11 +8,14 @@ export and more to the stock app.
 - One SD card works on MPC Sample firmware 1.3.0.12 and 1.4.0.8. The mod
   finds the firmware by itself.
 - Firmware 1.4: at each start, the MPC asks if it can start SampQOL.
-  Push Yes for SampQOL, or No for stock. Firmware 1.3.0: with the SD
+  Push Yes for SampQOL, or No for stock. Firmware 1.3.0.12: with the SD
   card in, SampQOL starts by itself. Without the SD card, the MPC starts
   as stock.
 - Tested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12.
   MPC One, Live and X are not tested yet.
+- Some functions work only on firmware 1.4.0.8: see
+  [Firmware 1.3.0.12](https://snarebes.github.io/SampQOL-OS/#firmware-13012)
+  in the manual.
 
 **This is beta software. Back up your projects before you use it.**
 A failed project load can delete samples. Read "Project safety net" in the
@@ -25,6 +28,8 @@ manual.
 - Step Edit: a Pad View with a step sequencer, and a Track View with one row for each track
 - Record pad mutes and track mutes into a sequence. Each sequence keeps its
   own track mutes, as on the MPC Live
+- Mute Quantize: pad mutes, track mutes and UNMUTE ALL wait for the next
+  grid line, so a mute starts on the beat
 - Note Repeat, Cut and Paste in Step Edit
 - Step Edit: mute single notes, Humanize a programmed beat, transpose
   notes, zoom from a quarter bar to 32 bars
@@ -33,6 +38,9 @@ manual.
 - Automate: fade the volume, low-pass or high-pass filter in or out
   (Linear, Log or S-Curve), erase all automation at once
 - Select, name, explode and delete tracks and sequences. Duplicate a track
+- Move a track: hold **PAD BANK** and push **-** or **+**
+- MPC 3000 timing + swing: record on the 96 PPQN grid of the MPC 3000,
+  with its swing
 - Mute groups for tracks and submixes. Mute Type: Audio (stops at once) or
   Event (the notes ring out)
 
@@ -44,11 +52,19 @@ manual.
 - Sidechain with the Mother Ducker. More insert effects: AIR Compressor,
   AIR Stereo Width, AIR Lo-Fi and AIR Pitch Shifter
 - 16 USB Outputs: each track or submix on its own channel in your DAW
-- Firmware 1.4: USB 48 kHz (Beta), for phones that mix at 48 kHz
+- USB 48 kHz, for phones that mix at 48 kHz
 - Export the mixdown and stems
 - Resample one pad, with or without its Pad FX
+- Effect presets: load and save presets of plugins and stock effects, also
+  the MPC 3 factory presets
+- Multi-Core Audio: drum and keygroup tracks play on 3 CPU cores, so
+  heavy projects click less
 
 **Sampling and chopping**
+- Layers: one pad plays up to 8 samples, together, by velocity, one after
+  the other or at random
+- Vintage MPC sound: record, resample and play with the 12-bit /
+  29.76 kHz sound of an old sampler
 - Chop Mode with 128 slices, Link Slices and Extract
 - Chop guard: after you edit slices by hand, a new Chop Type asks first.
   You do not lose your chops by accident.
@@ -64,6 +80,8 @@ manual.
   your kit, and make new folders in Sample Select
 
 **Playing**
+- Keygroups: play one sample over the pads in a scale, with chords, an Arp
+  and a piano roll
 - 16 Levels with Scale, Chord and Arp
 - Keys: play samples chromatically from a MIDI keyboard, with a root note
 - MIDI out for each track, on its own MIDI channel
@@ -79,8 +97,12 @@ manual.
 - COPY a pad with its notes and automation, in all sequences, also to
   another track
 - Metronome sound and volume
-- Load Kit from Sample Select: a drum program (.xpm), a .mpcsample kit or
-  the .xtd drum track of an MPC 3 expansion
+- Load Kit from Sample Select: a drum or keygroup program (.xpm), a
+  .mpcsample kit or the .xtd track of an MPC 3 expansion. Expansions on
+  the SD card show in Sample Select
+- Save a drum track as a drumkit, or a keygroup track as a keygroup
+  program, with all samples and effects
+- Type names on the pads, as on a phone
 - Multi Select: change several pads at once, on the SAMPLE screen and in
   the Mixer
 - Screen Mirror: see the MPC screen live in a browser on your computer.
@@ -118,6 +140,8 @@ Download SampQOL only from [Releases](../../releases) or from
    show **v1.3.0** or **v1.4.0**. With **v1.4.0**, the firmware must be
    1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai.
    (When SampQOL runs, it shows the SampQOL version there.)
+   Firmware 1.3.0.12 cannot open a project that firmware 1.4 saved: keep a
+   copy of your projects before you change the firmware.
 2. Unzip the zip file. Copy the file `autorun.sh` and the folder `autorun`
    to the root of an exFAT microSD card. Copy both on all firmware.
 3. Do the steps for your firmware below.
@@ -140,7 +164,7 @@ Firmware 1.4 (v1.4.0):
    Wait until the project is loaded. Then take the card out and put it back
    in: the MPC asks again.
 
-Firmware 1.3.0 (v1.3.0):
+Firmware 1.3.0.12 (v1.3.0):
 
 1. Turn off the MPC. Put the card in the MPC. Turn on the MPC.
 2. SampQOL starts by itself. You do not push a button.

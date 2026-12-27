@@ -6,7 +6,7 @@ Build, play, arrange and mix a full beat on the MPC Sample. GRIDZILLA adds a ful
 
 **Firmware 1.4.0.8 (`d87ac8c12e9`)** · **[Installation and recovery](INSTALLATION.md)** · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)
 
-Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and nine Henry Skillz effects.
+Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and bundled insert effects.
 
 GitHub’s automatic “Source code” downloads contain only documentation, licenses and images. No application source code is included.
 
@@ -23,7 +23,7 @@ GitHub’s automatic “Source code” downloads contain only documentation, lic
 ## What changed in R3
 
 - **[Select All in Row](INSTALLATION.md#select-all-in-row)** · With playback and recording stopped, choose **Select All in Row → Apply** in Pad Bank Tools. Grid closes the menu and outlines every hit on the pad across bars. Reopen Tools for Velocity, Nudge, Length, Transpose MIDI or Tune Pad. Press **Back** to keep the selection without editing.
-- **[Plug-ins and presets](INSTALLATION.md#security-and-row-selection-update)** · GRIDZILLA uses verified copies of recognized older effects and refuses unknown SD plug-ins. Use regular folders for Henry Skillz presets. Symbolic links are blocked.
+- **[Plug-ins and presets](INSTALLATION.md#security-and-row-selection-update)** · GRIDZILLA uses verified copies of recognized older effects and refuses unknown SD plug-ins. Use regular folders for effect presets. Symbolic links are blocked.
 - **[Mixer](INSTALLATION.md#read-the-mixer-levels)** · The physical fader changes the selected pad’s level and keeps Mixer open. Each strip shows its audio peak in dBFS for about 0.6 seconds. The number beside the fader shows the level setting.
 - **[Grid scrolling](INSTALLATION.md#scroll-through-grid)** · Turn the wheel quickly in either direction while stopped. The red cursor moves through visible steps and note outlines follow the selection when you change pads. Fast turns can combine wheel movements.
 - **[Master inserts](INSTALLATION.md#master-channel)** · New projects start empty. Reopening a project clears a recognized automatic three-effect chain. Edited chains stay in place. An exact manual copy of the default can also match.
@@ -72,21 +72,11 @@ Explore the Grid, Arranger, Mixer, insert slots, Melodic editor and instruments.
 | Melodic | Instruments |
 | ![Melodic](melodic.png) | ![Instruments](instruments.png) |
 
-## Henry Skillz plugins
+## Using insert effects
 
 Open **SHIFT + PAD 5 → pad or MASTER → Inserts**. Turn the three knobs to edit the displayed controls. The middle soft button changes pages and the right button toggles bypass.
 
-Seven images below are MPC screen captures. Saturator and Bass Focus use rendered previews.
-
-| Heat | Pump | Bus Compressor |
-| --- | --- | --- |
-| ![HS Heat](hs-heat.png) | ![HS Pump](hs-pump.png) | ![HS Bus Compressor](hs-bus-compressor.png) |
-| Channel Strip | Para EQ | Tube Strip |
-| ![HS Channel Strip](hs-channel-strip.png) | ![HS Para EQ](hs-para-eq.png) | ![HS Tube Strip](hs-tube-strip.png) |
-| Bass Focus | Crush | Saturator |
-| ![HS Bass Focus](hs-bass-focus.png) | ![HS Crush](hs-crush.png) | ![HS Saturator](hs-saturator.png) |
-
-Henry Skillz's DSP is credited under its included MIT notice. Roboto Mono notices and license are also included in the download.
+Third-party DSP attribution and MIT license terms are included in [HENRY-FX-NOTICE.txt](HENRY-FX-NOTICE.txt). Roboto Mono notices and license are also included in the download.
 
 ## Verification
 

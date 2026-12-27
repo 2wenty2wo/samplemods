@@ -52,7 +52,7 @@
     "database_id": 1486300159,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-12-22T09:23:30Z",
+    "pushed_at": "2026-12-27T15:00:06Z",
     "last_commit_at": "2026-12-22T09:21:09Z",
     "contributors": 3,
     "open_issues": 0,
@@ -61,10 +61,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0-beta.157-instruments.29",
-      "published_at": "2026-12-22T09:23:30Z"
+      "tag": "v0.1.0-beta.157-instruments.30",
+      "published_at": "2026-12-27T15:00:57Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.0-beta.157-instruments.30",
+        "name": "SamplOS v0.1.0-beta.157-instruments.30",
+        "prerelease": false,
+        "published_at": "2026-12-27T15:00:57Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.30",
+        "body": "SamplOS installer for the MPC Sample.\n\nExtract the ZIP and copy the autorun and SamplOS folders to the root of the microSD card. On an existing card, merge the SamplOS folder to keep your projects and recordings.\n\nIncludes the stripped SD-boot binary, stem worker and models, on-board manual, and licences. Built from commit 7434ade (origin/main). No source code or development files are included in this installer.\n\nSHA256: a5786efa5c9846e57a8b888058dcdac80edfd9011cffc045276791ddcf2f0336",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0-beta.157-instruments.29",
         "name": "SamplOS v0.1.0-beta.157-instruments.29",
@@ -108,8 +117,8 @@
     "database_id": 1440989235,
     "stars": 27,
     "forks": 2,
-    "pushed_at": "2026-12-26T17:30:33Z",
-    "last_commit_at": "2026-12-25T12:18:49Z",
+    "pushed_at": "2026-12-27T16:12:04Z",
+    "last_commit_at": "2026-12-27T16:11:17Z",
     "contributors": 5,
     "open_issues": 3,
     "license": "MIT",
@@ -117,10 +126,28 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "r32e1",
-      "published_at": "2026-12-11T20:57:35Z"
+      "tag": "r34c",
+      "published_at": "2026-12-27T16:12:05Z"
     },
     "releases": [
+      {
+        "tag": "r34c",
+        "name": "Am MOD r34c - Plugin parameter readouts and live Chords",
+        "prerelease": false,
+        "published_at": "2026-12-27T16:12:05Z",
+        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r34c",
+        "body": "# Am MOD r34c\r\n\r\nFor Akai MPC Sample **1.3.0.12** and **1.4.0.8 Legacy**.\r\n\r\n- **r34c fixes plugin parameter displays.** Knob edits show the requested number immediately, even when the processor is idle or busy. Pending VST2 edits show their normalized value; the plugin's units and names take over when DSP adopts the edit. CLAP numeric fallback uses the actual parameter range. Tested with AM Grain, Minicosm, Sinewz, Braids and MONO2K.\r\n- Live Chords with held-note revoicing, chord names and animated arpeggio notes. In Arrange, normal Chop plays the saved slices of the selected Sample pad. For Chords, enable 16 Levels Tune and then press Chop.\r\n- Shared Synth monitoring and recording improvements, program/bank import, and Host OPT2 audio optimizations.\r\n- Two byte-identical clean builds (179 translation units), 23 regression groups, full UI on both firmware runtimes, and ten synthetic-card installation checks passed. Physical boot, sustained DSP load, complete on-device import and USB recording remain pending.\r\n\r\n## Interface previews\r\n\r\n| Live Chords | Arrange timeline |\r\n| --- | --- |\r\n| ![Live Chords: C and Em with highlighted arpeggio note](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/092ada9a81fe7e63c892d27fc38752425f5cf670/docs/media/chords-live.png) | ![Arrange timeline and selected MIDI block](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/092ada9a81fe7e63c892d27fc38752425f5cf670/docs/media/r34-rc1/arrange-timeline.png) |\r\n| **Mixer** | **AM Synth** |\r\n| ![Eight-channel mixer with meters](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/092ada9a81fe7e63c892d27fc38752425f5cf670/docs/media/r34-rc1/mixer-overview.png) | ![AM Synth oscillator and key setup panel](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/1c28d3c074f3ff1842d1e626433e5bb902273091/docs/media/r34b/synth-k-panel.png) |\r\n\r\n*Interface renders with test data. Live Chords is from r34b; the other previews show the r34 development interface.*\r\n\r\n## SampleMods external plugin support\r\n\r\nAM MOD hosts compatible **ARM64 VST2 and CLAP effects and instruments** from [SampleMods](https://samplemods.com/). Copy the complete MPC/ARM64 plugin directory with its resources into `SD:/VST2 Plugins/` and restart to scan. Effects appear in Mixer FX; instruments appear in Synth (Shift+DATA to select the instrument). In FX, B3 switches the parameters/skin view; in Synth use Shift+B3. Hold Loop for the plugin action map.\r\n\r\nExamples covered by previous integration checks include Minicosm, Rodent Drive, Sinewz, Tape 90, Cortex Filter, MoonBass and Melodee Sample Engines. Compatibility depends on the individual plugin and build. Download plugins separately from their authors. [Plugin catalogue](https://samplemods.com/plugin/) · [Knob FX catalogue](https://samplemods.com/knob-fx/). Standalone SD-card apps use a separate launch path.\r\n\r\n## AM Grain 0.1.0 (VST2)\r\n\r\nExperimental stereo granular effect for **Akai MPC Sample with Am MOD** (ARM64). Extract the ZIP so the `VST2 Plugins` folder is at the root of the SD card, restart the MPC, then add **AM Grain** in **Mixer → FX**. Plugin loading was verified in both emulated firmware runtimes. Hardware audio testing is pending.\r\n\r\n[Download AM Grain](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/AM-Grain-0.1.0-mpc-arm64.zip) · [Installation (RU / EN)](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/AM-Grain-INSTALL.md)\r\n\r\n## Downloads\r\n\r\n| Firmware | Universal ZIP | SampleBoot-only ZIP |\r\n| --- | --- | --- |\r\n| 1.3.0.12 | [am-mod-r34c_1.3.zip](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/am-mod-r34c_1.3.zip) | [sampleboot-r34c_1.3.zip](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/sampleboot-r34c_1.3.zip) |\r\n| 1.4.0.8 Legacy | [am-mod-r34c_1.4.zip](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/am-mod-r34c_1.4.zip) | [sampleboot-r34c_1.4.zip](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/sampleboot-r34c_1.4.zip) |\r\n\r\nUse the installer with the ZIP that matches your MPC firmware. OS 1.4 requires your local official Akai 1.3.0.12 application to run Legacy mode. Preserve your projects and working boot module. [Windows installer](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/MPC-Sample-Mod-Installer.exe) · [Complete kit](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/r34c-release-kit.zip) · [SHA-256](https://github.com/AlekseyMalykh/am-mod/releases/download/r34c/SHA256SUMS)\r\n\r\n[Full release notes (English)](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/RELEASE_NOTES-r34c.md) · [Описание релиза (русский)](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/RELEASE_NOTES-r34c.ru.md) · [Установка и откат](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL-r34c.ru.md)\r\n",
+        "truncated": false
+      },
+      {
+        "tag": "r34b",
+        "name": "Am MOD r34b - Live Chords, Arrange and audio host improvements",
+        "prerelease": false,
+        "published_at": "2026-12-27T14:19:11Z",
+        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r34b",
+        "body": "# Am MOD r34b\n\nFor Akai MPC Sample **1.3.0.12** and **1.4.0.8 Legacy**.\n\n- Live Chords with held-note revoicing, chord names and animated arpeggio notes. In Arrange, normal Chop plays the saved slices of the selected Sample pad. For Chords, enable 16 Levels Tune and then press Chop.\n- Shared Synth monitoring and recording improvements, program/bank import, and Host OPT2 audio optimizations.\n- Two byte-identical clean builds (179 translation units), 22 regression groups, full UI on both firmware runtimes, and ten synthetic-card installation checks passed. Physical boot, sustained DSP load, complete on-device import and USB recording remain pending.\n\n## Interface previews\n\n| Live Chords | Arrange timeline |\n| --- | --- |\n| ![Live Chords: C and Em with highlighted arpeggio note](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/092ada9a81fe7e63c892d27fc38752425f5cf670/docs/media/chords-live.png) | ![Arrange timeline and selected MIDI block](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/092ada9a81fe7e63c892d27fc38752425f5cf670/docs/media/r34-rc1/arrange-timeline.png) |\n| **Mixer** | **AM Synth** |\n| ![Eight-channel mixer with meters](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/092ada9a81fe7e63c892d27fc38752425f5cf670/docs/media/r34-rc1/mixer-overview.png) | ![AM Synth oscillator and key setup panel](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/1c28d3c074f3ff1842d1e626433e5bb902273091/docs/media/r34b/synth-k-panel.png) |\n\n*Interface renders with test data. Live Chords is from r34b; the other previews show the r34 development interface.*\n\n## SampleMods external plugin support\n\nAM MOD hosts compatible **ARM64 VST2 and CLAP effects and instruments** from [SampleMods](https://samplemods.com/). Copy the complete MPC/ARM64 plugin directory with its resources into `SD:/VST2 Plugins/` and restart to scan. Effects appear in Mixer FX; instruments appear in Synth (Shift+DATA to select the instrument). In FX, B3 switches the parameters/skin view; in Synth use Shift+B3. Hold Loop for the plugin action map.\n\nExamples covered by previous integration checks include Minicosm, Rodent Drive, Sinewz, Tape 90, Cortex Filter, MoonBass and Melodee Sample Engines. Compatibility depends on the individual plugin and build. Download plugins separately from their authors. [Plugin catalogue](https://samplemods.com/plugin/) · [Knob FX catalogue](https://samplemods.com/knob-fx/). Standalone SD-card apps use a separate launch path.\n\n## Downloads\n\n| Firmware | Universal ZIP | SampleBoot-only ZIP |\n| --- | --- | --- |\n| 1.3.0.12 | [am-mod-r34b_1.3.zip](https://github.com/AlekseyMalykh/am-mod/releases/download/r34b/am-mod-r34b_1.3.zip) | [sampleboot-r34b_1.3.zip](https://github.com/AlekseyMalykh/am-mod/releases/download/r34b/sampleboot-r34b_1.3.zip) |\n| 1.4.0.8 Legacy | [am-mod-r34b_1.4.zip](https://github.com/AlekseyMalykh/am-mod/releases/download/r34b/am-mod-r34b_1.4.zip) | [sampleboot-r34b_1.4.zip](https://github.com/AlekseyMalykh/am-mod/releases/download/r34b/sampleboot-r34b_1.4.zip) |\n\nUse the installer with the ZIP that matches your MPC firmware. OS 1.4 requires your local official Akai 1.3.0.12 application to run Legacy mode. Preserve your projects and working boot module. [Windows installer](https://github.com/AlekseyMalykh/am-mod/releases/download/r34b/MPC-Sample-Mod-Installer.exe) · [Complete kit](https://github.com/AlekseyMalykh/am-mod/releases/download/r34b/r34b-release-kit.zip) · [SHA-256](https://github.com/AlekseyMalykh/am-mod/releases/download/r34b/SHA256SUMS)\n\n[Full release notes (English)](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/RELEASE_NOTES-r34b.md) · [Описание релиза (русский)](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/RELEASE_NOTES-r34b.ru.md) · [Установка и откат](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL-r34b.ru.md)\n",
+        "truncated": false
+      },
       {
         "tag": "r34-rc3",
         "name": "Am MOD r34 RC3 — Shared Synth & device fixes",
@@ -191,24 +218,6 @@
         "published_at": "2026-12-11T14:27:12Z",
         "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32e",
         "body": "## Am MOD r32e\r\n\r\nFor Akai MPC Sample firmware **1.3.0.12**. Runs from SD in RAM; no firmware flashing.\r\n\r\n- Arrange tempo maps: **Step / Linear**, saved points and Undo; hold Tempo to edit.\r\n- Independent playback for supported Pads/Synth/WAV arrangements; fixed Stop, repeat Play and transport handoffs. **Shift+Play** continues from inside Loop.\r\n- Six original Guitar pedals: **AM Hush, Squeeze, Lift, Copper, Gravel, Wool**.\r\n- Steps: stable pad colours, circular time, **Stop+DATA** edges and Chop/16 Levels insertion with Write Off.\r\n- Steps **K1**: 1/2/4/8…128 bars; **Shift+K1**: exact 1…128. Seq **Shift+K1** restores Bars; colour moves to **Shift+K3**. Metronome volume moves to Mod Settings → Quick; fixed “Unavailable”.\r\n- Steps/Events **Stop+Play** audition and optional stopped-cursor Step preview; green position strip follows the edit cursor.\r\n\r\n[Full release notes](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/RELEASE_NOTES-r32e.md) · [User guide](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/USER_GUIDE-r32e.md)\r\n\r\n### По-русски\r\n\r\nКарта темпа Arrange, самостоятельное воспроизведение, продолжение внутри Loop и шесть гитарных педалей. Исправлены мерцание Steps, прокрутка времени, вставка чопов, длина секвенции и громкость метронома. Обновлены сочетания клавиш, главная страница и инструкция.\r\n\r\n[Все изменения](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/RELEASE_NOTES-r32e.ru.md) · [Инструкция r32e](https://github.com/AlekseyMalykh/am-mod/blob/r32e/docs/USER_GUIDE-r32e.ru.md)\r\n\r\n### Install / Установка\r\n\r\nBack up projects and the card. Use **am-mod-r32e.zip** with **MPC-Sample-Mod-Installer.exe** (Windows) or **mpc_mod_installer.py** (macOS/Linux). The installer detects supported card/bootloader layouts. The SampleBoot and D.S.B ZIPs are alternative layouts; do not install all three archives together. Safely eject and restart.\r\n\r\nСохраните копии проектов и карты. Выберите **am-mod-r32e.zip** и карту в установщике. SampleBoot/D.S.B архивы — альтернативные раскладки. Не заменяйте корневой autorun загрузочного меню вручную. Безопасно извлеките карту и перезагрузите MPC.\r\n\r\nArrange/recording remain beta. **Variable-tempo export is not available**; recording/count-in/export still retain the legacy backend. WAV keeps its original speed/pitch. See the release notes for remaining limits.\r\n\r\nArrange и его запись остаются бета; экспорт переменного темпа пока недоступен. Полный список ограничений — в описании выше.\r\n\r\nAll 16 Henry Skillz effects remain bundled with permission. **Thank you Henry Skillz!** Author DSP is unchanged; private sources are not published. See [NOTICE](https://github.com/AlekseyMalykh/am-mod/blob/r32e/NOTICE.md). Checksums: **SHA256SUMS.txt**.\r\n",
-        "truncated": false
-      },
-      {
-        "tag": "r32c",
-        "name": "Am MOD r32c",
-        "prerelease": false,
-        "published_at": "2026-12-02T18:35:28Z",
-        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32c",
-        "body": "Am MOD r32c for Akai MPC Sample firmware **1.3.0.12**.\n\n- Arrange: independent new MIDI copies, live mute/move/trim, direct WAV regions, PM marks for muted pad rows, colour swatches and safer track editing.\n- Piano Roll: saved pitch/duration previews, pad audition, shared selection gestures and Shift+Play from the yellow cursor.\n- Recorder: simultaneous Synth MIDI + Mic/Rear/USB audio, common Count-in, existing-track destinations and improved monitoring/transitions.\n- 16 Levels: teal K panels for Transpose/Key/Scale and Shift Layout/Role/Colour, including Arrange. Pad 12 Caps Lock and momentary Shift for text entry.\n- Four Am MOD DSP effects, all three Multiband thresholds, and **16 Henry Skillz FX** with distinct displays and corrected K pages. Thank you Henry Skillz for permission to include your effects; author DSP is unchanged.\n\n[English notes](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/RELEASE_NOTES-r32c.md) · [Изменения и инструкция](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/RELEASE_NOTES-r32c.ru.md) · [Español](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/RELEASE_NOTES-r32c.es.md) · [Arrange guide](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/ARRANGE_GUIDE.md) · [Roadmap](https://github.com/AlekseyMalykh/am-mod/blob/r32c/docs/ROADMAP.md).\n\n![Henry Skillz FX](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r32c/docs/media/r32c/henry-skillz-fx.png)\n\n**Installation:** use `am-mod-r32c.zip` with the installer. It detects SampleBoot/D.S.B and preserves the boot menu. `sampleboot-r32c.zip` and `dsb-r32c.zip` are the corresponding pre-nested manual layouts. Safely eject the card before removal. Source and validation manifests are included in each ZIP.\n\nHost, ARM/QEMU, UBSan, full preload-constructor and production input-route checks passed. Arrange remains beta; final r32c hardware validation and a complete final Mixdown/Stems VM run are pending. Instrument settings remain shared; independent Synth instances, instrument routing, existing-clip overdub, automation and VST hosting are future work.\n",
-        "truncated": false
-      },
-      {
-        "tag": "r32b",
-        "name": "Am MOD r32b",
-        "prerelease": false,
-        "published_at": "2026-12-01T01:23:11Z",
-        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r32b",
-        "body": "**Русский:** [полный список изменений](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.ru.md) · **English:** [release notes](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.md) · **Español:** [notas](https://github.com/AlekseyMalykh/am-mod/blob/r32b/docs/RELEASE_NOTES-r32b.es.md)\n\nFor **Akai MPC Sample firmware 1.3.0.12**. Consolidates Piano Tests 1–5 on r32a. Feature code is identical to Piano Test 5, rebuilt as **r32b**. Arrange remains beta; final r32b hardware validation is pending.\n\n## Changes\n\n- **Sample Record:** Auto/Button start (K3, Auto by default); K1/fader Level, K2 Balance/Pan. Cleared pad targets on entry; assign every enabled source, then Auto waits for Threshold (−60 dB when disabled). Button records immediately, including silence. Recording pads blink red. Press a recording pad to save its group while others continue; a free pad starts that group's next take. Sources on one pad produce one WAV. Stop/close save started takes; an empty wait creates no sample. Fixed stale targets and deferred pad changes across projects.\n- **Input/Synth Mixer:** existing FX Chain left panel and fader, large L/R meters; K1 Balance/Pan, K2 Output, K3 Monitor. Erase + pads 13–16 confirms removal of that FX slot; Pad Bank resets follow the new assignments.\n- **Piano Roll:** Seq Record toggles cursor Write with pad velocity and Grid duration. Shared Step Edit/pattern/Arrange gestures, Note Repeat move on release, Shift+Erase copy/paste, Erase delete, rectangle selection, Tune/Chop and Undo/Redo. Shift+pad selects the nearest note on a row; B2 + pads selects whole rows.\n- **Arrange and transitions:** K1–K3 panel and Grid-aligned drawing; return from Sample to retained Arrange without Stop; corrected synth keyboard/record input ownership and hidden Recorder controls. Ordinary sequence restored after Stop.\n\n## Known issue: editing after leaving a playing Arrange\n\n**Step Edit may remain on service Seq 128. Edits there do not update the song's blocks and may be overwritten when Arrange is rendered again. Do not edit Seq 128.** Stop Arrange and wait for the ordinary sequence to return before editing, or open the intended block from stopped Arrange. Opening a block's Piano Roll during Play remains unavailable.\n\nPlayback/edit separation, a shared coloured transport bar and independent sequence recording over Arrange playback are planned, **not included in r32b**. Other open items: Count In, manual destination pads for Arrange takes, independent Arrange-to-Mixer routing, Piano Roll settings menu, section-name presets and pattern Length/Bars/extension on paste. Saving can pause the same pad group between takes. No separately confirmed Screen Mirror fix.\n\n## Downloads\n\n- **am-mod-r32b.zip** — normal package for the installer; the installer detects direct SD, D.S.B and SampleBoot layouts.\n- **sampleboot-r32b.zip** — manual SampleBoot layout under `autorun/mods/AM-Mod/`. Same library; install one layout, not both. Existing Piano Test modules are separate entries.\n- **MPC-Sample-Mod-Installer.exe** — unchanged installer from r32a.\n- **SHA256SUMS.txt** — checksums for both archives and the installer.\n\n## Validation\n\nAll 16 Test 5 regression reports match the current source hashes, including ARM/QEMU and UBSan checks. Fresh r32b full-library build, stock ARM ELF bootstrap/hook checks and production input routes passed. Both archive layouts contain the same 88 payload files; ZIP integrity, loader signatures, payload hashes and source provenance are verified. Source and reports are included under `SOURCE/`. **Final r32b validation on a physical MPC is still required.**\n",
         "truncated": false
       }
     ],
@@ -571,8 +580,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-27T10:53:16Z",
-    "last_commit_at": "2026-12-27T10:53:09Z",
+    "pushed_at": "2026-12-27T15:50:22Z",
+    "last_commit_at": "2026-12-27T15:50:09Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -10114,7 +10123,7 @@
     "pushed_at": "2026-12-25T17:30:31Z",
     "last_commit_at": "2026-12-25T17:30:02Z",
     "contributors": 3,
-    "open_issues": 36,
+    "open_issues": 40,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -10203,7 +10212,7 @@
     "full_name": "MeowMangler/FlexBeat-expansion",
     "database_id": 1511688036,
     "stars": 4,
-    "forks": 0,
+    "forks": 1,
     "pushed_at": "2026-12-25T18:30:35Z",
     "last_commit_at": "2026-12-25T18:30:34Z",
     "contributors": 1,
@@ -11222,8 +11231,8 @@
     "database_id": 1474080809,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-21T02:05:45Z",
-    "last_commit_at": "2026-12-21T01:59:56Z",
+    "pushed_at": "2026-12-27T21:48:33Z",
+    "last_commit_at": "2026-12-27T21:48:33Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "Apache-2.0",
@@ -14296,11 +14305,11 @@
     "full_name": "gmorb/mpc-vst-liminal-hz",
     "database_id": 1402486094,
     "stars": 4,
-    "forks": 1,
+    "forks": 2,
     "pushed_at": "2026-11-27T00:39:39Z",
     "last_commit_at": "2026-11-27T00:39:39Z",
     "contributors": 3,
-    "open_issues": 2,
+    "open_issues": 3,
     "license": "MIT",
     "description": "Liminal Hz for MPC OS - Convolution reverb plugin",
     "default_branch": "main",
@@ -14506,8 +14515,8 @@
     "database_id": 1466360060,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-26T07:33:24Z",
-    "last_commit_at": "2026-12-26T05:37:17Z",
+    "pushed_at": "2026-12-27T21:29:42Z",
+    "last_commit_at": "2026-12-27T05:10:40Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15064,8 +15073,8 @@
     "database_id": 1466411311,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-27T03:48:34Z",
-    "last_commit_at": "2026-12-27T03:48:32Z",
+    "pushed_at": "2026-12-27T15:13:55Z",
+    "last_commit_at": "2026-12-27T15:13:40Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15175,8 +15184,8 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 313,
-    "forks": 85,
+    "stars": 314,
+    "forks": 86,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
     "contributors": 2,
@@ -16110,12 +16119,12 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 326,
+    "stars": 325,
     "forks": 39,
-    "pushed_at": "2026-12-27T13:27:21Z",
-    "last_commit_at": "2026-12-27T07:45:55Z",
+    "pushed_at": "2026-12-27T21:59:56Z",
+    "last_commit_at": "2026-12-27T19:51:30Z",
     "contributors": 4,
-    "open_issues": 29,
+    "open_issues": 30,
     "license": "GPL-3.0",
     "description": "Custom firmware for M-VAVE FM-1",
     "default_branch": "main",
@@ -16123,12 +16132,30 @@
     "latest_release": null,
     "releases": [
       {
+        "tag": "ports-live-V10.9.71-live1",
+        "name": "JIANT FM V10.9.71-live1 for the MPC and Force (preview)",
+        "prerelease": true,
+        "published_at": "2026-12-27T15:26:05Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-live-V10.9.71-live1",
+        "body": "JIANT FM V10.9.71 as the whole instrument of a standalone Akai MPC (Live, Live II, One, One+, X, X SE, Key 37,\nKey 61, Force; Gen2 Live III, One G2, Key 37 G2, XL): JIANT's screen at 2x on the touch screen with the FM-1's buttons,\nencoders and keys around it, the MPC's pads, Q-Links, wheel and buttons as its panel. Free, GPL-3.0-only. Not a\nplugin: it runs in place of the MPC app while you use it, and EXIT gives the MPC app back.\n\n**Preview, not yet tried on an MPC: testers welcome** (please send `JIANT-FM/jiant-fm.log` with a report).\n\nNeeds MPC OS 3.10.1 or later with **Developer mode** on (Preferences > Enhancements > Developer Panel). Unzip\n`JIANT-FM-MPC-<version>.zip` at the top of a USB drive or SD card, **save your project**, insert the drive, answer\n**YES** to AUTORUN SCRIPT. Back: EXIT on the screen, or SHIFT + MAIN held 2 s. Nothing on the MPC is changed;\nturning it off and on always brings it up stock. Uninstall: delete `autorun.sh` and `JIANT-FM/` from the drive.\n\nDetails, the controls per model and what is not yet verified:\n[ports/mpc-live/README.md](https://github.com/juanjiant-bit/JIANT/blob/main/ports/mpc-live/README.md).\n`jiant-fm.json` is the entry for the Open MPC catalog's Alt OS tab (to be submitted once a device report exists).\n",
+        "truncated": false
+      },
+      {
         "tag": "ports-live-V10.9.69-live1",
         "name": "JIANT FM V10.9.69-live1 for the MPC and Force (preview)",
         "prerelease": true,
         "published_at": "2026-12-27T01:53:33Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-live-V10.9.69-live1",
         "body": "JIANT FM V10.9.69 as the whole instrument of a standalone Akai MPC (Live, Live II, One, One+, X, X SE, Key 37,\nKey 61, Force; Gen2 Live III, One G2, Key 37 G2, XL): JIANT's screen at 2x on the touch screen with the FM-1's buttons,\nencoders and keys around it, the MPC's pads, Q-Links, wheel and buttons as its panel. Free, GPL-3.0-only. Not a\nplugin: it runs in place of the MPC app while you use it, and EXIT gives the MPC app back.\n\n**Preview, not yet tried on an MPC: testers welcome** (please send `JIANT-FM/jiant-fm.log` with a report).\n\nNeeds MPC OS 3.10.1 or later with **Developer mode** on (Preferences > Enhancements > Developer Panel). Unzip\n`JIANT-FM-MPC-<version>.zip` at the top of a USB drive or SD card, **save your project**, insert the drive, answer\n**YES** to AUTORUN SCRIPT. Back: EXIT on the screen, or SHIFT + MAIN held 2 s. Nothing on the MPC is changed;\nturning it off and on always brings it up stock. Uninstall: delete `autorun.sh` and `JIANT-FM/` from the drive.\n\nDetails, the controls per model and what is not yet verified:\n[ports/mpc-live/README.md](https://github.com/juanjiant-bit/JIANT/blob/main/ports/mpc-live/README.md).\n`jiant-fm.json` is the entry for the Open MPC catalog's Alt OS tab (to be submitted once a device report exists).\n",
+        "truncated": false
+      },
+      {
+        "tag": "ports-V10.9.71-mpc1",
+        "name": "JIANT FM V10.9.71-mpc1 for the MPC Sample (preview)",
+        "prerelease": true,
+        "published_at": "2026-12-27T15:26:52Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.71-mpc1",
+        "body": "**JIANT FM V10.9.71 for the Akai MPC Sample: preview.** The FM-1's latest firmware, JIANT FM V10.9.71, as the MPC Sample's whole instrument, with the sample engines only a bigger CPU can run. Free and\nGPL-3.0. **Not yet tried on an MPC Sample: testers welcome.**\n\n| File | What it is |\n| --- | --- |\n| `JIANT-FM-MPC-Sample-V10.9.71-mpc1.zip` | JIANT FM for the **Akai MPC Sample**, started from the microSD card (README inside). |\n\n**New since the previous MPC preview (V10.9.69-mpc1):** the firmware up to **V10.9.71**: STEP takes notes up to the\npattern's LEN (it was 16), and EDIT held + PRESETS keeps EDIT's layer open.\n\n**Since V10.9.07-mpc1:** the firmware up to **V10.9.69**.\n\n- **MUTANT**, a new engine in ADD's place: a growling voice of formants, a downsampler and drives, with its own CHAIN\n  (three OTTs, an EQ, a clipper) and a second wave (MORE: B MODE AMT).\n- **DRUM-X** punchier (REF kicks with a sub, the 808's clap, harder snares) and **WHEEL**'s additive spectra.\n- **The visual pages**: the four parameters on top, the one turning grows in its place, the drum and the engines'\n  pictures bigger.\n- **ARRANGE**: REC records the parts played as stretches, PRESETS moves through the song; **change project while\n  playing** without cutting the tails.\n- **MENU > SYSTEM > GENERATIVE ON/OFF** (only manual programming when OFF); **GLO > MIDI OUT** a channel per track;\n  **PANIC** cuts the reverb's, delay's and chorus's tails too.\n- A project loaded now keeps its reverb's PRE (it went to 0 when its reverb type differed from the one playing).\n\n**Still here from V10.9.07-mpc1:** the firmware up to **V10.9.07**.\n\n- **A euclidean and harmonic ARP**: the ARP page is **MODE, HITS, STEPS, OCT** (1–4, UP, DN or CTR), the MOD page\n  **RATE, GATE, DEST, AMT**; OCT+ held gives **ROT, SRC, E2, SWING**. New modes **HARM, INV, STACK2, SPIRAL, SKIP,\n  MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; each hit can move TIMB, DEC, PAN, CUT, VEL, GATE, RATCH or OCT. A\n  double tap on ARP is **LATCH**. Old songs sound the same.\n- **A chord identifier**: three keys or more held, the chord is named in the header (root, quality and extensions,\n  slash chords too).\n- **USER KITS**: a DRUM track saved on SAVE > USER keeps its whole DRUM-X kit (the 8 sounds, MODE, LAYER, SEND, TONE,\n  GLUE, GAIN, MATH ...), listed after the factory kits and at the end of PRESETS.\n- **ANIMAL > DOG**, a fifth mode: barks from small yaps to big woofs, GROWL, RASP, and with HOWL a held note glides\n  into a howl (or a whine); factory presets **DOG** and **HOWL**. PRESETS now says the preset's name when it loads one.\n- **GEN rewritten**: a new groove, an ostinato or pedal bass, minor and modal harmonies.\n- **A new look**: round shapes everywhere, option knobs in a flat colour per state (OFF dark, ON violet, each option\n  its own), the knobs' cards back at the top with larger numbers and names, coloured dots that drift like microscopic\n  beings behind the pages, the engines' creatures (snails, FM bugs, ANALOG's being) more alive and floating, no floor\n  line under them.\n- **SCL > SCENE is gone** (to come back redesigned): SCL is KEY → CHORD → HARMONY; a project saved with SCENE loads and\n  plays without it.\n\n**Still in this preview, from V10.8.92-mpc2 / mpc3:** the pads play at the velocity they are hit with (a curve made\nfor the MPC's pads), **SHIFT + pads 13..16** pick their sensitivity (**OFF**, **SOFT**, **NORMAL**, **HARD**: the\nFM-1's MENU > CONTROL > VELOCITY, kept on the card); the fader (KNOB 4) and K1..K3 are absolute (bottom the minimum,\ntop the maximum, waiting for the fader to pass the value after a page change).\n\n**Only on the MPC Sample's bigger CPU** (not on the FM-1):\n\n- **Every track its own 8 voices** (48 in all), no CPU cutbacks; the load measured on the MPC's CPU, CPU on the screen.\n- **SAMPLE**: one shot with experimental modes (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), triggers (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), a feedback comb, DESTROY and resampling.\n- **GRAIN**: granular, with travel modes (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback with\n  shimmer, LIVE on the input or the master, and resampling.\n- **DRUM-X's sample layer**: SMORPH from synth to sample on every sound, five blends, slots, slices or a keyed kit.\n- **16 sample slots** (60 s each), recording, and the **SAMPLE BROWSER** on the SAMPLE button; WAVs from\n  `JIANT/Samples` on the card.\n\nA project made on the MPC opens on an FM-1: SAMPLE and GRAIN tracks play as ANALOG there, DRUM-X as its synth kit.\nProjects of the earlier MPC previews open here with their SAMPLE and GRAIN tracks as they were.\n\n**Install (microSD card):**\n\n1. MPC Sample on firmware 1.3.0.12 (on another firmware JIANT does not start and the stock app keeps running).\n2. Back up the card. Move away any `autorun` folder at its top.\n3. Unzip and copy the `autorun` folder to the top of the card; do not change anything inside it (it replaces the\n   previous preview's; `JIANT/flash.img` and `JIANT/Samples` stay).\n4. Put WAVs in `JIANT/Samples` if you like. Switch the MPC on: the stock app starts, then JIANT takes over the screen.\n5. Push the wheel to go back to the stock app; delete `autorun` to uninstall (`JIANT/flash.img` keeps your music).\n\n**Try it in the browser first:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblems and test reports: [Issues](https://github.com/juanjiant-bit/JIANT/issues). Sources: [`ports/`](https://github.com/juanjiant-bit/JIANT/tree/main/ports).\n\n---\n\n**JIANT FM V10.9.71 para la Akai MPC Sample: preview.** El último firmware de la FM-1, JIANT FM V10.9.71, como el instrumento entero de la MPC Sample, con los motores de samples que solo un CPU más\ngrande puede correr. Gratis, GPL-3.0. **Todavía no se probó en una MPC Sample: buscamos testers.**\n\n**Nuevo desde la preview anterior para la MPC (V10.9.69-mpc1):** el firmware hasta **V10.9.71**: STEP carga notas\nhasta el largo del patrón (LEN; antes hasta 16), y EDIT apretado + PRESETS deja abierta la capa de EDIT.\n\n**Desde V10.9.07-mpc1:** el firmware hasta **V10.9.69**.\n\n- **MUTANT**, un motor nuevo en el lugar de ADD: una voz que gruñe, con formantes, un downsampler y saturaciones, su\n  propia CHAIN (tres OTT, un EQ, un clipper) y una segunda onda (MORE: B MODE AMT).\n- **DRUM-X** con más golpe (bombos REF con sub, el clap de la 808, redoblantes más duros) y los espectros aditivos de\n  **WHEEL**.\n- **Las páginas visuales**: los cuatro parámetros arriba, el que gira crece en su lugar, la batería y los dibujos de\n  los motores más grandes.\n- **ARRANGE**: REC graba las partes tocadas como tramos, PRESETS recorre la canción; **cambiar de proyecto mientras\n  suena** sin cortar las colas.\n- **MENU > SYSTEM > GENERATIVE ON/OFF** (solo programación manual en OFF); **GLO > MIDI OUT** un canal por pista;\n  **PANIC** corta también las colas de la reverb, el delay y el chorus.\n- Un proyecto cargado ahora mantiene el PRE de su reverb (se iba a 0 si su tipo de reverb era otro que el que sonaba).\n\n**Sigue de V10.9.07-mpc1:** el firmware hasta **V10.9.07**.\n\n- **Un ARP euclídeo y armónico**: la página ARP es **MODE, HITS, STEPS, OCT** (1–4, UP, DN o CTR), la página MOD\n  **RATE, GATE, DEST, AMT**; con OCT+ apretado, **ROT, SRC, E2, SWING**. Modos nuevos **HARM, INV, STACK2, SPIRAL,\n  SKIP, MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; cada golpe puede mover TIMB, DEC, PAN, CUT, VEL, GATE, RATCH u\n  OCT. Doble toque en ARP es **LATCH**. Los temas viejos suenan igual.\n- **Un identificador de acordes**: con tres teclas o más apretadas, el acorde aparece en la cabecera (fundamental,\n  tipo y extensiones, también acordes con bajo).\n- **USER KITS**: una pista DRUM guardada en SAVE > USER guarda su kit DRUM-X entero (los 8 sonidos, MODE, LAYER, SEND,\n  TONE, GLUE, GAIN, MATH ...), en la lista después de los kits de fábrica y al final de PRESETS.\n- **ANIMAL > DOG**, un quinto modo: ladridos de chiquitos a enormes, GROWL, RASP, y con HOWL una nota sostenida sube\n  hasta un aullido (o un gemido); presets de fábrica **DOG** y **HOWL**. PRESETS ahora dice el nombre del preset al\n  cargarlo.\n- **GEN reescrito**: un groove nuevo, bajo ostinato o pedal, armonías menores y modales.\n- **Un look nuevo**: formas redondas en todo, knobs de opción con un color plano por estado (OFF oscuro, ON violeta,\n  cada opción el suyo), las tarjetas de los knobs otra vez arriba con números y nombres más grandes, puntitos de\n  colores que se mueven como seres microscópicos detrás de las páginas, los bichos de los motores (caracoles, bichitos\n  de FM, el ser de ANALOG) más vivos y flotando, sin línea de piso.\n- **SCL > SCENE ya no está** (vuelve rediseñado): SCL es KEY → CHORD → HARMONY; un proyecto guardado con SCENE carga y\n  suena sin él.\n\n**Sigue en esta preview, de V10.8.92-mpc2 / mpc3:** los pads suenan con la velocity del golpe (una curva hecha para\nlos pads de la MPC), **SHIFT + pads 13..16** eligen su sensibilidad (**OFF**, **SOFT**, **NORMAL**, **HARD**: MENU >\nCONTROL > VELOCITY de la FM-1, guardada en la tarjeta); el fader (KNOB 4) y K1..K3 son absolutos (abajo el mínimo,\narriba el máximo, esperando que el fader pase por el valor después de cambiar de página).\n\n**Solo en el CPU más grande de la MPC Sample** (no en la FM-1):\n\n- **Cada pista con sus 8 voces** (48 en total), sin recortes por CPU; la carga medida en el CPU de la MPC, CPU en pantalla.\n- **SAMPLE**: one shot con modos experimentales (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), disparos (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), un comb con feedback, DESTROY y resampleo.\n- **GRAIN**: granular, con recorridos (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback con\n  shimmer, LIVE sobre la entrada o el master, y resampleo.\n- **La capa de samples de DRUM-X**: SMORPH de la síntesis al sample en cada sonido, cinco mezclas, slots, slices o un\n  kit por teclas.\n- **16 slots de samples** (60 s cada uno), grabación y el **SAMPLE BROWSER** en el botón SAMPLE; WAVs desde\n  `JIANT/Samples` en la tarjeta.\n\nUn proyecto hecho en la MPC abre en una FM-1: las pistas SAMPLE y GRAIN suenan ahí como ANALOG, DRUM-X como su kit\nsintetizado. Los proyectos de las previews anteriores para la MPC abren acá con sus pistas SAMPLE y GRAIN como estaban.\n\n**Instalación (tarjeta microSD):**\n\n1. MPC Sample con el firmware 1.3.0.12 (con otro firmware JIANT no arranca y sigue la app de fábrica).\n2. Hacé un backup de la tarjeta. Si arriba de todo hay una carpeta `autorun`, movela a otro lado.\n3. Descomprimí y copiá la carpeta `autorun` arriba de todo en la tarjeta; no cambies nada adentro (reemplaza la de la\n   preview anterior; `JIANT/flash.img` y `JIANT/Samples` quedan).\n4. Si querés, poné WAVs en `JIANT/Samples`. Prendé la MPC: arranca la app de fábrica y después JIANT toma la pantalla.\n5. Apretá la rueda para volver a la app de fábrica; borrá `autorun` para desinstalar (`JIANT/flash.img` guarda tu música).\n\n**Probalo antes en el navegador:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblemas e informes de prueba: [Issues](https://github.com/juanjiant-bit/JIANT/issues).\n",
         "truncated": false
       },
       {
@@ -16141,6 +16168,51 @@
         "truncated": false
       },
       {
+        "tag": "eng-test0smk0001",
+        "name": "JIANT FM engine picker test0smk0001 (smk37-pro)",
+        "prerelease": true,
+        "published_at": "2026-12-27T17:21:51Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-test0smk0001",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (WHEEL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-sizes10971",
+        "name": "JIANT FM engine picker sizes10971",
+        "prerelease": true,
+        "published_at": "2026-12-27T15:26:49Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes10971",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-sizes-smk37-pro-save",
+        "name": "JIANT FM engine picker sizes-smk37-pro-save (smk37-pro-save)",
+        "prerelease": true,
+        "published_at": "2026-12-27T17:37:21Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes-smk37-pro-save",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-sizes-smk37-pro",
+        "name": "JIANT FM engine picker sizes-smk37-pro (smk37-pro)",
+        "prerelease": true,
+        "published_at": "2026-12-27T17:38:58Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes-smk37-pro",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-fdb6a40377d8",
+        "name": "JIANT FM engine picker fdb6a40377d8",
+        "prerelease": true,
+        "published_at": "2026-12-27T15:21:13Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-fdb6a40377d8",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-efe39a94cae2",
         "name": "JIANT FM engine picker efe39a94cae2",
         "prerelease": true,
@@ -16150,84 +16222,12 @@
         "truncated": false
       },
       {
-        "tag": "eng-c320c5d22482",
-        "name": "JIANT FM engine picker c320c5d22482",
-        "prerelease": true,
-        "published_at": "2026-12-27T13:27:21Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-c320c5d22482",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,INPUT,LOFI,MUTANT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-bfa2d11b7175",
-        "name": "JIANT FM engine picker bfa2d11b7175",
-        "prerelease": true,
-        "published_at": "2026-12-27T08:02:54Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-bfa2d11b7175",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,INPUT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-bca96f6e2046",
-        "name": "JIANT FM engine picker bca96f6e2046",
-        "prerelease": true,
-        "published_at": "2026-12-27T04:33:47Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-bca96f6e2046",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-a3d33fafeba4",
-        "name": "JIANT FM engine picker a3d33fafeba4",
-        "prerelease": true,
-        "published_at": "2026-12-27T11:45:27Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-a3d33fafeba4",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,MUTANT,PHASE,WHEEL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-99c77a0251bb",
-        "name": "JIANT FM engine picker 99c77a0251bb",
-        "prerelease": true,
-        "published_at": "2026-12-27T04:23:53Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-99c77a0251bb",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,MUTANT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-8389d2a4cf17",
-        "name": "JIANT FM engine picker 8389d2a4cf17",
-        "prerelease": true,
-        "published_at": "2026-12-27T11:34:03Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-8389d2a4cf17",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,LOFI,WAVE). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-830e223fb94b",
-        "name": "JIANT FM engine picker 830e223fb94b",
-        "prerelease": true,
-        "published_at": "2026-12-27T13:05:14Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-830e223fb94b",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,INPUT,MUTANT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
         "tag": "ports-V10.9.07-mpc1",
         "name": "JIANT FM V10.9.07-mpc1 for the MPC Sample (preview)",
         "prerelease": true,
         "published_at": "2026-12-11T22:40:06Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.07-mpc1",
         "body": "**JIANT FM V10.9.07 for the Akai MPC Sample: preview.** The FM-1's latest public firmware, JIANT FM V10.9.07, as the MPC Sample's whole instrument, with the sample engines only a bigger CPU can run. Free and\nGPL-3.0. **Not yet tried on an MPC Sample: testers welcome.**\n\n| File | What it is |\n| --- | --- |\n| `JIANT-FM-MPC-Sample-V10.9.07-mpc1.zip` | JIANT FM for the **Akai MPC Sample**, started from the microSD card (README inside). |\n\n**New since the previous MPC preview (V10.8.92-mpc3):** the firmware up to **V10.9.07**.\n\n- **A euclidean and harmonic ARP**: the ARP page is **MODE, HITS, STEPS, OCT** (1–4, UP, DN or CTR), the MOD page\n  **RATE, GATE, DEST, AMT**; OCT+ held gives **ROT, SRC, E2, SWING**. New modes **HARM, INV, STACK2, SPIRAL, SKIP,\n  MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; each hit can move TIMB, DEC, PAN, CUT, VEL, GATE, RATCH or OCT. A\n  double tap on ARP is **LATCH**. Old songs sound the same.\n- **A chord identifier**: three keys or more held, the chord is named in the header (root, quality and extensions,\n  slash chords too).\n- **USER KITS**: a DRUM track saved on SAVE > USER keeps its whole DRUM-X kit (the 8 sounds, MODE, LAYER, SEND, TONE,\n  GLUE, GAIN, MATH ...), listed after the factory kits and at the end of PRESETS.\n- **ANIMAL > DOG**, a fifth mode: barks from small yaps to big woofs, GROWL, RASP, and with HOWL a held note glides\n  into a howl (or a whine); factory presets **DOG** and **HOWL**. PRESETS now says the preset's name when it loads one.\n- **GEN rewritten**: a new groove, an ostinato or pedal bass, minor and modal harmonies.\n- **A new look**: round shapes everywhere, option knobs in a flat colour per state (OFF dark, ON violet, each option\n  its own), the knobs' cards back at the top with larger numbers and names, coloured dots that drift like microscopic\n  beings behind the pages, the engines' creatures (snails, FM bugs, ANALOG's being) more alive and floating, no floor\n  line under them.\n- **SCL > SCENE is gone** (to come back redesigned): SCL is KEY → CHORD → HARMONY; a project saved with SCENE loads and\n  plays without it.\n\n**Still in this preview, from V10.8.92-mpc2 / mpc3:** the pads play at the velocity they are hit with (a curve made\nfor the MPC's pads), **SHIFT + pads 13..16** pick their sensitivity (**OFF**, **SOFT**, **NORMAL**, **HARD**: the\nFM-1's MENU > CONTROL > VELOCITY, kept on the card); the fader (KNOB 4) and K1..K3 are absolute (bottom the minimum,\ntop the maximum, waiting for the fader to pass the value after a page change).\n\n**Only on the MPC Sample's bigger CPU** (not on the FM-1):\n\n- **Every track its own 8 voices** (48 in all), no CPU cutbacks; the load measured on the MPC's CPU, CPU on the screen.\n- **SAMPLE**: one shot with experimental modes (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), triggers (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), a feedback comb, DESTROY and resampling.\n- **GRAIN**: granular, with travel modes (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback with\n  shimmer, LIVE on the input or the master, and resampling.\n- **DRUM-X's sample layer**: SMORPH from synth to sample on every sound, five blends, slots, slices or a keyed kit.\n- **16 sample slots** (60 s each), recording, and the **SAMPLE BROWSER** on the SAMPLE button; WAVs from\n  `JIANT/Samples` on the card.\n\nA project made on the MPC opens on an FM-1: SAMPLE and GRAIN tracks play as ANALOG there, DRUM-X as its synth kit.\nProjects of the earlier MPC previews open here with their SAMPLE and GRAIN tracks as they were.\n\n**Install (microSD card):**\n\n1. MPC Sample on firmware 1.3.0.12 (on another firmware JIANT does not start and the stock app keeps running).\n2. Back up the card. Move away any `autorun` folder at its top.\n3. Unzip and copy the `autorun` folder to the top of the card; do not change anything inside it (it replaces the\n   previous preview's; `JIANT/flash.img` and `JIANT/Samples` stay).\n4. Put WAVs in `JIANT/Samples` if you like. Switch the MPC on: the stock app starts, then JIANT takes over the screen.\n5. Push the wheel to go back to the stock app; delete `autorun` to uninstall (`JIANT/flash.img` keeps your music).\n\n**Try it in the browser first:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblems and test reports: [Issues](https://github.com/juanjiant-bit/JIANT/issues). Sources: [`ports/`](https://github.com/juanjiant-bit/JIANT/tree/main/ports).\n\n---\n\n**JIANT FM V10.9.07 para la Akai MPC Sample: preview.** El último firmware público de la FM-1, JIANT FM V10.9.07, como el instrumento entero de la MPC Sample, con los motores de samples que solo un CPU más\ngrande puede correr. Gratis, GPL-3.0. **Todavía no se probó en una MPC Sample: buscamos testers.**\n\n**Nuevo desde la preview anterior para la MPC (V10.8.92-mpc3):** el firmware hasta **V10.9.07**.\n\n- **Un ARP euclídeo y armónico**: la página ARP es **MODE, HITS, STEPS, OCT** (1–4, UP, DN o CTR), la página MOD\n  **RATE, GATE, DEST, AMT**; con OCT+ apretado, **ROT, SRC, E2, SWING**. Modos nuevos **HARM, INV, STACK2, SPIRAL,\n  SKIP, MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; cada golpe puede mover TIMB, DEC, PAN, CUT, VEL, GATE, RATCH u\n  OCT. Doble toque en ARP es **LATCH**. Los temas viejos suenan igual.\n- **Un identificador de acordes**: con tres teclas o más apretadas, el acorde aparece en la cabecera (fundamental,\n  tipo y extensiones, también acordes con bajo).\n- **USER KITS**: una pista DRUM guardada en SAVE > USER guarda su kit DRUM-X entero (los 8 sonidos, MODE, LAYER, SEND,\n  TONE, GLUE, GAIN, MATH ...), en la lista después de los kits de fábrica y al final de PRESETS.\n- **ANIMAL > DOG**, un quinto modo: ladridos de chiquitos a enormes, GROWL, RASP, y con HOWL una nota sostenida sube\n  hasta un aullido (o un gemido); presets de fábrica **DOG** y **HOWL**. PRESETS ahora dice el nombre del preset al\n  cargarlo.\n- **GEN reescrito**: un groove nuevo, bajo ostinato o pedal, armonías menores y modales.\n- **Un look nuevo**: formas redondas en todo, knobs de opción con un color plano por estado (OFF oscuro, ON violeta,\n  cada opción el suyo), las tarjetas de los knobs otra vez arriba con números y nombres más grandes, puntitos de\n  colores que se mueven como seres microscópicos detrás de las páginas, los bichos de los motores (caracoles, bichitos\n  de FM, el ser de ANALOG) más vivos y flotando, sin línea de piso.\n- **SCL > SCENE ya no está** (vuelve rediseñado): SCL es KEY → CHORD → HARMONY; un proyecto guardado con SCENE carga y\n  suena sin él.\n\n**Sigue en esta preview, de V10.8.92-mpc2 / mpc3:** los pads suenan con la velocity del golpe (una curva hecha para\nlos pads de la MPC), **SHIFT + pads 13..16** eligen su sensibilidad (**OFF**, **SOFT**, **NORMAL**, **HARD**: MENU >\nCONTROL > VELOCITY de la FM-1, guardada en la tarjeta); el fader (KNOB 4) y K1..K3 son absolutos (abajo el mínimo,\narriba el máximo, esperando que el fader pase por el valor después de cambiar de página).\n\n**Solo en el CPU más grande de la MPC Sample** (no en la FM-1):\n\n- **Cada pista con sus 8 voces** (48 en total), sin recortes por CPU; la carga medida en el CPU de la MPC, CPU en pantalla.\n- **SAMPLE**: one shot con modos experimentales (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), disparos (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), un comb con feedback, DESTROY y resampleo.\n- **GRAIN**: granular, con recorridos (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback con\n  shimmer, LIVE sobre la entrada o el master, y resampleo.\n- **La capa de samples de DRUM-X**: SMORPH de la síntesis al sample en cada sonido, cinco mezclas, slots, slices o un\n  kit por teclas.\n- **16 slots de samples** (60 s cada uno), grabación y el **SAMPLE BROWSER** en el botón SAMPLE; WAVs desde\n  `JIANT/Samples` en la tarjeta.\n\nUn proyecto hecho en la MPC abre en una FM-1: las pistas SAMPLE y GRAIN suenan ahí como ANALOG, DRUM-X como su kit\nsintetizado. Los proyectos de las previews anteriores para la MPC abren acá con sus pistas SAMPLE y GRAIN como estaban.\n\n**Instalación (tarjeta microSD):**\n\n1. MPC Sample con el firmware 1.3.0.12 (con otro firmware JIANT no arranca y sigue la app de fábrica).\n2. Hacé un backup de la tarjeta. Si arriba de todo hay una carpeta `autorun`, movela a otro lado.\n3. Descomprimí y copiá la carpeta `autorun` arriba de todo en la tarjeta; no cambies nada adentro (reemplaza la de la\n   preview anterior; `JIANT/flash.img` y `JIANT/Samples` quedan).\n4. Si querés, poné WAVs en `JIANT/Samples`. Prendé la MPC: arranca la app de fábrica y después JIANT toma la pantalla.\n5. Apretá la rueda para volver a la app de fábrica; borrá `autorun` para desinstalar (`JIANT/flash.img` guarda tu música).\n\n**Probalo antes en el navegador:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblemas e informes de prueba: [Issues](https://github.com/juanjiant-bit/JIANT/issues).\n",
-        "truncated": false
-      },
-      {
-        "tag": "ports-V10.8.92-mpc3",
-        "name": "JIANT FM V10.8.92-mpc3 for the MPC Sample (preview)",
-        "prerelease": true,
-        "published_at": "2026-12-10T15:58:07Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.8.92-mpc3",
-        "body": "**JIANT FM V10.8.92 for the Akai MPC Sample: preview.** The FM-1's latest public firmware, JIANT FM V10.8.92, as the MPC Sample's whole instrument, with the sample engines only a bigger CPU can run. Free and\nGPL-3.0. **Not yet tried on an MPC Sample: testers welcome.**\n\n| File | What it is |\n| --- | --- |\n| `JIANT-FM-MPC-Sample-V10.8.92-mpc3.zip` | JIANT FM for the **Akai MPC Sample**, started from the microSD card (README inside). |\n\n**Fixed in V10.8.92-mpc3:** the pads played every note at the same velocity (100), however hard they were hit. Now\neach hit plays at its own velocity, on every track and engine (chords, arp, recording and MIDI OUT too), through a curve\nmade for the MPC's pads: a soft hit is clearly softer, a light-medium one already reaches high values.\n\n**New in V10.8.92-mpc3:** **SHIFT + pads 13..16** pick the pads' sensitivity: **OFF** (every hit 100), **SOFT** (the\nmost sensitive), **NORMAL** (the default), **HARD**. It is the FM-1's MENU > CONTROL > **VELOCITY** (hold HOME for the\nMENU; **VEL MIN** there sets the softest hit's floor), kept on the card with the settings, and shown at the left of the\nscreen. A held pad lights as bright as it was hit.\n\n**Fixed in V10.8.92-mpc2:** the fader (KNOB 4) and K1..K3 moved their parameter by the wrong amount (too far when moved\nfast, a short list at once, a wide value not to its end). Now they are absolute: bottom the minimum, top the maximum,\nproportional between, on every page; after a page change the parameter waits until the fader passes its value (no jumps).\n\n**New since the previous MPC preview (V10.8.48-mpc1):** the firmware up to **V10.8.92**.\n\n- **Mitosis**, a new start: a cell born in the middle of the screen splits in two and\n  writes \"jiant\" and \"bio\". The engines' beings now **wander** across their picture while they sound.\n- **WAVE**, a new wavetable engine: JIANT BYTE's 16 waves as tables, A / B MIX, POS, WARP, DETUNE, SUB, and six tables of\n  your own (U1..U6) from JIANT Studio.\n- **MATH**: formulas of your own (**USER**), **TIME** (KEY / LOCK / TEMPO), **WAVE SYNC**, and **BYTE MORPH** between two\n  formulas (ALGO B).\n- **SEQ EDIT at your fingertips**: KNOB 4 moves the selection at once (NUDGE, ROTATE, SHIFT, TRANSP, OCTAVE, STRETCH),\n  one UNDO a turn; STRETCH, SQUEEZE, REPEAT, DUP, GENERATE and RANDOM; RAMP as a modulation source.\n- **LIFE** grows up: extreme at 100, a slow memory and a ring that mutates every 4 bars; **LIFE FX** plays the sends\n  (dub throws, tail cuts, space that opens up, send sequences that stretch).\n- **GLO > PADS** (the keys as pads: PLAY, MUTE, RESET), **GLO > ENV** (one GLOBAL ENVELOPE for every track),\n  **FX > OTT** (a two-band compressor on each track), **FX > GATE**, the **DJ FILTER** on FX + KNOB 1, **REPEAT** on the\n  beat, **SAVE LOOP** into one part of a project.\n- **GENE** from JIANT BYTE's generator (song plans, grich, OTT on the electronic genres) and **RADIO ONDA**: the scope\n  as an orbit around the knob, coloured by the loudest track; HOME > **VISUAL**, the screen saver.\n- **DRONE CLAY**'s keys play notes and record its strikes; a new **ROOM** reverb; a quieter, cleaner mix (no bitcrushed\n  tails at any MASTER level).\n\n**Only on the MPC Sample's bigger CPU** (not on the FM-1):\n\n- **Every track its own 8 voices** (48 in all), no CPU cutbacks; the load measured on the MPC's CPU, CPU on the screen.\n- **SAMPLE**: one shot with experimental modes (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), triggers (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), a feedback comb, DESTROY and resampling.\n- **GRAIN**: granular, with travel modes (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback with\n  shimmer, LIVE on the input or the master, and resampling.\n- **DRUM-X's sample layer**: SMORPH from synth to sample on every sound, five blends, slots, slices or a keyed kit.\n- **16 sample slots** (60 s each), recording, and the **SAMPLE BROWSER** on the SAMPLE button; WAVs from\n  `JIANT/Samples` on the card.\n\nA project made on the MPC opens on an FM-1: SAMPLE and GRAIN tracks play as ANALOG there, DRUM-X as its synth kit.\nProjects of V10.8.48-mpc1 open here with their GRAIN tracks as GRAIN.\n\n**Install (microSD card):**\n\n1. MPC Sample on firmware 1.3.0.12 (on another firmware JIANT does not start and the stock app keeps running).\n2. Back up the card. Move away any `autorun` folder at its top.\n3. Unzip and copy the `autorun` folder to the top of the card; do not change anything inside it (it replaces the\n   previous preview's; `JIANT/flash.img` and `JIANT/Samples` stay).\n4. Put WAVs in `JIANT/Samples` if you like. Switch the MPC on: the stock app starts, then JIANT takes over the screen.\n5. Push the wheel to go back to the stock app; delete `autorun` to uninstall (`JIANT/flash.img` keeps your music).\n\n**Try it in the browser first:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblems and test reports: [Issues](https://github.com/juanjiant-bit/JIANT/issues). Sources: [`ports/`](https://github.com/juanjiant-bit/JIANT/tree/main/ports).\n\n---\n\n**JIANT FM V10.8.92 para la Akai MPC Sample: preview.** El último firmware público de la FM-1, JIANT FM V10.8.92, como el instrumento entero de la MPC Sample, con los motores de samples que solo un CPU más\ngrande puede correr. Gratis, GPL-3.0. **Todavía no se probó en una MPC Sample: buscamos testers.**\n\n**Arreglado en V10.8.92-mpc3:** los pads tocaban todas las notas con la misma velocity (100), sin importar la fuerza\ndel golpe. Ahora cada golpe suena con su propia velocity, en todos los tracks y motores (acordes, arp, grabación y MIDI\nOUT también), con una curva hecha para los pads de la MPC: un golpe suave suena claramente más suave, uno medio-liviano\nya llega a valores altos.\n\n**Nuevo en V10.8.92-mpc3:** **SHIFT + pads 13..16** eligen la sensibilidad de los pads: **OFF** (todos los golpes a\n100), **SOFT** (la más sensible), **NORMAL** (la de fábrica), **HARD**. Es MENU > CONTROL > **VELOCITY** de la FM-1\n(mantené HOME para el MENU; **VEL MIN** ahí fija el piso del golpe más suave), se guarda en la tarjeta con los ajustes y\nse ve a la izquierda de la pantalla. Un pad apretado se ilumina tan fuerte como se lo golpeó.\n\n**Arreglado en V10.8.92-mpc2:** el fader (KNOB 4) y K1..K3 movían su parámetro una cantidad equivocada (de más al moverlos\nrápido, una lista corta de una, un valor amplio sin llegar al final). Ahora son absolutos: abajo el mínimo, arriba el\nmáximo, proporcional en el medio, en todas las páginas; al cambiar de página el parámetro espera a que el fader pase por\nsu valor (sin saltos).\n\n**Nuevo desde la preview anterior para la MPC (V10.8.48-mpc1):** el firmware hasta **V10.8.92**.\n\n- **Mitosis**, un arranque nuevo: una célula nace en el centro de la pantalla, se parte\n  en dos y escribe \"jiant\" y \"bio\". Los seres de los motores ahora **pasean** por su dibujo mientras suenan.\n- **WAVE**, un motor nuevo de wavetables: las 16 ondas de JIANT BYTE como tablas, A / B MIX, POS, WARP, DETUNE, SUB, y\n  seis tablas propias (U1..U6) desde JIANT Studio.\n- **MATH**: fórmulas propias (**USER**), **TIME** (KEY / LOCK / TEMPO), **WAVE SYNC** y **BYTE MORPH** entre dos\n  fórmulas (ALGO B).\n- **SEQ EDIT al toque**: KNOB 4 mueve la selección en el momento (NUDGE, ROTATE, SHIFT, TRANSP, OCTAVE, STRETCH), un\n  UNDO por giro; STRETCH, SQUEEZE, REPEAT, DUP, GENERATE y RANDOM; RAMP como fuente de modulación.\n- **LIFE** crece: extrema en 100, con memoria lenta y un anillo que muta cada 4 compases; **LIFE FX** toca los envíos\n  (tiros dub, cortes de colas, espacio que se abre, secuencias de envíos que se estiran).\n- **GLO > PADS** (las teclas como pads: PLAY, MUTE, RESET), **GLO > ENV** (una ENVOLVENTE GLOBAL para todas las\n  pistas), **FX > OTT** (un compresor de dos bandas en cada pista), **FX > GATE**, el **DJ FILTER** en FX + KNOB 1,\n  **REPEAT** a tiempo, **SAVE LOOP** en una sola parte de un proyecto.\n- **GENE** con el generador de JIANT BYTE (planes de tema, grich, OTT en los géneros electrónicos) y **RADIO ONDA**: el\n  scope como una órbita alrededor de la perilla, del color de la pista que más suena; HOME > **VISUAL**, el protector\n  de pantalla.\n- Las teclas de **DRONE CLAY** tocan notas y graban sus golpes; un **ROOM** nuevo; una mezcla más limpia (sin colas con\n  bitcrush a ningún nivel de MASTER).\n\n**Solo en el CPU más grande de la MPC Sample** (no en la FM-1):\n\n- **Cada pista con sus 8 voces** (48 en total), sin recortes por CPU; la carga medida en el CPU de la MPC, CPU en pantalla.\n- **SAMPLE**: one shot con modos experimentales (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), disparos (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), un comb con feedback, DESTROY y resampleo.\n- **GRAIN**: granular, con recorridos (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback con\n  shimmer, LIVE sobre la entrada o el master, y resampleo.\n- **La capa de samples de DRUM-X**: SMORPH de la síntesis al sample en cada sonido, cinco mezclas, slots, slices o un\n  kit por teclas.\n- **16 slots de samples** (60 s cada uno), grabación y el **SAMPLE BROWSER** en el botón SAMPLE; WAVs desde\n  `JIANT/Samples` en la tarjeta.\n\nUn proyecto hecho en la MPC abre en una FM-1: las pistas SAMPLE y GRAIN suenan ahí como ANALOG, DRUM-X como su kit\nsintetizado. Los proyectos de V10.8.48-mpc1 abren acá con sus pistas GRAIN como GRAIN.\n\n**Instalación (tarjeta microSD):**\n\n1. MPC Sample con el firmware 1.3.0.12 (con otro firmware JIANT no arranca y sigue la app de fábrica).\n2. Hacé un backup de la tarjeta. Si arriba de todo hay una carpeta `autorun`, movela a otro lado.\n3. Descomprimí y copiá la carpeta `autorun` arriba de todo en la tarjeta; no cambies nada adentro (reemplaza la de la\n   preview anterior; `JIANT/flash.img` y `JIANT/Samples` quedan).\n4. Si querés, poné WAVs en `JIANT/Samples`. Prendé la MPC: arranca la app de fábrica y después JIANT toma la pantalla.\n5. Apretá la rueda para volver a la app de fábrica; borrá `autorun` para desinstalar (`JIANT/flash.img` guarda tu música).\n\n**Probalo antes en el navegador:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblemas e informes de prueba: [Issues](https://github.com/juanjiant-bit/JIANT/issues).\n",
         "truncated": false
       }
     ],
@@ -16427,7 +16427,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 60,
+    "open_issues": 63,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -17359,11 +17359,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 248,
-    "forks": 176,
-    "pushed_at": "2026-12-27T12:48:22Z",
-    "last_commit_at": "2026-12-27T12:48:21Z",
-    "contributors": 157,
-    "open_issues": 111,
+    "forks": 178,
+    "pushed_at": "2026-12-27T22:06:27Z",
+    "last_commit_at": "2026-12-27T22:06:26Z",
+    "contributors": 158,
+    "open_issues": 124,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17408,8 +17408,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-27T12:50:25Z",
-    "last_commit_at": "2026-12-27T12:50:21Z",
+    "pushed_at": "2026-12-27T22:21:54Z",
+    "last_commit_at": "2026-12-27T22:21:51Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -17823,8 +17823,8 @@
     "database_id": 1434987820,
     "stars": 167,
     "forks": 12,
-    "pushed_at": "2026-12-22T17:04:04Z",
-    "last_commit_at": "2026-12-22T17:04:03Z",
+    "pushed_at": "2026-12-27T19:16:55Z",
+    "last_commit_at": "2026-12-27T19:15:44Z",
     "contributors": 1,
     "open_issues": 46,
     "license": null,
@@ -17832,10 +17832,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.5.2",
-      "published_at": "2026-12-07T22:51:06Z"
+      "tag": "v0.6",
+      "published_at": "2026-12-27T19:16:56Z"
     },
     "releases": [
+      {
+        "tag": "v0.6",
+        "name": "SampQOL OS 0.6 (beta)",
+        "prerelease": false,
+        "published_at": "2026-12-27T19:16:56Z",
+        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.6",
+        "body": "SampQOL 0.6 is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0.12, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\"). All changes since version 0.5.2 are below.\n\n## Highlights\n\n- Keygroups: play one sample over the pads in a scale, with chords and a piano roll. Load Kit loads keygroup programs, for example an Akai expansion bass.\n- Layers: one pad plays up to 8 samples, for example 3 snares on one pad. The layers play together, by velocity (as velocity layers on the large MPC), one after the other or at random.\n- Save drumkits: save a drum track as a drumkit, with all its samples and the effects of the track and the pads. Load Kit loads it again, on this MPC or on another one with SampQOL.\n- Multi-Core Audio: drum and keygroup tracks play on 3 CPU cores, not on 1. A heavy project with many inserts clicks much less.\n- Smooth, responsive screen: the display sends only the parts of the screen that change, and the play position updates 60 times per second. Bars, the play position and knob values move smoothly. With thanks to Kerem Kilic (Melodee).\n- Vintage MPC sound: record, resample and play with the sound of an old 12-bit sampler. Each project keeps its sound. With thanks to Lanny C (LA-2500, MPC-600-S).\n- Mute Quantize: pad mutes, track mutes and UNMUTE ALL wait for the next grid line, so a mute starts on the beat.\n- MPC 3000 timing + swing: record on the 96 PPQN grid of the MPC 3000 and swing as the MPC 3000. With thanks to Lanny C (LA-2500, MPC-600-S).\n- Effect presets: load and save presets of plugins and stock effects.\n- Expansions in Sample Select: load the kits of your Akai expansions from the SD card.\n- Type names on the pads, as on a (older) phone.\n\n## New in 0.6\n\n- Keygroup tracks: SAMPLE screen, B2 page, SHIFT + B3 (To Keygroup) makes a keygroup track from the pad. The pads play the sample in a scale, from the KEYS root of the pad: pad D01 plays the sample at its own pitch, each next pad one step higher. Pad banks A to C go down the scale, E to H go up. A keygroup track opens on bank D; a drum track after it gets its bank back. On the B2 page, K1 sets the key, K2 the scale and K3 the octave. SHIFT + K1 sets a chord: each pad plays the chord of the scale.\n- Keygroup tracks: the pads of the key are orange, the other pads white. During play, each note lights its pad. Tuner B3 Apply sets the root note. Sample Select asks: Replace the sample in the keygroup, or make a New Track. CHOP, 16 LEVELS, LOOP, pad mutes, Sample Record, Erase Pad and COPY of a pad do not work on a keygroup track (hold MUTE still opens Track Mute; ERASE + pad while playing erases the notes of that pad). On the SAMPLE screen, SHIFT + B1 / B2 do the same as B1 / B2 (no Loop Lock, no Normalize).\n- Keygroup tracks: the Pad View is a piano roll, with a piano keyboard at the left. In Steps you add, copy, erase and mute notes, and SHIFT + K3 transposes them. Settings > Piano Roll and Piano Key Names set what it shows.\n- Keygroup tracks: an Arp. On the Tune page, SHIFT + K2 sets the pattern and SHIFT + K3 the octaves. With NOTE REPEAT, the held notes play one at a time. The held pads stay lit, and the pad of each note lights up when it plays. Each keygroup track keeps its own Arp.\n- FADER: on a keygroup track, Pad Volume sets the track volume. You need not change the FADER menu when you go from a drum track to a keygroup track.\n- Keygroup tracks have the Layers page too: up to 8 layers in each zone. With more zones, the page edits the zone of the last pad that you push.\n- Load Kit of a keygroup program (.xpm or .xtd, for example an Akai expansion bass) makes a keygroup track with its keygroups, velocity layers, envelopes, filter and LFO. B2 (Notes) gives the new track the notes of the current keygroup track, to hear them with another kit. A WAV that is already in the project is not copied again.\n- Keygroup tracks have their own inserts on the Mixer (Track level). The Mixer opens there: a keygroup track has no Pad level. Dup. Track copies a keygroup track, with or without its events.\n- Save Keygroup: SHIFT + SAMPLE SELECT on a keygroup track saves the keygroup as a .xpm program with its samples, in a new folder with the name of the keygroup. Load Kit loads it again.\n- Bounce: SHIFT + B3 \"Bounce\" on the SAMPLE screen (or Track View, SHIFT + B3 \"Dupl/Bounce\", then B3) on a keygroup track records its part of the current sequence into one sample on a drum pad (a pad you pick, or a new drum track). The pad plays it at the same level, and the keygroup track is muted in that sequence. One UNDO removes it.\n- SAMPLE screen, Layers page (B2): put up to 8 samples on one pad. Play mode Stack, Velocity, Cycle or Random. Each layer has its own level, tune, offset and velocity range. The project stays a normal MPC project: a stock MPC Sample plays the layers too.\n- Layers page, Sample Select: push your pad to try the file in the full pad, with all its layers and effects. Push the ENCODER to keep the file. B1 (Back) puts the old sample back.\n- Layers page (drum track): copy the layers of a different pad onto your pad. Try each pad and hear it before you keep it.\n- Settings > Layers Page: Hide hides the Layers page on a drum track (B2 shows Tune and Play only, as in stock). The layers of a pad still play. A keygroup track always has its Layers page. Default Show.\n- Load Kit on a .xpm or .xtd file loads the layers of each pad (up to 8) with their settings: velocity range, level, pan, tune, start, end, reverse and play mode. The pad volume and pan, the Amp Env, the Filt Env and the filter (type, cutoff, resonance) of the kit also load. Also the mute group, Mono / Poly, Sample Play (One Shot, Note On) and Warp (sample tempo, stretch, Seq) of each pad. While the sequencer records, Load Kit does not load and asks you to stop the recording first.\n- Load Kit on a .xpm or .xtd file also loads the loop of each layer (Forward, Ping-pong, Rev Loop and the loop start). Save Drumkit saves it.\n- Resample one pad on a pad with layers: keep the layers (one new sample for each layer), only layer 1, or all layers in one sample.\n- Multi-Core Audio: drum and keygroup tracks play on 3 CPU cores, not on 1. A heavy project with many inserts clicks much less. Turn it off in Settings > Multi-Core Audio (it applies after a restart).\n- Settings > Sound: Vintage MPC. All pads play as on an old 12-bit sampler (pitch without interpolation). Recordings and resamples get the same sound. Each project keeps its Sound. With thanks to LA-2500 (MPC-600-S).\n- Vintage MPC sound when you load or resample: Settings > Load Sound (Sample Select), Settings > Drumkit / Keygroup Sound (Load Kit) and Resample Pad K2 give each new sample a 12-bit / 29.76 kHz sound. Drumkit / Keygroup Sound Always Ask (default) asks at each Load Kit.\n- Input FX page, K2 and K3: the rate (7 to 44.1 kHz) and bits (4 to 24) of a recording. SHIFT + K2 and SHIFT + K3 set normalize and anti-alias. 44.1 kHz / 24 bit is Clean, as in stock. The take becomes a real sample in that format, also with To Seq and Looper. With thanks to LA-2500 (MPC-600-S).\n- Mute Quantize: while the sequence plays, pad mutes, track mutes and UNMUTE ALL wait for the next grid line, so a mute starts on the beat. A recording puts the mute on the line. Turn it on in Track Mute (B1) or in Settings.\n- Settings > Timing + Swing: MPC 3000. The sequencer records on the 96 PPQN grid of the MPC 3000, and Swing (Time Correct, Rec Quantize, Note Repeat) swings as the MPC 3000. RT Swing (SEQ, K3) moves in the 13 MPC 3000 swing steps of the 1/16 grid. With thanks to LA-2500 (MPC-600-S).\n- Explode: B2 in the question picks This Seq or All Seqs. All Seqs uses the notes of all sequences: each pad gets one track with its notes in each sequence, and the old track is muted in each sequence where it has notes. During Explode the MPC shows its progress, and after it the number of new tracks.\n- Step Edit (Pad View and Track View): 16 LEVELS works. Play and record with Velocity, Filter, Tune or Scale, also with SEQ RECORD while the sequence is stopped. Not on keygroup tracks and not with Steps on.\n- Pad View Spread of a chopped pad, Steps off: the pads play the slices, as in Chop Mode. Pad 1 plays slice 1, PAD BANK B plays slices 17 to 32. Note Repeat and recording play the slice too. With the sequence stopped, REC + a pad adds that slice at the cursor, as in the Pad View. The pads light as in Chop Mode, and a slice that plays lights up white.\n- Pad View and Track View: MUTE on notes of a muted track (for example the old track after Explode) shows \"Track Muted\". Unmute the track in Track Mute.\n- Hold SEQ and push PAD BANK (or hold PAD BANK, then SEQ): select the sequence bank without the SEQ screen, also on the Pad FX, Flex Beat and SEQ screens. A tap = the next bank; hold PAD BANK and push pad 1-8 = bank A-H. Pads 1-8 show which banks have sequences: yellow = used, dim yellow = empty.\n- Song: ERASE removes the selected row, SHIFT + ERASE copies it, + and - move it up and down (with UNDO). LOOP plays the current row again and again while the song plays; the B2 label shows LOOP and the sequence (LOOP A03), and the LOOP button lights.\n- Song: the pads light only the sequences with events, in the SEQ screen colours (magenta = current).\n- Settings > Track Mutes Per Seq and Pad Mutes Per Seq: Off uses one set of mutes for all sequences, as in stock. The default stays On. Restart the MPC after a change.\n- Settings > FX Tails on Mute: Ring Out (with Mute Type Audio): a pad or track mute stops the sound, but the delay and reverb tails of the insert effects ring out. After the unmute you hear a long sample again from that point.\n- Settings > Full Level Default: FULL LEVEL (SHIFT + PAD 1) is on or off when the MPC starts and at New Project.\n- FULL LEVEL is kept with the project: Save Project keeps it, and it comes back when you open the project or a template. A project saved before keeps the FULL LEVEL that is on when you open it.\n- Settings: Tap Tempo Round rounds the tapped tempo to a whole or a half BPM.\n- Save drumkits: a drum track goes into a drum program (.xpm) with a copy of its samples and the insert effects of the track and the pads. SHIFT + SAMPLE SELECT on a drum track asks: Sample (the stock Save Sample) or Drumkit. Load Kit loads the drumkit again with the same pad values and effects.\n- Expansions in Sample Select: with an SD card, B2 steps through Internal, External and Expansions. Expansions opens the folder Expansions on the SD card (the MPC makes it when it is not there) and shows only kits and folders. Put your unpacked expansions there and load a drum or keygroup kit with B3 (Load Kit). Back stops at the Expansions folder. When the folder is empty, a message tells you where to copy your expansions. B2 (Hide Expansions) on that message, or Settings > SAMPLE BROWSER > Expansions on Sample Select B2 Off, hides Expansions.\n- Quick Save: hold STOP and push PAD 16. The MPC saves the project at once in its own file, with no name screen. A project that has no file yet opens Save Project first.\n- Save Project with Overwrite keeps the previous version of the project. If a project does not load (for example after a crash during a save), Load Project offers Backup: it loads the previous version.\n- SAMPLE SELECT: kits and programs show above the audio files, below the folders, in each sort.\n- Sample Select: New Folder (B3) also works on the internal storage, in User and the folders in it (firmware 1.4.0.8).\n- ",
+        "truncated": true
+      },
       {
         "tag": "v0.6a1",
         "name": "SampQOL OS 0.6a1 (alpha)",
@@ -17852,15 +17861,6 @@
         "published_at": "2026-12-07T22:51:06Z",
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.2",
         "body": "SampQOL is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.2\n\n- Settings > USB 48 kHz (Beta): the USB audio runs at 48 kHz. Phones that work at 48 kHz (for example the Google Pixel 8a) then send USB audio with no clicks. The USB input gets 1 ms more latency. Firmware 1.4.0.8 only.\n- Chop Mode: when the sequence plays a slice, its pad lights up white, as the normal pads do. In stock, the slice pads do not light up.\n- SampQOL writes each click or dropout (a short audio overload) to the file spikes.log in autorun/logs on the SD card. Send this file with a report of clicks.\n- Pad View, Steps on: step 1 can be on the top left pad (pad 13), so you read the steps as a page. Set this in Settings > Step Edit Step 1. The default stays Bottom Left (Pad 1).\n- MIDI Learn: new commands for the mixer. A MIDI fader or knob can set Track Volume and Pan 1-16, Submix Volume and Pan 1-8, or Master Volume, also for a track that is not selected. A MIDI button can solo Track 1-16 or Submix 1-8. One UNDO sets back one move, also of more faders together. While you record, the moves become automation.\n- Firmware 1.4: the Song rows show the sequence name (\"A01 Intro\"), as on firmware 1.3.0.\n\n## Changed in 0.5.2\n\n- Auto Save waits for a pause. Stock saves the project every 10 seconds while you work, and then the screen and the pads stop for a short time (longer with many tracks). SampQOL saves when you did nothing for 3 seconds. When you play without a pause, it saves at least once a minute.\n- Pad View and Track View: a note belongs to its nearest step. Up to half a step early or late, it stays on that step. The length of the note no longer counts. Now the lit pads (Steps), the cursor, a selection, Copy and ERASE always agree. A lit pad always plays its note, also after live recording. The screen still shows each note at its real time.\n- Pad View: at the last pad of a bank, SHIFT + ENCODER goes on to pad 1 of the next bank (A16 to B01, H16 to A01), as in MPC OS 3.9.1. To go back to pad 1 of the same bank, as before, set Settings > Pad View Scroll to Current Bank.\n- Pad View Spread (the notes of a chopped pad on rows by slice or Tune): the Tune rows show the highest value at the top, as on the pads.\n- Explode works only with the sequence stopped. While the sequence plays, the MPC shows \"Press STOP first\".\n\n## Fixed in 0.5.2\n\n- Export with stems: the export no longer stops at 0 % (issue #129). In 0.5.1, a file after the first could stay at 0 %, and then the power key did not work. Now the MPC waits a short time (about 0.3 s) between two files.\n- Firmware 1.4: a track mute while you record (REC + PLAY) no longer restarts the MPC. In 0.5.0 and 0.5.1, a mute or unmute in Track Mute mode or in the Ch. Mixer with Mute Type Audio made the MPC restart.\n- Firmware 1.4: Song mode no longer restarts the MPC when the song rows change. In 0.5.0 and 0.5.1, this happened sometimes, mostly after Insert, B2 (Remove), UNDO or REDO.\n- Explode of a track with many pad effects uses much less memory (about 1/4). Explode does not start when the new tracks would fill the memory. In 0.5.1, Explode could fill the memory: on firmware 1.3.0 the MPC restarted, on firmware 1.4 Explode stopped (\"Not enough memory\") and UNDO after it restarted the MPC.\n- Firmware 1.3.0: Delete Track and Explode work after every start. In 0.5.1, the MPC could restart (rarely) when they deleted a track.\n- Firmware 1.4: the first FX Select or Insert FX list after a start opens at once. In 0.5.1, the screen could stop for up to a minute while SampQOL looked for plugins in the wrong folder.\n- 16 Levels Scale: when the Chord stops (Chord Off, Scale off or 16 LEVELS off), a pad that the Chord set to Poly goes back to Mono. A pad that you set to Poly yourself stays Poly. In 0.5.1, the pad stayed in Poly: notes rang on, used more voices and more CPU.\n- MIDI out: STOP ends every 16 Levels note that a Glob. track sent. In 0.5.1, such a note could stay on in the external synth after STOP.\n- MIDI out: two tracks on the same MIDI channel can play the same note. Each note-on now gives a new attack, and the note always ends. In 0.5.1, one note could stay on in the external synth.\n- Pad View and Track View: a note that starts on an earlier page and continues into the page shows from the left edge, with a notch. In 0.5.1, at a fine zoom, such a note could show on no page.\n- COPY to another track: the display now shows the copy for the same pad as the source pad, for example \"Copy from A01 to Track 02 A01\". In 0.5.1, the display did not change for that pad, but the copy was made.\n\n## Fixed in 0.5.2 (stock problems)\n\n- Firmware 1.4: Load Project keeps the sequence names that you gave (\"Intro\", \"Verse\"). Stock 1.4 renames every used sequence to \"Seq A01\" etc. at a load. A sequence with a default name gets the stock name, as before.\n\n## Known issues\n\n- The EQ knobs do not record automation.\n- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type SP1200 Ring, on the effect page of the insert, not in Knob FX. The other types play 100 % wet, as in stock.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\n1. Check the MPC. Start the MPC **without** the SampQOL card. Push **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must show **v1.3.0** or **v1.4.0**. With **v1.4.0**, the firmware must be 1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai. (When SampQOL runs, it shows the SampQOL version there.)\n2. Download **SampQOL-OS-v0.5.2.zip** below and unzip it.\n3. Copy the file **autorun.sh** and the folder **autorun** to the root of an exFAT microSD card. Copy both on all firmware.\n\nFirmware 1.4 (v1.4.0):\n\n4. Start the MPC without the card. Push **SHIFT** + **PAD 8**, then **B2** (Settings). In **DEV ENHANCEMENTS (BETA)**, set **Dev Enhancements (Beta)** to On, then **Developer Mode** to On. Push **OK** at each warning. **Warning:** Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See [\"Is it safe?\"](https://snarebes.github.io/SampQOL-OS/#is-it-safe) in the manual.\n5. Turn off the MPC with the power button and push **Yes**. The MPC keeps Developer Mode only after this power off.\n6. Put the card in the MPC. Turn on the MPC.\n7. The MPC asks \"Autorun script ... Do you want to run it now?\". Push **Yes** at once: the question shows for about 1 second only. Missed it? Wait until the project is loaded. Then take the card out and put it back in: the MPC asks again.\n\nFirmware 1.3.0 (v1.3.0):\n\n4. Turn off the MPC. Put the card in the MPC. Turn on the MPC.\n5. SampQOL starts by itself. You do not push a button.\n\nUpdate from an earlier version: delete the file **autorun.sh** and the folder **autorun** from the card, then copy the new ones. Your settings stay: mpcqol.conf is on the top level of the card, not in the folder autorun.\n\nGo back to stock: turn on the MPC without the card. On firmware 1.4, you can also push **No** at the question. To use the card on stock, rename the file **autorun.sh** (for example to **autorun-off.sh**). Before you stop using SampQOL, save your project: stock does not open the last SampQOL project by itself.\n\nIf the MPC hangs at start-up: hold the power button until the MPC goes off, then remove the card. See Troubleshooting in Manual.html.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 4e5b5ee86871e354c2f91c7a5e5510d0656a0c2b04c9e48bd0c6960226a16bc0\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.5.1",
-        "name": "SampQOL 0.5.1 (beta)",
-        "prerelease": false,
-        "published_at": "2026-12-04T19:41:49Z",
-        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.1",
-        "body": "SampQOL is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.1\n\n- Firmware 1.4: a message tells you when a VST2 plugin is in the wrong folder on the SD card (for example one folder too deep). The MPC does not load such a plugin, and stock shows no message.\n\n## Fixed in 0.5.1\n\n- Firmware 1.3.0: a change of the MIDI Port in MIDI Config applies to all tracks at once, as on firmware 1.4. Before, only the current track changed.\n- Firmware 1.4: when the VST2 plugin of the Knob FX is gone (SD card out, plugin removed), the Knob FX is LP Filter, as in stock. It changed to the next plugin in the list.\n\n## Fixed in 0.5.1 (stock problems)\n\n- 16 LEVELS Tune and Scale: when a recorded note overlaps the next note of the same pad, the next note plays to its end. Stock stopped it at the end of the first note (Mono pads).\n\n## Known issues\n\n- Firmware 1.4: the MPC can restart when you mute or unmute a track while you record (REC + PLAY), in Track Mute mode (hold MUTE) or with B3 (Mute) in the Ch. Mixer. Until the fix: set Settings > Mute Type to Event, or set the mutes before you record. Fixed in the next version.\n- Firmware 1.4: after a start, the first FX Select or Insert FX list can stop the screen for up to a minute. SampQOL reads the folders of the SD card to find plugins in the wrong folder. Wait: the screen continues and the list opens. Fixed in the next version.\n- Firmware 1.4: in Song mode, the MPC can restart after B2 (Remove) and UNDO. Fixed in the next version.\n- Firmware 1.4: a sequence name (\"Intro\", \"Verse\") is lost when you load the project: stock 1.4 changes it to \"Seq A01\" etc. The name is in the saved project. Fixed in the next version.\n- Pad View, Steps on: a note a few ticks before a grid line (for example after live recording) lights the pad of the step before it, mostly after a FADER zoom. The screen shows the note on the right step. Fixed in the next version.\n- The EQ page does not record automation: the MPC records no EQ knob moves.\n- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type SP1200 Ring, on the effect page of the insert, not in Knob FX. The other types play 100 % wet, as in stock.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\nSee the README for the newest version. Manual.html in this zip has the install steps for this version.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 32445832c68f5bae6cce2f27f0098928e5bfee27a335f3e6114a09f561fb80ff\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n\n",
         "truncated": false
       }
     ],
@@ -18106,7 +18106,7 @@
     "database_id": 1437861950,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-27T06:23:41Z",
+    "pushed_at": "2026-12-27T22:24:38Z",
     "last_commit_at": "2026-12-27T02:14:52Z",
     "contributors": 1,
     "open_issues": 0,
@@ -18264,8 +18264,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-27T11:20:34Z",
-    "last_commit_at": "2026-12-27T05:59:19Z",
+    "pushed_at": "2026-12-27T18:57:09Z",
+    "last_commit_at": "2026-12-27T18:57:08Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,

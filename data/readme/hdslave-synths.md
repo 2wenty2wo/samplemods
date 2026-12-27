@@ -1,9 +1,9 @@
 # hdslave Synths & Drum Machines
 
-**Work in progress.** Thirteen instruments and three effects across four platforms.
+**Work in progress.** Thirteen instruments and four effects across four platforms.
 
 - **MPC Sample** has eleven instruments and one stereo effect. **macOS** and **Windows** each have ten instruments and Cortex Filter. [Zilla](#zilla) also has a macOS build for Apple Silicon.
-- **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS) has fourteen plug-in downloads in this collection, including the [Zilla](#zilla) vocoder, the [re:encode](#reencode) memory effect and the SP-16 exclusive [Kerf](#kerf).
+- **SP-16** with [DriftOS](https://github.com/hdslave/DriftOS) has fifteen plug-in downloads in this collection, including the [Spirals](#spirals) shifting echo, the [Zilla](#zilla) vocoder, the [re:encode](#reencode) memory effect and the SP-16 exclusive [Kerf](#kerf).
 
 **[Downloads & control guides](#downloads--control-guides)** · [Installation & source](#installation--source) · [Donate](#donate)
 
@@ -322,6 +322,21 @@ Write audio into a short 12-bit memory and bend its read address with two 16-bit
 
 [View the panel tour](docs/previews/sp-16/re-encode.webp) · [Download re:encode 0.1.0 for SP-16](https://github.com/hdslave/hdslave-re-encode/releases/download/v0.1.0/re-encode-0.1.0-SP-16.zip)
 
+### [Spirals](https://github.com/hdslave/hdslave-Spirals)
+
+Each echo shifts in frequency as it feeds back. Drag across the pad to set the delay and up or down to make the repeats climb or fall. Turn up Smear to blur them into a cloud. Includes 25 presets, from Plain Echo to Steel Plate.
+
+<table>
+  <tr>
+    <td align="center"><strong>SP-16 only</strong> · Play, Shift, Echo and LFO tabs</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/previews/sp-16/spirals.webp"><img src="docs/previews/sp-16/spirals.webp" width="780" alt="Spirals on SP-16. The delay and feedback pads, sideband and phase controls, filter curve and LFO."></a></td>
+  </tr>
+</table>
+
+[View the panel tour](docs/previews/sp-16/spirals.webp) · [Download Spirals 0.1.0 for SP-16](https://github.com/hdslave/hdslave-Spirals/releases/download/v0.1.0/Spirals-0.1.0-SP-16.zip)
+
 <a id="annotated-control-guides"></a>
 
 ## Downloads & control guides
@@ -348,6 +363,7 @@ Select a version for the ZIP or **Guide** for labeled controls. Some guides show
 | [Cortex Filter](#cortex-filter) | [0.5.1](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/v0.5.1/hdslave-Cortex-Filter-MPC-Sample-v0.5.1.zip) · [Guide](https://github.com/hdslave/hdslave-Cortex-Filter/blob/v0.5.1/docs/control-guides/mpc/README.md) | [0.4.2](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/sp16-v0.4.2/CortexFilter-0.4.2-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Cortex-Filter/blob/sp16-v0.4.2/docs/control-guides/sp16/README.md) |
 | [Zilla](#zilla) | — | [0.4.5](https://github.com/hdslave/Zilla/releases/download/v0.4.5/Zilla-SP16-0.4.5.zip) · [Guide](https://github.com/hdslave/Zilla/blob/v0.4.5/README.md) |
 | [re:encode](#reencode) | — | [0.1.0](https://github.com/hdslave/hdslave-re-encode/releases/download/v0.1.0/re-encode-0.1.0-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-re-encode/blob/v0.1.0/README.md) |
+| [Spirals](#spirals) | — | [0.1.0](https://github.com/hdslave/hdslave-Spirals/releases/download/v0.1.0/Spirals-0.1.0-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Spirals/blob/v0.1.0/README.md#controls) |
 
 **[MPC Sample pack of all twelve plug-ins](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/download/v1.1.0-hdslave.3/hdslave-MPC-Sample-12-Plugins-v1.1.0-hdslave.3.zip)** · [Pack contents and checksum](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines/releases/tag/v1.1.0-hdslave.3) · [hdslaveOS with plug-ins](https://github.com/hdslave/hdslaveOS/releases/latest)
 
@@ -370,11 +386,11 @@ Choose CLAP or VST3 where available. The macOS builds are universal unless marke
 
 **MPC Sample** — Copy the extracted plug-in files into `Melodee/Plugins/hdslave/` on the microSD card. Keep Slink’s filename, `hdslave TB-MPC-3-P-0.clap`, so existing projects can find it. On an instrument track in hdslaveOS, press **B1** on Stage to switch from **PRESETS** to **PANEL**. Load Cortex Filter in an FX slot.
 
-**SP-16** — Unzip the package on your computer. For Fonic 0.2.1, Reverie 0.4.4-sp16.35 and re:encode 0.1.0, copy the `.clap` file and its matching folder into the stick’s existing `Plugins/` folder. For packages that already contain a `Plugins/` folder, copy its contents into the same folder on the stick. In DriftOS, choose **Track Type → Plugin → Select Plugin**, select the instrument and choose **Open UI**. For Cortex Filter, Zilla or re:encode, tap **+ ADD** in the Device Rack and choose **PLUGIN** in SELECT FX. To use an effect on a send or the master, press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. Compatible freesp16 builds offer **Plugin** in an FX1, FX2, Send or Master slot.
+**SP-16** — Unzip the package on your computer. For Fonic 0.2.1, Reverie 0.4.4-sp16.35, re:encode 0.1.0 and Spirals 0.1.0, copy the `.clap` file and its matching folder into the stick’s existing `Plugins/` folder. For packages that already contain a `Plugins/` folder, copy its contents into the same folder on the stick. In DriftOS, choose **Track Type → Plugin → Select Plugin**, select the instrument and choose **Open UI**. For Cortex Filter, Zilla, re:encode or Spirals, tap **+ ADD** in the Device Rack and choose **PLUGIN** in SELECT FX. To use an effect on a send or the master, press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. Compatible freesp16 builds offer **Plugin** in an FX1, FX2, Send or Master slot.
 
 **macOS and Windows** — See the [desktop guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) for installation paths.
 
-**Source** — The sixteen plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
+**Source** — The seventeen plug-in repositories and hdslaveOS are Git submodules. Their source can be ahead of the published downloads. To update an existing clone after pulling, run `git submodule update --init --recursive`. For a new clone, run the following command.
 
 ```sh
 git clone --recurse-submodules https://github.com/hdslave/hdslave-Synths-and-Drum-Machines.git
