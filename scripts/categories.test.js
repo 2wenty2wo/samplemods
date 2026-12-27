@@ -7,6 +7,7 @@ import {
   BOOTABLE_SECTIONS,
   bootReportEligible,
   buildNewEntryYaml,
+  CATALOG_PAGE_SIZE,
   entryPath,
   firmwareFilterGlow,
   firmwareFilterLabel,
@@ -41,6 +42,7 @@ import {
   sectionSingularLabel,
   sectionTint,
   sectionYamlFile,
+  showLimitFromParam,
   slugifyRepoName,
   sourceFact,
   websiteDuplicatesGithubRepo,
@@ -555,4 +557,17 @@ assert.match(
   assert.equal(names("bogus"), "ABC");
   assert.equal(list[0].name, "B", "sortEntries does not reorder its input");
   assert.deepEqual(SORT_OPTIONS.map((o) => o.value), ["name", "added", "updated", "stars"]);
+}
+
+// showLimitFromParam: restores ?show=N only above the default page size.
+{
+  assert.equal(CATALOG_PAGE_SIZE, 24);
+  for (const raw of [null, undefined, "", "0", "-5", "12", "24", "48.5", "48px", "abc", "Infinity"]) {
+    assert.equal(showLimitFromParam(raw), CATALOG_PAGE_SIZE, `raw=${raw}`);
+  }
+  assert.equal(showLimitFromParam("25"), 25);
+  assert.equal(showLimitFromParam(" 48 "), 48);
+  assert.equal(showLimitFromParam("175"), 175);
+  assert.equal(showLimitFromParam("10", 8), 10);
+  assert.equal(showLimitFromParam("8", 8), 8);
 }
