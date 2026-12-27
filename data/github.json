@@ -4427,6 +4427,36 @@
     },
     "archived": false
   },
+  "GreasyCratez/Mixtapez": {
+    "full_name": "GreasyCratez/Mixtapez",
+    "database_id": 1509686856,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T06:02:44Z",
+    "last_commit_at": "2026-12-24T04:33:17Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A synthesizer made of worn-out media: three tracks of oscillators, factory recordings or your own WAVs, run through a cassette, a video deck, a record and a skipping disc.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T06:03:05Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Mixtapez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T06:03:05Z",
+        "html_url": "https://github.com/GreasyCratez/Mixtapez/releases/tag/v0.1.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Mixtapez-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nMixtapez 0.1.0: first public release. First release: three tracks, four worn machines, tape stop, rewind, skip and freeze keys, your own WAVs, two arpeggiators and 50 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Mixtapez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Moltenz": {
     "full_name": "GreasyCratez/Moltenz",
     "database_id": 1511972439,
@@ -17171,8 +17201,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-27T03:09:13Z",
-    "last_commit_at": "2026-12-27T03:09:10Z",
+    "pushed_at": "2026-12-27T04:00:37Z",
+    "last_commit_at": "2026-12-27T04:00:33Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -17862,6 +17892,54 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
+    "archived": false
+  },
+  "thoughtgrain/magpie": {
+    "full_name": "thoughtgrain/magpie",
+    "database_id": 1437861950,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T02:37:00Z",
+    "last_commit_at": "2026-12-27T02:14:52Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Sculpting-sampler firmware for the Akai MPC Sample. Four tracks of drums, synths and samples you can play, sequence, press to tape, and shape with grains, echo and drive. Runs from an SD card without flashing. Open source, C++20.",
+    "default_branch": "gh-pages",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.7.3",
+      "published_at": "2026-12-26T20:02:02Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.7.3",
+        "name": "MAGPIE v0.7.3",
+        "prerelease": false,
+        "published_at": "2026-12-26T20:02:02Z",
+        "html_url": "https://github.com/thoughtgrain/magpie/releases/tag/v0.7.3",
+        "body": "**The songs on the card have better names.** \"WHOLE-TRACK\" told you nothing about what you'd hear, so now each song is called what it is: DOWNTEMPO, BREAK TECHNO and JAZZ BLUES. Accented drums are fixed too: the top two rows of pads sound accented now, even when you hit hard. Everything else is the same as [v0.7.2](https://github.com/thoughtgrain/magpie/releases/tag/v0.7.2), which has the organ, the double bass, drums from text files and cleaner chords.\n\n**Coming from an earlier version?** Copy the three song folders from the new `MAGPIE/projects` onto your card. The old ones still open. If you haven't changed anything in them, you can delete them.\n\n**Songs**\n\n- The three songs on the card are named for the music they are. **DOWNTEMPO** was WHOLE-TRACK, **BREAK TECHNO** was BREAK-IN, and **JAZZ BLUES** was BLUE MAGPIE. Nothing in them has changed, and your own projects aren't touched.\n\n**Fixed**\n\n- **Accented drums:** pads 9–16 now stand out however hard you hit. Before, a full-strength hit on one was the same as on 1–8. An accent is a small step louder on every drum, and crisper on the snare. ACCENT, on STRIKE's second page, sets how much.\n\n## Install it\n\n1. Download **magpie-0.7.3-sd.zip** below and unzip it.\n2. Back up your card, then copy what's inside to the top of it.\n3. Follow `MAGPIE-README.txt`, which has the steps for firmware 1.4, 1.3.0.12 and SampleBoot.\n\n**Updating?** Replace `autorun.sh` and the `autorun` folder. Don't replace your `MAGPIE` folder, or your projects go with it: copy what you want from the new one into it.\n\nUnofficial, and at your own risk: it can void your warranty. MAGPIE runs from the card and never writes to the unit's flash. Remove the card and the unit is as Akai made it.\n\n[Try it in your browser](https://thoughtgrain.github.io/magpie/play/) · [Docs](https://thoughtgrain.github.io/magpie/spec/) · [Report a problem](https://github.com/thoughtgrain/magpie/issues)\n\nSHA-256 of the zip: `93ffebaee268ef01bd7401aeaab1811041e53e9b88c78f2b83fe7c1a15cf7516`\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.7.2",
+        "name": "MAGPIE v0.7.2",
+        "prerelease": false,
+        "published_at": "2026-12-26T16:40:14Z",
+        "html_url": "https://github.com/thoughtgrain/magpie/releases/tag/v0.7.2",
+        "body": "**MAGPIE has an organ, and chords sound clean now.** I was making a smoky little tune in twelve to try things out, and it needed an organ, a wooden bass, a shaker and a softer brush. So this release is all four, the song, and everything that got in the way while I made it.\n\n**Chords are smoother on every synth.** The very last step before the output used to round everything off, however quiet, and that's rough on several notes at once. A new project leaves the sound alone until it's nearly full. Projects you've already made open sounding the way they did: turn **LIMIT** down, on the last page of MIX, to clean them up.\n\n[Listen to BLUE MAGPIE and see how it was made](https://thoughtgrain.github.io/magpie/spec/20-blue-magpie/), or open it from PROJECT.\n\n**New**\n\n- **[TONEWHEEL](https://thoughtgrain.github.io/magpie/spec/20-blue-magpie/#3-the-organ-that-wasnt-there), an organ:** nine bars, a pluck, and chords that lock together. **ROTARY** is the spinning speaker to go with it.\n- **[UPRIGHT](https://thoughtgrain.github.io/magpie/spec/20-blue-magpie/#2-a-bass-made-of-wood), a double bass:** a string, a finger and a big wooden box. It's what WOODEN BASS uses now.\n- **[Drums from text files](https://thoughtgrain.github.io/magpie/spec/13-modules/#one-drum):** swap any one of STRIKE's drums for your own. **SHAKER** and **SWISH**, a wire brush, are there to start from.\n- **[LIMIT](https://thoughtgrain.github.io/magpie/spec/04-navigation/#mix--mute):** how early the output starts to round things off, on the last page of MIX.\n- **[Your own chains](https://thoughtgrain.github.io/magpie/spec/04-navigation/#effects--knob-fx):** SAVE THIS CHAIN, name it, and it's there on every track and in every project.\n- **[BLUE MAGPIE](https://thoughtgrain.github.io/magpie/spec/20-blue-magpie/):** a slow song made with all of it, press by press, and on the card to take apart.\n\n**Changed**\n\n- The pad of the scene you're in puts its sound and mix back, so it asks first. Press again to undo your changes, or tap an empty pad to keep them as a new scene.\n- A song part that stays on the same scene keeps what you've changed.\n- A track can have four effects, up from three.\n- Song parts can be 3, 6, 12 or 24 bars too.\n- ROOM has a simpler picture.\n\n**Fixed**\n\n- Chords sounded rough, on every synth.\n- Capturing a solo over twelve bars made it sixteen.\n\n## Install it\n\n1. Download **magpie-0.7.2-sd.zip** below and unzip it.\n2. Back up your card, then copy what's inside to the top of it.\n3. Follow `MAGPIE-README.txt`, which has the steps for firmware 1.4, 1.3.0.12 and SampleBoot.\n\n**Updating?** Replace `autorun.sh` and the `autorun` folder. Don't replace your `MAGPIE` folder, or your projects go with it: copy what you want from the new one into it.\n\nUnofficial, and at your own risk: it can void your warranty. MAGPIE runs from the card and never writes to the unit's flash. Remove the card and the unit is as Akai made it.\n\n[Try it in your browser](https://thoughtgrain.github.io/magpie/play/) · [Docs](https://thoughtgrain.github.io/magpie/spec/) · [Report a problem](https://github.com/thoughtgrain/magpie/issues)\n\nSHA-256 of the zip: `b4e1cfd5d7dfcf2b6da18743e4a581edab8a24b754e98939a1aa83ea0b8a1fef`\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.7",
+        "name": "MAGPIE v0.7",
+        "prerelease": false,
+        "published_at": "2026-12-26T05:43:37Z",
+        "html_url": "https://github.com/thoughtgrain/magpie/releases/tag/v0.7",
+        "body": "**This one is about getting around.** Refinements in the sequencer to make everything clearer, every track came with four effects which actually ended up being more annoying than helpful, and good ideas got lost because nothing was recording. So steps now say what's on them, effects start empty but we have preset groups now, and SEQ + LOOP keeps what you just played.\r\n\r\nYour projects from v0.6 open as they were, with the same sound.\r\n\r\nNew here? Start with [Getting started](https://thoughtgrain.github.io/magpie/spec/00-getting-started/).\r\n\r\n**New**\r\n\r\n- **[Capture](https://thoughtgrain.github.io/magpie/spec/04-navigation/#steps--seq):** play something good without recording, then SEQ + LOOP turns it into steps.\r\n- **[Steps you can read](https://thoughtgrain.github.io/magpie/spec/04-navigation/#steps--seq):** the title says what's on a step, a synth's steps show the tune, and drums have their names. NOTE, SOUND and VALUES are tabs with the same sixteen steps, and long patterns have a strip along the top.\r\n- **[Pad effects](https://thoughtgrain.github.io/magpie/spec/04-navigation/#perform--pad-fx) on any track:** the PAD FX pads bring their own effects while you hold them. Five sets to choose from: CLASSIC, DUB, GLITCH, LO-FI and SPACE.\r\n- **[Chains](https://thoughtgrain.github.io/magpie/spec/04-navigation/#effects--knob-fx):** two or three effects at once, set up to work together. Twelve of them, yours to change after.\r\n- **Scenes from anywhere:** hold SEQ and tap a pad.\r\n- **Song:** [loop one part](https://thoughtgrain.github.io/magpie/spec/04-navigation/#scenes--seq-seq), start from any part, and see how much is left.\r\n- **Names:** for projects and your presets.\r\n\r\n**Changed**\r\n\r\n- New tracks start with no effects, and three is the most. Projects you've already made keep every effect they had and sound the same. NEW TRACKS in the METRONOME page brings back the old four.\r\n- While it plays, the steps on the pads follow the music.\r\n- In PERFORM, B3 is SETS. RESET moved to SHIFT + B3.\r\n- PAD BANK onto an empty track goes to its sound first.\r\n\r\n**Fixed**\r\n\r\n- Clicks and short gaps in the sound, most of them when the unit was busy with the screen or the card.\r\n- Pads that could stay on after you let go.\r\n- The end of a long list being cut off.\r\n\r\n## Install it\r\n\r\n1. Download **magpie-0.7-sd.zip** below and unzip it.\r\n2. Back up your card, then copy what's inside to the top of it.\r\n3. Follow `MAGPIE-README.txt`, which has the steps for firmware 1.4, 1.3.0.12 and SampleBoot.\r\n\r\n**Updating?** Replace `autorun.sh` and the `autorun` folder. Don't replace your `MAGPIE` folder, or your projects go with it: copy what you want from the new one into it.\r\n\r\nUnofficial, and at your own risk: it can void your warranty. MAGPIE runs from the card and never writes to the unit's flash. Remove the card and the unit is as Akai made it.\r\n\r\n[Try it in your browser](https://thoughtgrain.github.io/magpie/play/) · [Docs](https://thoughtgrain.github.io/magpie/spec/) · [Report a problem](https://github.com/thoughtgrain/magpie/issues)\r\n\r\nSHA-256 of the zip: `ec45128eaa47096226cb89d5f10175744d23b8991d3d12710f345ef1e048fb54`\r\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "tubedigga/EPICYCLE": {
