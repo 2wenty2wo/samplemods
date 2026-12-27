@@ -12,8 +12,8 @@ import {
 	postHeart
 } from '../src/lib/hearts.js';
 
-// Base URL stays empty until the backend is live.
-assert.equal(HEARTS_API_BASE, '');
+// Live hearts server; must stay https on the samplemods.com site.
+assert.equal(HEARTS_API_BASE, 'https://hearts.samplemods.com');
 assert.equal(normalizeApiBase(' https://hearts.samplemods.com/// '), 'https://hearts.samplemods.com');
 assert.equal(normalizeApiBase(''), '');
 assert.equal(normalizeApiBase(null), '');

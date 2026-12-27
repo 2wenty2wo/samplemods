@@ -2,7 +2,7 @@
  * Base URL for the hearts API (for example 'https://hearts.samplemods.com').
  * Leave empty until the backend is live so the site stays completely unchanged.
  */
-export const HEARTS_API_BASE = '';
+export const HEARTS_API_BASE = 'https://hearts.samplemods.com';
 
 /** @param {string | null | undefined} base */
 export function normalizeApiBase(base) {
