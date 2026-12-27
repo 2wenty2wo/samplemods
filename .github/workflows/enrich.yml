@@ -67,9 +67,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/enrich.js
+        id: refresh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CATALOG_HEALTH: '1'
+          REPORT_REFRESH_QUOTA: '1'
+      - name: Warn about low refresh quota
+        if: always() && steps.refresh.outputs.low_quota != ''
+        env:
+          LOW_QUOTA: ${{ steps.refresh.outputs.low_quota }}
+        run: |
+          printf '::warning title=ENRICH_QUOTA_LOW::GitHub core quota below 20%%: %s\n' "$LOW_QUOTA"
       - name: Create bot token
         id: app-token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0

@@ -16,7 +16,10 @@ globalThis.fetch = async (url, { headers }) => {
   const repo = new URL(url).pathname.split('/')[3];
   assert.ok(['a', 'z', 'gone', 'samplemods'].includes(repo), 'only GitHub-backed entries or the catalog repo may trigger API requests');
   assert.equal(headers.Authorization, process.env.GITHUB_TOKEN ? 'Bearer test-token' : undefined);
-  const reply = (data, status = 200, extra = {}) => ({ ok: status < 400, status, headers: new Headers(extra), json: async () => data });
+  const reply = (data, status = 200, extra = {}) => ({ ok: status < 400, status, headers: new Headers({
+    'x-ratelimit-resource': 'core', 'x-ratelimit-limit': '1000', 'x-ratelimit-reset': '1800000000',
+    'x-ratelimit-remaining': url.includes('/samplemods/pulls?') ? (process.env.LOW_QUOTA ? '199' : '200') : '900', ...extra
+  }), json: async () => data });
   if (url.includes('/2wenty2wo/samplemods/contributors')) {
     return reply([
       { login: '2wenty2wo', type: 'User', avatar_url: 'https://avatars.githubusercontent.com/u/1?v=4', html_url: 'https://github.com/2wenty2wo', contributions: 4 },
@@ -26,6 +29,7 @@ globalThis.fetch = async (url, { headers }) => {
   }
   if (process.env.FAIL_API && url.includes('/z/readme')) return reply({}, 503);
   if (process.env.FAIL_RELEASES_502 && url.includes('/a/releases?')) return reply({}, 502);
+  if (process.env.BAD_QUOTA) return reply({}, 401, { 'x-ratelimit-remaining': 'test-token' });
   if (process.env.RATE_LIMIT) return reply({}, 403, { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1800000000' });
   if (process.env.GONE_404 && new URL(url).pathname === '/repos/owner/gone') return reply({}, 404);
   const absent = url.includes('/z/');
@@ -83,7 +87,7 @@ globalThis.fetch = async (url, { headers }) => {
 function run(extra = {}) {
 	return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(mock)}`,
 		path.join(fixture, 'scripts', 'enrich.js')], {
-		encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'test-token', FAIL_API: '', FAIL_RELEASES_502: '', RATE_LIMIT: '', NO_README: '', EXPECT_PREFIX: '', GONE_404: '', RENAME_A: '', ...extra }
+		encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'test-token', FAIL_API: '', FAIL_RELEASES_502: '', RATE_LIMIT: '', LOW_QUOTA: '', BAD_QUOTA: '', NO_README: '', EXPECT_PREFIX: '', GONE_404: '', RENAME_A: '', ...extra }
 	});
 }
 
@@ -100,7 +104,16 @@ try {
 	fs.writeFileSync(path.join(fixture, 'data', 'mods', 'a', 'mod.yaml'), 'repo: owner/a\n');
 	fs.writeFileSync(path.join(fixture, 'data', 'mods', 'gone', 'mod.yaml'), 'repo: owner/gone\n');
 	fs.writeFileSync(path.join(fixture, 'data', 'mods', 'external', 'mod.yaml'), 'name: External\nwebsite: https://example.com\n');
+	const unknown = run({ BAD_QUOTA: '1' });
+	assert.notEqual(unknown.status, 0);
+	assert.match(unknown.stderr, /HTTP 401/);
+	assert.match(unknown.stdout, /^ENRICH_QUOTA status=unknown$/m);
+	assert.doesNotMatch(unknown.stdout + unknown.stderr, /test-token|ENRICH_QUOTA_LOW/);
 	const first = run();
+	assert.deepEqual(first.stdout.match(/^ENRICH_QUOTA .*$/gm), [
+		'ENRICH_QUOTA status=ok remaining=200 limit=1000 reset=1800000000'
+	]);
+	assert.doesNotMatch(first.stdout + first.stderr, /test-token|::warning title=ENRICH_QUOTA_LOW/);
 	assert.equal(first.status, 0, first.stderr);
 	const original = fs.readFileSync(output, 'utf8');
 	const data = JSON.parse(original);
@@ -172,6 +185,9 @@ try {
 		'5xx retention must not report the repo as a 404'
 	);
 	const limited = run({ RATE_LIMIT: '1' });
+	assert.match(limited.stdout, /^ENRICH_QUOTA status=low remaining=0 limit=1000 reset=1800000000$/m);
+	assert.match(limited.stdout, /^::warning title=ENRICH_QUOTA_LOW::GitHub core quota below 20%: remaining=0 limit=1000 reset=1800000000$/m);
+	assert.doesNotMatch(limited.stdout + limited.stderr, /test-token/);
 	assert.notEqual(limited.status, 0);
 	assert.match(limited.stderr, /rate limited.*retry.*GITHUB_TOKEN/);
 	const missing = run({ CATALOG_HEALTH: '1', GONE_404: '1', ENRICH_404_PATH: report404 });
@@ -189,7 +205,11 @@ try {
 	assert.equal(removed.status, 0, removed.stderr);
 	assert.ok(!fs.existsSync(readme), 'removed upstream README must not remain stale');
 
-	const renamed = run({ RENAME_A: '1' });
+	const quotaOutput = path.join(fixture, 'quota-output');
+	const renamed = run({ RENAME_A: '1', LOW_QUOTA: '1', GITHUB_OUTPUT: quotaOutput, REPORT_REFRESH_QUOTA: '1' });
+	assert.equal(fs.readFileSync(quotaOutput, 'utf8'), 'low_quota=remaining=199 limit=1000 reset=1800000000\n');
+	assert.match(renamed.stdout, /^ENRICH_QUOTA status=low remaining=199 limit=1000 reset=1800000000$/m);
+	assert.doesNotMatch(renamed.stdout, /::warning title=ENRICH_QUOTA_LOW/);
 	assert.equal(renamed.status, 0, renamed.stderr || renamed.stdout);
 	assert.match(
 		`${renamed.stdout}\n${renamed.stderr}`,
