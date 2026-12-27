@@ -571,8 +571,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-27T06:35:08Z",
-    "last_commit_at": "2026-12-27T06:35:01Z",
+    "pushed_at": "2026-12-27T07:12:27Z",
+    "last_commit_at": "2026-12-27T07:12:19Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -4737,6 +4737,45 @@
         }
       }
     },
+    "archived": false
+  },
+  "GreasyCratez/Morphz": {
+    "full_name": "GreasyCratez/Morphz",
+    "database_id": 1504919125,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T04:31:40Z",
+    "last_commit_at": "2026-12-24T04:25:36Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "An additive morphing synth where a puck on a square blends four spectral sources into hybrids, partial by partial.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-24T04:31:51Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Morphz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-24T04:31:51Z",
+        "html_url": "https://github.com/GreasyCratez/Morphz/releases/tag/v0.2.1",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Morphz-0.2.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nDrift and Steps paths no longer jump or repeat each cycle; projects and five programs using them with Start = Free move differently.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Morphz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.2.0",
+        "name": "Morphz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-20T23:13:42Z",
+        "html_url": "https://github.com/GreasyCratez/Morphz/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Morphz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Morphz-0.2.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nMorphz 0.2.0: first public release. Four spectral sources of 64 partials and 16 noise bands morphed on an XY square, with motion paths, spectral filter, vowel shaping, effects, 32 programs and a midnight-blue skin with honey-maple cheeks. It does not run on the MPC Sample.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Morphz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "GreasyCratez/Mothz": {
@@ -15983,8 +16022,8 @@
     "database_id": 1410436897,
     "stars": 326,
     "forks": 39,
-    "pushed_at": "2026-12-27T04:33:46Z",
-    "last_commit_at": "2026-12-27T03:28:22Z",
+    "pushed_at": "2026-12-27T08:08:10Z",
+    "last_commit_at": "2026-12-27T07:45:55Z",
     "contributors": 4,
     "open_issues": 29,
     "license": "GPL-3.0",
@@ -16012,6 +16051,15 @@
         "truncated": false
       },
       {
+        "tag": "eng-bfa2d11b7175",
+        "name": "JIANT FM engine picker bfa2d11b7175",
+        "prerelease": true,
+        "published_at": "2026-12-27T08:02:54Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-bfa2d11b7175",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,INPUT). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-bca96f6e2046",
         "name": "JIANT FM engine picker bca96f6e2046",
         "prerelease": true,
@@ -16026,6 +16074,15 @@
         "prerelease": true,
         "published_at": "2026-12-27T04:23:53Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-99c77a0251bb",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,MUTANT). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-63b690f67662",
+        "name": "JIANT FM engine picker 63b690f67662",
+        "prerelease": true,
+        "published_at": "2026-12-27T08:08:11Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-63b690f67662",
         "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,MUTANT). GPL-3.0; source: this commit.",
         "truncated": false
       },
@@ -16063,24 +16120,6 @@
         "published_at": "2026-12-26T11:51:22Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d0d0aa000010",
         "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,FORMANT,ANIMAL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-d0d0aa00000f",
-        "name": "JIANT FM engine picker d0d0aa00000f",
-        "prerelease": true,
-        "published_at": "2026-12-26T11:51:17Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d0d0aa00000f",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-d0d0aa00000e",
-        "name": "JIANT FM engine picker d0d0aa00000e",
-        "prerelease": true,
-        "published_at": "2026-12-26T11:51:16Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d0d0aa00000e",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,FORMANT). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
