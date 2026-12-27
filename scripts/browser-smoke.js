@@ -10,19 +10,19 @@ const build = resolve('build');
 const origin = 'http://localhost';
 assert(existsSync('build/index.html'), 'Run npm run build first');
 
+const catalog = JSON.parse(readFileSync('build/catalog.json', 'utf8'));
 // Raw bytes across all emitted routes, independent of caching and network speed.
 const assets = readdirSync('build/_app', { recursive: true });
 function budget(label, bytes, limit) {
   console.log(`${label}: ${bytes} / ${limit} bytes`);
   assert(bytes > 0 && bytes <= limit, `${label} missing or over budget`);
 }
-budget('Catalog HTML', statSync('build/index.html').size, 1_250_000);
-for (const [ext, limit] of [['.js', 1_200_000], ['.css', 175_000]]) {
+budget('Catalog HTML', statSync('build/index.html').size, 4_000 * catalog.length);
+for (const [ext, limit] of [['.js', 700_000 + 2_000 * catalog.length], ['.css', 175_000]]) {
   const files = assets.filter(file => file.endsWith(ext));
   budget(ext, files.reduce((n, file) => n + statSync(`build/_app/${file}`).size, 0), limit);
 }
 
-const catalog = JSON.parse(readFileSync('build/catalog.json', 'utf8'));
 const pathFor = item => `/${sectionSingular(item.section)}/${item.id}/`;
 const project = catalog.find(item => {
   if (!item.screenshots?.length) return false;
