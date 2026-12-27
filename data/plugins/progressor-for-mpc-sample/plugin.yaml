@@ -1,7 +1,7 @@
 name: Progressor
 description: >-
   Play chord progressions on the pads and loop them in time with your project. Build a song from whole progressions or individual chords, then save it as MIDI or an MPC progression.
-repo: johnphotoholic/Progressor
+repo: johnphotoholic/Progressor-for-MPC-Sample
 author: yourmind music
 readme_link_only: true
 tags: [clap, midi, chords, songwriting]
@@ -12,3 +12,4 @@ audience: [musician]
 price: free
 source: open
 status: beta  # V0.6 release: “This is a beta version.” The maker reports testing on an MPC Sample.
+redirect_from: [progressor]

@@ -5094,23 +5094,23 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
-  "progressor": [
+  "progressor-for-mpc-sample": [
     {
       "file": "screenshots/01-presets.webp",
-      "source": "https://github.com/johnphotoholic/Progressor/releases/tag/V0.6",
-      "repo": "johnphotoholic/Progressor",
+      "source": "https://github.com/johnphotoholic/Progressor-for-MPC-Sample/releases/tag/V0.6",
+      "repo": "johnphotoholic/Progressor-for-MPC-Sample",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Progressor 0.6.1 beta in Melodee 0.17.1."
     },
     {
       "file": "screenshots/02-chords.webp",
-      "source": "https://github.com/johnphotoholic/Progressor/releases/tag/V0.6",
-      "repo": "johnphotoholic/Progressor",
+      "source": "https://github.com/johnphotoholic/Progressor-for-MPC-Sample/releases/tag/V0.6",
+      "repo": "johnphotoholic/Progressor-for-MPC-Sample",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Progressor 0.6.1 beta in Melodee 0.17.1."
     },
     {
       "file": "screenshots/03-save.webp",
-      "source": "https://github.com/johnphotoholic/Progressor/releases/tag/V0.6",
-      "repo": "johnphotoholic/Progressor",
+      "source": "https://github.com/johnphotoholic/Progressor-for-MPC-Sample/releases/tag/V0.6",
+      "repo": "johnphotoholic/Progressor-for-MPC-Sample",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Progressor 0.6.1 beta in Melodee 0.17.1."
     }
   ],
