@@ -6836,6 +6836,36 @@
     },
     "archived": false
   },
+  "GreasyCratez/Scenez": {
+    "full_name": "GreasyCratez/Scenez",
+    "database_id": 1512002302,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-26T01:52:18Z",
+    "last_commit_at": "2026-12-25T23:31:12Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Mood soundscape synth that writes a chord progression and plays five layers of sound from one held key.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-26T01:52:31Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Scenez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-26T01:52:31Z",
+        "html_url": "https://github.com/GreasyCratez/Scenez/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Scenez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nScenez 0.1.0: first public release. First release. Pick one of 16 moods and a key; five layers, a melody that always fits and 48 programs, all calculated with no samples.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Scenez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Scrubz": {
     "full_name": "GreasyCratez/Scrubz",
     "database_id": 1491892032,
@@ -13794,7 +13824,7 @@
   "fomoPhil/mp-doom": {
     "full_name": "fomoPhil/mp-doom",
     "database_id": 1449910534,
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "pushed_at": "2026-11-08T23:16:22Z",
     "last_commit_at": "2026-11-08T23:16:01Z",
@@ -16050,9 +16080,9 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 326,
+    "stars": 325,
     "forks": 39,
-    "pushed_at": "2026-12-27T08:08:10Z",
+    "pushed_at": "2026-12-27T09:53:45Z",
     "last_commit_at": "2026-12-27T07:45:55Z",
     "contributors": 4,
     "open_issues": 29,
@@ -16117,6 +16147,15 @@
         "truncated": false
       },
       {
+        "tag": "eng-3d9814055d70",
+        "name": "JIANT FM engine picker 3d9814055d70",
+        "prerelease": true,
+        "published_at": "2026-12-27T09:53:45Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-3d9814055d70",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (DRUM,INPUT,PHASE,WEST). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-f6f58abe732c",
         "name": "JIANT FM engine picker f6f58abe732c",
         "prerelease": true,
@@ -16140,15 +16179,6 @@
         "prerelease": true,
         "published_at": "2026-12-26T16:43:10Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d0d0aa000069",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,FORMANT,ANIMAL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-d0d0aa000010",
-        "name": "JIANT FM engine picker d0d0aa000010",
-        "prerelease": true,
-        "published_at": "2026-12-26T11:51:22Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d0d0aa000010",
         "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,FORMANT,ANIMAL). GPL-3.0; source: this commit.",
         "truncated": false
       },
