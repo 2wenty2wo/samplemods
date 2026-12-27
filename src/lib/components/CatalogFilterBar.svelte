@@ -56,7 +56,7 @@
 
 	/** Phones: firmware + sort sit behind "More filters"; desktop always shows them. */
 	let moreOpen = $state(false);
-	const hiddenCount = $derived(hiddenFilterCount({ firmware, sort }));
+	const hiddenCount = $derived(hiddenFilterCount({ firmware, sort, showLovedSort }));
 
 	/** @type {HTMLDivElement | undefined} */
 	let sectionRow = $state();

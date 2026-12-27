@@ -22,6 +22,7 @@ import {
   newestFirst,
   updatedAt,
   sortEntries,
+  sortFromParam,
   sortOptions,
   SORT_OPTIONS,
   LOVED_SORT_OPTION,
@@ -513,13 +514,15 @@ assert.match(
       const count = hiddenFilterCount({ firmware, sort });
       const expected =
         (["1.4", "1.3", "none"].includes(firmware) ? 1 : 0) +
-        (["stars", "added", "updated", "loved"].includes(sort) ? 1 : 0);
+        (["stars", "added", "updated"].includes(sort) ? 1 : 0);
       assert.equal(count, expected, `firmware=${firmware} sort=${sort}`);
       assert.ok(Number.isInteger(count) && count >= 0 && count <= 2);
       assert.equal(count === 0, expected === 0, "badge is off exactly when no hidden filter is on");
     }
   }
   assert.equal(hiddenFilterCount(), 0);
+  assert.equal(hiddenFilterCount({ sort: "loved", showLovedSort: true }), 0);
+  assert.equal(hiddenFilterCount({ sort: "name", showLovedSort: true }), 1);
   assert.equal(hiddenFilterCount({ firmware: "1.4", sort: "name" }), 1);
   assert.equal(hiddenFilterCount({ firmware: "", sort: "updated" }), 1);
   assert.equal(hiddenFilterCount({ firmware: "none", sort: "stars" }), 2);
@@ -560,10 +563,20 @@ assert.match(
   assert.equal(list[0].name, "B", "sortEntries does not reorder its input");
   assert.deepEqual(SORT_OPTIONS.map((o) => o.value), ["name", "added", "updated", "stars"]);
   assert.deepEqual(sortOptions(false).map((o) => o.value), ["name", "added", "updated", "stars"]);
-  assert.deepEqual(sortOptions(true).map((o) => o.value), ["name", "loved", "added", "updated", "stars"]);
+  assert.deepEqual(sortOptions(true).map((o) => o.value), ["loved", "name", "added", "updated", "stars"]);
+  for (const param of [null, "", "bogus"]) {
+    assert.equal(sortFromParam(param, false), "name");
+    assert.equal(sortFromParam(param, true), "loved");
+  }
+  for (const { value } of sortOptions(false)) {
+    assert.equal(sortFromParam(value, false), value);
+    assert.equal(sortFromParam(value, true), value);
+  }
+  assert.equal(sortFromParam("loved", false), "name");
+  assert.equal(sortFromParam("loved", true), "loved");
   assert.equal(LOVED_SORT_OPTION.label, "Most loved");
 
-  // "Most loved" sorts by heart count descending, breaking ties by newest added then name.
+  // "Most loved" breaks ties by name, including projects with zero or missing counts.
   const lovedFixtures = [
     { id: "old-zero", name: "Alpha", added: "2025-01-01" },
     { id: "new-zero", name: "Zeta", added: "2026-12-20" },
@@ -571,10 +584,10 @@ assert.match(
     { id: "tied-newer", name: "Gamma", added: "2026-12-01" },
     { id: "top", name: "Delta", added: "2025-05-01" }
   ];
-  const counts = { top: 24, "tied-older": 7, "tied-newer": 7 };
+  const counts = { top: 24, "tied-older": 7, "tied-newer": 7, "new-zero": 0 };
   assert.deepEqual(
     sortEntries(lovedFixtures, "loved", counts).map((e) => e.id),
-    ["top", "tied-newer", "tied-older", "new-zero", "old-zero"]
+    ["top", "tied-older", "tied-newer", "old-zero", "new-zero"]
   );
   // Without counts, "loved" falls back cleanly to alphabetical name order.
   assert.deepEqual(

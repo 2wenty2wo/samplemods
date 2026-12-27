@@ -27,6 +27,7 @@
 	import EntryCard from '#lib/components/EntryCard.svelte';
 	import ContributorsBand from '#lib/components/ContributorsBand.svelte';
 	import { hearts } from '#lib/hearts.svelte.js';
+	import { createCatalogSort } from '#lib/catalog-sort.svelte.js';
 
 	let { data } = $props();
 	const latestReleases = $derived(data?.latestReleases ?? []);
@@ -45,7 +46,7 @@
 	let query = $state('');
 	let section = $state('');
 	let firmware = $state('');
-	let sort = $state('name');
+	const sort = createCatalogSort();
 	// Prerendered HTML lists every project (no-JS, crawlers); afterNavigate trims to ?show= or 24.
 	let limit = $state(Infinity);
 	let loadAnnouncement = $state('');
@@ -96,6 +97,14 @@
 		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			gridAnim?.enable();
 		}
+	});
+
+	// Skip the first reshuffle when counts arrive. Later user changes still animate.
+	$effect.pre(() => {
+		if (!hearts.available || !gridAnim?.isEnabled()) return;
+		const controller = gridAnim;
+		controller.disable();
+		tick().then(() => controller.enable());
 	});
 
 	/** @param {number} next */
@@ -187,7 +196,7 @@
 			return hay.includes(q);
 		});
 
-		return sortEntries(list, sort, hearts.available ? hearts.counts : null);
+		return sortEntries(list, sort.value, hearts.available ? hearts.counts : null);
 	});
 
 	const visible = $derived(filtered.slice(0, limit));
@@ -241,7 +250,7 @@
 	<CatalogFilterBar
 		{section}
 		{firmware}
-		bind:sort
+		bind:sort={sort.value}
 		showLovedSort={hearts.available}
 		{totalMods}
 		{sectionCounts}
