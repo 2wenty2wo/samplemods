@@ -4512,6 +4512,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v1.2.3"
     }
   ],
+  "polyz": [
+    {
+      "file": "screenshots/01-main.webp",
+      "source": "https://github.com/GreasyCratez/Polyz/releases/tag/v1.6.2",
+      "repo": "GreasyCratez/Polyz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Polyz 1.6.2 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-osc.webp",
+      "source": "https://github.com/GreasyCratez/Polyz/releases/tag/v1.6.2",
+      "repo": "GreasyCratez/Polyz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Polyz 1.6.2 in Melodee 0.17.1."
+    }
+  ],
   "potentialbleed": [
     {
       "file": "screenshots/01-knob-fx.webp",
