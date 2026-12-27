@@ -4276,6 +4276,36 @@
     },
     "archived": false
   },
+  "GreasyCratez/Magmaz": {
+    "full_name": "GreasyCratez/Magmaz",
+    "database_id": 1506075189,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-21T18:58:14Z",
+    "last_commit_at": "2026-12-21T18:56:55Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A five-voice polysynth whose voices take turns, each with its own random detune, wow, pitch dips and stereo place.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-21T18:58:18Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Magmaz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-21T18:58:18Z",
+        "html_url": "https://github.com/GreasyCratez/Magmaz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Magmaz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Magmaz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nMagmaz 0.1.0: first public release. A five-voice rotating polysynth with per-voice character on a 5 x 8 grid, unison modes, looping envelopes, five LFOs, drive, plate reverb, MPE and 32 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Magmaz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Mementoz": {
     "full_name": "GreasyCratez/Mementoz",
     "database_id": 1511969143,
@@ -4952,7 +4982,7 @@
     "pushed_at": "2026-12-26T18:36:05Z",
     "last_commit_at": "2026-12-26T18:36:01Z",
     "contributors": 1,
-    "open_issues": 1,
+    "open_issues": 0,
     "license": "MIT",
     "description": "Play guitar, bass or keys into it and nine old-tape voices, from strings and brass to choirs, follow your notes.",
     "default_branch": "main",
@@ -12161,8 +12191,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-26T19:23:59Z",
-    "last_commit_at": "2026-12-26T19:23:57Z",
+    "pushed_at": "2026-12-26T23:26:28Z",
+    "last_commit_at": "2026-12-26T23:26:27Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -15845,7 +15875,7 @@
     "database_id": 1410436897,
     "stars": 326,
     "forks": 39,
-    "pushed_at": "2026-12-26T21:33:19Z",
+    "pushed_at": "2026-12-27T00:03:53Z",
     "last_commit_at": "2026-12-26T19:05:09Z",
     "contributors": 4,
     "open_issues": 29,
@@ -15919,6 +15949,15 @@
         "truncated": false
       },
       {
+        "tag": "eng-6e0b7d347012",
+        "name": "JIANT FM engine picker 6e0b7d347012",
+        "prerelease": true,
+        "published_at": "2026-12-26T23:58:51Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-6e0b7d347012",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,MUTANT). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-60cd807b3c51",
         "name": "JIANT FM engine picker 60cd807b3c51",
         "prerelease": true,
@@ -15928,21 +15967,12 @@
         "truncated": false
       },
       {
-        "tag": "eng-5b831b015bbe",
-        "name": "JIANT FM engine picker 5b831b015bbe",
+        "tag": "eng-5f4e467a3b4d",
+        "name": "JIANT FM engine picker 5f4e467a3b4d",
         "prerelease": true,
-        "published_at": "2026-12-26T15:16:48Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-5b831b015bbe",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-50e4a8fac108",
-        "name": "JIANT FM engine picker 50e4a8fac108",
-        "prerelease": true,
-        "published_at": "2026-12-26T18:52:51Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-50e4a8fac108",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,INPUT,WEST). GPL-3.0; source: this commit.",
+        "published_at": "2026-12-26T22:56:30Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-5f4e467a3b4d",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,LOFI). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -16169,7 +16199,7 @@
     "pushed_at": "2026-12-22T22:59:43Z",
     "last_commit_at": "2026-12-18T14:09:44Z",
     "contributors": 7,
-    "open_issues": 59,
+    "open_issues": 60,
     "license": "AGPL-3.0",
     "description": "Melodee groovebox for the Akai MPC Sample, on sample-base",
     "default_branch": "main",
@@ -17045,7 +17075,7 @@
     "database_id": 1510003406,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-25T21:14:21Z",
+    "pushed_at": "2026-12-27T00:20:12Z",
     "last_commit_at": "2026-12-25T21:13:35Z",
     "contributors": 2,
     "open_issues": 0,
@@ -17054,10 +17084,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.1.17",
-      "published_at": "2026-12-25T21:14:21Z"
+      "tag": "v1.1.19",
+      "published_at": "2026-12-27T00:20:13Z"
     },
     "releases": [
+      {
+        "tag": "v1.1.19",
+        "name": "EQ-4 v1.1.19",
+        "prerelease": false,
+        "published_at": "2026-12-27T00:20:13Z",
+        "html_url": "https://github.com/onlydee90s/eq-4/releases/tag/v1.1.19",
+        "body": "## EQ-4 v1.1.19 — MPC SDK build\r\n\r\nInstall via Open MPC / MPC SDK: download `EQ-4-1.1.19-mpc-sdk.zip` below and load it on your Akai MPC.\r\n\r\nFree standalone build: https://8800719818926.gumroad.com/l/nbqjdz",
+        "truncated": false
+      },
       {
         "tag": "v1.1.17",
         "name": "EQ-4 v1.1.17",
@@ -17093,10 +17132,10 @@
     "database_id": 1383422545,
     "stars": 248,
     "forks": 175,
-    "pushed_at": "2026-12-26T22:00:50Z",
-    "last_commit_at": "2026-12-26T22:00:50Z",
+    "pushed_at": "2026-12-27T00:27:38Z",
+    "last_commit_at": "2026-12-27T00:27:38Z",
     "contributors": 152,
-    "open_issues": 132,
+    "open_issues": 127,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17141,8 +17180,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-26T21:41:47Z",
-    "last_commit_at": "2026-12-26T21:41:42Z",
+    "pushed_at": "2026-12-26T22:38:17Z",
+    "last_commit_at": "2026-12-26T22:38:12Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -17949,8 +17988,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-26T19:28:27Z",
-    "last_commit_at": "2026-12-26T19:28:25Z",
+    "pushed_at": "2026-12-26T23:45:54Z",
+    "last_commit_at": "2026-12-26T23:45:52Z",
     "contributors": 3,
     "open_issues": 16,
     "license": null,
