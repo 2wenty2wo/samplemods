@@ -5,7 +5,10 @@
 	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 	import { sectionLabel, initials, sortOptions, sortEntries } from '#lib/categories.js';
 	import { formatCatalogDate } from '#lib/format-date.js';
+	import { sumHeartCounts } from '#lib/hearts.js';
 	import { hearts } from '#lib/hearts.svelte.js';
+	import GithubLogo from '#lib/GithubLogo.svelte';
+	import HeartIcon from '#lib/HeartIcon.svelte';
 	import { createCatalogSort } from '#lib/catalog-sort.svelte.js';
 	import EntryCard from '#lib/components/EntryCard.svelte';
 	import SectionFilterButtons from '#lib/components/SectionFilterButtons.svelte';
@@ -40,6 +43,10 @@
 		const rows = showAll ? maker.releases : maker.releases.slice(0, 5);
 		return /** @type {typeof rows & Array<{ thumb: { kind: ThumbKind } }>} */ (rows);
 	});
+
+	const makerHearts = $derived(
+		hearts.available ? sumHeartCounts(maker.entry_ids, hearts.counts) : 0
+	);
 
 	/** @param {string[]} sections */
 	function formatSectionList(sections) {
@@ -76,52 +83,67 @@
 		<div class="hero-crumb">
 			<a href={withBase('/makers/')}>← All makers</a>
 		</div>
-		<div class="mpc-hero-screen">
-			<div class="maker-top">
-				<div class="maker-identity">
-					{#if maker.avatar}
-						<img class="avatar" src={maker.avatar} alt="" width="72" height="72" />
-					{:else}
-						<span class="avatar monogram" aria-hidden="true">{initials(maker.name)}</span>
+		<div class="mpc-hero-screen maker-screen">
+			<div class="maker-identity">
+				{#if maker.avatar}
+					<img class="avatar" src={maker.avatar} alt="" width="72" height="72" />
+				{:else}
+					<span class="avatar monogram" aria-hidden="true">{initials(maker.name)}</span>
+				{/if}
+				<div class="maker-text">
+					<p class="mpc-hero-kicker maker-kicker">MPC SAMPLE MAKER</p>
+					<h1 class="mpc-hero-title maker-name">{maker.name}</h1>
+					{#if maker.bio}
+						<p class="mpc-hero-lead maker-bio">{maker.bio}</p>
 					{/if}
-					<div class="maker-text">
-						<p class="mpc-hero-kicker maker-kicker">MPC SAMPLE MAKER</p>
-						<h1 class="mpc-hero-title maker-name">{maker.name}</h1>
-						{#if maker.bio}
-							<p class="mpc-hero-lead maker-bio">{maker.bio}</p>
-						{/if}
-						<MakerLinks links={maker.links} />
-					</div>
+					<MakerLinks links={maker.links} />
 				</div>
-
-				<dl class="mpc-hero-stats maker-stats" aria-label="Maker statistics">
-					<div class="mpc-stat-box">
-						<dt>PROJECTS</dt>
-						<dd class="stat-amber">{maker.entry_count}</dd>
-					</div>
-					{#if maker.release_count !== null}
-						<div class="mpc-stat-box">
-							<dt>RELEASES</dt>
-							<dd class="stat-cyan">{maker.release_count}</dd>
-						</div>
-					{/if}
-					{#if maker.stars !== null}
-						<div class="mpc-stat-box">
-							<dt>STARS</dt>
-							<dd class="stat-white">{maker.stars}</dd>
-						</div>
-					{/if}
-					{#if maker.making_since}
-						<div
-							class="mpc-stat-box"
-							title="Date this maker's first project was listed in the Sample Mods catalog."
-						>
-							<dt>LISTED SINCE</dt>
-							<dd class="stat-green stat-date">{formatCatalogDate(maker.making_since)}</dd>
-						</div>
-					{/if}
-				</dl>
 			</div>
+
+			<p class="maker-stats" aria-label="Maker highlights">
+				<span class="maker-stat" style="--accent: var(--mpc-btn-orange)">
+					<strong class="maker-stat-num">{maker.entry_count}</strong>
+					<span class="maker-stat-word">{maker.entry_count === 1 ? 'project' : 'projects'}</span>
+				</span>
+				{#if hearts.available && makerHearts > 0}
+					<span class="maker-stat-sep" aria-hidden="true">/</span>
+					<span class="maker-stat" style="--accent: var(--mpc-btn-orange)">
+						<strong class="maker-stat-num maker-stat-icon-num">
+							<HeartIcon />{makerHearts}
+						</strong>
+						<span class="maker-stat-word">{makerHearts === 1 ? 'heart' : 'hearts'}</span>
+					</span>
+				{/if}
+				{#if maker.release_count !== null}
+					<span class="maker-stat-sep" aria-hidden="true">/</span>
+					<span class="maker-stat" style="--accent: var(--mpc-btn-blue)">
+						<strong class="maker-stat-num">{maker.release_count}</strong>
+						<span class="maker-stat-word">{maker.release_count === 1 ? 'release' : 'releases'}</span>
+					</span>
+				{/if}
+				{#if maker.stars !== null}
+					<span class="maker-stat-sep" aria-hidden="true">/</span>
+					<span class="maker-stat" style="--accent: var(--mpc-screen-white)" title="GitHub stars">
+						<strong class="maker-stat-num maker-stat-icon-num">
+							<GithubLogo />{maker.stars}
+						</strong>
+						<span class="visually-hidden">
+							GitHub {maker.stars === 1 ? 'star' : 'stars'}
+						</span>
+					</span>
+				{/if}
+				{#if maker.making_since}
+					<span class="maker-stat-sep" aria-hidden="true">/</span>
+					<span
+						class="maker-stat"
+						style="--accent: var(--mpc-screen-white)"
+						title="Date this maker's first project was listed in the Sample Mods catalog."
+					>
+						<span class="maker-stat-word">listed</span>
+						<strong class="maker-stat-date">{formatCatalogDate(maker.making_since)}</strong>
+					</span>
+				{/if}
+			</p>
 		</div>
 	</div>
 </section>
@@ -206,12 +228,9 @@
 </div>
 
 <style>
-	.maker-top {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 1.1rem 1.5rem;
+	.maker-screen {
+		display: grid;
+		gap: 1.05rem;
 	}
 
 	.maker-identity {
@@ -219,7 +238,6 @@
 		align-items: flex-start;
 		gap: 1rem;
 		min-width: 0;
-		flex: 1 1 320px;
 	}
 
 	.avatar {
@@ -236,7 +254,7 @@
 	.monogram {
 		display: grid;
 		place-items: center;
-		color: var(--mpc-screen-amber);
+		color: var(--mpc-btn-orange);
 		font-family: var(--font-display);
 		font-weight: 800;
 		font-size: 1.55rem;
@@ -262,8 +280,65 @@
 		max-width: 58ch;
 	}
 
-	.stat-date {
-		font-size: 0.92rem;
+	/* Scene-style inline stats directly on the OLED hero screen (no stat boxes). */
+	.maker-stats {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.45rem 0.85rem;
+		line-height: 1.1;
+	}
+
+	.maker-stat {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.35rem;
+		color: inherit;
+	}
+
+	.maker-stat-num {
+		font-family: var(--font-screen);
+		font-size: 1.85rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+		color: var(--accent);
+	}
+
+	.maker-stat-icon-num {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.24em;
+	}
+
+	.maker-stat-icon-num :global(svg) {
+		width: 0.78em;
+		height: 0.78em;
+		margin-right: 0;
+		vertical-align: 0;
+	}
+
+	.maker-stat-word {
+		font-family: var(--font-sans);
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: #d6dce8;
+	}
+
+	.maker-stat-date {
+		font-family: var(--font-screen);
+		font-size: 1.05rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		color: var(--accent);
+	}
+
+	.maker-stat-sep {
+		color: #4b5263;
+		font-family: var(--font-screen);
+		font-size: 1.15rem;
+		user-select: none;
 	}
 
 	/* —— Projects Section (Tactile EntryCard Grid) —— */
@@ -368,7 +443,23 @@
 		}
 
 		.maker-stats {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.45rem 1rem;
+		}
+
+		.maker-stat-num {
+			font-size: 1.45rem;
+		}
+
+		.maker-stat-word {
+			font-size: 0.82rem;
+		}
+
+		.maker-stat-date {
+			font-size: 0.92rem;
+		}
+
+		.maker-stat-sep {
+			display: none;
 		}
 
 		.activity-panel {

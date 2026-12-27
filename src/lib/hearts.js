@@ -10,6 +10,22 @@ export function normalizeApiBase(base) {
 }
 
 /**
+ * Sum heart counts across a list of project IDs (e.g. a maker's projects).
+ * @param {readonly string[] | null | undefined} entryIds
+ * @param {Record<string, number> | null | undefined} counts
+ * @returns {number}
+ */
+export function sumHeartCounts(entryIds, counts) {
+	if (!Array.isArray(entryIds) || !counts) return 0;
+	let total = 0;
+	for (const id of entryIds) {
+		const n = counts[id];
+		if (typeof n === 'number' && Number.isFinite(n) && n > 0) total += n;
+	}
+	return total;
+}
+
+/**
  * Parse a non-negative integer count from untrusted JSON.
  * @param {unknown} value
  * @returns {number | null}

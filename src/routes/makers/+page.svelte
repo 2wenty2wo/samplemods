@@ -6,32 +6,47 @@
 	import { withBase, basePath } from '#lib/site-paths.js';
 	import SeoHead from '#lib/SeoHead.svelte';
 	import SearchIcon from '#lib/SearchIcon.svelte';
-	import StarIcon from '#lib/StarIcon.svelte';
+	import GithubLogo from '#lib/GithubLogo.svelte';
+	import HeartIcon from '#lib/HeartIcon.svelte';
 	import RockerSwitch from '#lib/components/RockerSwitch.svelte';
 	import CategoryChip from '#lib/components/CategoryChip.svelte';
 	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 	import { initials } from '#lib/categories.js';
 	import { assetUrl } from '#lib/media.js';
+	import { sumHeartCounts } from '#lib/hearts.js';
+	import { hearts } from '#lib/hearts.svelte.js';
 
 	let { data } = $props();
 	let query = $state('');
-	/** @type {'projects' | 'stars' | 'releases' | 'name'} */
+	/** @type {'projects' | 'loved' | 'stars' | 'releases' | 'name'} */
 	let sortBy = $state('projects');
 
-	const sortOptions = [
+	const baseSortOptions = [
 		{ value: 'projects', label: 'Projects', lit: 'var(--mpc-btn-orange)' },
 		{ value: 'stars', label: 'Stars', lit: 'var(--mpc-screen-magenta)' },
 		{ value: 'releases', label: 'Releases', lit: 'var(--mpc-screen-cyan)' },
 		{ value: 'name', label: 'Name', lit: 'var(--mpc-screen-yellow)' }
 	];
+	// "Most loved" appears only once heart counts have loaded.
+	const sortOptions = $derived(
+		hearts.available
+			? [baseSortOptions[0], { value: 'loved', label: 'Most loved', lit: 'var(--mpc-btn-orange)' }, ...baseSortOptions.slice(1)]
+			: baseSortOptions
+	);
+	$effect(() => {
+		if (!hearts.available && sortBy === 'loved') sortBy = 'projects';
+	});
+	/** @param {{ entry_ids: string[] }} maker */
+	const makerHearts = (maker) => sumHeartCounts(maker.entry_ids, hearts.counts);
 
 
-	/** @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} a
-	 *  @param {{ name: string, entry_count: number, stars: number | null, release_count: number | null }} b */
+	/** @param {{ name: string, entry_ids: string[], entry_count: number, stars: number | null, release_count: number | null }} a
+	 *  @param {{ name: string, entry_ids: string[], entry_count: number, stars: number | null, release_count: number | null }} b */
 	function compareMakers(a, b) {
 		let primary = 0;
 		if (sortBy === 'name') return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
-		if (sortBy === 'stars') primary = (b.stars ?? 0) - (a.stars ?? 0);
+		if (sortBy === 'loved') primary = makerHearts(b) - makerHearts(a);
+		else if (sortBy === 'stars') primary = (b.stars ?? 0) - (a.stars ?? 0);
 		else if (sortBy === 'releases') primary = (b.release_count ?? 0) - (a.release_count ?? 0);
 		else primary = b.entry_count - a.entry_count;
 		if (primary !== 0) return primary;
@@ -160,9 +175,21 @@
 									>
 								{/if}
 								{#if maker.stars !== null && maker.stars > 0}
-									<span class="screen-badge stars metric-badge"
-										><StarIcon />{maker.stars}</span
+									<span class="screen-badge gh-stars metric-badge" title="GitHub stars"
+										><GithubLogo />{maker.stars}<span class="visually-hidden">
+											GitHub {maker.stars === 1 ? 'star' : 'stars'}</span
+										></span
 									>
+								{/if}
+								{#if hearts.available}
+									{const makerHearts = $derived(sumHeartCounts(maker.entry_ids, hearts.counts))}
+									{#if makerHearts > 0}
+										<span class="screen-badge hearts-badge metric-badge" title="Hearts"
+											><HeartIcon />{makerHearts}<span class="visually-hidden">
+												{makerHearts === 1 ? ' heart' : ' hearts'}</span
+											></span
+										>
+									{/if}
 								{/if}
 							</div>
 						</div>
@@ -520,6 +547,8 @@
 
 	.metric-badges {
 		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
 		align-items: center;
 		gap: 0.28rem;
 	}
@@ -528,6 +557,28 @@
 		font-size: 0.64rem;
 		padding: 0.08rem 0.34rem;
 		line-height: 1.15;
+	}
+
+	.metric-badge.gh-stars {
+		color: #d6dce8;
+	}
+
+	.metric-badge.gh-stars :global(svg) {
+		width: 0.95em;
+		height: 0.95em;
+		margin-right: 0.24em;
+		vertical-align: -0.1em;
+	}
+
+	.metric-badge.hearts-badge {
+		color: var(--mpc-btn-orange);
+		border-color: rgb(255 138 30 / 0.4);
+		gap: 0.24em;
+	}
+
+	.metric-badge.hearts-badge :global(.heart-icon) {
+		width: 0.92em;
+		height: 0.92em;
 	}
 
 	.empty-box {
@@ -552,6 +603,24 @@
 	@media (max-width: 640px) {
 		.search-wrap {
 			max-width: none;
+		}
+
+		.controls-left {
+			width: 100%;
+		}
+
+		/* Fit all sort options in one row, like the catalog FIRMWARE rocker. */
+		.controls-left :global(.rocker) {
+			width: 100%;
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+		}
+
+		.controls-left :global(.rocker-btn) {
+			padding: 0.32rem 0.15rem;
+			font-size: 0.6rem;
+			letter-spacing: 0.02em;
 		}
 
 		.maker-row {
