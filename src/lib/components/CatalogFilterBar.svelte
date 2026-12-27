@@ -12,13 +12,14 @@
 		firmwareFilterLabel,
 		firmwareFilterGlow,
 		hiddenFilterCount,
-		SORT_OPTIONS
+		sortOptions
 	} from '#lib/categories.js';
 
 	/** @type {{
 	 *   section: string,
 	 *   firmware: string,
 	 *   sort: string,
+	 *   showLovedSort?: boolean,
 	 *   totalMods: number,
 	 *   sectionCounts: Record<string, number>,
 	 *   firmwareCounts: Record<string, number>,
@@ -33,6 +34,7 @@
 		section,
 		firmware = '',
 		sort = $bindable('name'),
+		showLovedSort = false,
 		totalMods,
 		sectionCounts,
 		firmwareCounts = {},
@@ -43,6 +45,8 @@
 		onQueryInput,
 		resetFilters
 	} = $props();
+
+	const availableSorts = $derived(sortOptions(showLovedSort));
 
 	/** @param {string} next */
 	function setQuery(next) {
@@ -250,7 +254,7 @@
 		<div class="deck-field sort-field">
 			<label class="silk-label" for="mod-sort">SORT ORDER</label>
 			<select id="mod-sort" class="hw-select deck-sort-select" bind:value={sort}>
-				{#each SORT_OPTIONS as option (option.value)}
+				{#each availableSorts as option (option.value)}
 					<option value={option.value}>{option.label}</option>
 				{/each}
 			</select>

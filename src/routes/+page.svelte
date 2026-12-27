@@ -26,6 +26,7 @@
 	import CatalogFilterBar from '#lib/components/CatalogFilterBar.svelte';
 	import EntryCard from '#lib/components/EntryCard.svelte';
 	import ContributorsBand from '#lib/components/ContributorsBand.svelte';
+	import { hearts } from '#lib/hearts.svelte.js';
 
 	let { data } = $props();
 	const latestReleases = $derived(data?.latestReleases ?? []);
@@ -186,7 +187,7 @@
 			return hay.includes(q);
 		});
 
-		return sortEntries(list, sort);
+		return sortEntries(list, sort, hearts.available ? hearts.counts : null);
 	});
 
 	const visible = $derived(filtered.slice(0, limit));
@@ -241,6 +242,7 @@
 		{section}
 		{firmware}
 		bind:sort
+		showLovedSort={hearts.available}
 		{totalMods}
 		{sectionCounts}
 		{firmwareCounts}
