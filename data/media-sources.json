@@ -5547,5 +5547,19 @@
       "repo": "GreasyCratez/Morphz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Morphz 0.2.1 in Melodee 0.17.1."
     }
+  ],
+  "monoz": [
+    {
+      "file": "screenshots/01-synth.webp",
+      "source": "https://github.com/GreasyCratez/Monoz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Monoz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Monoz 0.1.0 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-synth-2.webp",
+      "source": "https://github.com/GreasyCratez/Monoz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Monoz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Monoz 0.1.0 in Melodee 0.17.1."
+    }
   ]
 }

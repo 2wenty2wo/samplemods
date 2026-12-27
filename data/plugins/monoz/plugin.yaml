@@ -1,0 +1,16 @@
+name: Monoz
+description: >-
+  Shape monophonic bass lines and leads by swapping filter circuits and placing the colour stage before, between or after the filters. Build patterns with the arpeggiator or step sequencer.
+  On MPC Sample, copy the complete GreasyCratez - VST - Monoz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Monoz on a Plugin track.
+repo: GreasyCratez/Monoz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “tested on an MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-20”. No Sample hardware test claimed.
+# README excludes stock Sample. The v0.1.0 release directs Sample users to Melodee: “it runs all our plugins, GUIs included.”
