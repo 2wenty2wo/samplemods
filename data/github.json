@@ -9965,7 +9965,7 @@
   "MeowMangler/FlexBeat-expansion": {
     "full_name": "MeowMangler/FlexBeat-expansion",
     "database_id": 1511688036,
-    "stars": 3,
+    "stars": 4,
     "forks": 0,
     "pushed_at": "2026-12-25T18:30:35Z",
     "last_commit_at": "2026-12-25T18:30:34Z",
@@ -12191,8 +12191,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-27T01:28:57Z",
-    "last_commit_at": "2026-12-27T01:28:55Z",
+    "pushed_at": "2026-12-27T03:26:23Z",
+    "last_commit_at": "2026-12-27T03:26:21Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -13667,8 +13667,8 @@
     "database_id": 1471286338,
     "stars": 15,
     "forks": 1,
-    "pushed_at": "2026-12-22T10:47:47Z",
-    "last_commit_at": "2026-12-22T10:47:45Z",
+    "pushed_at": "2026-12-27T03:24:49Z",
+    "last_commit_at": "2026-12-27T03:24:29Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-2.0",
@@ -13676,10 +13676,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.3.1",
-      "published_at": "2026-12-05T23:47:22Z"
+      "tag": "v1.4.0",
+      "published_at": "2026-12-27T03:24:49Z"
     },
     "releases": [
+      {
+        "tag": "v1.4.0",
+        "name": "MP Selector 1.4.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T03:24:49Z",
+        "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.4.0",
+        "body": "Copy a firmware's ZIP onto your card and MP Selector does the rest.\n\n- **Drop in a ZIP.** Copy the maker's ZIP into `firmware` on your card. No need to unzip it. MP Selector unpacks it the next time it starts and shows how much is done and how long is left. Updating works the same way, and your files in that firmware stay.\n- **MP DOOM is included.** Version 1.0.5 is in the download, ready to open.\n- **The cover turns while a firmware opens,** until the firmware shows its own picture. The slowest ones take about 25 seconds.\n- **24 tested firmwares.** Each one opened on an MPC Sample with Akai 1.4.0.8, from its maker's own download. The [list is in the README](https://github.com/fomoPhil/mpselector#tested-firmware).\n- **0DDFORM** opens again without restarting the MPC.\n\nAlready set up? From `SD Card Files`, copy `autorun.sh` and `autorun` over the ones on your card. Leave your `firmware` folder as it is. To get MP DOOM too, copy its folder from the download's `firmware` folder into yours.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `4479a24fd3dde7279677ccd7141cb43f29c76341f6442585cc6492fc55c92bd1`\n",
+        "truncated": false
+      },
       {
         "tag": "v1.3.1",
         "name": "MP Selector 1.3.1",
@@ -13696,15 +13705,6 @@
         "published_at": "2026-12-01T16:20:25Z",
         "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.3.0",
         "body": "MP Selector now reads the MP Selector Standard.\n\n**For firmware makers.** The [MP Selector Standard](https://github.com/fomoPhil/mpselector/blob/main/docs/STANDARD.md) is three rules and one small file, `mpselector.txt`, in the download you already ship. A firmware that follows it opens from MP Selector as it is, shows how to quit under its title, and comes back to Cover Flow when the user quits. It still works alone on a card.\n\n- The [Add Firmware page](https://philwoolley.com/mpselector/add/) and `node importer/cli.mjs your-release.zip` check a ZIP against the standard and list what to fix, rule by rule.\n- The standard has a prompt you can paste into an AI assistant.\n\n**For everyone else.** Nothing changes in how you add firmware. Downloads without the file open as they did in 1.2.2. If your favorite firmware does not open, or does not come back to Cover Flow, send its developer [this page](https://philwoolley.com/mpselector/standard/).\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `1cb44868b2cec885faf36f87bde7f439b93c5850323cb882243da206ddd354d5`\n",
-        "truncated": false
-      },
-      {
-        "tag": "v1.2.2",
-        "name": "MP Selector 1.2.2",
-        "prerelease": false,
-        "published_at": "2026-11-27T18:14:50Z",
-        "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.2.2",
-        "body": "DFOS opens again after its Stock OS button.\n\nWhen you leave DFOS with Stock OS, DFOS stays shut until the MPC restarts. On 1.2.1 Cover Flow then said \"DFOS did not start\". Opening DFOS from Cover Flow now starts it every time.\n\nNothing else changed from 1.2.1: fourteen firmwares open from their own downloads on Akai 1.4.0.8. The list is in the [README](https://github.com/fomoPhil/mpselector#add-firmware).\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `525448091af26667f761d8997480bb6ded06617d6b9adf115e55df3999d20886`\n",
         "truncated": false
       }
     ],
@@ -14827,8 +14827,8 @@
     "database_id": 1466411311,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-26T06:43:27Z",
-    "last_commit_at": "2026-12-26T06:43:17Z",
+    "pushed_at": "2026-12-27T03:48:34Z",
+    "last_commit_at": "2026-12-27T03:48:32Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15778,7 +15778,7 @@
     ],
     "archived": false
   },
-  "johnphotoholic/Progressor": {
+  "johnphotoholic/Progressor-for-MPC-Sample": {
     "full_name": "johnphotoholic/Progressor-for-MPC-Sample",
     "database_id": 1510365911,
     "stars": 0,
@@ -15875,8 +15875,8 @@
     "database_id": 1410436897,
     "stars": 326,
     "forks": 39,
-    "pushed_at": "2026-12-27T02:16:39Z",
-    "last_commit_at": "2026-12-27T02:14:27Z",
+    "pushed_at": "2026-12-27T03:28:22Z",
+    "last_commit_at": "2026-12-27T03:28:22Z",
     "contributors": 4,
     "open_issues": 29,
     "license": "GPL-3.0",
@@ -17123,10 +17123,10 @@
     "database_id": 1383422545,
     "stars": 248,
     "forks": 175,
-    "pushed_at": "2026-12-27T00:27:38Z",
-    "last_commit_at": "2026-12-27T00:27:38Z",
+    "pushed_at": "2026-12-27T03:03:54Z",
+    "last_commit_at": "2026-12-27T03:03:54Z",
     "contributors": 155,
-    "open_issues": 127,
+    "open_issues": 121,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17171,8 +17171,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-27T01:00:15Z",
-    "last_commit_at": "2026-12-27T01:00:10Z",
+    "pushed_at": "2026-12-27T03:09:13Z",
+    "last_commit_at": "2026-12-27T03:09:10Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
