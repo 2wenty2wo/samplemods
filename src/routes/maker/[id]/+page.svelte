@@ -34,7 +34,7 @@
 		sortEntries(
 			data.projects.filter((entry) => !section || entry.section === section),
 			sort.value,
-			hearts.available ? hearts.counts : null
+			hearts.available ? hearts.rankCounts : null
 		)
 	);
 	// JSON widens the thumbnail discriminator to string.

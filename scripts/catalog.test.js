@@ -208,7 +208,7 @@ try {
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
 	fs.copyFileSync(path.join(root, 'src/lib/release-label.js'), path.join(fixture, 'src/lib/release-label.js'));
-	for (const file of ['makers.js', 'categories.js', 'boots-matrix.js', 'firmware.js']) fs.copyFileSync(path.join(root, 'src/lib', file), path.join(fixture, 'src/lib', file));
+	for (const file of ['makers.js', 'categories.js', 'boots-matrix.js', 'firmware.js', 'hearts.js']) fs.copyFileSync(path.join(root, 'src/lib', file), path.join(fixture, 'src/lib', file));
 	fs.copyFileSync(path.join(root, 'src/lib/latest-releases-strip.js'), path.join(fixture, 'src/lib/latest-releases-strip.js'));
 	fs.mkdirSync(path.join(fixture, 'schema'));
 	fs.copyFileSync(path.join(root, 'schema/mod.yaml'), path.join(fixture, 'schema/mod.yaml'));

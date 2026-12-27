@@ -17,7 +17,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for catalog entries, screenshots and boot
 | `src/` | The SvelteKit site |
 | `docs/theme-spec.md` | Palette, contrast and components. Read it before any UI work |
 
-**Bot-owned, never edit:** `data/github.json`, `data/health.json`, `data/readme/**`, `data/contributors.json`, `data/watch.json` and `data/compat.json`. **Generated, never commit:** `src/lib/data.json`, `src/lib/catalog-meta.json`, `src/lib/server/details.json`, `static/catalog.json` and `static/media/**`.
+**Bot-owned, never edit:** `data/github.json`, `data/health.json`, `data/readme/**`, `data/contributors.json`, `data/watch.json` and `data/compat.json`. **Generated, never commit:** `src/lib/data.json`, `src/lib/catalog-meta.json`, `src/lib/hearts-snapshot.json`, `src/lib/server/details.json`, `static/catalog.json` and `static/media/**`.
 
 ## Commands
 

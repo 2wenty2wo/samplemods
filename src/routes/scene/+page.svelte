@@ -144,7 +144,7 @@
 	const topHubs = $derived((scene.top_hubs_by_incoming_links ?? []).slice(0, 6));
 	const mostLoved = $derived(
 		hearts.available
-			? sortEntries(mods.filter((mod) => hearts.counts[mod.id] > 0), 'loved', hearts.counts).slice(0, 6)
+			? sortEntries(mods.filter((mod) => hearts.rankCounts[mod.id] > 0), 'loved', hearts.rankCounts).slice(0, 6)
 			: []
 	);
 	/** @type {Record<string, boolean>} */

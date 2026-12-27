@@ -20,6 +20,7 @@ import {
 } from './youtube.js';
 import { collectReleaseHistory, buildEntryReleaseHistories, releaseMatcher } from './release-history.js';
 import { buildMakers, readMakerProfiles } from './makers.js';
+import { HEARTS_API_BASE, fetchHeartCounts } from '../src/lib/hearts.js';
 import { readmeForEntry } from './readme-cache.js';
 import { buildSceneStats, collectCatalogGrowth } from './scene-stats.js';
 import {
@@ -499,6 +500,10 @@ fs.writeFileSync(path.join(root, 'src/lib/server/scene.json'), JSON.stringify(sc
 console.log(`Release history: ${history.releases.length} tags from ${history.snapshots} snapshots in ${history.elapsed_ms} ms; ${makers.length} makers.`);
 fs.mkdirSync(path.dirname(catalogMetaPath), { recursive: true });
 fs.writeFileSync(catalogMetaPath, JSON.stringify({ stars: catalogStars }, null, 2) + '\n');
+
+// Heart counts at build time, so pages prerender in their final order. Empty when the API is unreachable.
+const heartsSnapshot = await fetchHeartCounts(HEARTS_API_BASE, (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(5000) }));
+fs.writeFileSync(path.join(root, 'src/lib/hearts-snapshot.json'), JSON.stringify(heartsSnapshot.ok ? heartsSnapshot.counts : {}) + '\n');
 console.log(
 	`Wrote ${mods.length} catalog entries to ${path.relative(root, outPath)} and ${path.relative(root, publicCatalogPath)}`
 );
