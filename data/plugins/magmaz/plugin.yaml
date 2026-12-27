@@ -1,0 +1,16 @@
+name: Magmaz
+description: >-
+  Play a synth that rotates through different voices with each note. Give each voice its own waveform, octave and level, then dial in random detuning with Haze.
+  On MPC Sample, copy the complete GreasyCratez - VST - Magmaz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Magmaz on a Plugin track.
+repo: GreasyCratez/Magmaz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README reports testing on MPC Key 61 only: “Not tested on other MPC models.”
+# v0.1.0 release points MPC Sample owners to Melodee: “it runs all our plugins, GUIs included.”
