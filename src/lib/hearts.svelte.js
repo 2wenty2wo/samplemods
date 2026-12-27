@@ -89,7 +89,10 @@ export async function toggleHeart(id) {
 
 	try {
 		// Know this visitor's hearts before deciding which way to flip.
-		await ensureBootstrap(base);
+		if (!(await ensureBootstrap(base))) {
+			hearts.statusMessage = heartErrorMessage({ status: 503, retryAfterMs: null });
+			return;
+		}
 
 		const prevHearted = Boolean(hearts.hearted[id]);
 		const prevCount = hearts.counts[id] ?? 0;
