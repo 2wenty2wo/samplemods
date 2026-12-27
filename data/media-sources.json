@@ -5462,6 +5462,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Palettz 0.2.1 in Melodee 0.17.1."
     }
   ],
+  "mixtapez": [
+    {
+      "file": "screenshots/01-deck.webp",
+      "source": "https://github.com/GreasyCratez/Mixtapez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Mixtapez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Mixtapez 0.1.0 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-tracks.webp",
+      "source": "https://github.com/GreasyCratez/Mixtapez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Mixtapez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Mixtapez 0.1.0 in Melodee 0.17.1."
+    }
+  ],
   "acousticz": [
     {
       "file": "screenshots/01-play.webp",
