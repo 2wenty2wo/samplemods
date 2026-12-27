@@ -605,6 +605,24 @@
 			max-width: none;
 		}
 
+		.controls-left {
+			width: 100%;
+		}
+
+		/* Fit all sort options in one row, like the catalog FIRMWARE rocker. */
+		.controls-left :global(.rocker) {
+			width: 100%;
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+		}
+
+		.controls-left :global(.rocker-btn) {
+			padding: 0.32rem 0.15rem;
+			font-size: 0.6rem;
+			letter-spacing: 0.02em;
+		}
+
 		.maker-row {
 			padding: 0.62rem 0.7rem;
 			gap: 0.65rem;
