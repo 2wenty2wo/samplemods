@@ -895,6 +895,45 @@
     },
     "archived": false
   },
+  "GreasyCratez/Bassz": {
+    "full_name": "GreasyCratez/Bassz",
+    "database_id": 1509768820,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-26T03:10:35Z",
+    "last_commit_at": "2026-12-25T23:36:40Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "An electric bass with its amplifier, modelled strings that hit the frets, a groove sequencer and a walking-bass player.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-26T03:10:48Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Bassz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-26T03:10:48Z",
+        "html_url": "https://github.com/GreasyCratez/Bassz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bassz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFixes a high whistle (a G, about 392 Hz) that could build up in the Air room, and the KEYS chord list shows its names on screen again.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bassz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.2.0",
+        "name": "Bassz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-24T07:25:45Z",
+        "html_url": "https://github.com/GreasyCratez/Bassz/releases/tag/v0.2.0",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Bassz-0.2.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nBassz 0.2.0: first public release. First public release: modelled electric bass with amp, groove sequencer, walking player and 43 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bassz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Bathhouse": {
     "full_name": "GreasyCratez/Bathhouse",
     "database_id": 1485002112,
@@ -17162,10 +17201,10 @@
     "database_id": 1383422545,
     "stars": 248,
     "forks": 175,
-    "pushed_at": "2026-12-27T03:03:54Z",
-    "last_commit_at": "2026-12-27T03:03:54Z",
+    "pushed_at": "2026-12-27T06:10:34Z",
+    "last_commit_at": "2026-12-27T06:10:34Z",
     "contributors": 155,
-    "open_issues": 123,
+    "open_issues": 116,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17210,8 +17249,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 2,
-    "pushed_at": "2026-12-27T04:00:37Z",
-    "last_commit_at": "2026-12-27T04:00:33Z",
+    "pushed_at": "2026-12-27T06:28:13Z",
+    "last_commit_at": "2026-12-27T06:28:10Z",
     "contributors": 2,
     "open_issues": 0,
     "license": null,
@@ -17908,7 +17947,7 @@
     "database_id": 1437861950,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-27T05:47:36Z",
+    "pushed_at": "2026-12-27T06:23:41Z",
     "last_commit_at": "2026-12-27T02:14:52Z",
     "contributors": 1,
     "open_issues": 0,
