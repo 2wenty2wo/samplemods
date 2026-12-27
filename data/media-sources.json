@@ -5483,5 +5483,13 @@
       "repo": "GreasyCratez/Magmaz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Magmaz 0.1.0 in Melodee 0.17.1."
     }
+  ],
+  "magpie": [
+    {
+      "file": "screenshots/01-strike.webp",
+      "source": "https://github.com/thoughtgrain/magpie/releases/tag/v0.7.3",
+      "repo": "thoughtgrain/magpie",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with MAGPIE v0.7.3."
+    }
   ]
 }
