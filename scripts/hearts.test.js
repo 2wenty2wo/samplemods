@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
 	HEARTS_API_BASE,
 	normalizeApiBase,
+	sumHeartCounts,
 	parseCountsResponse,
 	parseBootstrapResponse,
 	parseHeartResponse,
@@ -17,6 +18,13 @@ assert.equal(HEARTS_API_BASE, 'https://hearts.samplemods.com');
 assert.equal(normalizeApiBase(' https://hearts.samplemods.com/// '), 'https://hearts.samplemods.com');
 assert.equal(normalizeApiBase(''), '');
 assert.equal(normalizeApiBase(null), '');
+
+// sumHeartCounts: sums positive finite counts for the given entry IDs.
+assert.equal(sumHeartCounts(['a', 'b', 'missing'], { a: 12, b: 5, other: 99 }), 17);
+assert.equal(sumHeartCounts(['a', 'neg', 'nan'], { a: 0, neg: -4, nan: Number.NaN }), 0);
+assert.equal(sumHeartCounts([], { a: 10 }), 0);
+assert.equal(sumHeartCounts(['a'], null), 0);
+assert.equal(sumHeartCounts(null, { a: 10 }), 0);
 
 // parseCountsResponse: accepts valid maps, ignores invalid entries, rejects malformed envelopes.
 assert.deepEqual(parseCountsResponse({ counts: { alpha: 12, beta: 0, bad: -1, float: 1.5, str: '3', '': 2 } }), {

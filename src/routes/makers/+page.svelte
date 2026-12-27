@@ -6,12 +6,15 @@
 	import { withBase, basePath } from '#lib/site-paths.js';
 	import SeoHead from '#lib/SeoHead.svelte';
 	import SearchIcon from '#lib/SearchIcon.svelte';
-	import StarIcon from '#lib/StarIcon.svelte';
+	import GithubLogo from '#lib/GithubLogo.svelte';
+	import HeartIcon from '#lib/HeartIcon.svelte';
 	import RockerSwitch from '#lib/components/RockerSwitch.svelte';
 	import CategoryChip from '#lib/components/CategoryChip.svelte';
 	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 	import { initials } from '#lib/categories.js';
 	import { assetUrl } from '#lib/media.js';
+	import { sumHeartCounts } from '#lib/hearts.js';
+	import { hearts } from '#lib/hearts.svelte.js';
 
 	let { data } = $props();
 	let query = $state('');
@@ -160,9 +163,21 @@
 									>
 								{/if}
 								{#if maker.stars !== null && maker.stars > 0}
-									<span class="screen-badge stars metric-badge"
-										><StarIcon />{maker.stars}</span
+									<span class="screen-badge gh-stars metric-badge" title="GitHub stars"
+										><GithubLogo />{maker.stars}<span class="visually-hidden">
+											GitHub {maker.stars === 1 ? 'star' : 'stars'}</span
+										></span
 									>
+								{/if}
+								{#if hearts.available}
+									{const makerHearts = $derived(sumHeartCounts(maker.entry_ids, hearts.counts))}
+									{#if makerHearts > 0}
+										<span class="screen-badge hearts-badge metric-badge" title="Hearts"
+											><HeartIcon />{makerHearts}<span class="visually-hidden">
+												{makerHearts === 1 ? ' heart' : ' hearts'}</span
+											></span
+										>
+									{/if}
 								{/if}
 							</div>
 						</div>
@@ -520,6 +535,8 @@
 
 	.metric-badges {
 		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
 		align-items: center;
 		gap: 0.28rem;
 	}
@@ -528,6 +545,28 @@
 		font-size: 0.64rem;
 		padding: 0.08rem 0.34rem;
 		line-height: 1.15;
+	}
+
+	.metric-badge.gh-stars {
+		color: #d6dce8;
+	}
+
+	.metric-badge.gh-stars :global(svg) {
+		width: 0.95em;
+		height: 0.95em;
+		margin-right: 0.24em;
+		vertical-align: -0.1em;
+	}
+
+	.metric-badge.hearts-badge {
+		color: var(--mpc-btn-orange);
+		border-color: rgb(255 138 30 / 0.4);
+		gap: 0.24em;
+	}
+
+	.metric-badge.hearts-badge :global(.heart-icon) {
+		width: 0.92em;
+		height: 0.92em;
 	}
 
 	.empty-box {
