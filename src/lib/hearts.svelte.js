@@ -10,17 +10,25 @@ import {
 let initialized = false;
 /** @type {Promise<boolean> | null} */
 let bootPromise = null;
+let booting = false;
 let retryUntil = 0;
+/** Bumped on every saved heart; a bootstrap never overwrites writes newer than its start. */
+let writeSeq = 0;
+/** @type {Record<string, number>} */
+const savedAt = {};
 
 /**
  * One shared bootstrap: sets the voter cookie and loads this visitor's hearts.
  * Toggles await it so a returning visitor's state is known before flipping.
  * @param {string} base
- * @param {boolean} [force] re-run after a 401 (cookie expired or missing)
+ * @param {boolean} [force] re-run after a 401 (cookie expired or missing); joins one already in flight
  */
 function ensureBootstrap(base, force = false) {
-	if (bootPromise && !force) return bootPromise;
+	if (bootPromise && (booting || !force)) return bootPromise;
+	const startSeq = writeSeq;
+	booting = true;
 	bootPromise = bootstrapHearts(base).then((result) => {
+		booting = false;
 		if (!result.ok) {
 			bootPromise = null;
 			return false;
@@ -28,6 +36,9 @@ function ensureBootstrap(base, force = false) {
 		/** @type {Record<string, boolean>} */
 		const nextHearted = {};
 		for (const id of result.hearted) nextHearted[id] = true;
+		for (const [id, seq] of Object.entries(savedAt)) {
+			if (seq > startSeq) nextHearted[id] = Boolean(hearts.hearted[id]);
+		}
 		hearts.hearted = nextHearted;
 		return true;
 	});
@@ -105,6 +116,7 @@ export async function toggleHeart(id) {
 			result = await postHeart(base, id, nextHearted);
 		}
 		if (result.ok) {
+			savedAt[id] = ++writeSeq;
 			hearts.hearted[id] = result.hearted;
 			hearts.counts[id] = result.count;
 		} else {
