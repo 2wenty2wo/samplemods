@@ -1,0 +1,16 @@
+name: Bassz
+description: >-
+  Play a modelled electric bass with fingers or slap, trigger grooves from the pads and shape the tone with amps and cabinets.
+  On MPC Sample, copy the complete GreasyCratez - VST - Bassz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Bassz on a Plugin track.
+repo: GreasyCratez/Bassz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, bass]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61 with MPC OS 3.11.” No Sample hardware test claimed.
+# The README excludes stock Sample. The v0.2.1 release directs Sample users to Melodee: “it runs all our plugins, GUIs included.”
