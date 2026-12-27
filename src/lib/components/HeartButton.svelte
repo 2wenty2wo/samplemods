@@ -13,10 +13,13 @@
 	const hearted = $derived(Boolean(hearts.hearted[id]));
 	const pending = $derived(Boolean(hearts.pending[id]));
 	const countUnit = $derived(count === 1 ? ' heart' : ' hearts');
+	/** Bumped on each new heart; re-keys the icon and count so the burst replays. */
+	let burst = $state(0);
 
 	/** @param {MouseEvent} event */
 	function handleClick(event) {
 		event.stopPropagation();
+		if (!hearted && !pending) burst += 1;
 		toggleHeart(id);
 	}
 </script>
@@ -29,17 +32,27 @@
 		aria-busy={pending ? 'true' : undefined}
 		onclick={handleClick}
 	>
-		<HeartIcon />
+		{#key burst}
+			<span class={['heart-icon-wrap', burst > 0 && 'burst']}>
+				<HeartIcon />
+				{#if burst > 0}
+					<span class="burst-ring"></span>
+					<span class="burst-dots">
+						{#each { length: 8 }, n}<i style:--n={n}></i>{/each}
+					</span>
+				{/if}
+			</span>
+		{/key}
 		{#if variant === 'detail'}
 			<span class="heart-verb">{hearted ? 'Hearted' : 'Heart'}</span>
 			<span class="visually-hidden">{hearted ? ` ${name}, remove heart,` : ` ${name},`}</span>
-			<span class="heart-count">{count}</span>
+			{#key burst}<span class={['heart-count', burst > 0 && 'burst']}>{count}</span>{/key}
 			<span class="visually-hidden">{countUnit}</span>
 		{:else}
 			<span class="visually-hidden">
 				{hearted ? `Remove heart from ${name}, ` : `Heart ${name}, `}
 			</span>
-			<span class="heart-count">{count}</span>
+			{#key burst}<span class={['heart-count', burst > 0 && 'burst']}>{count}</span>{/key}
 			<span class="visually-hidden">{countUnit}</span>
 		{/if}
 	</button>
@@ -166,9 +179,104 @@
 		letter-spacing: 0.08em;
 	}
 
+	/* Heart burst: pop, white ring, 8 orange and blue dots. Plays only when a heart is added. */
+	.heart-icon-wrap {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+	}
+
+	.heart-icon-wrap :global(.heart-icon) {
+		position: relative;
+		z-index: 1;
+	}
+
+	.heart-icon-wrap.burst :global(.heart-icon) {
+		animation: heart-pop 450ms var(--ease-out);
+	}
+
+	.burst-ring,
+	.burst-dots {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		translate: -50% -50%;
+		pointer-events: none;
+	}
+
+	.burst-ring {
+		width: 2px;
+		height: 2px;
+		border-radius: 50%;
+		opacity: 0;
+		animation: heart-ring 400ms ease-out;
+	}
+
+	.burst-dots {
+		width: 5px;
+		height: 5px;
+	}
+
+	.burst-dots i {
+		position: absolute;
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		opacity: 0;
+		background: var(--mpc-btn-orange);
+		rotate: calc(var(--n) * 45deg);
+		animation: heart-dot 600ms var(--ease-out);
+	}
+
+	.burst-dots i:nth-child(even) {
+		background: #008cc1;
+	}
+
+	.heart-count {
+		display: inline-block;
+	}
+
+	.heart-count.burst {
+		animation: heart-count-roll 300ms var(--ease-out);
+	}
+
+	@keyframes heart-pop {
+		0% { scale: 0.2; }
+		45% { scale: 1.35; }
+		70% { scale: 0.9; }
+		100% { scale: 1; }
+	}
+
+	@keyframes heart-ring {
+		0% { opacity: 1; width: 2px; height: 2px; box-shadow: inset 0 0 0 8px rgb(255 255 255 / 0.9); }
+		100% { opacity: 1; width: 34px; height: 34px; box-shadow: inset 0 0 0 0 rgb(255 255 255 / 0.9); }
+	}
+
+	@keyframes heart-dot {
+		0% { opacity: 0; transform: translateY(-6px) scale(1.4); }
+		25% { opacity: 1; }
+		70% { opacity: 1; transform: translateY(-26px) scale(1); }
+		100% { opacity: 0; transform: translateY(-30px) scale(0.4); }
+	}
+
+	@keyframes heart-count-roll {
+		0% { transform: translateY(60%); opacity: 0; }
+		100% { transform: none; opacity: 1; }
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.heart-btn {
 			transition: none;
+		}
+
+		.heart-icon-wrap.burst :global(.heart-icon),
+		.heart-count.burst {
+			animation: none;
+		}
+
+		.burst-ring,
+		.burst-dots {
+			display: none;
 		}
 
 		.heart-btn:active,
