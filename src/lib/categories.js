@@ -170,6 +170,24 @@ export function firmwareFromParam(param) {
   return "";
 }
 
+/** Default number of catalog cards shown before pressing "Load more". */
+export const CATALOG_PAGE_SIZE = 24;
+
+/**
+ * Resolve a ?show= query parameter to a catalog display limit (at least fallback).
+ * @param {string | null | undefined} param
+ * @param {number} [fallback]
+ * @returns {number}
+ */
+export function showLimitFromParam(param, fallback = CATALOG_PAGE_SIZE) {
+  if (!param) return fallback;
+  const clean = String(param).trim();
+  if (!/^\d+$/.test(clean)) return fallback;
+  const parsed = Number.parseInt(clean, 10);
+  if (!Number.isSafeInteger(parsed) || parsed <= fallback) return fallback;
+  return parsed;
+}
+
 const ACTIVE_SORTS = new Set(["stars", "added", "updated"]);
 
 /**
