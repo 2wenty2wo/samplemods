@@ -45,7 +45,8 @@
 	let section = $state('');
 	let firmware = $state('');
 	let sort = $state('name');
-	let limit = $state(CATALOG_PAGE_SIZE);
+	// Prerendered HTML lists every project (no-JS, crawlers); afterNavigate trims to ?show= or 24.
+	let limit = $state(Infinity);
 	let loadAnnouncement = $state('');
 	let ready = false;
 	/** @type {HTMLUListElement | undefined} */
