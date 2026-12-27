@@ -9,6 +9,7 @@
 	import { hearts } from '#lib/hearts.svelte.js';
 	import GithubLogo from '#lib/GithubLogo.svelte';
 	import HeartIcon from '#lib/HeartIcon.svelte';
+	import { createCatalogSort } from '#lib/catalog-sort.svelte.js';
 	import EntryCard from '#lib/components/EntryCard.svelte';
 	import SectionFilterButtons from '#lib/components/SectionFilterButtons.svelte';
 	import ReleaseRow from '#lib/components/ReleaseRow.svelte';
@@ -17,7 +18,7 @@
 	let { data } = $props();
 	const maker = $derived(data.maker);
 	let section = $state('');
-	let sort = $state('name');
+	const sort = createCatalogSort();
 	let showAll = $state(false);
 	/** @type {Record<string, boolean>} */
 	let pixelatedUrls = $state({});
@@ -25,7 +26,6 @@
 	$effect(() => {
 		data.maker.id;
 		section = '';
-		sort = 'name';
 		showAll = false;
 	});
 
@@ -33,7 +33,7 @@
 	const projects = $derived(
 		sortEntries(
 			data.projects.filter((entry) => !section || entry.section === section),
-			sort,
+			sort.value,
 			hearts.available ? hearts.counts : null
 		)
 	);
@@ -170,7 +170,7 @@
 			{#if data.projects.length > 1}
 				<div class="sort-field">
 					<label class="silk-label" for="maker-sort">SORT ORDER</label>
-					<select id="maker-sort" class="hw-select sort-select" bind:value={sort}>
+					<select id="maker-sort" class="hw-select sort-select" bind:value={sort.value}>
 						{#each availableSorts as option (option.value)}
 							<option value={option.value}>{option.label}</option>
 						{/each}

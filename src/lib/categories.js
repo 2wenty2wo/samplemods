@@ -188,8 +188,6 @@ export function showLimitFromParam(param, fallback = CATALOG_PAGE_SIZE) {
   return parsed;
 }
 
-const ACTIVE_SORTS = new Set(["stars", "added", "updated", "loved"]);
-
 /**
  * When an entry last got something new to download: its latest GitHub release,
  * or its last commit when it doesn't publish releases (people grab the repo).
@@ -208,13 +206,19 @@ export const SORT_OPTIONS = [
   { value: "stars", label: "GitHub stars (most first)" }
 ];
 
-/** Optional sort added right after Name (A–Z) once the hearts API is available. */
+/** The first option is the default once the hearts API is available. */
 export const LOVED_SORT_OPTION = { value: "loved", label: "Most loved" };
 
 /** @param {boolean} [includeLoved] */
 export function sortOptions(includeLoved = false) {
   if (!includeLoved) return SORT_OPTIONS;
-  return [SORT_OPTIONS[0], LOVED_SORT_OPTION, ...SORT_OPTIONS.slice(1)];
+  return [LOVED_SORT_OPTION, ...SORT_OPTIONS];
+}
+
+/** @param {string | null | undefined} value @param {boolean} includeLoved */
+export function sortFromParam(value, includeLoved) {
+  const options = sortOptions(includeLoved);
+  return (options.find((option) => option.value === value) ?? options[0]).value;
 }
 
 /**
@@ -231,7 +235,7 @@ export function sortEntries(entries, sort, heartCounts = null) {
     if (sort === "loved" && heartCounts) {
       const aCount = a.id ? (heartCounts[a.id] ?? 0) : 0;
       const bCount = b.id ? (heartCounts[b.id] ?? 0) : 0;
-      return bCount - aCount || newestFirst(a.added, b.added) || byName(a, b);
+      return bCount - aCount || byName(a, b);
     }
     if (sort === "stars") return (b.stars ?? -1) - (a.stars ?? -1) || byName(a, b);
     if (sort === "added") return newestFirst(a.added, b.added) || byName(a, b);
@@ -256,14 +260,14 @@ export function newestFirst(a, b) {
 
 /**
  * How many filters behind the phone "More filters" button are on (firmware and sort), 0 to 2.
- * Unknown values count as off, because the catalog treats them as All / Name.
- * @param {{ firmware?: string | null, sort?: string | null }} [filters]
+ * Unknown values and the current default sort count as off.
+ * @param {{ firmware?: string | null, sort?: string | null, showLovedSort?: boolean }} [filters]
  * @returns {number}
  */
-export function hiddenFilterCount({ firmware, sort } = {}) {
+export function hiddenFilterCount({ firmware, sort, showLovedSort = false } = {}) {
   return (
     (FIRMWARE_FILTERS.includes(/** @type {string} */ (firmware)) ? 1 : 0) +
-    (ACTIVE_SORTS.has(/** @type {string} */ (sort)) ? 1 : 0)
+    (sortFromParam(sort, showLovedSort) !== sortFromParam(null, showLovedSort) ? 1 : 0)
   );
 }
 

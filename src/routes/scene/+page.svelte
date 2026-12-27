@@ -4,10 +4,14 @@
 	import { withBase, basePath } from '#lib/site-paths.js';
 	import SeoHead from '#lib/SeoHead.svelte';
 	import CategoryChip from '#lib/components/CategoryChip.svelte';
+	import EntryCard from '#lib/components/EntryCard.svelte';
+	import mods from '#lib/data.json';
+	import { hearts } from '#lib/hearts.svelte.js';
 	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 	import {
 		sectionGlow,
 		sectionSingular,
+		sortEntries,
 		initials
 	} from '#lib/categories.js';
 	import { assetUrl } from '#lib/media.js';
@@ -138,6 +142,19 @@
 	);
 
 	const topHubs = $derived((scene.top_hubs_by_incoming_links ?? []).slice(0, 6));
+	const mostLoved = $derived(
+		hearts.available
+			? sortEntries(mods.filter((mod) => hearts.counts[mod.id] > 0), 'loved', hearts.counts).slice(0, 6)
+			: []
+	);
+	/** @type {Record<string, boolean>} */
+	let pixelatedUrls = $state({});
+
+	/** @param {Event} event @param {string | null} src */
+	function onScreenImageLoad(event, src) {
+		const img = /** @type {HTMLImageElement} */ (event.currentTarget);
+		if (src && img.naturalWidth > 0 && img.naturalWidth <= 400) pixelatedUrls[src] = true;
+	}
 	const activeMakers = $derived((scene.most_active_makers_by_releases ?? []).slice(0, 6));
 	const nonGithubRecords = $derived(scene.non_github?.records ?? []);
 
@@ -196,13 +213,7 @@
 	<div class="scene-grid">
 		<section class="scene-panel mpc-panel" aria-labelledby="growth-heading">
 			<div class="scene-panel-head">
-				<h2 id="growth-heading" class="scene-panel-title">
-					{#if growthChart}
-						Catalog Growth ({growthChart.first.cumulative_entries} → {growthChart.last.cumulative_entries})
-					{:else}
-						Catalog Growth
-					{/if}
-				</h2>
+				<h2 id="growth-heading" class="scene-panel-title">Catalog Growth</h2>
 				<p class="scene-panel-sub">Daily count · zero baseline</p>
 			</div>
 			{#if growthChart}
@@ -364,7 +375,7 @@
 								text-anchor="middle"
 								fill="#8b92a3"
 								font-size="10"
-								class="chart-mono">{bar.label}{bar.partial ? ' (partial)' : ''}</text
+								class="chart-mono">{bar.label}</text
 							>
 						{/each}
 					</svg>
@@ -514,6 +525,19 @@
 			</p>
 		</section>
 	</div>
+
+	{#if mostLoved.length}
+		<section class="scene-panel mpc-panel" aria-labelledby="loved-heading">
+			<div class="scene-panel-head">
+				<h2 id="loved-heading" class="scene-panel-title">Most loved</h2>
+			</div>
+			<ol class="loved-grid">
+				{#each mostLoved as mod (mod.id)}
+					<li><EntryCard {mod} {pixelatedUrls} {onScreenImageLoad} /></li>
+				{/each}
+			</ol>
+		</section>
+	{/if}
 
 	<section class="scene-panel mpc-panel footnote-panel" aria-labelledby="footnote-heading">
 		<div class="scene-panel-head">
@@ -714,6 +738,20 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.35rem;
+	}
+
+	.loved-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.loved-grid li {
+		display: flex;
+		min-width: 0;
 	}
 
 	.scene-panel {
@@ -1055,12 +1093,21 @@
 	}
 
 	@media (max-width: 900px) {
+		.loved-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.scene-grid {
 			grid-template-columns: 1fr;
 		}
 	}
 
 	@media (max-width: 640px) {
+		.loved-grid {
+			grid-template-columns: 1fr;
+			gap: 0.75rem;
+		}
+
 		/* Phones: date only, so the kicker stays on one line. */
 		.scene-kicker-name {
 			display: none;
