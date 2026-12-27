@@ -1,0 +1,16 @@
+name: Morphz
+description: >-
+  Turn a bell into a choir by moving Morph X and Morph Y, or sync the movement to the beat. Choose the sounds at each corner on the Sources page.
+  On MPC Sample, copy the complete GreasyCratez - VST - Morphz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Morphz on a Plugin track.
+repo: GreasyCratez/Morphz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “0.2.1 was tested on an MPC Key 61 (MPC OS 3.11.0.12)”. No Sample hardware test claimed.
+# README excludes stock Sample. The v0.2.1 release directs Sample users to Melodee: “it runs all our plugins, GUIs included.”

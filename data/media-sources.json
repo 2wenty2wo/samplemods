@@ -5533,5 +5533,19 @@
       "repo": "thoughtgrain/magpie",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with MAGPIE v0.7.3."
     }
+  ],
+  "morphz": [
+    {
+      "file": "screenshots/01-morph.webp",
+      "source": "https://github.com/GreasyCratez/Morphz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Morphz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Morphz 0.2.1 in Melodee 0.17.1."
+    },
+    {
+      "file": "screenshots/02-sources.webp",
+      "source": "https://github.com/GreasyCratez/Morphz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Morphz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Morphz 0.2.1 in Melodee 0.17.1."
+    }
   ]
 }
