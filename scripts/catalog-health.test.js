@@ -31,7 +31,17 @@ const healthy = report({});
 assert.match(healthy, /renamed.*Maker\/New/);
 assert.match(healthy, /README/);
 assert.match(healthy, /screenshot/);
-assert.match(healthy, /logo/);
+assert.doesNotMatch(healthy, /logo/);
+const mediaReport = (media, old, entry = a) => health.render([{ ...entry, media }], {}, {}, () => '', old);
+// Previous report keys for this fixture, before logo reminders were retired.
+const combinedTick = '- [X] demo — Optional: screenshot and logo <!-- health:151755acfe443a0328ca1e06 -->';
+const logoTick = '- [x] demo — Optional: logo <!-- health:5956bc1fb0270e9eccbd871e -->';
+const migrated = mediaReport([], combinedTick);
+assert.match(migrated, /\[x\].*Optional: screenshot <!--/);
+assert.equal(mediaReport(['logo.webp'], migrated), migrated);
+assert.equal(mediaReport(['screenshots/01.webp'], combinedTick), '');
+assert.match(mediaReport([], logoTick), /\[ \].*Optional: screenshot/);
+assert.match(mediaReport([], combinedTick, { ...a, record: { repo: 'Other/App' } }), /\[ \].*Optional: screenshot/);
 const checked = healthy.replaceAll('[ ]', '[x]');
 assert.equal(report({}, checked), checked);
 assert.match(report({}, checked, { 'Maker/App': { full_name: 'Maker/Next' } }), /\[ \].*Maker\/Next/);
