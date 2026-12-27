@@ -4591,6 +4591,36 @@
     },
     "archived": false
   },
+  "GreasyCratez/Monoz": {
+    "full_name": "GreasyCratez/Monoz",
+    "database_id": 1504918238,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-20T23:12:09Z",
+    "last_commit_at": "2026-12-20T23:03:07Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A monophonic bass and lead synth with two swappable filter sockets, seven filter circuits and a colour stage you can place before, between or after them.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-20T23:12:12Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Monoz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-20T23:12:12Z",
+        "html_url": "https://github.com/GreasyCratez/Monoz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Monoz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Monoz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nMonoz 0.1.0: first public release. Oscillators with subs and feedback, seven filter circuits in two sockets, a colour stage, a GUTS board page, arpeggiator, 16-step sequencer, delay, reverb and 24 programs. The cascade filter circuits are named Cascade 12 and 24. It does not run on the MPC Sample.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Monoz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/MoodRing": {
     "full_name": "GreasyCratez/MoodRing",
     "database_id": 1474854725,
@@ -12338,8 +12368,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-27T03:26:23Z",
-    "last_commit_at": "2026-12-27T03:26:21Z",
+    "pushed_at": "2026-12-27T08:55:36Z",
+    "last_commit_at": "2026-12-27T08:55:33Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -17736,7 +17766,7 @@
     "pushed_at": "2026-12-22T17:04:04Z",
     "last_commit_at": "2026-12-22T17:04:03Z",
     "contributors": 1,
-    "open_issues": 45,
+    "open_issues": 46,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
