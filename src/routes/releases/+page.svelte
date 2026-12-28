@@ -1,13 +1,16 @@
 <script>
 	import { padSweepOnView } from '#lib/padSweep.js';
 	import { fromAction } from 'svelte/attachments';
+	import { afterNavigate } from '$app/navigation';
 	import releaseMascot from '#lib/mascots/release.svg?raw';
 	import autoAnimate from '@formkit/auto-animate';
 	import { withBase, basePath } from '#lib/site-paths.js';
 	import { SITE_NAME } from '#lib/site.js';
 	import SeoHead from '#lib/SeoHead.svelte';
 	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
-	import { SECTIONS, sectionLabel } from '#lib/categories.js';
+	import { RELEASE_PAGE_SIZE, SECTIONS, sectionFromParam, sectionLabel, sectionSingular } from '#lib/categories.js';
+	import { createPagination } from '#lib/pagination.svelte.js';
+	import LoadMore from '#lib/components/LoadMore.svelte';
 	import ReleaseRow from '#lib/components/ReleaseRow.svelte';
 	import SectionFilterButtons from '#lib/components/SectionFilterButtons.svelte';
 	import RssIcon from '#lib/RssIcon.svelte';
@@ -21,6 +24,22 @@
 	);
 
 	let section = $state('');
+	const paging = createPagination(RELEASE_PAGE_SIZE);
+	/** @type {HTMLDivElement | undefined} */
+	let feed = $state();
+
+	afterNavigate(() => {
+		const params = new URLSearchParams(window.location.search);
+		const selected = sectionFromParam(params.get('section'));
+		section = filterSections.includes(selected) ? selected : '';
+		paging.restore(params);
+	});
+
+	/** @param {string} next */
+	function selectSection(next) {
+		section = next;
+		paging.setFilter('section', next ? sectionSingular(next) : '');
+	}
 
 	const sectionCounts = $derived(
 		Object.fromEntries(
@@ -61,7 +80,8 @@
 	const grouped = $derived.by(() => {
 		/** @type {Array<{ day: string, label: string, items: typeof releases }>} */
 		const groups = [];
-		for (const rel of filtered) {
+		// Group the whole visible prefix so a split day keeps a single heading.
+		for (const rel of filtered.slice(0, paging.limit)) {
 			const day = rel.day || 'Unknown';
 			let last = groups[groups.length - 1];
 			if (!last || last.day !== day) {
@@ -117,7 +137,7 @@
 				selected={section}
 				totalCount={releases.length}
 				counts={sectionCounts}
-				onSelect={(next) => (section = next)}
+				onSelect={selectSection}
 				layout="grid"
 			/>
 		</div>
@@ -125,13 +145,13 @@
 
 	<div class="results-bar">
 		<p class="results-count" role="status" aria-live="polite">
-			Showing <strong>{filtered.length}</strong> of {releases.length} releases
+			Showing <strong>{Math.min(filtered.length, paging.limit)}</strong> of {filtered.length} releases
 			{#if section}
 				in <strong>{sectionLabel(section)}</strong>
 			{/if}
 		</p>
 		{#if section}
-			<button type="button" class="reset-link" onclick={() => (section = '')}>
+			<button type="button" class="reset-link" onclick={() => selectSection('')}>
 				Reset filter
 			</button>
 		{/if}
@@ -142,7 +162,7 @@
 			<p class="empty-title">No releases found in this section.</p>
 		</div>
 	{:else}
-		<div class="day-groups" {@attach fromAction(autoAnimate, () => feedAnimation)}>
+		<div class="day-groups" bind:this={feed} {@attach fromAction(autoAnimate, () => feedAnimation)}>
 			{#each grouped as group (group.day)}
 				<section class="detail-section day-section" aria-label={group.label}>
 					<h2 class="silk-heading day-heading">{group.label}</h2>
@@ -156,6 +176,12 @@
 				</section>
 			{/each}
 		</div>
+		<LoadMore
+			{paging}
+			total={filtered.length}
+			noun="releases"
+			linkAt={(index) => feed?.querySelectorAll('.release-entry-link')[index]}
+		/>
 	{/if}
 </div>
 

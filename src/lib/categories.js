@@ -172,6 +172,7 @@ export function firmwareFromParam(param) {
 
 /** Default number of catalog cards shown before pressing "Load more". */
 export const CATALOG_PAGE_SIZE = 24;
+export const RELEASE_PAGE_SIZE = 50;
 
 /**
  * Resolve a ?show= query parameter to a catalog display limit (at least fallback).
