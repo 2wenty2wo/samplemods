@@ -1,5 +1,9 @@
 # Card Reader for MPC
 
+> **Card Reader for MPC is now part of [SampleSync](https://uniqid-industries.github.io/samplesync/).** It does everything this app does, and also copies samples from your phone to the MPC. This app no longer gets updates.
+>
+> SampleSync is a separate app, so install it and then remove this one. Unlike this app, it can write to the card: it adds and moves samples in its own folder, and never overwrites or deletes a sample.
+
 An Android app that reads the SD card of an Akai MPC Sample over the USB cable. Play your exports, share them, or pick them directly in another app's upload screen, without taking the card out.
 
 <img src="docs/screenshot.png" width="300" alt="The app, connected: shortcut buttons, a list of exports with share buttons, and a player at the bottom">

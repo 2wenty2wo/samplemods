@@ -11930,12 +11930,12 @@
     "database_id": 1513121210,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-26T23:26:57Z",
-    "last_commit_at": "2026-12-26T23:26:45Z",
+    "pushed_at": "2026-12-28T23:06:15Z",
+    "last_commit_at": "2026-12-28T23:06:14Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
-    "description": "Android app that reads the MPC Sample's SD card over USB (read-only)",
+    "description": "Replaced by SampleSync. Android app that reads the MPC Sample's SD card over USB (read-only)",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
@@ -11949,11 +11949,11 @@
         "prerelease": false,
         "published_at": "2026-12-26T23:26:57Z",
         "html_url": "https://github.com/bartvw/CardReaderForMPC/releases/tag/v0.6",
-        "body": "First public release. Read your MPC Sample's SD card on an Android phone over the USB cable: play exports, share them, or pick them straight from another app's file picker. Read-only.\n\n**You need:** an MPC Sample with Developer Mode on, and a phone with Android 15 or later that supports USB network adapters. Tested with one MPC Sample (firmware 1.4) and one phone (Pixel 9a, Android 17).\n\n**Install:** download `CardReaderForMPC-0.6.apk` on your phone and open it.\n\n**Good to know**\n- Developer Mode has no password: any device you connect to the MPC over USB can read and change everything on it. Only connect devices you trust.\n- If the app can't find the MPC, save your project and restart the MPC with the cable plugged in.\n\n**Check the download (SHA-256)**\n```\nd05cd682cb8de6612318f31915aa30b4c8e88cab7b1597ac37b01abcc0fe5b2a  CardReaderForMPC-0.6.apk\n```\n\nNot affiliated with or endorsed by Akai Professional or inMusic.\n",
+        "body": "> **Card Reader for MPC is now part of [SampleSync](https://uniqid-industries.github.io/samplesync/).** It does everything this app does, and also copies samples from your phone to the MPC. This app no longer gets updates.\n>\n> SampleSync is a separate app, so install it and then remove this one. Unlike this app, it can write to the card: it adds and moves samples in its own folder, and never overwrites or deletes a sample.\n\nFirst public release. Read your MPC Sample's SD card on an Android phone over the USB cable: play exports, share them, or pick them straight from another app's file picker. Read-only.\n\n**You need:** an MPC Sample with Developer Mode on, and a phone with Android 15 or later that supports USB network adapters. Tested with one MPC Sample (firmware 1.4) and one phone (Pixel 9a, Android 17).\n\n**Install:** download `CardReaderForMPC-0.6.apk` on your phone and open it.\n\n**Good to know**\n- Developer Mode has no password: any device you connect to the MPC over USB can read and change everything on it. Only connect devices you trust.\n- If the app can't find the MPC, save your project and restart the MPC with the cable plugged in.\n\n**Check the download (SHA-256)**\n```\nd05cd682cb8de6612318f31915aa30b4c8e88cab7b1597ac37b01abcc0fe5b2a  CardReaderForMPC-0.6.apk\n```\n\nNot affiliated with or endorsed by Akai Professional or inMusic.\n\n",
         "truncated": false
       }
     ],
-    "archived": false
+    "archived": true
   },
   "bartvw/echo84": {
     "full_name": "bartvw/echo84",
@@ -15466,8 +15466,8 @@
   "inmusic-software/az0x-open-source": {
     "full_name": "inmusic-software/az0x-open-source",
     "database_id": 1445866743,
-    "stars": 260,
-    "forks": 28,
+    "stars": 261,
+    "forks": 29,
     "pushed_at": "2026-11-25T14:00:03Z",
     "last_commit_at": "2026-11-24T19:23:57Z",
     "contributors": 2,
@@ -15483,7 +15483,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 314,
+    "stars": 315,
     "forks": 87,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -18440,7 +18440,7 @@
     "database_id": 1437861950,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-28T15:55:22Z",
+    "pushed_at": "2026-12-28T23:38:52Z",
     "last_commit_at": "2026-12-28T15:54:59Z",
     "contributors": 1,
     "open_issues": 0,
