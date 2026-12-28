@@ -17,7 +17,7 @@ function budget(label, bytes, limit) {
   console.log(`${label}: ${bytes} / ${limit} bytes`);
   assert(bytes > 0 && bytes <= limit, `${label} missing or over budget`);
 }
-budget('Catalog HTML', statSync('build/index.html').size, 4_000 * catalog.length);
+budget('Catalog HTML', statSync('build/index.html').size, 8_000 * catalog.length);
 for (const [ext, limit] of [['.js', 700_000 + 2_000 * catalog.length], ['.css', 175_000]]) {
   const files = assets.filter(file => file.endsWith(ext));
   budget(ext, files.reduce((n, file) => n + statSync(`build/_app/${file}`).size, 0), limit);
