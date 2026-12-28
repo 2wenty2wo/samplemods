@@ -52,7 +52,7 @@
     "database_id": 1486300159,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-12-28T19:47:38Z",
+    "pushed_at": "2026-12-28T21:11:28Z",
     "last_commit_at": "2026-12-28T19:44:04Z",
     "contributors": 3,
     "open_issues": 0,
@@ -61,10 +61,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0-beta.157-instruments.30",
-      "published_at": "2026-12-27T15:00:57Z"
+      "tag": "v0.1.0-beta.157-instruments.31",
+      "published_at": "2026-12-28T21:11:28Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.0-beta.157-instruments.31",
+        "name": "SamplOS v0.1.0-beta.157-instruments.31",
+        "prerelease": false,
+        "published_at": "2026-12-28T21:11:28Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.31",
+        "body": "SamplOS installer for the Akai MPC Sample.\n\n- **Live Knob FX.** Assigned effects remain audible after closing the panel. Recorded Arranger clips still control their assigned knobs during playback.\n- **Built-in effect parameters.** Select a knob and press B2 Params to edit controls such as delay time, reverb decay, or Soft Clipper ceiling and output. B3 Defaults resets the selected effect. Save the project to keep the edits.\n- **Flatten Pad.** Bake the pad’s live Knob FX and effect tails into its new WAV. Flatten removes the pad from the affected knobs. Master assignments switch to all 127 other pads. Undo and redo restore the WAV assignment and routes together.\n- **Knob FX routing and takes.** Assign effects to multiple pads across banks. Select and move recorded Knob FX clips directly in Arranger.\n- **Browser and Arranger.** Folder scans run in the background, long WAVs can stream from disk, and large arrangements open and draw more responsively.\n\nExtract the ZIP and copy the `autorun` and `SamplOS` folders to the microSD card root. Merge the `SamplOS` folder on an existing card to preserve projects and recordings. Follow the included README for the startup steps for your firmware.\n\nIncludes the stripped installer binary, offline manual, and Stem Runtime.\n\nSHA-256 `d298fac9c3d9ec89ed4ef09ef1000dcdca923424af1e8dfd5e10f61d76d488a4`\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0-beta.157-instruments.30",
         "name": "SamplOS v0.1.0-beta.157-instruments.30",
@@ -81,15 +90,6 @@
         "published_at": "2026-12-22T09:23:30Z",
         "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.29",
         "body": "## What's new\n\n- **MP3 samples.** Search, preview, and load WAV or MP3 files onto pads or into the Arranger. MP3s up to 15 minutes are supported.\n- **Expansion and sample search.** Repeat SD card searches use saved indexes. Automatic project previews are off when Projects opens.\n- **Pad Mixer.** Mix every pad across banks A–H, with the Arranger's built-in effects available in all eight pad insert slots.\n- **Sequence audition.** Press **SHIFT + PLAY** in Piano Roll or Drum Grid to audition the sequence alone or with the Arranger.\n- **Knob FX takes.** Record the initial effect amounts immediately from bar 1, beat 1.\n- **Explode drum clips.** Stop in Arranger, select a drum clip, press **SHIFT + Pad 13**, then **B3**. Each used pad gets an independent sequence and track in a collapsible folder. Press **B2** in the Cut tool to toggle the folder. Existing track automation stays on the original track, and inserts process each individual sound after the split.\n- **Updated offline manual.** Open **SHIFT + Pad 8 > User Manual** for the latest instructions and shortcuts.\n\nThe installer includes Stems and SmartKit, with the worker and all four models. Extract the ZIP and copy `autorun` and `SamplOS` to the SD card root. Merge `SamplOS` on an existing card to keep projects and recordings. On firmware 1.4.0.8, also copy the separate `autorun.sh` to the card root. See `README.txt` for installation and startup steps.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0-beta.157-instruments.28",
-        "name": "SamplOS v0.1.0-beta.157-instruments.28",
-        "prerelease": false,
-        "published_at": "2026-12-17T09:06:58Z",
-        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.28",
-        "body": "**Stems and SmartKit are ready after copying the installer files to the SD card.** This ZIP includes the native worker and all four separation models for vocals, drums, bass, and other.\n\nExtract the ZIP and copy `autorun` and `SamplOS` to the root of the card. Merge the `SamplOS` folder when updating an existing card to keep its projects and recordings. On firmware 1.4.0.8, also copy the separate `autorun.sh` to the card root. See `README.txt` for startup steps.\n\nIncludes beta .27’s fractional BPM, Piano Roll pad colors and filtering, project defaults, and Song mode handoff fix.\n\n**On-board user manual**\n\nOn the MPC, press **SHIFT + Pad 8** to open Settings, then choose **User Manual**. The illustrated manual is built into this installer and works offline. It covers the bundled Stems setup, fractional tempo, and Piano Roll pad filtering and colors.\n",
         "truncated": false
       }
     ],
@@ -1978,6 +1978,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Divide": {
+    "full_name": "GreasyCratez/Divide",
+    "database_id": 1514086237,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T17:56:08Z",
+    "last_commit_at": "2026-12-27T17:51:39Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "An optical tremolo that splits the signal into bands and follows your playing dynamics.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-27T17:56:11Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Divide 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T17:56:11Z",
+        "html_url": "https://github.com/GreasyCratez/Divide/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Divide-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nDivide 0.2.0: first public release. An optical tremolo that splits the signal into bands and follows your playing dynamics.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Divide/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "divide": {
+        "latest": {
+          "fingerprint": "sha256:6a687094378893ab36814d5fa661335c122dd8095606680f05c492a51629f67f",
+          "controls": {
+            "name": "Divide",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Rate",
+              "Depth",
+              "Mode"
+            ],
+            "shiftKnobs": [
+              "Shape",
+              "Sym",
+              "Tone"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Doublez": {
     "full_name": "GreasyCratez/Doublez",
     "database_id": 1512026730,
@@ -3323,8 +3379,8 @@
     "database_id": 1509675029,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-24T05:50:05Z",
-    "last_commit_at": "2026-12-24T04:33:40Z",
+    "pushed_at": "2026-12-28T20:58:32Z",
+    "last_commit_at": "2026-12-28T20:50:01Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3332,10 +3388,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-24T05:50:08Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-28T20:58:46Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Handz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-28T20:58:46Z",
+        "html_url": "https://github.com/GreasyCratez/Handz/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Handz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nHandz 0.2.0: New PADS page: put any sound on the pad you want.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Handz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Handz 0.1.0",
@@ -4389,8 +4454,8 @@
     "database_id": 1511962191,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-26T00:48:56Z",
-    "last_commit_at": "2026-12-25T23:34:39Z",
+    "pushed_at": "2026-12-28T20:59:31Z",
+    "last_commit_at": "2026-12-28T20:50:02Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4398,10 +4463,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-26T00:49:05Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-28T20:59:45Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Machinez 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-28T20:59:45Z",
+        "html_url": "https://github.com/GreasyCratez/Machinez/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Machinez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nMachinez 0.2.0: New PADS page: put any drum on the pad you want.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Machinez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Machinez 0.1.0",
@@ -6970,8 +7044,8 @@
     "database_id": 1512002302,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-26T01:52:18Z",
-    "last_commit_at": "2026-12-25T23:31:12Z",
+    "pushed_at": "2026-12-28T21:02:54Z",
+    "last_commit_at": "2026-12-28T20:50:17Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -6979,10 +7053,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-26T01:52:31Z"
+      "tag": "v0.2.0",
+      "published_at": "2026-12-28T21:03:00Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Scenez 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-28T21:03:00Z",
+        "html_url": "https://github.com/GreasyCratez/Scenez/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Scenez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nScenez 0.2.0: 36 more melody sounds on page KEYS, off by default, and much lighter preset switching. Saved projects do not change.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Scenez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Scenez 0.1.0",
@@ -9426,8 +9509,8 @@
     "database_id": 1512009423,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-26T02:02:59Z",
-    "last_commit_at": "2026-12-25T23:36:20Z",
+    "pushed_at": "2026-12-28T21:03:50Z",
+    "last_commit_at": "2026-12-28T20:50:17Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -9435,10 +9518,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-26T02:03:02Z"
+      "tag": "v0.1.1",
+      "published_at": "2026-12-28T21:04:04Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Vowelz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-28T21:04:04Z",
+        "html_url": "https://github.com/GreasyCratez/Vowelz/releases/tag/v0.1.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Vowelz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nVowelz 0.1.1: Switching presets is much lighter on the MPC. Sound, parameters and presets are the same.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Vowelz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Vowelz 0.1.0",
@@ -14478,8 +14570,8 @@
     "database_id": 1456080083,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-28T19:29:15Z",
-    "last_commit_at": "2026-12-28T19:29:11Z",
+    "pushed_at": "2026-12-28T22:31:31Z",
+    "last_commit_at": "2026-12-28T22:31:30Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -16345,7 +16437,7 @@
     "database_id": 1410436897,
     "stars": 327,
     "forks": 39,
-    "pushed_at": "2026-12-28T20:29:17Z",
+    "pushed_at": "2026-12-28T21:55:47Z",
     "last_commit_at": "2026-12-28T20:09:03Z",
     "contributors": 4,
     "open_issues": 31,
@@ -17601,11 +17693,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 249,
-    "forks": 181,
-    "pushed_at": "2026-12-28T20:50:45Z",
-    "last_commit_at": "2026-12-28T20:50:45Z",
-    "contributors": 162,
-    "open_issues": 127,
+    "forks": 182,
+    "pushed_at": "2026-12-28T21:38:28Z",
+    "last_commit_at": "2026-12-28T21:38:28Z",
+    "contributors": 163,
+    "open_issues": 125,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17650,8 +17742,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 3,
-    "pushed_at": "2026-12-28T16:42:54Z",
-    "last_commit_at": "2026-12-28T16:42:50Z",
+    "pushed_at": "2026-12-28T22:29:24Z",
+    "last_commit_at": "2026-12-28T22:29:20Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -18068,7 +18160,7 @@
     "pushed_at": "2026-12-28T20:46:16Z",
     "last_commit_at": "2026-12-28T20:45:08Z",
     "contributors": 1,
-    "open_issues": 47,
+    "open_issues": 48,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
