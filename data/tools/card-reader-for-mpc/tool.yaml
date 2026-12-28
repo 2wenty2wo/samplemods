@@ -1,0 +1,17 @@
+name: Card Reader for MPC
+description: >-
+  Preview and share exports from your MPC Sample on Android over USB, or open files
+  from the SD card in another app using Android’s file picker. Access is read-only.
+repo: bartvw/CardReaderForMPC
+author: bartvw
+source: open
+audience: [musician]
+tags: [android, usb, sd-card, file-transfer]
+# https://github.com/bartvw/CardReaderForMPC/releases/tag/v0.6
+note: >-
+  Requires Android 15 or later, USB networking (CDC NCM), a USB-C data cable and Developer Mode on the MPC Sample.
+  The maker tested a Pixel 9a running Android 17 with MPC Sample firmware 1.4.
+# https://github.com/bartvw/CardReaderForMPC/releases/tag/v0.6
+security_notice: >-
+  Developer Mode allows passwordless access over USB. Only connect devices you trust:
+  other software can change files on the MPC even though Card Reader only reads them.

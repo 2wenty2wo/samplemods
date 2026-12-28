@@ -3882,6 +3882,14 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "card-reader-for-mpc": [
+    {
+      "file": "screenshots/01-exports.webp",
+      "source": "https://github.com/bartvw/CardReaderForMPC/blob/31e88bdc0a48b2597100256e887007dcf7b3c8c0/docs/screenshot.png",
+      "repo": "bartvw/CardReaderForMPC",
+      "note": "Official Android screenshot with example files, © 2026 Bart van Wissen (bartvw). MIT: https://github.com/bartvw/CardReaderForMPC/blob/31e88bdc0a48b2597100256e887007dcf7b3c8c0/LICENSE"
+    }
+  ],
   "capsule-mpc-vst": [
     {
       "file": "screenshots/01-capsule-mpc.webp",
