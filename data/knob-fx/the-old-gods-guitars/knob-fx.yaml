@@ -1,0 +1,17 @@
+name: The Old God’s Guitars
+description: >-
+  Switch guitar amps and speaker cabinets as you play, or try the free demo before buying.
+  Runs as a Knob FX on the MPC Sample, with Drive, Tight and Output on the knobs and Amp, Cab and Mid on Shift.
+author: The Old Gods Forge
+website: https://theoldgod.com/
+tags: [knob-fx, effect, guitar, distortion]
+install: sd-card
+firmware: 1.4.0+ # Maker setup, MPC Sample: “Firmware 1.4.0 or later · Knob FX only”
+runs_on: [device]
+audience: [musician]
+status: experimental # Submitter, issue 617: “We don’t have a documented boot test on physical MPC Sample hardware to share.”
+price: paid
+source: closed
+downloads:
+  - label: Demo and full edition
+    url: https://theoldgod.com/#editions
