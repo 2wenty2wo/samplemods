@@ -109,7 +109,7 @@ Play a legato line with two oscillators and a triangle sub. Release the second k
   </tr>
 </table>
 
-[Download PRO1 1.2.0 for SP-16](https://github.com/hdslave/PRO8-SP16/releases/download/v1.2.0/PRO1-1.2.0-SP-16.zip) · [Control guide](https://github.com/hdslave/PRO8-SP16/blob/v1.2.0/sp16/README.md)
+[Download PRO1 1.2.1 for SP-16](https://github.com/hdslave/PRO8-SP16/releases/download/v1.2.1/PRO1-1.2.1-SP-16.zip) · [Control guide](https://github.com/hdslave/PRO8-SP16/blob/v1.2.1/sp16/README.md)
 
 ### [Psychic](https://github.com/hdslave/hdslave-Psychic-Synth)
 
@@ -257,7 +257,7 @@ Shape one drum voice with a pitched oscillator, filtered noise and a pitch sweep
   </tr>
 </table>
 
-[View the panel tour](docs/previews/sp-16/fonic.webp) · [Download Fonic 0.2.1 for SP-16](https://github.com/hdslave/Fonic/releases/download/v0.2.1/Fonic-0.2.1-SP-16.zip)
+[View the panel tour](docs/previews/sp-16/fonic.webp) · [Download Fonic 0.2.2 for SP-16](https://github.com/hdslave/Fonic/releases/download/v0.2.2/Fonic-0.2.2-SP-16.zip)
 
 ### [MoonBass](https://github.com/hdslave/hdslave-MoonBass-Synth)
 
@@ -326,7 +326,7 @@ Move through the eight corners of a stereo filter cube on three axes. Sequence c
 
 ### [Zilla](https://github.com/hdslave/Zilla)
 
-Shape vocals, drums or other inputs in three modes. Retro combines two analog-style filter banks, Future covers smooth digital vocoding, and Robo handles robotic voice and short feedback delays. The SP-16 panel maps six controls to the hardware encoders, with two XY pads and a routing page for the modulator and carrier. [Zilla 0.4.5 release](https://github.com/hdslave/Zilla/releases/tag/v0.4.5)
+Shape vocals, drums or other inputs in four modes. Retro combines two analog-style filter banks, Future covers smooth digital vocoding, Robo adds short feedback delays and Daft lets you play vocal harmonies on the pads. The SP-16 panel maps six controls to the hardware encoders, with two XY pads and a routing page for the modulator and carrier. [Zilla 0.4.7 release](https://github.com/hdslave/Zilla/releases/tag/v0.4.7)
 
 <table>
   <tr>
@@ -392,11 +392,11 @@ Select a version for the ZIP or **Guide** for labeled controls. Some guides show
 
 | Plug-in | MPC Sample | SP-16 |
 | --- | --- | --- |
-| [Slink](#slink) | [0.9.33](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.33/hdslave-Slink-MPC-Sample-v0.9.33.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.33/docs/control-guides/mpc/README.md) | [0.9.31](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.31/Slink-0.9.31-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/sp16-v0.9.31/docs/slink-sp16-control-map.webp) |
+| [Slink](#slink) | [0.9.33](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.33/hdslave-Slink-MPC-Sample-v0.9.33.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/v0.9.33/docs/control-guides/mpc/README.md) | [0.9.34](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.34/Slink-0.9.34-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Slink-Synth/blob/sp16-v0.9.34/docs/slink-sp16-control-map.webp) |
 | [Reverie](#reverie) | [0.6.13](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/v0.6.13/Reverie-0.6.13-MPC-Sample.zip) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/v0.6.13/docs/control-guides/mpc/README.md) | [0.4.4-sp16.35](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/sp16-v0.4.4-sp16.35/Reverie-0.4.4-sp16.35-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.35/docs/control-guides/sp16/README.md) |
 | [Mist](#mist) | — | [0.7.0](https://github.com/hdslave/hdslave-Mist-Synth/releases/download/sp16-v0.7.0/Mist-0.7.0-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Mist-Synth/blob/sp16-v0.7.0/README.md#shaping-the-oscillators) |
 | [Kerf](#kerf) | — | [0.6.8](https://github.com/hdslave/kerf/releases/download/v0.6.8/hdslave-Kerf-0.6.8-SP16.zip) · [Guide](https://github.com/hdslave/kerf/blob/v0.6.8/README.md#encoders) |
-| [PRO1](#pro1) | — | [1.2.0](https://github.com/hdslave/PRO8-SP16/releases/download/v1.2.0/PRO1-1.2.0-SP-16.zip) · [Guide](https://github.com/hdslave/PRO8-SP16/blob/v1.2.0/sp16/README.md#play-and-edit) |
+| [PRO1](#pro1) | — | [1.2.1](https://github.com/hdslave/PRO8-SP16/releases/download/v1.2.1/PRO1-1.2.1-SP-16.zip) · [Guide](https://github.com/hdslave/PRO8-SP16/blob/v1.2.1/sp16/README.md#play-and-edit) |
 | [Psychic](#psychic) | [0.3.3](https://github.com/hdslave/hdslave-Psychic-Synth/releases/download/v0.3.3/hdslave-Psychic-MPC-Sample-v0.3.3.zip) · [Guide](https://github.com/hdslave/hdslave-Psychic-Synth/blob/v0.3.3/docs/control-guides/mpc/README.md) | — |
 | [Machine](#machine) | [0.2.3](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.3/hdslave-Machine-MPC-Sample-v0.2.3.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/v0.2.3/docs/control-guides/mpc/README.md) | [0.2.2-sp16.1](https://github.com/hdslave/hdslave-Machine/releases/download/sp16-v0.2.2-sp16.1/Machine-0.2.2-sp16.1-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/sp16-v0.2.2-sp16.1/docs/control-guides/sp16/README.md) |
 | [Nexus](#nexus) | [0.1.12](https://github.com/hdslave/hdslave-Nexus-Synth/releases/download/v0.1.12/hdslave-Nexus-MPC-Sample-v0.1.12.zip) · [Guide](https://github.com/hdslave/hdslave-Nexus-Synth/blob/v0.1.12/docs/control-guides/mpc/README.md) | [0.1.11-sp16.1](https://github.com/hdslave/hdslave-Nexus-Synth/releases/download/sp16-v0.1.11-sp16.1/Nexus-0.1.11-sp16.1-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Nexus-Synth/blob/sp16-v0.1.11-sp16.1/docs/control-guides/sp16/README.md) |
@@ -404,11 +404,11 @@ Select a version for the ZIP or **Guide** for labeled controls. Some guides show
 | [Echelon](#echelon) | [0.4.13](https://github.com/hdslave/hdslave-Echelon-Synth/releases/download/v0.4.13/hdslave-Echelon-MPC-Sample-v0.4.13.zip) · [Guide](https://github.com/hdslave/hdslave-Echelon-Synth/blob/v0.4.13/README.md#mpc-sample-melodeescreen1-320--218) | [0.4.10](https://github.com/hdslave/hdslave-Echelon-Synth/releases/download/sp16-v0.4.10/Echelon-0.4.10-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Echelon-Synth/blob/sp16-v0.4.10/README.md#sp-16-orgsixteenscreen2-and-1-for-older-hosts-780--285) |
 | [Anvil](#anvil) | [0.11.11](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/v0.11.11/hdslave-Anvil-MPC-Sample-v0.11.11.zip) · [Guide](https://github.com/hdslave/hdslave-Anvil-Synth/blob/v0.11.11/docs/control-guides/mpc/README.md) | [0.11.10](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/sp16-v0.11.10/Anvil-0.11.10-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Anvil-Synth/blob/sp16-v0.11.10/docs/control-guides/sp16/README.md) |
 | [Foundry](#foundry) | [0.7.3](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/v0.7.3/hdslave-Foundry-MPC-Sample-v0.7.3.zip) · [Guide](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/v0.7.3/docs/control-guides/mpc/README.md) | [0.7.2-sp16.4](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/sp16-v0.7.2-sp16.4/Foundry-0.7.2-sp16.4-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/sp16-v0.7.2-sp16.4/docs/control-guides/sp16/README.md) |
-| [Fonic](#fonic) | — | [0.2.1](https://github.com/hdslave/Fonic/releases/download/v0.2.1/Fonic-0.2.1-SP-16.zip) · [Guide](https://github.com/hdslave/Fonic/blob/v0.2.1/clap/README.md#sp-16-screen) |
+| [Fonic](#fonic) | — | [0.2.2](https://github.com/hdslave/Fonic/releases/download/v0.2.2/Fonic-0.2.2-SP-16.zip) · [Guide](https://github.com/hdslave/Fonic/blob/v0.2.2/clap/README.md#sp-16-screen) |
 | [MoonBass](#moonbass) | [0.2.4](https://github.com/hdslave/hdslave-MoonBass-Synth/releases/download/v0.2.4/hdslave-MoonBass-MPC-Sample-v0.2.4.zip) · [Guide](https://github.com/hdslave/hdslave-MoonBass-Synth/blob/v0.2.4/docs/control-guides/mpc/README.md) | [0.2.3-sp16.1](https://github.com/hdslave/hdslave-MoonBass-Synth/releases/download/sp16-v0.2.3-sp16.1/MoonBass-0.2.3-sp16.1-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-MoonBass-Synth/blob/sp16-v0.2.3-sp16.1/docs/control-guides/sp16/README.md) |
 | [Mystik](#mystik) | [0.4.3](https://github.com/hdslave/hdslave-Mystik-Synth/releases/download/v0.4.3/hdslave-Mystik-MPC-Sample-v0.4.3.zip) · [Guide](https://github.com/hdslave/hdslave-Mystik-Synth/blob/v0.4.3/docs/control-guides/mpc/README.md) | [0.4.2-sp16.1](https://github.com/hdslave/hdslave-Mystik-Synth/releases/download/sp16-v0.4.2-sp16.1/Mystik-0.4.2-sp16.1-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Mystik-Synth/blob/sp16-v0.4.2-sp16.1/docs/sp16/README.md) |
 | [Cortex Filter](#cortex-filter) | [0.5.1](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/v0.5.1/hdslave-Cortex-Filter-MPC-Sample-v0.5.1.zip) · [Guide](https://github.com/hdslave/hdslave-Cortex-Filter/blob/v0.5.1/docs/control-guides/mpc/README.md) | [0.4.2](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/sp16-v0.4.2/CortexFilter-0.4.2-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Cortex-Filter/blob/sp16-v0.4.2/docs/control-guides/sp16/README.md) |
-| [Zilla](#zilla) | — | [0.4.5](https://github.com/hdslave/Zilla/releases/download/v0.4.5/Zilla-SP16-0.4.5.zip) · [Guide](https://github.com/hdslave/Zilla/blob/v0.4.5/README.md) |
+| [Zilla](#zilla) | — | [0.4.7](https://github.com/hdslave/Zilla/releases/download/v0.4.7/Zilla-0.4.7-SP-16.zip) · [Guide](https://github.com/hdslave/Zilla/blob/v0.4.7/README.md) |
 | [re:encode](#reencode) | — | [0.1.0](https://github.com/hdslave/hdslave-re-encode/releases/download/v0.1.0/re-encode-0.1.0-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-re-encode/blob/v0.1.0/README.md) |
 | [Spirals](#spirals) | — | [0.2.1](https://github.com/hdslave/hdslave-Spirals/releases/download/v0.2.1/Spirals-0.2.1-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Spirals/blob/v0.2.1/README.md#controls) |
 | [Smooth Drive](#smooth-drive) | — | [0.1.2](https://github.com/hdslave/SmoothDrive/releases/download/v0.1.2/SmoothDrive-0.1.2-SP-16.zip) · [Guide](https://github.com/hdslave/SmoothDrive/blob/v0.1.2/docs/Guide.md) |
@@ -434,11 +434,11 @@ Choose CLAP or VST3 where available. The macOS builds are universal unless marke
 
 **MPC Sample** — Copy the extracted plug-in files into `Melodee/Plugins/hdslave/` on the microSD card. Keep Slink’s filename, `hdslave TB-MPC-3-P-0.clap`, so existing projects can find it. On an instrument track in hdslaveOS, press **B1** on Stage to switch from **PRESETS** to **PANEL**. Load Cortex Filter in an FX slot.
 
-**SP-16** — Unzip the package on your computer. For Fonic 0.2.1, Mist 0.7.0, PRO1 1.2.0, Reverie 0.4.4-sp16.35, re:encode 0.1.0, Spirals 0.2.1 and Smooth Drive 0.1.2, copy the `.clap` file and its matching folder into the stick’s existing `Plugins/` folder. For packages that already contain a `Plugins/` folder, copy its contents into the same folder on the stick. In DriftOS, choose **Track Type → Plugin → Select Plugin**, select the instrument and choose **Open UI**. For Cortex Filter, Zilla, re:encode, Spirals or Smooth Drive, tap **+ ADD** in the Device Rack and choose **PLUGIN** in SELECT FX. To use an effect on a send or the master, press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. Compatible freesp16 builds offer **Plugin** in an FX1, FX2, Send or Master slot.
+**SP-16** — Unzip the package on your computer. When a ZIP contains a `.clap` file and a matching folder, copy both into the stick’s existing `Plugins/` folder. For packages that already contain a `Plugins/` folder, copy its contents into the same folder on the stick. In DriftOS, choose **Track Type → Plugin → Select Plugin**, select the instrument and choose **Open UI**. For Cortex Filter, Zilla, re:encode, Spirals or Smooth Drive, tap **+ ADD** in the Device Rack and choose **PLUGIN** in SELECT FX. To use an effect on a send or the master, press **SEND** or **MASTER** in the rack editor, select an empty device and press **FX**. Compatible freesp16 builds offer **Plugin** in an FX1, FX2, Send or Master slot.
 
-**Upgrading Mist** — Back up projects and presets before installing 0.7.0. Opening earlier projects requires [DriftOS with plug-in ID migration](https://github.com/hdslave/DriftOS/commit/72649a1a60a67cca99ad7870d1e2219bd3dfb31e). For existing projects on DriftOS 0.0.7, keep [Mist 0.6.6](https://github.com/hdslave/hdslave-Mist-Synth/releases/tag/sp16-v0.6.6).
+**Opening earlier SP-16 projects** — Fonic 0.2.2, Mist 0.7.0, PRO1 1.2.1, Slink 0.9.34 and Zilla 0.4.7 use new plug-in IDs. Back up projects, presets and plug-ins before updating. Use [DriftOS with project and preset migration](https://github.com/hdslave/DriftOS/commit/06ff62c7712943bb95a2e36bcde6fc91a2dc8ac8) or a later build. If you still use DriftOS 0.0.7, keep your previous plug-ins with it.
 
-**Moving from PRO8 to PRO1** — Back up your projects and move `PRO8.clap` off the stick before installing `PRO1.clap`. The two share a plug-in ID. PRO8 cannot read new PRO1 saves.
+When installing by hand, move any old `minitonic.clap`, `Riptide.clap`, `PRO8.clap`, `TB-MPC-3-P-0.clap` and `Syllable.clap` files off the stick. Keep preset folders in place. Open a copy of the project first. Saving an edit to an earlier user preset leaves the original intact. Keep a separate project copy for PRO8, which cannot open PRO1 saves.
 
 **macOS and Windows** — See the [desktop guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) for installation paths.
 
@@ -468,8 +468,8 @@ If you'd like to support the work on these plug-ins, you can donate at [ko-fi.co
 
 ## hdslave plug-in license
 
-Fonic, Kerf and Zilla are MIT licensed. See their licenses and third-party notices. [Fonic](https://github.com/hdslave/Fonic/blob/v0.2.1/clap/release-docs/LICENSES.txt) · [Kerf](https://github.com/hdslave/kerf/blob/v0.6.8/release-docs/LICENSES.txt) · [Zilla](https://github.com/hdslave/Zilla/blob/v0.4.5/release-docs/LICENSES.txt)
+Fonic, Kerf and Zilla are MIT licensed. See their licenses and third-party notices. [Fonic](https://github.com/hdslave/Fonic/blob/v0.2.2/clap/release-docs/LICENSES.txt) · [Kerf](https://github.com/hdslave/kerf/blob/v0.6.8/release-docs/LICENSES.txt) · [Zilla](https://github.com/hdslave/Zilla/blob/v0.4.7/release-docs/LICENSES.txt)
 
-[PRO1](https://github.com/hdslave/PRO8-SP16/blob/v1.2.0/sp16/README.md#license) builds on mtzvfilm’s PRO8 and uses GPL-3.0-or-later.
+[PRO1](https://github.com/hdslave/PRO8-SP16/blob/v1.2.1/sp16/README.md#license) builds on mtzvfilm’s PRO8 and uses GPL-3.0-or-later.
 
 The other sixteen plug-ins use the [hdslave Plug-in License](LICENSE-hdslave-plugins.txt). You may use them to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses.

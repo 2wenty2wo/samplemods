@@ -580,8 +580,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-28T16:31:07Z",
-    "last_commit_at": "2026-12-28T16:30:48Z",
+    "pushed_at": "2026-12-28T16:44:27Z",
+    "last_commit_at": "2026-12-28T16:37:59Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -1798,6 +1798,36 @@
         }
       }
     },
+    "archived": false
+  },
+  "GreasyCratez/Culturez": {
+    "full_name": "GreasyCratez/Culturez",
+    "database_id": 1504917254,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-20T23:10:44Z",
+    "last_commit_at": "2026-12-20T22:59:21Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A scanned-synthesis instrument where every note strikes a living network of masses and springs, read as a waveform that keeps changing.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-20T23:10:47Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Culturez 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-20T23:10:47Z",
+        "html_url": "https://github.com/GreasyCratez/Culturez/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Culturez-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Culturez-0.2.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nCulturez 0.2.0: first public release. A scanned-synthesis instrument with six scan paths, up to six scanners, FM, two filters, a mod matrix, effects, 32 programs and a MUTATE button, in a 3D synth skin with a live specimen. It does not run on the MPC Sample.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Culturez/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "GreasyCratez/Curvez": {
@@ -15172,8 +15202,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-28T05:49:55Z",
-    "last_commit_at": "2026-12-28T05:48:20Z",
+    "pushed_at": "2026-12-28T17:16:54Z",
+    "last_commit_at": "2026-12-28T17:16:37Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15185,6 +15215,15 @@
       "published_at": "2026-12-24T05:57:56Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.9.34",
+        "name": "Slink 0.9.34 for SP-16",
+        "prerelease": false,
+        "published_at": "2026-12-28T17:16:05Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.34",
+        "body": "## Slink 0.9.34 for SP-16\n\nSlink now uses `Slink.clap` and the CLAP ID `com.hdslave.slink`. Project files and presets from earlier builds may refer to `com.hdslave.tb-mpc-3-p-0`. The parameter IDs and factory preset keys from the previous release are unchanged.\n\n### Upgrading an existing project\n\n1. Back up your projects, plug-ins and presets. For earlier projects use [DriftOS with project and preset migration](https://github.com/hdslave/DriftOS/commit/551c9fffe91e823f1a82366228bdad1638352390) or a later build. Keep your previous plug-in with DriftOS 0.0.7.\n2. Extract `Slink-0.9.34-SP-16.zip` and copy `Slink.clap` and its matching folder into `Plugins/`. Move any older `TB-MPC-3-P-0.clap` off the stick. Leave your preset folders in place.\n3. Open a copy of the project and check the sound before saving. DriftOS reads earlier user presets and saves edits under the new ID, keeping the original.\n\nZIP SHA-256 — `564bf27cdd2abca2047bf1434abb3ed5a26ec58fc6ce162a9ee435ad1740442f`\n\nSlink.clap SHA-256 — `a95a462006b35da3a15318b68640f7ddd2c7792356bd214926b6e6b147d8d1e6`\n",
+        "truncated": false
+      },
       {
         "tag": "sp16-v0.9.33",
         "name": "Slink 0.9.33 for SP-16",
@@ -15202,15 +15241,6 @@
         "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.33",
         "body": "## MPC Sample\n\n- On STEP EDIT, the MPC's **MUTE** key toggles the picked step's gate and **ERASE** clears the step.\n- **Editing a step of a mutated pattern keeps the pattern.** The first edit used to bring back most of the seed's own steps.\n- A step edited while Density or Scale waits is no longer lost.\n- While stopped, the wheel plays steps 17-32 as it reaches them.\n- The page names only the keys that reach it on the MPC.\n- A picture for hdslaveOS's plug-in picker comes with it.\n\nYour projects and presets keep their settings.\n\n| Download | SHA-256 |\n| --- | --- |\n| [hdslave-Slink-MPC-Sample-v0.9.33.zip](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.33/hdslave-Slink-MPC-Sample-v0.9.33.zip) | `a06906610ad48ca5c731a03375c9b70f3766d49966e85977019b38753fcca765` |\n\n**Install:** extract the ZIP at the root of your MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nKeep the filename `hdslave TB-MPC-3-P-0.clap`, so saved projects can find Slink.\n\nThe **MUTE** and **ERASE** keys need hdslaveOS or Melodee 1.1. The picker picture needs hdslaveOS 1.1.0-hdslave.3.\n\nBuilt from [`8546a91`](https://github.com/hdslave/hdslave-Slink-Synth/commit/8546a91e126ae9ca17e7e7372e130ec3c18a4513). Its tests and sanitizer runs pass, and it loads and plays in hdslaveOS 1.1.0-hdslave.3's plug-in host. It has not been played on an MPC Sample yet.\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.9.31",
-        "name": "hdslave Slink 0.9.31 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-12-20T05:07:07Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.31",
-        "body": "## MPC Sample\n\nSlink 0.9.31 reduces faint alias tones that could appear between harmonics on low notes with low Cutoff and high Drive. The Drive curve and gain are unchanged. Existing projects and presets keep their saved settings.\n\nThe MPC Sample build passed the audio fingerprint, sanitizer and hdslaveOS CLAP host checks. Physical hardware testing is pending.\n\nExtract the ZIP at the root of your MPC Sample SD card. Keep the installed filename so existing projects can find the plug-in.\n\n| Download | SHA-256 |\n| --- | --- |\n| [hdslave-Slink-MPC-Sample-v0.9.31.zip](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.31/hdslave-Slink-MPC-Sample-v0.9.31.zip) | `340a3e17a29ca2ae9af0c77333233d498f20e91b4ee9ce0e5a830df77db4b78d` |\n\nBuilt from [`6771af3`](https://github.com/hdslave/hdslave-Slink-Synth/commit/6771af3cff6b969d02758fc098f35822f414dae9).\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -15220,8 +15250,8 @@
     "database_id": 1466411311,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-28T07:16:12Z",
-    "last_commit_at": "2026-12-28T07:16:07Z",
+    "pushed_at": "2026-12-28T17:23:32Z",
+    "last_commit_at": "2026-12-28T17:17:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -16285,8 +16315,8 @@
     "database_id": 1410436897,
     "stars": 327,
     "forks": 39,
-    "pushed_at": "2026-12-28T15:18:14Z",
-    "last_commit_at": "2026-12-28T14:55:23Z",
+    "pushed_at": "2026-12-28T17:52:17Z",
+    "last_commit_at": "2026-12-28T17:52:13Z",
     "contributors": 4,
     "open_issues": 31,
     "license": "GPL-3.0",
@@ -16368,21 +16398,21 @@
         "truncated": false
       },
       {
+        "tag": "eng-df2288b476d0",
+        "name": "JIANT FM engine picker df2288b476d0",
+        "prerelease": true,
+        "published_at": "2026-12-28T17:45:50Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-df2288b476d0",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,WHEEL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-bfdf0aec8a0d",
         "name": "JIANT FM engine picker bfdf0aec8a0d",
         "prerelease": true,
         "published_at": "2026-12-28T01:38:38Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-bfdf0aec8a0d",
         "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,INPUT,WEST). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-b7fb173668f9",
-        "name": "JIANT FM engine picker b7fb173668f9",
-        "prerelease": true,
-        "published_at": "2026-12-28T09:07:42Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-b7fb173668f9",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANALOG,FORMANT,WEST). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -17545,7 +17575,7 @@
     "pushed_at": "2026-12-28T16:05:12Z",
     "last_commit_at": "2026-12-28T16:05:11Z",
     "contributors": 162,
-    "open_issues": 119,
+    "open_issues": 121,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17750,8 +17780,8 @@
     "database_id": 1459432585,
     "stars": 56,
     "forks": 4,
-    "pushed_at": "2026-12-28T16:40:44Z",
-    "last_commit_at": "2026-12-28T16:40:41Z",
+    "pushed_at": "2026-12-28T16:52:06Z",
+    "last_commit_at": "2026-12-28T16:52:04Z",
     "contributors": 2,
     "open_issues": 4,
     "license": null,
@@ -18008,7 +18038,7 @@
     "pushed_at": "2026-12-28T12:21:08Z",
     "last_commit_at": "2026-12-28T12:20:22Z",
     "contributors": 1,
-    "open_issues": 50,
+    "open_issues": 47,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
