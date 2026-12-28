@@ -4,7 +4,7 @@ SamplOS is a standalone sampling, sequencing, and arranging environment for the 
 
 [Latest GitHub release](https://github.com/AldanisVigo/SamplOS-Releases/releases/latest) · [SamplOS installer](https://mpcpluginlab.com/samplos) · [Plugin SDK ZIP](sdk/samplos-plugin-sdk-1.0%2Be80fbf2e.zip)
 
-Current installer **v0.1.0-beta.157-instruments.29**.
+Current installer **v0.1.0-beta.157-instruments.31**.
 
 [AI Sample Generation](#ai-sample-generation) · [External MIDI](#external-midi) · [Recording setup](#recording-and-input-setup) · [Expansions and Keygroups](#mpc-expansions-and-keygroups) · [Arranger](#arranger) · [Mixer](#mixers-and-routing) · [Insert FX](#inserts-and-effects)
 
@@ -369,7 +369,9 @@ Tap Pad 7 in the tool grid. Turn the encoder or move the fader to choose 4–16 
 ![Flatten Pad prints the active sample edits to a new WAV.](manual-images/flatten-pad.png)
 
 ### Flatten Pad
-Stop transport, select the pad, and press SHIFT + CHOP to open Sample Edit. Tap Pad 2, then press B1 to flatten or B3 to cancel. Flatten writes a new WAV to the SD card and keeps the same pad and sequence notes. It bakes trim, pitch and fine tune, varispeed, reverse, fades, gain, pan, the envelope, EQ and the active LFO. The baked controls reset to neutral after a successful render, so you can set a new LFO target and flatten again. Pan movement produces a stereo WAV, including when the source was mono.
+Stop transport, select the pad, and press SHIFT + CHOP to open Sample Edit. Tap Pad 2, then press B1 to flatten or B3 to cancel. Flatten writes a new WAV to the SD card and keeps the same pad and sequence notes. It bakes trim, pitch and fine tune, varispeed, reverse, fades, gain, pan, the envelope, EQ, the active LFO and live Knob FX. The baked controls reset to neutral after a successful render, so you can set a new LFO target and flatten again. If pan or Knob FX creates a stereo signal, Flatten saves a stereo WAV.
+
+A pad routed to Knob FX is removed from those knobs after the render. A Master knob becomes a pad route for all 127 other pads. Its effect, amount and parameters carry over. Arranger automation clips keep their recorded routes.
 
 Flatten prints one pass of a single-sample pad. Free-running LFOs start from the same phase on each render. Synced LFOs use the sequence tempo at render time. Loop and trigger behavior, pad links, and mixer inserts remain live. For BPM, key or length stretch, render the Stretch tool adjustment first. That audio carries through to Flatten along with edits such as Normalize.
 
@@ -1088,10 +1090,15 @@ Press **B3** to open the conversion choices. **B2 Sequence** makes a new editabl
 ### Pick an effect and destination
 Press KNOB FX. Move K1, K2 or K3 to focus that knob, or push the encoder to cycle through them. Turn the encoder to choose an effect for the highlighted knob. Each knob has its own effect, destination and amount. Choose Off to disable that knob.
 
-Hold SHIFT and tap a pad to route the highlighted knob to that pad. Use PAD BANK to reach another bank. B3 switches the highlighted knob between Master and the current pad. Turn K1, K2 or K3 to control its assigned effect. At zero, the signal is dry.
+Press B3 **Pads** to open the routing grid for the highlighted knob. It shows 16 pads at a time and lights selected pads in teal on the screen and hardware. Tap a pad to add it and tap it again to remove it. Press **PAD BANK** or B3 **Next Bank** to cycle through A–H. You can select pads across banks. Hold SHIFT and tap a pad from the live panel to open the grid and toggle that pad in one step.
+
+In the grid, move K1, K2 or K3 or push the encoder to choose which knob to route. Each knob has its own pad selection. Press B2 **Master** to route the knob to the full mix, or B1 **Done** to return to the live controls. An empty pad selection passes audio dry. Turn K1, K2 or K3 in the live panel to control its assigned effect.
+
+### Edit effect parameters
+Select an assigned knob and press B2 **Params**. Turn K1–K3 to edit the top row. Hold SHIFT for the lower row. B3 **Defaults** resets the controls. Press B1 **Live mix** or B2 **Done** to return to the performance controls. Save the project to keep your edits.
 
 ### Pad and master routing
-Use a pad destination to filter a drum or color a sample on its way through the mix. Pad Knob FX runs after the pad inserts and before the Arranger track mix. Master affects the summed output after the master inserts and Flexer. You can route more than one knob to the same destination.
+Pad Knob FX runs after the pad inserts and before the Arranger track mix. Pads with identical knob assignments share a signal bus within each track. If a pad is selected for more than one knob, the effects run in K1, K2, K3 order. Master affects the summed output after the master inserts and Flexer.
 
 ### Effects
 Delays include Stereo, Tape and Ping-Pong. Reverbs include Reverb, Room and Plate. For movement, try Ensemble, Multi-Chorus, Chorus, Phaser, Flanger or Tremolo. Low-pass removes highs, and High-pass removes lows.
@@ -1109,18 +1116,18 @@ Press KNOB FX, set the initial amounts for the assigned effects, then press SEQ 
 ![The red Knob FX lane below the drum tracks shows two recorded takes.](manual-images/knob-fx-arranger.png)
 
 ### Play back your takes
-Press KNOB FX again to close the panel and hear the recorded takes in the arrangement. Each take keeps the effect and destination used during recording. You can change your live setup for a new take and the earlier take still uses its original settings. Overlapping takes for different knobs can play together.
+Press KNOB FX again to close the panel. Live effects keep their mix and routing. During playback, recorded takes control their assigned knobs in the arrangement. Each take keeps the effect and destination used during recording. You can change your live setup for a new take and the earlier take still uses its original settings. Overlapping takes for different knobs can play together.
 
 ### Automation curve
 ![The editor shows the selected knob's curve. The white dot marks the point you're editing.](manual-images/knob-fx-automation.png)
 
 ### Edit automation
-Hold SHIFT and turn the encoder past the last regular track to select the Knob FX lane. Turn the encoder or use Minus and Plus to select a take. Push the encoder to edit it. You can also open the editor with KNOB FX, then B2.
+Hold SHIFT and turn the encoder past the last regular track to focus the Knob FX lane. Turn the encoder or use Minus and Plus to browse clips in timeline order. Push the encoder or press B2 to edit the selected clip. From the live Knob FX panel, press B2 **Takes** to open the editor. If B2 shows **Params**, hold SHIFT to reach **Takes**.
 
-In the editor, use Minus and Plus to select a take. Turn the encoder to step through points. K1 changes the selected point's amount and K2 moves it within the take. Hold SHIFT and turn the encoder to move the entire take. B1 returns to the Arranger lane or the live controls, depending on how you opened the editor.
+With a mouse or remote screen pointer, click a clip to select it or drag it horizontally to move it. In the editor, use Minus and Plus to select a clip, or click the arrows beside its name. Turn the encoder to step through points. K1 changes the selected point's amount and K2 moves it within the clip. Hold SHIFT and turn the encoder to move the whole clip. B1 returns to the Arranger lane or the live controls, depending on how you opened the editor.
 
 ### Delete, undo and save
-Press ERASE to remove the selected point when the take has another point. To remove the whole take, press SHIFT + B1 on the Arranger lane or B3 in the editor. Release SHIFT, then press B1 to confirm, or B2 or B3 to cancel. SHIFT + Minus undoes an edit and SHIFT + Plus redoes it. Save the project to preserve the assignments and takes.
+On the Arranger lane, press ERASE or B3 to delete a clip. In the editor, B3 or SHIFT + ERASE deletes the clip. ERASE removes a point, or opens clip deletion if only one point remains. Press B1 to confirm or B3 to cancel. SHIFT + Minus undoes an edit and SHIFT + Plus redoes it. Save the project to preserve the assignments and takes.
 
 ## Vocal recording and lyrics
 
