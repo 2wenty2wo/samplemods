@@ -1,0 +1,15 @@
+name: Gilded Echo
+description: >-
+  Set different delay times and feedback for the left and right channels to make repeats bounce across the stereo field.
+  Runs as a Knob FX on the MPC Sample, with Time L, Feed L and Mix on the knobs and Time R, Feed R and Tone on Shift.
+repo: GreasyCratez/GildedEcho
+author: GreasyCratez
+readme_link_only: true
+status: experimental # Maker's tested.json for 0.2.0 lists only "device": "MPC Key 61".
+tags: [vst, effect, delay, knob-fx]
+install: sd-card
+firmware: 1.4.0+ # README, Install: “On firmware 1.4.0 or newer” for MPC Sample Custom Plug-In Support.
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT in the repository and portable package.

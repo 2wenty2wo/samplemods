@@ -5625,5 +5625,19 @@
       "repo": "GreasyCratez/Bytez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Bytez 0.1.0 in Melodee 0.17.1."
     }
+  ],
+  "gilded-echo": [
+    {
+      "file": "screenshots/01-gilded-echo.webp",
+      "source": "https://github.com/GreasyCratez/GildedEcho/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/GildedEcho",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-gilded-echo-shift.webp",
+      "source": "https://github.com/GreasyCratez/GildedEcho/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/GildedEcho",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
   ]
 }
