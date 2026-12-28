@@ -3694,6 +3694,18 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)"
     }
   ],
+  "the-old-gods-guitars": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://theoldgod.com/api/download?edition=demo",
+      "note": "The Old Gods Forge, Demo 2 v1.6.0. Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://theoldgod.com/api/download?edition=demo",
+      "note": "The Old Gods Forge, Demo 2 v1.6.0. Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "thelosthertz": [
     {
       "file": "screenshots/01-knob-fx.webp",
