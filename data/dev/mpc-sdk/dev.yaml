@@ -1,0 +1,14 @@
+name: MPC SDK
+description: >-
+  Identify MPC Sample project exports by their .mpcsample file header and data type.
+  This developer reference covers the shared MPC file container, not the full contents of a Sample project.
+repo: inmusic-software/mpc-sdk
+readme_path: features/formats/projects/docs/container-and-versioning.md
+author: inmusic-software
+# File type and shared header: https://github.com/inmusic-software/mpc-sdk/blob/980ef41d3d19547b367a73c7c39dd8f3e40522c0/features/formats/projects/docs/container-and-versioning.md
+# The export-specific reference is still marked TODO in docs/project-structure-and-file-types.md.
+tags: [sdk, file-formats, development]
+runs_on: [desktop]
+install: none
+audience: [developer]
+source: open
