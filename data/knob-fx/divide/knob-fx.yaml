@@ -1,0 +1,14 @@
+name: Divide
+description: >-
+  Pulse the bass and treble together or alternate them for a swaying tremolo. Use Rate, Depth and Mode to set the pulse, then hold SHIFT to change its shape, symmetry and tone.
+repo: GreasyCratez/Divide
+author: GreasyCratez
+readme_link_only: true
+status: experimental # Maker README: “Not verified on hardware: MPC Sample Knob FX on a physical MPC Sample” (emphasis removed).
+tags: [vst, effect, tremolo, knob-fx]
+install: sd-card
+firmware: 1.4.0+ # README, MPC Sample (Knob FX): “firmware v1.4.0 or later”.
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT in the repository and portable package.
