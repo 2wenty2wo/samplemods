@@ -1,0 +1,16 @@
+name: Machinez
+description: >-
+  Mix sounds from different drum machines in one kit, shape each drum and play the pads or program a beat with the step keys. Add fuzz, tape echo or reverb.
+  Copy the GreasyCratez - VST - Machinez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Machinez on a Plugin track.
+repo: GreasyCratez/Machinez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, drum-machine]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tried on an MPC Key 61.” Not confirmed on Sample hardware.
+# README excludes stock Sample. Release v0.1.0 recommends Melodee OS for Sample: “it runs all our plugins, GUIs included.”
