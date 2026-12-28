@@ -1,7 +1,7 @@
 {
   "sampleboot": {
     "source": "https://github.com/pxcm/SampleBoot#works-with",
-    "updated": "2026-12-20",
+    "updated": "2026-12-28",
     "entries": {
       "sampqol-os": {
         "versions": "0.1.4.7 – 0.5.2",
@@ -21,7 +21,7 @@
         "versions": "1.0 Beta 1 – Beta 17",
         "status": "Works",
         "checked_by": "Tested",
-        "notes": "",
+        "notes": "From Beta 15: its MPC-Simple folder (the program and the stem models) goes at the top of the card, next to autorun; only its autorun folder and autorun.sh go into autorun/mods/<name>/. Without MPC-Simple/Models at the top, stem separation says \"stem model not found\". Don't add sampleboot.inplace",
         "versions_1_4": "1.0 Beta 17 – Beta 18"
       },
       "mpc-sample-tracker": {
