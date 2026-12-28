@@ -1,0 +1,16 @@
+name: Culturez
+description: >-
+  Shape evolving synth tones by striking virtual springs on the Culture page, then press + to change how the springs connect on the Model page.
+  Copy the GreasyCratez - VST - Culturez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Culturez on a Plugin track.
+repo: GreasyCratez/Culturez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-20 with 0.2.0” — not Sample hardware.
+# Release v0.2.0 excludes stock Sample but recommends Melodee OS for Sample: “it runs all our plugins, GUIs included.”
