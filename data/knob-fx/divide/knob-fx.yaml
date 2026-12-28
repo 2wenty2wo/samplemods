@@ -1,6 +1,6 @@
 name: Divide
 description: >-
-  Pulse the bass and treble together or alternate them for a swaying tremolo. Use Rate, Depth and Mode to set the pulse, then hold SHIFT to change its shape, symmetry and tone.
+  Pulse the bass and treble together or alternate them for a swaying tremolo. Runs as a Knob FX on the MPC Sample, with Rate, Depth and Mode on the knobs and Shape, Sym and Tone on Shift.
 repo: GreasyCratez/Divide
 author: GreasyCratez
 readme_link_only: true
