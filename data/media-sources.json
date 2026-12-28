@@ -1681,6 +1681,20 @@
       "note": "Kitload settings screen from the README; lossless WebP"
     }
   ],
+  "divide": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Divide/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Divide",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Divide/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Divide",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "mpc-addin-sample-rack": [
     {
       "file": "screenshots/01-rack-overview.webp",
