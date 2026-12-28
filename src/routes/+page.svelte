@@ -99,8 +99,9 @@
 		}
 	});
 
-	// Skip the first reshuffle when counts arrive. Later user changes still animate.
+	// Don't animate the re-rank when live counts arrive. Later user changes still animate.
 	$effect.pre(() => {
+		hearts.rankCounts;
 		if (!hearts.available || !gridAnim?.isEnabled()) return;
 		const controller = gridAnim;
 		controller.disable();
