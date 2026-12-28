@@ -1351,6 +1351,36 @@
     },
     "archived": false
   },
+  "GreasyCratez/Bytez": {
+    "full_name": "GreasyCratez/Bytez",
+    "database_id": 1506080526,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-21T19:03:30Z",
+    "last_commit_at": "2026-12-21T18:57:24Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A polyphonic Bytebeat, Floatbeat and recursive-math synthesizer: one-line formulas of a time counter become melodies, beats and glitch.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-21T19:03:35Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Bytez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-21T19:03:35Z",
+        "html_url": "https://github.com/GreasyCratez/Bytez/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bytez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Bytez-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nBytez 0.1.0: first public release. 24 math formulas plus a live formula composer, six core engines, a second layer, a Mutate key, a BENT board and 32 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bytez/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Chainsawz": {
     "full_name": "GreasyCratez/Chainsawz",
     "database_id": 1509723565,
@@ -9874,10 +9904,10 @@
     "database_id": 1452320825,
     "stars": 7,
     "forks": 2,
-    "pushed_at": "2026-12-20T10:05:55Z",
+    "pushed_at": "2026-12-28T12:25:05Z",
     "last_commit_at": "2026-12-20T10:05:54Z",
     "contributors": 2,
-    "open_issues": 2,
+    "open_issues": 3,
     "license": "MIT",
     "description": "Free HS effects pack (nine insert effects + tools) for SampQOL OS on the Akai MPC Sample. Looking for HS-DSB, the free MPC Sample OS? The 1.0 Public Beta is out at hsdsb.app. Unofficial.",
     "default_branch": "main",
@@ -14030,8 +14060,8 @@
     "database_id": 1497157672,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-24T21:52:00Z",
-    "last_commit_at": "2026-12-24T21:36:26Z",
+    "pushed_at": "2026-12-28T12:59:52Z",
+    "last_commit_at": "2026-12-28T12:59:41Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -14078,8 +14108,8 @@
     "database_id": 1498162503,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-24T21:22:15Z",
-    "last_commit_at": "2026-12-24T21:20:19Z",
+    "pushed_at": "2026-12-28T13:01:03Z",
+    "last_commit_at": "2026-12-28T13:00:58Z",
     "contributors": 1,
     "open_issues": 2,
     "license": "MIT",
@@ -15288,7 +15318,7 @@
   "inmusic-software/mpc-sdk": {
     "full_name": "inmusic-software/mpc-sdk",
     "database_id": 1470172018,
-    "stars": 20,
+    "stars": 21,
     "forks": 3,
     "pushed_at": "2026-12-15T17:03:45Z",
     "last_commit_at": "2026-12-15T16:40:45Z",
@@ -16225,8 +16255,8 @@
     "database_id": 1410436897,
     "stars": 327,
     "forks": 39,
-    "pushed_at": "2026-12-28T10:54:36Z",
-    "last_commit_at": "2026-12-28T10:54:36Z",
+    "pushed_at": "2026-12-28T14:55:25Z",
+    "last_commit_at": "2026-12-28T14:55:23Z",
     "contributors": 4,
     "open_issues": 31,
     "license": "GPL-3.0",
@@ -16235,6 +16265,15 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [
+      {
+        "tag": "eng-spp2",
+        "name": "JIANT FM engine picker spp2",
+        "prerelease": true,
+        "published_at": "2026-12-28T12:56:45Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-spp2",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
       {
         "tag": "eng-smptest9",
         "name": "JIANT FM engine picker smptest9",
@@ -16263,6 +16302,33 @@
         "truncated": false
       },
       {
+        "tag": "eng-fixg3",
+        "name": "JIANT FM engine picker fixg3",
+        "prerelease": true,
+        "published_at": "2026-12-28T12:02:14Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-fixg3",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-fixg2",
+        "name": "JIANT FM engine picker fixg2",
+        "prerelease": true,
+        "published_at": "2026-12-28T12:01:58Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-fixg2",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-fixg1",
+        "name": "JIANT FM engine picker fixg1",
+        "prerelease": true,
+        "published_at": "2026-12-28T12:01:57Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-fixg1",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-fe5f5d8ecb19",
         "name": "JIANT FM engine picker fe5f5d8ecb19",
         "prerelease": true,
@@ -16287,42 +16353,6 @@
         "published_at": "2026-12-28T09:07:42Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-b7fb173668f9",
         "body": "A JIANT FM build from JIANT Studio's engine picker (ANALOG,FORMANT,WEST). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-88b0e90ac9f0",
-        "name": "JIANT FM engine picker 88b0e90ac9f0",
-        "prerelease": true,
-        "published_at": "2026-12-28T09:45:38Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-88b0e90ac9f0",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,INPUT,WAVE). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-5802cefd630a",
-        "name": "JIANT FM engine picker 5802cefd630a",
-        "prerelease": true,
-        "published_at": "2026-12-28T01:51:35Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-5802cefd630a",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,WHEEL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-3a696f59c08d",
-        "name": "JIANT FM engine picker 3a696f59c08d",
-        "prerelease": true,
-        "published_at": "2026-12-28T01:33:09Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-3a696f59c08d",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-304285373348",
-        "name": "JIANT FM engine picker 304285373348",
-        "prerelease": true,
-        "published_at": "2026-12-28T10:07:48Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-304285373348",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,WAVE). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -17480,12 +17510,12 @@
   "open-mpc/mpc-vst-plugins": {
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
-    "stars": 248,
+    "stars": 249,
     "forks": 180,
     "pushed_at": "2026-12-28T10:38:47Z",
     "last_commit_at": "2026-12-28T09:46:38Z",
     "contributors": 161,
-    "open_issues": 117,
+    "open_issues": 119,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17530,8 +17560,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 3,
-    "pushed_at": "2026-12-28T10:45:47Z",
-    "last_commit_at": "2026-12-28T10:45:42Z",
+    "pushed_at": "2026-12-28T11:58:10Z",
+    "last_commit_at": "2026-12-28T11:58:07Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -17943,21 +17973,30 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 167,
+    "stars": 168,
     "forks": 12,
-    "pushed_at": "2026-12-27T19:16:55Z",
-    "last_commit_at": "2026-12-27T19:15:44Z",
+    "pushed_at": "2026-12-28T12:21:08Z",
+    "last_commit_at": "2026-12-28T12:20:22Z",
     "contributors": 1,
-    "open_issues": 47,
+    "open_issues": 50,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.6",
-      "published_at": "2026-12-27T19:16:56Z"
+      "tag": "v0.6.1",
+      "published_at": "2026-12-28T12:21:09Z"
     },
     "releases": [
+      {
+        "tag": "v0.6.1",
+        "name": "SampQOL OS 0.6.1 (beta)",
+        "prerelease": false,
+        "published_at": "2026-12-28T12:21:09Z",
+        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.6.1",
+        "body": "SampQOL 0.6.1 is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0.12, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\"). All changes since version 0.6 are below.\n\n## Fixed in 0.6.1\n\n- Load Kit: a keygroup program (for example a piano) plays with its natural pitch. Programs that give the LFO pitch to the mod wheel played with a fixed vibrato, which sounded like a phaser.\n- Pad View and Track View: the pads show your own pad colours (set with Rename on the Pad Mixer), as on the SAMPLE screen. Before, all pads were blue there.\n\n## Known issues\n\n- The EQ knobs do not record automation.\n- Settings > Sound: Vintage MPC works only with SampQOL. A pitched pad sounds smoother on stock and on another MPC. A Vintage MPC take or resample (29.76 kHz) sounds smoother there at every pitch.\n- Ch. Mixer, Input strip: a turn of K3 (input route) can give a short click on the input monitor, as a route change in stock. The recording has no click.\n\n## Not on firmware 1.3.0.12\n\n- These functions work only on firmware 1.4.0.8. On 1.3.0.12 the MPC works as stock there.\n- Vintage Emulator Mix: the Mix knob (K2) works only for the type SP1200 Ring, on the effect page of the insert. The types MPC3000, MPC60 and SP1200 play 100 % wet, as in stock, and Knob FX K2 is not Mix.\n- SAMPLE Trim page and Chop Mode: the waveform zooms and moves at once, not smoothly. Zoomed in, Start, End and Loop show the value of the zoomed view, as in stock, not the % of the whole sample. The ENCODER fix (one step back after a turn the other way) works on both.\n- New Folder in Sample Select on Internal: on 1.3.0.12 the internal storage of Sample Select holds only the factory content, which is read-only. New Folder on the SD card works on both.\n- VST2 plugins: stock firmware 1.3.0.12 cannot load VST2 plugins. Effect presets of the stock effects and Kill EQ do work.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\n1. Check the MPC. Start the MPC **without** the SampQOL card. Push **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must show **v1.3.0** (firmware 1.3.0.12) or **v1.4.0** (firmware 1.4.0.8). With **v1.4.0**, the firmware must be 1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai. (When SampQOL runs, it shows the SampQOL version there.) Firmware 1.3.0.12 cannot open a project that firmware 1.4 saved: keep a copy of your projects before you change the firmware.\n2. Download **SampQOL-OS-v0.6.1.zip** below and unzip it.\n3. Copy the file **autorun.sh** and the folder **autorun** to the root of an exFAT microSD card. With only the folder, SampQOL does not start. Copy both on all firmware.\n\nFirmware 1.4 (v1.4.0):\n\n4. Start the MPC without the card. Push **SHIFT** + **PAD 8**, then **B2** (Settings). In **DEV ENHANCEMENTS (BETA)**, set **Dev Enhancements (Beta)** to On, then **Developer Mode** to On. Push **OK** at each warning. **Warning:** Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See [\"Is it safe?\"](https://snarebes.github.io/SampQOL-OS/#is-it-safe) in the manual.\n5. Turn off the MPC with the power button and push **Yes**. The MPC keeps Developer Mode only after this power off.\n6. Put the card in the MPC. Turn on the MPC.\n7. The MPC asks \"Autorun script ... Do you want to run it now?\". Push **Yes** at once: the question shows for about 1 second only. Missed it? Wait until the project is loaded. Then take the card out and put it back in: the MPC asks again.\n\nFirmware 1.3.0.12 (v1.3.0):\n\n4. Turn off the MPC. Put the card in the MPC. Turn on the MPC.\n5. SampQOL starts by itself. You do not push a button.\n\nWith a boot menu (SampleBoot or the HS Boot loader): see README-INSTALL-INSTRUCTIONS.txt in the zip.\n\nUpdate from an earlier version: delete the file **autorun.sh** and the folder **autorun** from the card, then copy the new ones. Your settings stay: mpcqol.conf is on the top level of the card, not in the folder autorun.\n\nGo back to stock: turn on the MPC without the card. On firmware 1.4, you can also push **No** at the question. To use the card on stock, rename the file **autorun.sh** (for example to **autorun-off.sh**). Before you stop using SampQOL, save your project: stock does not open the last SampQOL project by itself.\n\nIf the MPC hangs at start-up: hold the power button until the MPC goes off, then remove the card. See Troubleshooting in Manual.html.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: dfee81cc6bcb92de5f569dc0d20adec9ddd1e84e352db32195b46d22d82f59c3\n\n## Credits\n\n- Vintage MPC sound and Input FX rate / bits: the 29.76 kHz / 12-bit converter is code from MPC-600-S by LA-2500 (Lanny C), under the MIT License.\n- Settings > Timing + Swing: MPC 3000: after MPC-600-S by LA-2500.\n- Faster, smoother display (Fast Screen): after the display code of Melodee by Kerem Kilic (Ellic Studio), used with permission.\n- Faster SD card folders: with thanks to Henry Skillz.\n- USB 48 kHz resampler: speexdsp (Xiph.org Foundation and others), BSD license.\n\nThe full license texts are in LICENSE.txt, section 8.\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n\n",
+        "truncated": false
+      },
       {
         "tag": "v0.6",
         "name": "SampQOL OS 0.6 (beta)",
@@ -17975,15 +18014,6 @@
         "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.6a1",
         "body": "**Alpha version for testers.** SampQOL 0.6a1 is a free mod for the MPC Sample with firmware **1.4.0.8 only**. It starts from the SD card and does not change the stock firmware. Without the SD card, the MPC starts as stock. This alpha can have bugs: back up your projects before you install it. Report bugs and your test results at https://beatops.io/feedback.\n\n- SampQOL works only on firmware 1.4.0.8 for this alpha. It does not start on firmware 1.3.0.12: the MPC then stays stock.\n- To test this alpha on firmware 1.3.0.12, save your projects and install firmware 1.4.0.8 with the updater of Akai. Then install SampQOL.\n- To stay on firmware 1.3.0.12, use SampQOL 0.5.2 for now. The next version supports firmware 1.3.0.12 and 1.4.0.8.\n- Firmware 1.3.0.12 cannot open a project that firmware 1.4 saved. Keep a copy of your projects before you update.\n\nTested on the MPC Sample with firmware 1.4.0.8. Importing SampQOL projects on the MPC One/Live/X is not tested yet. All changes since version 0.5.2 are below.\n\n## Highlights\n\n- Layers: one pad plays up to 8 samples, for example 3 snares on one pad. The layers play together, by velocity (as velocity layers on the large MPC), one after the other or at random.\n- Keygroups: play one sample over the pads in a scale, with chords and a piano roll. Load Kit loads keygroup programs, for example an Akai expansion bass.\n- Vintage MPC sound: record, resample and play with the sound of an old 12-bit sampler. Each project keeps its sound.\n- MPC 3000 timing + swing: record on the 96 PPQN grid of the MPC 3000 and swing as the MPC 3000.\n- Type names on the pads, as on a phone.\n- Effect presets: load and save presets of plugins and stock effects.\n- Expansions in Sample Select: load the kits of your Akai expansions from the SD card.\n\n## New in 0.6a1\n\n- SAMPLE screen, Layers page (B2): put up to 8 samples on one pad. Play mode Stack, Velocity, Cycle or Random. Each layer has its own level, tune, offset and velocity range. The project stays a normal MPC project: a stock MPC Sample plays the layers too.\n- Layers page, Sample Select: push your pad to try the file in the full pad, with all its layers and effects. Push the ENCODER to keep the file. B1 (Back) puts the old sample back.\n- Layers page (drum track): copy the layers of a different pad onto your pad. Try each pad and hear it before you keep it.\n- Settings > Layers Page: Hide hides the Layers page on a drum track (B2 shows Tune and Play only, as in stock). The layers of a pad still play. A keygroup track always has its Layers page. Default Show.\n- Load Kit on a .xpm or .xtd file loads the layers of each pad (up to 8) with their settings: velocity range, level, pan, tune, start, end, reverse and play mode. The pad volume and pan, the Amp Env, the Filt Env and the filter (type, cutoff, resonance) of the kit also load. Also the mute group, Mono / Poly, Sample Play (One Shot, Note On) and Warp (sample tempo, stretch, Seq) of each pad. While the sequencer records, Load Kit does not load and asks you to stop the recording first.\n- Resample one pad on a pad with layers: keep the layers (one new sample for each layer), only layer 1, or all layers in one sample.\n- Keygroup tracks: SAMPLE screen, B2 page, SHIFT + B3 (To Keygroup) makes a keygroup track from the pad. The pads play the sample in a scale, from the KEYS root of the pad: pad D01 plays the sample at its own pitch, each next pad one step higher. Pad banks A to C go down the scale, E to H go up. A keygroup track opens on bank D; a drum track after it gets its bank back. On the B2 page, K1 sets the key, K2 the scale and K3 the octave. SHIFT + K1 sets a chord: each pad plays the chord of the scale.\n- Keygroup tracks: the pads of the key are orange, the other pads white. During play, each note lights its pad. Tuner B3 Apply sets the root note. Sample Select asks: Replace the sample in the keygroup, or make a New Track. CHOP, 16 LEVELS, LOOP, pad mutes, Sample Record, Erase Pad and COPY of a pad do not work on a keygroup track (hold MUTE still opens Track Mute; ERASE + pad while playing erases the notes of that pad). On the SAMPLE screen, SHIFT + B1 / B2 do the same as B1 / B2 (no Loop Lock, no Normalize).\n- Keygroup tracks: the Pad View is a piano roll, with a piano keyboard at the left. In Steps you add, copy, erase and mute notes, and SHIFT + K3 transposes them. Settings > Piano Roll and Piano Key Names set what it shows.\n- Keygroup tracks have the Layers page too: up to 8 layers in each zone. With more zones, the page edits the zone of the last pad that you push.\n- Load Kit of a keygroup program (.xpm or .xtd, for example an Akai expansion bass) makes a keygroup track with its keygroups, velocity layers, envelopes, filter and LFO. B2 (Notes) gives the new track the notes of the current keygroup track, to hear them with another kit. A WAV that is already in the project is not copied again.\n- Keygroup tracks have their own inserts on the Mixer (Track level). The Mixer opens there: a keygroup track has no Pad level. Dup. Track copies a keygroup track, with or without its events.\n- Save Keygroup: SHIFT + SAMPLE SELECT on a keygroup track saves the keygroup as a .xpm program with its samples, in a new folder with the name of the keygroup. Load Kit loads it again.\n- Bounce: SHIFT + B3 \"Bounce\" on the SAMPLE screen (or Track View, SHIFT + B3 \"Dupl/Bounce\", then B3) on a keygroup track records its part of the current sequence into one sample on a drum pad (a pad you pick, or a new drum track). The pad plays it at the same level, and the keygroup track is muted in that sequence. One UNDO removes it.\n- Settings > Sound: Vintage MPC. All pads play as on an old 12-bit sampler (pitch without interpolation). Recordings and resamples get the same sound. Each project keeps its Sound. With thanks to LA-2500 (MPC-600-S).\n- Input FX page, K2 and K3: the rate (7 to 44.1 kHz) and bits (4 to 24) of a recording. SHIFT + K2 and SHIFT + K3 set normalize and anti-alias. 44.1 kHz / 24 bit is Clean, as in stock. The take becomes a real sample in that format, also with To Seq and Looper. With thanks to LA-2500 (MPC-600-S).\n- Vintage MPC sound when you load or resample: Settings > Load Sound (Sample Select), Settings > Drumkit / Keygroup Sound (Load Kit) and Resample Pad K2 give each new sample a 12-bit / 29.76 kHz sound. Drumkit / Keygroup Sound Always Ask (default) asks at each Load Kit.\n- Export: the file name can show the key of the sequence, for example \"MyTrack - Dm.wav\". The MPC finds the key from the samples that the sequence plays and from the sound during play. When it is not sure, it asks for the key before the export. You can set the key of each sequence by hand; the project keeps it.\n- Quick Save: hold STOP and push PAD 16. The MPC saves the project at once in its own file, with no name screen. A project that has no file yet opens Save Project first.\n- Save Project with Overwrite keeps the previous version of the project. If a project does not load (for example after a crash during a save), Load Project offers Backup: it loads the previous version.\n- Expansions in Sample Select: with an SD card, B2 steps through Internal, External and Expansions. Expansions opens the folder Expansions on the SD card (the MPC makes it when it is not there) and shows only kits and folders. Put your unpacked expansions there and load a drum or keygroup kit with B3 (Load Kit). Back stops at the Expansions folder. When the folder is empty, a message tells you where to copy your expansions. B2 (Hide Expansions) on that message, or Settings > SAMPLE BROWSER > Expansions on Sample Select B2 Off, hides Expansions.\n- SAMPLE SELECT: kits and programs show above the audio files, below the folders, in each sort.\n- Name screens (Save Sample, Save Project, Rename): type the name on the pads, as on a phone (issue #86). Settings, Name Entry: Pads or Encoder. With Pads, the screen shows no title: the name box and the pad keys are bigger.\n- SAMPLE screen: a faint grey zero line in the waveform. Zoom in to see where the wave crosses zero, for Start and End points without a click. Settings > Zero Line turns it off.\n- Step Edit (Pad View and Track View): 16 LEVELS works. Play and record with Velocity, Filter, Tune or Scale, also with SEQ RECORD while the sequence is stopped. Not on keygroup tracks and not with Steps on.\n- Pad View Spread of a chopped pad, Steps off: the pads play the slices, as in Chop Mode. Pad 1 plays slice 1, PAD BANK B plays slices 17 to 32. Note Repeat and recording play the slice too. With the sequence stopped, REC + a pad adds that slice at the cursor, as in the Pad View. The pads light as in Chop Mode, and a slice that plays lights up white.\n- Hold SEQ and push PAD BANK (or hold PAD BANK, then SEQ): select the sequence bank without the SEQ screen, also on the Pad FX, Flex Beat and SEQ screens. A tap = the next bank; hold PAD BANK and push pad 1-8 = bank A-H. Pads 1-8 show which banks have sequences: yellow = used, dim yellow = empty.\n- Song: ERASE removes the selected row, SHIFT + ERASE copies it, + and - move it up and down (with UNDO). LOOP plays the current row again and again while the song plays; the B2 label shows LOOP and the sequence (LOOP A03), and the LOOP button lights.\n- Song: the pads light only the sequences with events, in the SEQ screen colours (magenta = current).\n- Settings > Timing + Swing: MPC 3000. The sequencer records on the 96 PPQN grid of the MPC 3000, and Swing (Time Correct, Rec Quantize, Note Repeat) swings as the MPC 3000. RT Swing (SEQ, K3) moves in the 13 MPC 3000 swing steps of the 1/16 grid. With thanks to LA-2500 (MPC-600-S).\n- Settings > Full Level Default: FULL LEVEL (SHIFT + PAD 1) is on or off when the MPC starts and at New Project.\n- FULL LEVEL is kept with the project: Save Project keeps it, and it comes back when you open the project or a template. A project saved before keeps the FULL LEVEL that is on when you open it.\n- Settings > Track Mutes Per Seq and Pad Mutes Per Seq: Off uses one set of mutes for all sequences, as in stock. The default stays On. Restart the MPC after a change.\n- Settings > FX Tails on Mute: Ring Out (with Mute Type Audio): a pad or track mute stops the sound, but the delay and reverb tails of the insert effects ring out. After the unmute you hear a long sample again from that point.\n- Ch. Mixer, Input strip: K3 sends the input monitor to Direct, a submix or the Master. You hear the input through the effects of that bus, for example to play a synth through the same master as the beat. The recording keeps only the input and its Input FX. The project keeps the setting. B3 on the Input strip sets the Monitor (Off, Auto, On) and K2 the Source (Mic, Rear, USB, Resample, Rear+USB, ...), as on SAMPLE RECORD.\n- MIDI Learn of insert effects: in Learn mode, turn K1-K3 (or SHIFT + K1-K3) or push B3 (Bypass) on the effect page of an insert. Then a MIDI knob controls that knob, or a MIDI button turns the effect on or off, on every screen. It works for pad, track, submix and master inserts. UNDO sets a move back, and with REC + PLAY the moves become automation (not on the master).\n- MIDI Learn > Learn Command: Knob FX K1-K3 and Knob FX SHIFT+K1-K3. A MIDI knob controls the Knob FX on every screen, also when KNOB FX is off.\n- MIDI Learn of Input FX: Learn Command \"Input FX On/Off\" turns all input effects on or off on every screen, as B2 on the Input FX page. On the effect page of an Input FX slot, learn K1-K3, SHIFT + K1-K3 and B3 (Bypass), as for the other inserts. For example, a MIDI foot switch turns the amp, the delay or the reverb on the input on or off while you play.\n- Settings > Knobs Send MIDI CC: K1-K3 send a MIDI CC, as the FADER does with MIDI CC. Use them to control a DAW or a plugin. Off by default. A Shortcut (SHIFT + a pad) can switch it On and Off.\n- Effect presets: on the effect page of an insert, B2 Preset opens the presets of the effect. A plugin has its own presets or preset files (.xpl) in its Presets folder",
         "truncated": true
-      },
-      {
-        "tag": "v0.5.2",
-        "name": "SampQOL 0.5.2 (beta)",
-        "prerelease": false,
-        "published_at": "2026-12-07T22:51:06Z",
-        "html_url": "https://github.com/snarebes/SampQOL-OS/releases/tag/v0.5.2",
-        "body": "SampQOL is a free mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8. One SD card works on both: the mod finds the firmware by itself. It starts from the SD card and does not change the stock firmware. On firmware 1.4, the MPC asks at each start if it can start SampQOL: push Yes for SampQOL, or No for stock. On firmware 1.3.0, it starts by itself with the SD card in. Without the SD card, the MPC starts as stock.\n\nTested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12. MPC One, Live and X are not tested yet. This is beta software: back up your projects first. A failed project load can delete samples (see the manual, \"Project safety net\").\n\n## New in 0.5.2\n\n- Settings > USB 48 kHz (Beta): the USB audio runs at 48 kHz. Phones that work at 48 kHz (for example the Google Pixel 8a) then send USB audio with no clicks. The USB input gets 1 ms more latency. Firmware 1.4.0.8 only.\n- Chop Mode: when the sequence plays a slice, its pad lights up white, as the normal pads do. In stock, the slice pads do not light up.\n- SampQOL writes each click or dropout (a short audio overload) to the file spikes.log in autorun/logs on the SD card. Send this file with a report of clicks.\n- Pad View, Steps on: step 1 can be on the top left pad (pad 13), so you read the steps as a page. Set this in Settings > Step Edit Step 1. The default stays Bottom Left (Pad 1).\n- MIDI Learn: new commands for the mixer. A MIDI fader or knob can set Track Volume and Pan 1-16, Submix Volume and Pan 1-8, or Master Volume, also for a track that is not selected. A MIDI button can solo Track 1-16 or Submix 1-8. One UNDO sets back one move, also of more faders together. While you record, the moves become automation.\n- Firmware 1.4: the Song rows show the sequence name (\"A01 Intro\"), as on firmware 1.3.0.\n\n## Changed in 0.5.2\n\n- Auto Save waits for a pause. Stock saves the project every 10 seconds while you work, and then the screen and the pads stop for a short time (longer with many tracks). SampQOL saves when you did nothing for 3 seconds. When you play without a pause, it saves at least once a minute.\n- Pad View and Track View: a note belongs to its nearest step. Up to half a step early or late, it stays on that step. The length of the note no longer counts. Now the lit pads (Steps), the cursor, a selection, Copy and ERASE always agree. A lit pad always plays its note, also after live recording. The screen still shows each note at its real time.\n- Pad View: at the last pad of a bank, SHIFT + ENCODER goes on to pad 1 of the next bank (A16 to B01, H16 to A01), as in MPC OS 3.9.1. To go back to pad 1 of the same bank, as before, set Settings > Pad View Scroll to Current Bank.\n- Pad View Spread (the notes of a chopped pad on rows by slice or Tune): the Tune rows show the highest value at the top, as on the pads.\n- Explode works only with the sequence stopped. While the sequence plays, the MPC shows \"Press STOP first\".\n\n## Fixed in 0.5.2\n\n- Export with stems: the export no longer stops at 0 % (issue #129). In 0.5.1, a file after the first could stay at 0 %, and then the power key did not work. Now the MPC waits a short time (about 0.3 s) between two files.\n- Firmware 1.4: a track mute while you record (REC + PLAY) no longer restarts the MPC. In 0.5.0 and 0.5.1, a mute or unmute in Track Mute mode or in the Ch. Mixer with Mute Type Audio made the MPC restart.\n- Firmware 1.4: Song mode no longer restarts the MPC when the song rows change. In 0.5.0 and 0.5.1, this happened sometimes, mostly after Insert, B2 (Remove), UNDO or REDO.\n- Explode of a track with many pad effects uses much less memory (about 1/4). Explode does not start when the new tracks would fill the memory. In 0.5.1, Explode could fill the memory: on firmware 1.3.0 the MPC restarted, on firmware 1.4 Explode stopped (\"Not enough memory\") and UNDO after it restarted the MPC.\n- Firmware 1.3.0: Delete Track and Explode work after every start. In 0.5.1, the MPC could restart (rarely) when they deleted a track.\n- Firmware 1.4: the first FX Select or Insert FX list after a start opens at once. In 0.5.1, the screen could stop for up to a minute while SampQOL looked for plugins in the wrong folder.\n- 16 Levels Scale: when the Chord stops (Chord Off, Scale off or 16 LEVELS off), a pad that the Chord set to Poly goes back to Mono. A pad that you set to Poly yourself stays Poly. In 0.5.1, the pad stayed in Poly: notes rang on, used more voices and more CPU.\n- MIDI out: STOP ends every 16 Levels note that a Glob. track sent. In 0.5.1, such a note could stay on in the external synth after STOP.\n- MIDI out: two tracks on the same MIDI channel can play the same note. Each note-on now gives a new attack, and the note always ends. In 0.5.1, one note could stay on in the external synth.\n- Pad View and Track View: a note that starts on an earlier page and continues into the page shows from the left edge, with a notch. In 0.5.1, at a fine zoom, such a note could show on no page.\n- COPY to another track: the display now shows the copy for the same pad as the source pad, for example \"Copy from A01 to Track 02 A01\". In 0.5.1, the display did not change for that pad, but the copy was made.\n\n## Fixed in 0.5.2 (stock problems)\n\n- Firmware 1.4: Load Project keeps the sequence names that you gave (\"Intro\", \"Verse\"). Stock 1.4 renames every used sequence to \"Seq A01\" etc. at a load. A sequence with a default name gets the stock name, as before.\n\n## Known issues\n\n- The EQ knobs do not record automation.\n- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type SP1200 Ring, on the effect page of the insert, not in Knob FX. The other types play 100 % wet, as in stock.\n\nAll features and the buttons that work differently: see the [README](https://github.com/snarebes/SampQOL-OS#readme). The [release notes](https://beatops.io/sampqol/changelog) have all changes from stock 1.3.0. Manual.html in the zip shows how to use each function.\n\n## Install\n\n1. Check the MPC. Start the MPC **without** the SampQOL card. Push **SHIFT** + **PAD 8** (MIDI Config). The top right of the display must show **v1.3.0** or **v1.4.0**. With **v1.4.0**, the firmware must be 1.4.0.8. If you are not sure, install 1.4.0.8 with the updater of Akai. (When SampQOL runs, it shows the SampQOL version there.)\n2. Download **SampQOL-OS-v0.5.2.zip** below and unzip it.\n3. Copy the file **autorun.sh** and the folder **autorun** to the root of an exFAT microSD card. Copy both on all firmware.\n\nFirmware 1.4 (v1.4.0):\n\n4. Start the MPC without the card. Push **SHIFT** + **PAD 8**, then **B2** (Settings). In **DEV ENHANCEMENTS (BETA)**, set **Dev Enhancements (Beta)** to On, then **Developer Mode** to On. Push **OK** at each warning. **Warning:** Developer Mode lets a computer on the USB cable change all files on the MPC, without a password. Connect the MPC only to a computer that you trust. See [\"Is it safe?\"](https://snarebes.github.io/SampQOL-OS/#is-it-safe) in the manual.\n5. Turn off the MPC with the power button and push **Yes**. The MPC keeps Developer Mode only after this power off.\n6. Put the card in the MPC. Turn on the MPC.\n7. The MPC asks \"Autorun script ... Do you want to run it now?\". Push **Yes** at once: the question shows for about 1 second only. Missed it? Wait until the project is loaded. Then take the card out and put it back in: the MPC asks again.\n\nFirmware 1.3.0 (v1.3.0):\n\n4. Turn off the MPC. Put the card in the MPC. Turn on the MPC.\n5. SampQOL starts by itself. You do not push a button.\n\nUpdate from an earlier version: delete the file **autorun.sh** and the folder **autorun** from the card, then copy the new ones. Your settings stay: mpcqol.conf is on the top level of the card, not in the folder autorun.\n\nGo back to stock: turn on the MPC without the card. On firmware 1.4, you can also push **No** at the question. To use the card on stock, rename the file **autorun.sh** (for example to **autorun-off.sh**). Before you stop using SampQOL, save your project: stock does not open the last SampQOL project by itself.\n\nIf the MPC hangs at start-up: hold the power button until the MPC goes off, then remove the card. See Troubleshooting in Manual.html.\n\nDownload the zip only from this page or from beatops.io. Do not upload or share the zip (LICENSE.txt, section 3).\n\nSHA256: 4e5b5ee86871e354c2f91c7a5e5510d0656a0c2b04c9e48bd0c6960226a16bc0\n\n## License\n\nSampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.\nAkai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -18386,8 +18416,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-28T02:56:30Z",
-    "last_commit_at": "2026-12-28T02:56:29Z",
+    "pushed_at": "2026-12-28T11:52:32Z",
+    "last_commit_at": "2026-12-28T11:52:30Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,
