@@ -56,8 +56,8 @@ export const hearts = $state({
 	/** Live counts shown on hearts. @type {Record<string, number>} */
 	counts: { ...snapshot },
 	/**
-	 * Counts used for Most loved order. Fixed for the visit so cards never jump
-	 * when live counts load or a heart is added. @type {Record<string, number>}
+	 * Counts used for Most loved order: the build snapshot, then live counts once
+	 * they load. A heart added during the visit doesn't move cards. @type {Record<string, number>}
 	 */
 	rankCounts: { ...snapshot },
 	/** @type {Record<string, boolean>} */
@@ -83,7 +83,8 @@ export async function initHearts() {
 	if (!countsResult.ok) return;
 
 	hearts.counts = countsResult.counts;
-	if (!HEARTS_SNAPSHOT_READY) hearts.rankCounts = { ...countsResult.counts };
+	// Re-rank once with live counts; the build snapshot only covers the first paint.
+	hearts.rankCounts = { ...countsResult.counts };
 	hearts.available = true;
 
 	await ensureBootstrap(base);
