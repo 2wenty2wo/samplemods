@@ -512,16 +512,16 @@
     "archived": false
   },
   "Echoscape/Drop-Zone-MPC": {
-    "full_name": "Echoscape/Drop-Zone-MPC-VST",
+    "full_name": "Echoscape/DROP-ZONE-MPC-VST",
     "database_id": 1488337159,
-    "stars": 1,
+    "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-08T13:05:35Z",
-    "last_commit_at": "2026-12-08T13:05:30Z",
-    "contributors": 1,
+    "pushed_at": "2026-12-25T22:15:49Z",
+    "last_commit_at": "2026-12-25T22:15:45Z",
+    "contributors": 2,
     "open_issues": 0,
     "license": null,
-    "description": "Drop Zone MPC ",
+    "description": "Drop Zone MPC",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": null,
@@ -10123,7 +10123,7 @@
     "pushed_at": "2026-12-27T23:14:09Z",
     "last_commit_at": "2026-12-27T23:14:07Z",
     "contributors": 3,
-    "open_issues": 40,
+    "open_issues": 41,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -11672,6 +11672,36 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [],
+    "archived": false
+  },
+  "bartvw/CardReaderForMPC": {
+    "full_name": "bartvw/CardReaderForMPC",
+    "database_id": 1513121210,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2026-12-26T23:26:57Z",
+    "last_commit_at": "2026-12-26T23:26:45Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Android app that reads the MPC Sample's SD card over USB (read-only)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.6",
+      "published_at": "2026-12-26T23:26:57Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.6",
+        "name": "Card Reader for MPC 0.6",
+        "prerelease": false,
+        "published_at": "2026-12-26T23:26:57Z",
+        "html_url": "https://github.com/bartvw/CardReaderForMPC/releases/tag/v0.6",
+        "body": "First public release. Read your MPC Sample's SD card on an Android phone over the USB cable: play exports, share them, or pick them straight from another app's file picker. Read-only.\n\n**You need:** an MPC Sample with Developer Mode on, and a phone with Android 15 or later that supports USB network adapters. Tested with one MPC Sample (firmware 1.4) and one phone (Pixel 9a, Android 17).\n\n**Install:** download `CardReaderForMPC-0.6.apk` on your phone and open it.\n\n**Good to know**\n- Developer Mode has no password: any device you connect to the MPC over USB can read and change everything on it. Only connect devices you trust.\n- If the app can't find the MPC, save your project and restart the MPC with the cable plugged in.\n\n**Check the download (SHA-256)**\n```\nd05cd682cb8de6612318f31915aa30b4c8e88cab7b1597ac37b01abcc0fe5b2a  CardReaderForMPC-0.6.apk\n```\n\nNot affiliated with or endorsed by Akai Professional or inMusic.\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "bartvw/echo84": {
@@ -13817,7 +13847,7 @@
     "database_id": 1290369582,
     "stars": 9,
     "forks": 0,
-    "pushed_at": "2026-12-21T17:47:29Z",
+    "pushed_at": "2026-12-28T02:46:03Z",
     "last_commit_at": "2026-12-21T17:47:28Z",
     "contributors": 3,
     "open_issues": 4,
@@ -13913,8 +13943,8 @@
     "database_id": 1471286338,
     "stars": 15,
     "forks": 1,
-    "pushed_at": "2026-12-27T03:24:49Z",
-    "last_commit_at": "2026-12-27T03:24:29Z",
+    "pushed_at": "2026-12-28T03:58:38Z",
+    "last_commit_at": "2026-12-28T03:58:16Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-2.0",
@@ -13922,10 +13952,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.4.0",
-      "published_at": "2026-12-27T03:24:49Z"
+      "tag": "v1.4.1",
+      "published_at": "2026-12-28T03:58:35Z"
     },
     "releases": [
+      {
+        "tag": "v1.4.1",
+        "name": "MP Selector 1.4.1",
+        "prerelease": false,
+        "published_at": "2026-12-28T03:58:35Z",
+        "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.4.1",
+        "body": "Every tested firmware now has a cover, and using your own picture takes one step.\n\n- **Covers for all 24 tested firmwares.** 20 of them came without one, so MP Selector now brings its own. If the maker includes a cover, you see the maker's.\n- **Use your own picture.** Put it in `firmware` next to the ZIP or folder, with the same name. `Melodee.png` becomes the cover for `Melodee`. PNG, JPG and BMP all work.\n- **Your `cover.png` always wins** over a cover made by the Add Firmware page.\n\nAlready set up? From `SD Card Files`, copy `autorun.sh` and `autorun` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `cbbbcb7713dfa9778b4968f5f0934a2051730b6ad305b9694ff9be69f26263cd`\n",
+        "truncated": false
+      },
       {
         "tag": "v1.4.0",
         "name": "MP Selector 1.4.0",
@@ -13942,15 +13981,6 @@
         "published_at": "2026-12-05T23:47:22Z",
         "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.3.1",
         "body": "Akai 1.4.0.8 mods now open from Cover Flow.\n\n- **1.4.0.8 Akai-app mods.** Downloads that support Akai 1.4.0.8 — including **SampQOL OS 0.5.1**, **ArpeggiGator 0.1.2.1** and **MINIMOD 0.12.0** — now open from Cover Flow. Older 1.3-only mods still show `Requires Akai firmware 1.3.0.12` and do not run.\n- **Add Firmware updates.** Updated for **MPC Simple 1.0 Beta 15** (new `MPC-Simple/System/` layout, `htdemucs-4s.bin` stem model and `VST2 Plugins` staging) and **Melodee 0.12.0**, and updated firmware detection for **SampQOL OS**, **ArpeggiGator**, **MINIMOD**, **Beat-Train**, **MPC SXL**, and Melodee forks.\n- **Session fixes.** Cleans up leftover bind mounts when stopping the selector, resets `ac50.service` start limits when switching quickly, clears `/run/sample-base` after the Melodee adapter so copy-in `sample-base` apps open right after it, and runs copy-in MPC Simple Beta 15 from its own folder.\n\nWhen opening `ac50.service.d` mods such as ArpeggiGator or MINIMOD, if Akai asks to run the card script again, press the right button, **No**, to stay in the mod.\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `5dd8fa33d1dd9c707acb6b77c055a31e761844866d917a5aeeef96e8dde4a49f`",
-        "truncated": false
-      },
-      {
-        "tag": "v1.3.0",
-        "name": "MP Selector 1.3.0",
-        "prerelease": false,
-        "published_at": "2026-12-01T16:20:25Z",
-        "html_url": "https://github.com/fomoPhil/mpselector/releases/tag/v1.3.0",
-        "body": "MP Selector now reads the MP Selector Standard.\n\n**For firmware makers.** The [MP Selector Standard](https://github.com/fomoPhil/mpselector/blob/main/docs/STANDARD.md) is three rules and one small file, `mpselector.txt`, in the download you already ship. A firmware that follows it opens from MP Selector as it is, shows how to quit under its title, and comes back to Cover Flow when the user quits. It still works alone on a card.\n\n- The [Add Firmware page](https://philwoolley.com/mpselector/add/) and `node importer/cli.mjs your-release.zip` check a ZIP against the standard and list what to fix, rule by rule.\n- The standard has a prompt you can paste into an AI assistant.\n\n**For everyone else.** Nothing changes in how you add firmware. Downloads without the file open as they did in 1.2.2. If your favorite firmware does not open, or does not come back to Cover Flow, send its developer [this page](https://philwoolley.com/mpselector/standard/).\n\nAlready set up? Copy the new `autorun` folder and `autorun.sh` over the ones on your card. Leave your `firmware` folder as it is.\n\nTested on Akai MPC Sample firmware 1.4.0.8.\n\nSHA-256: `1cb44868b2cec885faf36f87bde7f439b93c5850323cb882243da206ddd354d5`\n",
         "truncated": false
       }
     ],
@@ -14371,7 +14401,7 @@
     "database_id": 1466209951,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
+    "pushed_at": "2026-12-28T01:38:12Z",
     "last_commit_at": "2026-12-24T16:15:27Z",
     "contributors": 1,
     "open_issues": 0,
@@ -14384,6 +14414,15 @@
       "published_at": "2026-12-24T05:56:11Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.11.12",
+        "name": "Anvil 0.11.12 for SP-16",
+        "prerelease": false,
+        "published_at": "2026-12-28T01:38:24Z",
+        "html_url": "https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/sp16-v0.11.12",
+        "body": "## SP-16\n\nTurn **TRANSPOSE** on the DriftOS HOME screen and the next hit moves by that many semitones. Anvil keeps the selected step and its written pitch. The sound already playing and the remaining ratchets on that step keep their original pitch.\n\nTapping the current tab brings its controls back to the encoders. A small movement during a tap leaves a stepped control at the value you chose.\n\nTrack transpose requires a DriftOS build with plug-in transpose support, added after v0.0.7.\n\n### Install in DriftOS\n\nUnzip **Anvil-0.11.12-SP-16.zip** on your computer. Drag **Anvil.clap** and the **Anvil** folder into **Plugins** on the USB stick. Keep the other plug-ins in that folder. The guide and licenses are in **Anvil/docs**.\n\n### Verification\n\nThe SP-16 build passed the plug-in's ARM tests under QEMU and the sp16plugins binary and ZIP checks. Listening and worst-case load at 44.1 kHz with 64-frame buffers still need a physical SP-16.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.11.11",
         "name": "hdslave Anvil 0.11.11 (MPC Sample)",
@@ -14400,15 +14439,6 @@
         "published_at": "2026-12-20T03:46:18Z",
         "html_url": "https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/sp16-v0.11.10",
         "body": "## SP-16\n\n- Tap a step to select it, then drag its pitch or velocity bar or value. Drag up or right to increase the value, down or left to decrease it. You can also edit the selected step on VCF, VCA and SEQ.\n- On STEPS, the **STEP** guide points to knobs 1 and 2. **PATCH** spans knobs 3–6, with downward lines only at knobs 3 and 6.\n- For quiet patches, turn **MIX knob 5** or drag **Output Boost** to add up to 12 dB before soft limiting. The setting saves with the patch. Factory presets and older projects start at 0 dB. DriftOS applies track gain afterward, so check the mixer meters when raising both.\n\n| Download | SHA-256 |\n| --- | --- |\n| [Anvil-0.11.10-SP-16.zip](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/sp16-v0.11.10/Anvil-0.11.10-SP-16.zip) | `9a48474b23ee4f7c44619126989d86ea7a424e0d9620c78b83b040bf670533ed` |\n\nExtract the ZIP at the root of your DriftOS USB stick. It includes `Plugins/Anvil.clap` and the guide and licenses under `PluginDocs/hdslave Anvil-docs/`.\n\nBuilt from [23bc91a](https://github.com/hdslave/hdslave-Anvil-Synth/commit/23bc91a68ebdfa2a5c3ba88023187a2800130d32). The ARM build passed software tests under Cortex-A9 emulation. At 0 dB, all ten SP-16 audio comparisons matched 0.11.9 bit for bit. Physical SP-16 testing is pending.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.11.9",
-        "name": "hdslave Anvil 0.11.9 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-12-19T12:46:53Z",
-        "html_url": "https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/v0.11.9",
-        "body": "Zinc Hats Alt adds a darker FM closed hat.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `1de96bd0b21bbd15902e2ded027d84afedb4a2fe`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-Anvil-MPC-Sample-v0.11.9.zip` is `3a860f7c62d24102d8eb6677a6076060851648d0cdbbc61c0cf3daebbb7dbc48`.\n",
         "truncated": false
       }
     ],
@@ -14467,7 +14497,7 @@
     "database_id": 1499926073,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
+    "pushed_at": "2026-12-28T01:38:37Z",
     "last_commit_at": "2026-12-24T16:15:28Z",
     "contributors": 1,
     "open_issues": 0,
@@ -14480,6 +14510,15 @@
       "published_at": "2026-12-24T05:56:31Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.4.13",
+        "name": "Echelon 0.4.13 for SP-16",
+        "prerelease": false,
+        "published_at": "2026-12-28T01:38:51Z",
+        "html_url": "https://github.com/hdslave/hdslave-Echelon-Synth/releases/tag/sp16-v0.4.13",
+        "body": "## SP-16\n\nDrag vertically on **PERFORM** to change Character. The short delay in Grain and Noise now follows your finger smoothly. Moving Character during a rest also carries over to the next note without an abrupt jump.\n\nOn Organ, a fast vertical sweep at the left edge can still produce a little noise.\n\nThe XY field shows Spread and Character while you drag. A tap stays on the control where your finger landed, and the panel redraws less of the screen.\n\nEchelon follows HOME transpose in DriftOS builds with plug-in transpose support, added after v0.0.7. For immediate silence on a held drone, use **STOP SOUND** in the track's mute settings.\n\n### Install in DriftOS\n\nUnzip **Echelon-0.4.13-SP-16.zip** on your computer. Drag **Echelon.clap** and the **Echelon** folder into **Plugins** on the USB stick. Keep the other plug-ins in that folder. The guide and licenses are in **Echelon/docs**.\n\n### Verification\n\nThe SP-16 build passed the plug-in's ARM tests under QEMU and the sp16plugins binary and ZIP checks. Listening and worst-case load at 44.1 kHz with 64-frame buffers still need a physical SP-16.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.4.13",
         "name": "hdslave Echelon 0.4.13 (MPC Sample)",
@@ -14515,8 +14554,8 @@
     "database_id": 1466360060,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-27T21:29:42Z",
-    "last_commit_at": "2026-12-27T05:10:40Z",
+    "pushed_at": "2026-12-28T05:34:42Z",
+    "last_commit_at": "2026-12-28T05:15:28Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -14528,6 +14567,15 @@
       "published_at": "2026-12-24T05:56:41Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.8.0-sp16.3",
+        "name": "Foundry 0.8.0-sp16.3 for SP-16",
+        "prerelease": false,
+        "published_at": "2026-12-28T01:38:57Z",
+        "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/sp16-v0.8.0-sp16.3",
+        "body": "## SP-16\n\nEach of the 16 drums can play its own WAV file. Choose a pad, open **VOICE → WAVE → LOAD** and select a file. Set **Mix** to 100% for the sample alone or 50% to hear both the sample and the synth drum at full level.\n\nPut WAV files in **Samples** on the stick and keep them there with the project. Each drum can play up to 10 seconds. A kit holds up to 8 MB. New DriftOS builds open the regular sample browser. On v0.0.7, Foundry provides its own file list.\n\nIf you can see the waveform but hear only the drum, check **Mix**. At 0% the file is silent.\n\nFor a drum rack, choose **Pads** as the key map and turn off **Keys Voice**. Pads 1 through 16 use MIDI notes 36 through 51.\n\n### Install in DriftOS\n\nUnzip **Foundry-0.8.0-sp16.3-SP-16.zip** on your computer. Drag **Foundry.clap** and the **Foundry** folder into **Plugins** on the USB stick. Keep the other plug-ins in that folder. The guide and licenses are in **Foundry/docs**.\n\n### Verification\n\nThe SP-16 build passed the plug-in's ARM tests under QEMU and the sp16plugins binary and ZIP checks. Listening and worst-case load at 44.1 kHz with 64-frame buffers still need a physical SP-16.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.7.3",
         "name": "hdslave Foundry 0.7.3 (MPC Sample)",
@@ -15025,8 +15073,8 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
-    "last_commit_at": "2026-12-24T16:15:29Z",
+    "pushed_at": "2026-12-28T05:49:55Z",
+    "last_commit_at": "2026-12-28T05:48:20Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15038,6 +15086,15 @@
       "published_at": "2026-12-24T05:57:56Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.9.33",
+        "name": "Slink 0.9.33 for SP-16",
+        "prerelease": false,
+        "published_at": "2026-12-28T01:49:16Z",
+        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.33",
+        "body": "## SP-16\n\nChoose **Notes** in the footer to play pitches from pads, MIDI, the arpeggiator or generated patterns. New instances start in **Sequence**, where the keyboard picks steps or shifts Slink's own pattern. Release a transposing key to return to the original pitch.\n\nRepeated notes strike again, pitch bend reaches the voice and **CLOCK → Accent From** sets the velocity that selects Accent Decay. Track transpose and automatic switching to Notes for GENERATE require a DriftOS build newer than v0.0.7.\n\n### Install in DriftOS\n\nUnzip **Slink-0.9.33-SP-16.zip** on your computer. Drag **Slink.clap** and the **Slink** folder into **Plugins** on the USB stick. Keep the other plug-ins in that folder. Remove the previous **TB-MPC-3-P-0.clap** from that folder if present. **Slink.clap** keeps the same plug-in ID. The guide and licenses are in **Slink/docs**.\n\n### Verification\n\nThe SP-16 build passed the plug-in's ARM tests under QEMU and the sp16plugins binary and ZIP checks. Listening and worst-case load at 44.1 kHz with 64-frame buffers still need a physical SP-16.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.9.33",
         "name": "hdslave Slink 0.9.33 (MPC Sample)",
@@ -15055,15 +15112,6 @@
         "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/v0.9.31",
         "body": "## MPC Sample\n\nSlink 0.9.31 reduces faint alias tones that could appear between harmonics on low notes with low Cutoff and high Drive. The Drive curve and gain are unchanged. Existing projects and presets keep their saved settings.\n\nThe MPC Sample build passed the audio fingerprint, sanitizer and hdslaveOS CLAP host checks. Physical hardware testing is pending.\n\nExtract the ZIP at the root of your MPC Sample SD card. Keep the installed filename so existing projects can find the plug-in.\n\n| Download | SHA-256 |\n| --- | --- |\n| [hdslave-Slink-MPC-Sample-v0.9.31.zip](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/v0.9.31/hdslave-Slink-MPC-Sample-v0.9.31.zip) | `340a3e17a29ca2ae9af0c77333233d498f20e91b4ee9ce0e5a830df77db4b78d` |\n\nBuilt from [`6771af3`](https://github.com/hdslave/hdslave-Slink-Synth/commit/6771af3cff6b969d02758fc098f35822f414dae9).\n",
         "truncated": false
-      },
-      {
-        "tag": "sp16-v0.9.31",
-        "name": "hdslave Slink 0.9.31 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-20T05:07:01Z",
-        "html_url": "https://github.com/hdslave/hdslave-Slink-Synth/releases/tag/sp16-v0.9.31",
-        "body": "## SP-16\n\nSlink 0.9.31 reduces faint alias tones that could appear between harmonics on low notes with low Cutoff and high Drive. The Drive curve and gain are unchanged. Existing projects and presets keep their saved settings.\n\nThe SP-16 build skips extra correction work between oscillator transitions. On the 70% Drive square-wave test it used 8.7% fewer guest instructions on average than 0.9.30 in Cortex-A9 QEMU. The optimization matched every audio fingerprint from the initial alias correction.\n\nThe SP-16 host, audio fingerprint and compatibility checks passed in QEMU. Physical hardware testing is pending.\n\nExtract the ZIP at the root of your DriftOS stick. Keep the installed filename so existing projects can find the plug-in.\n\n| Download | SHA-256 |\n| --- | --- |\n| [Slink-0.9.31-SP-16.zip](https://github.com/hdslave/hdslave-Slink-Synth/releases/download/sp16-v0.9.31/Slink-0.9.31-SP-16.zip) | `8a61315012887668a03645edcc749ae150e3e8572d33043bc746ce3fee0fdc7d` |\n\nBuilt from [`6771af3`](https://github.com/hdslave/hdslave-Slink-Synth/commit/6771af3cff6b969d02758fc098f35822f414dae9).\n",
-        "truncated": false
       }
     ],
     "archived": false
@@ -15073,8 +15121,8 @@
     "database_id": 1466411311,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-27T15:13:55Z",
-    "last_commit_at": "2026-12-27T15:13:40Z",
+    "pushed_at": "2026-12-28T05:59:32Z",
+    "last_commit_at": "2026-12-28T05:59:21Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15121,8 +15169,8 @@
     "database_id": 1466012529,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-24T06:04:53Z",
-    "last_commit_at": "2026-12-24T05:50:52Z",
+    "pushed_at": "2026-12-28T05:46:25Z",
+    "last_commit_at": "2026-12-28T03:56:39Z",
     "contributors": 8,
     "open_issues": 0,
     "license": "AGPL-3.0",
@@ -15185,7 +15233,7 @@
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
     "stars": 314,
-    "forks": 86,
+    "forks": 87,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
     "contributors": 2,
@@ -16136,12 +16184,12 @@
   "juanjiant-bit/JIANT": {
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
-    "stars": 326,
+    "stars": 327,
     "forks": 39,
-    "pushed_at": "2026-12-28T00:58:56Z",
-    "last_commit_at": "2026-12-28T00:58:55Z",
+    "pushed_at": "2026-12-28T02:31:06Z",
+    "last_commit_at": "2026-12-28T02:19:20Z",
     "contributors": 4,
-    "open_issues": 30,
+    "open_issues": 31,
     "license": "GPL-3.0",
     "description": "Custom firmware for M-VAVE FM-1",
     "default_branch": "main",
@@ -16173,6 +16221,42 @@
         "published_at": "2026-12-28T00:55:06Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-smptest10",
         "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-fe5f5d8ecb19",
+        "name": "JIANT FM engine picker fe5f5d8ecb19",
+        "prerelease": true,
+        "published_at": "2026-12-28T01:00:33Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-fe5f5d8ecb19",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-bfdf0aec8a0d",
+        "name": "JIANT FM engine picker bfdf0aec8a0d",
+        "prerelease": true,
+        "published_at": "2026-12-28T01:38:38Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-bfdf0aec8a0d",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,INPUT,WEST). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-5802cefd630a",
+        "name": "JIANT FM engine picker 5802cefd630a",
+        "prerelease": true,
+        "published_at": "2026-12-28T01:51:35Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-5802cefd630a",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,WHEEL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-3a696f59c08d",
+        "name": "JIANT FM engine picker 3a696f59c08d",
+        "prerelease": true,
+        "published_at": "2026-12-28T01:33:09Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-3a696f59c08d",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -16209,33 +16293,6 @@
         "published_at": "2026-12-27T01:57:03Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.69-mpc1",
         "body": "**JIANT FM V10.9.69 for the Akai MPC Sample: preview.** The FM-1's latest firmware, JIANT FM V10.9.69, as the MPC Sample's whole instrument, with the sample engines only a bigger CPU can run. Free and\nGPL-3.0. **Not yet tried on an MPC Sample: testers welcome.**\n\n| File | What it is |\n| --- | --- |\n| `JIANT-FM-MPC-Sample-V10.9.69-mpc1.zip` | JIANT FM for the **Akai MPC Sample**, started from the microSD card (README inside). |\n\n**New since the previous MPC preview (V10.9.07-mpc1):** the firmware up to **V10.9.69**.\n\n- **MUTANT**, a new engine in ADD's place: a growling voice of formants, a downsampler and drives, with its own CHAIN\n  (three OTTs, an EQ, a clipper) and a second wave (MORE: B MODE AMT).\n- **DRUM-X** punchier (REF kicks with a sub, the 808's clap, harder snares) and **WHEEL**'s additive spectra.\n- **The visual pages**: the four parameters on top, the one turning grows in its place, the drum and the engines'\n  pictures bigger.\n- **ARRANGE**: REC records the parts played as stretches, PRESETS moves through the song; **change project while\n  playing** without cutting the tails.\n- **MENU > SYSTEM > GENERATIVE ON/OFF** (only manual programming when OFF); **GLO > MIDI OUT** a channel per track;\n  **PANIC** cuts the reverb's, delay's and chorus's tails too.\n- A project loaded now keeps its reverb's PRE (it went to 0 when its reverb type differed from the one playing).\n\n**Still here from V10.9.07-mpc1:** the firmware up to **V10.9.07**.\n\n- **A euclidean and harmonic ARP**: the ARP page is **MODE, HITS, STEPS, OCT** (1–4, UP, DN or CTR), the MOD page\n  **RATE, GATE, DEST, AMT**; OCT+ held gives **ROT, SRC, E2, SWING**. New modes **HARM, INV, STACK2, SPIRAL, SKIP,\n  MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; each hit can move TIMB, DEC, PAN, CUT, VEL, GATE, RATCH or OCT. A\n  double tap on ARP is **LATCH**. Old songs sound the same.\n- **A chord identifier**: three keys or more held, the chord is named in the header (root, quality and extensions,\n  slash chords too).\n- **USER KITS**: a DRUM track saved on SAVE > USER keeps its whole DRUM-X kit (the 8 sounds, MODE, LAYER, SEND, TONE,\n  GLUE, GAIN, MATH ...), listed after the factory kits and at the end of PRESETS.\n- **ANIMAL > DOG**, a fifth mode: barks from small yaps to big woofs, GROWL, RASP, and with HOWL a held note glides\n  into a howl (or a whine); factory presets **DOG** and **HOWL**. PRESETS now says the preset's name when it loads one.\n- **GEN rewritten**: a new groove, an ostinato or pedal bass, minor and modal harmonies.\n- **A new look**: round shapes everywhere, option knobs in a flat colour per state (OFF dark, ON violet, each option\n  its own), the knobs' cards back at the top with larger numbers and names, coloured dots that drift like microscopic\n  beings behind the pages, the engines' creatures (snails, FM bugs, ANALOG's being) more alive and floating, no floor\n  line under them.\n- **SCL > SCENE is gone** (to come back redesigned): SCL is KEY → CHORD → HARMONY; a project saved with SCENE loads and\n  plays without it.\n\n**Still in this preview, from V10.8.92-mpc2 / mpc3:** the pads play at the velocity they are hit with (a curve made\nfor the MPC's pads), **SHIFT + pads 13..16** pick their sensitivity (**OFF**, **SOFT**, **NORMAL**, **HARD**: the\nFM-1's MENU > CONTROL > VELOCITY, kept on the card); the fader (KNOB 4) and K1..K3 are absolute (bottom the minimum,\ntop the maximum, waiting for the fader to pass the value after a page change).\n\n**Only on the MPC Sample's bigger CPU** (not on the FM-1):\n\n- **Every track its own 8 voices** (48 in all), no CPU cutbacks; the load measured on the MPC's CPU, CPU on the screen.\n- **SAMPLE**: one shot with experimental modes (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), triggers (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), a feedback comb, DESTROY and resampling.\n- **GRAIN**: granular, with travel modes (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback with\n  shimmer, LIVE on the input or the master, and resampling.\n- **DRUM-X's sample layer**: SMORPH from synth to sample on every sound, five blends, slots, slices or a keyed kit.\n- **16 sample slots** (60 s each), recording, and the **SAMPLE BROWSER** on the SAMPLE button; WAVs from\n  `JIANT/Samples` on the card.\n\nA project made on the MPC opens on an FM-1: SAMPLE and GRAIN tracks play as ANALOG there, DRUM-X as its synth kit.\nProjects of the earlier MPC previews open here with their SAMPLE and GRAIN tracks as they were.\n\n**Install (microSD card):**\n\n1. MPC Sample on firmware 1.3.0.12 (on another firmware JIANT does not start and the stock app keeps running).\n2. Back up the card. Move away any `autorun` folder at its top.\n3. Unzip and copy the `autorun` folder to the top of the card; do not change anything inside it (it replaces the\n   previous preview's; `JIANT/flash.img` and `JIANT/Samples` stay).\n4. Put WAVs in `JIANT/Samples` if you like. Switch the MPC on: the stock app starts, then JIANT takes over the screen.\n5. Push the wheel to go back to the stock app; delete `autorun` to uninstall (`JIANT/flash.img` keeps your music).\n\n**Try it in the browser first:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblems and test reports: [Issues](https://github.com/juanjiant-bit/JIANT/issues). Sources: [`ports/`](https://github.com/juanjiant-bit/JIANT/tree/main/ports).\n\n---\n\n**JIANT FM V10.9.69 para la Akai MPC Sample: preview.** El último firmware de la FM-1, JIANT FM V10.9.69, como el instrumento entero de la MPC Sample, con los motores de samples que solo un CPU más\ngrande puede correr. Gratis, GPL-3.0. **Todavía no se probó en una MPC Sample: buscamos testers.**\n\n**Nuevo desde la preview anterior para la MPC (V10.9.07-mpc1):** el firmware hasta **V10.9.69**.\n\n- **MUTANT**, un motor nuevo en el lugar de ADD: una voz que gruñe, con formantes, un downsampler y saturaciones, su\n  propia CHAIN (tres OTT, un EQ, un clipper) y una segunda onda (MORE: B MODE AMT).\n- **DRUM-X** con más golpe (bombos REF con sub, el clap de la 808, redoblantes más duros) y los espectros aditivos de\n  **WHEEL**.\n- **Las páginas visuales**: los cuatro parámetros arriba, el que gira crece en su lugar, la batería y los dibujos de\n  los motores más grandes.\n- **ARRANGE**: REC graba las partes tocadas como tramos, PRESETS recorre la canción; **cambiar de proyecto mientras\n  suena** sin cortar las colas.\n- **MENU > SYSTEM > GENERATIVE ON/OFF** (solo programación manual en OFF); **GLO > MIDI OUT** un canal por pista;\n  **PANIC** corta también las colas de la reverb, el delay y el chorus.\n- Un proyecto cargado ahora mantiene el PRE de su reverb (se iba a 0 si su tipo de reverb era otro que el que sonaba).\n\n**Sigue de V10.9.07-mpc1:** el firmware hasta **V10.9.07**.\n\n- **Un ARP euclídeo y armónico**: la página ARP es **MODE, HITS, STEPS, OCT** (1–4, UP, DN o CTR), la página MOD\n  **RATE, GATE, DEST, AMT**; con OCT+ apretado, **ROT, SRC, E2, SWING**. Modos nuevos **HARM, INV, STACK2, SPIRAL,\n  SKIP, MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; cada golpe puede mover TIMB, DEC, PAN, CUT, VEL, GATE, RATCH u\n  OCT. Doble toque en ARP es **LATCH**. Los temas viejos suenan igual.\n- **Un identificador de acordes**: con tres teclas o más apretadas, el acorde aparece en la cabecera (fundamental,\n  tipo y extensiones, también acordes con bajo).\n- **USER KITS**: una pista DRUM guardada en SAVE > USER guarda su kit DRUM-X entero (los 8 sonidos, MODE, LAYER, SEND,\n  TONE, GLUE, GAIN, MATH ...), en la lista después de los kits de fábrica y al final de PRESETS.\n- **ANIMAL > DOG**, un quinto modo: ladridos de chiquitos a enormes, GROWL, RASP, y con HOWL una nota sostenida sube\n  hasta un aullido (o un gemido); presets de fábrica **DOG** y **HOWL**. PRESETS ahora dice el nombre del preset al\n  cargarlo.\n- **GEN reescrito**: un groove nuevo, bajo ostinato o pedal, armonías menores y modales.\n- **Un look nuevo**: formas redondas en todo, knobs de opción con un color plano por estado (OFF oscuro, ON violeta,\n  cada opción el suyo), las tarjetas de los knobs otra vez arriba con números y nombres más grandes, puntitos de\n  colores que se mueven como seres microscópicos detrás de las páginas, los bichos de los motores (caracoles, bichitos\n  de FM, el ser de ANALOG) más vivos y flotando, sin línea de piso.\n- **SCL > SCENE ya no está** (vuelve rediseñado): SCL es KEY → CHORD → HARMONY; un proyecto guardado con SCENE carga y\n  suena sin él.\n\n**Sigue en esta preview, de V10.8.92-mpc2 / mpc3:** los pads suenan con la velocity del golpe (una curva hecha para\nlos pads de la MPC), **SHIFT + pads 13..16** eligen su sensibilidad (**OFF**, **SOFT**, **NORMAL**, **HARD**: MENU >\nCONTROL > VELOCITY de la FM-1, guardada en la tarjeta); el fader (KNOB 4) y K1..K3 son absolutos (abajo el mínimo,\narriba el máximo, esperando que el fader pase por el valor después de cambiar de página).\n\n**Solo en el CPU más grande de la MPC Sample** (no en la FM-1):\n\n- **Cada pista con sus 8 voces** (48 en total), sin recortes por CPU; la carga medida en el CPU de la MPC, CPU en pantalla.\n- **SAMPLE**: one shot con modos experimentales (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), disparos (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), un comb con feedback, DESTROY y resampleo.\n- **GRAIN**: granular, con recorridos (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback con\n  shimmer, LIVE sobre la entrada o el master, y resampleo.\n- **La capa de samples de DRUM-X**: SMORPH de la síntesis al sample en cada sonido, cinco mezclas, slots, slices o un\n  kit por teclas.\n- **16 slots de samples** (60 s cada uno), grabación y el **SAMPLE BROWSER** en el botón SAMPLE; WAVs desde\n  `JIANT/Samples` en la tarjeta.\n\nUn proyecto hecho en la MPC abre en una FM-1: las pistas SAMPLE y GRAIN suenan ahí como ANALOG, DRUM-X como su kit\nsintetizado. Los proyectos de las previews anteriores para la MPC abren acá con sus pistas SAMPLE y GRAIN como estaban.\n\n**Instalación (tarjeta microSD):**\n\n1. MPC Sample con el firmware 1.3.0.12 (con otro firmware JIANT no arranca y sigue la app de fábrica).\n2. Hacé un backup de la tarjeta. Si arriba de todo hay una carpeta `autorun`, movela a otro lado.\n3. Descomprimí y copiá la carpeta `autorun` arriba de todo en la tarjeta; no cambies nada adentro (reemplaza la de la\n   preview anterior; `JIANT/flash.img` y `JIANT/Samples` quedan).\n4. Si querés, poné WAVs en `JIANT/Samples`. Prendé la MPC: arranca la app de fábrica y después JIANT toma la pantalla.\n5. Apretá la rueda para volver a la app de fábrica; borrá `autorun` para desinstalar (`JIANT/flash.img` guarda tu música).\n\n**Probalo antes en el navegador:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblemas e informes de prueba: [Issues](https://github.com/juanjiant-bit/JIANT/issues).\n",
-        "truncated": false
-      },
-      {
-        "tag": "eng-test0smk0001",
-        "name": "JIANT FM engine picker test0smk0001 (smk37-pro)",
-        "prerelease": true,
-        "published_at": "2026-12-27T17:21:51Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-test0smk0001",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (WHEEL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-smptest7",
-        "name": "JIANT FM engine picker smptest7",
-        "prerelease": true,
-        "published_at": "2026-12-27T23:17:09Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-smptest7",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,INPUT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-sizes10973",
-        "name": "JIANT FM engine picker sizes10973",
-        "prerelease": true,
-        "published_at": "2026-12-27T23:43:48Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes10973",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -17019,7 +17076,7 @@
   "mattaereal/awesome-mpc-sample": {
     "full_name": "mattaereal/awesome-mpc-sample",
     "database_id": 1472559972,
-    "stars": 6,
+    "stars": 7,
     "forks": 1,
     "pushed_at": "2026-12-10T13:20:20Z",
     "last_commit_at": "2026-12-10T13:16:03Z",
@@ -17377,10 +17434,10 @@
     "database_id": 1383422545,
     "stars": 248,
     "forks": 179,
-    "pushed_at": "2026-12-27T22:06:27Z",
-    "last_commit_at": "2026-12-27T22:06:26Z",
-    "contributors": 158,
-    "open_issues": 130,
+    "pushed_at": "2026-12-28T02:53:05Z",
+    "last_commit_at": "2026-12-28T02:53:05Z",
+    "contributors": 159,
+    "open_issues": 129,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -17425,10 +17482,10 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 3,
-    "pushed_at": "2026-12-27T22:42:44Z",
-    "last_commit_at": "2026-12-27T22:42:39Z",
-    "contributors": 2,
-    "open_issues": 1,
+    "pushed_at": "2026-12-28T03:19:50Z",
+    "last_commit_at": "2026-12-28T03:19:46Z",
+    "contributors": 3,
+    "open_issues": 0,
     "license": null,
     "description": "OpenMPC site and plugin catalog (GitHub Pages)",
     "default_branch": "main",
@@ -18123,7 +18180,7 @@
     "database_id": 1437861950,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-28T00:21:25Z",
+    "pushed_at": "2026-12-28T06:04:58Z",
     "last_commit_at": "2026-12-27T23:38:36Z",
     "contributors": 1,
     "open_issues": 0,
@@ -18281,8 +18338,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-27T22:57:50Z",
-    "last_commit_at": "2026-12-27T22:57:49Z",
+    "pushed_at": "2026-12-28T02:56:30Z",
+    "last_commit_at": "2026-12-28T02:56:29Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,

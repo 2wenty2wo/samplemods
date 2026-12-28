@@ -1,6 +1,8 @@
 # hdslave Foundry
 
-**Current release 0.7.2** with SP-16 build 0.7.2-sp16.4. SP-16 build 0.8.0-sp16.3 is next: a drum can play a WAV file of your own, and the drums cost less to play. The released SP-16 build lets repeated hits on a drum ring together with Choke off. Studio 808 Alt, Studio 909 Alt and Studio 606 Alt join the original kits. Kick Punch, Snap Time and Asymmetry are neutral on older projects.
+**MPC 0.8.1** lets you preview a WAV before assigning it to a drum. Select the drum on PANEL, press **Minus** once from the first bank and push the wheel. Press **Plus** on a file to preview it, then **push** to load. The [MPC guide](docs/control-guides/mpc/README.md#layer-a-wav-on-a-drum) covers blending, replacing and clearing files. The kit-wide Overlap switch and original control order from 0.8.0 are unchanged. Hardware testing is pending.
+
+**Current release 0.7.2** with SP-16 build 0.7.2-sp16.4. The next SP-16 build, 0.8.0-sp16.4, lets each drum play a WAV file of your own and cuts the work of automating a kit. The released SP-16 build lets repeated hits on a drum ring together with Choke off. Studio 808 Alt, Studio 909 Alt and Studio 606 Alt join the original kits. Kick Punch, Snap Time and Asymmetry are neutral on older projects.
 
 > **Work in progress.**
 
@@ -126,9 +128,10 @@ A kick pushes the chrome face forward, a snare offsets its blue outline, and the
 The four lanes below show the last two seconds of strikes by velocity, including linked voices, flams and sub-steps.
 One lane follows the selected pad and the others follow recent voices.
 
-Turn the wheel to select a pad. Push it to audition that voice, including when the transport is stopped.
-K1–K3 start on its Level, Tune and Decay. Minus and Plus cycle through the rest of its controls and then the
-kit controls. From the first bank, Minus wraps to the last kit bank. The next pad opens on its first bank.
+Turn the wheel to select a pad. Push to audition that drum, even when stopped. K1–K3 start on Level,
+Tune and Decay. Minus and Plus cycle through the voice and kit controls and two Wave banks. On either
+Wave bank, push to browse the drum’s WAV files. Turn to another drum to keep the same Wave controls.
+From any other bank, changing pads returns to Level, Tune and Decay.
 Hold Shift for the control guide. Host automation and pad hits leave the edit focus on the pad you selected.
 
 ## The models
@@ -479,6 +482,8 @@ and all 48 individual voice/model renders keep their previous hashes in this pas
 
 ## Cost on MPC Sample
 
+For MPC 0.8.1, Callgrind counted 581,640 in `worst`, 102,217 in `typical` and 1,682 in `stopped` per 128-frame block. These workloads run without an active file preview. The mixer handles a complete 16-sample control period in one fixed-length loop per bus. Events still split a period at the exact sample. These instruction counts cover one second at 48 kHz (`tools/bench.sh 1`). A longer run can include a different mix of notes and rests. Timing on hardware remains unmeasured.
+
 Instructions a 128-frame block takes, from `tools/bench.sh` (callgrind, its default 4-second runs; the
 beat's per-block average depends on the run's length, so the duration is part of the figure):
 
@@ -497,7 +502,7 @@ instructions the A55 retires a cycle on this code; Melodee's plug-in load figure
 
 ## Build for SP-16
 
-Build `0.8.0-sp16.3` targets [sp16plugins 0.2](https://github.com/hdslave/sp16plugins) with both versions of the screen extension.
+Build `0.8.0-sp16.4` targets [sp16plugins 0.2](https://github.com/hdslave/sp16plugins) with both versions of the screen extension.
 Use the GCC 11 SP-16 toolchain image with QEMU and the glibc 2.13 sysroot. The build tools use libpng for the artwork and
 FreeType (via `pkg-config`) for the bundled Barlow fonts. Both run during the build. The plug-in draws from packed glyphs,
 panel strips and dial samples in the binary. In an arm64 Linux container,
@@ -507,7 +512,7 @@ and package the unit binary with the guide and licences. Adjust the SDK checkout
 ```sh
 sdk="$HOME/src/sp16plugins"
 DOCKER_CONTEXT=colima FOUNDRY_IMAGE=sp16-toolchain:gcc11-egl ./build.sh -j2 sp16-test sp16-neon-parity sp16-preview
-tools/package-sp16.sh "$sdk" build/Foundry-sp16.clap build/Foundry-0.8.0-sp16.3-SP-16.zip
+tools/package-sp16.sh "$sdk" build/Foundry-sp16.clap build/Foundry-0.8.0-sp16.4-SP-16.zip
 ```
 
 The contents of the ZIP, `Foundry.clap` and the `Foundry` folder with the guide and licences, are dragged into the stick's
@@ -745,6 +750,7 @@ The ARMv7 binaries used for the comparisons have these SHA-256 digests.
 | `0.8.0-sp16.1` | `b7e57482a5ab966f05f0b98283bf99a41c6cb95985539c67b22e7e9bdc6df8b3` |
 | `0.8.0-sp16.2` | `a5698abdeaca54fc989423a248a599f93fa8df57dd1aae6b40dea2ac66bb84e9` |
 | `0.8.0-sp16.3` | `744d35846252c7ae07bb14f0e888ff0568a7b716d2597bdc920defed14566f6c` |
+| `0.8.0-sp16.4` | `e7f52adf4186a4bc91000561d229812459437d3a13829db26a05035de326f5ca` |
 
 #### Independent drum tails in 0.7.2-sp16.4
 
@@ -829,17 +835,46 @@ These are Cortex-A9 QEMU guest instructions per 64-frame process call at 44.1 kH
 | 808 kit, every drum at its longest | 332,879.0 / 500,291 | 195,607.7 / 286,600 | 195,612.3 / 286,521 |
 | 909 kit, every drum at its longest | 348,062.9 / 463,263 | 205,302.8 / 281,599 | 205,179.9 / 281,462 |
 | 606 kit, every drum at its longest | 313,814.1 / 479,717 | 189,160.6 / 281,560 | 188,968.6 / 281,272 |
-| 909 kit with drive, a filter and an LFO on every drum | 452,654.1 / 617,827 | 249,332.8 / 357,390 | 229,137.7 / 330,455 |
+| 909 kit with drive and pitch modulation (original test) | 452,654.1 / 617,827 | 249,332.8 / 357,390 | 229,137.7 / 330,455 |
 | Reverb and delay ringing | 69,997.0 / 89,475 | 39,484.0 / 52,348 | 38,842.0 / 52,091 |
 | A WAV file under all sixteen drums | 359,583.7 / 509,576 | 225,771.8 / 326,118 | 221,075.1 / 321,075 |
 | Repeated strikes in 7-sample pieces | 401,068.4 / 478,302 | 223,520.9 / 273,900 | 222,764.7 / 273,484 |
 | Strikes with reverb and delay, one callback cut into single samples | 123,655.0 / 297,088 | 70,017.2 / 297,449 | 68,213.4 / 124,939 |
 
+The original 909 test set Drive and the pitch LFO on all 16 drums. It requested `Filter`, a circuit control
+on three drums only. To enable the voice filter on every drum, use `Flt Type` on each one.
+
 In `0.8.0-sp16.3`, the WAVE page clears notices immediately on touch/selector, stops disabled keys from flashing, and avoids re-reading a corrupt neighbour while stepping past a missing file. Voice edits on strike ticks and return-fader automation ramps coalesce up to the next tick or strike, control invalidation narrows to control-affecting parameters with filter-only and tune-LFO fast paths, `tom909`/`tomRing` split (skipping dead second-oscillator sines with exact signed zeros), `Reverb::block` splits FDN writeback without stack staging, and `WaveVoice::play` is outlined with constant-gain and steady-tick fast paths. All 97 standard renders, 106 DriftOS renders, 64 random patches and 170 non-NEON parity renders match unchanged, and the MPC Sample build is byte-identical.
 
 Physical SP-16 timing and listening remain pending.
 
-`make sp16-test` checks all 97 normal ARM renders and runs six targeted checks with
+#### Kit automation in 0.8.0-sp16.4
+
+Moving Kit Tune or Kit Decay between strikes keeps the drums rendering together up to the next strike or control tick.
+A pitch LFO can keep running alongside a filter envelope without recalculating a settled mix. The master stage writes
+complete groups of four samples straight to the output. The first WAV load can be retried if the host is still catching
+up on edits.
+
+These are Cortex-A9 QEMU guest instructions per 64-frame call at 44.1 kHz in DriftOS audio mode. In the two kit
+automation tests, a single block has edits on every sample after the first, with extra hits at offsets 7 and 51.
+The filtered 909 test sets **Flt Type** to **LP**, Drive to 60% and the LFO to Tune at 50% depth on every drum.
+
+| Scene | 0.8.0-sp16.3 mean / peak | 0.8.0-sp16.4 mean / peak |
+| --- | ---: | ---: |
+| Silent | 1,719.0 / 1,719 | 1,534.0 / 1,534 |
+| Four-drum beat | 80,677.7 / 98,348 | 80,161.0 / 97,887 |
+| Repeated 16-pad strikes | 222,753.0 / 271,784 | 221,753.5 / 270,851 |
+| Repeated strikes with a 12-sample double | 224,660.0 / 308,097 | 223,664.0 / 307,181 |
+| Kit Tune every sample in the strike block | 232,532.2 / 1,560,061 | 223,146.1 / 341,144 |
+| Kit Decay every sample in the strike block | 233,213.4 / 1,626,812 | 224,054.9 / 440,677 |
+| 909 with drive, low-pass filter and pitch LFO on all drums | 306,013.9 / 425,042 | 276,953.5 / 387,460 |
+| A WAV file under all sixteen drums | 221,075.1 / 321,075 | 220,114.7 / 320,302 |
+| Reverb and delay levels moving together | 68,213.4 / 124,939 | 67,689.9 / 124,042 |
+
+The stereo and side-chain hashes matched in all 151 comparisons. The cache model counted more misses with both effects
+returns moving. Physical SP-16 timing and listening remain pending.
+
+`make sp16-test` checks all 97 normal ARM renders and runs seven targeted checks with
 DriftOS's rounding and flush settings.
 
 1. Nine block lengths with repeated strikes, model changes, modulation and automation.
@@ -850,6 +885,8 @@ DriftOS's rounding and flush settings.
    draw, live choke edits and duck ramps.
 6. Cold double strikes with and without live edits to a voice and the reverb at 1, 7, 37, 64 and
    128 frames. The 37-frame case includes a reset.
+7. Kit Tune and Kit Decay on every frame, with delayed strikes, volume ramps, pitch modulation and a moving
+   filter envelope, at ten block sizes from 1 to 128. Guards check all four output channels for writes past the block.
 
 The normal ARM tests run without flush-to-zero, so they exercise the scalar path.
 `make sp16-test` also runs `make sp16-driftos-check`. It compares the complete mix and
@@ -878,7 +915,7 @@ The ARM tests check four-way drags across all 188 encoder pages, 96 mixer cells 
 Rendering tests check panel margins, card colours and incremental redraws at the edges of the XY pad. They write panel captures
 and `Foundry-demo.wav` under `build/sp16/`. The WAV file tests make a stick in a temporary folder and check the sound of
 every format, the hand-over while the drums play, saved states with missing files, the WAVE page by touch and selector, and the host's
-sample menu that LOAD opens.
+sample menu that LOAD opens. They also check that a first load can be retried when the host accepts edits again.
 `make sp16-sanitize` runs all of these under AddressSanitizer and UBSan, and `make sanitize` gives the file reader cut and
 damaged files. The ARMv7-A build keeps its 97 default-mode hashes in
 `tests/fingerprint-sp16.txt` and its 106 DriftOS hashes in `tests/fingerprint-sp16-driftos.txt`. The MPC has its own reference hashes. See [Audio checks](#audio-checks) for the changes in 0.7.1.
@@ -892,7 +929,7 @@ cmake -S /sdk -B build/check-arm -DCMAKE_BUILD_TYPE=Release -DSP16PLUGINS_BUILD_
 cmake --build build/check-arm --target sp16plugins-check -j2
 check=build/check-arm/conformance/sp16plugins-check
 qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --unit -j 2 build/Foundry-sp16.clap
-qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --zip build/Foundry-0.8.0-sp16.3-SP-16.zip
+qemu-arm -cpu cortex-a9 -L /opt/sp16/sysroot "$check" --zip build/Foundry-0.8.0-sp16.4-SP-16.zip
 ```
 
 Software checks cover the ARM binary and DriftOS host integration. Physical SP-16 touch response and CPU load remain untested.

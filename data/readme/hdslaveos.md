@@ -41,6 +41,9 @@ up for making and playing techno.
 - **Artwork in the plug-in picker.** Each plug-in's picture shows on its row.
   The hdslave plug-ins bring theirs; a picture with the plug-in's name beside
   it on the card works for any other.
+- **CLAP preset changes keep the new sound.** If you turn a knob just
+  before switching patches, the old turn no longer changes the new patch.
+  Effects wake for a sidechain signal even when their main input is silent.
 - **Plug-in sequencers stay in time.** A plug-in that runs its own sequencer
   is woken when the transport starts or stops, is told when a song loops,
   and keeps its place while it sleeps or while its frozen track plays the
