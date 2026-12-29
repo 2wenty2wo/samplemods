@@ -1,8 +1,10 @@
 # hdslave Cortex Filter
 
-**Downloads** · [SP-16 0.4.2](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/sp16-v0.4.2/CortexFilter-0.4.2-SP-16.zip) · [MPC Sample 0.5.1](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/v0.5.1/hdslave-Cortex-Filter-MPC-Sample-v0.5.1.zip)
+**Downloads** · [MPC Sample 0.5.1](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/v0.5.1/hdslave-Cortex-Filter-MPC-Sample-v0.5.1.zip) · [SP-16 0.5.1](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/sp16-v0.5.1/CortexFilter-0.5.1-SP-16.zip)
 
-**Current release 0.4.2**. Warm Kick, Warm Toms and Wire Hats add three filter presets for drums.
+**Desktop 0.4.2** · Mac [CLAP](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/desktop-v0.4.2/CortexFilter-0.4.2-macOS-universal-CLAP.zip) · Windows [CLAP](https://github.com/hdslave/hdslave-Cortex-Filter/releases/download/desktop-v0.4.2/CortexFilter-0.4.2-Windows-x64-CLAP.zip)
+
+**MPC 0.5.1 · SP-16 0.5.1**. Warm Kick, Warm Toms and Wire Hats add three filter presets for drums.
 
 > **Work in progress.**
 
@@ -12,7 +14,7 @@
   <tr>
     <th width="25%">MPC Sample</th>
     <th width="48%">macOS and Windows · CLAP</th>
-    <th width="27%">SP-16 · freesp16</th>
+    <th width="27%">SP-16 · DriftOS</th>
   </tr>
   <tr>
     <td align="center"><a href="docs/cortex-filter-screen.webp"><img src="docs/mpc-loop.webp" alt="Cortex Filter 3D morphing cube and waterfall screen running in hdslaveOS"></a></td>
