@@ -1352,6 +1352,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ],
+  "gilded-echo": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/GildedEcho/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/GildedEcho",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/GildedEcho/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/GildedEcho",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "maiaos": [
     {
       "file": "screenshots/01-splash.webp",
@@ -5652,20 +5666,6 @@
       "source": "https://github.com/GreasyCratez/Culturez/releases/tag/v0.2.0",
       "repo": "GreasyCratez/Culturez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Culturez 0.2.0 in Melodee 0.17.1."
-    }
-  ],
-  "gilded-echo": [
-    {
-      "file": "screenshots/01-knob-fx.webp",
-      "source": "https://github.com/GreasyCratez/GildedEcho/releases/tag/v0.2.0",
-      "repo": "GreasyCratez/GildedEcho",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
-    },
-    {
-      "file": "screenshots/02-shift-controls.webp",
-      "source": "https://github.com/GreasyCratez/GildedEcho/releases/tag/v0.2.0",
-      "repo": "GreasyCratez/GildedEcho",
-      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
   ]
 }
