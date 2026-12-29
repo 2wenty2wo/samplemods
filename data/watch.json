@@ -127,6 +127,11 @@
     "text": "Catalog 0.5.2 → website 0.5.2 (matches catalog)\nMarker: PUBLIC BETA",
     "checked_at": "2026-12-22T06:37:24.202Z"
   },
+  "youtube-video:1O3Xw3ls3TE": {
+    "url": "https://www.youtube.com/watch?v=1O3Xw3ls3TE",
+    "published_at": "2026-12-29T00:00:28.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
+  },
   "youtube-video:1s8VxS7-nQ0": {
     "url": "https://www.youtube.com/watch?v=1s8VxS7-nQ0",
     "published_at": "2026-12-07T05:04:50.000Z",
@@ -137,10 +142,20 @@
     "published_at": "2026-11-08T18:30:05.000Z",
     "checked_at": "2026-12-07T03:52:44.504Z"
   },
+  "youtube-video:7X1pcNZfhuc": {
+    "url": "https://www.youtube.com/watch?v=7X1pcNZfhuc",
+    "published_at": "2026-12-24T21:54:04.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
+  },
   "youtube-video:9XfHbTKA4xs": {
     "url": "https://www.youtube.com/watch?v=9XfHbTKA4xs",
     "published_at": "2026-11-25T22:40:18.000Z",
     "checked_at": "2026-12-07T03:52:44.504Z"
+  },
+  "youtube-video:9hdQbOAxnbE": {
+    "url": "https://www.youtube.com/watch?v=9hdQbOAxnbE",
+    "published_at": "2026-12-29T00:05:37.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
   },
   "youtube-video:IMWIjiZBNrA": {
     "url": "https://www.youtube.com/watch?v=IMWIjiZBNrA",
@@ -152,15 +167,50 @@
     "published_at": "2026-11-17T14:14:35.000Z",
     "checked_at": "2026-12-16T08:45:34.265Z"
   },
+  "youtube-video:PAzkBvNPfuE": {
+    "url": "https://www.youtube.com/watch?v=PAzkBvNPfuE",
+    "published_at": "2026-12-25T20:23:09.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
+  },
   "youtube-video:PHN8SQx8KAM": {
     "url": "https://www.youtube.com/watch?v=PHN8SQx8KAM",
     "published_at": "2026-12-06T21:50:38.000Z",
     "checked_at": "2026-12-09T11:38:55.194Z"
   },
+  "youtube-video:h2VJfhY1QUM": {
+    "url": "https://www.youtube.com/watch?v=h2VJfhY1QUM",
+    "published_at": "2026-12-25T13:29:40.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
+  },
+  "youtube-video:kgxHBjwb8AI": {
+    "url": "https://www.youtube.com/watch?v=kgxHBjwb8AI",
+    "published_at": "2026-12-25T11:56:39.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
+  },
+  "youtube-video:mfJO7Ui3r_g": {
+    "url": "https://www.youtube.com/watch?v=mfJO7Ui3r_g",
+    "published_at": "2026-12-24T22:09:28.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
+  },
   "youtube-video:n2_qzu91D9s": {
     "url": "https://www.youtube.com/watch?v=n2_qzu91D9s",
     "published_at": "2026-12-06T21:48:11.000Z",
     "checked_at": "2026-12-16T08:45:35.091Z"
+  },
+  "youtube-video:nJGj3pMCnm0": {
+    "url": "https://www.youtube.com/watch?v=nJGj3pMCnm0",
+    "published_at": "2026-12-29T00:00:41.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
+  },
+  "youtube-video:sxrs6odMJ70": {
+    "url": "https://www.youtube.com/watch?v=sxrs6odMJ70",
+    "published_at": "2026-12-26T08:48:35.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
+  },
+  "youtube-video:x_LEDThCUt8": {
+    "url": "https://www.youtube.com/watch?v=x_LEDThCUt8",
+    "published_at": "2026-12-25T20:17:36.000Z",
+    "checked_at": "2026-12-29T07:27:09.931Z"
   },
   "youtube:UC0TcmBvRSdLMAKG7TfFeSAQ": {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0TcmBvRSdLMAKG7TfFeSAQ",
@@ -279,6 +329,62 @@
       }
     ],
     "checked_at": "2026-12-27T22:31:21.499Z"
+  },
+  "youtube:UCaLfmdDCquxikmtTdmrvKWg": {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaLfmdDCquxikmtTdmrvKWg",
+    "videos": [
+      {
+        "id": "9hdQbOAxnbE",
+        "title": "Pad mutes and track mutes | DFOS Walkthrough for the Akai MPC Sample",
+        "published_at": "2026-12-29T00:05:37.000Z"
+      },
+      {
+        "id": "nJGj3pMCnm0",
+        "title": "Looper | DFOS Walkthrough for the Akai MPC Sample",
+        "published_at": "2026-12-29T00:00:41.000Z"
+      },
+      {
+        "id": "1O3Xw3ls3TE",
+        "title": "Chop mode | DFOS Walkthrough for the Akai MPC Sample",
+        "published_at": "2026-12-29T00:00:28.000Z"
+      },
+      {
+        "id": "sxrs6odMJ70",
+        "title": "Shortcuts: SHIFT and STOP | DFOS Walkthrough for the Akai MPC Sample",
+        "published_at": "2026-12-26T08:48:35.000Z"
+      },
+      {
+        "id": "PAzkBvNPfuE",
+        "title": "PERFORM effects | DFOS Walkthrough for the Akai MPC Sample",
+        "published_at": "2026-12-25T20:23:09.000Z"
+      },
+      {
+        "id": "x_LEDThCUt8",
+        "title": "Pad FX and Flex Beat | DFOS Walkthrough for the Akai MPC Sample",
+        "published_at": "2026-12-25T20:17:36.000Z"
+      },
+      {
+        "id": "h2VJfhY1QUM",
+        "title": "Song mode and Arrange | DFOS Walkthrough for the Akai MPC Sample",
+        "published_at": "2026-12-25T13:29:40.000Z"
+      },
+      {
+        "id": "kgxHBjwb8AI",
+        "title": "Sequence editing, copy and clear | DFOS Walkthrough for the Akai MPC Sample",
+        "published_at": "2026-12-25T11:56:39.000Z"
+      },
+      {
+        "id": "mfJO7Ui3r_g",
+        "title": "The sequence main window | DFOS for the Akai MPC Sample",
+        "published_at": "2026-12-24T22:09:28.000Z"
+      },
+      {
+        "id": "7X1pcNZfhuc",
+        "title": "What is DFOS? A custom OS for the Akai MPC Sample",
+        "published_at": "2026-12-24T21:54:04.000Z"
+      }
+    ],
+    "checked_at": "2026-12-29T07:27:09.843Z"
   },
   "youtube:UCuJ9BbutHrMuYXZr_j-nDhw": {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuJ9BbutHrMuYXZr_j-nDhw",
