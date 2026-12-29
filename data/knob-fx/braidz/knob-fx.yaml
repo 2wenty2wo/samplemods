@@ -1,0 +1,14 @@
+name: Braidz
+description: >-
+  Blend parallel treatments of a sound with Mix, Body and Edge. Hold Shift to adjust the echo level, set the delay time and choose a space recipe. The full Blender controls require a touch screen.
+repo: GreasyCratez/Braidz
+author: GreasyCratez
+readme_link_only: true
+status: experimental # Maker README: “0.1.0 tested on MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-27.” No physical Sample test reported.
+tags: [vst, effect, delay, knob-fx]
+install: sd-card
+firmware: 1.4.0+ # Maker README: “MPC Sample uses Knob FX on firmware 1.4.0 or newer.”
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT in the tagged repository and portable package.

@@ -1,0 +1,14 @@
+name: Consolez
+description: >-
+  Turn a sample into a rotary organ, tape flute or electric reed. Pick a voice and blend it with the original sound. Hold Shift to adjust modulation, key click and drive.
+repo: GreasyCratez/Consolez
+author: GreasyCratez
+readme_link_only: true
+status: experimental # Maker README: “Not tried on a 32-bit MPC or on an MPC Sample.” Tested on MPC Key 61.
+tags: [vst, effect, knob-fx]
+install: sd-card
+firmware: 1.4.0+ # Maker README: “Consolez runs on the MPC Sample as a Knob FX (**firmware v1.4.0 or later**”
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT, portable package and public source.

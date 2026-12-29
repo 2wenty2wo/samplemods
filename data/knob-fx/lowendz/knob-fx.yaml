@@ -1,0 +1,14 @@
+name: Lowendz
+description: >-
+  Turn guitar, keys or a loop into a bass line. Choose a bass voice and blend it with the original sound, then hold Shift to shape the voice and add drive.
+repo: GreasyCratez/Lowendz
+author: GreasyCratez
+readme_link_only: true
+status: experimental # Maker README: “0.1.1 tested on MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-27.” No physical Sample test reported.
+tags: [vst, effect, bass, knob-fx]
+install: sd-card
+firmware: 1.4.0+ # Maker README: “Lowendz runs on the MPC Sample as a Knob FX (**firmware v1.4.0 or later**”
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT, public source and portable package.
