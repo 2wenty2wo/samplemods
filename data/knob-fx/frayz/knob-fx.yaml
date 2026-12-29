@@ -1,0 +1,14 @@
+name: Frayz
+description: >-
+  Turn echoes into reverb or make repeats stutter. Use Chance, Smear and Mix on the knobs, and hold Shift for Glitch, Dissolve and Time.
+repo: GreasyCratez/Frayz
+author: GreasyCratez
+readme_link_only: true
+status: experimental # Maker README: “0.1.0 tested on MPC Key 61”; no physical MPC Sample test reported.
+tags: [vst, effect, delay, reverb, glitch, knob-fx]
+install: sd-card
+firmware: 1.4.0+ # Maker README: “Frayz runs as Knob FX (firmware v1.4.0 or later”
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT, including the portable effect.
