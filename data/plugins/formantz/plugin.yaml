@@ -1,0 +1,16 @@
+name: Formantz
+description: >-
+  Shape FM synth sounds with moving vowel tones, then adjust attack and release for each part.
+  Copy the GreasyCratez - VST - Formantz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Formantz on a Plugin track.
+repo: GreasyCratez/Formantz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth, fm, formant]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “Tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on other MPC models, 64-bit (Gen2) ones included.”
+# README excludes stock Sample. Release v0.2.3 recommends Melodee OS for Sample: “it runs all our plugins, GUIs included.”

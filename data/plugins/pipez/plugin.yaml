@@ -1,0 +1,16 @@
+name: Pipez
+description: >-
+  Play a church organ, blend stops with Crescendo and shape the sound with the Swell control.
+  Copy GreasyCratez - VST - Pipez from the aarch64 package’s portable folder into Melodee/Plugins, then select Pipez on a Plugin track.
+repo: GreasyCratez/Pipez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, organ]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+status: experimental # README: “0.1.0 tested on MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-27.” No Sample hardware test established.
+# Stock Sample excluded by README. Maker's v0.1.0 release recommends Melodee OS for Sample: “it runs all our plugins, GUIs included.”
