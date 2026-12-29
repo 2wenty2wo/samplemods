@@ -32,3 +32,29 @@ audience: [musician]
 price: free
 price_note: "Given away; optional tips via Buy Me a Coffee / PayPal"
 source: closed
+
+videos:
+  - title: "Pad mutes and track mutes | DFOS Walkthrough for the Akai MPC Sample"
+    url: https://youtu.be/9hdQbOAxnbE
+  - title: "Looper | DFOS Walkthrough for the Akai MPC Sample"
+    url: https://youtu.be/nJGj3pMCnm0
+  - title: "Chop mode | DFOS Walkthrough for the Akai MPC Sample"
+    url: https://youtu.be/1O3Xw3ls3TE
+  - title: "Shortcuts: SHIFT and STOP | DFOS Walkthrough for the Akai MPC Sample"
+    url: https://youtu.be/sxrs6odMJ70
+  - title: "PERFORM effects | DFOS Walkthrough for the Akai MPC Sample"
+    url: https://youtu.be/PAzkBvNPfuE
+  - title: "Pad FX and Flex Beat | DFOS Walkthrough for the Akai MPC Sample"
+    url: https://youtu.be/x_LEDThCUt8
+  - title: "Song mode and Arrange | DFOS Walkthrough for the Akai MPC Sample"
+    url: https://youtu.be/h2VJfhY1QUM
+  - title: "Sequence editing, copy and clear | DFOS Walkthrough for the Akai MPC Sample"
+    url: https://youtu.be/kgxHBjwb8AI
+  - title: "The sequence main window | DFOS for the Akai MPC Sample"
+    url: https://youtu.be/mfJO7Ui3r_g
+  - title: "What is DFOS? A custom OS for the Akai MPC Sample"
+    url: https://youtu.be/7X1pcNZfhuc
+youtube_watch:
+  channel: UCaLfmdDCquxikmtTdmrvKWg
+  keywords: ["DFOS", "MPC Sample"]
+  match: all
