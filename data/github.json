@@ -1389,6 +1389,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Braidz": {
+    "full_name": "GreasyCratez/Braidz",
+    "database_id": 1514150417,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T18:58:21Z",
+    "last_commit_at": "2026-12-27T18:53:51Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A three-path effect that blends parallel treatments of the same sound with one control.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-27T18:58:28Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Braidz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T18:58:28Z",
+        "html_url": "https://github.com/GreasyCratez/Braidz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Braidz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nBraidz 0.1.0: first public release. A three-path effect that blends parallel treatments of the same sound with one control.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Braidz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "braidz": {
+        "latest": {
+          "fingerprint": "sha256:ea40319553c60dac33a014ca473c2eeba094652325e2f35daf144f518d2bf90e",
+          "controls": {
+            "name": "Braidz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "Body",
+              "Edge"
+            ],
+            "shiftKnobs": [
+              "Space",
+              "Time",
+              "Rcp C"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Bugz": {
     "full_name": "GreasyCratez/Bugz",
     "database_id": 1491427838,
@@ -1718,6 +1774,62 @@
               "Chord",
               "Damp",
               "Spread"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Consolez": {
+    "full_name": "GreasyCratez/Consolez",
+    "database_id": 1514134041,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T18:42:13Z",
+    "last_commit_at": "2026-12-27T18:37:46Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A keyboard effect with nine voices ranging from rotary organ to tape flutes and space reeds.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-27T18:42:20Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Consolez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T18:42:20Z",
+        "html_url": "https://github.com/GreasyCratez/Consolez/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Consolez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nConsolez 0.1.0: first public release. A keyboard effect with nine voices ranging from rotary organ to tape flutes and space reeds.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Consolez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "consolez": {
+        "latest": {
+          "fingerprint": "sha256:3ad7062eddd03e76ba548ea677d91f670305a48f86c6c77f02aa4bde9e336c19",
+          "controls": {
+            "name": "Consolez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Voice",
+              "Organ",
+              "Dry"
+            ],
+            "shiftKnobs": [
+              "Mod",
+              "Click",
+              "Drive"
             ],
             "changes": []
           }
@@ -4777,6 +4889,62 @@
               "Skip",
               "Reverse",
               "Loss"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Lowendz": {
+    "full_name": "GreasyCratez/Lowendz",
+    "database_id": 1514139402,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T18:47:37Z",
+    "last_commit_at": "2026-12-27T18:43:06Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A polyphonic bass effect that turns guitar, keys and loops into nine bass voices.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-27T18:47:41Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Lowendz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-27T18:47:41Z",
+        "html_url": "https://github.com/GreasyCratez/Lowendz/releases/tag/v0.1.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Lowendz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nLowendz 0.1.1: first public release. A polyphonic bass effect that turns guitar, keys and loops into nine bass voices.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Lowendz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "lowendz": {
+        "latest": {
+          "fingerprint": "sha256:e46f03df23cfb2fb593aa77c2a2c349cbd1abd8c12a9bf1414ca25538fc484a6",
+          "controls": {
+            "name": "Lowendz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Voice",
+              "Effect",
+              "Dry"
+            ],
+            "shiftKnobs": [
+              "Ctrl 1",
+              "Ctrl 2",
+              "Drive"
             ],
             "changes": []
           }
@@ -17192,7 +17360,7 @@
     "database_id": 1410436897,
     "stars": 328,
     "forks": 39,
-    "pushed_at": "2026-12-29T12:49:08Z",
+    "pushed_at": "2026-12-29T14:12:33Z",
     "last_commit_at": "2026-12-29T10:24:16Z",
     "contributors": 4,
     "open_issues": 31,
@@ -18449,10 +18617,10 @@
     "database_id": 1383422545,
     "stars": 249,
     "forks": 183,
-    "pushed_at": "2026-12-29T11:57:34Z",
-    "last_commit_at": "2026-12-29T11:57:33Z",
+    "pushed_at": "2026-12-29T12:58:58Z",
+    "last_commit_at": "2026-12-29T12:58:56Z",
     "contributors": 164,
-    "open_issues": 125,
+    "open_issues": 126,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -18496,9 +18664,9 @@
     "full_name": "open-mpc/open-mpc.github.io",
     "database_id": 1441450389,
     "stars": 9,
-    "forks": 3,
-    "pushed_at": "2026-12-29T12:36:00Z",
-    "last_commit_at": "2026-12-29T12:35:55Z",
+    "forks": 4,
+    "pushed_at": "2026-12-29T13:09:24Z",
+    "last_commit_at": "2026-12-29T13:09:20Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -19353,8 +19521,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-29T04:42:36Z",
-    "last_commit_at": "2026-12-29T04:42:35Z",
+    "pushed_at": "2026-12-29T13:42:32Z",
+    "last_commit_at": "2026-12-29T13:42:30Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,
