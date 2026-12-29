@@ -14,3 +14,20 @@ install: sd-card
 firmware: 1.3.0.12, 1.4.0.8 (launch testing)
 runs_on: [device]
 audience: [musician]
+
+videos:
+  - title: "SamplOS Messing Around"
+    url: https://youtu.be/OV7CX5r-BHc
+  - title: "Insomnia Beats #hiphop #mpc #mpcsample #samplos #beatmaking #beatmaker"
+    url: https://youtu.be/sgovD7tvU0Q
+  - title: "Can SamplOS Sample From USB-C? 🙌 Yes 👍🏾 #mpc #mpcsample #beatmaking"
+    url: https://youtu.be/qJiKGN5Rs_0
+  - title: "How To Save Your Project In SamplOS #mpc #mpckey61 #mpcsample #samplos"
+    url: https://youtu.be/azJgIpFP_j8
+  - title: "We Outside #beatmaker #mpc #beatmaking #mpcsample #samplos"
+    url: https://youtu.be/AmJPuZGSsW0
+  - title: "Shazam #mpc #beats #mpcsample #samplos #beatmaker"
+    url: https://youtu.be/fpS6vuTOql8
+youtube_watch:
+  channel: UCYSDWGiosOUS-mnBAt1Cmag
+  keywords: ["SamplOS"]
