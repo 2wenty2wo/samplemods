@@ -2694,6 +2694,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Frayz": {
+    "full_name": "GreasyCratez/Frayz",
+    "database_id": 1514039228,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T17:12:19Z",
+    "last_commit_at": "2026-12-27T17:10:28Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A delay and reverb that changes what it repeats, how fast it plays and which way it runs.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-27T17:12:27Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Frayz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T17:12:27Z",
+        "html_url": "https://github.com/GreasyCratez/Frayz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Frayz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFrayz 0.1.0: first public release. A delay and reverb that changes what it repeats, how fast it plays and which way it runs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Frayz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "frayz": {
+        "latest": {
+          "fingerprint": "sha256:c7df2d44d9bbcc127af9eafc88e10222b6a4517dc0a644d5d539983344183150",
+          "controls": {
+            "name": "Frayz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Chance",
+              "Smear",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Glitch",
+              "Dissolve",
+              "Time"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Frostz": {
     "full_name": "GreasyCratez/Frostz",
     "database_id": 1508083777,
@@ -11825,7 +11881,7 @@
   "bajdev/MPCkit": {
     "full_name": "bajdev/MPCkit",
     "database_id": 1457842224,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-01T23:42:57Z",
     "last_commit_at": "2026-11-22T21:35:20Z",
@@ -17401,7 +17457,7 @@
   "mattaereal/awesome-mpc-sample": {
     "full_name": "mattaereal/awesome-mpc-sample",
     "database_id": 1472559972,
-    "stars": 7,
+    "stars": 8,
     "forks": 1,
     "pushed_at": "2026-12-10T13:20:20Z",
     "last_commit_at": "2026-12-10T13:16:03Z",
@@ -17762,7 +17818,7 @@
     "pushed_at": "2026-12-28T21:38:28Z",
     "last_commit_at": "2026-12-28T21:38:28Z",
     "contributors": 163,
-    "open_issues": 129,
+    "open_issues": 133,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
