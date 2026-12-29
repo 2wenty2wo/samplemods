@@ -5778,6 +5778,48 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) with Culturez 0.2.0 in Melodee 0.17.1."
     }
   ],
+  "braidz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Braidz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Braidz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Braidz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Braidz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
+  "consolez": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Consolez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Consolez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Consolez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Consolez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
+  "lowendz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Lowendz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Lowendz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Lowendz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Lowendz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "vowelz": [
     {
       "file": "screenshots/01-voice.webp",
