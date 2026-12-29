@@ -416,6 +416,20 @@
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) from v0.1.2"
     }
   ],
+  "drift-room": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/DriftRoom/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/DriftRoom",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/DriftRoom/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/DriftRoom",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
+    }
+  ],
   "dberg-beats-mpc-plugins": [
     {
       "file": "screenshots/01-dust-shot.webp",
