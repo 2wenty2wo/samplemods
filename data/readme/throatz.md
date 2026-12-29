@@ -57,7 +57,7 @@ with SHIFT: Doubler, Vocoder, Harmony.
 
 ## Status
 
-0.1.0, first release. Tested on an MPC Key 61; not tried on an MPC Sample.
+0.1.1. Tested on an MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-28; not tried on an MPC Sample.
 
 - The automated tests use computer-generated speech, that speech bent into a tune, and synthetic vowels from 82 to 523 Hz.
 - CPU on the MPC is not measured. On a PC a program takes about 1 to 2 % of a core, with single blocks up to 15 %; the MPC's
@@ -70,6 +70,7 @@ mouth are Blender renders, checked in under `tools/chassis/` and `art3d/mouth/`;
 
 ## Changes
 
+- **0.1.1**: switching presets quickly is much lighter on the MPC. A pick no longer clears the long sound memories in one go, and only the knobs that changed are sent to the screen, once you stop on a preset. The sound, the parameters and the presets are the same. Tested on the MPC Key 61.
 - **0.1.0**: first release.
 
 ## Contact

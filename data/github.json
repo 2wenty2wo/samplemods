@@ -709,6 +709,62 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Alloyz": {
+    "full_name": "GreasyCratez/Alloyz",
+    "database_id": 1514144993,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T18:52:58Z",
+    "last_commit_at": "2026-12-27T18:48:30Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A ring modulator and frequency shifter with pitch tracking, feedback and stereo spread.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-27T18:53:04Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Alloyz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T18:53:04Z",
+        "html_url": "https://github.com/GreasyCratez/Alloyz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Alloyz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nAlloyz 0.1.0: first public release. A ring modulator and frequency shifter with pitch tracking, feedback and stereo spread.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Alloyz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "alloyz": {
+        "latest": {
+          "fingerprint": "sha256:c55256eb34ae6c4bdae3c31acb7cfd9aeeddeedc8da43310b82d0cb19bfdf4ad",
+          "controls": {
+            "name": "Alloyz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Mix",
+              "Freq",
+              "Balance"
+            ],
+            "shiftKnobs": [
+              "FM",
+              "Track",
+              "Fdbk"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Ampz": {
     "full_name": "GreasyCratez/Ampz",
     "database_id": 1507984693,
@@ -4380,8 +4436,8 @@
     "database_id": 1491414549,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-23T02:30:22Z",
-    "last_commit_at": "2026-12-23T02:28:59Z",
+    "pushed_at": "2026-12-29T00:15:42Z",
+    "last_commit_at": "2026-12-29T00:06:47Z",
     "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
@@ -4389,10 +4445,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.0",
-      "published_at": "2026-12-23T02:30:26Z"
+      "tag": "v0.3.1",
+      "published_at": "2026-12-29T00:15:52Z"
     },
     "releases": [
+      {
+        "tag": "v0.3.1",
+        "name": "Lost Habits 0.3.1",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:15:52Z",
+        "html_url": "https://github.com/GreasyCratez/LostHabits/releases/tag/v0.3.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Lost-Habits-0.3.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nLost Habits 0.3.1: Switching presets quickly is much lighter on the MPC. Sound, skin, parameters and presets are the same.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/LostHabits/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.3.0",
         "name": "Lost Habits 0.3.0",
@@ -4410,24 +4475,15 @@
         "html_url": "https://github.com/GreasyCratez/LostHabits/releases/tag/v0.2.4",
         "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Lost-Habits-0.2.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nthe Greasy.wtf mark replaces the old logo on the panel; refreshed screenshot. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
         "truncated": false
-      },
-      {
-        "tag": "v0.2.3",
-        "name": "Lost Habits 0.2.3",
-        "prerelease": false,
-        "published_at": "2026-12-12T06:40:25Z",
-        "html_url": "https://github.com/GreasyCratez/LostHabits/releases/tag/v0.2.3",
-        "body": "Lost Habits 0.2.3: picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values (issue #1). Before, the sound changed but the knobs kept showing the old settings. Sound, parameters and skin are unchanged.\n\nInstall: copy the folder from the zip for your MPC (armv7 = 32-bit MPCs, aarch64 = 64-bit MPCs) into a `VST2 Plugins` folder on a drive, or install it from the OpenMPC Plugin Manager. Needs MPC OS 3.10.1 or later with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support on. Also runs on the MPC Sample as a Knob FX (firmware 1.4.0 or later).\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "losthabits": {
         "latest": {
-          "fingerprint": "sha256:3767411ddc092c360add9f1836f82721655f4f10a288427e334e2e9e4b4f5b1a",
+          "fingerprint": "sha256:987b95ea8206bca70b254eabcafe12e9526440c3a0df71448d9b59f23419dcd8",
           "controls": {
             "name": "Lost Habits",
-            "version": "0.3.0",
+            "version": "0.3.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -4873,8 +4929,8 @@
     "database_id": 1490496254,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-19T19:18:24Z",
-    "last_commit_at": "2026-12-19T19:18:24Z",
+    "pushed_at": "2026-12-29T00:16:36Z",
+    "last_commit_at": "2026-12-29T00:07:11Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -4882,10 +4938,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.1",
-      "published_at": "2026-12-17T14:24:38Z"
+      "tag": "v0.3.2",
+      "published_at": "2026-12-29T00:16:44Z"
     },
     "releases": [
+      {
+        "tag": "v0.3.2",
+        "name": "Moonwalkz 0.3.2",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:16:44Z",
+        "html_url": "https://github.com/GreasyCratez/Moonwalkz/releases/tag/v0.3.2",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Moonwalkz-0.3.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nMoonwalkz 0.3.2: Switching presets quickly is much lighter on the MPC. Sound, parameters and presets are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Moonwalkz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.3.1",
         "name": "Moonwalkz 0.3.1",
@@ -4903,24 +4968,15 @@
         "html_url": "https://github.com/GreasyCratez/Moonwalkz/releases/tag/v0.2.2",
         "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
         "truncated": false
-      },
-      {
-        "tag": "v0.2.1",
-        "name": "Moonwalkz 0.2.1",
-        "prerelease": false,
-        "published_at": "2026-12-10T13:53:28Z",
-        "html_url": "https://github.com/GreasyCratez/Moonwalkz/releases/tag/v0.2.1",
-        "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
-        "truncated": false
       }
     ],
     "inspections": {
       "moonwalkz": {
         "latest": {
-          "fingerprint": "sha256:0daac76d56472b3619faa346894f670f1184a22f8322b00dda870639f5340eb7",
+          "fingerprint": "sha256:f21f1d11097ad5f231b8fd89dec7e6bcaba9fd2b393efc40806771cfff17e31b",
           "controls": {
             "name": "Moonwalkz",
-            "version": "0.3.1",
+            "version": "0.3.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -5051,8 +5107,8 @@
     "database_id": 1484953288,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:52:28Z",
-    "last_commit_at": "2026-12-15T02:51:09Z",
+    "pushed_at": "2026-12-29T00:19:18Z",
+    "last_commit_at": "2026-12-29T00:07:14Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -5060,10 +5116,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.3.3",
-      "published_at": "2026-12-14T02:45:55Z"
+      "tag": "v0.3.4",
+      "published_at": "2026-12-29T00:19:27Z"
     },
     "releases": [
+      {
+        "tag": "v0.3.4",
+        "name": "Murmur FX 0.3.4",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:19:27Z",
+        "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.4",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Murmur-FX-0.3.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nMurmur FX 0.3.4: Switching presets quickly is much lighter on the MPC. Sound, parameters and presets are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/MurmurFX/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.3.3",
         "name": "Murmur FX 0.3.3",
@@ -5081,24 +5146,15 @@
         "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.2",
         "body": "Murmur FX 0.3.2 for Akai MPC standalone (MPC OS 3.10.1 or later).\r\n\r\nChanges since 0.3.1:\r\n\r\n* **0.3.2 (2026-12-06)** Level-matched: switching it on no longer jumps in volume against the dry signal (cause: Level is a square law, so the default 80 % was -3.9 dB; default is now 100 %, 0 dB).\r\n\r\n* `*-mpc-armv7.zip`: 32-bit MPCs (X, Live, Live II, One, One+, Key 61, Key 37, Force), OpenMPC installers.\r\n* `*-mpc-aarch64.zip`: 64-bit MPCs (Live III, XL), OpenMPC installers.\r\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\r\n\r\nAs a Knob FX it also runs on the MPC Sample (firmware 1.4.0 or later).\r\n\r\nSee the README for install steps and tested devices.\r\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.3.1",
-        "name": "Murmur FX 0.3.1",
-        "prerelease": false,
-        "published_at": "2026-12-07T03:22:07Z",
-        "html_url": "https://github.com/GreasyCratez/MurmurFX/releases/tag/v0.3.1",
-        "body": "Murmur FX 0.3.1 for Akai MPC standalone (MPC OS 3.10.1 or later), and for the MPC Sample as Knob FX. Tested on the MPC Key 61.\n\nWhat changed since 0.2.0:\n* The drawn history picture is now a touch strip. A chip over it picks what it plays. Position (the default) reaches back in time, from \"now\" to 10 s ago, and moves the Position knob itself; any other target bends around its knob.\n* The orb is now the cloud pad (Spray across, Density up), framed like the strip.\n* The ribbon and the Steer / Bow switch are gone. Projects that used them still load and play.\n* Programs: Bow Scratch is now Scratch, Ribbon Pitch is now Strip Pitch.\n\nFiles:\n* `*-mpc-armv7.zip`: 32-bit MPCs (OpenMPC installers).\n* `*-mpc-aarch64.zip`: 64-bit MPCs (OpenMPC installers).\n* `*-mpc-sdk.zip`: one folder. Copy it into `VST2 Plugins` on an MPC drive.\n\nSee the README for install steps and tested devices.\n\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "murmurfx": {
         "latest": {
-          "fingerprint": "sha256:3c862233d2834fea90a6bcd2427aaab02c8718b8d0c523ea9c3e27191b38c377",
+          "fingerprint": "sha256:8491da3703d9e7d2e5dc2f91ccec1ad97d629b3bbca102535bd63181c9f04107",
           "controls": {
             "name": "Murmur FX",
-            "version": "0.3.3",
+            "version": "0.3.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -5181,8 +5237,8 @@
     "database_id": 1484950425,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-23T01:33:32Z",
-    "last_commit_at": "2026-12-23T01:31:15Z",
+    "pushed_at": "2026-12-29T00:18:20Z",
+    "last_commit_at": "2026-12-29T00:07:13Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -5190,10 +5246,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-23T01:33:35Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-29T00:18:32Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Netherworld 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:18:32Z",
+        "html_url": "https://github.com/GreasyCratez/Netherworld/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Netherworld-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNetherworld 0.2.1: Switching presets quickly is much lighter on the MPC. Sound, parameters and presets are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Netherworld/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "Netherworld 0.2.0",
@@ -5211,24 +5276,15 @@
         "html_url": "https://github.com/GreasyCratez/Netherworld/releases/tag/v0.1.5",
         "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Netherworld-0.1.5-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThe BENT page now carries the Greasy.wtf mark in place of the old crate logo. Sound, parameters and Q-Links are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.4",
-        "name": "Netherworld 0.1.4",
-        "prerelease": false,
-        "published_at": "2026-12-13T04:15:05Z",
-        "html_url": "https://github.com/GreasyCratez/Netherworld/releases/tag/v0.1.4",
-        "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.\n\n---\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.",
-        "truncated": false
       }
     ],
     "inspections": {
       "netherworld": {
         "latest": {
-          "fingerprint": "sha256:31ac855acfee5437e4fb345285a9a068dc178aadade81b50db43acb0b6bb45c5",
+          "fingerprint": "sha256:a764032551add6e677ec48a5214cd517d2aeda5da3e2bec6ac5c7b47b266c375",
           "controls": {
             "name": "Netherworld",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -6376,8 +6432,8 @@
     "database_id": 1491586583,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-15T02:52:48Z",
-    "last_commit_at": "2026-12-15T02:51:11Z",
+    "pushed_at": "2026-12-29T00:20:10Z",
+    "last_commit_at": "2026-12-29T00:07:16Z",
     "contributors": 2,
     "open_issues": 1,
     "license": "MIT",
@@ -6385,10 +6441,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.3",
-      "published_at": "2026-12-15T02:17:34Z"
+      "tag": "v0.2.4",
+      "published_at": "2026-12-29T00:20:19Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.4",
+        "name": "Quad Dreamz 0.2.4",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:20:19Z",
+        "html_url": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.4",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Quad-Dreamz-0.2.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nQuad Dreamz 0.2.4: Switching presets quickly is much lighter on the MPC. Sound, parameters and presets are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/QuadDreamz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.3",
         "name": "Quad Dreamz 0.2.3",
@@ -6406,24 +6471,15 @@
         "html_url": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.2",
         "body": "0.2.1: fixes the sound occasionally panning left. The chorus and flange wet is now high-passed at 150 Hz so the bass stays centred; level trims redone. New Init program first in the list and as the start state, so factory programs now start at program 1 and a project that remembers a program by number lands one earlier. 0.2.2: Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. 0.2.2 tested on an MPC Key 61 (2026-12-14).",
         "truncated": false
-      },
-      {
-        "tag": "v0.2.0",
-        "name": "Quad Dreamz 0.2.0",
-        "prerelease": false,
-        "published_at": "2026-12-10T16:49:04Z",
-        "html_url": "https://github.com/GreasyCratez/QuadDreamz/releases/tag/v0.2.0",
-        "body": "First public release of Quad Dreamz, a rack multi-effect for Akai MPC standalone.\n\n- EQ, chorus / flange / detune / phaser or rotor, delay (mono, stereo, ping-pong, 8-tap) and reverb running at once, in seven configurations\n- 90 factory programs plus 5 bent ones, ring modulator and resonators\n- Plate, Room, Chamber and Hall tuned against captures of a real unit\n- Rack face on every page with a menu-dive LCD below it, and a circuit-bent BENT page\n- Also runs on the MPC Sample as a Knob FX (firmware 1.4.0+)\n\nTested on the MPC Key 61, MPC OS 3.10.1.12. Needs MPC OS 3.10.1 or later with External plugins enabled (Preferences, Enhancements (Beta), Enable Enhancements and External Plugin Support).\n\n`-mpc-sdk.zip` is one folder to copy into `VST2 Plugins` on a drive.\n\nCommunity: https://greasy.wtf/discord · All plugins: https://greasy.wtf/cratez\n",
-        "truncated": false
       }
     ],
     "inspections": {
       "quaddreamz": {
         "latest": {
-          "fingerprint": "sha256:bd5b0bd8e8842a6f3d2124003c8a269f0016d3425dd77b92dca597d6820475ab",
+          "fingerprint": "sha256:ac0b89775110c091a3f19141d6e6c0b9646ecefe2caef03ce7555d58774d036a",
           "controls": {
             "name": "Quad Dreamz",
-            "version": "0.2.3",
+            "version": "0.2.4",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -8563,8 +8619,8 @@
     "database_id": 1490487345,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-19T19:19:11Z",
-    "last_commit_at": "2026-12-19T19:19:11Z",
+    "pushed_at": "2026-12-29T00:17:28Z",
+    "last_commit_at": "2026-12-29T00:07:12Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -8572,10 +8628,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-18T15:36:19Z"
+      "tag": "v0.2.1",
+      "published_at": "2026-12-29T00:17:36Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Tallyz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:17:36Z",
+        "html_url": "https://github.com/GreasyCratez/Tallyz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tallyz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nTallyz 0.2.1: Switching presets quickly is much lighter on the MPC. Sound, parameters and presets are unchanged.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Tallyz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "Tallyz 0.2.0",
@@ -8593,24 +8658,15 @@
         "html_url": "https://github.com/GreasyCratez/Tallyz/releases/tag/v0.1.4",
         "body": "Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.",
         "truncated": false
-      },
-      {
-        "tag": "v0.1.3",
-        "name": "Tallyz 0.1.3",
-        "prerelease": false,
-        "published_at": "2026-12-10T13:52:22Z",
-        "html_url": "https://github.com/GreasyCratez/Tallyz/releases/tag/v0.1.3",
-        "body": "Skin only. The footswitch status LED now glows when the pedal is on and stays dark when it is off, so its state reads at a glance on the MPC screen. Sound, parameters and Q-Links are unchanged.\n\nInstall: copy the folder from the zip for your MPC into a VST2 Plugins folder (MPC OS 3.10.1 or later, External Plugin Support on). Also runs on the MPC Sample as Knob FX (firmware 1.4.0+).",
-        "truncated": false
       }
     ],
     "inspections": {
       "tallyz": {
         "latest": {
-          "fingerprint": "sha256:a60ca6193becc883168e1d0afee74954ee2e1ebe95a3e62c0de99ec2bfb4697e",
+          "fingerprint": "sha256:b227da5189ca275d12cd1935f363ee9b0935f0ea6b4616b114a3653e6d4daa37",
           "controls": {
             "name": "Tallyz",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -8841,8 +8897,8 @@
     "database_id": 1509711207,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-24T06:28:29Z",
-    "last_commit_at": "2026-12-24T04:27:32Z",
+    "pushed_at": "2026-12-29T00:14:52Z",
+    "last_commit_at": "2026-12-29T00:04:23Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -8850,10 +8906,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-24T06:28:43Z"
+      "tag": "v0.1.1",
+      "published_at": "2026-12-29T00:14:56Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Throatz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:14:56Z",
+        "html_url": "https://github.com/GreasyCratez/Throatz/releases/tag/v0.1.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Throatz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThroatz 0.1.1: Switching presets quickly is much lighter on the MPC. Sound, parameters and presets are the same.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Throatz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Throatz 0.1.0",
@@ -8867,10 +8932,10 @@
     "inspections": {
       "throatz": {
         "latest": {
-          "fingerprint": "sha256:fee48779b1080b72ac44b0ca31855c7516c3ef34d636065bcdd9dfabfb8c6841",
+          "fingerprint": "sha256:36d4852e1908fdf9725ab3240ecce6f069eece02a0754858bf9069a6da0887d7",
           "controls": {
             "name": "Throatz",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -10374,7 +10439,7 @@
     "pushed_at": "2026-12-27T23:14:09Z",
     "last_commit_at": "2026-12-27T23:14:07Z",
     "contributors": 3,
-    "open_issues": 41,
+    "open_issues": 42,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -16437,8 +16502,8 @@
     "database_id": 1410436897,
     "stars": 327,
     "forks": 39,
-    "pushed_at": "2026-12-28T21:55:47Z",
-    "last_commit_at": "2026-12-28T20:09:03Z",
+    "pushed_at": "2026-12-29T00:16:23Z",
+    "last_commit_at": "2026-12-29T00:16:23Z",
     "contributors": 4,
     "open_issues": 31,
     "license": "GPL-3.0",
@@ -17697,7 +17762,7 @@
     "pushed_at": "2026-12-28T21:38:28Z",
     "last_commit_at": "2026-12-28T21:38:28Z",
     "contributors": 163,
-    "open_issues": 125,
+    "open_issues": 129,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -18440,7 +18505,7 @@
     "database_id": 1437861950,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-28T23:38:52Z",
+    "pushed_at": "2026-12-29T00:59:50Z",
     "last_commit_at": "2026-12-28T15:54:59Z",
     "contributors": 1,
     "open_issues": 0,
