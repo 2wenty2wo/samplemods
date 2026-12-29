@@ -4,6 +4,7 @@ description: >-
   from the SD card in another app using Android’s file picker. Access is read-only.
 repo: bartvw/CardReaderForMPC
 author: bartvw
+status: archived
 source: open
 audience: [musician]
 tags: [android, usb, sd-card, file-transfer]
