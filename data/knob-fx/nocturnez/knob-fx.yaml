@@ -1,0 +1,18 @@
+name: Nocturnez
+description: >-
+  Slide the pitch of reverb tails by changing the room size, then add shimmer or shape the texture. Runs as a Knob FX on the MPC Sample, with Length, Size and Reverb on the knobs and Shimmer, High Cut and Texture on Shift.
+repo: GreasyCratez/Nocturnez
+author: GreasyCratez
+status: experimental # tested.json: "device": "MPC Key 61"; no MPC Sample hardware test recorded.
+tags:
+  - vst
+  - effect
+  - reverb
+  - pitch
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

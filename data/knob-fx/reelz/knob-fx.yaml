@@ -1,0 +1,18 @@
+name: Reelz
+description: >-
+  Choose a tape deck and blend its driven sound with the dry signal. Runs as a Knob FX on the MPC Sample, with Deck, Drive and Mix on the knobs and Calib, Bias and Enhance on Shift.
+repo: GreasyCratez/Reelz
+author: GreasyCratez
+status: experimental # tested.json: "device": "MPC Key 61"; no MPC Sample hardware test recorded.
+tags:
+  - vst
+  - effect
+  - tape
+  - lo-fi
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.

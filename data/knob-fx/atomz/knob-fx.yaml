@@ -1,0 +1,18 @@
+name: Atomz
+description: >-
+  Chop echoes into grains, reverse them or freeze them into shifting clouds of pitch. Runs as a Knob FX on the MPC Sample, with Chop, Dly/Ptch and Param on the knobs and Mode, Fdbk and Blend on Shift.
+repo: GreasyCratez/Atomz
+author: GreasyCratez
+status: experimental # tested.json: "device": "MPC Key 61"; no MPC Sample hardware test recorded.
+tags:
+  - vst
+  - effect
+  - granular
+  - delay
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
