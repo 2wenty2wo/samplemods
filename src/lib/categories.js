@@ -201,19 +201,20 @@ export function updatedAt(entry) {
 
 /** The sort dropdown on the catalog and maker pages. */
 export const SORT_OPTIONS = [
+  { value: "popular", label: "Popular" },
   { value: "name", label: "Name (A–Z)" },
   { value: "added", label: "Newly added" },
   { value: "updated", label: "Recently updated" },
   { value: "stars", label: "GitHub stars (most first)" }
 ];
 
-/** The first option is the default once the hearts API is available. */
+/** Offer Most loved once the hearts API is available. */
 export const LOVED_SORT_OPTION = { value: "loved", label: "Most loved" };
 
 /** @param {boolean} [includeLoved] */
 export function sortOptions(includeLoved = false) {
   if (!includeLoved) return SORT_OPTIONS;
-  return [LOVED_SORT_OPTION, ...SORT_OPTIONS];
+  return [SORT_OPTIONS[0], LOVED_SORT_OPTION, ...SORT_OPTIONS.slice(1)];
 }
 
 /** @param {string | null | undefined} value @param {boolean} includeLoved */
@@ -224,7 +225,7 @@ export function sortFromParam(value, includeLoved) {
 
 /**
  * A sorted copy of `entries` for a SORT_OPTIONS value; anything else sorts by name.
- * @template {Parameters<typeof updatedAt>[0] & { id?: string, name: string, stars?: number | null, added?: string | null }} T
+ * @template {Parameters<typeof updatedAt>[0] & { id?: string, name: string, popular?: number, stars?: number | null, added?: string | null }} T
  * @param {T[]} entries
  * @param {string} sort
  * @param {Record<string, number> | null} [heartCounts]
@@ -233,6 +234,7 @@ export function sortFromParam(value, includeLoved) {
 export function sortEntries(entries, sort, heartCounts = null) {
   const byName = (/** @type {T} */ a, /** @type {T} */ b) => a.name.localeCompare(b.name);
   return [...entries].sort((a, b) => {
+    if (sort === "popular") return (b.popular ?? 0) - (a.popular ?? 0) || byName(a, b);
     if (sort === "loved" && heartCounts) {
       const aCount = a.id ? (heartCounts[a.id] ?? 0) : 0;
       const bCount = b.id ? (heartCounts[b.id] ?? 0) : 0;

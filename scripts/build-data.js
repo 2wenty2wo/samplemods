@@ -21,6 +21,7 @@ import {
 import { collectReleaseHistory, buildEntryReleaseHistories, releaseMatcher } from './release-history.js';
 import { buildMakers, readMakerProfiles } from './makers.js';
 import { HEARTS_API_BASE, fetchHeartCounts } from '../src/lib/hearts.js';
+import { popularRanks } from './popular.js';
 import { readmeForEntry } from './readme-cache.js';
 import { buildSceneStats, collectCatalogGrowth } from './scene-stats.js';
 import {
@@ -278,6 +279,7 @@ if (fs.existsSync(contributorsPath)) {
 
 /** @type {Array<Record<string, unknown>>} */
 const mods = [];
+const readmes = new Map();
 for (const { id, section, dir, record: raw, media } of entries) {
 	const gh = raw.repo ? github[raw.repo] ?? {} : {};
 	const watchItems = !raw.repo && Array.isArray(watchState[id]?.items) ? watchState[id].items : [];
@@ -295,9 +297,12 @@ for (const { id, section, dir, record: raw, media } of entries) {
 	// Two repository 404s suppress links until recovery, without changing editorial status.
 	const unavailableRepo = raw.status === 'removed' || repoHealth?.[raw.repo] === 2 ? raw.repo : null;
 	const markdownOptions = { repo: raw.repo, website: raw.website, status: raw.status, repoUnavailable: !!unavailableRepo, branch: gh.default_branch ?? 'main', readmePath: sourcePath, name: raw.name };
-	const readmeText = raw.readme_link_only || !fs.existsSync(readmePath) ? ''
-		: fromRepo ? readmeForEntry(fs.readFileSync(readmePath, 'utf8'), raw.readme_path)
-			: fs.readFileSync(readmePath, 'utf8');
+	if (fs.existsSync(mirroredReadmePath)) {
+		readmes.set(id, readmeForEntry(fs.readFileSync(mirroredReadmePath, 'utf8'), raw.readme_path));
+	}
+	const readmeText = raw.readme_link_only ? ''
+		: fromRepo ? readmes.get(id) ?? ''
+			: fs.existsSync(aboutPath) ? fs.readFileSync(aboutPath, 'utf8') : '';
 	const ghReleases = [...(gh.releases ?? [])].sort((a, b) => {
 		const aTime = Date.parse(a?.published_at ?? '');
 		const bTime = Date.parse(b?.published_at ?? '');
@@ -476,6 +481,13 @@ for (const mod of mods) {
 
 mods.sort((a, b) => String(a.name).localeCompare(String(b.name)));
 
+// Heart counts at build time, so pages prerender in their final order. Empty when the API is unreachable.
+const heartsSnapshot = await fetchHeartCounts(HEARTS_API_BASE, (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(5000) }));
+const counts = heartsSnapshot.ok ? heartsSnapshot.counts : {};
+fs.writeFileSync(path.join(root, 'src/lib/hearts-snapshot.json'), JSON.stringify(counts) + '\n');
+const ranks = popularRanks(mods, counts, readmes);
+for (const mod of mods) mod.popular = ranks.get(mod.id).score;
+
 const json = JSON.stringify(mods, null, 2) + '\n';
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, json);
@@ -501,9 +513,6 @@ console.log(`Release history: ${history.releases.length} tags from ${history.sna
 fs.mkdirSync(path.dirname(catalogMetaPath), { recursive: true });
 fs.writeFileSync(catalogMetaPath, JSON.stringify({ stars: catalogStars }, null, 2) + '\n');
 
-// Heart counts at build time, so pages prerender in their final order. Empty when the API is unreachable.
-const heartsSnapshot = await fetchHeartCounts(HEARTS_API_BASE, (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(5000) }));
-fs.writeFileSync(path.join(root, 'src/lib/hearts-snapshot.json'), JSON.stringify(heartsSnapshot.ok ? heartsSnapshot.counts : {}) + '\n');
 console.log(
 	`Wrote ${mods.length} catalog entries to ${path.relative(root, outPath)} and ${path.relative(root, publicCatalogPath)}`
 );

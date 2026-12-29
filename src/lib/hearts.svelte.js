@@ -8,7 +8,7 @@ import {
 } from '#lib/hearts.js';
 import snapshot from '#lib/hearts-snapshot.json';
 
-/** True when this build baked in heart counts, so Most loved is the default sort from the first paint. */
+/** True when this build baked in heart counts, so Most loved is available on first paint. */
 export const HEARTS_SNAPSHOT_READY = Object.keys(snapshot).length > 0;
 
 let initialized = false;

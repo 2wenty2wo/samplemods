@@ -203,7 +203,7 @@ try {
 	assert.throws(() => readEntries(dataDir), /missing mod.yaml/);
 	fs.renameSync(path.join(dataDir, 'mods/host/app.yaml'), path.join(dataDir, 'mods/host/mod.yaml'));
 	fs.mkdirSync(path.join(fixture, 'scripts'));
-	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'downloads.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'firmware-decisions.js', 'youtube.js', 'readme-cache.js']) {
+	for (const file of ['makers.js', 'release-history.js', 'scene-stats.js', 'catalog.js', 'downloads.js', 'build-data.js', 'render-markdown.js', 'watch.js', 'check-star-list.js', 'compat.js', 'firmware-watch.js', 'firmware-decisions.js', 'youtube.js', 'readme-cache.js', 'popular.js']) {
 		fs.copyFileSync(path.join(root, 'scripts', file), path.join(fixture, 'scripts', file));
 	}
 	fs.mkdirSync(path.join(fixture, 'src', 'lib'), { recursive: true });
@@ -467,6 +467,7 @@ try {
 	assert.deepEqual(output.find((entry) => entry.id === 'host').derived, ['fork']);
 	assert.deepEqual(output.find((entry) => entry.id === 'host').plugins, ['fx']);
 	for (const rows of [output, JSON.parse(fs.readFileSync(path.join(fixture, 'static/catalog.json')))]) {
+		assert.ok(rows.every(row => Number.isFinite(row.popular) && row.popular >= 0 && row.popular <= 1 / 11));
 		const byId = Object.fromEntries(rows.map(row => [row.id, row]));
 		assert.deepEqual(byId.fx.compatible_fx, ['tube']);
 		assert.deepEqual(byId.tube.fx_panels, ['fx', 'second']);

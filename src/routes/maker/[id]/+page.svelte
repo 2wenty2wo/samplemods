@@ -6,7 +6,7 @@
 	import { sectionLabel, initials, sortOptions, sortEntries } from '#lib/categories.js';
 	import { formatCatalogDate } from '#lib/format-date.js';
 	import { sumHeartCounts } from '#lib/hearts.js';
-	import { hearts } from '#lib/hearts.svelte.js';
+	import { hearts, HEARTS_SNAPSHOT_READY } from '#lib/hearts.svelte.js';
 	import GithubLogo from '#lib/GithubLogo.svelte';
 	import HeartIcon from '#lib/HeartIcon.svelte';
 	import { createCatalogSort } from '#lib/catalog-sort.svelte.js';
@@ -18,7 +18,7 @@
 	let { data } = $props();
 	const maker = $derived(data.maker);
 	let section = $state('');
-	const sort = createCatalogSort();
+	const sort = createCatalogSort(HEARTS_SNAPSHOT_READY ? 'loved' : 'name');
 	let showAll = $state(false);
 	/** @type {Record<string, boolean>} */
 	let pixelatedUrls = $state({});

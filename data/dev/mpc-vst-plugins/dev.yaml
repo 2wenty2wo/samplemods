@@ -2,6 +2,7 @@ name: Open MPC Plugin Toolchain
 description: >-
   Build, skin, test and catalog native VST2 plugins for Akai MPC OS standalone, including pages and
   Knob FX support documented for the MPC Sample.
+multi_device: true
 repo: open-mpc/mpc-vst-plugins
 author: open-mpc
 website: https://open-mpc.github.io/mpc-vst-plugins/

@@ -6,7 +6,6 @@
 	import CategoryChip from '#lib/components/CategoryChip.svelte';
 	import EntryCard from '#lib/components/EntryCard.svelte';
 	import mods from '#lib/data.json';
-	import { hearts } from '#lib/hearts.svelte.js';
 	import { absoluteUrl, defaultShareImage } from '#lib/seo.js';
 	import {
 		sectionGlow,
@@ -142,11 +141,7 @@
 	);
 
 	const topHubs = $derived((scene.top_hubs_by_incoming_links ?? []).slice(0, 6));
-	const mostLoved = $derived(
-		hearts.available
-			? sortEntries(mods.filter((mod) => hearts.rankCounts[mod.id] > 0), 'loved', hearts.rankCounts).slice(0, 6)
-			: []
-	);
+	const popular = sortEntries(mods, 'popular').slice(0, 6);
 	/** @type {Record<string, boolean>} */
 	let pixelatedUrls = $state({});
 
@@ -526,13 +521,13 @@
 		</section>
 	</div>
 
-	{#if mostLoved.length}
-		<section class="scene-panel mpc-panel" aria-labelledby="loved-heading">
+	{#if popular.length}
+		<section class="scene-panel mpc-panel" aria-labelledby="popular-heading">
 			<div class="scene-panel-head">
-				<h2 id="loved-heading" class="scene-panel-title">Most loved</h2>
+				<h2 id="popular-heading" class="scene-panel-title">Popular</h2>
 			</div>
-			<ol class="loved-grid">
-				{#each mostLoved as mod (mod.id)}
+			<ol class="popular-grid">
+				{#each popular as mod (mod.id)}
 					<li><EntryCard {mod} {pixelatedUrls} {onScreenImageLoad} /></li>
 				{/each}
 			</ol>
@@ -740,7 +735,7 @@
 		gap: 1.35rem;
 	}
 
-	.loved-grid {
+	.popular-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1.25rem;
@@ -749,7 +744,7 @@
 		list-style: none;
 	}
 
-	.loved-grid li {
+	.popular-grid li {
 		display: flex;
 		min-width: 0;
 	}
@@ -1093,7 +1088,7 @@
 	}
 
 	@media (max-width: 900px) {
-		.loved-grid {
+		.popular-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
@@ -1103,7 +1098,7 @@
 	}
 
 	@media (max-width: 640px) {
-		.loved-grid {
+		.popular-grid {
 			grid-template-columns: 1fr;
 			gap: 0.75rem;
 		}

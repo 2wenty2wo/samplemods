@@ -2,6 +2,7 @@ name: OpenMPC
 description: >-
   A community directory of standalone plugins and addins for Akai MPC and Force, with an MPC Sample
   filter plus installation and development docs.
+multi_device: true
 repo: open-mpc/open-mpc.github.io
 author: open-mpc
 tags:

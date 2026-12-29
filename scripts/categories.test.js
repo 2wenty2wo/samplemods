@@ -505,25 +505,25 @@ assert.match(
 );
 
 // hiddenFilterCount: every firmware x sort value the phone "More filters" badge can see,
-// including unknown ones. Invariant: count = (firmware is a real filter) + (sort is not Name).
+// including unknown ones. Invariant: count = (firmware is a real filter) + (sort is valid and not Popular).
 {
   const firmwares = ["", "1.4", "1.3", "none", "9.9", "1.4 ", null, undefined];
-  const sorts = ["name", "stars", "added", "released", "updated", "loved", "bogus", "", null, undefined];
+  const sorts = ["popular", "name", "stars", "added", "released", "updated", "loved", "bogus", "", null, undefined];
   for (const firmware of firmwares) {
     for (const sort of sorts) {
       const count = hiddenFilterCount({ firmware, sort });
       const expected =
         (["1.4", "1.3", "none"].includes(firmware) ? 1 : 0) +
-        (["stars", "added", "updated"].includes(sort) ? 1 : 0);
+        (["name", "stars", "added", "updated"].includes(sort) ? 1 : 0);
       assert.equal(count, expected, `firmware=${firmware} sort=${sort}`);
       assert.ok(Number.isInteger(count) && count >= 0 && count <= 2);
       assert.equal(count === 0, expected === 0, "badge is off exactly when no hidden filter is on");
     }
   }
   assert.equal(hiddenFilterCount(), 0);
-  assert.equal(hiddenFilterCount({ sort: "loved", showLovedSort: true }), 0);
+  assert.equal(hiddenFilterCount({ sort: "loved", showLovedSort: true }), 1);
   assert.equal(hiddenFilterCount({ sort: "name", showLovedSort: true }), 1);
-  assert.equal(hiddenFilterCount({ firmware: "1.4", sort: "name" }), 1);
+  assert.equal(hiddenFilterCount({ firmware: "1.4", sort: "name" }), 2);
   assert.equal(hiddenFilterCount({ firmware: "", sort: "updated" }), 1);
   assert.equal(hiddenFilterCount({ firmware: "none", sort: "stars" }), 2);
 }
@@ -561,18 +561,18 @@ assert.match(
   assert.equal(names("updated"), "BAC");
   assert.equal(names("bogus"), "ABC");
   assert.equal(list[0].name, "B", "sortEntries does not reorder its input");
-  assert.deepEqual(SORT_OPTIONS.map((o) => o.value), ["name", "added", "updated", "stars"]);
-  assert.deepEqual(sortOptions(false).map((o) => o.value), ["name", "added", "updated", "stars"]);
-  assert.deepEqual(sortOptions(true).map((o) => o.value), ["loved", "name", "added", "updated", "stars"]);
+  assert.deepEqual(SORT_OPTIONS.map((o) => o.value), ["popular", "name", "added", "updated", "stars"]);
+  assert.deepEqual(sortOptions(false).map((o) => o.value), ["popular", "name", "added", "updated", "stars"]);
+  assert.deepEqual(sortOptions(true).map((o) => o.value), ["popular", "loved", "name", "added", "updated", "stars"]);
   for (const param of [null, "", "bogus"]) {
-    assert.equal(sortFromParam(param, false), "name");
-    assert.equal(sortFromParam(param, true), "loved");
+    assert.equal(sortFromParam(param, false), "popular");
+    assert.equal(sortFromParam(param, true), "popular");
   }
   for (const { value } of sortOptions(false)) {
     assert.equal(sortFromParam(value, false), value);
     assert.equal(sortFromParam(value, true), value);
   }
-  assert.equal(sortFromParam("loved", false), "name");
+  assert.equal(sortFromParam("loved", false), "popular");
   assert.equal(sortFromParam("loved", true), "loved");
   assert.equal(LOVED_SORT_OPTION.label, "Most loved");
 

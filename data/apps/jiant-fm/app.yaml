@@ -2,6 +2,7 @@ name: JIANT FM
 description: >-
   A standalone instrument with synth, drum, sample and granular engines. This MPC Sample preview
   starts from microSD and takes over the screen; press the wheel to return to the stock app.
+multi_device: true
 repo: juanjiant-bit/JIANT
 release_prefix: ports-V # The current MPC Sample tags; other standalones use ports-live-.
 readme_path: ports/mpc-sample/README.md # The MPC Sample port's guide; the root README is the M-VAVE FM-1's.
