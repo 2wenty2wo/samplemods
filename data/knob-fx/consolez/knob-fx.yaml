@@ -1,6 +1,6 @@
 name: Consolez
 description: >-
-  Turn a sample into a rotary organ, tape flute or electric reed. Pick a voice and blend it with the original sound. Hold Shift to adjust modulation, key click and drive.
+  Turn a sample into a rotary organ, tape flute or electric reed. Runs as a Knob FX on the MPC Sample, with Voice, Organ and Dry on the knobs and Mod, Click and Drive on Shift.
 repo: GreasyCratez/Consolez
 author: GreasyCratez
 readme_link_only: true

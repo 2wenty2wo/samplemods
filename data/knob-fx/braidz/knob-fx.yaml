@@ -1,6 +1,6 @@
 name: Braidz
 description: >-
-  Blend parallel treatments of a sound with Mix, Body and Edge. Hold Shift to adjust the echo level, set the delay time and choose a space recipe. The full Blender controls require a touch screen.
+  Blend parallel treatments of a sound; the full Blender controls require a touch screen. Runs as a Knob FX on the MPC Sample, with Mix, Body and Edge on the knobs and Space, Time and Rcp C on Shift.
 repo: GreasyCratez/Braidz
 author: GreasyCratez
 readme_link_only: true

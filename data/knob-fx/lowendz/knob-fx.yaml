@@ -1,6 +1,6 @@
 name: Lowendz
 description: >-
-  Turn guitar, keys or a loop into a bass line. Choose a bass voice and blend it with the original sound, then hold Shift to shape the voice and add drive.
+  Turn guitar, keys or a loop into a bass line. Runs as a Knob FX on the MPC Sample, with Voice, Effect and Dry on the knobs and Ctrl 1, Ctrl 2 and Drive on Shift.
 repo: GreasyCratez/Lowendz
 author: GreasyCratez
 readme_link_only: true
