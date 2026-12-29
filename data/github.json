@@ -52,8 +52,8 @@
     "database_id": 1486300159,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2026-12-29T12:12:24Z",
-    "last_commit_at": "2026-12-29T12:12:08Z",
+    "pushed_at": "2026-12-29T15:54:09Z",
+    "last_commit_at": "2026-12-29T15:48:15Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -71,8 +71,8 @@
         "prerelease": false,
         "published_at": "2026-12-29T11:50:21Z",
         "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.32",
-        "body": "# SamplOS changelog\n\n## v0.1.0-beta.157-instruments.32\n\n- **Shifted Sample Edit pad shortcuts.** Hold SHIFT in the Sample Edit tool grid and tap Pad 2 for Layers, Pad 3 for Mute Targets, Pad 4 for Link To, or Pad 5 for Mute Group, opening each panel directly without navigating through the Pad editor. Link To and Mute Group open the Pad editor with the corresponding field selected; B1 returns to the Pad editor. The shortcut preserves the source pad and its settings.\n\n## v0.1.0-beta.157-instruments.31\n\n- **Live Knob FX.** Assigned effects remain audible after closing the panel. Recorded Arranger clips still control their assigned knobs during playback.\n- **Built-in effect parameters.** Select a knob and press B2 Params to edit controls such as delay time, reverb decay, or Soft Clipper ceiling and output. B3 Defaults resets the selected effect. Save the project to keep the edits.\n- **Flatten Pad.** Bake the pad’s live Knob FX and effect tails into its new WAV. Flatten removes the pad from the affected knobs. Master assignments switch to all 127 other pads. Undo and redo restore the WAV assignment and routes together.\n- **Knob FX routing and takes.** Assign effects to multiple pads across banks. Select and move recorded Knob FX clips directly in Arranger.\n- **Browser and Arranger.** Folder scans run in the background, long WAVs can stream from disk, and large arrangements open and draw more responsively.\n\n## v0.1.0-beta.157-instruments.29\n\n- **MP3 samples.** Search and preview WAV and MP3 files, load MP3s onto pads, and import them into Arranger. MP3s up to fifteen minutes are supported.\n- **Knob FX recording.** Takes capture the initial assigned effects and amounts from bar 1 beat 1.\n- **Explode drum clips.** In Arranger, select a drum clip, press SHIFT + Pad 13, then B3 to create an independent clip per pad in a collapsible folder. Press B2 to collapse or expand it.\n- **Sequence audition.** Press SHIFT + PLAY in Piano Roll or Drum Grid to switch between the current sequence alone and the sequence with the Arranger at project tempo.\n- **Pad Mixer.** Mix all eight pad banks (A–H), with eight insert slots per pad and the built-in Arranger Mixer effects available on every pad.\n- **Expansion search.** SamplOS stores expansion and sample search catalogs on the SD card so subsequent searches can reuse indexed pack, program and sample information.\n- **Project previews.** Automatic project previews start off. Enable them with K1 or audition the selected project manually with a pad.\n- **On-board manual.** The offline illustrated guide covers the new features and their hardware shortcuts.\n\n## v0.1.0-beta.157-instruments.28\n\n- **Stems and SmartKit.** The installer ZIP includes the worker and all four stem models. Extract the ZIP and copy the `autorun` and `SamplOS` folders to the SD card root. Merge `SamplOS` with the existing folder when updating to preserve projects and recordings.\n- **On-board manual.** Press SHIFT + Pad 8 to open Settings, then choose User Manual. The illustrated guide works offline and covers bundled Stems and SmartKit, fractional BPM, and the Piano Roll pad filter and colors.\n\n## v0.1.0-beta.157-instruments.27\n\n- **Fractional BPM.** Project Timing and Sequence Timing have separate whole-BPM and hundredths fields. Use the encoder to enter values such as 90.03 BPM.\n- **Piano Roll.** SEQ opens Piano Roll and SHIFT + B1 switches to Drum Grid. In Piano Roll, SHIFT + PAD FX opens the picker. Filter one or more pads and use the matching colors on notes, pad tiles, and MPC pad lights.\n- **New-project defaults.** New projects start at 90 BPM with 1/16 Time Correct, record quantize, metronome, and count-in enabled. Saved and recovered projects restore their own settings.\n- **Song mode.** Improved note handoffs when moving between sequences.\n\n## v0.1.0-beta.157-instruments.26\n\n- **Live pad erase.** While a sequence plays on Main, hold ERASE and a pad. SamplOS removes that pad’s hits as the playhead reaches them and stops when you release either control.\n- **Sample Edit and Trim.** Start and End show exact frames and times, and the waveform shades audio outside the playable range. Turn K1 or K3 to move a marker, hold SHIFT for single-frame movement, and press SHIFT + B3 to crop.\n- **Pad Tune and Chop.** Tune opened from the tool grid edits the pad. B3 renders pitch and SHIFT + B3 analyzes key and BPM. Chop keeps the source waveform in view, merges the selected edge, and explains common assignment failures.\n- **Background sample edits.** Crop, Normalize, Bit Reduce, and Channels write new WAVs in the background. A finished edit checks its original target before applying.\n- **Audio performance and recovery.** Reduced processing overhead for stereo USB and Arranger playback. Improved recovery from interrupted audio transfers and fixed bugs in recording, slice playback, and stereo echo.\n\n## v0.1.0-beta.157-instruments.25\n\n- **USB MIDI and DAW sync.** Play and record notes or chords from a computer over USB-C. Follow the DAW’s MIDI clock and transport, or send sequenced notes to USB-C or TRS MIDI Out.\n- **Live MIDI Out.** Play DAW instruments from the pads and 16 Levels, including chords, progressions, ratchets, and arpeggios. Pitch mode follows the selected octave, key, and scale.\n- **Arranger MIDI output.** Set a destination and channel per track. Explicitly routed tracks play together as the transport runs. Choose local playback, external playback, or both.\n- **Arranger MIDI input.** Give each sequence track its own input port and channel, turn monitoring on or off, and arm multiple tracks for the same take. Recording follows the armed tracks as you move the cursor.\n- **MIDI Settings.** Expand MIDI in Settings with B2 or an encoder press to find Clock In, Out, Out Channel, and Live MIDI Out together.\n- **Live MIDI sample playback.** Incoming notes use a short fade on abrupt sample starts to reduce clicks.\n\n## v0.1.0-beta.157-instruments.24\n\n- **Copy Automation.** In the Arranger, press B3 to copy a clip or a multi-clip selection. When the clips overlap mixer or insert automation on their tracks, choose which lanes to copy. The footer shows B3 Copy while a clip and an automation lane are selected.\n- **Triplet Record Quantize.** In the Sequencer, B3 cycles through straight and triplet divisions. Triplets are marked T, from 1/4T through 1/128T. Projects saved with a triplet division require this release or later.\n- **Ratchet recording.** Opening 16 Levels from Main keeps rolls on the selected sequence and source pad when you arm recording, even in a project with an Arranger timeline.\n- **Pad and audition playback.** Sample starts and retriggers use a short smoothing ramp to reduce clicks and pops.\n\n## v0.1.0-beta.157-instruments.23\n\n- **Chop and Tune.** Chop follows the tapped pad in the selected sequence. Manual markers and unrecorded slice tuning save with the project. Retuning a recorded slice updates matching hits. Marker gestures can be undone in one step.\n- **Arranger time edits.** Ripple Insert and Ripple Delete add or remove bars across all tracks. Duplicate and Insert and Move Section share the same range editor.\n- **Playback pad lights.** Main and the sequence grid show hits from the selected sequence. Arranger shows hits from every playing sequence.\n- **User manual.** Added clearer AI sample generation setup and a Match Samples walkthrough. Updated recording instructions for the USB-C computer connection, rear inputs and built-in mic.\n\n## v0.1.0-beta.157-instruments.22\n\n- **Clearer setup.** Separate steps cover fresh cards, updates, firmware 1.4.0.8, and SampleBoot. Cards the MPC already reads can keep their current format and volume name.\n- **SamplOS data folder.** New installs use `SamplOS` for projects, recordings, sample edits, and optional audio packs. On launch, existing data moves to the new folder name only when it is available. Existing project references still resolve. If both folders already exist, both are preserved.\n\n## v0.1.0-beta.157-instruments.21\n\n- **Arranger Multi Copy.** Press SHIFT + PAD BANK to select several audio and pattern clips. B3 copies the group with its track placement and spacing intact. Occupied destinations cancel the copy, and one undo removes the whole group.\n- **Aligned track export.** In Arranger, press SHIFT + B3 and choose Aligned Tracks. Track WAVs include inserts and automation. Shared effects returns and a stereo reference mix are included, with every file starting at bar 1.\n- **Collect All and Save.** In Projects, press SHIFT + B1 to collect the editable project and its referenced samples, recordings, and imported keygroups into one folder you can move between cards.\n- **Project recovery.** SamplOS periodically saves a separate recovery snapshot while transport is stopped. At launch, Recover opens the snapshot as an unsaved project, and Discard clears it.\n- **Per-pad Sample Edit LFO.** Hold SHIFT in the Sample Edit grid and tap Pad 1. Each pad has its own LFO, with sine, triangle, and square shapes, pitch, level, pan, and cutoff targets, Hz or tempo-synced rates, and retrigger or free-running phase.\n- **Flatten Pad.** Print trim, pitch, varispeed, reverse, fades, gain, pan, envelope, EQ, and LFO into a new WAV. Baked controls reset to neutral so another layer of processing can be added.\n- **Chop and timing fixes.** The last Manual Chop slice keeps its Tune pitch when you return to Chop or resume adding markers. Sample pitch edits also follow through to sequence playback. The Arranger click follows the playing pattern clip’s time signature.\n- **Plug-in editor artwork.** Plug-in editors can display packaged raster artwork, including updated Channel Strip skins when the plug-in is installed.\n\n## v0.1.0-beta.157-instruments.20.chopsave\n\n- Manual Chop saves the complete marker set for each sequence and source pad, including moved markers and slices never used in recorded notes.\n- Cleared marker sets stay cleared after you save and reopen. Older projects can restore the slices their recorded notes use, and those notes keep their original playback ranges.\n- Assigned slice pads still open Trim after reopening a saved project. Projects saved with the new workspace format require this version or later.\n\n## v0.1.0-beta.157-instruments.20.chopfix\n\n- In zoomed Manual Chop, turn the encoder to select a field and push and turn to pan. Zoom stays anchored while the playhead moves.\n- Pressing CHOP in the Chop editor preserves its workspace. On a newly assigned slice, CHOP opens Trim so the slice stays intact.\n- Saves keep region counts and marker tables consistent, and existing projects with this mismatch can reopen using their valid regions.\n\n## v0.1.0-beta.157-instruments.20.sampleboot\n\n- SamplOS uses the SD card it boots from, regardless of volume name. Install it directly or launch it from SampleBoot on a shared card. Projects saved under the old card label still resolve their SD samples.\n\n## v0.1.0-beta.157-instruments.20.manual\n\n- Added step-by-step setup for the built-in mic, rear mono and stereo inputs, USB-C audio from a computer, and USB audio interfaces. Covers monitoring, wet and dry capture, and recording to pads or the Arranger.\n- Added an Arranger walkthrough from the first beat to a finished mix, including MIDI and audio takes, clip editing, playback and export.\n- Added a dedicated MPC Expansions and Keygroups chapter covering SD card setup, kit audition, program loading, layers and keygroup envelopes.\n- Expanded the mixer and insert FX guides with signal flow, track routing, sends, effect selection, insert order, Mix and bypass.\n\n## v0.1.0-beta.157-instruments.20",
-        "truncated": true
+        "body": "## SamplOS beta .32 for Akai MPC Sample\n\nDownload the installer ZIP for both offline sample generation and four-stem separation. **Powered by Stability AI.**\n\n- **One installer for both offline AI tools.** The ZIP includes the sample generator and its models in `SamplOS/AI/`, plus the four-stem worker, runtime and models in `SamplOS/StemRuntime/`. Copy or merge the supplied `SamplOS` folder at the microSD card root. No separate AI pack is needed. Powered by Stability AI.\n- **Shifted Sample Edit pad shortcuts.** Hold SHIFT in the Sample Edit tool grid and tap Pad 2 for Layers, Pad 3 for Mute Targets, Pad 4 for Link To, or Pad 5 for Mute Group, opening each panel directly without navigating through the Pad editor. Link To and Mute Group open the Pad editor with the corresponding field selected; B1 returns to the Pad editor. The shortcut preserves the source pad and its settings.\n\nExtract the ZIP and copy the `autorun` and `SamplOS` folders to the root of the microSD card. Merge the `SamplOS` folder on an existing card to keep projects and recordings. Follow the included README for your firmware.\n\nSHA-256 `d46df2b06bfc0afe8836cd76bcf4becb545c4917ad3b2a9b566936c948866554`\n\n[Full changelog](https://github.com/AldanisVigo/SamplOS-Releases/blob/main/CHANGELOG.md) · [Setup guide](https://mpcpluginlab.com/samplos#os-install)\n",
+        "truncated": false
       },
       {
         "tag": "v0.1.0-beta.157-instruments.31",
@@ -580,8 +580,8 @@
     "database_id": 1484786126,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-28T16:44:27Z",
-    "last_commit_at": "2026-12-28T16:37:59Z",
+    "pushed_at": "2026-12-29T15:47:52Z",
+    "last_commit_at": "2026-12-29T15:47:22Z",
     "contributors": 1,
     "open_issues": 3,
     "license": null,
@@ -9044,6 +9044,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Stringz": {
+    "full_name": "GreasyCratez/Stringz",
+    "database_id": 1514123519,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T18:31:28Z",
+    "last_commit_at": "2026-12-27T17:57:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A polyphonic effect that turns chords into string ensembles, synth pads and sustained layers.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-27T18:31:34Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Stringz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T18:31:34Z",
+        "html_url": "https://github.com/GreasyCratez/Stringz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Stringz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nStringz 0.1.0: first public release. A polyphonic effect that turns chords into string ensembles, synth pads and sustained layers.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Stringz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "stringz": {
+        "latest": {
+          "fingerprint": "sha256:509d39b271a97f14819535262e04feedade22a66a8517121c2280afbadcd5b9e",
+          "controls": {
+            "name": "Stringz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Voice",
+              "Effect",
+              "Dry"
+            ],
+            "shiftKnobs": [
+              "Ctrl 1",
+              "Ctrl 2",
+              "Attack"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Stutterz": {
     "full_name": "GreasyCratez/Stutterz",
     "database_id": 1486568567,
@@ -9396,6 +9452,45 @@
         }
       }
     },
+    "archived": false
+  },
+  "GreasyCratez/Tailz": {
+    "full_name": "GreasyCratez/Tailz",
+    "database_id": 1514051187,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-29T00:13:56Z",
+    "last_commit_at": "2026-12-29T00:03:20Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A convolution reverb that lets you stutter, stretch and freeze the tail while the first reflections stay clear.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-29T00:14:00Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Tailz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:14:00Z",
+        "html_url": "https://github.com/GreasyCratez/Tailz/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tailz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nTailz 0.2.0: A new DELETE FILE key on the FILES page removes captures you do not want, FILES shows a new capture, and preset picks are lighter. Saved projects do not change.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Tailz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.0",
+        "name": "Tailz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T17:23:26Z",
+        "html_url": "https://github.com/GreasyCratez/Tailz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tailz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nTailz 0.1.0: first public release. A convolution reverb that lets you stutter, stretch and freeze the tail while the first reflections stay clear.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Tailz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "GreasyCratez/Tallyz": {
@@ -10085,6 +10180,62 @@
               "Pitch 3",
               "Key",
               "Feedbk"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Trunkz": {
+    "full_name": "GreasyCratez/Trunkz",
+    "database_id": 1514033059,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T17:06:52Z",
+    "last_commit_at": "2026-12-27T17:06:40Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A suitcase electric piano preamp with two-lamp stereo vibrato, bark drive and three circuits.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-27T17:07:01Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Trunkz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T17:07:01Z",
+        "html_url": "https://github.com/GreasyCratez/Trunkz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Trunkz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nTrunkz 0.1.0: first public release. A suitcase electric piano preamp with two-lamp stereo vibrato, bark drive and three circuits.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Trunkz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "trunkz": {
+        "latest": {
+          "fingerprint": "sha256:86a7b76abbcea777f01cadb9c8c7a0498cb76dda645298965c945dda1ffc30cb",
+          "controls": {
+            "name": "Trunkz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Speed",
+              "Intens",
+              "Bark"
+            ],
+            "shiftKnobs": [
+              "Bass",
+              "Treble",
+              "Circuit"
             ],
             "changes": []
           }
@@ -11480,8 +11631,8 @@
     "database_id": 1456339402,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-26T13:02:43Z",
-    "last_commit_at": "2026-12-26T13:02:42Z",
+    "pushed_at": "2026-12-29T15:00:13Z",
+    "last_commit_at": "2026-12-29T15:00:12Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -11510,8 +11661,8 @@
     "database_id": 1486191679,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-25T20:26:13Z",
-    "last_commit_at": "2026-12-25T20:26:12Z",
+    "pushed_at": "2026-12-29T15:19:05Z",
+    "last_commit_at": "2026-12-29T15:19:03Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -17360,16 +17511,43 @@
     "database_id": 1410436897,
     "stars": 328,
     "forks": 39,
-    "pushed_at": "2026-12-29T14:12:33Z",
-    "last_commit_at": "2026-12-29T10:24:16Z",
+    "pushed_at": "2026-12-29T15:59:50Z",
+    "last_commit_at": "2026-12-29T15:57:51Z",
     "contributors": 4,
-    "open_issues": 31,
+    "open_issues": 30,
     "license": "GPL-3.0",
     "description": "Custom firmware for M-VAVE FM-1",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [
+      {
+        "tag": "eng-sizes10976",
+        "name": "JIANT FM engine picker sizes10976",
+        "prerelease": true,
+        "published_at": "2026-12-29T15:44:08Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes10976",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-caad6fdab8ef",
+        "name": "JIANT FM engine picker caad6fdab8ef",
+        "prerelease": true,
+        "published_at": "2026-12-29T15:59:51Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-caad6fdab8ef",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-0f8760afa506",
+        "name": "JIANT FM engine picker 0f8760afa506",
+        "prerelease": true,
+        "published_at": "2026-12-29T15:34:39Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-0f8760afa506",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
       {
         "tag": "eng-spp2",
         "name": "JIANT FM engine picker spp2",
@@ -17434,33 +17612,6 @@
         "truncated": false
       },
       {
-        "tag": "eng-fixg2",
-        "name": "JIANT FM engine picker fixg2",
-        "prerelease": true,
-        "published_at": "2026-12-28T12:01:58Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-fixg2",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-fixg1",
-        "name": "JIANT FM engine picker fixg1",
-        "prerelease": true,
-        "published_at": "2026-12-28T12:01:57Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-fixg1",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-fe5f5d8ecb19",
-        "name": "JIANT FM engine picker fe5f5d8ecb19",
-        "prerelease": true,
-        "published_at": "2026-12-28T01:00:33Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-fe5f5d8ecb19",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
         "tag": "ports-V10.9.71-mpc1",
         "name": "JIANT FM V10.9.71-mpc1 for the MPC Sample (preview)",
         "prerelease": true,
@@ -17476,15 +17627,6 @@
         "published_at": "2026-12-27T01:57:03Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.69-mpc1",
         "body": "**JIANT FM V10.9.69 for the Akai MPC Sample: preview.** The FM-1's latest firmware, JIANT FM V10.9.69, as the MPC Sample's whole instrument, with the sample engines only a bigger CPU can run. Free and\nGPL-3.0. **Not yet tried on an MPC Sample: testers welcome.**\n\n| File | What it is |\n| --- | --- |\n| `JIANT-FM-MPC-Sample-V10.9.69-mpc1.zip` | JIANT FM for the **Akai MPC Sample**, started from the microSD card (README inside). |\n\n**New since the previous MPC preview (V10.9.07-mpc1):** the firmware up to **V10.9.69**.\n\n- **MUTANT**, a new engine in ADD's place: a growling voice of formants, a downsampler and drives, with its own CHAIN\n  (three OTTs, an EQ, a clipper) and a second wave (MORE: B MODE AMT).\n- **DRUM-X** punchier (REF kicks with a sub, the 808's clap, harder snares) and **WHEEL**'s additive spectra.\n- **The visual pages**: the four parameters on top, the one turning grows in its place, the drum and the engines'\n  pictures bigger.\n- **ARRANGE**: REC records the parts played as stretches, PRESETS moves through the song; **change project while\n  playing** without cutting the tails.\n- **MENU > SYSTEM > GENERATIVE ON/OFF** (only manual programming when OFF); **GLO > MIDI OUT** a channel per track;\n  **PANIC** cuts the reverb's, delay's and chorus's tails too.\n- A project loaded now keeps its reverb's PRE (it went to 0 when its reverb type differed from the one playing).\n\n**Still here from V10.9.07-mpc1:** the firmware up to **V10.9.07**.\n\n- **A euclidean and harmonic ARP**: the ARP page is **MODE, HITS, STEPS, OCT** (1–4, UP, DN or CTR), the MOD page\n  **RATE, GATE, DEST, AMT**; OCT+ held gives **ROT, SRC, E2, SWING**. New modes **HARM, INV, STACK2, SPIRAL, SKIP,\n  MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; each hit can move TIMB, DEC, PAN, CUT, VEL, GATE, RATCH or OCT. A\n  double tap on ARP is **LATCH**. Old songs sound the same.\n- **A chord identifier**: three keys or more held, the chord is named in the header (root, quality and extensions,\n  slash chords too).\n- **USER KITS**: a DRUM track saved on SAVE > USER keeps its whole DRUM-X kit (the 8 sounds, MODE, LAYER, SEND, TONE,\n  GLUE, GAIN, MATH ...), listed after the factory kits and at the end of PRESETS.\n- **ANIMAL > DOG**, a fifth mode: barks from small yaps to big woofs, GROWL, RASP, and with HOWL a held note glides\n  into a howl (or a whine); factory presets **DOG** and **HOWL**. PRESETS now says the preset's name when it loads one.\n- **GEN rewritten**: a new groove, an ostinato or pedal bass, minor and modal harmonies.\n- **A new look**: round shapes everywhere, option knobs in a flat colour per state (OFF dark, ON violet, each option\n  its own), the knobs' cards back at the top with larger numbers and names, coloured dots that drift like microscopic\n  beings behind the pages, the engines' creatures (snails, FM bugs, ANALOG's being) more alive and floating, no floor\n  line under them.\n- **SCL > SCENE is gone** (to come back redesigned): SCL is KEY → CHORD → HARMONY; a project saved with SCENE loads and\n  plays without it.\n\n**Still in this preview, from V10.8.92-mpc2 / mpc3:** the pads play at the velocity they are hit with (a curve made\nfor the MPC's pads), **SHIFT + pads 13..16** pick their sensitivity (**OFF**, **SOFT**, **NORMAL**, **HARD**: the\nFM-1's MENU > CONTROL > VELOCITY, kept on the card); the fader (KNOB 4) and K1..K3 are absolute (bottom the minimum,\ntop the maximum, waiting for the fader to pass the value after a page change).\n\n**Only on the MPC Sample's bigger CPU** (not on the FM-1):\n\n- **Every track its own 8 voices** (48 in all), no CPU cutbacks; the load measured on the MPC's CPU, CPU on the screen.\n- **SAMPLE**: one shot with experimental modes (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), triggers (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), a feedback comb, DESTROY and resampling.\n- **GRAIN**: granular, with travel modes (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback with\n  shimmer, LIVE on the input or the master, and resampling.\n- **DRUM-X's sample layer**: SMORPH from synth to sample on every sound, five blends, slots, slices or a keyed kit.\n- **16 sample slots** (60 s each), recording, and the **SAMPLE BROWSER** on the SAMPLE button; WAVs from\n  `JIANT/Samples` on the card.\n\nA project made on the MPC opens on an FM-1: SAMPLE and GRAIN tracks play as ANALOG there, DRUM-X as its synth kit.\nProjects of the earlier MPC previews open here with their SAMPLE and GRAIN tracks as they were.\n\n**Install (microSD card):**\n\n1. MPC Sample on firmware 1.3.0.12 (on another firmware JIANT does not start and the stock app keeps running).\n2. Back up the card. Move away any `autorun` folder at its top.\n3. Unzip and copy the `autorun` folder to the top of the card; do not change anything inside it (it replaces the\n   previous preview's; `JIANT/flash.img` and `JIANT/Samples` stay).\n4. Put WAVs in `JIANT/Samples` if you like. Switch the MPC on: the stock app starts, then JIANT takes over the screen.\n5. Push the wheel to go back to the stock app; delete `autorun` to uninstall (`JIANT/flash.img` keeps your music).\n\n**Try it in the browser first:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblems and test reports: [Issues](https://github.com/juanjiant-bit/JIANT/issues). Sources: [`ports/`](https://github.com/juanjiant-bit/JIANT/tree/main/ports).\n\n---\n\n**JIANT FM V10.9.69 para la Akai MPC Sample: preview.** El último firmware de la FM-1, JIANT FM V10.9.69, como el instrumento entero de la MPC Sample, con los motores de samples que solo un CPU más\ngrande puede correr. Gratis, GPL-3.0. **Todavía no se probó en una MPC Sample: buscamos testers.**\n\n**Nuevo desde la preview anterior para la MPC (V10.9.07-mpc1):** el firmware hasta **V10.9.69**.\n\n- **MUTANT**, un motor nuevo en el lugar de ADD: una voz que gruñe, con formantes, un downsampler y saturaciones, su\n  propia CHAIN (tres OTT, un EQ, un clipper) y una segunda onda (MORE: B MODE AMT).\n- **DRUM-X** con más golpe (bombos REF con sub, el clap de la 808, redoblantes más duros) y los espectros aditivos de\n  **WHEEL**.\n- **Las páginas visuales**: los cuatro parámetros arriba, el que gira crece en su lugar, la batería y los dibujos de\n  los motores más grandes.\n- **ARRANGE**: REC graba las partes tocadas como tramos, PRESETS recorre la canción; **cambiar de proyecto mientras\n  suena** sin cortar las colas.\n- **MENU > SYSTEM > GENERATIVE ON/OFF** (solo programación manual en OFF); **GLO > MIDI OUT** un canal por pista;\n  **PANIC** corta también las colas de la reverb, el delay y el chorus.\n- Un proyecto cargado ahora mantiene el PRE de su reverb (se iba a 0 si su tipo de reverb era otro que el que sonaba).\n\n**Sigue de V10.9.07-mpc1:** el firmware hasta **V10.9.07**.\n\n- **Un ARP euclídeo y armónico**: la página ARP es **MODE, HITS, STEPS, OCT** (1–4, UP, DN o CTR), la página MOD\n  **RATE, GATE, DEST, AMT**; con OCT+ apretado, **ROT, SRC, E2, SWING**. Modos nuevos **HARM, INV, STACK2, SPIRAL,\n  SKIP, MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; cada golpe puede mover TIMB, DEC, PAN, CUT, VEL, GATE, RATCH u\n  OCT. Doble toque en ARP es **LATCH**. Los temas viejos suenan igual.\n- **Un identificador de acordes**: con tres teclas o más apretadas, el acorde aparece en la cabecera (fundamental,\n  tipo y extensiones, también acordes con bajo).\n- **USER KITS**: una pista DRUM guardada en SAVE > USER guarda su kit DRUM-X entero (los 8 sonidos, MODE, LAYER, SEND,\n  TONE, GLUE, GAIN, MATH ...), en la lista después de los kits de fábrica y al final de PRESETS.\n- **ANIMAL > DOG**, un quinto modo: ladridos de chiquitos a enormes, GROWL, RASP, y con HOWL una nota sostenida sube\n  hasta un aullido (o un gemido); presets de fábrica **DOG** y **HOWL**. PRESETS ahora dice el nombre del preset al\n  cargarlo.\n- **GEN reescrito**: un groove nuevo, bajo ostinato o pedal, armonías menores y modales.\n- **Un look nuevo**: formas redondas en todo, knobs de opción con un color plano por estado (OFF oscuro, ON violeta,\n  cada opción el suyo), las tarjetas de los knobs otra vez arriba con números y nombres más grandes, puntitos de\n  colores que se mueven como seres microscópicos detrás de las páginas, los bichos de los motores (caracoles, bichitos\n  de FM, el ser de ANALOG) más vivos y flotando, sin línea de piso.\n- **SCL > SCENE ya no está** (vuelve rediseñado): SCL es KEY → CHORD → HARMONY; un proyecto guardado con SCENE carga y\n  suena sin él.\n\n**Sigue en esta preview, de V10.8.92-mpc2 / mpc3:** los pads suenan con la velocity del golpe (una curva hecha para\nlos pads de la MPC), **SHIFT + pads 13..16** eligen su sensibilidad (**OFF**, **SOFT**, **NORMAL**, **HARD**: MENU >\nCONTROL > VELOCITY de la FM-1, guardada en la tarjeta); el fader (KNOB 4) y K1..K3 son absolutos (abajo el mínimo,\narriba el máximo, esperando que el fader pase por el valor después de cambiar de página).\n\n**Solo en el CPU más grande de la MPC Sample** (no en la FM-1):\n\n- **Cada pista con sus 8 voces** (48 en total), sin recortes por CPU; la carga medida en el CPU de la MPC, CPU en pantalla.\n- **SAMPLE**: one shot con modos experimentales (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), disparos (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), un comb con feedback, DESTROY y resampleo.\n- **GRAIN**: granular, con recorridos (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback con\n  shimmer, LIVE sobre la entrada o el master, y resampleo.\n- **La capa de samples de DRUM-X**: SMORPH de la síntesis al sample en cada sonido, cinco mezclas, slots, slices o un\n  kit por teclas.\n- **16 slots de samples** (60 s cada uno), grabación y el **SAMPLE BROWSER** en el botón SAMPLE; WAVs desde\n  `JIANT/Samples` en la tarjeta.\n\nUn proyecto hecho en la MPC abre en una FM-1: las pistas SAMPLE y GRAIN suenan ahí como ANALOG, DRUM-X como su kit\nsintetizado. Los proyectos de las previews anteriores para la MPC abren acá con sus pistas SAMPLE y GRAIN como estaban.\n\n**Instalación (tarjeta microSD):**\n\n1. MPC Sample con el firmware 1.3.0.12 (con otro firmware JIANT no arranca y sigue la app de fábrica).\n2. Hacé un backup de la tarjeta. Si arriba de todo hay una carpeta `autorun`, movela a otro lado.\n3. Descomprimí y copiá la carpeta `autorun` arriba de todo en la tarjeta; no cambies nada adentro (reemplaza la de la\n   preview anterior; `JIANT/flash.img` y `JIANT/Samples` quedan).\n4. Si querés, poné WAVs en `JIANT/Samples`. Prendé la MPC: arranca la app de fábrica y después JIANT toma la pantalla.\n5. Apretá la rueda para volver a la app de fábrica; borrá `autorun` para desinstalar (`JIANT/flash.img` guarda tu música).\n\n**Probalo antes en el navegador:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblemas e informes de prueba: [Issues](https://github.com/juanjiant-bit/JIANT/issues).\n",
-        "truncated": false
-      },
-      {
-        "tag": "ports-V10.9.07-mpc1",
-        "name": "JIANT FM V10.9.07-mpc1 for the MPC Sample (preview)",
-        "prerelease": true,
-        "published_at": "2026-12-11T22:40:06Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/ports-V10.9.07-mpc1",
-        "body": "**JIANT FM V10.9.07 for the Akai MPC Sample: preview.** The FM-1's latest public firmware, JIANT FM V10.9.07, as the MPC Sample's whole instrument, with the sample engines only a bigger CPU can run. Free and\nGPL-3.0. **Not yet tried on an MPC Sample: testers welcome.**\n\n| File | What it is |\n| --- | --- |\n| `JIANT-FM-MPC-Sample-V10.9.07-mpc1.zip` | JIANT FM for the **Akai MPC Sample**, started from the microSD card (README inside). |\n\n**New since the previous MPC preview (V10.8.92-mpc3):** the firmware up to **V10.9.07**.\n\n- **A euclidean and harmonic ARP**: the ARP page is **MODE, HITS, STEPS, OCT** (1–4, UP, DN or CTR), the MOD page\n  **RATE, GATE, DEST, AMT**; OCT+ held gives **ROT, SRC, E2, SWING**. New modes **HARM, INV, STACK2, SPIRAL, SKIP,\n  MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; each hit can move TIMB, DEC, PAN, CUT, VEL, GATE, RATCH or OCT. A\n  double tap on ARP is **LATCH**. Old songs sound the same.\n- **A chord identifier**: three keys or more held, the chord is named in the header (root, quality and extensions,\n  slash chords too).\n- **USER KITS**: a DRUM track saved on SAVE > USER keeps its whole DRUM-X kit (the 8 sounds, MODE, LAYER, SEND, TONE,\n  GLUE, GAIN, MATH ...), listed after the factory kits and at the end of PRESETS.\n- **ANIMAL > DOG**, a fifth mode: barks from small yaps to big woofs, GROWL, RASP, and with HOWL a held note glides\n  into a howl (or a whine); factory presets **DOG** and **HOWL**. PRESETS now says the preset's name when it loads one.\n- **GEN rewritten**: a new groove, an ostinato or pedal bass, minor and modal harmonies.\n- **A new look**: round shapes everywhere, option knobs in a flat colour per state (OFF dark, ON violet, each option\n  its own), the knobs' cards back at the top with larger numbers and names, coloured dots that drift like microscopic\n  beings behind the pages, the engines' creatures (snails, FM bugs, ANALOG's being) more alive and floating, no floor\n  line under them.\n- **SCL > SCENE is gone** (to come back redesigned): SCL is KEY → CHORD → HARMONY; a project saved with SCENE loads and\n  plays without it.\n\n**Still in this preview, from V10.8.92-mpc2 / mpc3:** the pads play at the velocity they are hit with (a curve made\nfor the MPC's pads), **SHIFT + pads 13..16** pick their sensitivity (**OFF**, **SOFT**, **NORMAL**, **HARD**: the\nFM-1's MENU > CONTROL > VELOCITY, kept on the card); the fader (KNOB 4) and K1..K3 are absolute (bottom the minimum,\ntop the maximum, waiting for the fader to pass the value after a page change).\n\n**Only on the MPC Sample's bigger CPU** (not on the FM-1):\n\n- **Every track its own 8 voices** (48 in all), no CPU cutbacks; the load measured on the MPC's CPU, CPU on the screen.\n- **SAMPLE**: one shot with experimental modes (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), triggers (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), a feedback comb, DESTROY and resampling.\n- **GRAIN**: granular, with travel modes (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback with\n  shimmer, LIVE on the input or the master, and resampling.\n- **DRUM-X's sample layer**: SMORPH from synth to sample on every sound, five blends, slots, slices or a keyed kit.\n- **16 sample slots** (60 s each), recording, and the **SAMPLE BROWSER** on the SAMPLE button; WAVs from\n  `JIANT/Samples` on the card.\n\nA project made on the MPC opens on an FM-1: SAMPLE and GRAIN tracks play as ANALOG there, DRUM-X as its synth kit.\nProjects of the earlier MPC previews open here with their SAMPLE and GRAIN tracks as they were.\n\n**Install (microSD card):**\n\n1. MPC Sample on firmware 1.3.0.12 (on another firmware JIANT does not start and the stock app keeps running).\n2. Back up the card. Move away any `autorun` folder at its top.\n3. Unzip and copy the `autorun` folder to the top of the card; do not change anything inside it (it replaces the\n   previous preview's; `JIANT/flash.img` and `JIANT/Samples` stay).\n4. Put WAVs in `JIANT/Samples` if you like. Switch the MPC on: the stock app starts, then JIANT takes over the screen.\n5. Push the wheel to go back to the stock app; delete `autorun` to uninstall (`JIANT/flash.img` keeps your music).\n\n**Try it in the browser first:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblems and test reports: [Issues](https://github.com/juanjiant-bit/JIANT/issues). Sources: [`ports/`](https://github.com/juanjiant-bit/JIANT/tree/main/ports).\n\n---\n\n**JIANT FM V10.9.07 para la Akai MPC Sample: preview.** El último firmware público de la FM-1, JIANT FM V10.9.07, como el instrumento entero de la MPC Sample, con los motores de samples que solo un CPU más\ngrande puede correr. Gratis, GPL-3.0. **Todavía no se probó en una MPC Sample: buscamos testers.**\n\n**Nuevo desde la preview anterior para la MPC (V10.8.92-mpc3):** el firmware hasta **V10.9.07**.\n\n- **Un ARP euclídeo y armónico**: la página ARP es **MODE, HITS, STEPS, OCT** (1–4, UP, DN o CTR), la página MOD\n  **RATE, GATE, DEST, AMT**; con OCT+ apretado, **ROT, SRC, E2, SWING**. Modos nuevos **HARM, INV, STACK2, SPIRAL,\n  SKIP, MIRROR, BOUNCE, STAIR, CHAOS, TRIAD, SHUFFL**; cada golpe puede mover TIMB, DEC, PAN, CUT, VEL, GATE, RATCH u\n  OCT. Doble toque en ARP es **LATCH**. Los temas viejos suenan igual.\n- **Un identificador de acordes**: con tres teclas o más apretadas, el acorde aparece en la cabecera (fundamental,\n  tipo y extensiones, también acordes con bajo).\n- **USER KITS**: una pista DRUM guardada en SAVE > USER guarda su kit DRUM-X entero (los 8 sonidos, MODE, LAYER, SEND,\n  TONE, GLUE, GAIN, MATH ...), en la lista después de los kits de fábrica y al final de PRESETS.\n- **ANIMAL > DOG**, un quinto modo: ladridos de chiquitos a enormes, GROWL, RASP, y con HOWL una nota sostenida sube\n  hasta un aullido (o un gemido); presets de fábrica **DOG** y **HOWL**. PRESETS ahora dice el nombre del preset al\n  cargarlo.\n- **GEN reescrito**: un groove nuevo, bajo ostinato o pedal, armonías menores y modales.\n- **Un look nuevo**: formas redondas en todo, knobs de opción con un color plano por estado (OFF oscuro, ON violeta,\n  cada opción el suyo), las tarjetas de los knobs otra vez arriba con números y nombres más grandes, puntitos de\n  colores que se mueven como seres microscópicos detrás de las páginas, los bichos de los motores (caracoles, bichitos\n  de FM, el ser de ANALOG) más vivos y flotando, sin línea de piso.\n- **SCL > SCENE ya no está** (vuelve rediseñado): SCL es KEY → CHORD → HARMONY; un proyecto guardado con SCENE carga y\n  suena sin él.\n\n**Sigue en esta preview, de V10.8.92-mpc2 / mpc3:** los pads suenan con la velocity del golpe (una curva hecha para\nlos pads de la MPC), **SHIFT + pads 13..16** eligen su sensibilidad (**OFF**, **SOFT**, **NORMAL**, **HARD**: MENU >\nCONTROL > VELOCITY de la FM-1, guardada en la tarjeta); el fader (KNOB 4) y K1..K3 son absolutos (abajo el mínimo,\narriba el máximo, esperando que el fader pase por el valor después de cambiar de página).\n\n**Solo en el CPU más grande de la MPC Sample** (no en la FM-1):\n\n- **Cada pista con sus 8 voces** (48 en total), sin recortes por CPU; la carga medida en el CPU de la MPC, CPU en pantalla.\n- **SAMPLE**: one shot con modos experimentales (GATE, LOOP, PING, REV, SLICE, SCRUB, TAPE), disparos (CHOKE, RATCHET,\n  RANDOM, ROUND, VEL, LEGATO, CHANCE), un comb con feedback, DESTROY y resampleo.\n- **GRAIN**: granular, con recorridos (FWD, REV, PING, RANDOM, STRETCH, FREEZE, KEY), time-stretch, feedback con\n  shimmer, LIVE sobre la entrada o el master, y resampleo.\n- **La capa de samples de DRUM-X**: SMORPH de la síntesis al sample en cada sonido, cinco mezclas, slots, slices o un\n  kit por teclas.\n- **16 slots de samples** (60 s cada uno), grabación y el **SAMPLE BROWSER** en el botón SAMPLE; WAVs desde\n  `JIANT/Samples` en la tarjeta.\n\nUn proyecto hecho en la MPC abre en una FM-1: las pistas SAMPLE y GRAIN suenan ahí como ANALOG, DRUM-X como su kit\nsintetizado. Los proyectos de las previews anteriores para la MPC abren acá con sus pistas SAMPLE y GRAIN como estaban.\n\n**Instalación (tarjeta microSD):**\n\n1. MPC Sample con el firmware 1.3.0.12 (con otro firmware JIANT no arranca y sigue la app de fábrica).\n2. Hacé un backup de la tarjeta. Si arriba de todo hay una carpeta `autorun`, movela a otro lado.\n3. Descomprimí y copiá la carpeta `autorun` arriba de todo en la tarjeta; no cambies nada adentro (reemplaza la de la\n   preview anterior; `JIANT/flash.img` y `JIANT/Samples` quedan).\n4. Si querés, poné WAVs en `JIANT/Samples`. Prendé la MPC: arranca la app de fábrica y después JIANT toma la pantalla.\n5. Apretá la rueda para volver a la app de fábrica; borrá `autorun` para desinstalar (`JIANT/flash.img` guarda tu música).\n\n**Probalo antes en el navegador:** https://juanjiant-bit.github.io/JIANT/emu/devices.html#mpc\n\nProblemas e informes de prueba: [Issues](https://github.com/juanjiant-bit/JIANT/issues).\n",
         "truncated": false
       }
     ],
@@ -18620,7 +18762,7 @@
     "pushed_at": "2026-12-29T12:58:58Z",
     "last_commit_at": "2026-12-29T12:58:56Z",
     "contributors": 164,
-    "open_issues": 126,
+    "open_issues": 128,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -18665,8 +18807,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 4,
-    "pushed_at": "2026-12-29T13:09:24Z",
-    "last_commit_at": "2026-12-29T13:09:20Z",
+    "pushed_at": "2026-12-29T14:36:02Z",
+    "last_commit_at": "2026-12-29T14:35:59Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,

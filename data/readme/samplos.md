@@ -26,7 +26,7 @@ Back up your microSD card. If the MPC Sample already reads it, keep its format a
 Eject the card from the computer. With the MPC powered off, insert the card and turn it on.
 
 ### Use SamplOS with SampleBoot
-Keep the card's current volume name. With SampleBoot installed, copy the ZIP's autorun folder and separate autorun.sh into autorun/mods/SamplOS/ on the card. Copy or merge the ZIP's SamplOS folder at the card root with the Stem Runtime. Keep SampleBoot's own startup files at the card root. Start the MPC and select SamplOS from SampleBoot's menu. Keep SamplOS and Expansions at the card root for projects, recordings and expansion samples. To update this installation, replace the SamplOS files inside its mod folder.
+Keep the card's current volume name. With SampleBoot installed, copy the ZIP's autorun folder and separate autorun.sh into autorun/mods/SamplOS/ on the card. Copy or merge the ZIP's SamplOS folder at the card root with the stem runtime and offline sample generator. Keep SampleBoot's own startup files at the card root. Start the MPC and select SamplOS from SampleBoot's menu. Keep SamplOS and Expansions at the card root for projects, recordings and expansion samples. To update this installation, replace the SamplOS files inside its mod folder.
 
 ### Main screen
 ![The waveform and trim markers sit above the 16 pads. Sequence timing is on the left and CPU and memory are on the right.](manual-images/main.png)
@@ -176,10 +176,10 @@ Turn the encoder to browse ranked audio files. Press **B2** or **PLAY** to audit
 
 ### AI Sample Generation
 
-The optional AI pack includes the offline runtime and model files. If you already have the **Full Install** package, use its supplied AI folder. You can also use a separately obtained SamplOS AI pack.
+The beta .32 installer includes the offline sample generator and its models. Copy or merge the ZIP's **SamplOS** folder at the microSD card root. The included AI files work offline without an additional download.
 
-1. With the card mounted on your computer, copy the pack’s **AI** folder into **SamplOS** at the card root. The runtime and model folder should be at `SamplOS/AI/sat-generate` and `SamplOS/AI/Models/`. Keep the supplied names. Some packs also include an optimized `sat-generate-a55` runner.
-2. Eject the card safely and start SamplOS. If Generate Sample asks you to copy the pack, check the folder layout and that the model files were fully extracted.
+1. Check that `SamplOS/AI/sat-generate`, `SamplOS/AI/sat-generate-a55` and `SamplOS/AI/Models/` are on the card. Keep the supplied names and folder layout.
+2. Eject the card safely and start SamplOS. If Generate Sample cannot find the runtime, check the folder layout and that the model files were fully extracted.
 3. Leave space on the card for the generated WAVs.
 With transport stopped, tap the destination pad on the main screen, then press
 **SHIFT + KNOB FX**. You can also open **SHIFT + Pad 8 > Generate Sample**.
@@ -1541,7 +1541,7 @@ Press SHIFT + Pad 8. Turn the wheel or use minus and plus to move. B2 or push ch
 Press SHIFT + Pad 8, select **User Manual**, then press B2 or push the wheel. Turn the wheel to choose a chapter and push to open it. Turn the wheel or use B2 and B3 to move between pages. Press B1 to go back.
 
 ### Open Generate Sample
-Choose **Generate Sample** in Settings to create an offline one-shot. The AI Sample Generation section in Samples and browsing covers the optional AI pack and prompt controls.
+Choose **Generate Sample** in Settings to create an offline one-shot. The AI Sample Generation section in Samples and browsing covers the included offline generator and prompt controls.
 
 ### Find About and the build version
 In Settings, scroll past Generate Sample. Select About and press B2 or push the encoder to see the SamplOS version, the VigoBeatz logo and the website. Press B1 to return to Settings.
