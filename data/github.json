@@ -3187,6 +3187,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/GildedEcho": {
+    "full_name": "GreasyCratez/GildedEcho",
+    "database_id": 1514074711,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T17:45:18Z",
+    "last_commit_at": "2026-12-27T17:41:02Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A stereo delay with two independent clocks for shifting the timing and pitch of repeats.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-27T17:45:31Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Gilded Echo 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T17:45:31Z",
+        "html_url": "https://github.com/GreasyCratez/GildedEcho/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Gilded-Echo-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nGilded Echo 0.2.0: first public release. A stereo delay with two independent clocks for shifting the timing and pitch of repeats.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/GildedEcho/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "gilded-echo": {
+        "latest": {
+          "fingerprint": "sha256:2ec07d03e4a9ecb6eeaa73bb10476f1944e6e6ac4bf85134213f95bade8e3394",
+          "controls": {
+            "name": "Gilded Echo",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "TimeL",
+              "FeedL",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "TimeR",
+              "FeedR",
+              "Tone"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Goldz": {
     "full_name": "GreasyCratez/Goldz",
     "database_id": 1491879117,
@@ -15006,7 +15062,7 @@
     "database_id": 1466209951,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-28T01:38:12Z",
+    "pushed_at": "2026-12-29T11:25:39Z",
     "last_commit_at": "2026-12-24T16:15:27Z",
     "contributors": 1,
     "open_issues": 0,
@@ -15038,12 +15094,12 @@
         "truncated": false
       },
       {
-        "tag": "sp16-v0.11.10",
-        "name": "hdslave Anvil 0.11.10 (SP-16)",
+        "tag": "desktop-v0.6.2",
+        "name": "hdslave Anvil 0.6.2 for macOS and Windows",
         "prerelease": false,
-        "published_at": "2026-12-20T03:46:18Z",
-        "html_url": "https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/sp16-v0.11.10",
-        "body": "## SP-16\n\n- Tap a step to select it, then drag its pitch or velocity bar or value. Drag up or right to increase the value, down or left to decrease it. You can also edit the selected step on VCF, VCA and SEQ.\n- On STEPS, the **STEP** guide points to knobs 1 and 2. **PATCH** spans knobs 3–6, with downward lines only at knobs 3 and 6.\n- For quiet patches, turn **MIX knob 5** or drag **Output Boost** to add up to 12 dB before soft limiting. The setting saves with the patch. Factory presets and older projects start at 0 dB. DriftOS applies track gain afterward, so check the mixer meters when raising both.\n\n| Download | SHA-256 |\n| --- | --- |\n| [Anvil-0.11.10-SP-16.zip](https://github.com/hdslave/hdslave-Anvil-Synth/releases/download/sp16-v0.11.10/Anvil-0.11.10-SP-16.zip) | `9a48474b23ee4f7c44619126989d86ea7a424e0d9620c78b83b040bf670533ed` |\n\nExtract the ZIP at the root of your DriftOS USB stick. It includes `Plugins/Anvil.clap` and the guide and licenses under `PluginDocs/hdslave Anvil-docs/`.\n\nBuilt from [23bc91a](https://github.com/hdslave/hdslave-Anvil-Synth/commit/23bc91a68ebdfa2a5c3ba88023187a2800130d32). The ARM build passed software tests under Cortex-A9 emulation. At 0 dB, all ten SP-16 audio comparisons matched 0.11.9 bit for bit. Physical SP-16 testing is pending.\n",
+        "published_at": "2026-12-29T11:25:44Z",
+        "html_url": "https://github.com/hdslave/hdslave-Anvil-Synth/releases/tag/desktop-v0.6.2",
+        "body": "Ratchet hits stop with the sequence and the latest host value wins during edits.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `Anvil-0.6.2-Windows-x64-CLAP.zip`  `bc91fafe0beb6533b5f4e1e574b2951133192118b5dc23768ea367d67cfc4b8c`\n- `Anvil-0.6.2-macOS-universal-CLAP.zip`  `6a6863534440a6b7dc25a155ebddcc619239f78a7ce6d1d45517ab67f1e9c525`\n",
         "truncated": false
       }
     ],
@@ -15054,7 +15110,7 @@
     "database_id": 1466400987,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
+    "pushed_at": "2026-12-29T11:26:41Z",
     "last_commit_at": "2026-12-24T16:15:27Z",
     "contributors": 1,
     "open_issues": 0,
@@ -15077,21 +15133,21 @@
         "truncated": false
       },
       {
+        "tag": "desktop-v0.4.2",
+        "name": "hdslave Cortex Filter 0.4.2 for macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:27:10Z",
+        "html_url": "https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/desktop-v0.4.2",
+        "body": "Preserves newer host values during panel edits.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `CortexFilter-0.4.2-Windows-x64-CLAP.zip`  `e9fe9b3c9df439b61dbe38d18d5c53d0ca39872d3e20b8399a5e62564f800a94`\n- `CortexFilter-0.4.2-macOS-universal-CLAP.zip`  `0172457626e7da674db083766472e19f7ebfb6860fa625debb37a869ce477ee6`\n",
+        "truncated": false
+      },
+      {
         "tag": "v0.4.2",
         "name": "hdslave Cortex Filter 0.4.2 (MPC Sample)",
         "prerelease": false,
         "published_at": "2026-12-19T13:09:27Z",
         "html_url": "https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/v0.4.2",
         "body": "Warm Kick, Warm Toms and Wire Hats add three filter presets for drums.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `2117651488e4cc78c70444d860adad8c41579f84`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-Cortex-Filter-MPC-Sample-v0.4.2.zip` is `b70d6b29e270218915c74b7322e2525ea691c8c7b7be2a8098ed5d3b70ec1a84`.\n",
-        "truncated": false
-      },
-      {
-        "tag": "sp16-v0.4.2",
-        "name": "hdslave Cortex Filter 0.4.2 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-19T13:09:18Z",
-        "html_url": "https://github.com/hdslave/hdslave-Cortex-Filter/releases/tag/sp16-v0.4.2",
-        "body": "Warm Kick, Warm Toms and Wire Hats add three filter presets for drums.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `2117651488e4cc78c70444d860adad8c41579f84`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `CortexFilter-0.4.2-SP-16.zip` is `79700e1fce844ab20f7b88d4ed49985ab7589d80d1456db1b4f0a50c146c9c75`.\n",
         "truncated": false
       }
     ],
@@ -15102,8 +15158,8 @@
     "database_id": 1499926073,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-29T08:42:45Z",
-    "last_commit_at": "2026-12-29T08:42:41Z",
+    "pushed_at": "2026-12-29T10:14:37Z",
+    "last_commit_at": "2026-12-29T10:14:35Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15115,6 +15171,15 @@
       "published_at": "2026-12-24T05:56:31Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.4.14",
+        "name": "Echelon 0.4.14 for SP-16",
+        "prerelease": false,
+        "published_at": "2026-12-29T10:12:53Z",
+        "html_url": "https://github.com/hdslave/hdslave-Echelon-Synth/releases/tag/sp16-v0.4.14",
+        "body": "## Organ on SP-16\n\nFast vertical moves near the left edge of the XY pad now make smoother changes to Character. In Mono with Spread at zero, repeated notes after silence start with a consistent attack. A held Drone and overlapping notes keep playing through those changes.\n\nThe SP-16 build also rearranges the Organ code to reduce cache conflicts during resonance sweeps and bursts of control changes. Presets, parameter IDs and saved projects remain compatible.\n\n### Install in DriftOS\n\nUnzip **Echelon-0.4.14-SP-16.zip** on your computer. Drag **Echelon.clap** and the **Echelon** folder into **Plugins** on the USB stick. Keep the other plug-ins in place. The guide and licenses are in **Echelon/docs**.\n\n### Verification\n\nThe ARM build passed the host tests under QEMU. All 163 audio fingerprints matched across the NEON, scalar and fallback paths. The binary and ZIP passed the sp16plugins checks. Listening and peak CPU load on a physical SP-16 still need verification.\n\nZIP SHA-256 `a1c69695099160885ae1b70b6b395847caa900efbb70a08c0279b8edf5cc0c33`\n",
+        "truncated": false
+      },
       {
         "tag": "sp16-v0.4.13",
         "name": "Echelon 0.4.13 for SP-16",
@@ -15159,7 +15224,7 @@
     "database_id": 1466360060,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-28T05:34:42Z",
+    "pushed_at": "2026-12-29T11:26:20Z",
     "last_commit_at": "2026-12-28T05:15:28Z",
     "contributors": 1,
     "open_issues": 0,
@@ -15173,12 +15238,30 @@
     },
     "releases": [
       {
+        "tag": "sp16-v0.8.0-sp16.4",
+        "name": "hdslave Foundry 0.8.0-sp16.4 (SP-16)",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:25:18Z",
+        "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/sp16-v0.8.0-sp16.4",
+        "body": "Each drum can play its own WAV file. Kit automation costs less processing time.\n\nUnzip on your computer. Copy the .clap file and its matching guide folder together into Plugins on the DriftOS stick. Keep the other plug-ins in place.\n\nThe ARM build passed offline checks. This release has yet to be tested on a physical SP-16.\n\n### SHA-256\n\n- `Foundry-0.8.0-sp16.4-SP-16.zip`  `acc45ae15e3c77db7cae57b54a6392b17e10585634fc44e42f48bcbb6bfae122`\n",
+        "truncated": false
+      },
+      {
         "tag": "sp16-v0.8.0-sp16.3",
         "name": "Foundry 0.8.0-sp16.3 for SP-16",
         "prerelease": false,
         "published_at": "2026-12-28T01:38:57Z",
         "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/sp16-v0.8.0-sp16.3",
         "body": "## SP-16\n\nEach of the 16 drums can play its own WAV file. Choose a pad, open **VOICE → WAVE → LOAD** and select a file. Set **Mix** to 100% for the sample alone or 50% to hear both the sample and the synth drum at full level.\n\nPut WAV files in **Samples** on the stick and keep them there with the project. Each drum can play up to 10 seconds. A kit holds up to 8 MB. New DriftOS builds open the regular sample browser. On v0.0.7, Foundry provides its own file list.\n\nIf you can see the waveform but hear only the drum, check **Mix**. At 0% the file is silent.\n\nFor a drum rack, choose **Pads** as the key map and turn off **Keys Voice**. Pads 1 through 16 use MIDI notes 36 through 51.\n\n### Install in DriftOS\n\nUnzip **Foundry-0.8.0-sp16.3-SP-16.zip** on your computer. Drag **Foundry.clap** and the **Foundry** folder into **Plugins** on the USB stick. Keep the other plug-ins in that folder. The guide and licenses are in **Foundry/docs**.\n\n### Verification\n\nThe SP-16 build passed the plug-in's ARM tests under QEMU and the sp16plugins binary and ZIP checks. Listening and worst-case load at 44.1 kHz with 64-frame buffers still need a physical SP-16.\n",
+        "truncated": false
+      },
+      {
+        "tag": "desktop-v0.7.3",
+        "name": "hdslave Foundry 0.7.3 for macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:26:26Z",
+        "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/desktop-v0.7.3",
+        "body": "Reports the delay and reverb tails to the host.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `Foundry-0.7.3-Windows-x64-CLAP.zip`  `1ab919ae4391380237cd96a09a99a0dc16410f79e53a8a85b638e05c95b48a41`\n- `Foundry-0.7.3-macOS-universal-CLAP.zip`  `7911188ffaae37fd857558e262c76b323b68174093a10a7e5cd27c7d68b2842f`\n",
         "truncated": false
       },
       {
@@ -15243,24 +15326,6 @@
         "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/v0.7.0",
         "body": "**hdslave Foundry 0.7.0** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `0ac7172`. The previous release was 0.6.7.\n\n### Changes\n\n- The plug-in now carries a drum map, so hdslaveOS (and Melodee) play its pads A01–A16 as keys 36–51 whatever the track's octave, key or scale. **−** / **+** then move the pad bank (B, C, D) instead of the octave, and the plug-in decides what each bank plays, so they can no longer shuffle or silence the pads ([hdslaveOS issue 1](https://github.com/hdslave/hdslaveOS/issues/1)). The Keys page shows the pads' names.\n- With **Key Map: Pads**, every pad bank plays the same 16 voices at the same sound. Before, banks B–D were silent.\n- **Keys Voice** and the **GM** key map play exactly as in 0.6.7.\n\n### Install\n\nUnzip `hdslave-Foundry-MPC-Sample-v0.7.0.zip` at the root of the MPC Sample's SD card, so `hdslave Foundry.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged. The [complete hdslaveOS installer](https://github.com/hdslave/hdslaveOS/releases/latest) carries this build too.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan. All 93 sound fingerprints are unchanged; one scenario was added for the banks. The new pad behaviour has tests that fail on the previous release. It loaded and played in hdslaveOS's CLAP host, in software. It has not yet been run on MPC Sample hardware, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `hdslave-Foundry-MPC-Sample-v0.7.0.zip`: `648b2d31ba907d7a5a734a261d12faaa6e3462516d984dfe2474d0f2ff5101c6`\n- `hdslave Foundry.clap`: `80d20467b96da4de4ac4af8d55d2d0be10e71be45f60f4bdacfb2a3c76dc302c`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
         "truncated": false
-      },
-      {
-        "tag": "v0.6.7",
-        "name": "hdslave Foundry 0.6.7 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-11-27T00:34:50Z",
-        "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/v0.6.7",
-        "body": "**hdslave Foundry 0.6.7** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `8a8b766`. The hdslaveOS release pack had 0.6.5.\n\n### Changes\n\n- Key Map GM no longer plays the Bass Drum on MIDI key 0.\n- A voice hit again inside its fade eases the old tail out over about 2 ms under the new hit, instead of cutting it (a click with an Attack Time), and that easing follows a later choke.\n\n### Install\n\nUnzip `hdslave-Foundry-MPC-Sample-v0.6.7.zip` at the root of the MPC Sample's SD card, so `hdslave Foundry.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged. The [complete hdslaveOS installer](https://github.com/hdslave/hdslaveOS/releases/latest) carries this build too.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan. All 93 fingerprint scenarios are unchanged. Every fix has a test that fails on the build before it. It loaded and played in hdslaveOS's CLAP host (hdslaveOS 0.8.3-hdslave.3 code), in software. It has not yet been run on MPC Sample hardware, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `hdslave-Foundry-MPC-Sample-v0.6.7.zip`: `baaeef4dcf4ac9b803fdf678bed1ec6cd74ca935cc31be405bfc9d3a4b8f9f75`\n- `hdslave Foundry.clap`: `ecc745495181f06c00eeaa7d6b19b7bc7b30a913d1e2ea1c89c8720d59fb648a`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1",
-        "name": "hdslave Foundry v0.1 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-11-23T06:19:42Z",
-        "html_url": "https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/tag/v0.1",
-        "body": "**hdslave Foundry** (`v0.1`, built from `d992b19`) — a Linux `aarch64` CLAP plug-in for the Akai MPC Sample running [hdslaveOS](https://github.com/hdslave/hdslaveOS) or [Melodee](https://github.com/keremimo/melodee-sample).\n\n> **Note:** Verified by automated host, audio, state, and screen tests in the arm64 test harness (`clap_check`), not yet tested on physical MPC hardware.\n\n### Install on the MPC Sample SD card\nUnzip `hdslave-Foundry-MPC-Sample-v0.1.zip` at the root of your SD card (so `hdslave Foundry.clap` and its licence/documentation files land in `Melodee/Plugins/hdslave/`).\n\n### Checksums (SHA-256)\n- `hdslave-Foundry-MPC-Sample-v0.1.zip`: `cebeca8a054d7ab8195bf0c2eab4dd0aec679c254f91a5f46c4d1275d58903d9`\n- `hdslave Foundry.clap`: `94f2ff7d1cc356b5cdb7a1d6e68585828ce55d6d26cf806ee6a0feef3cec4f54`\n\n### Desktop version (macOS & Windows)\nLooking for the desktop CLAP version for FL Studio / desktop DAWs? See [hdslave-Synths-and-drum-machines-Mac-Win](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
-        "truncated": false
       }
     ],
     "archived": false
@@ -15270,8 +15335,8 @@
     "database_id": 1466415567,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-29T09:12:06Z",
-    "last_commit_at": "2026-12-29T09:10:15Z",
+    "pushed_at": "2026-12-29T11:27:36Z",
+    "last_commit_at": "2026-12-29T10:00:19Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15279,35 +15344,35 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.3",
-      "published_at": "2026-12-24T05:56:50Z"
+      "tag": "v0.2.18",
+      "published_at": "2026-12-29T09:57:17Z"
     },
     "releases": [
       {
-        "tag": "v0.2.3",
-        "name": "hdslave Machine 0.2.3 (MPC Sample)",
+        "tag": "v0.2.18",
+        "name": "hdslave Machine 0.2.18 (MPC Sample)",
         "prerelease": false,
-        "published_at": "2026-12-24T05:56:50Z",
-        "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/v0.2.3",
-        "body": "## MPC Sample\n\n- **KIT lights each pad** in its machine's colour, with the slot in hand bright.\n- A preset or project loaded over held notes no longer clicks.\n- A picture for hdslaveOS's plug-in picker comes with it.\n\nYour projects and presets keep their settings.\n\n| Download | SHA-256 |\n| --- | --- |\n| [hdslave-Machine-MPC-Sample-v0.2.3.zip](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.3/hdslave-Machine-MPC-Sample-v0.2.3.zip) | `4cf40950a4e02c14e015ee527eb9e7e37c982d711fda6a30eb26da8426001d88` |\n\n**Install:** extract the ZIP at the root of your MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nThe pad lights need hdslaveOS or Melodee 1.1. The picker picture needs hdslaveOS 1.1.0-hdslave.3.\n\nBuilt from [`f0a7bab`](https://github.com/hdslave/hdslave-Machine/commit/f0a7babd7e57d09764ae1ff4a71eca25333e03e3). Its tests and sanitizer runs pass, and it loads and plays in hdslaveOS 1.1.0-hdslave.3's plug-in host. It has not been played on an MPC Sample yet.\n",
+        "published_at": "2026-12-29T09:57:17Z",
+        "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/v0.2.18",
+        "body": "## What to play first\n\nHold MIDI note 48 on **Moving Bass**. The upper harmonics dip, then swell again over the bass. **Moving Bass Lite** leaves out operator A feedback to save CPU. For drums, try **Kit Chrome** for a short kick and crisp snare or **Kit Ember** for a longer kick and rounder hats.\n\n## What changed\n\n- FM Tone V2 adds separate gate modes for A and B, finer A tuning, pitch drop, mix sweep, stereo width and chorus. Release Mix, Focus and Air shape the tail.\n- Six drum voices offer V1, MD and AR, including a separate engine choice in each KIT slot. The other pitched voices and Reso Kick also have a second engine.\n- There are 41 factory presets. Projects from the previous public release use V1 when they have no engine selection. Loading a factory preset again by name can select its updated sound.\n\nStart with the track level down when stacking notes. Machine has no limiter. See the [control guide](https://github.com/hdslave/hdslave-Machine/blob/v0.2.18/docs/control-guides/mpc/README.md) for the controls and examples.\n\n## Install on MPC Sample\n\nExtract the ZIP at the root of the SD card. Keep the existing folders when merging the files. The plug-in and picker image go in **Melodee/Plugins/hdslave/**.\n\nThe host tests, audio fingerprints and sanitizer passed. The plug-in was checked in the hdslaveOS plug-in host. Physical MPC Sample testing is pending. Melodee is by Kerem Kiliç (Ellic Studio).\n\nBuilt from [be1b3d7](https://github.com/hdslave/hdslave-Machine/commit/be1b3d71f4964679d5af84cad9c8a59529f0de60).\n\n| File | SHA-256 |\n|---|---|\n| [hdslave-Machine-MPC-Sample-v0.2.18.zip](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.18/hdslave-Machine-MPC-Sample-v0.2.18.zip) | `2c904b34ba85b1593a8e0ef063104923d95109192e3d40ce8da0426e98200eae` |\n| hdslave Machine.clap | `c332611861de39ed46999a3c31ca89f1a277ee458daf65730e92faacaf263b34` |\n",
         "truncated": false
       },
       {
-        "tag": "v0.2.2",
-        "name": "hdslave Machine 0.2.2 (MPC Sample)",
+        "tag": "sp16-v0.2.18-sp16.1",
+        "name": "hdslave Machine 0.2.18-sp16.1 (SP-16)",
         "prerelease": false,
-        "published_at": "2026-12-19T12:51:33Z",
-        "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/v0.2.2",
-        "body": "Kit Low Wire Alt adds eight alternate drum sounds. The standard Kit keeps its original voicing.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `019c75a292b8b9f38bdbce6e46f68b1d957d6cbe`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-Machine-MPC-Sample-v0.2.2.zip` is `73cd51792c71d4c4fed94576400610afc51a944f615f0a68f1e99b9be83bb620`.\n",
+        "published_at": "2026-12-29T09:57:11Z",
+        "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/sp16-v0.2.18-sp16.1",
+        "body": "## What to play first\n\nHold MIDI note 48 on **Moving Bass**. The upper harmonics dip, then swell again over the bass. **Moving Bass Lite** leaves out operator A feedback to save CPU. For drums, try **Kit Chrome** for a short kick and crisp snare or **Kit Ember** for a longer kick and rounder hats.\n\n## What changed\n\n- FM Tone V2 adds separate gate modes for A and B, finer A tuning, pitch drop, mix sweep, stereo width and chorus. Release Mix, Focus and Air shape the tail.\n- Six drum voices offer V1, MD and AR, including a separate engine choice in each KIT slot. The other pitched voices and Reso Kick also have a second engine.\n- There are 41 factory presets. Projects from the previous public release use V1 when they have no engine selection. Loading a factory preset again by name can select its updated sound.\n\nStart with the track level down when stacking notes. Machine has no limiter. See the [control guide](https://github.com/hdslave/hdslave-Machine/blob/sp16-v0.2.18-sp16.1/docs/control-guides/sp16/README.md) for the controls and examples.\n\n## Install on SP-16\n\nUnzip the download on your computer. Open the DriftOS stick’s **Plugins** folder and drag **Machine.clap** and the **Machine** folder into it. Replace only those two items. The guide and licenses are in **Machine/docs**.\n\n## Software checks\n\nThe ARM build passed the plug-in host, audio fingerprint, screen and conformance tests under QEMU. All 38,280 measured callbacks retained the instruction and modeled cache counts from the optimized build.\n\nWith eight simultaneous notes or drum triggers at 44.1 kHz and 64 frames per block, **Phase Acid** had the highest average across the 41 factory presets at 105,269 ARM instructions per block. **Phase Acid** had the largest single block at 245,172 instructions. Each run measured 145 consecutive blocks with two fresh strikes. These are QEMU instruction counts. Timing and touch response on the physical SP-16 remain unverified.\n\nBuilt from [be1b3d7](https://github.com/hdslave/hdslave-Machine/commit/be1b3d71f4964679d5af84cad9c8a59529f0de60).\n\n| File | SHA-256 |\n|---|---|\n| [Machine-0.2.18-sp16.1-SP-16.zip](https://github.com/hdslave/hdslave-Machine/releases/download/sp16-v0.2.18-sp16.1/Machine-0.2.18-sp16.1-SP-16.zip) | `93ef12c55bd246f86bf1405fa68150625158791f5d2f6a6af1fabd84e0a76e66` |\n| Machine.clap | `c3d1ad6828155c311879335388a45f14524ffcaaad8c106400a11116d94ec2d4` |\n",
         "truncated": false
       },
       {
-        "tag": "sp16-v0.2.2-sp16.1",
-        "name": "hdslave Machine 0.2.2-sp16.1 (SP-16)",
+        "tag": "desktop-v0.1.6",
+        "name": "hdslave Machine 0.1.6 for macOS and Windows",
         "prerelease": false,
-        "published_at": "2026-12-19T12:51:25Z",
-        "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/sp16-v0.2.2-sp16.1",
-        "body": "Kit Low Wire Alt adds eight alternate drum sounds. The standard Kit keeps its original voicing.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `019c75a292b8b9f38bdbce6e46f68b1d957d6cbe`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `Machine-0.2.2-sp16.1-SP-16.zip` is `9e736ee16ad175b804791745e66b3655650603b237c48a03e7a7f621818c125c`.\n",
+        "published_at": "2026-12-29T11:27:58Z",
+        "html_url": "https://github.com/hdslave/hdslave-Machine/releases/tag/desktop-v0.1.6",
+        "body": "Desktop drum synthesizer with its own panel and the factory sound set.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `Machine-0.1.6-Windows-x64-CLAP.zip`  `11bc6ea36f83184b85c4f235afbb7898c7bbd8bb5b3b5271cecb095684b352b0`\n- `Machine-0.1.6-macOS-universal-CLAP.zip`  `7b2e6cd32957293f400617bb164f78911bc0fe46e10c380178e3a14d2c7eeda0`\n",
         "truncated": false
       }
     ],
@@ -15318,7 +15383,7 @@
     "database_id": 1466352734,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:58Z",
+    "pushed_at": "2026-12-29T11:25:53Z",
     "last_commit_at": "2026-12-24T16:15:29Z",
     "contributors": 1,
     "open_issues": 0,
@@ -15341,21 +15406,21 @@
         "truncated": false
       },
       {
+        "tag": "desktop-v0.1.11",
+        "name": "hdslave MoonBass 0.1.11 for macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:25:58Z",
+        "html_url": "https://github.com/hdslave/hdslave-MoonBass-Synth/releases/tag/desktop-v0.1.11",
+        "body": "Prevents an older panel value from overriding host automation.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `MoonBass-0.1.11-Windows-x64-CLAP.zip`  `c246e5aaafe830040b1656fd6efbb037d49f29455f69c3dec3e24d7a8a891ec1`\n- `MoonBass-0.1.11-macOS-universal-CLAP.zip`  `751bc5adf952be86a13f1f42aa67ac8de6cb96cb5b44c03b2ad58079d0bf6ad4`\n",
+        "truncated": false
+      },
+      {
         "tag": "v0.2.3",
         "name": "hdslave MoonBass 0.2.3 (MPC Sample)",
         "prerelease": false,
         "published_at": "2026-12-19T12:47:29Z",
         "html_url": "https://github.com/hdslave/hdslave-MoonBass-Synth/releases/tag/v0.2.3",
         "body": "Sweep, Pitch Hold and Amp Hold shape the kick independently. Plateau, Thud and Tide demonstrate the new envelopes.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `e7048d4b929df0a6e7493d76a7ef8d76b8b01af3`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-MoonBass-MPC-Sample-v0.2.3.zip` is `d157bd544f5e893f30606b98a1e9cd6862b3f13c6fd03198cf942a3ed35557cd`.\n",
-        "truncated": false
-      },
-      {
-        "tag": "sp16-v0.2.3-sp16.1",
-        "name": "hdslave MoonBass 0.2.3-sp16.1 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-19T12:47:21Z",
-        "html_url": "https://github.com/hdslave/hdslave-MoonBass-Synth/releases/tag/sp16-v0.2.3-sp16.1",
-        "body": "Sweep, Pitch Hold and Amp Hold shape the kick independently. Plateau, Thud and Tide demonstrate the new envelopes.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `e7048d4b929df0a6e7493d76a7ef8d76b8b01af3`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `MoonBass-0.2.3-sp16.1-SP-16.zip` is `3204b9a9aea5b25b7387aea176a9135f8a07f01bd8af788a58f3e5c853089369`.\n",
         "truncated": false
       }
     ],
@@ -15366,7 +15431,7 @@
     "database_id": 1467016881,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
+    "pushed_at": "2026-12-29T11:26:06Z",
     "last_commit_at": "2026-12-24T16:15:29Z",
     "contributors": 1,
     "open_issues": 0,
@@ -15389,21 +15454,21 @@
         "truncated": false
       },
       {
+        "tag": "desktop-v0.2.7",
+        "name": "hdslave Mystik 0.2.7 for macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:26:12Z",
+        "html_url": "https://github.com/hdslave/hdslave-Mystik-Synth/releases/tag/desktop-v0.2.7",
+        "body": "Bounce ends with its mode and the host can account for echo tails.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `Mystik-0.2.7-Windows-x64-CLAP.zip`  `36a93246f8ea0cbcd3dd7e5dbb054e8e48bc7af3069d7251d32a0eac481578d1`\n- `Mystik-0.2.7-macOS-universal-CLAP.zip`  `e418fe94fa5b6f9f36cb45e191535588f7d6c302a9adadedf921d42ec212a239`\n",
+        "truncated": false
+      },
+      {
         "tag": "v0.4.2",
         "name": "hdslave Mystik 0.4.2 (MPC Sample)",
         "prerelease": false,
         "published_at": "2026-12-19T12:53:25Z",
         "html_url": "https://github.com/hdslave/hdslave-Mystik-Synth/releases/tag/v0.4.2",
         "body": "Yard Conga Alt, Yard Goblet Alt and Yard Udu Alt add drier alternative hand drum sounds.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `d7dfc7f457db865fce8fd591f9751f30b9ee36c9`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-Mystik-MPC-Sample-v0.4.2.zip` is `08f75ae63cba386d32b5b75f08a47465063836b94be6d1e02ba22385a909fb38`.\n",
-        "truncated": false
-      },
-      {
-        "tag": "sp16-v0.4.2-sp16.1",
-        "name": "hdslave Mystik 0.4.2-sp16.1 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-19T12:53:16Z",
-        "html_url": "https://github.com/hdslave/hdslave-Mystik-Synth/releases/tag/sp16-v0.4.2-sp16.1",
-        "body": "Yard Conga Alt, Yard Goblet Alt and Yard Udu Alt add drier alternative hand drum sounds.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `d7dfc7f457db865fce8fd591f9751f30b9ee36c9`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `Mystik-0.4.2-sp16.1-SP-16.zip` is `8f72b2bfd80593563cf1b8dc8929a9d91f9775705900148a902fba20dcae3d99`.\n",
         "truncated": false
       }
     ],
@@ -15414,8 +15479,8 @@
     "database_id": 1466350415,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
-    "last_commit_at": "2026-12-24T16:15:29Z",
+    "pushed_at": "2026-12-29T11:25:17Z",
+    "last_commit_at": "2026-12-29T11:19:48Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15428,30 +15493,30 @@
     },
     "releases": [
       {
+        "tag": "sp16-v0.3.3-sp16.8",
+        "name": "hdslave Necronomicon 0.3.3-sp16.8 (SP-16)",
+        "prerelease": false,
+        "published_at": "2026-12-29T10:46:45Z",
+        "html_url": "https://github.com/hdslave/hdslave-Necronomicon-Synth/releases/tag/sp16-v0.3.3-sp16.8",
+        "body": "Necronomicon for DriftOS on the TORAIZ SP-16 pairs two oscillators and four subharmonics with two four-step sequencers.\n\n- Choose from 18 factory sounds. Nine After Hours patterns use the Detail voicing. Bell Foundry, 5 Underpass and 3x4 Kiln keep their original tone.\n- Try 5 Underpass at 135 BPM, then switch to 3x5 Vault for a different pulse. Adjust the accents on AMP and the swing and timing variation on either SEQ page.\n- Follow each rhythm wheel as its spokes cross the top. A wave of colour marks the hit. Tap the two jewels below a wheel to route it to either sequencer.\n- Use the six labelled knobs on each page. Keyboard transposition ends when you lift the last key. Saved sounds retain their settings.\n- The SP-16 engine reduces aliasing on bright and driven sounds.\n\nDownload the SP-16 ZIP under Assets. Put the unopened ZIP into the stick’s `updates/` folder for the DriftOS launcher, or extract it into `Plugins/`. The illustrated guide is in `Necronomicon/docs/`.\n\nVerified with ARM emulation and the DriftOS desktop preview. Physical SP-16 testing is pending.\n\nZIP SHA-256 `43fb07f740362735a954e4238db41b3be1a1cefb777591f46059bc4c20ffe559`\n",
+        "truncated": false
+      },
+      {
+        "tag": "desktop-v0.1.8",
+        "name": "hdslave Necronomicon 0.1.8 for macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:25:26Z",
+        "html_url": "https://github.com/hdslave/hdslave-Necronomicon-Synth/releases/tag/desktop-v0.1.8",
+        "body": "Improves preset recall after playing a note and resolves conflicts between panel edits and host automation.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `Necronomicon-0.1.8-Windows-x64-CLAP.zip`  `af6d76e6a98fc7db66c72c2b956da6a74ead2c9b7ea0921b69d18e48977bf857`\n- `Necronomicon-0.1.8-macOS-universal-CLAP.zip`  `963aa5547c016744b4e5b323b5f45935df74bc82f57573e19d798910f33c05db`\n",
+        "truncated": false
+      },
+      {
         "tag": "v0.3.3",
         "name": "hdslave Necronomicon 0.3.3 (MPC Sample)",
         "prerelease": false,
         "published_at": "2026-12-24T05:57:19Z",
         "html_url": "https://github.com/hdslave/hdslave-Necronomicon-Synth/releases/tag/v0.3.3",
         "body": "## MPC Sample\n\n- A note played with Run off no longer leaves the presets and projects you load after it transposed.\n- A pot turned while the page edits the same control keeps the pot's value on screen.\n- A picture for hdslaveOS's plug-in picker comes with it.\n\nYour projects and presets keep their settings.\n\n| Download | SHA-256 |\n| --- | --- |\n| [hdslave-Necronomicon-MPC-Sample-v0.3.3.zip](https://github.com/hdslave/hdslave-Necronomicon-Synth/releases/download/v0.3.3/hdslave-Necronomicon-MPC-Sample-v0.3.3.zip) | `6d2c29a1f0275fe44ed86f82c10c71b7c44facdfbd435b4eb9e6dd7e8a493a24` |\n\n**Install:** extract the ZIP at the root of your MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nThe picker picture needs hdslaveOS 1.1.0-hdslave.3.\n\nBuilt from [`4fb4191`](https://github.com/hdslave/hdslave-Necronomicon-Synth/commit/4fb41914603da73949cfa605b415fbef5c332f5c). Its tests and sanitizer runs pass, and it loads and plays in hdslaveOS 1.1.0-hdslave.3's plug-in host. It has not been played on an MPC Sample yet.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.3.1",
-        "name": "hdslave Necronomicon 0.3.1 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-12-05T03:55:12Z",
-        "html_url": "https://github.com/hdslave/hdslave-Necronomicon-Synth/releases/tag/v0.3.1",
-        "body": "**hdslave Necronomicon 0.3.1** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `5ac7ab6`. The previous release was 0.3.0.\n\n### Changes\n\nNothing changes in hdslaveOS or Melodee: they accept every event a plug-in sends back and never flush its parameters. This release fixes reports that a desktop DAW or another CLAP host could lose, when its output queue is full or when it flushes the plug-in while inactive:\n\n- When the host refuses the automatic release of **Reset**, **Next** or **Trigger**, Necronomicon keeps it and sends it at the start of the next block or flush: once, as 0, without pressing again.\n- A value set on Necronomicon's own page that the host refuses was already kept. Necronomicon now also asks the host to run it again (or, while inactive, to flush it), so it goes out.\n- A button pressed through a flush while Necronomicon is inactive still does nothing, but is now reported released, so the host's copy does not stay pressed.\n- A state or preset load drops the page's waiting edits but still sends a waiting release.\n- A flush with no output queue keeps what waits and asks for nothing, so a host that answered with another such flush cannot loop.\n\nThe sound, parameter ids, presets and saved states are unchanged. The desktop source in `mac-clap/` has the same fix (desktop 0.1.7), but this release ships only the MPC Sample build.\n\n### Install\n\nUnzip `hdslave-Necronomicon-MPC-Sample-v0.3.1.zip` at the root of the MPC Sample's SD card, so `hdslave Necronomicon.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan, and every sound fingerprint is unchanged. The new tests fail on the previous release and pass on this one. It loaded and played in hdslaveOS's CLAP host, in software. The desktop build's tests passed on macOS; no DAW was tried and Windows was not built.\n\nIt has not yet been run on MPC Sample hardware.\n\n### Checksums (SHA-256)\n\n- `hdslave-Necronomicon-MPC-Sample-v0.3.1.zip`: `3758ddc1db3fdd4000c58c47d09e61bd32c358d163f1993b513763925088d696`\n- `hdslave Necronomicon.clap`: `7b1f74f8d9efea8acab0a5eff679de54ecfce3b938bcb40a5db3a2a239eab48b`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.3.0",
-        "name": "hdslave Necronomicon 0.3.0 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-11-27T17:35:35Z",
-        "html_url": "https://github.com/hdslave/hdslave-Necronomicon-Synth/releases/tag/v0.3.0",
-        "body": "**hdslave Necronomicon 0.3.0** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `d990f38`. The previous release was 0.2.5.\n\n### Changes\n\n- The plug-in now carries a drum map, so hdslaveOS (and Melodee) play its pads A01–A16 as keys 36–51 whatever the track's octave, key or scale. **−** / **+** then move the pad bank (B, C, D) instead of the octave, and the plug-in decides what each bank plays, so they can no longer shuffle or silence the pads ([hdslaveOS issue 1](https://github.com/hdslave/hdslaveOS/issues/1)). The Keys page shows the pads' names.\n- With **Run** on, every bank plays the same step pads, an octave up a bank.\n- With Run on, keys outside the pads no longer transpose or gate. With Run off, every key plays exactly the pitch it did in 0.2.5.\n\n### Install\n\nUnzip `hdslave-Necronomicon-MPC-Sample-v0.3.0.zip` at the root of the MPC Sample's SD card, so `hdslave Necronomicon.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged. The [complete hdslaveOS installer](https://github.com/hdslave/hdslaveOS/releases/latest) carries this build too.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan. Sound fingerprints are unchanged except 15 of 49 scenarios that play keys outside the pads with Run on, changed on purpose. The new pad behaviour has tests that fail on the previous release. It loaded and played in hdslaveOS's CLAP host, in software. It has not yet been run on MPC Sample hardware, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `hdslave-Necronomicon-MPC-Sample-v0.3.0.zip`: `a3026ccf66c234489939272d267e86087e5062700fea7a9ce91f1e6909fbc114`\n- `hdslave Necronomicon.clap`: `2b89495cfbc125a66eb43b45a035c06e01963e7b92050ddfe1e350bf0150e4b4`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Necronomicon-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
         "truncated": false
       }
     ],
@@ -15462,7 +15527,7 @@
     "database_id": 1467071759,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
+    "pushed_at": "2026-12-29T11:28:22Z",
     "last_commit_at": "2026-12-24T16:15:29Z",
     "contributors": 1,
     "open_issues": 0,
@@ -15485,21 +15550,21 @@
         "truncated": false
       },
       {
+        "tag": "desktop-v0.1.11",
+        "name": "hdslave Nexus 0.1.11 for macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:28:43Z",
+        "html_url": "https://github.com/hdslave/hdslave-Nexus-Synth/releases/tag/desktop-v0.1.11",
+        "body": "Smooths model and mode switches during sustained notes.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `Nexus-0.1.11-Windows-x64-CLAP.zip`  `8967ed06fdd6ca3cfa315cdfc9b5b1c3c520c0348a2cf50f19ade0244fccd9d9`\n- `Nexus-0.1.11-macOS-universal-CLAP.zip`  `6b5a111e11b11d88480a877d104a98e262f57170ab04d30cb1219fd158616ecf`\n",
+        "truncated": false
+      },
+      {
         "tag": "v0.1.11",
         "name": "hdslave Nexus 0.1.11 (MPC Sample)",
         "prerelease": false,
         "published_at": "2026-12-19T12:52:43Z",
         "html_url": "https://github.com/hdslave/hdslave-Nexus-Synth/releases/tag/v0.1.11",
         "body": "Deep Kick, Dry Snare, Sizzle Closed and Sizzle Open add four analog drum sounds.\n\nExtract the ZIP at the root of the MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nBuilt from `c0ff5f799cb7f1aad50fc738d79bfd8873008fc6`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `hdslave-Nexus-MPC-Sample-v0.1.11.zip` is `6533843e6672e9809894cc574c8c38888627c263292aa7a6a47856d521bb9ad1`.\n",
-        "truncated": false
-      },
-      {
-        "tag": "sp16-v0.1.11-sp16.1",
-        "name": "hdslave Nexus 0.1.11-sp16.1 (SP-16)",
-        "prerelease": false,
-        "published_at": "2026-12-19T12:52:33Z",
-        "html_url": "https://github.com/hdslave/hdslave-Nexus-Synth/releases/tag/sp16-v0.1.11-sp16.1",
-        "body": "Deep Kick, Dry Snare, Sizzle Closed and Sizzle Open add four analog drum sounds.\n\nExtract the ZIP at the root of the DriftOS stick. The plug-in goes in `Plugins/` and its guide and licenses go in `PluginDocs/`.\n\nBuilt from `c0ff5f799cb7f1aad50fc738d79bfd8873008fc6`. Validated in software. Physical hardware testing is pending.\n\nSHA-256 for `Nexus-0.1.11-sp16.1-SP-16.zip` is `568c31643810cc2dc4416ff6230a09cdd5fff627581c77517d04b4a4cd2f1514`.\n",
         "truncated": false
       }
     ],
@@ -15510,8 +15575,8 @@
     "database_id": 1466351821,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-29T09:14:25Z",
-    "last_commit_at": "2026-12-29T09:14:22Z",
+    "pushed_at": "2026-12-29T11:24:54Z",
+    "last_commit_at": "2026-12-29T11:19:43Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15533,21 +15598,21 @@
         "truncated": false
       },
       {
+        "tag": "desktop-v0.1.6",
+        "name": "hdslave Psychic 0.1.6 for macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:24:59Z",
+        "html_url": "https://github.com/hdslave/hdslave-Psychic-Synth/releases/tag/desktop-v0.1.6",
+        "body": "Keeps both clocks in sync and rejects incomplete state files.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `Psychic-0.1.6-Windows-x64-CLAP.zip`  `c486b13c0509cad805c656252627c32ecc284de01d8b8030e9553ff624662f4c`\n- `Psychic-0.1.6-macOS-universal-CLAP.zip`  `1506659814b9a34eb17753314ce9805b9eaa48a21a3252fdbe796432f6c43645`\n",
+        "truncated": false
+      },
+      {
         "tag": "v0.3.3",
         "name": "hdslave Psychic 0.3.3 (MPC Sample)",
         "prerelease": false,
         "published_at": "2026-12-24T05:57:36Z",
         "html_url": "https://github.com/hdslave/hdslave-Psychic-Synth/releases/tag/v0.3.3",
         "body": "## MPC Sample\n\n- The MPC's **MUTE** key toggles the gate of the cell in hand, and **ERASE** clears its gate and voltage.\n- Short loops at slow clock divisions no longer lose steps.\n- A note played with Run off no longer leaves the presets and projects you load after it transposed.\n- Long names and values fit on the page's cards.\n- A picture for hdslaveOS's plug-in picker comes with it.\n\nYour projects and presets keep their settings.\n\n| Download | SHA-256 |\n| --- | --- |\n| [hdslave-Psychic-MPC-Sample-v0.3.3.zip](https://github.com/hdslave/hdslave-Psychic-Synth/releases/download/v0.3.3/hdslave-Psychic-MPC-Sample-v0.3.3.zip) | `0689dcb7cfde58e151595391fac83448b1ab5491ca9b1aa0d89f8b041fdac801` |\n\n**Install:** extract the ZIP at the root of your MPC Sample SD card. The plug-in goes in `Melodee/Plugins/hdslave/`.\n\nThe **MUTE** and **ERASE** keys need hdslaveOS or Melodee 1.1. The picker picture needs hdslaveOS 1.1.0-hdslave.3.\n\nBuilt from [`c7d2d3a`](https://github.com/hdslave/hdslave-Psychic-Synth/commit/c7d2d3ad20adb57f142659ebf730f7f8d6dfe5b1). Its tests and sanitizer runs pass, and it loads and plays in hdslaveOS 1.1.0-hdslave.3's plug-in host. It has not been played on an MPC Sample yet.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.3.1",
-        "name": "hdslave Psychic 0.3.1 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-12-05T03:58:06Z",
-        "html_url": "https://github.com/hdslave/hdslave-Psychic-Synth/releases/tag/v0.3.1",
-        "body": "**hdslave Psychic 0.3.1** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `fa1152f`. The previous release was 0.3.0.\n\n### Changes\n\nNothing changes in hdslaveOS or Melodee: they accept every event a plug-in sends back and never flush its parameters. This release fixes reports that a desktop DAW or another CLAP host could lose, when its output queue is full or when it flushes the plug-in while inactive:\n\n- When the host refuses the automatic release of a button (**Trigger**, **Advance**, **Reset**, **Bit Flip**, **Bit Shift**, **Save**, **Recall**), Psychic keeps it and sends it at the start of the next block or flush, before that call's own events: once, as 0, without pressing again. Each press gets its own release.\n- When **Bit Flip**, **Bit Shift**, **Corrupt** or **Recall** changes a sequence's bits and the host refuses the new value, Psychic keeps it and sends the current value after the next block's or flush's own events, so the host no longer keeps the old bits. A value the host or the page sets in the meantime wins.\n- A value set on Psychic's own page that the host refuses is now retried after the call's own events, not before them. A value the host sets for that parameter, or a newer one from the sequencer, replaces it, so the host never hears the page's older value last.\n- After any refusal Psychic asks the host to run it again (or, while inactive, to flush it). A flush with no output queue while inactive asks for nothing, so a host that answered with another such flush cannot loop.\n- A button pressed through a flush while Psychic is inactive acts as before; its release now survives a refusal.\n\nThe sound, parameter ids, presets and saved states are unchanged. The desktop source in `mac-clap/` has the same fix (desktop 0.1.5), but this release ships only the MPC Sample build.\n\n### Install\n\nUnzip `hdslave-Psychic-MPC-Sample-v0.3.1.zip` at the root of the MPC Sample's SD card, so `hdslave Psychic.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan, and every sound fingerprint is unchanged. The new tests fail on the previous release and pass on this one. It loaded and played in hdslaveOS's CLAP host, in software. The desktop build's tests passed on macOS; no DAW was tried and Windows was not built.\n\nIt has not yet been run on MPC Sample hardware.\n\n### Checksums (SHA-256)\n\n- `hdslave-Psychic-MPC-Sample-v0.3.1.zip`: `469d407941e68c28c57ccb495b9843e7ca8ac0862e8b862b018591d201a87855`\n- `hdslave Psychic.clap`: `917b7d1d035ac7b5a5c6cce3024c357fca76da7fe2a64dacc9fec4ceaa0107a8`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.\n",
         "truncated": false
       }
     ],
@@ -15558,7 +15623,7 @@
     "database_id": 1467117816,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-28T19:52:05Z",
+    "pushed_at": "2026-12-29T11:26:29Z",
     "last_commit_at": "2026-12-28T19:51:57Z",
     "contributors": 1,
     "open_issues": 0,
@@ -15578,6 +15643,15 @@
         "published_at": "2026-12-28T19:51:46Z",
         "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/sp16-v0.4.4-sp16.36",
         "body": "## SP-16\n\nReverie 0.4.4-sp16.36 reduces the work of playing overlapping chords and changing pads quickly. It keeps the 16 voices, note fades, factory sounds, controls and saved project format of 0.4.4-sp16.35.\n\n- All 25 presets used fewer ARM instructions in the five-pad test with Strum at zero. The average fell by 5.2–13.2% and the peak by 4.9–12.7%.\n- Repeated five-pad changes used 7.7% fewer instructions at the peak and 7.8% fewer across the busiest eight callbacks. On Polar Lights those reductions were 6.6% and 7.5%.\n- All 85 audio fingerprints matched. Preset state matched in both directions on all 25 sounds.\n\nThese are offline Cortex-A9 QEMU comparisons at 44.1 kHz. Real-time load and dropout behavior still need confirmation on a physical SP-16. [Test details](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.36/README.md#cost)\n\n| Download | SHA-256 |\n| --- | --- |\n| [Reverie 0.4.4-sp16.36](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/sp16-v0.4.4-sp16.36/Reverie-0.4.4-sp16.36-SP-16.zip) | `774ca71d8e64b7cb2b63badd0a9a2e69d020197beef609ce75b67da9ecfa85a0` |\n\nUnzip the download on your computer. Copy `Reverie.clap` and the `Reverie` folder into the stick’s `Plugins` folder. [Installation](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.36/docs/sp16-guide.md#install) · [Controls](https://github.com/hdslave/hdslave-Reverie-Synth/blob/sp16-v0.4.4-sp16.36/docs/control-guides/sp16/README.md)\n",
+        "truncated": false
+      },
+      {
+        "tag": "desktop-v0.3.17",
+        "name": "hdslave Reverie 0.3.17 for macOS and Windows",
+        "prerelease": false,
+        "published_at": "2026-12-29T11:26:40Z",
+        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.17",
+        "body": "Crossfades waveform and filter changes over sounding notes. Releasing a key also ends a pending strum.\n\nChoose the ZIP for your platform and format. The universal Mac build was tested on Apple Silicon and under Rosetta. Windows x64 tests ran under CrossOver. Native Windows testing is pending.\n\nMac bundles are ad hoc signed and have not been notarized. Unzip and follow INSTALL.txt.\n\n### SHA-256\n\n- `Reverie-0.3.17-Windows-x64-CLAP.zip`  `5e1bc5b2d39d17ccd9958778e0621aad083abd93a9e1fc4bffe5a357edee1920`\n- `Reverie-0.3.17-Windows-x64-VST3.zip`  `b803b8a920e97837ab6808a2956693999a0f1d80b202d562a4e1680ba1e2c158`\n- `Reverie-0.3.17-macOS-universal-CLAP.zip`  `c2966cecb35d825b09cbb0c4ab00d6bb3b39f2358d40ddf089cb86895a0be4f9`\n- `Reverie-0.3.17-macOS-universal-VST3.zip`  `72e4bb32f8ad99e32064b50d952f3846583f7b9bb955b3cc63819fc25c5f4281`\n",
         "truncated": false
       },
       {
@@ -15653,15 +15727,6 @@
         "truncated": false
       },
       {
-        "tag": "desktop-v0.3.14",
-        "name": "Reverie Desktop 0.3.14",
-        "prerelease": false,
-        "published_at": "2026-12-04T22:13:19Z",
-        "html_url": "https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/desktop-v0.3.14",
-        "body": "Reverie Desktop **0.3.14** fixes how the VST3 records long drags when the host's own editor updates fall behind. The sound is unchanged. The plug-in IDs, parameter IDs, choice order, preset keys and saved projects carry over. MPC Sample and SP-16 stay at [0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8).\n\n### Downloads\n\n| Platform | Package |\n| --- | --- |\n| macOS 11 or later, Apple Silicon and Intel | [Universal CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/Reverie-0.3.14-macOS-universal.zip) |\n| Windows x64 | [CLAP and VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/Reverie-0.3.14-Windows-x64.zip) |\n| MPC Sample 0.6.8 and SP-16 | [Reverie 0.6.8](https://github.com/hdslave/hdslave-Reverie-Synth/releases/tag/v0.6.8) |\n\nBoth archives include installation instructions, four optional VST3 pad presets, the hdslave Plug-in License and third-party notices. The Mac bundles are ad-hoc signed and unnotarized. [SHA-256 checksums](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/SHA256SUMS.txt)\n\n### Fixes\n\n- **Long drags while the host lags (VST3).** The VST3 passes your edits to the host's editor through a queue the host empties when it updates. If the host fell far enough behind during a long drag, the queue overflowed and emptied itself: the host lost the start of the drag's edits and was told ends for edits it never saw begin. Now Reverie waits for room. Each drag stays one edit per parameter, and the host ends on the values Reverie plays.\n- **Host restarts at that moment (VST3).** If the host deactivates the plug-in while that queue is full, the edits that end there wait their turn behind the ones already queued, and the rest of the drag is recorded as one new edit.\n- **A learned controller during such a drag (VST3).** If a MIDI controller learned to the parameter you drag moves it while the queue is full, the host still ends on the controller's value.\n\n### Verification\n\n- Each fix has a test that fails without it. The VST3 checks fill the queue during a drag, deactivate while it is full, move the dragged parameter with a learned controller, start a second drag while the queue is still full, and load a state while a value waits for room. With 0.3.13 the host was told two ends and no begins.\n- The test host now also fails on an edit begun twice, an end with no edit, and a value sent outside an edit, in every VST3 check.\n- On macOS, the CLAP and VST3 passed the host, preset, editor, automation, voice-stealing and VST3-parity tests on Apple Silicon. Under Rosetta they passed the host and VST3-parity tests. Steinberg's VST3 validator passed all 537 checks.\n- On Windows x64, the same tests passed under CrossOver.\n- Rendered by a host, all 75 fingerprint scenes hash the same as 0.3.11 through 0.3.13, on Apple Silicon and under Rosetta.\n- Native Windows, real DAWs and touch screens have not been tried.\n\nMelodee and its upstream screen interface are by Kerem Kiliç (Ellic Studio). VST is a registered trademark of Steinberg Media Technologies GmbH. [Desktop source and install guide](https://github.com/hdslave/hdslave-Reverie-Synth/tree/desktop-v0.3.14/mac-clap) · [Plug-in license](https://github.com/hdslave/hdslave-Reverie-Synth/blob/desktop-v0.3.14/LICENSE.txt)\n\n### Individual desktop downloads\n\n| Platform | Download |\n| --- | --- |\n| macOS, Apple Silicon and Intel | [CLAP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/Reverie-0.3.14-macOS-universal-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/Reverie-0.3.14-macOS-universal-VST3.zip) |\n| Windows x64 | [CLAP](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/Reverie-0.3.14-Windows-x64-CLAP.zip) · [VST3](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/Reverie-0.3.14-Windows-x64-VST3.zip) |\n\n[SHA-256 checksums for individual downloads](https://github.com/hdslave/hdslave-Reverie-Synth/releases/download/desktop-v0.3.14/SHA256SUMS-individual.txt)\n\n*Updated 2026-12-09:* the Windows ZIPs now also carry the MinGW-w64 runtime notice (`licenses/MinGW-w64-runtime.txt`), which the statically linked plug-ins inside need. Every file already in them is unchanged; their checksums changed in `SHA256SUMS-individual.txt` and `SHA256SUMS.txt`.\n",
-        "truncated": false
-      },
-      {
         "tag": "v0.6.8",
         "name": "Reverie 0.6.8 · MPC Sample, SP-16, macOS and Windows",
         "prerelease": false,
@@ -15678,7 +15743,7 @@
     "database_id": 1466210173,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-28T19:14:10Z",
+    "pushed_at": "2026-12-29T11:26:29Z",
     "last_commit_at": "2026-12-28T19:14:07Z",
     "contributors": 1,
     "open_issues": 0,
@@ -15726,8 +15791,8 @@
     "database_id": 1466411311,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-28T19:52:53Z",
-    "last_commit_at": "2026-12-28T19:52:25Z",
+    "pushed_at": "2026-12-29T10:49:10Z",
+    "last_commit_at": "2026-12-29T10:48:43Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -16791,8 +16856,8 @@
     "database_id": 1410436897,
     "stars": 328,
     "forks": 39,
-    "pushed_at": "2026-12-29T08:53:42Z",
-    "last_commit_at": "2026-12-29T00:16:23Z",
+    "pushed_at": "2026-12-29T10:24:16Z",
+    "last_commit_at": "2026-12-29T10:24:16Z",
     "contributors": 4,
     "open_issues": 31,
     "license": "GPL-3.0",
@@ -18047,11 +18112,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 249,
-    "forks": 182,
-    "pushed_at": "2026-12-29T08:13:38Z",
-    "last_commit_at": "2026-12-29T08:13:30Z",
-    "contributors": 163,
-    "open_issues": 138,
+    "forks": 183,
+    "pushed_at": "2026-12-29T10:59:59Z",
+    "last_commit_at": "2026-12-29T10:59:59Z",
+    "contributors": 164,
+    "open_issues": 134,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -18096,8 +18161,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 3,
-    "pushed_at": "2026-12-29T08:47:49Z",
-    "last_commit_at": "2026-12-29T08:47:46Z",
+    "pushed_at": "2026-12-29T11:16:54Z",
+    "last_commit_at": "2026-12-29T11:16:51Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -18514,7 +18579,7 @@
     "pushed_at": "2026-12-28T20:46:16Z",
     "last_commit_at": "2026-12-28T20:45:08Z",
     "contributors": 1,
-    "open_issues": 49,
+    "open_issues": 50,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
