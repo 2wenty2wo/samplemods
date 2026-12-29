@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import axe from 'axe-core';
 import { chromium } from 'playwright';
-import { sectionLabel, sectionSingular } from '#lib/categories.js';
+import { CATALOG_PAGE_SIZE, RELEASE_PAGE_SIZE, sectionLabel, sectionSingular } from '#lib/categories.js';
 
 const build = resolve('build');
 const origin = 'http://localhost';
@@ -44,6 +44,19 @@ async function audit(page) {
   assert.deepEqual(findings, [], `Accessibility: ${page.url()} ${JSON.stringify(findings)}`);
 }
 
+async function checkPagination(page, pageSize, selector, total) {
+  const links = page.locator(selector);
+  const controls = page.locator('.load-more');
+  assert.equal(await links.count(), Math.min(pageSize, total));
+  assert.equal(await controls.count(), Number(total > pageSize));
+  if (total <= pageSize) return;
+  const next = Math.min(pageSize, total - pageSize);
+  await controls.getByRole('button', { name: `Load ${next} more` }).press('Enter');
+  await page.waitForURL(url => url.searchParams.get('show') === String(2 * pageSize));
+  assert.equal(await links.count(), pageSize + next);
+  assert(await links.nth(pageSize).evaluate(el => el === document.activeElement));
+}
+
 async function exercise(page, width) {
   const errors = [];
   page.setDefaultTimeout(45000);
@@ -65,8 +78,10 @@ async function exercise(page, width) {
   const cards = page.locator('a.card-primary');
   const search = page.getByRole('searchbox');
   const filter = page.getByRole('search').getByRole('button', { name: new RegExp(`^${label} `) });
+  await checkPagination(page, CATALOG_PAGE_SIZE, 'a.card-primary', catalog.length);
   await filter.click();
   await page.waitForURL(url => url.searchParams.get('section') === section);
+  assert(!new URL(page.url()).searchParams.has('show'));
   assert.equal(await filter.getAttribute('aria-pressed'), 'true');
   const paths = await cards.evaluateAll(links => links.map(link => link.pathname));
   assert(paths.includes(path) && paths.every(p => p.startsWith(`/${section}/`)));
@@ -132,6 +147,33 @@ async function exercise(page, width) {
   await page.locator('#primary-menu a[href="/boots/"]').click();
   await page.waitForURL(origin + '/boots/');
   await comments.waitFor({ state: 'attached' });
+
+  await page.goto(origin + '/releases/');
+  await page.locator('button[data-theme]:enabled').waitFor();
+  const sections = page.locator('.section-filter-group button');
+  const total = Number(await sections.first().locator('.btn-count').textContent());
+  const rows = page.locator('.release-entry-link');
+  const html = readFileSync('build/releases/index.html', 'utf8');
+  assert.equal((html.match(/<article class="release-row /g) ?? []).length, Math.min(total, RELEASE_PAGE_SIZE));
+  await checkPagination(page, RELEASE_PAGE_SIZE, '.release-entry-link', total);
+  await page.reload();
+  await page.locator('button[data-theme]:enabled').waitFor();
+  assert.equal(await rows.count(), Math.min(2 * RELEASE_PAGE_SIZE, total));
+  const days = await page.locator('.day-heading').allTextContents();
+  assert.equal(new Set(days).size, days.length, 'a split day keeps one heading');
+  if (await sections.count() > 1) {
+    const count = Number(await sections.nth(1).locator('.btn-count').textContent());
+    await sections.nth(1).click();
+    assert(!new URL(page.url()).searchParams.has('show'));
+    assert.equal(await rows.count(), Math.min(count, RELEASE_PAGE_SIZE));
+    await page.getByRole('button', { name: 'Reset filter' }).click();
+    assert.equal(await rows.count(), Math.min(total, RELEASE_PAGE_SIZE));
+    if (width === 1280 && total > 2 * RELEASE_PAGE_SIZE) {
+      await page.getByRole('button', { name: `Show all ${total}` }).click();
+      assert.equal(await rows.count(), total);
+      assert.equal(await page.locator('.load-more').count(), 0);
+    }
+  }
   assert.deepEqual(errors, []);
   console.log(`${width}px passed: ${path}`);
 }

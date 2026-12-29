@@ -18,11 +18,12 @@
 		firmwareFilterParam,
 		matchesFirmwareFilter,
 		CATALOG_PAGE_SIZE,
-		showLimitFromParam,
 		sortEntries
 	} from '#lib/categories.js';
 	import HomeHero from '#lib/components/HomeHero.svelte';
 	import LatestReleasesStrip from '#lib/components/LatestReleasesStrip.svelte';
+	import { createPagination } from '#lib/pagination.svelte.js';
+	import LoadMore from '#lib/components/LoadMore.svelte';
 	import CatalogFilterBar from '#lib/components/CatalogFilterBar.svelte';
 	import EntryCard from '#lib/components/EntryCard.svelte';
 	import ContributorsBand from '#lib/components/ContributorsBand.svelte';
@@ -48,8 +49,7 @@
 	let firmware = $state('');
 	const sort = createCatalogSort();
 	// Prerendered HTML lists every project (no-JS, crawlers); afterNavigate trims to ?show= or 24.
-	let limit = $state(Infinity);
-	let loadAnnouncement = $state('');
+	const paging = createPagination(CATALOG_PAGE_SIZE, Infinity);
 	let ready = false;
 	/** @type {HTMLUListElement | undefined} */
 	let gridEl = $state();
@@ -90,8 +90,7 @@
 		section = sectionFromParam(params.get('section'));
 		firmware = firmwareFromParam(params.get('fw'));
 		query = params.get('q') ?? '';
-		limit = showLimitFromParam(params.get('show'));
-		loadAnnouncement = '';
+		paging.restore(params);
 		await tick();
 		ready = true;
 		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -108,68 +107,22 @@
 		tick().then(() => controller.enable());
 	});
 
-	/** @param {number} next */
-	function syncShowParam(next) {
-		if (typeof window === 'undefined') return;
-		const url = new URL(window.location.href);
-		if (next > CATALOG_PAGE_SIZE) {
-			url.searchParams.set('show', String(next));
-		} else {
-			url.searchParams.delete('show');
-		}
-		window.history.replaceState(window.history.state, '', url);
-	}
-
 	/** @param {string} next */
 	function selectSection(next) {
 		section = next;
-		limit = CATALOG_PAGE_SIZE;
-		loadAnnouncement = '';
-		if (typeof window !== 'undefined') {
-			const url = new URL(window.location.href);
-			if (next) {
-				url.searchParams.set('section', sectionSingular(next));
-			} else {
-				url.searchParams.delete('section');
-			}
-			url.searchParams.delete('show');
-			window.history.replaceState(window.history.state, '', url);
-		}
+		paging.setFilter('section', next ? sectionSingular(next) : '');
 	}
 
 	/** @param {string} next */
 	function selectFirmware(next) {
 		firmware = next;
-		limit = CATALOG_PAGE_SIZE;
-		loadAnnouncement = '';
-		if (typeof window !== 'undefined') {
-			const url = new URL(window.location.href);
-			if (next) {
-				url.searchParams.set('fw', firmwareFilterParam(next));
-			} else {
-				url.searchParams.delete('fw');
-			}
-			url.searchParams.delete('show');
-			window.history.replaceState(window.history.state, '', url);
-		}
+		paging.setFilter('fw', next ? firmwareFilterParam(next) : '');
 	}
 
 	/** @param {string} next */
 	function onQueryInput(next) {
 		query = next;
-		limit = CATALOG_PAGE_SIZE;
-		loadAnnouncement = '';
-		if (typeof window !== 'undefined') {
-			const url = new URL(window.location.href);
-			const trimmed = next.trim();
-			if (trimmed) {
-				url.searchParams.set('q', trimmed);
-			} else {
-				url.searchParams.delete('q');
-			}
-			url.searchParams.delete('show');
-			window.history.replaceState(window.history.state, '', url);
-		}
+		paging.setFilter('q', next.trim());
 	}
 
 	function resetFilters() {
@@ -200,31 +153,7 @@
 		return sortEntries(list, sort.value, hearts.available ? hearts.rankCounts : null);
 	});
 
-	const visible = $derived(filtered.slice(0, limit));
-	const remaining = $derived(Math.max(0, filtered.length - visible.length));
-	const nextBatch = $derived(Math.min(CATALOG_PAGE_SIZE, remaining));
-	const progressPct = $derived(
-		filtered.length > 0 ? Math.min(100, (visible.length / filtered.length) * 100) : 100
-	);
-
-	/** @param {number} nextLimit */
-	async function revealMore(nextLimit) {
-		const firstNewIndex = visible.length;
-		limit = nextLimit;
-		syncShowParam(limit);
-		const nextShown = Math.min(filtered.length, limit);
-		loadAnnouncement =
-			nextShown >= filtered.length ? `Showing all ${filtered.length} projects.` : '';
-		await tick();
-		const nextLink = gridEl?.children[firstNewIndex]?.querySelector('a.card-primary');
-		if (nextLink instanceof HTMLElement) {
-			nextLink.focus({ preventScroll: true });
-			const rect = nextLink.getBoundingClientRect();
-			if (rect.top < 72 || rect.bottom > window.innerHeight) {
-				nextLink.scrollIntoView({ block: 'nearest' });
-			}
-		}
-	}
+	const visible = $derived(filtered.slice(0, paging.limit));
 
 	/** @param {Event} e @param {string | null} src */
 	function onScreenImageLoad(e, src) {
@@ -285,35 +214,12 @@
 			{/each}
 		</ul>
 
-		{#if remaining > 0}
-			<div class="load-more">
-				<p class="load-more-count" aria-live="polite">
-					Showing <strong>{visible.length}</strong> of {filtered.length} projects
-				</p>
-				<div class="load-more-track" aria-hidden="true">
-					<div class="load-more-fill" style="width: {progressPct.toFixed(1)}%"></div>
-				</div>
-				<div class="load-more-actions">
-					<button
-						type="button"
-						class="hw-action-btn orange"
-						onclick={() => revealMore(limit + CATALOG_PAGE_SIZE)}
-					>
-						Load {nextBatch} more
-					</button>
-					{#if remaining > CATALOG_PAGE_SIZE}
-						<button
-							type="button"
-							class="hw-btn"
-							onclick={() => revealMore(filtered.length)}
-						>
-							Show all {filtered.length}
-						</button>
-					{/if}
-				</div>
-			</div>
-		{/if}
-		<p class="visually-hidden" role="status" aria-live="polite">{loadAnnouncement}</p>
+		<LoadMore
+			{paging}
+			total={filtered.length}
+			noun="projects"
+			linkAt={(index) => gridEl?.children[index]?.querySelector('a.card-primary')}
+		/>
 	{/if}
 </div>
 
@@ -355,95 +261,10 @@
 		display: flex;
 	}
 
-.load-more {
-		margin-top: 1.75rem;
-		display: grid;
-		justify-items: center;
-		gap: 0.72rem;
-		text-align: center;
-	}
-
-.load-more-count {
-		margin: 0;
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--mpc-silkscreen-muted);
-		font-variant-numeric: tabular-nums;
-	}
-
-.load-more-count strong {
-		color: var(--mpc-silkscreen);
-	}
-
-.load-more-track {
-		width: min(320px, 100%);
-		height: 7px;
-		border-radius: 3px;
-		background: var(--mpc-body-mid);
-		border: 1px solid var(--mpc-panel-border);
-		box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
-		overflow: hidden;
-	}
-
-.load-more-fill {
-		height: 100%;
-		background: var(--mpc-btn-orange);
-		border-radius: 2px;
-		transition: width 200ms var(--ease-out);
-	}
-
-.load-more-actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: 0.65rem;
-		margin-top: 0.1rem;
-	}
-
-.load-more-actions .hw-action-btn,
-.load-more-actions .hw-btn {
-		min-height: 40px;
-		padding: 0.55rem 1.15rem;
-		font-size: 0.78rem;
-	}
-
-@media (prefers-reduced-motion: reduce) {
-	.load-more-fill {
-		transition: none;
-	}
-}
-
 @media (max-width: 640px) {
 	.card-grid {
 		grid-template-columns: 1fr;
 		gap: 0.65rem;
-	}
-
-	.load-more {
-		margin-top: 1.25rem;
-		gap: 0.65rem;
-	}
-
-	.load-more-actions {
-		width: 100%;
-		display: grid;
-		grid-template-columns: 1fr auto;
-		gap: 0.5rem;
-	}
-
-	.load-more-actions:has(> :only-child) {
-		grid-template-columns: 1fr;
-	}
-
-	.load-more-actions .hw-action-btn,
-	.load-more-actions .hw-btn {
-		min-height: 44px;
-		padding: 0.55rem 0.85rem;
-		font-size: 0.72rem;
 	}
 }
 </style>
