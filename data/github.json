@@ -1605,6 +1605,45 @@
     },
     "archived": false
   },
+  "GreasyCratez/Chordz": {
+    "full_name": "GreasyCratez/Chordz",
+    "database_id": 1508047144,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-24T04:31:31Z",
+    "last_commit_at": "2026-12-24T04:25:24Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A chord synth where one key plays a whole chord and one dial rolls it through its voicings.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-24T04:31:34Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Chordz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-24T04:31:34Z",
+        "html_url": "https://github.com/GreasyCratez/Chordz/releases/tag/v0.2.1",
+        "body": "**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Chordz-0.2.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nThe first note after a load starts at full level.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Chordz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.2.0",
+        "name": "Chordz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-23T03:12:50Z",
+        "html_url": "https://github.com/GreasyCratez/Chordz/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Chordz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Chordz-0.2.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nFirst public release: eight chord buttons, key lock, voicing dial, own bass voice, eight sound engines and 80 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Chordz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Choruz": {
     "full_name": "GreasyCratez/Choruz",
     "database_id": 1491874883,
@@ -2777,6 +2816,54 @@
         }
       }
     },
+    "archived": false
+  },
+  "GreasyCratez/Formantz": {
+    "full_name": "GreasyCratez/Formantz",
+    "database_id": 1504988512,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-28T21:05:42Z",
+    "last_commit_at": "2026-12-28T20:50:22Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A four-part FM and formant synth in a rack unit, with 88 algorithms and formant sequences that make a patch speak.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.3",
+      "published_at": "2026-12-28T21:05:48Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.3",
+        "name": "Formantz 0.2.3",
+        "prerelease": false,
+        "published_at": "2026-12-28T21:05:48Z",
+        "html_url": "https://github.com/GreasyCratez/Formantz/releases/tag/v0.2.3",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Formantz-0.2.3-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Formantz-0.2.3-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nFormantz 0.2.3: Loads six-operator FM voice banks and single voices. A loaded voice starts from a clean sound, plus a new LOAD key and an Init program.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Formantz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
+      {
+        "tag": "v0.2.0",
+        "name": "Formantz 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T05:41:58Z",
+        "html_url": "https://github.com/GreasyCratez/Formantz/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Formantz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nLoads performance and voice files (.syx and .sysex), with a file browser on the SYX page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Formantz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.0",
+        "name": "Formantz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-21T01:04:35Z",
+        "html_url": "https://github.com/GreasyCratez/Formantz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Formantz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Formantz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nFormantz 0.1.0: first public release. A four-part FM + formant synth with 8 voiced and 8 unvoiced operators a voice, 88 algorithms, formant sequences, a voice filter, three effect blocks and 64 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Formantz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "GreasyCratez/FoundAndLost": {
@@ -6807,6 +6894,36 @@
         }
       }
     },
+    "archived": false
+  },
+  "GreasyCratez/Pipez": {
+    "full_name": "GreasyCratez/Pipez",
+    "database_id": 1514155864,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T19:03:44Z",
+    "last_commit_at": "2026-12-27T18:59:21Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A church organ with 24 stops across Great, Swell and Pedal, four temperaments and a stone church acoustic.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-27T19:03:47Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Pipez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T19:03:47Z",
+        "html_url": "https://github.com/GreasyCratez/Pipez/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Pipez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Pipez-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nPipez 0.1.0: first public release. A church organ with 24 stops across Great, Swell and Pedal, four temperaments and a stone church acoustic.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Pipez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "GreasyCratez/Polyz": {
@@ -11430,7 +11547,7 @@
     "pushed_at": "2026-12-27T23:14:09Z",
     "last_commit_at": "2026-12-27T23:14:07Z",
     "contributors": 3,
-    "open_issues": 42,
+    "open_issues": 43,
     "license": "MIT",
     "description": "Sampler and sequencer OS for the Akai MPC Sample, based on the design of the MPC 3000 operating system. S600 MULTI multisample instruments with an Auto Sampler, Live Looper, 96 PPQN, MPC 3000/MPC60 swing, 7-44.1 kHz 4-16-bit sampling. C, aarch64 Linux; runs from SD card autorun.",
     "default_branch": "main",
@@ -17511,8 +17628,8 @@
     "database_id": 1410436897,
     "stars": 331,
     "forks": 39,
-    "pushed_at": "2026-12-29T19:17:07Z",
-    "last_commit_at": "2026-12-29T19:05:40Z",
+    "pushed_at": "2026-12-29T22:16:46Z",
+    "last_commit_at": "2026-12-29T22:16:42Z",
     "contributors": 4,
     "open_issues": 31,
     "license": "GPL-3.0",
@@ -18758,11 +18875,11 @@
     "full_name": "open-mpc/mpc-vst-plugins",
     "database_id": 1383422545,
     "stars": 249,
-    "forks": 184,
-    "pushed_at": "2026-12-29T12:58:58Z",
-    "last_commit_at": "2026-12-29T12:58:56Z",
-    "contributors": 164,
-    "open_issues": 133,
+    "forks": 185,
+    "pushed_at": "2026-12-29T22:16:11Z",
+    "last_commit_at": "2026-12-29T22:10:26Z",
+    "contributors": 165,
+    "open_issues": 131,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -18807,8 +18924,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 4,
-    "pushed_at": "2026-12-29T14:36:02Z",
-    "last_commit_at": "2026-12-29T14:35:59Z",
+    "pushed_at": "2026-12-29T22:43:32Z",
+    "last_commit_at": "2026-12-29T22:43:27Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -19663,8 +19780,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-29T13:42:32Z",
-    "last_commit_at": "2026-12-29T13:42:30Z",
+    "pushed_at": "2026-12-29T21:19:46Z",
+    "last_commit_at": "2026-12-29T21:19:45Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,
