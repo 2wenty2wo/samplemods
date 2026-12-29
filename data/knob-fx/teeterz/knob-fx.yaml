@@ -1,0 +1,18 @@
+name: Teeterz
+description: >-
+  A seesaw swing for two tracks. On the MPC Sample there is only one copy, so it works as a tremolo or ring effect, with Time, Space and Shape on the knobs and Side, Balance and Range on Shift.
+repo: GreasyCratez/Teeterz
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - tremolo
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
