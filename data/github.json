@@ -2276,6 +2276,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/DriftRoom": {
+    "full_name": "GreasyCratez/DriftRoom",
+    "database_id": 1514080615,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T17:50:47Z",
+    "last_commit_at": "2026-12-27T17:46:20Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A short stereo delay that uses its own signal to set resonances in motion.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-27T17:50:52Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Drift Room 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-27T17:50:52Z",
+        "html_url": "https://github.com/GreasyCratez/DriftRoom/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Drift-Room-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nDrift Room 0.2.0: first public release. A short stereo delay that uses its own signal to set resonances in motion.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/DriftRoom/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "drift-room": {
+        "latest": {
+          "fingerprint": "sha256:6d9764c19a270a47f95fa0f1ecd161bfbaaf2d39ae7d89109ba5996c55c940cb",
+          "controls": {
+            "name": "Drift Room",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Cycle",
+              "Feed",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Rate",
+              "Sway",
+              "Self"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Driftz": {
     "full_name": "GreasyCratez/Driftz",
     "database_id": 1504916494,
@@ -13016,8 +13072,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-28T08:52:23Z",
-    "last_commit_at": "2026-12-28T08:52:21Z",
+    "pushed_at": "2026-12-29T08:24:58Z",
+    "last_commit_at": "2026-12-29T08:24:55Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -13031,9 +13087,9 @@
     "releases": [
       {
         "tag": "card-latest",
-        "name": "Console for the MPC Sample: SD card zip (built 2026-12-25 02:24 UTC)",
+        "name": "Console for the MPC Sample: SD card zip (built 2026-12-29 08:19 UTC)",
         "prerelease": true,
-        "published_at": "2026-12-25T02:25:04Z",
+        "published_at": "2026-12-29T08:20:02Z",
         "html_url": "https://github.com/briwil/console-mpc/releases/tag/card-latest",
         "body": "Unzip onto the root of the SD card (the autorun and Console folders), put the card in the MPC Sample, switch on. See Console/README.txt inside.",
         "truncated": false
@@ -15046,8 +15102,8 @@
     "database_id": 1499926073,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-28T01:38:37Z",
-    "last_commit_at": "2026-12-24T16:15:28Z",
+    "pushed_at": "2026-12-29T08:42:45Z",
+    "last_commit_at": "2026-12-29T08:42:41Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15214,8 +15270,8 @@
     "database_id": 1466415567,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-24T16:16:57Z",
-    "last_commit_at": "2026-12-24T16:15:28Z",
+    "pushed_at": "2026-12-29T09:12:06Z",
+    "last_commit_at": "2026-12-29T09:10:15Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15454,8 +15510,8 @@
     "database_id": 1466351821,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-29T07:17:36Z",
-    "last_commit_at": "2026-12-29T06:40:49Z",
+    "pushed_at": "2026-12-29T09:14:25Z",
+    "last_commit_at": "2026-12-29T09:14:22Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -15467,6 +15523,15 @@
       "published_at": "2026-12-24T05:57:36Z"
     },
     "releases": [
+      {
+        "tag": "sp16-v0.3.5-sp16.1",
+        "name": "hdslave Psychic 0.3.5-sp16.1 (SP-16)",
+        "prerelease": false,
+        "published_at": "2026-12-29T09:13:38Z",
+        "html_url": "https://github.com/hdslave/hdslave-Psychic-Synth/releases/tag/sp16-v0.3.5-sp16.1",
+        "body": "Psychic is a generative synth with two eight-step sequencers. Draw a line of pitches in **PATTERN**, link the lanes into a 16-step loop, or open **FLOW** to see how each lane shapes the sound. The six strips line up with the DriftOS encoders.\n\n### Install on SP-16\nUnzip the download on your computer. Put `Psychic.clap` and the `Psychic` folder together in `Plugins/` on the DriftOS stick. Choose **PLUGIN** on an unused track, select **hdslave Psychic**, then tap **OPEN UI** and press **PLAY**.\n\nThe seven presets are built in. The [control guide](https://github.com/hdslave/hdslave-Psychic-Synth/blob/sp16-v0.3.5-sp16.1/docs/control-guides/sp16/README.md) and licenses are included in `Psychic/docs/`.\n\nBuilt from `fef6e2bbb928e79f17e5bc3243f0fd19991a4587`. All 63 SP-16 audio fingerprints matched in software. Physical SP-16 testing is pending.\n\nSHA-256 for `Psychic-0.3.5-sp16.1-SP-16.zip` is `77616ca9333bc95a7121fd3e7a56727a1809731d234b93a69768738b3d1ed32d`.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.3.3",
         "name": "hdslave Psychic 0.3.3 (MPC Sample)",
@@ -15483,15 +15548,6 @@
         "published_at": "2026-12-05T03:58:06Z",
         "html_url": "https://github.com/hdslave/hdslave-Psychic-Synth/releases/tag/v0.3.1",
         "body": "**hdslave Psychic 0.3.1** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `fa1152f`. The previous release was 0.3.0.\n\n### Changes\n\nNothing changes in hdslaveOS or Melodee: they accept every event a plug-in sends back and never flush its parameters. This release fixes reports that a desktop DAW or another CLAP host could lose, when its output queue is full or when it flushes the plug-in while inactive:\n\n- When the host refuses the automatic release of a button (**Trigger**, **Advance**, **Reset**, **Bit Flip**, **Bit Shift**, **Save**, **Recall**), Psychic keeps it and sends it at the start of the next block or flush, before that call's own events: once, as 0, without pressing again. Each press gets its own release.\n- When **Bit Flip**, **Bit Shift**, **Corrupt** or **Recall** changes a sequence's bits and the host refuses the new value, Psychic keeps it and sends the current value after the next block's or flush's own events, so the host no longer keeps the old bits. A value the host or the page sets in the meantime wins.\n- A value set on Psychic's own page that the host refuses is now retried after the call's own events, not before them. A value the host sets for that parameter, or a newer one from the sequencer, replaces it, so the host never hears the page's older value last.\n- After any refusal Psychic asks the host to run it again (or, while inactive, to flush it). A flush with no output queue while inactive asks for nothing, so a host that answered with another such flush cannot loop.\n- A button pressed through a flush while Psychic is inactive acts as before; its release now survives a refusal.\n\nThe sound, parameter ids, presets and saved states are unchanged. The desktop source in `mac-clap/` has the same fix (desktop 0.1.5), but this release ships only the MPC Sample build.\n\n### Install\n\nUnzip `hdslave-Psychic-MPC-Sample-v0.3.1.zip` at the root of the MPC Sample's SD card, so `hdslave Psychic.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan, and every sound fingerprint is unchanged. The new tests fail on the previous release and pass on this one. It loaded and played in hdslaveOS's CLAP host, in software. The desktop build's tests passed on macOS; no DAW was tried and Windows was not built.\n\nIt has not yet been run on MPC Sample hardware.\n\n### Checksums (SHA-256)\n\n- `hdslave-Psychic-MPC-Sample-v0.3.1.zip`: `469d407941e68c28c57ccb495b9843e7ca8ac0862e8b862b018591d201a87855`\n- `hdslave Psychic.clap`: `917b7d1d035ac7b5a5c6cce3024c357fca76da7fe2a64dacc9fec4ceaa0107a8`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.3.0",
-        "name": "hdslave Psychic 0.3.0 (MPC Sample)",
-        "prerelease": false,
-        "published_at": "2026-11-27T17:35:29Z",
-        "html_url": "https://github.com/hdslave/hdslave-Psychic-Synth/releases/tag/v0.3.0",
-        "body": "**hdslave Psychic 0.3.0** for the Akai MPC Sample, a Linux `aarch64` CLAP plug-in for [hdslaveOS](https://github.com/hdslave/hdslaveOS/releases/latest) or [Melodee](https://github.com/keremimo/melodee-sample), built from `3381c10`. The previous release was 0.2.6.\n\n### Changes\n\n- The plug-in now carries a drum map, so hdslaveOS (and Melodee) play its pads A01–A16 as keys 36–51 whatever the track's octave, key or scale. **−** / **+** then move the pad bank (B, C, D) instead of the octave, and the plug-in decides what each bank plays, so they can no longer shuffle or silence the pads ([hdslaveOS issue 1](https://github.com/hdslave/hdslaveOS/issues/1)). The Keys page shows the pads' names.\n- With **Run** on, every bank plays the same 16 bit pads (SEQ 1 bits 1–8, SEQ 2 bits 1–8), adding an octave a bank to that sequencer's CV.\n- With Run on, keys outside the pads no longer transpose the sequences. With Run off, every key transposes and strikes exactly as in 0.2.6.\n\n### Install\n\nUnzip `hdslave-Psychic-MPC-Sample-v0.3.0.zip` at the root of the MPC Sample's SD card, so `hdslave Psychic.clap` and its licence and documentation files land in `Melodee/Plugins/hdslave/`. Keep the filename so saved projects find the plug-in. Parameter ids, presets and saved states carry over unchanged. The [complete hdslaveOS installer](https://github.com/hdslave/hdslaveOS/releases/latest) carries this build too.\n\n### Verification\n\nIts build tests passed, also under AddressSanitizer and UBSan. Sound fingerprints are unchanged except 23 of 59 scenarios that send keys outside the pads with Run on, changed on purpose. The new pad behaviour has tests that fail on the previous release. It loaded and played in hdslaveOS's CLAP host, in software. It has not yet been run on MPC Sample hardware, and nobody has listened to it.\n\n### Checksums (SHA-256)\n\n- `hdslave-Psychic-MPC-Sample-v0.3.0.zip`: `609582435077a5f4cdbd29bfb67d2b31d2658d3c21d059d10b97c6d476732b88`\n- `hdslave Psychic.clap`: `f62d7d63727ce691c7212c6e08b3060b2c49cef717fe44f3d148d13bc03b54b7`\n\nMelodee and its screen interface are by Kerem Kiliç (Ellic Studio).\n\nhdslave’s plug-in code and binaries in this release are covered by the [hdslave Plug-in License 1.0](https://github.com/hdslave/hdslave-Psychic-Synth/blob/main/LICENSE.txt). Each plug-in download includes the full terms and third-party notices.",
         "truncated": false
       }
     ],
@@ -16735,7 +16791,7 @@
     "database_id": 1410436897,
     "stars": 328,
     "forks": 39,
-    "pushed_at": "2026-12-29T06:26:26Z",
+    "pushed_at": "2026-12-29T08:53:42Z",
     "last_commit_at": "2026-12-29T00:16:23Z",
     "contributors": 4,
     "open_issues": 31,
@@ -17992,8 +18048,8 @@
     "database_id": 1383422545,
     "stars": 249,
     "forks": 182,
-    "pushed_at": "2026-12-29T06:22:06Z",
-    "last_commit_at": "2026-12-28T21:38:28Z",
+    "pushed_at": "2026-12-29T08:13:38Z",
+    "last_commit_at": "2026-12-29T08:13:30Z",
     "contributors": 163,
     "open_issues": 138,
     "license": null,
@@ -18040,8 +18096,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 3,
-    "pushed_at": "2026-12-28T22:29:24Z",
-    "last_commit_at": "2026-12-28T22:29:20Z",
+    "pushed_at": "2026-12-29T08:47:49Z",
+    "last_commit_at": "2026-12-29T08:47:46Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -18458,7 +18514,7 @@
     "pushed_at": "2026-12-28T20:46:16Z",
     "last_commit_at": "2026-12-28T20:45:08Z",
     "contributors": 1,
-    "open_issues": 48,
+    "open_issues": 49,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",

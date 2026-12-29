@@ -157,6 +157,11 @@
     "published_at": "2026-12-29T00:05:37.000Z",
     "checked_at": "2026-12-29T07:27:09.931Z"
   },
+  "youtube-video:GYcvyKqpDZo": {
+    "url": "https://www.youtube.com/watch?v=GYcvyKqpDZo",
+    "published_at": "2026-12-19T23:06:58.000Z",
+    "checked_at": "2026-12-29T09:29:01.530Z"
+  },
   "youtube-video:IMWIjiZBNrA": {
     "url": "https://www.youtube.com/watch?v=IMWIjiZBNrA",
     "published_at": "2026-11-11T03:33:10.000Z",
@@ -201,6 +206,11 @@
     "url": "https://www.youtube.com/watch?v=nJGj3pMCnm0",
     "published_at": "2026-12-29T00:00:41.000Z",
     "checked_at": "2026-12-29T07:27:09.931Z"
+  },
+  "youtube-video:sgovD7tvU0Q": {
+    "url": "https://www.youtube.com/watch?v=sgovD7tvU0Q",
+    "published_at": "2026-12-17T06:35:43.000Z",
+    "checked_at": "2026-12-29T09:29:01.970Z"
   },
   "youtube-video:sxrs6odMJ70": {
     "url": "https://www.youtube.com/watch?v=sxrs6odMJ70",
@@ -330,6 +340,17 @@
     ],
     "checked_at": "2026-12-27T22:31:21.499Z"
   },
+  "youtube:UCYSDWGiosOUS-mnBAt1Cmag": {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYSDWGiosOUS-mnBAt1Cmag",
+    "videos": [
+      {
+        "id": "sgovD7tvU0Q",
+        "title": "Insomnia Beats #hiphop #mpc #mpcsample #samplos #beatmaking #beatmaker",
+        "published_at": "2026-12-17T06:35:43.000Z"
+      }
+    ],
+    "checked_at": "2026-12-29T09:29:01.347Z"
+  },
   "youtube:UCaLfmdDCquxikmtTdmrvKWg": {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaLfmdDCquxikmtTdmrvKWg",
     "videos": [
@@ -385,6 +406,17 @@
       }
     ],
     "checked_at": "2026-12-29T07:27:09.843Z"
+  },
+  "youtube:UCiD-NAUclGjzqNSOVcNjs-g": {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiD-NAUclGjzqNSOVcNjs-g",
+    "videos": [
+      {
+        "id": "GYcvyKqpDZo",
+        "title": "SampleBoot 1.1.0 – Your gateway to the OS universe (Akai MPC Sample boot menu)",
+        "published_at": "2026-12-19T23:06:58.000Z"
+      }
+    ],
+    "checked_at": "2026-12-29T09:29:00.703Z"
   },
   "youtube:UCuJ9BbutHrMuYXZr_j-nDhw": {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuJ9BbutHrMuYXZr_j-nDhw",
