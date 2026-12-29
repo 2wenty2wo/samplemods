@@ -1,0 +1,16 @@
+name: Chordz
+description: >-
+  Play a chord with one key, change inversions as it rings and strum the notes or turn them into an arpeggio.
+  On MPC Sample, copy the entire GreasyCratez - VST - Chordz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Chordz on a Plugin track.
+repo: GreasyCratez/Chordz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth, chords, arpeggiator]
+install: sd-card
+hosts: [melodee-sample]
+runs_on: [device]
+audience: [musician]
+price: free
+source: open
+# Release v0.2.1 recommends Melodee on Sample; the README excludes stock use.
+status: experimental # README: “0.2.1 was tested on an MPC Key 61 (MPC OS 3.11.0.12)” and “Not tested on other MPC models.”
