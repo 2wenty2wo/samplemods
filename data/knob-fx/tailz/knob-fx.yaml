@@ -1,0 +1,14 @@
+name: Tailz
+description: >-
+  Put a drum hit in a concert hall or a kitchen sink with convolution reverb. Runs as a Knob FX with Space, Decay and Mix on the knobs and Grain, Feed and Cloud on Shift.
+repo: GreasyCratez/Tailz
+author: GreasyCratez
+readme_link_only: true
+status: experimental # Maker README: “Tested on an MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-28; not tried on an MPC Sample.”
+tags: [vst, effect, reverb, knob-fx]
+install: sd-card
+firmware: 1.4.0+ # Maker README: “On an **MPC Sample** it runs as a Knob FX (firmware 1.4.0 or later”
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT code. Bundled recordings retain their individual licences (see maker README).
