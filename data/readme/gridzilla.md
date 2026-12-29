@@ -1,29 +1,28 @@
-# GRIDZILLA 1.4 R3 for Akai MPC Sample
+# GRIDZILLA 1.4 for Akai MPC Sample
 
 Build, play, arrange and mix a full beat on the MPC Sample. GRIDZILLA adds a full-screen Arranger, per-pad effects, live looping and hands-free startup with a prepared SD card.
 
-## 🟢 [Download GRIDZILLA 1.4 R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
+## 🟢 [Download GRIDZILLA 1.4](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
 
-**Firmware 1.4.0.8 (`d87ac8c12e9`)** · **[Installation and recovery](INSTALLATION.md)** · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)
+**Firmware 1.4.0.8** · **[Installation and recovery](INSTALLATION.md)**
 
-Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and bundled insert effects.
+**No Terminal. One ZIP. Drag and drop.**
 
-GitHub’s automatic “Source code” downloads contain only documentation, licenses and images. No application source code is included.
+1. Download and unzip GRIDZILLA-1.4.zip.
+2. Drag **autorun.sh**, **GRIDZILLA-Setup**, and **WaveGrid** onto the root of a spare SD card.
+3. Eject the card, insert it in the MPC and press **Yes** for the expected Autorun prompt from the official ZIP.
+4. Let setup finish. Restart the MPC normally with the card inserted.
 
-**Latest R3 update** · [Select All in Row](INSTALLATION.md#select-all-in-row) keeps the last note outlined as you scroll. This download also addresses two Daybreak findings affecting plug-ins and preset folders. [Read the upgrade notes](INSTALLATION.md#security-and-row-selection-update).
+All installation checks happen automatically. No extra downloads or manual file checks.
 
-**Setup changed in R3.** Installation and removal require a trusted Mac or Linux computer and an existing SSH connection to the MPC with a verified host key and administrator access. Leave your current installation in place if you don’t have that connection.
+GitHub's automatic “Source code” downloads contain only documentation, licenses and images. No application source code is included.
 
-1. [Verify the ZIP](INSTALLATION.md#verify-the-download). Extract it on your computer. Save your work and use a spare card with at least 1 GiB free.
-2. [Prepare the SD card](INSTALLATION.md#install) with the computer installer. Start the MPC without the card, then check and activate it from the computer.
-3. After the installer confirms activation, power off and insert the prepared card. Later starts are [hands-free](INSTALLATION.md#hands-free-startup). **Decline any SD Autorun prompt.**
+[Previous computer-assisted R3 release and instructions](INSTALLATION-R3.md) remain available.
 
-[Already on R3?](INSTALLATION.md#upgrading-to-r3) The filename is unchanged. Download this update and follow **both setup steps**. The installer reuses matching banks. Keep the installer on the computer for [removal](INSTALLATION.md#disable-or-remove-automatic-startup).
-
-## What changed in R3
+## GRIDZILLA features
 
 - **[Select All in Row](INSTALLATION.md#select-all-in-row)** · With playback and recording stopped, choose **Select All in Row → Apply** in Pad Bank Tools. Grid closes the menu and outlines every hit on the pad across bars. Reopen Tools for Velocity, Nudge, Length, Transpose MIDI or Tune Pad. Press **Back** to keep the selection without editing.
-- **[Plug-ins and presets](INSTALLATION.md#security-and-row-selection-update)** · GRIDZILLA uses verified copies of recognized older effects and refuses unknown SD plug-ins. Use regular folders for effect presets. Symbolic links are blocked.
+- **[Plug-ins and presets](INSTALLATION-R3.md#security-and-row-selection-update)** · GRIDZILLA uses verified copies of recognized older effects and refuses unknown SD plug-ins. Use regular folders for effect presets. Symbolic links are blocked.
 - **[Mixer](INSTALLATION.md#read-the-mixer-levels)** · The physical fader changes the selected pad’s level and keeps Mixer open. Each strip shows its audio peak in dBFS for about 0.6 seconds. The number beside the fader shows the level setting.
 - **[Grid scrolling](INSTALLATION.md#scroll-through-grid)** · Turn the wheel quickly in either direction while stopped. The red cursor moves through visible steps and note outlines follow the selection when you change pads. Fast turns can combine wheel movements.
 - **[Master inserts](INSTALLATION.md#master-channel)** · New projects start empty. Reopening a project clears a recognized automatic three-effect chain. Edited chains stay in place. An exact manual copy of the default can also match.
@@ -32,7 +31,7 @@ GitHub’s automatic “Source code” downloads contain only documentation, lic
 
 **[Test results](INSTALLATION.md#hardware-test-results)** · On an MPC Sample, Grid kept all 68 B01 notes selected across eight bars. All five notes in bar 1 showed white outlines, including the last hit. No notes changed. Earlier tests confirmed Mixer stayed open during fader moves, one hit read −12.0 dBFS and Grid displayed all 107 accepted cursor steps.
 
-The updated package passed 40 setup checks and 69 startup simulations. Daybreak scanned the previous ZIP. The two fixes passed local tests. A repeat Daybreak scan and a full hardware test of this combined build are pending.
+These earlier R3 results are documented in the [previous test guide](INSTALLATION-R3.md#hardware-test-results).
 
 ![GRIDZILLA](gridzilla-logo.png)
 
@@ -46,19 +45,19 @@ The updated package passed 40 setup checks and 69 startup simulations. Daybreak 
 | Instruments | Browse sound banks and play one-pad chords from triads through 13ths. |
 | Mixer and inserts | Adjust faders, mute or solo channels, and add effects to pads or the master. New songs start with four empty Master insert slots. [See how default chains are handled.](INSTALLATION.md#master-channel) |
 | FX automation | Record moves live or place Flex Beat on/off points on individual pads. |
-| Live articulation | Hear a preset before applying it with a [compatible catalog](INSTALLATION.md#optional-articulation-catalog). |
+| Live articulation | Audition built-in original patterns without committing, then apply the chosen picture. [Articulations guide](INSTALLATION.md#articulation-gallery). |
 
 ## New Mixer, Arranger and Articulation Preview
 
-R3 includes live articulation preview. Some labels in these illustrations may differ from the display on your MPC.
+GRIDZILLA includes 196 original articulation presets and a purple picture gallery. The artwork represents each preset’s programmed timing, strength and pitch movement; these illustrations are rendered previews, not hardware captures.
 
 | Full-screen Arranger | Mixer |
 | --- | --- |
 | ![Full-screen Arranger with larger color-coded pad lanes](screens/arranger.png) | ![Mixer with rounded channels, level meters and centered controls](screens/mixer.png) |
 | Insert folders | Articulation Preview |
-| ![Insert picker with only FX and Articulation](screens/insert-folders.png) | ![Articulation browser with Preview above the right button](screens/articulation-preview.png) |
+| ![Insert picker with only FX and Articulation](screens/insert-folders.png) | ![Purple picture-only Articulation gallery](screens/articulation-preview.png) |
 
-Use the physical fader to adjust the selected channel. In Articulation, play the focused pad to hear the highlighted preset. Click the encoder to apply it or press **Back** to restore the original. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
+Use the physical fader to adjust the selected channel. In Articulation, highlight a picture to hear an automatic preview while stopped. During sequence playback, the focused pad uses the highlighted preset without committing it. Click the encoder to apply it or press **Back** to restore the original. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
 
 ## Gridzilla gallery
 
@@ -78,8 +77,8 @@ Open **SHIFT + PAD 5 → pad or MASTER → Inserts**. Turn the three knobs to ed
 
 Third-party DSP attribution and MIT license terms are included in [HENRY-FX-NOTICE.txt](HENRY-FX-NOTICE.txt). Roboto Mono notices and license are also included in the download.
 
-## Verification
+## Installation support
 
-All five shell scripts passed syntax checks and ShellCheck. All 122 internal checksums matched. ClamAV detected no malware in the ZIP or its unpacked files. See [how to verify your download](INSTALLATION.md#verify-the-download) before installation.
+The installer verifies the files and banks automatically. Download only from the official GRIDZILLA GitHub release. If setup stops, keep the installation result file for support. The previous release and documentation are retained.
 
-[Official GRIDZILLA site](https://zootedandrebooted.github.io/GRIDZILLA/) · [R3 release notes](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest) · [Download the R3 ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
+[Official GRIDZILLA site](https://zootedandrebooted.github.io/GRIDZILLA/) · [Latest release notes](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest) · [Download GRIDZILLA](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)

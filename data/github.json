@@ -830,6 +830,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Atomz": {
+    "full_name": "GreasyCratez/Atomz",
+    "database_id": 1515853256,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-29T00:01:49Z",
+    "last_commit_at": "2026-12-28T23:55:26Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Granular delay and pitch pedal with eight modes, reverse, time stretch, pitch clouds and audio freeze.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-29T00:01:59Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Atomz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:01:59Z",
+        "html_url": "https://github.com/GreasyCratez/Atomz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Atomz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nAtomz 0.1.0: first public release. First public release: eight grain modes, freeze, grain repeat feedback, four preset slots and a circuit-bent page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Atomz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "atomz": {
+        "latest": {
+          "fingerprint": "sha256:886b49885d44d85ed1bad56630aaab7815d55f2368647d4e137e0fc1917d2ff9",
+          "controls": {
+            "name": "Atomz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Chop",
+              "Dly/Ptch",
+              "Param"
+            ],
+            "shiftKnobs": [
+              "Mode",
+              "Fdbk",
+              "Blend"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Backspinz": {
     "full_name": "GreasyCratez/Backspinz",
     "database_id": 1491407915,
@@ -5484,6 +5540,62 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Nocturnez": {
+    "full_name": "GreasyCratez/Nocturnez",
+    "database_id": 1515861885,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-29T00:12:48Z",
+    "last_commit_at": "2026-12-29T00:03:20Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A reverb whose room runs like a tape: turn Size and the ringing tail slides in pitch, with shimmer, drive and an eight-step sequencer.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-29T00:12:56Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Nocturnez 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:12:56Z",
+        "html_url": "https://github.com/GreasyCratez/Nocturnez/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Nocturnez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nNocturnez 0.1.0: first public release. First public release: three textures, shimmer, glimmer, drive, filter, eight-step pitch sequencer, morph, a BENT page and 20 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Nocturnez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "nocturnez": {
+        "latest": {
+          "fingerprint": "sha256:a3916e43409d63c573b24349feee2d64dafaf97debe2a75f8afd467da79b3978",
+          "controls": {
+            "name": "Nocturnez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Length",
+              "Size",
+              "Reverb"
+            ],
+            "shiftKnobs": [
+              "Shimmer",
+              "High Cut",
+              "Texture"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Numbat": {
     "full_name": "GreasyCratez/Numbat",
     "database_id": 1491394632,
@@ -6623,6 +6735,62 @@
               "Control",
               "Algo",
               "Low Pass"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Reelz": {
+    "full_name": "GreasyCratez/Reelz",
+    "database_id": 1515857545,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-29T00:07:18Z",
+    "last_commit_at": "2026-12-28T23:54:24Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A stereo tape machine with three decks, four calibrations, drive, wow, flutter, hiss and parallel enhance.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.3.0",
+      "published_at": "2026-12-29T00:07:29Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.3.0",
+        "name": "Reelz 0.3.0",
+        "prerelease": false,
+        "published_at": "2026-12-29T00:07:29Z",
+        "html_url": "https://github.com/GreasyCratez/Reelz/releases/tag/v0.3.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Reelz-0.3.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nReelz 0.3.0: first public release. First public release: three decks and a tape bypass, four calibrations, drive and headroom, bias, parallel enhance, wow, flutter, hiss and eight programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Reelz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "reelz": {
+        "latest": {
+          "fingerprint": "sha256:7504438b47941a61da90f0994e9ad832d458b74b7430ed12850768cb98532649",
+          "controls": {
+            "name": "Reelz",
+            "version": "0.3.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Deck",
+              "Drive",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Calib",
+              "Bias",
+              "Enhance"
             ],
             "changes": []
           }
@@ -10490,7 +10658,7 @@
   "LA-2500/MPC-600-S": {
     "full_name": "LA-2500/MPC-600-S",
     "database_id": 1457053337,
-    "stars": 38,
+    "stars": 39,
     "forks": 7,
     "pushed_at": "2026-12-27T23:14:09Z",
     "last_commit_at": "2026-12-27T23:14:07Z",
@@ -11603,8 +11771,8 @@
     "database_id": 1474080809,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-27T21:48:33Z",
-    "last_commit_at": "2026-12-27T21:48:33Z",
+    "pushed_at": "2026-12-29T04:13:33Z",
+    "last_commit_at": "2026-12-29T04:13:26Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "Apache-2.0",
@@ -11612,10 +11780,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.4.0",
-      "published_at": "2026-11-27T06:56:53Z"
+      "tag": "v1.4.0-dragdrop",
+      "published_at": "2026-12-29T04:13:00Z"
     },
     "releases": [
+      {
+        "tag": "v1.4.0-dragdrop",
+        "name": "GRIDZILLA 1.4 | Drag-and-drop + Articulation Preview",
+        "prerelease": false,
+        "published_at": "2026-12-29T04:13:00Z",
+        "html_url": "https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/tag/v1.4.0-dragdrop",
+        "body": "## GRIDZILLA 1.4 R3 — Drag-and-drop installation\n\n- One ZIP. No Terminal, separate installer app, manual checksum or extra articulation download.\n- 196 original GRIDZILLA articulation presets with purple picture previews. Highlight a picture to audition automatically while stopped (single readable WAV pad), or audition the selected pad in a playing sequence. Press the encoder to apply, or Back to leave the previous setting unchanged.\n- Existing Grid, Mixer, Arranger, sound banks, native Knob FX, GRIDZILLA FX and Flex Beat retained.\n\n### Install\n1. Download and unzip the official ZIP.\n2. Save your work, use a spare SD card, and drag `autorun.sh`, `GRIDZILLA-Setup`, and `WaveGrid` to its root. Eject the card.\n3. Insert it in the MPC Sample on firmware **1.4.0.8** and approve the expected Akai developer Autorun prompt for this official installer. Wait for setup, then power off and back on normally with the card inserted.\n\nOnly approve the official GRIDZILLA download. The installer verifies the package and all 30 sound banks automatically. No firmware flashing. Keep your prior working card.\n\n### Tested on the actual MPC Sample\nAutomatic analog audio audition, native sequence preview, cancel, click-to-apply, save/reopen, Mixer startup, native FX catalog and Flex Beat editor passed on the spare MPC with a disposable test project. The user's saved session was preserved. The installer and startup checks passed. This is a functional qualification, not a new independent security certification.\n",
+        "truncated": false
+      },
       {
         "tag": "v1.4.0",
         "name": "GRIDZILLA 1.4 R3 · Select All in Row and security fixes",
@@ -14691,8 +14868,8 @@
     "database_id": 1456080083,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-28T22:31:31Z",
-    "last_commit_at": "2026-12-28T22:31:30Z",
+    "pushed_at": "2026-12-29T03:28:33Z",
+    "last_commit_at": "2026-12-29T03:28:32Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -16558,7 +16735,7 @@
     "database_id": 1410436897,
     "stars": 327,
     "forks": 39,
-    "pushed_at": "2026-12-29T00:16:23Z",
+    "pushed_at": "2026-12-29T03:59:40Z",
     "last_commit_at": "2026-12-29T00:16:23Z",
     "contributors": 4,
     "open_issues": 31,
@@ -17818,7 +17995,7 @@
     "pushed_at": "2026-12-28T21:38:28Z",
     "last_commit_at": "2026-12-28T21:38:28Z",
     "contributors": 163,
-    "open_issues": 133,
+    "open_issues": 137,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -18719,8 +18896,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-28T22:42:08Z",
-    "last_commit_at": "2026-12-28T22:42:06Z",
+    "pushed_at": "2026-12-29T04:42:36Z",
+    "last_commit_at": "2026-12-29T04:42:35Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,
