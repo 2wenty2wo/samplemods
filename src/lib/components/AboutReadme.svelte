@@ -19,6 +19,8 @@
 		readmeExpanded = $bindable(false)
 	} = $props();
 
+	const preferWebsite = $derived(mod.readme_link_only && mod.release_prefix && !mod.readme_url && mod.website && siteHost);
+
 	/** @type {HTMLDivElement | undefined} */
 	let tailEl = $state();
 	/** @type {HTMLDivElement | undefined} */
@@ -116,7 +118,7 @@
 		</div>
 	{:else}
 		<div class="readme-card readme-empty">
-			{#if mod.repo && !mod.repo_unavailable && mod.status !== 'removed'}
+			{#if mod.repo && !mod.repo_unavailable && mod.status !== 'removed' && !preferWebsite}
 				<p>
 					{mod.readme_link_only ? 'Read the project documentation on' : 'No project notes here yet. See the project on'}
 					<a href={mod.readme_url ?? `https://github.com/${mod.repo}#readme`} target="_blank" rel="noopener noreferrer">
