@@ -1,7 +1,7 @@
 name: "XLand! for MPC Sample"
 description: "A four-layer multisample library for XLand! in SamplOS on the Akai MPC Sample. Factory sounds include keyboard splits and layered instruments."
 repo: "AldanisVigo/SamplOS-Releases"
-readme_link_only: true # The shared README is the SamplOS host manual.
+readme_path: plugins/xland/README.md
 website: "https://mpcpluginlab.com/plugins/samplos-xland"
 author: "AldanisVigo"
 status: "experimental"

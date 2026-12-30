@@ -1,7 +1,7 @@
 name: "StereoScope"
 description: "A stereo analyzer for SamplOS on the Akai MPC Sample, with a live scope and zoom, averaging, and freeze controls."
 repo: "AldanisVigo/SamplOS-Releases"
-readme_link_only: true # The shared README is the SamplOS host manual.
+readme_path: plugins/stereoscope/README.md
 website: "https://mpcpluginlab.com/plugins/samplos-stereoscope"
 author: "AldanisVigo"
 status: "experimental"
