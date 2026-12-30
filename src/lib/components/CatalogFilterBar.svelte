@@ -33,7 +33,7 @@
 	let {
 		section,
 		firmware = '',
-		sort = $bindable('name'),
+		sort = $bindable('popular'),
 		showLovedSort = false,
 		totalMods,
 		sectionCounts,

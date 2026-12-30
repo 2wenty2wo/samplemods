@@ -150,7 +150,7 @@
 			return hay.includes(q);
 		});
 
-		return sortEntries(list, sort.value, hearts.available ? hearts.rankCounts : null);
+		return sortEntries(list, sort.value, sort.value === 'loved' ? hearts.rankCounts : null);
 	});
 
 	const visible = $derived(filtered.slice(0, paging.limit));

@@ -18,6 +18,9 @@ properties:
   description:
     type: string
     minLength: 1
+  multi_device:
+    type: boolean
+    description: Use only hearts for Popular when the project spans multiple devices.
   repo:
     type: string
     pattern: ^[A-Za-z0-9-]+\/(?!\.\.?$)[A-Za-z0-9._-]+$
