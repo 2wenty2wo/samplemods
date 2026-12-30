@@ -1,7 +1,7 @@
 name: "StereoScope"
 description: "A stereo analyzer for SamplOS on the Akai MPC Sample, with a live scope and zoom, averaging, and freeze controls."
 repo: "AldanisVigo/SamplOS-Releases"
-readme_link_only: true # The shared README is the SamplOS host manual.
+readme_path: plugins/stereoscope/README.md
 website: "https://mpcpluginlab.com/plugins/samplos-stereoscope"
 author: "AldanisVigo"
 status: "experimental"
@@ -12,7 +12,7 @@ hosts: [samplos]
 install: sd-card
 runs_on: [device]
 audience: [musician]
-note: "Install from the SD-card ZIP, then open StereoScope in a SamplOS insert slot."
+note: "The live editor is included in 1.1.0. If 1.0.0 is already installed, back up its bundle outside VST2 Plugins before installing."
 release_prefix: samplos-stereoscope-v
 downloads:
   - label: SamplOS MPC Sample ZIP

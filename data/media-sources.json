@@ -6155,5 +6155,35 @@
       "source": "https://github.com/GreasyCratez/Wallz/releases/tag/v0.1.0",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
+  ],
+  "samplos-stereoscope": [
+    {
+      "file": "screenshots/01-stereoscope.webp",
+      "source": "https://github.com/AldanisVigo/SamplOS-Releases/blob/main/plugins/stereoscope/screenshots/01-stereoscope.png",
+      "repo": "AldanisVigo/SamplOS-Releases",
+      "note": "Maker-approved product artwork at its original 640 × 480 resolution."
+    }
+  ],
+  "samplos-glitchgrid": [
+    {
+      "file": "screenshots/01-glitchgrid.webp",
+      "source": "https://github.com/AldanisVigo/SamplOS-Releases/blob/main/plugins/glitchgrid/screenshots/01-glitchgrid.png",
+      "repo": "AldanisVigo/SamplOS-Releases",
+      "note": "Maker-approved product artwork at its original 640 × 480 resolution."
+    }
+  ],
+  "samplos-xland": [
+    {
+      "file": "screenshots/01-performance.webp",
+      "source": "https://github.com/AldanisVigo/SamplOS-Releases/blob/main/manual-images/xland-performance.png",
+      "repo": "AldanisVigo/SamplOS-Releases",
+      "note": "Native 320 × 240 screenshot from the maker’s published SamplOS manual."
+    },
+    {
+      "file": "screenshots/02-preset-browser.webp",
+      "source": "https://github.com/AldanisVigo/SamplOS-Releases/blob/main/manual-images/xland-browser.png",
+      "repo": "AldanisVigo/SamplOS-Releases",
+      "note": "Native 320 × 240 screenshot from the maker’s published SamplOS manual."
+    }
   ]
 }
