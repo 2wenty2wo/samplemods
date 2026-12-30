@@ -1,6 +1,7 @@
 name: "GlitchGrid"
 description: "A sixteen-lane stereo effect sequencer for rhythmic edits in the SamplOS Arranger on the Akai MPC Sample."
 repo: "AldanisVigo/SamplOS-Releases"
+readme_link_only: true # The shared README is the SamplOS host manual.
 website: "https://mpcpluginlab.com/plugins/samplos-glitchgrid"
 author: "AldanisVigo"
 status: "experimental"
