@@ -91,8 +91,70 @@
         "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/samplos-stereoscope-v1.0.0",
         "body": "StereoScope 1.0.0 is a stereo analyzer for SamplOS on the Akai MPC Sample. Its display offers Zoom, Average, and Freeze controls.\n\n## Install\n\n1. Extract the ZIP and merge its `VST2 Plugins` folder into the root of your microSD card. Keep the StereoScope bundle folder intact.\n2. Check that `VST2 Plugins/VigoBeatz LLC - VST - StereoScope/plugin.json` is on the card, then restart SamplOS.\n3. Open a track or master insert rack. Select an empty slot, hold **SHIFT** and turn the encoder to choose StereoScope. Push the encoder to open its editor.\n\nUse the included MPC Sample ARM64 build with SamplOS beta .32. The live scope requires SamplOS host integration.\n\nSHA-256 `35b909f625becb7644c5ffe9d2961de99c1e0a8570929064a5746f7954c5ff1f`\n",
         "truncated": false
+      },
+      {
+        "tag": "samplos-glitchgrid-v0.2.0",
+        "name": "GlitchGrid for SamplOS 0.2.0",
+        "prerelease": false,
+        "published_at": "2026-12-29T16:30:25Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/samplos-glitchgrid-v0.2.0",
+        "body": "GlitchGrid 0.2.0 is a sixteen-lane stereo effect sequencer for SamplOS on the Akai MPC Sample. Use it in an Arranger track insert to sequence rhythmic edits.\n\n## Install\n\n1. Extract the ZIP and merge its `VST2 Plugins` folder into the root of your microSD card. Keep the GlitchGrid bundle folder intact.\n2. Check that `VST2 Plugins/VigoBeatz LLC - VST - GlitchGrid/plugin.json` is on the card, then restart SamplOS.\n3. Open an Arranger track's insert rack. Select an empty slot, hold **SHIFT** and turn the encoder to choose GlitchGrid. Push the encoder to open the editor.\n\nUse the MPC Sample ARM64 build included in the ZIP with SamplOS beta .32. The included license travels with the installer.\n\nSHA-256 `fc08a4a84f165f7c351e6e28fd20ef9d3ad79294fb76244af655c8949696a0a9`\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.0-beta.157-instruments.31",
+        "name": "SamplOS v0.1.0-beta.157-instruments.31",
+        "prerelease": false,
+        "published_at": "2026-12-28T21:11:28Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.31",
+        "body": "SamplOS installer for the Akai MPC Sample.\n\n- **Live Knob FX.** Assigned effects remain audible after closing the panel. Recorded Arranger clips still control their assigned knobs during playback.\n- **Built-in effect parameters.** Select a knob and press B2 Params to edit controls such as delay time, reverb decay, or Soft Clipper ceiling and output. B3 Defaults resets the selected effect. Save the project to keep the edits.\n- **Flatten Pad.** Bake the pad’s live Knob FX and effect tails into its new WAV. Flatten removes the pad from the affected knobs. Master assignments switch to all 127 other pads. Undo and redo restore the WAV assignment and routes together.\n- **Knob FX routing and takes.** Assign effects to multiple pads across banks. Select and move recorded Knob FX clips directly in Arranger.\n- **Browser and Arranger.** Folder scans run in the background, long WAVs can stream from disk, and large arrangements open and draw more responsively.\n\nExtract the ZIP and copy the `autorun` and `SamplOS` folders to the microSD card root. Merge the `SamplOS` folder on an existing card to preserve projects and recordings. Follow the included README for the startup steps for your firmware.\n\nIncludes the stripped installer binary, offline manual, and Stem Runtime.\n\nSHA-256 `d298fac9c3d9ec89ed4ef09ef1000dcdca923424af1e8dfd5e10f61d76d488a4`\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.0-beta.157-instruments.30",
+        "name": "SamplOS v0.1.0-beta.157-instruments.30",
+        "prerelease": false,
+        "published_at": "2026-12-27T15:00:57Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.30",
+        "body": "SamplOS installer for the MPC Sample.\n\nExtract the ZIP and copy the autorun and SamplOS folders to the root of the microSD card. On an existing card, merge the SamplOS folder to keep your projects and recordings.\n\nIncludes the stripped SD-boot binary, stem worker and models, on-board manual, and licences. Built from commit 7434ade (origin/main). No source code or development files are included in this installer.\n\nSHA256: a5786efa5c9846e57a8b888058dcdac80edfd9011cffc045276791ddcf2f0336",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.0-beta.157-instruments.29",
+        "name": "SamplOS v0.1.0-beta.157-instruments.29",
+        "prerelease": false,
+        "published_at": "2026-12-22T09:23:30Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.29",
+        "body": "## What's new\n\n- **MP3 samples.** Search, preview, and load WAV or MP3 files onto pads or into the Arranger. MP3s up to 15 minutes are supported.\n- **Expansion and sample search.** Repeat SD card searches use saved indexes. Automatic project previews are off when Projects opens.\n- **Pad Mixer.** Mix every pad across banks A–H, with the Arranger's built-in effects available in all eight pad insert slots.\n- **Sequence audition.** Press **SHIFT + PLAY** in Piano Roll or Drum Grid to audition the sequence alone or with the Arranger.\n- **Knob FX takes.** Record the initial effect amounts immediately from bar 1, beat 1.\n- **Explode drum clips.** Stop in Arranger, select a drum clip, press **SHIFT + Pad 13**, then **B3**. Each used pad gets an independent sequence and track in a collapsible folder. Press **B2** in the Cut tool to toggle the folder. Existing track automation stays on the original track, and inserts process each individual sound after the split.\n- **Updated offline manual.** Open **SHIFT + Pad 8 > User Manual** for the latest instructions and shortcuts.\n\nThe installer includes Stems and SmartKit, with the worker and all four models. Extract the ZIP and copy `autorun` and `SamplOS` to the SD card root. Merge `SamplOS` on an existing card to keep projects and recordings. On firmware 1.4.0.8, also copy the separate `autorun.sh` to the card root. See `README.txt` for installation and startup steps.\n",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.0-beta.157-instruments.28",
+        "name": "SamplOS v0.1.0-beta.157-instruments.28",
+        "prerelease": false,
+        "published_at": "2026-12-17T09:06:58Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.28",
+        "body": "**Stems and SmartKit are ready after copying the installer files to the SD card.** This ZIP includes the native worker and all four separation models for vocals, drums, bass, and other.\n\nExtract the ZIP and copy `autorun` and `SamplOS` to the root of the card. Merge the `SamplOS` folder when updating an existing card to keep its projects and recordings. On firmware 1.4.0.8, also copy the separate `autorun.sh` to the card root. See `README.txt` for startup steps.\n\nIncludes beta .27’s fractional BPM, Piano Roll pad colors and filtering, project defaults, and Song mode handoff fix.\n\n**On-board user manual**\n\nOn the MPC, press **SHIFT + Pad 8** to open Settings, then choose **User Manual**. The illustrated manual is built into this installer and works offline. It covers the bundled Stems setup, fractional tempo, and Piano Roll pad filtering and colors.\n",
+        "truncated": false
       }
     ],
+    "packages": {
+      "samplos-glitchgrid-v:samplos-glitchgrid-*-mpc.zip": {
+        "version": "0.2.0",
+        "url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/download/samplos-glitchgrid-v0.2.0/samplos-glitchgrid-0.2.0-mpc.zip",
+        "fingerprint": "sha256:fc08a4a84f165f7c351e6e28fd20ef9d3ad79294fb76244af655c8949696a0a9"
+      },
+      "samplos-stereoscope-v:samplos-stereoscope-*-mpc.zip": {
+        "version": "1.0.0",
+        "url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/download/samplos-stereoscope-v1.0.0/samplos-stereoscope-1.0.0-mpc.zip",
+        "fingerprint": "sha256:35b909f625becb7644c5ffe9d2961de99c1e0a8570929064a5746f7954c5ff1f"
+      },
+      "samplos-xland-v:samplos-xland-*-mpc.zip": {
+        "version": "0.9.0",
+        "url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/download/samplos-xland-v0.9.0/samplos-xland-0.9.0-mpc.zip",
+        "fingerprint": "sha256:202ebac22e90501c0b6fbc5640f7c9872264ed8cdf26672f41f1333a3c2e16d9"
+      }
+    },
     "archived": false
   },
   "AldanisVigo/VigoBeatz-SampQOL-Stems-Grid64-Mod": {
@@ -13909,8 +13971,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-30T06:44:26Z",
-    "last_commit_at": "2026-12-30T06:44:23Z",
+    "pushed_at": "2026-12-30T07:31:33Z",
+    "last_commit_at": "2026-12-30T07:31:31Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -18885,10 +18947,10 @@
     "database_id": 1383422545,
     "stars": 249,
     "forks": 185,
-    "pushed_at": "2026-12-30T02:28:10Z",
-    "last_commit_at": "2026-12-30T02:28:09Z",
+    "pushed_at": "2026-12-30T10:16:34Z",
+    "last_commit_at": "2026-12-30T10:16:33Z",
     "contributors": 166,
-    "open_issues": 144,
+    "open_issues": 143,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -19236,8 +19298,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-30T01:40:34Z",
-    "last_commit_at": "2026-12-30T01:40:32Z",
+    "pushed_at": "2026-12-30T09:58:27Z",
+    "last_commit_at": "2026-12-30T09:58:25Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -19789,8 +19851,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-30T01:57:12Z",
-    "last_commit_at": "2026-12-30T01:57:10Z",
+    "pushed_at": "2026-12-30T09:32:56Z",
+    "last_commit_at": "2026-12-30T09:32:54Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,
