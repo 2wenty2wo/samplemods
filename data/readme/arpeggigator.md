@@ -28,9 +28,9 @@
 **Latest videos — [OSCILLUNE on YouTube](https://www.youtube.com/@oscillune)**
 
 <table><tr>
+<td align="center"><a href="https://www.youtube.com/watch?v=wuVZDPJ97sg"><img src="https://i.ytimg.com/vi/wuVZDPJ97sg/hqdefault.jpg" alt="MUTATOR Live Jam - ArpeggiGator MOD Test on AKAI MPC Sample" width="180"><br><sub>MUTATOR Live Jam - ArpeggiGator MOD Test on AKAI MPC S</sub></a></td>
 <td align="center"><a href="https://www.youtube.com/watch?v=-yXOdI2Esdg"><img src="https://i.ytimg.com/vi/-yXOdI2Esdg/hqdefault.jpg" alt="EMUPLER: This mod turns an AKAI MPC SAMPLE into a game console! - PSX, SEGA, Nintendo Emulator" width="180"><br><sub>EMUPLER: This mod turns an AKAI MPC SAMPLE into a game</sub></a></td>
 <td align="center"><a href="https://www.youtube.com/watch?v=shFWLUikibo"><img src="https://i.ytimg.com/vi/shFWLUikibo/hqdefault.jpg" alt="EMUPLER! A Mod that turns an AKAI MPC SAMPLE into a PSX/SEGA/Nintendo game console!" width="180"><br><sub>EMUPLER! A Mod that turns an AKAI MPC SAMPLE into a PS</sub></a></td>
-<td align="center"><a href="https://www.youtube.com/watch?v=WyD1-zcimxU"><img src="https://i.ytimg.com/vi/WyD1-zcimxU/hqdefault.jpg" alt="Play Retro Games on Your AKAI MPC Sample with a Mod! - EMUPLER - PSX, SEGA, Nintendo Emulator" width="180"><br><sub>Play Retro Games on Your AKAI MPC Sample with a Mod! -</sub></a></td>
 </tr></table>
 <!-- YT-WIDGET:END -->
 

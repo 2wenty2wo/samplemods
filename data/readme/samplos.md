@@ -8,6 +8,10 @@ Current installer **v0.1.0-beta.157-instruments.32**.
 
 [AI Sample Generation](#ai-sample-generation) · [External MIDI](#external-midi) · [Recording setup](#recording-and-input-setup) · [Expansions and Keygroups](#mpc-expansions-and-keygroups) · [Arranger](#arranger) · [Mixer](#mixers-and-routing) · [Insert FX](#inserts-and-effects)
 
+## Plugin guides
+
+[StereoScope](plugins/stereoscope/README.md) · [GlitchGrid](plugins/glitchgrid/README.md) · [XLand! for MPC Sample](plugins/xland/README.md)
+
 ## Getting started
 
 ### Installation safety and device damage
