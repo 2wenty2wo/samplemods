@@ -1,6 +1,6 @@
 name: Kilnz
 description: >-
-  Stereo drive box with filter, equaliser and seven effects. Runs as a Knob FX on the MPC Sample, with Drive, Circuit and Frequency on the knobs and Mix, Resonance and EQ High on Shift. Heavy when every block is on.
+  Choose a drive circuit with Circuit and shape the filter with Freq. Hold SHIFT to adjust resonance and blend the effect with Mix.
 repo: GreasyCratez/Kilnz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

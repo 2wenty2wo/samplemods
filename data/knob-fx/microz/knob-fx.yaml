@@ -1,6 +1,6 @@
 name: Microz
 description: >-
-  Monophonic guitar and bass synth with a triggered filter sweep. Runs as a Knob FX on the MPC Sample, with Start, Stop and Rate on the knobs and Sub, Square and Reso on Shift.
+  Turn single notes from a guitar or bass into a synth line. Set the filter sweep with Start, Stop and Rate.
 repo: GreasyCratez/Microz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
