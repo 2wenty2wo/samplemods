@@ -6155,5 +6155,31 @@
       "source": "https://github.com/GreasyCratez/Wallz/releases/tag/v0.1.0",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8)."
     }
+  ],
+  "samplos-drumlab": [
+    {
+      "file": "screenshots/01-main.webp",
+      "source": "https://github.com/AldanisVigo/DrumLab-Releases/blob/main/images/01-main.png",
+      "repo": "AldanisVigo/DrumLab-Releases",
+      "note": "VigoBeatz product panel render from DrumLab 1.0.0 at the renderer’s original resolution."
+    },
+    {
+      "file": "screenshots/02-808.webp",
+      "source": "https://github.com/AldanisVigo/DrumLab-Releases/blob/main/images/02-808.png",
+      "repo": "AldanisVigo/DrumLab-Releases",
+      "note": "VigoBeatz product panel render from DrumLab 1.0.0 at the renderer’s original resolution."
+    },
+    {
+      "file": "screenshots/03-saturation.webp",
+      "source": "https://github.com/AldanisVigo/DrumLab-Releases/blob/main/images/03-saturation.png",
+      "repo": "AldanisVigo/DrumLab-Releases",
+      "note": "VigoBeatz product panel render from DrumLab 1.0.0 at the renderer’s original resolution."
+    },
+    {
+      "file": "screenshots/04-mix.webp",
+      "source": "https://github.com/AldanisVigo/DrumLab-Releases/blob/main/images/04-mix.png",
+      "repo": "AldanisVigo/DrumLab-Releases",
+      "note": "VigoBeatz product panel render from DrumLab 1.0.0 at the renderer’s original resolution."
+    }
   ]
 }

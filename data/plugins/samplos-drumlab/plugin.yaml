@@ -1,0 +1,16 @@
+name: DrumLab
+description: "A 16-pad drum synthesizer for SamplOS on the Akai MPC Sample, with ten synthesis engines, 16 kits, 112 drum presets, and a native editor."
+repo: AldanisVigo/DrumLab-Releases
+author: AldanisVigo
+status: experimental # Public README: "Physical playback and control testing of this public build is pending."
+source: closed
+price: free
+tags: [instrument, synth, drums]
+hosts: [samplos]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+downloads:
+  - label: SamplOS MPC Sample ZIP
+    release_prefix: v
+    asset_pattern: "drumlab-*-mpc.zip"
