@@ -1,0 +1,20 @@
+name: "XLand! for MPC Sample"
+description: "A four-layer multisample library for XLand! in SamplOS on the Akai MPC Sample. Factory sounds include keyboard splits and layered instruments."
+repo: "AldanisVigo/SamplOS-Releases"
+readme_link_only: true # The shared README is the SamplOS host manual.
+website: "https://mpcpluginlab.com/plugins/samplos-xland"
+author: "AldanisVigo"
+status: "experimental"
+source: "closed"
+price: "free"
+tags: [sample-library, multisample]
+hosts: [samplos]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+note: "Extract to the SD-card root so the library lands in SamplOS/Instruments/XLand. Open XLand! in the SamplOS instrument browser."
+release_prefix: samplos-xland-v
+downloads:
+  - label: MPC Sample SD library
+    release_prefix: samplos-xland-v
+    asset_pattern: "samplos-xland-*-mpc.zip"
