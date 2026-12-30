@@ -6,7 +6,7 @@ A midnight-blue reverb pedal whose room runs like a tape. Turn SIZE / PITCH and 
 still rings in it slides in pitch with it. Eight steps can turn it for you. For standalone Akai MPCs, and as Knob FX on the MPC
 Sample. An independent design with our own code and artwork; not made or endorsed by any hardware maker.
 
-Status: 0.1.0, tested on the MPC Key 61 (MPC OS 3.11.0.12). CPU load has been measured on a PC only.
+Status: 0.2.0, tested on the MPC Key 61 (MPC OS 3.11.0.12). CPU load has been measured on a PC only.
 
 ## Install
 
@@ -54,7 +54,7 @@ Everything on the blue face works by touch. A white key steps to the next light.
 | Save Fav | Stores the sound you hear for FAVORITE. It is kept with the project; programs never touch it |
 | Step 1 to 8 | Where each step puts SIZE / PITCH. QUANTIZE applies to them too |
 | Rate, Step Time, Glide | Note value of the MPC's tempo, or Free with its own time; how slowly it slides from step to step |
-| Morph, Morph Time | By hand, or by Morph Key in that time |
+| Morph, Morph Time | By hand, or by HOLD (Morph Key) in that time. HOLD lights up while you touch it, and the moon shows how far the morph has moved |
 | Length to Dry on MORPH | How far each of nine knobs moves |
 
 **BENT** page (nothing does anything until BEND is up): **Wow** (drift), **Slip** (the reel drags and catches up), **Crush** (few
@@ -108,6 +108,8 @@ pictures: 68 MB unpacked.
 
 ## Changes
 
+- **0.2.0** (2026-12-29) MORPH page: HOLD lights up and says HOLDING while you touch it, and the moon now follows the
+  morph itself, by knob or by HOLD. The step lights are right as soon as a project loads. The sound and saved projects are unchanged.
 - **0.1.0** (2026-12-28) First public release.
 
 ## Contact
