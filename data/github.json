@@ -19575,7 +19575,7 @@
     "pushed_at": "2026-12-30T15:21:46Z",
     "last_commit_at": "2026-12-30T15:21:45Z",
     "contributors": 166,
-    "open_issues": 132,
+    "open_issues": 133,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
