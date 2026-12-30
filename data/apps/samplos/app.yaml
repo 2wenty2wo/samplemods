@@ -4,6 +4,7 @@ description: >-
   Search and load MP3s, separate samples into four stems, mix all 128 pads,
   and explode drum clips into collapsible folders.
 repo: AldanisVigo/SamplOS-Releases
+release_prefix: v # SamplOS host installers use v-tags. Plugins have their own tag prefixes.
 website: https://mpcpluginlab.com/samplos
 author: AldanisVigo
 status: beta
