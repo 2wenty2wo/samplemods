@@ -4,7 +4,6 @@ repo: "AldanisVigo/SamplOS-Releases"
 readme_path: plugins/glitchgrid/README.md
 website: "https://mpcpluginlab.com/plugins/samplos-glitchgrid"
 author: "AldanisVigo"
-status: "experimental"
 source: "closed"
 price: "free"
 tags: [effect, glitch, sequencer]
