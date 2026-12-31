@@ -1,0 +1,16 @@
+name: Terminalz
+description: >-
+  Blend sounds with a vector control or sequence waves that fade into each other as you hold a note.
+  Copy the GreasyCratez - VST - Terminalz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Terminalz on a Plugin track.
+repo: GreasyCratez/Terminalz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth, vector]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# v0.1.0 release points Sample owners to Melodee. The portable ARM64 VST2 needs a host; stock Sample does not run instruments like this.

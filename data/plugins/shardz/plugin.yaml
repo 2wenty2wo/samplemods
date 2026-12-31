@@ -1,0 +1,16 @@
+name: Shardz
+description: >-
+  Slice a WAV across the pads or play the slices as a melody. Put WAVs in the plugin’s Banks folder and choose a file with the Bank knob.
+  Copy the GreasyCratez - VST - Shardz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Shardz on a Plugin track.
+repo: GreasyCratez/Shardz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, sampler, slicing]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# v0.1.1 release points Sample owners to Melodee. The portable ARM64 VST2 needs a host; stock Sample does not run instruments like this.

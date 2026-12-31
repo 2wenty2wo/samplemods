@@ -1,0 +1,16 @@
+name: Tribal Groovez
+description: >-
+  Program drum and bass patterns, record knob movements and chain patterns into a song.
+  Copy the GreasyCratez - VST - Tribal Groovez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Tribal Groovez on a Plugin track.
+repo: GreasyCratez/TribalGroovez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, drums, synth, sequencer]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# v0.1.0 release points Sample owners to Melodee. The portable ARM64 VST2 needs a host; stock Sample does not run instruments like this.
