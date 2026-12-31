@@ -116,11 +116,12 @@ The first button selects one matching ZIP from a stable release such as `Echo-v1
 
 Use media you have permission to publish. Show a publicly released build.
 
-- **MPC Sample screen:** Use a native 320×240 capture from MPC Sample hardware or an emulator running MPC Sample firmware. Credit the source and name the emulator if used. An emulator capture does not establish hardware testing. Don’t use another MPC’s touchscreen.
-- **Desktop and browser interfaces:** Use a genuine screenshot or official artwork from the maker at its native resolution. This includes interactive guides. Don’t resize these images to 320×240.
-- No mockups or cropped video frames.
+- **Maker artwork (all projects):** You can use the maker’s own product artwork for any project. Credit the maker and source in `data/media-sources.json` and identify the image as “artwork” or a “render” in `note`. Never present it as a screenshot or evidence of hardware testing. Don’t delay a merge for a capture when credited artwork is available. Replace the artwork with genuine captures when you can.
+- **MPC Sample screenshots:** Use a native 320×240 capture from MPC Sample hardware or an emulator running MPC Sample firmware. Credit the source and name the emulator if used. An emulator capture does not establish hardware testing. Don’t use another MPC’s touchscreen.
+- **Desktop and browser interfaces:** Keep screenshots and maker artwork at their native resolution. This includes interactive guides. Don’t resize these images to 320×240.
+- Don’t use unofficial mockups or cropped video frames.
 - Save screenshots and artwork as WebP files in the entry’s `screenshots/` folder. Aim for 500 KB or less per image.
-- Number files in display order. The first image becomes the catalog card. For Knob FX, use `01-knob-fx.webp` and `02-shift-controls.webp`. Skip the second image if it’s identical.
+- Number files in display order. The first image becomes the catalog card. For Knob FX captures, use `01-knob-fx.webp` and `02-shift-controls.webp`. Skip the second image if it’s identical.
 - Credit each image in `screenshots/` under the entry ID in [media-sources.json](data/media-sources.json). Use a path relative to the entry, such as `screenshots/01-splash.webp`, and include the source, repository (if applicable) and any relevant notes. Put an optional logo such as `logo.svg` beside the YAML.
 - Add YouTube videos under `videos`, with a descriptive `title` and a YouTube `url` for each. Don’t list the same video twice. For automatic matching, `youtube_watch` takes a channel ID starting with `UC` and title keywords, not a channel handle.
 

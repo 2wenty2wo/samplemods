@@ -88,11 +88,12 @@ Keep compatibility updates to a one-line YAML edit that contributors can make in
 ## Screenshots
 
 - Catalog screenshots and artwork in `screenshots/` are **WebP only**. Prefer lossless compression when the image stays within the 500 KB guideline.
-- **MPC Sample screen:** Use a native 320×240 capture from MPC Sample hardware or an emulator running MPC Sample firmware. Credit the source and name the emulator if used. An emulator capture does not establish hardware testing. Don’t use another MPC’s touchscreen.
-- **Desktop and browser interfaces:** Use a genuine screenshot or official artwork from the maker at its native resolution. This includes interactive guides. Don’t resize these images to 320×240.
-- No mockups or cropped video frames.
+- **Maker artwork (all projects):** You can use the maker’s own product artwork for any project. Credit the maker and source in `data/media-sources.json` and identify the image as “artwork” or a “render” in `note`. Never present it as a screenshot or evidence of hardware testing. Don’t delay a merge for a capture when credited artwork is available. Replace the artwork with genuine captures when you can.
+- **MPC Sample screenshots:** Use a native 320×240 capture from MPC Sample hardware or an emulator running MPC Sample firmware. Credit the source and name the emulator if used. An emulator capture does not establish hardware testing. Don’t use another MPC’s touchscreen.
+- **Desktop and browser interfaces:** Keep screenshots and maker artwork at their native resolution. This includes interactive guides. Don’t resize these images to 320×240.
+- Don’t use unofficial mockups or cropped video frames.
 - Only show publicly released builds. Use images you have permission to publish.
-- **Knob FX:** show the normal page and the SHIFT page (`01-knob-fx.webp`, `02-shift-controls.webp`). Skip the SHIFT shot when it's identical.
+- **Knob FX captures:** show the normal page and the SHIFT page (`01-knob-fx.webp`, `02-shift-controls.webp`). Skip the SHIFT shot when it's identical.
 - In animated WebPs, put the meaningful frame first.
 - **Credit every image in `screenshots/`** in `data/media-sources.json`, with `source` set to where it came from.
 
