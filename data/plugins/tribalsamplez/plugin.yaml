@@ -1,0 +1,16 @@
+name: Tribal Samplez
+description: >-
+  Build drum patterns from one-shots and sliced loops. Put WAVs in the plugin’s Banks folder and choose sounds with the Sample Bank knob.
+  Copy the GreasyCratez - VST - Tribal Samplez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Tribal Samplez on a Plugin track.
+repo: GreasyCratez/TribalSamplez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, sampler, drums, sequencer]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# v0.1.2 release points Sample owners to Melodee. The portable ARM64 VST2 needs a host; stock Sample does not run instruments like this.
