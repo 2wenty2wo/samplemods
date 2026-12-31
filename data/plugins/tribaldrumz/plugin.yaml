@@ -1,0 +1,16 @@
+name: Tribal Drumz
+description: >-
+  Build drum patterns from synthesized percussion and record knob movements to change the sound as the pattern plays.
+  Copy the GreasyCratez - VST - Tribal Drumz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Tribal Drumz on a Plugin track.
+repo: GreasyCratez/TribalDrumz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, drums]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.2.0 README: “tested on MPC Key 61”
+hosts: [melodee-sample]
+# Release points Sample owners to Melodee. Its VST2 host accepts the ARM64 instrument in the portable folder, unlike stock firmware.

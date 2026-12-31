@@ -1,0 +1,16 @@
+name: Bowz
+description: >-
+  Play modelled violin, viola, cello or bass parts and change the bowing style to vary the attack of each note.
+  Copy the GreasyCratez - VST - Bowz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Bowz on a Plugin track.
+repo: GreasyCratez/Bowz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, strings]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.4.1 README: “Tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Release points Sample owners to Melodee. Its VST2 host accepts the ARM64 instrument in the portable folder, unlike stock firmware.

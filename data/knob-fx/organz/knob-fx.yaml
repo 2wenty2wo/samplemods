@@ -1,0 +1,14 @@
+name: Organz
+description: >-
+  Blend organ tones into a guitar part or a sample loop. Choose a voice, balance the organ against the dry sound and add key click or drive. Use Voice, Organ and Dry on the knobs and Mod, Click and Drive with Shift.
+repo: GreasyCratez/Organz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, effect, knob-fx, organ]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “tested on MPC Key 61”
+firmware: 1.4.0+ # README: stock Knob FX; plugin.json supplies knobs and shiftKnobs.

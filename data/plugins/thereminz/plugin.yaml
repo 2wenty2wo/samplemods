@@ -1,0 +1,16 @@
+name: Thereminz
+description: >-
+  Play a single singing theremin line with smooth changes in pitch and volume, then layer ghost voices around it.
+  Copy the GreasyCratez - VST - Thereminz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Thereminz on a Plugin track.
+repo: GreasyCratez/Thereminz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “Tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Release points Sample owners to Melodee. Its VST2 host accepts the ARM64 instrument in the portable folder, unlike stock firmware.
