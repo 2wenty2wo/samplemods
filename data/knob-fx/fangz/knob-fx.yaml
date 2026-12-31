@@ -1,6 +1,6 @@
 name: Fangz
 description: >-
-  A four-band distortion rack with thirteen distortion types, a howling feedback voice and eight gliding memories. Runs as a Knob FX on the MPC Sample, with Rage, Feedbk, Mix on the knobs and Tone, Howl Hz, Punch on Shift.
+  Drive several frequency bands together and tune the howl of the feedback. Runs as a Knob FX on the MPC Sample, with Rage, Feedbk and Mix on the knobs and Tone, Howl Hz and Punch on Shift.
 repo: GreasyCratez/Fangz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

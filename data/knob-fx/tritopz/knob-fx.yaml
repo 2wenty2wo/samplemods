@@ -1,6 +1,6 @@
 name: Tritopz
 description: >-
-  Three choruses a third of a turn apart, with a detuner and a swirl. Runs as a Knob FX on the MPC Sample, with Mix, Rate, Detune on the knobs and Left, Center, Right on Shift.
+  Layer chorus voices across the stereo field and adjust their detuning and speed. Runs as a Knob FX on the MPC Sample, with Mix, Rate and Detune on the knobs and Left, Center and Right on Shift.
 repo: GreasyCratez/Tritopz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

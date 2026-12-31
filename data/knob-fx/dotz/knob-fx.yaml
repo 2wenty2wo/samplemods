@@ -1,6 +1,6 @@
 name: Dotz
 description: >-
-  A live granular echo with chance on every knob. Runs as a Knob FX on the MPC Sample, with Rate, Size, Pitch on the knobs and Time, Space, Mix on Shift.
+  Scatter your sound into grains and change their pitch, size and spacing as they echo. Runs as a Knob FX on the MPC Sample, with Rate, Size and Pitch on the knobs and Time, Space and Mix on Shift.
 repo: GreasyCratez/Dotz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
