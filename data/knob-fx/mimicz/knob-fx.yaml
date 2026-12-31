@@ -1,0 +1,17 @@
+name: Mimicz
+description: >-
+  Records a phrase and reshapes your sound with its tone and movement. Runs as a Knob FX on the MPC Sample, with Amount, Timbre, Mix on the knobs and Slices, Reson, Pitch on Shift.
+repo: GreasyCratez/Mimicz
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - filter
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
