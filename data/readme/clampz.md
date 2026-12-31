@@ -90,7 +90,8 @@ Build: `python tools/build_all.py`. Tests: `python tools/run_tests.py`.
 Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
 Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:
 [Discord](https://greasy.wtf/discord).
-All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
+All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).
+The plugins are free. [Leave a tip](https://ko-fi.com/greazy).
 
 ## Licence
 

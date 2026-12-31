@@ -108,7 +108,8 @@ an MPC has not been measured.
 Found a bug? Open an issue with the plugin version, your MPC model and MPC OS version.
 Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:
 [Discord](https://greasy.wtf/discord).
-All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
+All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).
+The plugins are free. [Leave a tip](https://ko-fi.com/greazy).
 
 ## Licence
 

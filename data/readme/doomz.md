@@ -1,11 +1,11 @@
-# Doomz 0.1.0 · GreasyCratez
+# Doomz 0.1.1 · GreasyCratez
 
 ![Doomz](docs/screenshots/doomz.png)
 
 A valve-head preamp, power stage and speaker cabinets in a stereo effect, for drums, 808s, bass, keys and samples. It goes
 from a huge clean to a sagging doom wall. For Akai MPC standalone hardware, by GreasyCratez.
 
-**Status:** 0.1.0, tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample or in the MPC desktop software.
+**Status:** 0.1.1, tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample or in the MPC desktop software.
 CPU load on the MPC has not been measured.
 
 ## Controls
@@ -68,6 +68,7 @@ No MIDI: effects get none on the MPC.
 
 ## Changes
 
+- 0.1.1: uses less processor time. The controls and programs are unchanged.
 - 0.1.0: first release.
 
 ## Contact
