@@ -47,6 +47,43 @@
     ],
     "archived": false
   },
+  "AldanisVigo/DrumLab-Releases": {
+    "full_name": "AldanisVigo/DrumLab-Releases",
+    "database_id": 1518580674,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-30T19:54:34Z",
+    "last_commit_at": "2026-12-30T19:54:08Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "DrumLab installation downloads and user guide for SamplOS on the Akai MPC Sample",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-30T19:54:35Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "name": "DrumLab 1.0.0 for SamplOS",
+        "prerelease": false,
+        "published_at": "2026-12-30T19:54:35Z",
+        "html_url": "https://github.com/AldanisVigo/DrumLab-Releases/releases/tag/v1.0.0",
+        "body": "DrumLab 1.0.0 is a 16-pad drum synthesizer by VigoBeatz for SamplOS on the Akai MPC Sample. It includes ten synthesis engines, 16 kits, 112 drum presets in the program browser, and a native editor.\n\nThe ZIP contains the installation bundle. Extract it, merge `VST2 Plugins` into the root of the MPC Sample microSD card, and restart SamplOS. Hold Shift and press Sample Select, choose DrumLab, and push the encoder to assign it.\n\n[Installation guide, controls, and panel images](https://github.com/AldanisVigo/DrumLab-Releases#drumlab-for-samplos)\n\nBoth ARM libraries are byte-for-byte identical to the verified build.\n\nSHA-256 `b9cfe02fa0d18466ccdd0c1e9b108d10913a18f0ed63e807c55435b5bf058ed7`\n",
+        "truncated": false
+      }
+    ],
+    "packages": {
+      "v:drumlab-*-mpc.zip": {
+        "version": "1.0.0",
+        "url": "https://github.com/AldanisVigo/DrumLab-Releases/releases/download/v1.0.0/drumlab-1.0.0-mpc.zip",
+        "fingerprint": "sha256:b9cfe02fa0d18466ccdd0c1e9b108d10913a18f0ed63e807c55435b5bf058ed7"
+      }
+    },
+    "archived": false
+  },
   "AldanisVigo/SamplOS-Releases": {
     "full_name": "AldanisVigo/SamplOS-Releases",
     "database_id": 1486300159,
@@ -3006,8 +3043,8 @@
     "database_id": 1504988512,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-28T21:05:42Z",
-    "last_commit_at": "2026-12-28T20:50:22Z",
+    "pushed_at": "2026-12-30T22:43:16Z",
+    "last_commit_at": "2026-12-30T22:38:21Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3015,10 +3052,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.3",
-      "published_at": "2026-12-28T21:05:48Z"
+      "tag": "v0.2.4",
+      "published_at": "2026-12-30T22:43:24Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.4",
+        "name": "Formantz 0.2.4",
+        "prerelease": false,
+        "published_at": "2026-12-30T22:43:24Z",
+        "html_url": "https://github.com/GreasyCratez/Formantz/releases/tag/v0.2.4",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Formantz-0.2.4-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFormantz 0.2.4: Changing programs is much lighter on the MPC, and the panel pictures use much less memory.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Formantz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.3",
         "name": "Formantz 0.2.3",
@@ -3035,15 +3081,6 @@
         "published_at": "2026-12-27T05:41:58Z",
         "html_url": "https://github.com/GreasyCratez/Formantz/releases/tag/v0.2.0",
         "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Formantz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nLoads performance and voice files (.syx and .sysex), with a file browser on the SYX page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Formantz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0",
-        "name": "Formantz 0.1.0",
-        "prerelease": false,
-        "published_at": "2026-12-21T01:04:35Z",
-        "html_url": "https://github.com/GreasyCratez/Formantz/releases/tag/v0.1.0",
-        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Formantz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Formantz-0.1.0-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nFormantz 0.1.0: first public release. A four-part FM + formant synth with 8 voiced and 8 unvoiced operators a voice, 88 algorithms, formant sequences, a voice filter, three effect blocks and 64 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Formantz/issues) with the plugin version, your MPC model and MPC OS version. Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements: [Discord](https://greasy.wtf/discord). Made something with it? We love being tagged: [X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) · [Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/), or post it in #show-and-tell on Discord. All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).\n",
         "truncated": false
       }
     ],
@@ -3929,8 +3966,8 @@
     "database_id": 1516010420,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2026-12-29T03:13:27Z",
-    "last_commit_at": "2026-12-29T02:42:46Z",
+    "pushed_at": "2026-12-30T22:40:58Z",
+    "last_commit_at": "2026-12-30T22:34:01Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -3938,10 +3975,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0",
-      "published_at": "2026-12-29T03:13:31Z"
+      "tag": "v0.1.1",
+      "published_at": "2026-12-30T22:41:01Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Gusherz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-30T22:41:01Z",
+        "html_url": "https://github.com/GreasyCratez/Gusherz/releases/tag/v0.1.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Gusherz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nGusherz 0.1.1: The TAP / HOLD key now reacts to every tap and hold, and tapping with Sync on MPC moves Sync to Tap.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Gusherz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0",
         "name": "Gusherz 0.1.0",
@@ -3955,10 +4001,10 @@
     "inspections": {
       "gusherz": {
         "latest": {
-          "fingerprint": "sha256:f96e03c41b5439fd3343750264b55f5a7f84fb88cb0ec912f88a08970041038a",
+          "fingerprint": "sha256:88ae5dce7425220cc03e7823212877a4559f8b5bb03c188a44dcc5313af06127",
           "controls": {
             "name": "Gusherz",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -7054,8 +7100,8 @@
     "database_id": 1500787521,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-21T18:54:57Z",
-    "last_commit_at": "2026-12-21T18:53:59Z",
+    "pushed_at": "2026-12-30T22:39:07Z",
+    "last_commit_at": "2026-12-30T22:31:39Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -7063,10 +7109,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.1",
-      "published_at": "2026-12-21T18:55:00Z"
+      "tag": "v0.2.2",
+      "published_at": "2026-12-30T22:39:33Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.2",
+        "name": "Palettz 0.2.2",
+        "prerelease": false,
+        "published_at": "2026-12-30T22:39:33Z",
+        "html_url": "https://github.com/GreasyCratez/Palettz/releases/tag/v0.2.2",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Palettz-0.2.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nPalettz 0.2.2: Much lighter on the CPU with the same sound, and the centre Pan text is fixed.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample) by [keremimo](https://github.com/keremimo): it runs all our plugins, GUIs included.\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Palettz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).",
+        "truncated": false
+      },
       {
         "tag": "v0.2.1",
         "name": "Palettz 0.2.1",
@@ -14596,8 +14651,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2026-12-30T21:33:48Z",
-    "last_commit_at": "2026-12-30T21:33:45Z",
+    "pushed_at": "2026-12-30T22:45:40Z",
+    "last_commit_at": "2026-12-30T22:45:37Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -16448,8 +16503,8 @@
     "database_id": 1456080083,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-30T21:32:37Z",
-    "last_commit_at": "2026-12-30T21:25:41Z",
+    "pushed_at": "2026-12-31T00:31:05Z",
+    "last_commit_at": "2026-12-31T00:30:34Z",
     "contributors": 1,
     "open_issues": 0,
     "license": null,
@@ -17370,7 +17425,7 @@
   "inmusic-software/mpc-plugin-builder-sdk": {
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
-    "stars": 318,
+    "stars": 319,
     "forks": 88,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
@@ -17575,19 +17630,28 @@
     "database_id": 1403287848,
     "stars": 14,
     "forks": 5,
-    "pushed_at": "2026-12-30T17:15:31Z",
-    "last_commit_at": "2026-12-20T15:10:41Z",
+    "pushed_at": "2026-12-30T23:16:34Z",
+    "last_commit_at": "2026-12-30T23:16:31Z",
     "contributors": 2,
-    "open_issues": 4,
+    "open_issues": 1,
     "license": "MIT",
     "description": "The screen and touchscreen of an Akai MPC standalone in a web browser, plus an MCP server: an LD_PRELOAD addin",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "remote-addin-v1.5.0",
-      "published_at": "2026-12-20T15:27:05Z"
+      "tag": "remote-addin-v1.6.0",
+      "published_at": "2026-12-30T23:16:35Z"
     },
     "releases": [
+      {
+        "tag": "remote-addin-v1.6.0",
+        "name": "MPC Remote addin v1.6.0",
+        "prerelease": false,
+        "published_at": "2026-12-30T23:16:35Z",
+        "html_url": "https://github.com/jacob-sabella/mpc-addin-remote/releases/tag/remote-addin-v1.6.0",
+        "body": "- `/info` now reports `max_fps`, the frame-rate limit of `/stream`, so a client can tell when its `fps` is being capped. The default is still 10. The README says how to raise it. (#14)\n- **HAKAI:** the installer adds the addin to the `LD_PRELOAD` list in HAKAI's launcher and keeps a backup of it. Uninstalling takes it out again. Run `install.sh` again after a HAKAI update. Not tested on a HAKAI device yet. (#7)\n\nThe MPC screen in a browser, and an MCP server so an AI model can see and touch it, play MIDI and read files.\n\n## Requirements\n\n- An MPC OS standalone device: the `-mpc-armv7.zip` for Gen1 (Force, MPC Live / Live II, One, X, Key 61, Key 37), the `-mpc-aarch64.zip` for Gen2 (Live III, One G2, Key(s) G2). The installer refuses the wrong one.\n- **Root shell access** (SSH) to the device. Stock MPC OS doesn't offer this; you need a modded unit.\n- Installing addins this way is unofficial: back up first, use at your own risk.\n\n## Install\n\n1. Unzip, then copy the whole folder to the device, e.g. `scp -r MPC-Remote-addin-1.6.0 root@<device-ip>:/tmp/`\n2. Run it: `ssh root@<device-ip> sh /tmp/MPC-Remote-addin-1.6.0/install.sh`\n\nThe installer copies the addin into `/data/mpc-addins/remote/`, adds `mpc_remote_addin.so` to the `LD_PRELOAD` list of MPC's service\nand **restarts MPC** (save your project first). The list is extended, never replaced: other addins and the\nlibraries the firmware preloads stay. Where no writable file sets the list (the unit is on the read-only root), one\ndrop-in shared by every addin sets it, `/etc/systemd/system/<service>.service.d/90-mpc-addins.conf`. Re-run the\ninstaller after a firmware update. `-y` skips the question, `-n` leaves the restart to you.\n\nSettings are in `/data/mpc-addins/remote/mpc_remote_addin.conf`; an upgrade keeps your edits.\n\nIt listens on the device only. From your computer: ssh -L 6720:127.0.0.1:6720 root@<device address>, then open http://localhost:6720 (bind and port are in mpc_remote_addin.conf).\n\nUninstalling and the file list are in `INSTALL.md` inside each zip.\n\n---\nBuilt by GitHub Actions from jacob-sabella/mpc-addin-remote@8b06839 with mpc-vst-plugins@087e87d.\n\n",
+        "truncated": false
+      },
       {
         "tag": "remote-addin-v1.5.0",
         "name": "MPC Remote addin v1.5.0",
@@ -17604,15 +17668,6 @@
         "published_at": "2026-11-13T00:04:49Z",
         "html_url": "https://github.com/jacob-sabella/mpc-addin-remote/releases/tag/remote-addin-v1.4.1",
         "body": "**Installer update for MPC OS 3.10.1.** The addin is unchanged from 1.4.0; only the bundled installer is new (open-mpc/mpc-vst-plugins at dbe1f2b).\n\n- Fixes \"Read-only file system\" under `/etc/systemd/system/acvs.service.d/` when installing or updating on 3.10.1.\n- **Gen1 with Akai's user access on (e.g. Key 37):** `/etc` is a read-only overlay stacked on a writable one; the drop-in is written in the writable layer and persists across reboots (open-mpc/mpc-vst-plugins#834).\n- **Gen2 (e.g. Live III):** `/etc` is read-only, so the addin loads through a `/run` drop-in. `/run` is cleared at every reboot; the **Addin Restore** patch (Plugin Manager → PATCHES) puts it back at start-up.\n\nAlready have Remote? Reinstall it (Plugin Manager or the installer app): an addin installed from an older release keeps its older installer.\n\n---\n\nThe MPC screen in a browser, and an MCP server so an AI model can see and touch it, play MIDI and read files.\n\n## Requirements\n\n- A Gen2 MPC OS standalone device (aarch64: Live III, One G2, Key(s) G2). The installer refuses anything else.\n- **Root shell access** (SSH) to the device. Stock MPC OS doesn't offer this; you need a modded unit.\n- Installing addins this way is unofficial: back up first, use at your own risk.\n\n## Install\n\n1. Unzip, then copy the whole folder to the device, e.g. `scp -r MPC-Remote-addin-1.4.1 root@<device-ip>:/tmp/`\n2. Run it: `ssh root@<device-ip> sh /tmp/MPC-Remote-addin-1.4.1/install.sh`\n\nThe installer copies the addin into `/data/mpc-addins/remote/`, adds `mpc_remote_addin.so` to the `LD_PRELOAD` list of MPC's service\nand **restarts MPC** (save your project first). The list is extended, never replaced: other addins and the\nlibraries the firmware preloads stay. Where no writable file sets the list (the unit is on the read-only root), one\ndrop-in shared by every addin sets it, `/etc/systemd/system/<service>.service.d/90-mpc-addins.conf`. Re-run the\ninstaller after a firmware update. `-y` skips the question, `-n` leaves the restart to you.\n\nSettings are in `/data/mpc-addins/remote/mpc_remote_addin.conf`; an upgrade keeps your edits.\n\nIt listens on the device only. From your computer: ssh -L 6720:127.0.0.1:6720 root@<device address>, then open http://localhost:6720 (bind and port are in mpc_remote_addin.conf).\n\nUninstalling and the file list are in `INSTALL.md` inside each zip.\n\n---\nBuilt by GitHub Actions from jacob-sabella/mpc-addin-remote@49dd63b with mpc-vst-plugins@dbe1f2b.\n\n",
-        "truncated": false
-      },
-      {
-        "tag": "remote-addin-v1.4.0",
-        "name": "MPC Remote addin v1.4.0",
-        "prerelease": false,
-        "published_at": "2026-11-10T13:46:30Z",
-        "html_url": "https://github.com/jacob-sabella/mpc-addin-remote/releases/tag/remote-addin-v1.4.0",
-        "body": "The MPC screen in a browser, and an MCP server so an AI model can see and touch it, play MIDI and read files.\n\n## Requirements\n\n- A Gen2 MPC OS standalone device (aarch64: Live III, One G2, Key(s) G2). The installer refuses anything else.\n- **Root shell access** (SSH) to the device. Stock MPC OS doesn't offer this; you need a modded unit.\n- Installing addins this way is unofficial: back up first, use at your own risk.\n\n## Install\n\n1. Unzip, then copy the whole folder to the device, e.g. `scp -r MPC-Remote-addin-1.4.0 root@<device-ip>:/tmp/`\n2. Run it: `ssh root@<device-ip> sh /tmp/MPC-Remote-addin-1.4.0/install.sh`\n\nThe installer copies the addin into `/data/mpc-addins/remote/`, adds `mpc_remote_addin.so` to the `LD_PRELOAD` list of MPC's service\nand **restarts MPC** (save your project first). The list is extended, never replaced: other addins and the\nlibraries the firmware preloads stay. Where no writable file sets the list (the unit is on the read-only root), one\ndrop-in shared by every addin sets it, `/etc/systemd/system/<service>.service.d/90-mpc-addins.conf`. Re-run the\ninstaller after a firmware update. `-y` skips the question, `-n` leaves the restart to you.\n\nSettings are in `/data/mpc-addins/remote/mpc_remote_addin.conf`; an upgrade keeps your edits.\n\nIt listens on the device only. From your computer: ssh -L 6720:127.0.0.1:6720 root@<device address>, then open http://localhost:6720 (bind and port are in mpc_remote_addin.conf).\n\nUninstalling and the file list are in `INSTALL.md` inside each zip.\n\n---\nBuilt by GitHub Actions from jacob-sabella/mpc-addin-remote@20c473f with mpc-vst-plugins@9ca502a.\n",
         "truncated": false
       }
     ],
@@ -18323,8 +18378,8 @@
     "full_name": "juanjiant-bit/JIANT",
     "database_id": 1410436897,
     "stars": 332,
-    "forks": 39,
-    "pushed_at": "2026-12-30T19:10:52Z",
+    "forks": 40,
+    "pushed_at": "2026-12-30T22:12:40Z",
     "last_commit_at": "2026-12-30T19:10:48Z",
     "contributors": 4,
     "open_issues": 31,
@@ -18334,6 +18389,15 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [
+      {
+        "tag": "eng-311d2ff715d4",
+        "name": "JIANT FM engine picker 311d2ff715d4",
+        "prerelease": true,
+        "published_at": "2026-12-30T22:12:40Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-311d2ff715d4",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN,WHEEL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
       {
         "tag": "eng-test0hive0003",
         "name": "JIANT FM engine picker test0hive0003",
@@ -18413,15 +18477,6 @@
         "published_at": "2026-12-29T15:59:51Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-caad6fdab8ef",
         "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-78b2a9f8afb1",
-        "name": "JIANT FM engine picker 78b2a9f8afb1",
-        "prerelease": true,
-        "published_at": "2026-12-29T19:17:08Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-78b2a9f8afb1",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -19572,10 +19627,10 @@
     "database_id": 1383422545,
     "stars": 251,
     "forks": 187,
-    "pushed_at": "2026-12-30T15:21:46Z",
-    "last_commit_at": "2026-12-30T15:21:45Z",
+    "pushed_at": "2026-12-30T23:32:50Z",
+    "last_commit_at": "2026-12-30T23:32:50Z",
     "contributors": 166,
-    "open_issues": 133,
+    "open_issues": 141,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -19620,8 +19675,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 4,
-    "pushed_at": "2026-12-30T15:58:18Z",
-    "last_commit_at": "2026-12-30T15:58:13Z",
+    "pushed_at": "2026-12-31T00:01:34Z",
+    "last_commit_at": "2026-12-31T00:01:29Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -20038,7 +20093,7 @@
     "pushed_at": "2026-12-28T20:46:16Z",
     "last_commit_at": "2026-12-28T20:45:08Z",
     "contributors": 1,
-    "open_issues": 53,
+    "open_issues": 54,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
@@ -20476,8 +20531,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2026-12-30T17:46:19Z",
-    "last_commit_at": "2026-12-30T17:46:17Z",
+    "pushed_at": "2026-12-30T23:46:18Z",
+    "last_commit_at": "2026-12-30T23:46:16Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,
