@@ -96,11 +96,35 @@
     }
   },
   "mpselector": {
-    "source": "https://github.com/fomoPhil/mpselector#opened-on-akai-1408",
-    "updated": "2026-12-06",
+    "source": "https://github.com/fomoPhil/mpselector#tested-firmware",
+    "updated": "2026-12-31",
     "entries": {
       "mp-doom": {
-        "versions": "1.0.4",
+        "versions": "1.0.5",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "sampqol-os": {
+        "versions": "0.5.2",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "melodee-sample": {
+        "versions": "1.1.0",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "mpc-simple": {
+        "versions": "1.0 Beta 18",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "mpc-600-s": {
+        "versions": "2.3C",
         "status": "Works",
         "checked_by": "",
         "notes": ""
@@ -111,26 +135,32 @@
         "checked_by": "",
         "notes": ""
       },
-      "melodee-sample": {
-        "versions": "0.12.0",
+      "dsb": {
+        "versions": "1.1 Beta",
         "status": "Works",
         "checked_by": "",
         "notes": ""
       },
-      "mpc-simple": {
-        "versions": "1.0 Beta 15",
+      "rhythmer-os": {
+        "versions": "0.5.0",
         "status": "Works",
         "checked_by": "",
         "notes": ""
       },
-      "sampqol-os": {
-        "versions": "0.5.1",
+      "hdslaveos": {
+        "versions": "1.1.0",
         "status": "Works",
         "checked_by": "",
         "notes": ""
       },
-      "arpeggigator": {
-        "versions": "0.1.2.1",
+      "samplos": {
+        "versions": "0.1.0 beta 157",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "0ddform": {
+        "versions": "1.0 beta",
         "status": "Works",
         "checked_by": "",
         "notes": ""
@@ -141,32 +171,14 @@
         "checked_by": "",
         "notes": ""
       },
-      "mpc-calculator": {
-        "versions": "0.1.1-beta",
+      "arpeggigator": {
+        "versions": "0.1.3",
         "status": "Works",
         "checked_by": "",
         "notes": ""
       },
-      "rhythmer-os": {
-        "versions": "0.3.0",
-        "status": "Works",
-        "checked_by": "",
-        "notes": ""
-      },
-      "hdslaveos": {
-        "versions": "0.11.0-hdslave.1",
-        "status": "Works",
-        "checked_by": "",
-        "notes": ""
-      },
-      "epicycle": {
-        "versions": "0.3.16-pos-clean",
-        "status": "Works",
-        "checked_by": "",
-        "notes": ""
-      },
-      "mpc-600-s": {
-        "versions": "2.1",
+      "emupler": {
+        "versions": "0.2.0",
         "status": "Works",
         "checked_by": "",
         "notes": ""
@@ -177,8 +189,8 @@
         "checked_by": "",
         "notes": ""
       },
-      "mpc-furnace": {
-        "versions": "1.0.0",
+      "epicycle": {
+        "versions": "0.3.16",
         "status": "Works",
         "checked_by": "",
         "notes": ""
@@ -189,8 +201,20 @@
         "checked_by": "",
         "notes": ""
       },
-      "mpc-cavestory": {
+      "mpc-drilla": {
+        "versions": "0.7.0",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "mpc-furnace": {
         "versions": "1.0.0",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "mpc-gen1recomp": {
+        "versions": "1.0.1",
         "status": "Works",
         "checked_by": "",
         "notes": ""
@@ -201,8 +225,20 @@
         "checked_by": "",
         "notes": ""
       },
-      "mpc-gen1recomp": {
-        "versions": "1.0.1",
+      "mpc-cavestory": {
+        "versions": "1.0.0",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "mpc-calculator": {
+        "versions": "0.1.1-beta",
+        "status": "Works",
+        "checked_by": "",
+        "notes": ""
+      },
+      "sampleterm": {
+        "versions": "0.2.0",
         "status": "Works",
         "checked_by": "",
         "notes": ""

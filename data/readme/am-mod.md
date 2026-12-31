@@ -1,14 +1,35 @@
-# Am MOD r35a Atlas5
+# Am MOD r35b
 
 Akai MPC Sample · [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
 
-**[Download r35a Atlas5 for FW 1.4.0.8 Legacy](https://github.com/AlekseyMalykh/am-mod/releases/download/r35a/am-mod-r35a_1.4.zip)** · [SampleBoot](https://github.com/AlekseyMalykh/am-mod/releases/download/r35a/sampleboot-r35a-Atlas5_1.4.zip) · [Windows installer](https://github.com/AlekseyMalykh/am-mod/releases/download/r35a/MPC-Sample-Mod-Installer.exe) · [Release notes](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35a)
+[Download r35b for FW 1.4.0.8 Legacy](https://github.com/AlekseyMalykh/am-mod/releases/download/r35b/am-mod-r35b_1.4.zip) · [SampleBoot ZIP](https://github.com/AlekseyMalykh/am-mod/releases/download/r35b/sampleboot-r35b_1.4.zip) · [Windows installer](https://github.com/AlekseyMalykh/am-mod/releases/download/r35b/MPC-Sample-Mod-Installer.exe) · [Release notes](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35b)
 
 Use your own local Akai 1.3.0.12 application for Legacy mode. Back up your projects first. Software tests passed. Physical boot and sustained load on MPC are pending. For firmware 1.3.0.12 use [r34c](https://github.com/AlekseyMalykh/am-mod/releases/tag/r34c).
 
-[AM Grain 0.1.1](https://github.com/AlekseyMalykh/am-mod/releases/download/r35a/AM-Grain-0.1.1-mpc-arm64.zip) · [AM Grain RU / EN](docs/AM-Grain-INSTALL.md) · [PDF RU](https://github.com/AlekseyMalykh/am-mod/releases/download/r35a/Am-MOD-r35a-RU.pdf) · [PDF EN](https://github.com/AlekseyMalykh/am-mod/releases/download/r35a/Am-MOD-r35a-EN.pdf) · [PDF ES](https://github.com/AlekseyMalykh/am-mod/releases/download/r35a/Am-MOD-r35a-ES.pdf)
+[AM Grain 0.1.2](https://github.com/AlekseyMalykh/am-mod/releases/download/r35b/AM-Grain-0.1.2-mpc-arm64.zip) · [AM Grain RU / EN](docs/AM-Grain-INSTALL.md) · [Практикум r35b](docs/PRACTICE.ru.md) · [PDF r35a](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35a)
 
 Arrange has clearer track labels and faster WAV playback at loop boundaries. In Events and Steps, Shift + B1 toggles step preview. In Sample, press Stop + Chop and then B2 to estimate the key of a phrase.
+
+## Effects and screens
+
+Software renders of the r35b effects and tuner.
+
+Graphic EQ | Tape Delay | Amp Sim
+:---:|:---:|:---:
+![Graphic EQ](docs/media/r35b/eq.png) | ![Tape Delay](docs/media/r35b/tape-delay.png) | ![Amp Sim](docs/media/r35b/amp.png)
+
+OptoCat Comp | Radio | Drum Color
+:---:|:---:|:---:
+![OptoCat Comp](docs/media/r35b/opto.png) | ![Radio](docs/media/r35b/radio.png) | ![Drum Color](docs/media/r35b/drum.png)
+
+Arrange | WAV | Mixer
+:---:|:---:|:---:
+![Arrange](docs/media/r34-rc1/arrange-timeline.png) | ![WAV](docs/media/r34-rc1/audio-editor.png) | ![Mixer](docs/media/r34-rc1/mixer-overview.png)
+
+Synth | Note | Key
+:---:|:---:|:---:
+![Synth](docs/media/r34b/synth-k-panel.png) | ![Note](docs/media/r35b/note.png) | ![Key](docs/media/r35b/key.png)
+
 
 ## Arrange and audio
 
@@ -31,7 +52,7 @@ Play through Keys/16 Levels or MIDI. **B3 is Hold note**; **Shift+B3 switches ex
 
 Compatible **ARM64 VST2/CLAP effects and instruments** from **[SampleMods](https://samplemods.com/)** are supported: [Knob FX](https://samplemods.com/knob-fx/) and [Plugins](https://samplemods.com/plugin/). Copy complete MPC/ARM64 plugin folders with resources into **`SD:/VST2 Plugins/`**, restart and allow scanning. Effects appear in Mixer FX; instruments in Synth. **B3 Params/Skin** switches views in FX, **Shift+B3** in Synth.
 
-**Hold Loop** in the external-plugin editor to reveal a labelled **4Г—4 action map**. Press a pad while holding Loop; **DATA** changes pages, **Shift+pad** chooses the previous option. Release Loop to return and end held commands. Continuous controls stay on **K1вЂ“K3/Shift**. Release Loop before playing notes from pads.
+**Hold Loop** in the external-plugin editor to reveal a labelled **4×4 action map**. Press a pad while holding Loop; **DATA** changes pages, **Shift+pad** chooses the previous option. Release Loop to return and end held commands. Continuous controls stay on **K1–K3/Shift**. Release Loop before playing notes from pads.
 
 Verified versions include Minicosm, Rodent Drive, Sinewz, Tape 90 and Cortex Filter; baseline instrument integration covers MoonBass and Melodee Sample Engines. Minicosm exposes 25 actions across two pages, including Hold/Tap/Phrase Looper. Mapping depends on plugin metadata/version. This does not promise the whole catalogue, future versions, desktop VST/VST3 or MIDI FX. Download plugins separately from their authors. [Plugin controls](docs/RELEASE_NOTES-r34-rc3.md#loop--pads-external-plugin-buttons)
 
@@ -43,7 +64,7 @@ If AUD approaches the buffer budget, Late increases or audio breaks up, reduce w
 
 ## Mixer, effects and MPC Mix
 
-AвЂ“H/Master, routing, sends, four FX slots, built-in effects and permitted Henry Skillz effects. Open the mixer with **Knob FX**.
+A–H/Master, routing, sends, four FX slots, built-in effects and permitted Henry Skillz effects. Open the mixer with **Knob FX**.
 
 ![Current Mixer painter, synthetic signal](docs/media/r34-rc1/mixer-overview.png)
 
@@ -51,17 +72,17 @@ AвЂ“H/Master, routing, sends, four FX slots, built-in effects and permitted 
 
 ## Boot menus and installation
 
-Installer 1.7.2 with the universal ZIP supports **plain SD autorun, SampleBoot, D.S.B Boot and mpc-boot-thingy**, preserving the menu and other modules and backing up replaced files. SampleBoot gets a separate release folder. The additional SampleBoot ZIP is only for that menu. Do not manually overwrite another loader's root with the universal ZIP. [Installation](docs/release/r35a/INSTALL.ru.md)
+Installer 1.7.2 with the universal ZIP supports **plain SD autorun, SampleBoot, D.S.B Boot and mpc-boot-thingy**, preserving the menu and other modules and backing up replaced files. SampleBoot gets a separate release folder. The additional SampleBoot ZIP is only for that menu. Do not manually overwrite another loader's root with the universal ZIP. [Installation](docs/INSTALL.ru.md)
 
 ## Verification, limits and plans
 
-[Atlas5 · QEMU / ARM](docs/release/r35a/RELEASE_NOTES-r35a.md) · [Build](docs/release/r35a/BUILD.md)
+[r35b · QEMU / ARM](docs/RELEASE_NOTES-r35b.md) · [Build](docs/release/r35b/BUILD.md)
 
 Audio is decoded entirely within a 256 MiB Arrange budget; streaming is unfinished. Firmware 1.4 runs the compatible 1.3 application, not a native 1.4 port. Physical firmware 1.4 USB channel names remain open.
 
 Future work: streaming/memory, full on-device XPJ import validation, MIDI/remap, Piano Roll, automation and Looper.
 
-The cover is an image_gen illustration. UI images are current-code renders with synthetic fixtures and substitute fonts, not device photos. [Gallery](docs/GALLERY-r34-rc3.md) В· [Licences and credits](NOTICE.md)
+The cover is an image_gen illustration. UI images are current-code renders with synthetic fixtures and substitute fonts, not device photos. [Gallery](#effects-and-screens) · [Licences and credits](NOTICE.md)
 
 
-**Installer 1.7.2:** immediate started/current-stage 1вЂ“5 status, backup/verification byte progress, current written file, elapsed time and activity indicator. Mutating controls are disabled while busy; successful installation ends with an explicit completion dialog. ZIP checking is asynchronous and does not itself install the mod.
+**Installer 1.7.2:** immediate started/current-stage 1–5 status, backup/verification byte progress, current written file, elapsed time and activity indicator. Mutating controls are disabled while busy; successful installation ends with an explicit completion dialog. ZIP checking is asynchronous and does not itself install the mod.
