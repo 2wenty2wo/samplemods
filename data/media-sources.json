@@ -2915,10 +2915,10 @@
   ],
   "samplos": [
     {
-      "file": "screenshots/01-arranger.webp",
-      "source": "https://mpcpluginlab.com/images/opensampl/arranger-clips.webp",
+      "file": "screenshots/01-samplos-preview.webp",
+      "source": "https://mpcpluginlab.com/images/opensampl/samplos-preview.webp",
       "repo": "AldanisVigo/SamplOS-Releases",
-      "note": "MPC Sample Arranger capture supplied by the SamplOS maker, converted from GIF to animated 320 × 240 WebP."
+      "note": "SamplOS display recording supplied by its maker, AldanisVigo, converted to a 320 × 240 animated WebP."
     },
     {
       "file": "screenshots/02-drum-grid.webp",
