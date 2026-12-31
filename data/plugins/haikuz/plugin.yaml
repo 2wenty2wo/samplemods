@@ -1,0 +1,16 @@
+name: Haikuz
+description: >-
+  Play koto, shamisen and shakuhachi tones inspired by Japanese poetry recital keyboards.
+  Copy the GreasyCratez - VST - Haikuz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Haikuz on a Plugin track.
+repo: GreasyCratez/Haikuz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “Tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Release points Sample owners to Melodee. Its VST2 host accepts the ARM64 instrument in the portable folder, unlike stock firmware.

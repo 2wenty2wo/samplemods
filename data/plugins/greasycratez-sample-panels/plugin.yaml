@@ -1,0 +1,91 @@
+name: GreasyCratez Sample Panels
+description: >-
+  Control GreasyCratez effects in Melodee with the wheel to select a row, the knobs to adjust it and − or + to change pages. Copy the Panel folders to Melodee/Plugin Screens and install each matching effect separately. Keep only one panel per effect or neither will load.
+repo: GreasyCratez/SamplePanels
+author: GreasyCratez
+readme_link_only: true
+tags: [effect, companion, controls]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “Not yet run on an MPC Sample.”
+hosts: [melodee-sample]
+# v0.1.0 effects.txt and released panel folders; README requires Melodee 0.11.0 or later. Panel kit by Kerem Kilic (Ellic Studio).
+compatible_fx:
+  - alloyz
+  - ampz
+  - atomz
+  - bandz
+  - bigfuzz
+  - blinkerz
+  - braidz
+  - cascadez
+  - chainsawz
+  - combz
+  - consolez
+  - divide
+  - doomz
+  - doublez
+  - drift-room
+  - dustz
+  - fogz
+  - frayz
+  - frostz
+  - geminiz
+  - gilded-echo
+  - gusherz
+  - hairz
+  - hallz
+  - jetz
+  - jitterz
+  - kilnz
+  - levelz
+  - limitz
+  - lowendz
+  - mantraz
+  - mayhemz
+  - mementoz
+  - microz
+  - mirrorz
+  - moltenz
+  - mutantz
+  - nocturnez
+  - octavez
+  - orbitz
+  - organz
+  - orpheuzfx
+  - otterz
+  - pawnz
+  - petalz
+  - phantomz
+  - picklez
+  - pumpz
+  - reelz
+  - resonz
+  - rewindz
+  - rotorz
+  - scatterz
+  - shriekz
+  - shufflez
+  - sidebandz
+  - skyz
+  - sneakz
+  - spellz
+  - spiralz
+  - spirez
+  - stillz
+  - stringz
+  - subz
+  - swarmz
+  - tailz
+  - tapeheadz
+  - teeterz
+  - throatz
+  - trunkz
+  - tubez
+  - vesperz
+  - vibez
+  - wallz
+  - whirlz

@@ -1,0 +1,16 @@
+name: Glimmerz
+description: >-
+  Sweep through a row of wave shapes to make a held note change colour. Use an envelope or an LFO to move through the waves.
+  Copy the GreasyCratez - VST - Glimmerz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Glimmerz on a Plugin track.
+repo: GreasyCratez/Glimmerz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, wavetable]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Release points Sample owners to Melodee. Its VST2 host accepts the ARM64 instrument in the portable folder, unlike stock firmware.

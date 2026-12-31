@@ -1,0 +1,16 @@
+name: Glidez
+description: >-
+  Slide between notes and change the tone as you play with a ribbon-style synthesizer.
+  Copy the GreasyCratez - VST - Glidez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Glidez on a Plugin track.
+repo: GreasyCratez/Glidez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Release points Sample owners to Melodee. Its VST2 host accepts the ARM64 instrument in the portable folder, unlike stock firmware.

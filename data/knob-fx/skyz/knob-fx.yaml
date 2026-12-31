@@ -1,0 +1,14 @@
+name: Skyz
+description: >-
+  Give a sound a short room reflection, a spring twang or a long plate tail. Add shimmer to make the reverb climb in pitch. Use Decay, Shimmer and Mix on the knobs and Verb, Mod and High with Shift.
+repo: GreasyCratez/Skyz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, effect, knob-fx, reverb]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “tested on MPC Key 61”
+firmware: 1.4.0+ # README: stock Knob FX; plugin.json supplies knobs and shiftKnobs.
