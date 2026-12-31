@@ -1,6 +1,6 @@
 # hdslave Synths & Drum Machines
 
-Sixteen instruments and six effects for **DriftOS on SP-16**. Thirteen also run on **MPC Sample**. Twelve have **macOS and Windows** downloads, and Zilla has an Apple Silicon development build.
+Seventeen instruments and six effects for **DriftOS on SP-16**. Thirteen also run on **MPC Sample**. Twelve have **macOS and Windows** downloads, and Zilla has an Apple Silicon development build.
 
 Select a panel to open its full-size preview. [Hardware downloads](#mpc-sample-and-sp-16) · [Mac and Windows downloads](#macos-and-windows) · [Interface gallery](docs/previews/README.md) · [Installation & source](#installation--source) · [Donate](#donate)
 
@@ -124,6 +124,14 @@ Play a legato line with two oscillators and a triangle sub. Release the second k
 <a href="docs/previews/sp-16/pro1.webp"><img src="docs/previews/sp-16/pro1.webp" width="100%" alt="PRO1 on SP-16"></a>
 
 [SP-16 1.3.0](https://github.com/hdslave/PRO8-SP16/releases/download/v1.3.0/PRO1-1.3.0-SP-16.zip) · [Controls](https://github.com/hdslave/PRO8-SP16/blob/v1.3.0/sp16/README.md)
+
+### [Palette](https://github.com/hdslave/Palette)
+
+Open your own SF2 SoundFonts and SFZ instruments from the stick, or start with one of six built-in sounds. Tap a paint to play the notes soft, short, driven, swelling or in reverse, then give each of up to eight steps a paint of its own. Tested on a Mac and under ARM emulation. It has not run on a real SP-16 yet.
+
+<a href="docs/previews/sp-16/palette.webp"><img src="docs/previews/sp-16/palette.webp" width="100%" alt="Palette on SP-16"></a>
+
+[SP-16 0.1.0](https://github.com/hdslave/Palette/releases/download/v0.1.0/Palette-0.1.0-SP-16.zip) · [Controls](https://github.com/hdslave/Palette/blob/v0.1.0/docs/README.md)
 
 ### [Echelon](https://github.com/hdslave/hdslave-Echelon-Synth)
 
@@ -283,6 +291,7 @@ Select a version to download the ZIP or open the guide for the controls. [Previe
 | [Kerf](#kerf) | — | [0.6.8](https://github.com/hdslave/kerf/releases/download/v0.6.8/hdslave-Kerf-0.6.8-SP16.zip) · [Guide](https://github.com/hdslave/kerf/blob/v0.6.8/README.md) |
 | [Mist](#mist) | — | [0.7.0](https://github.com/hdslave/hdslave-Mist-Synth/releases/download/sp16-v0.7.0/Mist-0.7.0-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Mist-Synth/blob/sp16-v0.7.0/README.md) |
 | [PRO1](#pro1) | — | [1.3.0](https://github.com/hdslave/PRO8-SP16/releases/download/v1.3.0/PRO1-1.3.0-SP-16.zip) · [Guide](https://github.com/hdslave/PRO8-SP16/blob/v1.3.0/sp16/README.md) |
+| [Palette](#palette) | — | [0.1.0](https://github.com/hdslave/Palette/releases/download/v0.1.0/Palette-0.1.0-SP-16.zip) · [Guide](https://github.com/hdslave/Palette/blob/v0.1.0/docs/README.md) |
 | [Cirrus](#cirrus) | — | [0.1.0](https://github.com/hdslave/Cirrus/releases/download/v0.1.0/Cirrus-0.1.0-SP-16.zip) · [Guide](https://github.com/hdslave/Cirrus/blob/v0.1.0/README.md) |
 | [Echelon](#echelon) | [0.4.13](https://github.com/hdslave/hdslave-Echelon-Synth/releases/download/v0.4.13/hdslave-Echelon-MPC-Sample-v0.4.13.zip) · [Guide](https://github.com/hdslave/hdslave-Echelon-Synth/blob/v0.4.13/README.md) | [0.4.14](https://github.com/hdslave/hdslave-Echelon-Synth/releases/download/sp16-v0.4.14/Echelon-0.4.14-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Echelon-Synth/blob/sp16-v0.4.14/docs/control-guides/sp16/README.md) |
 | [Machine](#machine) | [0.2.18](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.18/hdslave-Machine-MPC-Sample-v0.2.18.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/v0.2.18/docs/control-guides/mpc/README.md) | [0.2.18-sp16.1](https://github.com/hdslave/hdslave-Machine/releases/download/sp16-v0.2.18-sp16.1/Machine-0.2.18-sp16.1-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/sp16-v0.2.18-sp16.1/docs/control-guides/sp16/README.md) |
@@ -331,12 +340,12 @@ When installing by hand, move any old `minitonic.clap`, `Riptide.clap`, `PRO8.cl
 
 **macOS and Windows** — See the [desktop guide](https://github.com/hdslave/hdslave-Synths-and-drum-machines-Mac-Win/blob/main/docs/building.md) for installation paths.
 
-**Public plug-in sources** — The 22 plug-ins are pinned separately. A source revision may include documentation added after a release. To clone just the collection and its public plug-ins, run the commands below. To refresh an existing checkout after pulling, repeat the last command.
+**Public plug-in sources** — The 23 plug-ins are pinned separately. A source revision may include documentation added after a release. To clone just the collection and its public plug-ins, run the commands below. To refresh an existing checkout after pulling, repeat the last command.
 
 ```sh
 git clone https://github.com/hdslave/hdslave-Synths-and-Drum-Machines.git
 cd hdslave-Synths-and-Drum-Machines
-git submodule update --init --recursive -- Anvil Cirrus Cortex-Filter Echelon Fonic Foundry Kerf LateNightFM Machine Mist MoonBass Mystik Necronomicon Nexus PRO1 Psychic Reverie Slink Smooth-Drive Spirals Zilla re-encode
+git submodule update --init --recursive -- Anvil Cirrus Cortex-Filter Echelon Fonic Foundry Kerf LateNightFM Machine Mist MoonBass Mystik Necronomicon Nexus PRO1 Palette Psychic Reverie Slink Smooth-Drive Spirals Zilla re-encode
 ```
 
 <details>
@@ -363,4 +372,4 @@ Cirrus, Fonic, Kerf and Zilla use the MIT license. See their licenses and third-
 
 [PRO1](https://github.com/hdslave/PRO8-SP16/blob/v1.3.0/sp16/README.md#license) builds on mtzvfilm’s PRO8 and uses GPL-3.0-or-later.
 
-The other seventeen plug-ins use the [hdslave Plug-in License](LICENSE-hdslave-plugins.txt). You may use them to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses.
+The other eighteen plug-ins use the [hdslave Plug-in License](LICENSE-hdslave-plugins.txt). You may use them to make, perform, record and sell music, including paid client work, without royalties or credit to hdslave. You may share complete, unchanged official releases for free with their notices intact. Selling the software, including it in a paid product or subscription, or distributing a modified version requires prior written permission from hdslave. Third-party components keep their own licenses.
