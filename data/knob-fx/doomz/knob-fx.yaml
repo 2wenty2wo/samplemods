@@ -1,6 +1,6 @@
 name: Doomz
 description: >-
-  Shape a valve amp sound with Normal, Brite and Bass. Hold SHIFT for Drive, Mid and Treble.
+  Shape the sound of a valve amp. Runs as a Knob FX on the MPC Sample, with Normal, Brite and Bass on the knobs and Drive, Mid and Treble on Shift.
 repo: GreasyCratez/Doomz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
