@@ -1,6 +1,6 @@
 name: Reveriez
 description: >-
-  Octave pattern sequencer: down, middle and up in rhythm. Runs as a Knob FX on the MPC Sample, with Shape, Subdiv and Dry Mix on the knobs and Preset, Tone and Hold on Shift.
+  Sequence octave jumps above and below your original pitch. Runs as a Knob FX on the MPC Sample, with Shape, Subdiv and Dry Mix on the knobs and Preset, Tone and Hold on Shift.
 repo: GreasyCratez/Reveriez
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

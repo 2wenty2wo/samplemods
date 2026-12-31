@@ -1,6 +1,6 @@
 name: Doppelz
 description: >-
-  Two footswitches lay stored sounds over your playing. Runs as a Knob FX on the MPC Sample, with Trig A, Trig B and Volume on the knobs and Bank A, Bank B and Mode A on Shift.
+  Layer stored sounds over your playing by turning either trigger past the halfway point and back to release it. Runs as a Knob FX on the MPC Sample, with Trig A, Trig B and Volume on the knobs and Bank A, Bank B and Mode A on Shift.
 repo: GreasyCratez/Doppelz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

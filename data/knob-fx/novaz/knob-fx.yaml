@@ -1,6 +1,6 @@
 name: Novaz
 description: >-
-  Octave reverb with eight modes and a Stretch bend. Runs as a Knob FX on the MPC Sample, with Length, Mode and Mix on the knobs and Depth, Tone and Stretch on Shift.
+  Shift the pitch of reverb tails with the Stretch control and choose an octave texture with Mode. Runs as a Knob FX on the MPC Sample, with Length, Mode and Mix on the knobs and Depth, Tone and Stretch on Shift.
 repo: GreasyCratez/Novaz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
