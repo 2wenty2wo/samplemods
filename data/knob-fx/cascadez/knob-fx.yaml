@@ -1,6 +1,6 @@
 name: Cascadez
 description: >-
-  Feed reverb into fuzz. Set the length of the tail with Decay and adjust the fuzz with Sag and SHIFT Drive.
+  Feed reverb into fuzz. Runs as a Knob FX on the MPC Sample, with Decay, Sag and Mix on the knobs and Drive, Level and Mode on Shift.
 repo: GreasyCratez/Cascadez
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).

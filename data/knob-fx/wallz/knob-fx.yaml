@@ -1,6 +1,6 @@
 name: Wallz
 description: >-
-  Make virtual strings resonate with the sounds you play. Set their pitch with Tune and how long they ring with Decay.
+  Make virtual strings resonate with the sounds you play. Runs as a Knob FX on the MPC Sample, with Tune, Decay and Mix on the knobs and Mode, Damping and Drive on Shift.
 repo: GreasyCratez/Wallz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
