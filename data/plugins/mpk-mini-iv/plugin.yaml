@@ -14,3 +14,4 @@ audience: [musician]
 source: available # Host patch is AGPL-3.0-only; no separate driver licence stated.
 tags: [midi, controller, keyboard]
 status: experimental # README documents “Hardware Setup on MPC Sample”, not a device test result.
+note: Connect the MPK Mini IV through a powered USB hub. The MPC Sample’s USB-C port does not power the keyboard.
