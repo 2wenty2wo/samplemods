@@ -1,0 +1,22 @@
+name: Sample Kit Builder
+description: >-
+  Find drum sounds in your sample library, assign them to pads and set mute groups
+  on Mac or Windows. Export the kit to your MPC Sample’s microSD card, then load it
+  with Load Project → Load Kit.
+author: UB DSP
+website: https://ubdsp.com/sample-kit-builder
+# https://ubdsp.com/downloads?p=sample-kit-builder — app changelog and installer names.
+version: "1.1.2"
+released: "2026-12-28"
+watch_pages:
+  - https://ubdsp.com/downloads?p=sample-kit-builder
+# https://ubdsp.com/sample-kit-builder-manual — hardware check on MPC Sample firmware 1.4.0.
+firmware: 1.4.0
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+price: paid
+price_note: One-time purchase. The trial requires a free account and exports only the first four filled pads.
+source: closed
+multi_device: true
+tags: [kits, samples, drums]
