@@ -30,8 +30,9 @@ export const COMPAT_LAUNCHERS = {
 	mpselector: {
 		readme: 'mpselector.md',
 		sourceRepo: 'https://github.com/fomoPhil/mpselector',
-		heading: { depth: 3, match: /^Opened on Akai/ },
-		columns: ['Firmware', 'Version'],
+		heading: { depth: 3, match: /^(?:Opened on Akai|Tested firmware$)/ },
+		columns: ['Firmware', 'Version', 'What it is'],
+		legacyColumns: ['Firmware', 'Version'],
 		linkColumn: 0,
 		nameColumn: 0,
 		mapRow(cells) {

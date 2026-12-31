@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { readCompat, updateCompat } from './compat.js';
+import { buildBootsMatrix } from '../src/lib/boots-matrix.js';
 
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'samplemods-compat-'));
 const readmeDir = path.join(fixture, 'readme');
@@ -161,6 +162,54 @@ try {
 	fs.writeFileSync(mpselectorReadme, mpselectorTable('1.5.0.0'));
 	updateCompat(fixture, entries, new Date('2026-12-01T12:00:00Z'));
 	assert.deepEqual(readCompat(fixture).sampleboot, { ...expectedSampleboot, updated: '2026-12-01' });
+
+	// A manual version label alone is not firmware evidence. Only show the imported build.
+	const target = { id: 'demo', name: 'Demo', section: 'apps', firmware_lines: ['1.4'] };
+	const launcher = {
+		id: 'mpselector', name: 'Launcher', section: 'tools', tags: ['boot-menu'],
+		firmware_lines: ['1.4'], compatible: ['demo'], compatible_versions: { demo: '1.0 (source build)' }
+	};
+	const confirmed = { ...launcher, compatible_firmware: { demo: ['1.4'] } };
+	const cell = (tool, snapshot) => buildBootsMatrix([tool, target], snapshot).rows[0].cells.mpselector;
+	assert.equal(cell(launcher).states['1.4'], 'unknown');
+	assert.equal(cell(confirmed).states['1.4'], 'ok');
+	assert.equal(cell(confirmed).titles['1.4'], 'Boots on 1.4');
+	fs.writeFileSync(mpselectorReadme, [
+		'### Tested firmware', '', '| Firmware | Version | What it is |', '| --- | --- | --- |',
+		'| [Demo](https://example.org/demo) | 2.0 | Example |'
+	].join('\n'));
+	updateCompat(fixture, [...entries, { id: 'demo', record: { website: 'https://example.org/demo' } }]);
+	const imported = readCompat(fixture);
+	assert.equal(cell(launcher, imported).states['1.4'], 'ok');
+	assert.equal(cell(confirmed, imported).titles['1.4'], 'Boots on 1.4 (2.0)');
+	const blocked = cell({ ...confirmed, no_boot: { demo: ['1.4'] } }, imported);
+	assert.equal(blocked.states['1.4'], 'fail');
+	assert.equal(blocked.titles['1.4'], "Didn't boot on 1.4");
+	assert.deepEqual(blocked.firmware, []);
+
+	const tested = [
+		'### Tested firmware',
+		'',
+		'| Firmware | Version | What it is |',
+		'| --- | --- | --- |',
+		'| [DFOS](https://getdfos.com/) | 9.8 Beta | A description, not a test note. |',
+		'| [Melodee](https://github.com/keremimo/melodee-sample/releases) | 7.6 | Example |',
+		'',
+		'### Needs a card of its own',
+		'| Firmware | Version | What it is |',
+		'| --- | --- | --- |',
+		'| [MPC Simple](https://mpcsimple.com/) | 8.7 | Excluded |'
+	].join('\n');
+	fs.writeFileSync(mpselectorReadme, tested);
+	updateCompat(fixture, entries, new Date('2026-12-05T00:00:00Z'));
+	assert.deepEqual(readCompat(fixture).mpselector, {
+		source: 'https://github.com/fomoPhil/mpselector#tested-firmware',
+		updated: '2026-12-05',
+		entries: {
+			dfos: { versions: '9.8 Beta', status: 'Works', checked_by: '', notes: '' },
+			'melodee-sample': { versions: '7.6', status: 'Works', checked_by: '', notes: '' }
+		}
+	});
 
 	// The expanded MP Selector table must replace the old snapshot in full.
 	// Catalog records are fixed fixtures: this does not pin the live catalog's size.
