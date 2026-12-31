@@ -4,7 +4,7 @@
 
 A stereo bucket-brigade delay under digital control, for Akai MPC standalone hardware (effect). By GreasyCratez.
 
-**Status:** 0.1.0, tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample or in the MPC desktop software.
+**Status:** 0.1.1, tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample or in the MPC desktop software.
 CPU load on the MPC has not been measured.
 
 ## What it does
@@ -34,11 +34,12 @@ Dev Enhancements (Beta), then Custom Plug-In Support; install through its microS
 ## Not done
 
 No insert loop, expression / CV or MIDI. The four mode keys are Hold, LFO Sync, Trails and Half Clock.
-If the momentary TAP switch does not spring back on your MPC, use Latch.
+Tap twice or more to set the tempo.
 CPU on a PC core: about 1.2 to 1.9 %, about 3 % worst. It has not been measured on an MPC.
 
 ## Changes
 
+- 0.1.1: the TAP / HOLD key and footswitch now react to every tap and hold while you press. Tapping with Sync on MPC moves Sync to Tap.
 - 0.1.0: first release.
 
 ## Contact

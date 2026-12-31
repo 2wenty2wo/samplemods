@@ -131,7 +131,7 @@ Open your own SF2 SoundFonts and SFZ instruments from the stick, or start with o
 
 <a href="docs/previews/sp-16/palette.webp"><img src="docs/previews/sp-16/palette.webp" width="100%" alt="Palette on SP-16"></a>
 
-[SP-16 0.1.0](https://github.com/hdslave/Palette/releases/download/v0.1.0/Palette-0.1.0-SP-16.zip) · [Controls](https://github.com/hdslave/Palette/blob/v0.1.0/docs/README.md)
+[SP-16 0.1.1](https://github.com/hdslave/Palette/releases/download/v0.1.1/Palette-0.1.1-SP-16.zip) · [Controls](https://github.com/hdslave/Palette/blob/v0.1.1/docs/README.md)
 
 ### [Echelon](https://github.com/hdslave/hdslave-Echelon-Synth)
 
@@ -291,7 +291,7 @@ Select a version to download the ZIP or open the guide for the controls. [Previe
 | [Kerf](#kerf) | — | [0.6.8](https://github.com/hdslave/kerf/releases/download/v0.6.8/hdslave-Kerf-0.6.8-SP16.zip) · [Guide](https://github.com/hdslave/kerf/blob/v0.6.8/README.md) |
 | [Mist](#mist) | — | [0.7.0](https://github.com/hdslave/hdslave-Mist-Synth/releases/download/sp16-v0.7.0/Mist-0.7.0-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Mist-Synth/blob/sp16-v0.7.0/README.md) |
 | [PRO1](#pro1) | — | [1.3.0](https://github.com/hdslave/PRO8-SP16/releases/download/v1.3.0/PRO1-1.3.0-SP-16.zip) · [Guide](https://github.com/hdslave/PRO8-SP16/blob/v1.3.0/sp16/README.md) |
-| [Palette](#palette) | — | [0.1.0](https://github.com/hdslave/Palette/releases/download/v0.1.0/Palette-0.1.0-SP-16.zip) · [Guide](https://github.com/hdslave/Palette/blob/v0.1.0/docs/README.md) |
+| [Palette](#palette) | — | [0.1.1](https://github.com/hdslave/Palette/releases/download/v0.1.1/Palette-0.1.1-SP-16.zip) · [Guide](https://github.com/hdslave/Palette/blob/v0.1.1/docs/README.md) |
 | [Cirrus](#cirrus) | — | [0.1.0](https://github.com/hdslave/Cirrus/releases/download/v0.1.0/Cirrus-0.1.0-SP-16.zip) · [Guide](https://github.com/hdslave/Cirrus/blob/v0.1.0/README.md) |
 | [Echelon](#echelon) | [0.4.13](https://github.com/hdslave/hdslave-Echelon-Synth/releases/download/v0.4.13/hdslave-Echelon-MPC-Sample-v0.4.13.zip) · [Guide](https://github.com/hdslave/hdslave-Echelon-Synth/blob/v0.4.13/README.md) | [0.4.14](https://github.com/hdslave/hdslave-Echelon-Synth/releases/download/sp16-v0.4.14/Echelon-0.4.14-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Echelon-Synth/blob/sp16-v0.4.14/docs/control-guides/sp16/README.md) |
 | [Machine](#machine) | [0.2.18](https://github.com/hdslave/hdslave-Machine/releases/download/v0.2.18/hdslave-Machine-MPC-Sample-v0.2.18.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/v0.2.18/docs/control-guides/mpc/README.md) | [0.2.18-sp16.1](https://github.com/hdslave/hdslave-Machine/releases/download/sp16-v0.2.18-sp16.1/Machine-0.2.18-sp16.1-SP-16.zip) · [Guide](https://github.com/hdslave/hdslave-Machine/blob/sp16-v0.2.18-sp16.1/docs/control-guides/sp16/README.md) |

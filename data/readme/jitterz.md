@@ -8,7 +8,7 @@ Jitterz records the input all the time. Switch the loop on and the last piece of
 recording goes on. The big dial sets the piece, in milliseconds or in note values of the MPC's tempo. Turn it while the loop
 runs and the pitch bends, as when an echo chip's clock changes.
 
-**Status:** 0.1.1, tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample or in the MPC desktop software.
+**Status:** 0.1.2, tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample or in the MPC desktop software.
 CPU load on the MPC has not been measured.
 
 ## Playing it
@@ -57,6 +57,7 @@ microSD card in SD Card Access mode.
 
 ## Changes
 
+- 0.1.2: the momentary footswitch and the HOLD keys are now touch strips that spring back. The keys of 0.1.1 did nothing on some MPCs.
 - 0.1.1: the momentary footswitch and the HOLD keys now stay down for as long as you press. The text on the MORE page says where AUTO is.
 - 0.1.0: first release.
 

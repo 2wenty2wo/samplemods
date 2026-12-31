@@ -37,6 +37,10 @@ Make a folder called `Pawnz IRs` at the top of the drive the plugin is on and pu
 (1.6 s). They become "Your Gadget", "Your Cover" and "Your Room". The project remembers where the files are, not the files, so
 keep them on the drive. AIFF, MP3 and FLAC are not read.
 
+**Or without a touch screen:** put the WAV files in `Content/Banks` inside the plugin folder. On FILES, turn **Bank Gadget**,
+**Bank Cover** or **Bank Room** (the first Q-Link column) to a file, and it loads at once. Added files? Turn the knob back to
+None and it looks again. Updating the plugin replaces that folder, so keep a copy of your files.
+
 To make one: play a single click or a sweep through the thing, record it, and trim (or deconvolve) it to a WAV.
 
 ## Good to know
@@ -69,7 +73,7 @@ SHIFT: Cover, Room, Damage.
 
 ## Status
 
-0.1.0, first release. Tested on an MPC Key 61; not tried on an MPC Sample. Also checked on a computer: engine probe
+0.1.1. Tested on the MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample. Also checked on a computer: engine probe
 (exactness, every gadget, place, line and noise, changes while playing, random settings), own files end to end, host_sim,
 the validator for 32 and 64 bit, level and mix checks. On the PC it was built on it uses about 0.8 % of one core with the
 default program, 2.6 % in the Arena and 5 % with everything on; an MPC is many times slower and has not been measured.
@@ -81,6 +85,8 @@ rendered with Blender (`tools/render_shelf.py`, `tools/render_plates.py`) and ch
 
 ## Changes
 
+- **0.1.1**: a `Banks` folder inside the plugin folder, with Bank Gadget, Bank Cover and Bank Room knobs on FILES, so your
+  files load without a touch screen. Tested on the MPC Key 61 (MPC OS 3.11.0.12).
 - **0.1.0**: first release.
 
 ## Contact
