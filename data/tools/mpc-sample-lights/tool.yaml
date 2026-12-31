@@ -12,3 +12,4 @@ runs_on: [desktop]
 audience: [musician]
 source: open # MIT for code and documentation, not the artwork.
 tags: [macos, usb, screen-mirroring, streaming]
+note: Lights requires Developer Mode, which gives your Mac administrator access to the MPC Sample over USB. Only use a Mac you trust.
