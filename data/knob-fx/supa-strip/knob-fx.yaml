@@ -1,0 +1,19 @@
+name: Supa Strip
+description: >-
+  Give drums more punch or soften their attack, tilt the tone and blend in saturation
+  and compression in a single channel strip. Runs as a Knob FX on the MPC Sample.
+repo: jcsproductionz-jpg/supaStrip
+author: Supa Clean Audio
+multi_device: true
+# README: “Adds MPC Sample Knob FX support.” Stock Knob FX minimum per inMusic.
+firmware: 1.4.0+
+status: experimental # README: “Tested on Akai MPC X SE and MPC Key 37 G2.”
+install: sd-card
+runs_on: [device]
+audience: [musician]
+source: closed # The public tree distributes a compiled plug-in, not its source code.
+tags: [knob-fx, effect, saturation, eq, compressor, transient-shaper]
+downloads:
+  - label: Download Supa Strip 1.4.0
+    url: https://raw.githubusercontent.com/jcsproductionz-jpg/supaStrip/6ef6dfcfdc50936d610e686b75ee4bb53b81774e/supa-strip-1.4.0-mpc.zip
+    pin_reason: The maker distributes the build in the repository root without release tags.

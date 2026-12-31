@@ -1,0 +1,16 @@
+name: Akai MPK Mini IV Integration for Melodee
+description: >-
+  Control Melodee on the MPC Sample from an MPK Mini IV. Turn an encoder to see its
+  value on both screens, use the transport buttons and follow pad states on the keyboard.
+author: bxshi
+repo: bxshi/melodee-mpk-mini-4
+website: https://bxshi.github.io/melodee-mpk-mini-4/
+readme_link_only: true
+# README: “Akai MPK Mini IV (MK4) Integration for Melodee OS (MPC Sample)”
+hosts: [melodee-sample]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+source: available # Host patch is AGPL-3.0-only; no separate driver licence stated.
+tags: [midi, controller, keyboard]
+status: experimental # README documents “Hardware Setup on MPC Sample”, not a device test result.

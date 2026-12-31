@@ -1,0 +1,17 @@
+name: LoFi Crush
+description: >-
+  Add grit by reducing bit depth and sample rate. Runs as a Knob FX on the MPC Sample,
+  with Bits, Rate and Mix on the knobs and Tone and Output on Shift.
+website: https://custommpc.com/plugins/#lofi-crush
+source: closed # The standalone offer does not include the book's source bundle.
+tags: [knob-fx, effect, bitcrusher, lo-fi]
+author: CUSTOM MPC
+author_url: https://custommpc.com/about/
+price: paid
+multi_device: true
+# Maker store: “The effects also load on the MPC Sample (firmware 1.4+).”
+firmware: 1.4.0+
+install: sd-card
+runs_on: [device]
+audience: [musician]
+status: experimental # Store: “The effect appears at the bottom of the FX Select list as a Knob FX.” No hardware test cited.

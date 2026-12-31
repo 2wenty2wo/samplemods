@@ -1,0 +1,18 @@
+name: FX Pack 01
+description: >-
+  Widen a sample with Wide Boy, add chorus or vibrato with Slow Wobble, or blend in
+  compression with Pump House. These run as Knob FX on the MPC Sample, but the pack's
+  Sub Drop bass synth does not.
+website: https://custommpc.com/plugins/#fx-pack
+source: open # Maker store: “comes with its full source (MIT licence)”.
+tags: [knob-fx, effect, stereo, chorus, vibrato, compressor]
+author: CUSTOM MPC
+author_url: https://custommpc.com/about/
+price: paid
+multi_device: true
+# Maker store: “The effects also load on the MPC Sample (firmware 1.4+).”
+firmware: 1.4.0+
+install: sd-card
+runs_on: [device]
+audience: [musician]
+status: experimental # Store: “The effect appears at the bottom of the FX Select list as a Knob FX.” No hardware test cited.

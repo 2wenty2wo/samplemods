@@ -1,0 +1,19 @@
+name: MPCwarp
+description: >-
+  Fit a loop to your project tempo without changing its pitch in this unofficial build of
+  Melodee for the MPC Sample. Select KIT STRETCH with SHIFT + B3, then press SHIFT + B2
+  for FIT LOOP.
+author: Vulgent
+repo: aleph9909/MPC-Sample-Firmware
+release_prefix: mpcwarp-
+readme_path: smart-warp/README.md
+readme_link_only: true
+based_on: [melodee-sample] # Smart Warp guide: “MPCwarp is **based on Melodee**”.
+# Release notes: “Works on: MPC Sample stock firmware **1.4.0.7 or 1.4.0.8**, with Developer Mode on”.
+firmware: 1.4.0.7, 1.4.0.8
+status: experimental # Guide: “a free, unofficial app”; no hardware test claimed here.
+install: sd-card
+runs_on: [device]
+audience: [musician]
+source: open # Release includes source under AGPL-3.0-only with Melodee's additional terms.
+tags: [groovebox, sampler, time-stretch, looping]

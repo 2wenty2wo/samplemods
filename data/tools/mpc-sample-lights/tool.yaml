@@ -1,0 +1,14 @@
+name: MPC Sample Lights
+description: >-
+  Mirror your MPC Sample screen, pads, lights and control movements over USB on an
+  Apple silicon Mac. Capture the transparent window in OBS for tutorials or live sets.
+repo: GroupWork888/mpc-sample-lights
+author: GroupWork888
+readme_link_only: true
+# README: “Lights requires the stock Akai sampler on firmware **1.4.0.8**.”
+firmware: 1.4.0.8
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+source: open # MIT for code and documentation, not the artwork.
+tags: [macos, usb, screen-mirroring, streaming]
