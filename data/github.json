@@ -21257,6 +21257,36 @@
     ],
     "archived": false
   },
+  "romsau/MSEasyBoot": {
+    "full_name": "romsau/MSEasyBoot",
+    "database_id": 1512545635,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-27T23:58:02Z",
+    "last_commit_at": "2026-12-27T23:56:27Z",
+    "contributors": 1,
+    "open_issues": 2,
+    "license": "MIT",
+    "description": "Install alternative operating systems on a microSD card for the Akai MPC Sample (macOS and Windows)",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-26T19:28:48Z"
+    },
+    "releases": [
+      {
+        "tag": "v1.0.0",
+        "name": "MSEasyBoot 1.0.0",
+        "prerelease": false,
+        "published_at": "2026-12-26T19:28:48Z",
+        "html_url": "https://github.com/romsau/MSEasyBoot/releases/tag/v1.0.0",
+        "body": "First release of MSEasyBoot, a free app that puts new OSes on your MPC Sample's microSD card: Melodee, MPC 600 S and SampQOL. With several OSes, SampleBoot lets you choose at each startup. Nothing is installed in the MPC itself.\n\n**Download**\n- **Mac** (macOS 13.3 or later): `MSEasyBoot_1.0.0_universal.dmg`\n- **Windows**: `MSEasyBoot_1.0.0_x64-setup.exe`\n\n**Good to know**\n- The Windows app is not signed, so Windows shows a warning the first time you open it. Choose \"More info\", then \"Run anyway\".\n- The Windows app passes its automated tests but has not been tried with a real card yet, and the firmware 1.4 steps have not been tried on a real MPC. Your feedback is welcome in the Issues tab.\n\nThanks to the creators of SampleBoot, Melodee, MPC 600 S and SampQOL.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "rosen-wav/MaiaOS---Mpc-Sample-CFW": {
     "full_name": "rosen-wav/MaiaOS---Mpc-Sample-CFW",
     "database_id": 1454318898,
