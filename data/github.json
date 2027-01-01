@@ -21798,7 +21798,7 @@
     "database_id": 1410436897,
     "stars": 333,
     "forks": 40,
-    "pushed_at": "2027-01-01T03:07:33Z",
+    "pushed_at": "2027-01-01T06:53:15Z",
     "last_commit_at": "2026-12-31T12:52:03Z",
     "contributors": 4,
     "open_issues": 32,
@@ -21808,6 +21808,24 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [
+      {
+        "tag": "eng-e7f227b848fd",
+        "name": "JIANT FM engine picker e7f227b848fd",
+        "prerelease": true,
+        "published_at": "2027-01-01T06:53:16Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-e7f227b848fd",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,STRING,WHEEL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-d6554fe3e5b5",
+        "name": "JIANT FM engine picker d6554fe3e5b5",
+        "prerelease": true,
+        "published_at": "2027-01-01T06:47:06Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d6554fe3e5b5",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,WHEEL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
       {
         "tag": "eng-d37dad077164",
         "name": "JIANT FM engine picker d37dad077164",
@@ -21878,24 +21896,6 @@
         "published_at": "2026-12-29T16:20:00Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-test0hive0001",
         "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,WHEEL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-sizes10977",
-        "name": "JIANT FM engine picker sizes10977",
-        "prerelease": true,
-        "published_at": "2026-12-29T16:22:35Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes10977",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-sizes10976",
-        "name": "JIANT FM engine picker sizes10976",
-        "prerelease": true,
-        "published_at": "2026-12-29T15:44:08Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-sizes10976",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (sizes). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -23049,7 +23049,7 @@
     "pushed_at": "2027-01-01T02:02:25Z",
     "last_commit_at": "2027-01-01T02:02:24Z",
     "contributors": 166,
-    "open_issues": 160,
+    "open_issues": 161,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
