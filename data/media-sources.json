@@ -6876,5 +6876,17 @@
       "repo": "GreasyCratez/Oxidez",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Shift controls for Oxidez by GreasyCratez."
     }
+  ],
+  "samplos-studio": [
+    {
+      "file": "screenshots/01-cover.webp",
+      "source": "https://mpcpluginlab.com/samplos",
+      "note": "Maker-supplied SamplOS Studio cover artwork at its original 1671 × 941 resolution. Artwork, not a captured screenshot."
+    },
+    {
+      "file": "logo.webp",
+      "source": "https://mpcpluginlab.com/samplos",
+      "note": "Maker-supplied SamplOS Studio logo at its original 1254 × 1254 resolution."
+    }
   ]
 }
