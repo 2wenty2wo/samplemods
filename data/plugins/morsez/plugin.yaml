@@ -1,0 +1,15 @@
+name: Morsez
+description: >-
+  Set independent lengths and speeds for overlapping percussion patterns, then vary pitch, pan and filter on each step.
+  Copy the GreasyCratez - VST - Morsez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Morsez on a Plugin track.
+repo: GreasyCratez/Morsez
+author: GreasyCratez
+tags: [vst, instrument, drums]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Not a stock Sample instrument. The release directs Sample users to Melodee, whose host accepts the portable ARM64 VST2 build.

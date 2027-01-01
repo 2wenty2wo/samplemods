@@ -1,0 +1,15 @@
+name: Mammothz
+description: >-
+  Play thick chords or stack oscillators for a mono lead. Push the mixer into overdrive before the ladder filter.
+  Copy the GreasyCratez - VST - Mammothz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Mammothz on a Plugin track.
+repo: GreasyCratez/Mammothz
+author: GreasyCratez
+tags: [vst, instrument, synth]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.0 README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Not a stock Sample instrument. The release directs Sample users to Melodee, whose host accepts the portable ARM64 VST2 build.
