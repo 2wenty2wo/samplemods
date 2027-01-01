@@ -1,11 +1,11 @@
-# Mirrorz 0.1.1 · GreasyCratez
+# Mirrorz 0.1.2 · GreasyCratez
 
 ![Mirrorz](docs/screenshots/mirrorz.png)
 
 A two-voice mirrored pitch shifter for Akai MPC standalone hardware: one voice goes up and one goes down by the same
 interval. It is laggy, warbly and dark on purpose.
 
-**Status:** 0.1.1, tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample or in the MPC desktop software.
+**Status:** 0.1.2, tested on an MPC Key 61 (MPC OS 3.11.0.12). Not tried on an MPC Sample or in the MPC desktop software.
 CPU load on the MPC has not been measured.
 
 ## Controls
@@ -22,8 +22,8 @@ CPU load on the MPC has not been measured.
 | Width | Ours: upper voice to the left, lower to the right, at the same loudness. A mono mix has the voices 3 dB quieter at full |
 | Low Keep | Ours: lows below this stay unshifted |
 | Tone | Ours: darker or brighter voices |
-| Hold | Ours: keeps the push of Animate (the pitch), not the sound. The biggest push since you pressed it stays until you switch it off. Flutter: stops the wobble. With Animate at 0 there is nothing to hold |
-| Shift Free | Ours: Shift without the semitone steps. The key reads SHIFT ONLY in the other modes |
+| Hold | Ours: freezes the two voices. The last 0.4 s repeats until you switch it off, and you can play over it. Pressed in silence, it catches the next sound. The dry sound and the lows from Low Keep are not held. Turn Mix up to hear it more |
+| Shift Free | Ours: the STEPS / FREE key. In Shift, STEPS moves Amount in semitones and FREE slides between them, so turn Amount to hear it. The key reads SHIFT ONLY in the other modes |
 | Engage | Off = your input, untouched |
 | Level | Output trim |
 
@@ -63,6 +63,7 @@ It is stereo in and out. There is no expression control, and plugin effects get 
 
 ## Changes
 
+- 0.1.2: Hold now freezes the sound of the voices. Before, it kept only their pitch push.
 - 0.1.1: Hold also works when you press it before you play. The Shift key shows when it does nothing.
 - 0.1.0: first release.
 
