@@ -4,7 +4,6 @@ description: >-
   On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Speckz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Speckz on a Plugin track.
 repo: GreasyCratez/Speckz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, drums, sequencer]
 install: sd-card
 runs_on: [device]

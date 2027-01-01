@@ -3,7 +3,6 @@ description: >-
   Turn guitar, keys or a loop into a bass line. Runs as a Knob FX on the MPC Sample, with Voice, Effect and Dry on the knobs and Ctrl 1, Ctrl 2 and Drive on Shift.
 repo: GreasyCratez/Lowendz
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker README: “0.1.1 tested on MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-27.” No physical Sample test reported.
 tags: [vst, effect, bass, knob-fx]
 install: sd-card

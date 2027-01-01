@@ -4,7 +4,6 @@ description: >-
   On MPC Sample, copy the complete GreasyCratez - VST - Bassz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Bassz on a Plugin track.
 repo: GreasyCratez/Bassz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, bass]
 install: sd-card
 hosts: [melodee-sample]

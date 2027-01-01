@@ -4,7 +4,6 @@ description: >-
   Runs as a Knob FX on the MPC Sample, with Time L, Feed L and Mix on the knobs and Time R, Feed R and Tone on Shift.
 repo: GreasyCratez/GildedEcho
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker's tested.json for 0.2.0 lists only "device": "MPC Key 61".
 tags: [vst, effect, delay, knob-fx]
 install: sd-card

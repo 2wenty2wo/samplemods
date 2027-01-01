@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Machinez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Machinez on a Plugin track.
 repo: GreasyCratez/Machinez
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, drum-machine]
 install: sd-card
 hosts: [melodee-sample]

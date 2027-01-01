@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Tribal Groovez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Tribal Groovez on a Plugin track.
 repo: GreasyCratez/TribalGroovez
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, drums, synth, sequencer]
 install: sd-card
 runs_on: [device]

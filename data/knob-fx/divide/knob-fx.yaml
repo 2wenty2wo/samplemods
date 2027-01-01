@@ -3,7 +3,6 @@ description: >-
   Pulse the bass and treble together or alternate them for a swaying tremolo. Runs as a Knob FX on the MPC Sample, with Rate, Depth and Mode on the knobs and Shape, Sym and Tone on Shift.
 repo: GreasyCratez/Divide
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker README: “Not verified on hardware: MPC Sample Knob FX on a physical MPC Sample” (emphasis removed).
 tags: [vst, effect, tremolo, knob-fx]
 install: sd-card

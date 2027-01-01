@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Spherez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Spherez on a Plugin track.
 repo: GreasyCratez/Spherez
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth, wavetable]
 install: sd-card
 runs_on: [device]

@@ -4,7 +4,6 @@ description: >-
   On MPC Sample, copy the complete GreasyCratez - VST - Malletz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Malletz on a Plugin track.
 repo: GreasyCratez/Malletz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, percussion]
 install: sd-card
 hosts: [melodee-sample]

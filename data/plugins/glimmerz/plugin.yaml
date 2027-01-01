@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Glimmerz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Glimmerz on a Plugin track.
 repo: GreasyCratez/Glimmerz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, wavetable]
 install: sd-card
 runs_on: [device]

@@ -4,7 +4,6 @@ description: >-
   On MPC Sample, copy the complete GreasyCratez - VST - Monoz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Monoz on a Plugin track.
 repo: GreasyCratez/Monoz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth]
 install: sd-card
 hosts: [melodee-sample]

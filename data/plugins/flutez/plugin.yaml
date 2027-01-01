@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Flutez folder from the aarch64 package’s portable folder into Melodee/Plugins and select Flutez on a Plugin track.
 repo: GreasyCratez/Flutez
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, woodwind]
 install: sd-card
 runs_on: [device]

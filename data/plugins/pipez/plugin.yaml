@@ -4,7 +4,6 @@ description: >-
   Copy GreasyCratez - VST - Pipez from the aarch64 package’s portable folder into Melodee/Plugins, then select Pipez on a Plugin track.
 repo: GreasyCratez/Pipez
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, organ]
 install: sd-card
 hosts: [melodee-sample]

@@ -3,7 +3,6 @@ description: >-
   Blend parallel treatments of a sound; the full Blender controls require a touch screen. Runs as a Knob FX on the MPC Sample, with Mix, Body and Edge on the knobs and Space, Time and Rcp C on Shift.
 repo: GreasyCratez/Braidz
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker README: “0.1.0 tested on MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-27.” No physical Sample test reported.
 tags: [vst, effect, delay, knob-fx]
 install: sd-card
