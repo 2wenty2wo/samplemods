@@ -1319,6 +1319,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Barkz": {
+    "full_name": "GreasyCratez/Barkz",
+    "database_id": 1520132348,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T03:15:44Z",
+    "last_commit_at": "2027-01-01T03:15:00Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A vintage bass amp in a box whose Character knob sweeps from a scooped stack to full roar.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T03:15:52Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Barkz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T03:15:52Z",
+        "html_url": "https://github.com/GreasyCratez/Barkz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Barkz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nBarkz 0.1.0: first public release. One Character knob sweeps through the decades of bass amps, with Blend, EQ, a speaker cabinet, sag and a gate, and 36 programs for bass, 808, drums and keys.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Barkz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "barkz": {
+        "latest": {
+          "fingerprint": "sha256:1beffbf147960a26ca68bd95e41b8ffceba89b884cb7634fcb1a883655ef2a15",
+          "controls": {
+            "name": "Barkz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Charact",
+              "Drive",
+              "Blend"
+            ],
+            "shiftKnobs": [
+              "Low",
+              "Mid",
+              "High"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Bassz": {
     "full_name": "GreasyCratez/Bassz",
     "database_id": 1509768820,
@@ -1692,6 +1748,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Bobbinz": {
+    "full_name": "GreasyCratez/Bobbinz",
+    "database_id": 1520133947,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T03:18:37Z",
+    "last_commit_at": "2027-01-01T03:15:01Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "One big knob that re-weaves two seconds of your sound into a new loop every time you move it.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T03:18:52Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Bobbinz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T03:18:52Z",
+        "html_url": "https://github.com/GreasyCratez/Bobbinz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bobbinz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nBobbinz 0.1.0: first public release. Every move of the big knob deals a new loop from two seconds of your sound: three strands, a rhythm mode locked to the MPC and a texture mode, with 37 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bobbinz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "bobbinz": {
+        "latest": {
+          "fingerprint": "sha256:a510c6bdbe55b6bcd897753c155fdbcddfa298b390a5d87f1e556c48eb89763a",
+          "controls": {
+            "name": "Bobbinz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Weave",
+              "Mix",
+              "Mode"
+            ],
+            "shiftKnobs": [
+              "Density",
+              "Pitch",
+              "Record"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Bowz": {
     "full_name": "GreasyCratez/Bowz",
     "database_id": 1515683088,
@@ -1948,6 +2060,62 @@
               "Drive",
               "Level",
               "Mode"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Centz": {
+    "full_name": "GreasyCratez/Centz",
+    "database_id": 1520135470,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T03:21:36Z",
+    "last_commit_at": "2027-01-01T03:15:02Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Two voices a few cents apart, one up and one down, each with its own long delay.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T03:21:40Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Centz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T03:21:40Z",
+        "html_url": "https://github.com/GreasyCratez/Centz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Centz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nCentz 0.1.0: first public release. Two micro-pitch voices for width, slapback and long detuned echoes, with synced delays, an LFO or envelope on the pitch and Bass Mono, and 35 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Centz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "centz": {
+        "latest": {
+          "fingerprint": "sha256:479d8d18ac300ee189434d27c1b799efc20a50bebca3f77d32db8d6557836be4",
+          "controls": {
+            "name": "Centz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Pitch A",
+              "Pitch B",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Delay A",
+              "Delay B",
+              "Depth"
             ],
             "changes": []
           }
@@ -4176,6 +4344,62 @@
               "Glitch",
               "Dissolve",
               "Time"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Fridgez": {
+    "full_name": "GreasyCratez/Fridgez",
+    "database_id": 1520136979,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T03:24:24Z",
+    "last_commit_at": "2027-01-01T03:15:02Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A big tube bass amp with two rigs: an arena stack and a small studio flip-top.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T03:24:38Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Fridgez 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T03:24:38Z",
+        "html_url": "https://github.com/GreasyCratez/Fridgez/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Fridgez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nFridgez 0.1.0: first public release. Two tube bass rigs, an arena stack and a studio flip-top, with three cabinets, a movable mic, sag and a clean blend that keeps the lows, and 34 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Fridgez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "fridgez": {
+        "latest": {
+          "fingerprint": "sha256:cb8469647464fcf9b021cba6b099dbf663f79f40bd313a256012d466bee6e6ef",
+          "controls": {
+            "name": "Fridgez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Volume",
+              "Bass",
+              "Treble"
+            ],
+            "shiftKnobs": [
+              "Mid",
+              "Drive",
+              "Rig"
             ],
             "changes": []
           }
@@ -12288,10 +12512,10 @@
     "inspections": {
       "spacez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:144715384fb7a7b0c1697bdac124165cf692259403a7a06cf57fbca587483f15",
+          "controls": {
             "name": "Spacez",
-            "version": "0.2.1",
+            "version": "0.2.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -12748,10 +12972,10 @@
     "inspections": {
       "squashz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:add73dac648d5ade9463c564aee1bcf73d085cc306d79d5ce1b19933563b9ca6",
+          "controls": {
             "name": "Squashz",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -13495,10 +13719,10 @@
     "inspections": {
       "swellz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:a934ce10f7981660c612636b25fabecdd7790293c67febef84ff72c2d0f0af30",
+          "controls": {
             "name": "Swellz",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -13560,10 +13784,10 @@
     "inspections": {
       "swoopz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:0c7cd299a597c806907ea00454b65f25e7897a26d2203ec4132ba72781455029",
+          "controls": {
             "name": "Swoopz",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -13616,7 +13840,26 @@
     "inspections": {
       "synthz": {
         "latest": {
-          "attempts": 0
+          "fingerprint": "sha256:18af210ae3df5eccfb013ed5588ba078e348c5dbc12adf64da6828ef52b798fd",
+          "controls": {
+            "name": "Synthz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Voice",
+              "Ctrl 1",
+              "Synth"
+            ],
+            "shiftKnobs": [
+              "Ctrl 2",
+              "Dry",
+              "Reso"
+            ],
+            "changes": []
+          }
         }
       }
     },
@@ -13849,10 +14092,10 @@
     "inspections": {
       "tapewormz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:9426ff4923682579093dc89b940d68e125f32828e3fc0ccb10a28fabd453670e",
+          "controls": {
             "name": "Tapewormz",
-            "version": "0.4.0",
+            "version": "0.4.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -14009,10 +14252,10 @@
     "inspections": {
       "thelosthertz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:f09080e5c0fe2a9f78fcadb9d5a3ad11519854d4a9c58179f8ea3751871d7efa",
+          "controls": {
             "name": "The Lost Hertz",
-            "version": "1.1.3",
+            "version": "1.2.0",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -14169,10 +14412,10 @@
     "inspections": {
       "tidez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:86c0d0a67673648338749670f77efa6b5ca8cda0427856fcd5c28f52b812c283",
+          "controls": {
             "name": "Tidez",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -21058,7 +21301,7 @@
   "hdslave/hdslave-Slink-Synth": {
     "full_name": "hdslave/hdslave-Slink-Synth",
     "database_id": 1466210173,
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "pushed_at": "2026-12-29T11:43:05Z",
     "last_commit_at": "2026-12-29T11:42:53Z",
@@ -22190,7 +22433,7 @@
     "database_id": 1410436897,
     "stars": 333,
     "forks": 40,
-    "pushed_at": "2027-01-01T10:48:16Z",
+    "pushed_at": "2027-01-01T12:04:44Z",
     "last_commit_at": "2026-12-31T12:52:03Z",
     "contributors": 4,
     "open_issues": 32,
@@ -22255,6 +22498,15 @@
         "truncated": false
       },
       {
+        "tag": "eng-79b7fea23c74",
+        "name": "JIANT FM engine picker 79b7fea23c74",
+        "prerelease": true,
+        "published_at": "2027-01-01T12:04:45Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-79b7fea23c74",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,GEN,INPUT). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-3259d842c09b",
         "name": "JIANT FM engine picker 3259d842c09b",
         "prerelease": true,
@@ -22279,15 +22531,6 @@
         "published_at": "2027-01-01T10:48:17Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-182347f85773",
         "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-test0hive0003",
-        "name": "JIANT FM engine picker test0hive0003",
-        "prerelease": true,
-        "published_at": "2026-12-29T16:25:19Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-test0hive0003",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,WHEEL). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
