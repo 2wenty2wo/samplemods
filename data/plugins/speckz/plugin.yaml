@@ -1,6 +1,6 @@
 name: Speckz
 description: >-
-  Sequence tiny sounds into beats and use MIDI notes to freeze, stutter or reverse grains. Add WAVs to the plugin’s Banks folder for your own sounds.
+  Sequence tiny sounds into beats and use MIDI notes to freeze, stutter or reverse grains. To browse your WAVs with the file knob, put copies in the plugin’s Content/Banks folder.
   On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Speckz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Speckz on a Plugin track.
 repo: GreasyCratez/Speckz
 author: GreasyCratez
