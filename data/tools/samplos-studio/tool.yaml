@@ -26,5 +26,5 @@ source: closed
 status: beta
 downloads:
   - label: SamplOS Studio 0.2.1 · macOS (Apple silicon)
-    url: https://firebasestorage.googleapis.com/v0/b/vigobeatzmpc.firebasestorage.app/o/releases%2Fsamplos-site%2F5691cd87c836a61342c067e6452b562bdc791991b937aaed35d96291a291b217%2FSamplOS-Studio-0.2.1-macOS-arm64.zip?alt=media&token=0c5d091f-9f0e-4e9a-8067-d88bf270efb0
+    url: https://firebasestorage.googleapis.com/v0/b/vigobeatzmpc.firebasestorage.app/o/releases%2Fsamplos-site%2F5ff1b28602d0008a72271fabedfcd64ce736ce08247837c590848352e7606fe4%2FSamplOS-Studio-0.2.1-macOS-arm64.zip?alt=media&token=905f05d8-d5d8-45cd-b32c-a09b5c2e79b9
     pin_reason: Hosted by the maker on mpcpluginlab.com; the Studio app has no GitHub release feed.
