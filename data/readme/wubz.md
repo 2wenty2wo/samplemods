@@ -1,5 +1,7 @@
 # Wubz
 
+![Wubz](docs/screenshots/wubz.png)
+
 Wubz is a modulated filter insert effect for standalone Akai MPCs, in the style of an LFO-swept filter pedal: a
 four-pole resonant low pass that an LFO opens and closes for you, like an envelope filter that does not need you to
 play hard. Pick a triangle, rising saw or falling saw sweep, set its speed with RATE, tap it in or lock it to the MPC's
@@ -10,7 +12,7 @@ sweeps, stepped and drifting sweeps on drums and samples.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
-**Status:** 0.1.0 (2026-12-14): first public release. DSP tests pass, level and wet checks pass, built and tested
+**Status:** 0.1.1 (2027-01-01): the pedal and deck lie on a butcher-block desk (skin only). 0.1.0 (2026-12-14): first public release. DSP tests pass, level and wet checks pass, built and tested
 offline on a PC and tested on an MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-14.
 
 ## Requirements
@@ -79,7 +81,6 @@ Range, Exp Mode, Tap Div, Shape | Exp, Drive, Width, Sync | Exp In, Tap, Engage.
   the three Exp modes, Blend, Vol, Drive, Width, bypass (exact), every bend, 24 programs.
 * The yellow LED on the pedal follows the filter; on the MPC it cannot (an effect cannot move its own skin).
 * Tap timing is measured per audio block (about 1-10 ms), fine for tapping by hand.
-* Not heard on an MPC yet.
 
 ## CPU
 
@@ -128,4 +129,5 @@ was used as a reference only. Requested on the GreasyCratez Discord.
 
 ## Changes
 
+* **0.1.1** (2027-01-01): the pedal page lies on a butcher-block desk; the sound is unchanged.
 * **0.1.0** (2026-12-14): first public release.

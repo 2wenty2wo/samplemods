@@ -1,5 +1,7 @@
 # Tidez
 
+![Tidez](docs/screenshots/tidez.png)
+
 Tidez is a stereo tremolo for standalone Akai MPCs that flows between two settings. It is modelled on a
 tremolo-and-expression pedal from 2024. Set the tremolo two ways and save them as **A** and **B**. A second, slow LFO
 then carries Rate, Depth and Exp Out from A to B and back. You choose how it travels: non-stop, a round trip, one way,
@@ -150,4 +152,5 @@ not included. Fonts are under the SIL Open Font License (see `tools/fonts/`).
 ## Changes
 
 * **0.1.0** (2026-12-18): first public release.
+* **0.1.1** (2026-12-31): skin only: the pedal and its control deck lie on a butcher-block desk.
 

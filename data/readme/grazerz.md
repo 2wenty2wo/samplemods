@@ -6,7 +6,7 @@ A granular sample-slice repeater for Akai MPC standalones. It grazes a tiny slic
 pitched up in steps, forward or backward, grabbed by hand (the GRAB footswitch) or on its own clock (AGR). A
 GreasyCratez recreation: our own code and our own face, no brand, logo or text of the original in the plugin.
 
-- uid `Grzr`, version 0.2.0, effect (stereo in / stereo out), with a circuit-bent BENT page.
+- uid `Grzr`, version 0.2.1, effect (stereo in / stereo out), with a circuit-bent BENT page.
 - Needs MPC OS 3.10.1 or later, with External Plugin Support on (Preferences > Enhancements (Beta) > Enable
   Enhancements and External Plugin Support). On the MPC Sample it runs as Knob FX (firmware 1.4.0 or later; MIDI
   Config > Dev Enhancements (Beta), then Custom Plug-In Support). It does not load as an instrument. No MIDI.
@@ -43,6 +43,7 @@ Copy `GreasyCratez - VST - Grazerz` (from the release zip) into a `VST2 Plugins`
 
 ## Changes
 
+- 0.2.1: the pedal and deck now lie on a butcher-block desk; fixed the EXP page background and the SYNC / TRAILS key caps. Sound, parameters and Q-Link map unchanged.
 - 0.2.0: new 3D pedal skin (face print redrawn). Sound, parameters and Q-Link map unchanged.
 - 0.1.x: first builds.
 
