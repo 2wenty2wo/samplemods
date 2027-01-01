@@ -1,6 +1,6 @@
 name: Clankz
 description: >-
-  A modern metal bass drive with its own clean path and a four-band EQ. Runs as a Knob FX on the MPC Sample, with Drive, Blend and Level on the knobs and Bass, Treble and Grunt on Shift.
+  Blend clean bass with metal drive and shape the tone with EQ. Runs as a Knob FX on the MPC Sample, with Drive, Blend and Level on the knobs and Bass, Treble and Grunt on Shift.
 repo: GreasyCratez/Clankz
 author: GreasyCratez
 status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
