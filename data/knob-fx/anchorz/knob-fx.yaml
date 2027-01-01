@@ -1,0 +1,17 @@
+name: Anchorz
+description: >-
+  A two-band bass compressor with a warm valve stage: a slap does not pull the bass down with it. Runs as a Knob FX on the MPC Sample, with Threshold, Ratio and Gain on the knobs and Low Squeeze, High Squeeze and Blend on Shift.
+repo: GreasyCratez/Anchorz
+author: GreasyCratez
+status: experimental # Tested by the maker on an MPC Key 61 only; no MPC Sample hardware test recorded yet (tested.json).
+tags:
+  - vst
+  - effect
+  - dynamics
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
