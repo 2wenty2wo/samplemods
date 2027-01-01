@@ -1,4 +1,4 @@
-# GreasyCratez Bowz 0.4.2
+# GreasyCratez Bowz 0.5.0
 
 ![Bowz](docs/screenshots/bowz.png)
 
@@ -22,6 +22,18 @@ Turn Morph through Violin at 0%, Viola at 33%, Cello at 67% and Double Bass at 1
 - Players selects Solo or Trio. Each Trio note is three strings with three players, who differ a little in timing, tuning and vibrato. Vibrato grows after the onset. Room adds stereo reflections. Volume sets the final level.
 
 Enable MPE on the MPC track and use the MPE button to check zone and bend settings. Per-note channel pressure and CC74 have fixed destinations. Turn MPE off to use ordinary velocity, pitch bend, sustain and the knobs. Slide requires a controller or pads that send it.
+
+## FULL, Bow View and Angle
+
+The FULL tab puts the instrument over the whole screen, so a stroke of the bow can be longer. Its right edge chooses Bow View, Bowing and Angle.
+
+- **Upright** (as before): strings lie across the screen, the bow is drawn up and down.
+- **Across:** the instrument stands up like a cello. Strings run from top to bottom, low on the left. Stop them in the upper part and draw the bow sideways below, over the full width. The bow stays on the string above the place where it landed.
+- **Tilted:** as Upright, with the bow at 40 degrees. Only movement along the bow counts.
+
+Bow View also changes the PLAY page. It is a setting of the player: programs do not change it, and it has no Q-Link.
+
+**Angle** adds scratch and edge and takes away some of the fundamental. 0 % is the sound of 0.4.2. It is on the FULL page and its first Q-Link.
 
 ## PLAYING
 
@@ -62,12 +74,13 @@ Copy the whole GreasyCratez - VST - Bowz folder into VST2 Plugins on the drive. 
 
 ## Status
 
-Tested on an MPC Key 61 (MPC OS 3.11.0.12). CPU on the MPC is not measured; eight held Trio notes are the heaviest case. A harmonic and the mute are simplified, as described above.
+0.5.0. Tested on the MPC Key 61 (MPC OS 3.11.0.12). Its pictures take 92 MB in memory (43 MB in 0.4.2). CPU on the MPC is not measured; eight held Trio notes are the heaviest case. A harmonic and the mute are simplified, as described above. There is no separate left-handed drawing.
 
 Build with `python tools/build_all.py` from a checkout inside the MPC Plugin SDK.
 
 ## Changes
 
+- **0.5.0**: Bow View (Upright, Across, Tilted), the full-screen FULL tab, and Angle. Saved projects sound and look as before. Tested on the MPC Key 61 (MPC OS 3.11.0.12).
 - **0.4.2**: factory preset volumes evened out, so this plugin matches the other GreasyCratez instruments. Saved projects keep their volume. Tested on the MPC Key 61 (MPC OS 3.11.0.12).
 - **0.4.1**: 30 programs (18 new).
 - **0.4.0** (2026-12-28): first public release.

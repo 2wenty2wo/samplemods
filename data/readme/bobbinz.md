@@ -4,7 +4,7 @@
 
 One big knob that re-weaves two seconds of sound. An effect for standalone MPCs (GreasyCratez).
 
-**Status:** 0.1.0. Tested on the MPC Key 61 (MPC OS 3.11.0.12). CPU on an MPC is not measured (about 1.5 % of one PC core at most in the tests). Not affiliated with
+**Status:** 0.1.1. Tested on the MPC Key 61 (MPC OS 3.11.0.12). CPU on an MPC is not measured (about 1.5 % of one PC core at most in the tests). Not affiliated with
 or endorsed by any pedal maker.
 
 ![PEDAL](docs/skin-preview/Bobbinz%20-%20PEDAL.png)
@@ -22,11 +22,13 @@ move of the big knob deals a new loop. There is no undo.
   reversed pieces. **Texture** is a slow cloud of overlapping grains; speed does not stretch it.
 - **Pitch**: **Root** keeps to octaves, fifths and fourths of the take itself (no key detection). **Random** is free
   within **Range** semitones.
-- **Hold It** keeps the loop you like: moves (also Reset) do nothing. **Again** deals anew without moving.
+- **Hold It** is a lock: while it says HELD, turning **Weave** (also to Reset) changes nothing. It makes no sound by
+  itself. **Again** is a tap: a new loop without turning the knob. **Again** and **Record** light for a moment.
 - **Mix** (100 = loop only, like a unit with no dry path), **Space**, **Tone**, **Output**, **Density**.
 - **STRANDS** page: per strand Speed Bias, Reverse, Width, Delay; then Swing, Rate (1/4 to 1/32), Fade, Dry Duck. The
-  bead threads show where each strand is. **Deal** (touch): Fresh = every move is new; Recall = a knob position gives
-  the same loop every time, so automation replays exactly.
+  bead threads show where each strand is. The **Knob** key (the Deal setting) picks what
+  turning Weave does: New loops = every move is new; Same loops = a knob position gives the same loop every time, so
+  automation replays exactly.
 - **BENT** page: Fray, Knot, Slack, Moth, Tangle, Wobble, Snag and the Bend switch (off = bit for bit stock).
 
 37 programs (5 bent).
@@ -71,6 +73,7 @@ Code and art are our own (MIT); the fonts carry their own licences in tools/font
 
 ## Changes
 
+- 0.1.1: Again and Record spring back after a tap; clearer names on Hold It, Again and Deal.
 - 0.1.0: first release.
 
 ## Contact

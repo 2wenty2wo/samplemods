@@ -213,7 +213,7 @@ In 0.4.0 the bank has six more cubes and twelve more factory filters, F33 – F4
 
 In 0.5.1 the SP-16 build (`CORTEX_SP16`) leaves out what only the MPC uses: `melodee.screen/1` and the page drawn for it. A tap on a tab asks for its encoder page every time, the tab already shown included. A tap on the plot, on a list's row or on Inc, Dec or Reset still counts when the finger drifts up to 25 pixels, and Seq names Encoder 1 where it said K1. The sound and every other pixel are 0.4.2's.
 
-To create a stick ZIP after building, use a local [sp16plugins checkout](https://github.com/hdslave/sp16plugins).
+To create a stick ZIP after building, use a local [sp16plugins checkout](https://github.com/PimpMySP16/sp16plugins).
 The ZIP is `build/CortexFilter-<version>-SP-16.zip`. It holds what is dragged into the stick's `Plugins` folder: `CortexFilter.clap`, and the `CortexFilter` folder with the SP-16 guide, its pictures and the licences in `docs/`. The script stops if the binary or the text names the MPC's screen.
 
 ```sh

@@ -484,7 +484,7 @@ when the finger drifts up to 25 pixels. No fingerprint moved.
 listened to it on a unit, and its touch response and audio load there are untested.
 
 It builds in the sp16plugins toolchain image (GCC 11 for ARMv7-A with NEON, softfp, against a glibc 2.13 sysroot, with
-qemu-arm). The stick ZIP and the conformance check need a checkout of [sp16plugins](https://github.com/hdslave/sp16plugins)
+qemu-arm). The stick ZIP and the conformance check need a checkout of [sp16plugins](https://github.com/PimpMySP16/sp16plugins)
 (0.2, `7e9603d`, whose screen headers are in `third_party/sp16plugins/`).
 
 ```sh

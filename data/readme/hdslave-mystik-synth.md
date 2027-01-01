@@ -296,7 +296,7 @@ The patches synthesize every hit and need no sample files.
 
 ### SP-16
 
-Use the [sp16plugins](https://github.com/hdslave/sp16plugins) unit toolchain with GCC 11,
+Use the [sp16plugins](https://github.com/PimpMySP16/sp16plugins) unit toolchain with GCC 11,
 its sysroot and QEMU. From the repository root inside the toolchain container, run
 `make -j2 sp16-test` to build and exercise `build/Mystik-sp16.clap`. The tests render the
 touchscreen pages and a stereo WAV in `build/sp16/`. The first 15 preset hashes and the remaining 37 non-preset hashes in
