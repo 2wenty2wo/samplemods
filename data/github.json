@@ -229,6 +229,36 @@
     "releases": [],
     "archived": false
   },
+  "AlekseyMalykh/AM-Grain": {
+    "full_name": "AlekseyMalykh/AM-Grain",
+    "database_id": 1519761636,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-31T17:35:53Z",
+    "last_commit_at": "2026-12-31T17:35:40Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": null,
+    "description": "Stereo granular VST2 effect for Akai MPC Sample running Am MOD · ARM64 Linux",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.4.0",
+      "published_at": "2026-12-31T17:37:17Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.4.0",
+        "name": "AM Grain 0.4.0 · Presets, Freeze zoom and Loop controls",
+        "prerelease": false,
+        "published_at": "2026-12-31T17:37:17Z",
+        "html_url": "https://github.com/AlekseyMalykh/AM-Grain/releases/tag/v0.4.0",
+        "body": "## AM Grain 0.4.0 · Akai MPC Sample / Am MOD\n\n[ARM64 VST2](https://github.com/AlekseyMalykh/AM-Grain/releases/download/v0.4.0/AM-Grain-0.4.0-mpc-arm64.zip) · [Audio demo](https://github.com/AlekseyMalykh/AM-Grain/releases/download/v0.4.0/AM-Grain-0.4.0-Factory.wav) · [Русский](https://github.com/AlekseyMalykh/AM-Grain/blob/v0.4.0/README.ru.md) · [English](https://github.com/AlekseyMalykh/AM-Grain/blob/v0.4.0/README.md)\n\n![Drift](https://raw.githubusercontent.com/AlekseyMalykh/AM-Grain/v0.4.0/docs/screens/drift.png)\n\n**Установка.** Распакуйте ARM64 ZIP и перенесите папку `VST2 Plugins` в корень SD, сохранив прежние версии. В Am MOD откройте Mixer → FX → AM Grain 0.4.0. Для выбора одного из восьми пресетов поверните DATA до банка 6. K1 выбирает Preset, K2 регулирует Morph, K3 меняет масштаб волны Freeze.\n\nУдерживайте **Loop** и нажмите пэд 1–5 для Freeze, Sync, Flip, LFO Off и Manual. В демо первые три секунды звучит исходная запись, затем по три секунды каждый пресет. Тесты ARM в QEMU и проверки хоста пройдены. Проверка на физической MPC ещё предстоит.\n\n**Install.** Extract the ARM64 ZIP and merge `VST2 Plugins` into the SD root. Keep older versions for project recall. Open Mixer → FX → AM Grain 0.4.0. Bank 6 adds eight presets, manual-to-preset morphing and waveform zoom. Hold **Loop** and tap pads 1–5 for Freeze, Sync, Flip, LFO Off and Manual. The demo plays the dry source followed by eight presets, three seconds each.\n\nThe ARM64 plugin passed QEMU and Am MOD host tests. Hardware audio, CPU load and full XPJ recall are pending.\n",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "AlekseyMalykh/am-mod": {
     "full_name": "AlekseyMalykh/am-mod",
     "database_id": 1440989235,
@@ -5102,6 +5132,36 @@
         }
       }
     },
+    "archived": false
+  },
+  "GreasyCratez/Gremlinz": {
+    "full_name": "GreasyCratez/Gremlinz",
+    "database_id": 1518943117,
+    "stars": 1,
+    "forks": 1,
+    "pushed_at": "2026-12-31T04:49:14Z",
+    "last_commit_at": "2026-12-31T04:49:14Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A six-voice synth that can also play and control the hardware synth it follows.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.3.1",
+      "published_at": "2026-12-31T03:24:09Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.3.1",
+        "name": "Gremlinz 0.3.1",
+        "prerelease": false,
+        "published_at": "2026-12-31T03:24:09Z",
+        "html_url": "https://github.com/GreasyCratez/Gremlinz/releases/tag/v0.3.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Gremlinz-0.3.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Gremlinz-0.3.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nGremlinz 0.3.1: first public release. 30 programs; touch matrix and two oscillators on the play page. Early version: six oscillator types, no effects or arpeggiator yet.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Gremlinz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
     "archived": false
   },
   "GreasyCratez/Growlz": {
@@ -11564,6 +11624,36 @@
     },
     "archived": false
   },
+  "GreasyCratez/Serpentz": {
+    "full_name": "GreasyCratez/Serpentz",
+    "database_id": 1518948371,
+    "stars": 0,
+    "forks": 1,
+    "pushed_at": "2026-12-31T04:33:25Z",
+    "last_commit_at": "2026-12-31T04:33:25Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A wave-morphing synth that can also play, edit and recall a matching hardware synth.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-31T03:30:41Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "Serpentz 0.2.1",
+        "prerelease": false,
+        "published_at": "2026-12-31T03:30:41Z",
+        "html_url": "https://github.com/GreasyCratez/Serpentz/releases/tag/v0.2.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Serpentz-0.2.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Serpentz-0.2.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nSerpentz 0.2.1: first public release. 30 programs. Early version: several sections work only on the hardware.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Serpentz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Shadowz": {
     "full_name": "GreasyCratez/Shadowz",
     "database_id": 1490464654,
@@ -14307,6 +14397,45 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Thingz": {
+    "full_name": "GreasyCratez/Thingz",
+    "database_id": 1519635288,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-31T21:31:15Z",
+    "last_commit_at": "2026-12-31T21:17:31Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Six square-wave oscillators in a drone box, with a supply you can starve.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-31T21:31:18Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "Thingz 0.1.1",
+        "prerelease": false,
+        "published_at": "2026-12-31T21:31:18Z",
+        "html_url": "https://github.com/GreasyCratez/Thingz/releases/tag/v0.1.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Thingz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Thingz-0.1.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nThingz 0.1.1: Factory preset volumes are evened out, so it matches the other GreasyCratez instruments. Saved projects keep their volume.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Thingz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      },
+      {
+        "tag": "v0.1.0",
+        "name": "Thingz 0.1.0",
+        "prerelease": false,
+        "published_at": "2026-12-31T15:31:41Z",
+        "html_url": "https://github.com/GreasyCratez/Thingz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Thingz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nThingz 0.1.0: first public release. A toggle and pitch knob for each of six oscillators, a starving supply, low-pass, drone or key play and 32 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Thingz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "GreasyCratez/Throatz": {
     "full_name": "GreasyCratez/Throatz",
     "database_id": 1509711207,
@@ -14486,10 +14615,10 @@
     "inspections": {
       "tirefirez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:429eab51c8a87e26c4eb5d5bb9f25547cb472987db43ab7bb8fc25916123f13b",
+          "controls": {
             "name": "Tire Firez",
-            "version": "0.4.0",
+            "version": "0.4.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -15543,10 +15672,10 @@
     "inspections": {
       "warpz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:f185019dde6afd8adb4a469d0b4634f0bae423dcf4313c3676a55bca6002cd3c",
+          "controls": {
             "name": "Warpz",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -15617,10 +15746,10 @@
     "inspections": {
       "weepz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:f923a882dc781996df6c0110e968c648a5a885f5d20ddd1509965a8d6dd09cf5",
+          "controls": {
             "name": "Weepz",
-            "version": "0.4.0",
+            "version": "0.4.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -15886,10 +16015,10 @@
     "inspections": {
       "wubz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:c06746969665e34bab80fa12f33b29a339bddf873b794b7ac055674882f049eb",
+          "controls": {
             "name": "Wubz",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -15951,10 +16080,10 @@
     "inspections": {
       "yakz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:52c512811700a8964c01f8e5935b9576a0a276906d5b2a6f37d85132f8e03e58",
+          "controls": {
             "name": "Yakz",
-            "version": "0.3.0",
+            "version": "0.3.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -22433,8 +22562,8 @@
     "database_id": 1410436897,
     "stars": 333,
     "forks": 40,
-    "pushed_at": "2027-01-01T12:04:44Z",
-    "last_commit_at": "2026-12-31T12:52:03Z",
+    "pushed_at": "2027-01-01T12:55:11Z",
+    "last_commit_at": "2027-01-01T12:55:11Z",
     "contributors": 4,
     "open_issues": 32,
     "license": "GPL-3.0",
