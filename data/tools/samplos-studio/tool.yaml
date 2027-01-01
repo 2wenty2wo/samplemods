@@ -1,0 +1,30 @@
+name: SamplOS Studio
+description: >-
+  Desktop app for Apple silicon Macs that runs the SamplOS sampler, sequencer, arranger and mixer
+  on macOS and hosts third-party VST3 and Audio Unit plug-ins. Syncs SamplOS projects and samples
+  with the MPC Sample microSD card.
+author: AldanisVigo
+author_url: https://mpcpluginlab.com
+website: https://mpcpluginlab.com/samplos
+version: 0.2.1
+released: '2027-01-01'
+tags:
+  - desktop
+  - macos
+  - standalone
+  - sampler
+  - sequencer
+  - mixer
+  - projects
+  - vst3
+  - audio-unit
+install: desktop
+runs_on: [desktop]
+audience: [musician]
+price: free
+source: closed
+status: beta
+downloads:
+  - label: SamplOS Studio 0.2.1 · macOS (Apple silicon)
+    url: https://firebasestorage.googleapis.com/v0/b/vigobeatzmpc.firebasestorage.app/o/releases%2Fsamplos-site%2F5691cd87c836a61342c067e6452b562bdc791991b937aaed35d96291a291b217%2FSamplOS-Studio-0.2.1-macOS-arm64.zip?alt=media&token=0c5d091f-9f0e-4e9a-8067-d88bf270efb0
+    pin_reason: Hosted by the maker on mpcpluginlab.com; the Studio app has no GitHub release feed.
