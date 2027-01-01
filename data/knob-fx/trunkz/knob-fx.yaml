@@ -3,7 +3,6 @@ description: >-
   Give samples the bite and side-to-side pulse of a suitcase electric piano preamp. Runs as a Knob FX with Speed, Intens and Bark on the knobs and Bass, Treble and Circuit on Shift.
 repo: GreasyCratez/Trunkz
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker README: “It has not been compared with a real unit by ear, and has not been tried on an MPC Sample.”
 tags: [vst, effect, tremolo, knob-fx]
 install: sd-card

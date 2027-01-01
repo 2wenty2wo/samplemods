@@ -3,7 +3,6 @@ description: >-
   Turn chords into string ensembles or sustained synth pads. Runs as a Knob FX with Voice, Effect and Dry on the knobs and voice-specific Ctrl 1 and Ctrl 2 plus Attack on Shift.
 repo: GreasyCratez/Stringz
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker README: “0.1.0 tested on MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-27.” No physical Sample test reported.
 tags: [vst, effect, strings, knob-fx]
 install: sd-card

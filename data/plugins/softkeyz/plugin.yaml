@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Softkeyz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Softkeyz on a Plugin track.
 repo: GreasyCratez/Softkeyz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth]
 install: sd-card
 runs_on: [device]

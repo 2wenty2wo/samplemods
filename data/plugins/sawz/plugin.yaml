@@ -4,7 +4,6 @@ description: >-
   On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Sawz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Sawz on a Plugin track.
 repo: GreasyCratez/Sawz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth]
 install: sd-card
 runs_on: [device]

@@ -4,7 +4,6 @@ description: >-
   On MPC Sample, copy the entire GreasyCratez - VST - Chordz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Chordz on a Plugin track.
 repo: GreasyCratez/Chordz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth, chords, arpeggiator]
 install: sd-card
 hosts: [melodee-sample]

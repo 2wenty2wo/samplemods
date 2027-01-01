@@ -4,7 +4,6 @@ description: >-
   On MPC Sample, copy the whole GreasyCratez - VST - Polyz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Polyz on a Plugin track.
 repo: GreasyCratez/Polyz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth]
 install: sd-card
 hosts: [melodee-sample]

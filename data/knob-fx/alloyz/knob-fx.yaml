@@ -3,7 +3,6 @@ description: >-
   Sweep from downward frequency shifts through metallic ring modulation to upward shifts. Runs as a Knob FX on the MPC Sample, with Mix, Freq and Balance on the knobs and FM, Track and Fdbk on Shift.
 repo: GreasyCratez/Alloyz
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker README: “0.1.0 tested on MPC Key 61”; no physical MPC Sample test reported.
 tags: [vst, effect, ring-modulation, frequency-shifter, knob-fx]
 install: sd-card

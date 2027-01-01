@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Vowelz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Vowelz on a Plugin track.
 repo: GreasyCratez/Vowelz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth]
 install: sd-card
 hosts: [melodee-sample]

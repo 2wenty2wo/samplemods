@@ -3,7 +3,6 @@ description: >-
   Turn a sample into a rotary organ, tape flute or electric reed. Runs as a Knob FX on the MPC Sample, with Voice, Organ and Dry on the knobs and Mod, Click and Drive on Shift.
 repo: GreasyCratez/Consolez
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker README: “Not tried on a 32-bit MPC or on an MPC Sample.” Tested on MPC Key 61.
 tags: [vst, effect, knob-fx]
 install: sd-card

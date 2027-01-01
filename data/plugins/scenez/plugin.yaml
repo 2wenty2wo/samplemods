@@ -4,7 +4,6 @@ description: >-
   On MPC Sample, copy the complete GreasyCratez - VST - Scenez folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Scenez on a Plugin track.
 repo: GreasyCratez/Scenez
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth]
 install: sd-card
 hosts: [melodee-sample]

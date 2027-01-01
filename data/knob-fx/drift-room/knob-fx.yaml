@@ -3,7 +3,6 @@ description: >-
   Turn a snare hit into a ringing stereo delay and move Cycle to change the pitch of the echoes. Runs as a Knob FX on the MPC Sample, with Cycle, Feed and Mix on the knobs and Rate, Sway and Self on Shift.
 repo: GreasyCratez/DriftRoom
 author: GreasyCratez
-readme_link_only: true
 status: experimental # Maker README: “0.2.0 tested on MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-27.” No physical Sample test reported.
 tags: [vst, effect, delay, modulation, knob-fx]
 install: sd-card

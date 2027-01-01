@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Haikuz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Haikuz on a Plugin track.
 repo: GreasyCratez/Haikuz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth]
 install: sd-card
 runs_on: [device]

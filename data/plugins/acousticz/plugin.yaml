@@ -4,7 +4,6 @@ description: >-
   On MPC Sample, copy the complete GreasyCratez - VST - Acousticz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Acousticz on a Plugin track.
 repo: GreasyCratez/Acousticz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, guitar]
 install: sd-card
 hosts: [melodee-sample]

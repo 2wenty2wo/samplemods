@@ -3,7 +3,6 @@ description: >-
   Control GreasyCratez effects in Melodee with the wheel to select a row, the knobs to adjust it and − or + to change pages. Copy the Panel folders to Melodee/Plugin Screens and install each matching effect separately. Keep only one panel per effect or neither will load.
 repo: GreasyCratez/SamplePanels
 author: GreasyCratez
-readme_link_only: true
 tags: [effect, companion, controls]
 install: sd-card
 runs_on: [device]

@@ -4,7 +4,6 @@ description: >-
   On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Patchz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Patchz on a Plugin track.
 repo: GreasyCratez/Patchz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth, sequencer]
 install: sd-card
 runs_on: [device]

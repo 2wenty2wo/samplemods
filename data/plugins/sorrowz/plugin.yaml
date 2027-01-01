@@ -4,7 +4,6 @@ description: >-
   On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Sorrowz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Sorrowz on a Plugin track.
 repo: GreasyCratez/Sorrowz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, sampler]
 install: sd-card
 runs_on: [device]

@@ -4,7 +4,6 @@ description: >-
   Copy the GreasyCratez - VST - Formantz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Formantz on a Plugin track.
 repo: GreasyCratez/Formantz
 author: GreasyCratez
-readme_link_only: true
 tags: [vst, instrument, synth, fm, formant]
 install: sd-card
 hosts: [melodee-sample]
