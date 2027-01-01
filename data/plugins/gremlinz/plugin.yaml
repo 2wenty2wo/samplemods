@@ -1,0 +1,14 @@
+name: Gremlinz
+description: >-
+  Choose Inside to play the synth without external hardware. Switch between oscillator sounds including Swarm, Fold and Pair FM. On the Sample, copy GreasyCratez - VST - Gremlinz from the aarch64 package’s portable folder into Melodee/Plugins and select it on a Plugin track.
+repo: GreasyCratez/Gremlinz
+author: GreasyCratez
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+# https://github.com/GreasyCratez/Gremlinz/releases/tag/v0.3.1
+hosts: [melodee-sample] # Release directs Sample users to Melodee. Portable ARM64 VST2, not stock.
+tags: [vst, instrument, synth]
+source: open # MIT in tagged LICENSE.
+status: experimental # README: “plugin is tested on an MPC Key 61”; no Sample test claimed.

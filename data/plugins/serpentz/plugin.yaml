@@ -1,0 +1,14 @@
+name: Serpentz
+description: >-
+  Twist wavetables, blend in noise and ring modulation, then shape the sound with filters and envelopes. Choose Inside to play the built-in synth. On the Sample, copy GreasyCratez - VST - Serpentz from the aarch64 package’s portable folder into Melodee/Plugins and select it on a Plugin track.
+repo: GreasyCratez/Serpentz
+author: GreasyCratez
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+# https://github.com/GreasyCratez/Serpentz/releases/tag/v0.2.1
+hosts: [melodee-sample] # Release directs Sample users to Melodee. Portable ARM64 VST2, not stock.
+tags: [vst, instrument, synth]
+source: open # MIT in tagged LICENSE.
+status: experimental # README: “plugin is tested on an MPC Key 61”; no Sample test claimed.

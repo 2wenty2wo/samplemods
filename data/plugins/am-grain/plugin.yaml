@@ -1,0 +1,15 @@
+name: AM Grain
+description: >-
+  Freeze incoming audio into a cloud of grains, scan it at your own speed or retrigger slices on the beat. Merge the VST2 Plugins folder into the SD card root, then select AM Grain in an empty FX slot in the Am MOD mixer.
+repo: AlekseyMalykh/AM-Grain
+author: AlekseyMalykh
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+# https://github.com/AlekseyMalykh/AM-Grain/releases/tag/v0.4.0
+hosts: [am-mod]
+tags: [vst, effect, granular]
+source: available # Public src/plugin.cpp; THIRD_PARTY.md covers the SDK, not a project licence.
+readme_link_only: true
+status: experimental # README: “Hardware audio quality and sustained CPU load remain untested.”
