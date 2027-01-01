@@ -1,0 +1,14 @@
+name: MPCPlug
+description: >-
+  A free plugin store for Akai standalone devices, with an MPC Sample view that lists the effects
+  for each system, from the stock firmware to Melodee and hdslaveOS. You can try plugins in the
+  browser and read its install guides.
+author: GreasyCratez
+tags:
+  - directory
+  - reference
+install: none
+website: https://mpcplug.com/
+source: closed
+runs_on: [browser, docs]
+audience: [musician, curious]

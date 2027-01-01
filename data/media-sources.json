@@ -2466,6 +2466,13 @@
       "note": "Screenshot of the site filtered to the MPC Sample (1280×960)"
     }
   ],
+  "mpcplug": [
+    {
+      "file": "screenshots/01-sample-view.webp",
+      "source": "https://mpcplug.com/",
+      "note": "Screenshot of the site with MPC Sample chosen as the device (1280×960)"
+    }
+  ],
   "mpckit": [
     {
       "file": "screenshots/01-pads.webp",
