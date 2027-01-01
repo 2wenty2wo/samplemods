@@ -4729,6 +4729,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Grainz": {
+    "full_name": "GreasyCratez/Grainz",
+    "database_id": 1520380953,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T09:47:12Z",
+    "last_commit_at": "2027-01-01T09:44:12Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Chorus, flanger, tremolo and five more effects, all made of grains.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T09:47:14Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Grainz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T09:47:14Z",
+        "html_url": "https://github.com/GreasyCratez/Grainz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Grainz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nGrainz 0.1.0: first public release. Chorus, flanger, vibrato, pitch shift, tremolo, ring modulation, overdrive and reverb made of grains, two at once with Morph, Freeze and 39 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Grainz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "grainz": {
+        "latest": {
+          "fingerprint": "sha256:bb6c08bc2ae7332ca9e824f4a61596869ac2347d77e7d72b743a9765456edaf8",
+          "controls": {
+            "name": "Grainz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Kind A",
+              "Depth",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Size",
+              "Morph",
+              "Rate"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Grandz": {
     "full_name": "GreasyCratez/Grandz",
     "database_id": 1511143435,
@@ -5453,6 +5509,62 @@
               "Feedback",
               "Mode",
               "OverMod"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/HelheimVastz": {
+    "full_name": "GreasyCratez/HelheimVastz",
+    "database_id": 1520360673,
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2027-01-01T09:19:42Z",
+    "last_commit_at": "2027-01-01T09:18:48Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Echoes up to two seconds that turn into huge reverbs, across nine realms.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.1",
+      "published_at": "2027-01-01T09:19:46Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.1",
+        "name": "HelheimVastz 0.1.1",
+        "prerelease": false,
+        "published_at": "2027-01-01T09:19:46Z",
+        "html_url": "https://github.com/GreasyCratez/HelheimVastz/releases/tag/v0.1.1",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `HelheimVastz-0.1.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nHelheimVastz 0.1.1: first public release. Nine realms wire sixteen long delays in nine ways, from clean echoes to slow swells, with Warp, Density, tempo sync, modulation, hold and ducking.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/HelheimVastz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "helheimvastz": {
+        "latest": {
+          "fingerprint": "sha256:90b817302b6aa3991ba695760a029b139a5d866d47644478018f8642f37177bd",
+          "controls": {
+            "name": "HelheimVastz",
+            "version": "0.1.1",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Delay",
+              "Feedback",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Warp",
+              "Density",
+              "Realm"
             ],
             "changes": []
           }
@@ -6208,6 +6320,62 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "GreasyCratez/Keyz": {
+    "full_name": "GreasyCratez/Keyz",
+    "database_id": 1520362761,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T09:22:29Z",
+    "last_commit_at": "2027-01-01T09:18:51Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Play guitar or a loop through it and it comes out as electric pianos, mallets, organ or steel drum.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T09:22:34Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Keyz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T09:22:34Z",
+        "html_url": "https://github.com/GreasyCratez/Keyz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Keyz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nKeyz 0.1.0: first public release. Nine keyboards and mallets from whatever you play, chords included and no MIDI, with 36 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Keyz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "keyz": {
+        "latest": {
+          "fingerprint": "sha256:5609925bcd5769c1ad36d8f9fab3f83832e59e8efd2471e73a0ec77a01b7629b",
+          "controls": {
+            "name": "Keyz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Voice",
+              "Ctrl 1",
+              "Keys"
+            ],
+            "shiftKnobs": [
+              "Ctrl 2",
+              "Dry",
+              "Strike"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Kilnz": {
@@ -8747,10 +8915,10 @@
     "inspections": {
       "colorful": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:e3746c94d65084d34c298ec4571fa18bfdc614193fc86a439db8542628865782",
+          "controls": {
             "name": "Colorful",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -9887,10 +10055,10 @@
     "inspections": {
       "puddlez": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:7ec22cdad282afe5951f9179fc2b1f5a4e0285278d58015fedc6d7b12d8105a5",
+          "controls": {
             "name": "Puddlez",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -10584,10 +10752,10 @@
     "inspections": {
       "rexz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:cacd3ea74136448324cdc77eb72bfe79b88fabac13aa652ae58624334d1821ff",
+          "controls": {
             "name": "Rexz",
-            "version": "0.1.1",
+            "version": "0.1.2",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -10658,10 +10826,10 @@
     "inspections": {
       "riftz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:bd90338e54a563912afaa08360a6dd018449145154aefc1eec06af7009bb30bb",
+          "controls": {
             "name": "Riftz",
-            "version": "0.4.0",
+            "version": "0.4.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -10788,10 +10956,10 @@
     "inspections": {
       "rockz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:1641df653f28e7f73d9b816521267d25864dcc5440bf10e5db8758fa6ebc69ac",
+          "controls": {
             "name": "Rockz",
-            "version": "0.2.2",
+            "version": "0.2.3",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -10862,10 +11030,10 @@
     "inspections": {
       "rodentdrive": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:bccb3bfceeb620fc81db6e3c99a212ca6a0776445ee894e5c513491d54af6fd3",
+          "controls": {
             "name": "Rodent Drive",
-            "version": "1.2.0",
+            "version": "1.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -11558,10 +11726,10 @@
     "inspections": {
       "sitarz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:aeb704575534ac356d2c8a6283af0209a2b4e7a85c86a3f24a87ee14d8621370",
+          "controls": {
             "name": "Sitarz",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -11688,10 +11856,10 @@
     "inspections": {
       "skullcrushz": {
         "latest": {
-          "attempts": 0,
-          "baseline": {
+          "fingerprint": "sha256:885ab3d44506f242708e8bd264b56e903c9f92a7be058c1b8ccdbd0f1a2c9e07",
+          "controls": {
             "name": "Skullcrushz",
-            "version": "0.4.0",
+            "version": "0.4.1",
             "architectures": [
               "ARM32",
               "ARM64"
@@ -11983,6 +12151,62 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "GreasyCratez/Soloz": {
+    "full_name": "GreasyCratez/Soloz",
+    "database_id": 1520364872,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T09:25:20Z",
+    "last_commit_at": "2027-01-01T09:19:12Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Twenty-two one-note synthesizers, eleven for guitar and eleven for bass.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T09:25:23Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Soloz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T09:25:23Z",
+        "html_url": "https://github.com/GreasyCratez/Soloz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Soloz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSoloz 0.1.0: first public release. Eleven guitar and eleven bass synths that follow your notes without MIDI, with 34 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Soloz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "soloz": {
+        "latest": {
+          "fingerprint": "sha256:856457bc32eeab6778190b723b2cc0ff69c0d2f07f85e7a73192e4ee452a298e",
+          "controls": {
+            "name": "Soloz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Type",
+              "Ctrl",
+              "Synth"
+            ],
+            "shiftKnobs": [
+              "Model",
+              "Exp",
+              "Sens"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Sorrowz": {
@@ -13356,6 +13580,43 @@
             ],
             "changes": []
           }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Synthz": {
+    "full_name": "GreasyCratez/Synthz",
+    "database_id": 1520366846,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T09:28:13Z",
+    "last_commit_at": "2027-01-01T09:19:16Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Every note of every chord you play becomes an analogue-style synthesizer.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T09:28:21Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Synthz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T09:28:21Z",
+        "html_url": "https://github.com/GreasyCratez/Synthz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Synthz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSynthz 0.1.0: first public release. Nine polyphonic synths from whatever you play, chords included and no MIDI, with 34 programs and a BENT page.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Synthz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "synthz": {
+        "latest": {
+          "attempts": 0
         }
       }
     },
@@ -18462,8 +18723,7 @@
     "inspections": {
       "1976": {
         "latest": {
-          "fingerprint": "sha256:f64c5af3c544e562e8d10ffc3218d934dcad837966b802360f623a12ba2b8a0f",
-          "controls": {
+          "baseline": {
             "name": "1976",
             "version": "1.1.4",
             "architectures": [
@@ -18527,8 +18787,7 @@
     "inspections": {
       "436c-comp": {
         "latest": {
-          "fingerprint": "sha256:b625993340579468b3c95c9c13807966727e42401e65f87caa1065d09c3e7404",
-          "controls": {
+          "baseline": {
             "name": "436C Comp",
             "version": "2.2.3",
             "architectures": [
@@ -18825,8 +19084,7 @@
     "inspections": {
       "gold-tube": {
         "latest": {
-          "fingerprint": "sha256:aa2cd34e8b4132d75a4f2b24580452ca9778bd7e7735899626fbea724c624b5f",
-          "controls": {
+          "baseline": {
             "name": "Gold Tube",
             "version": "2.1.5",
             "architectures": [
@@ -19125,8 +19383,7 @@
     "inspections": {
       "mpl-1": {
         "latest": {
-          "fingerprint": "sha256:600f57a0a30dfd2c4d5117bd84c675b00d0a26ac1ec5cc96fb912446bbd1fb6b",
-          "controls": {
+          "baseline": {
             "name": "MPL-1",
             "version": "1.13.3",
             "architectures": [
@@ -21933,7 +22190,7 @@
     "database_id": 1410436897,
     "stars": 333,
     "forks": 40,
-    "pushed_at": "2027-01-01T06:53:15Z",
+    "pushed_at": "2027-01-01T10:48:16Z",
     "last_commit_at": "2026-12-31T12:52:03Z",
     "contributors": 4,
     "open_issues": 32,
@@ -22016,20 +22273,20 @@
         "truncated": false
       },
       {
+        "tag": "eng-182347f85773",
+        "name": "JIANT FM engine picker 182347f85773",
+        "prerelease": true,
+        "published_at": "2027-01-01T10:48:17Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-182347f85773",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
         "tag": "eng-test0hive0003",
         "name": "JIANT FM engine picker test0hive0003",
         "prerelease": true,
         "published_at": "2026-12-29T16:25:19Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-test0hive0003",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,WHEEL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-test0hive0001",
-        "name": "JIANT FM engine picker test0hive0001",
-        "prerelease": true,
-        "published_at": "2026-12-29T16:20:00Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-test0hive0001",
         "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,WHEEL). GPL-3.0; source: this commit.",
         "truncated": false
       },
@@ -23184,7 +23441,7 @@
     "pushed_at": "2027-01-01T02:02:25Z",
     "last_commit_at": "2027-01-01T02:02:24Z",
     "contributors": 166,
-    "open_issues": 161,
+    "open_issues": 160,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -23229,8 +23486,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 4,
-    "pushed_at": "2027-01-01T03:21:42Z",
-    "last_commit_at": "2027-01-01T03:21:38Z",
+    "pushed_at": "2027-01-01T11:28:45Z",
+    "last_commit_at": "2027-01-01T11:28:41Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -23672,7 +23929,7 @@
   "snarebes/SampQOL-OS": {
     "full_name": "snarebes/SampQOL-OS",
     "database_id": 1434987820,
-    "stars": 169,
+    "stars": 170,
     "forks": 12,
     "pushed_at": "2026-12-28T20:46:16Z",
     "last_commit_at": "2026-12-28T20:45:08Z",
@@ -24115,8 +24372,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2027-01-01T02:51:58Z",
-    "last_commit_at": "2027-01-01T02:51:57Z",
+    "pushed_at": "2027-01-01T11:26:02Z",
+    "last_commit_at": "2027-01-01T11:26:01Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,
