@@ -1,0 +1,15 @@
+name: Beaconz
+description: >-
+  Layer drifting radio sounds and worn tape loops, load your own WAVs and sequence changes across the decks.
+  Copy the GreasyCratez - VST - Beaconz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Beaconz on a Plugin track.
+repo: GreasyCratez/Beaconz
+author: GreasyCratez
+tags: [vst, instrument, looper]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.2 README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Not a stock Sample instrument. The release directs Sample users to Melodee, whose host accepts the portable ARM64 VST2 build.

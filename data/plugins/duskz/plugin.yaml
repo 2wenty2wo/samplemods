@@ -1,0 +1,15 @@
+name: Duskz
+description: >-
+  Record gritty FM phrases into a splice looper and send the fragments through tape echo and reverb.
+  Copy the GreasyCratez - VST - Duskz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Duskz on a Plugin track.
+repo: GreasyCratez/Duskz
+author: GreasyCratez
+tags: [vst, instrument, synth]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.2.0 README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Not a stock Sample instrument. The release directs Sample users to Melodee, whose host accepts the portable ARM64 VST2 build.

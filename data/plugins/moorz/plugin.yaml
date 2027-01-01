@@ -1,0 +1,15 @@
+name: Moorz
+description: >-
+  Shape slowly drifting pads with a filter, cassette wear, tempo-synced delay and a long reverb tail.
+  Copy the GreasyCratez - VST - Moorz folder from the aarch64 package’s portable folder into Melodee/Plugins and select Moorz on a Plugin track.
+repo: GreasyCratez/Moorz
+author: GreasyCratez
+tags: [vst, instrument, synth]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.1.1 README: “tested on an MPC Key 61”
+hosts: [melodee-sample]
+# Not a stock Sample instrument. The release directs Sample users to Melodee, whose host accepts the portable ARM64 VST2 build.
