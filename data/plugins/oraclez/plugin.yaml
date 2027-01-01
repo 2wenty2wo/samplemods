@@ -1,0 +1,16 @@
+name: Oraclez
+description: >-
+  Modulate one oscillator with another, store a chord and add drift to loosen the tuning.
+  On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Oraclez folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Oraclez on a Plugin track.
+repo: GreasyCratez/Oraclez
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # README: “Tested on the MPC Key 61”
+hosts: [melodee-sample]
+# v0.2.1 release directs MPC Sample users to Melodee. Portable ARM64 VST2 instrument, not for stock Sample.
