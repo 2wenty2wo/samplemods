@@ -53,7 +53,7 @@
 							id="error-search"
 							type="search"
 							name="q"
-							placeholder="Filter by name, maker, tag or firmware…"
+							placeholder="Try “knob fx reverb”"
 							autocomplete="off"
 							autocapitalize="off"
 							spellcheck="false"

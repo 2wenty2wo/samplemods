@@ -207,7 +207,7 @@
 					type="search"
 					value={query}
 					oninput={(e) => setQuery(e.currentTarget.value)}
-					placeholder="Filter by name, maker, tag or firmware…"
+					placeholder="Try “knob fx reverb”"
 					autocomplete="off"
 					autocapitalize="off"
 					spellcheck="false"
@@ -454,6 +454,10 @@
 		transition: border-color 120ms ease;
 	}
 
+.deck-search-wrap input:not(:placeholder-shown) {
+		padding-right: 4.25rem;
+	}
+
 .deck-search-wrap input[type='search']::placeholder {
 		color: #848d9f;
 	}
@@ -528,7 +532,7 @@
 		.fw-field :global(.rocker) {
 			width: 100%;
 			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(4, minmax(max-content, 1fr));
 		}
 	}
 
@@ -543,12 +547,6 @@
 			grid-template-columns: 1fr;
 			gap: 0.55rem;
 			padding-top: 0.6rem;
-		}
-
-		.fw-field :global(.rocker) {
-			width: 100%;
-			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 
 		.fw-field :global(.rocker-btn) {
@@ -693,9 +691,23 @@
 	}
 
 /* Narrowest phones: "Filters" leaves the search box room for its placeholder. */
-@media (max-width: 360px) {
+@media (max-width: 440px) {
 	.more-word {
 		display: none;
+	}
+}
+
+@media (max-width: 360px) {
+	.deck-search-wrap :global(.search-icon) {
+		display: none;
+	}
+
+	.deck-search-wrap input[type='search'] {
+		padding-left: 0.5rem;
+	}
+
+	.more-filters-btn {
+		padding-inline: 0.3rem;
 	}
 }
 </style>

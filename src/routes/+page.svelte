@@ -4,6 +4,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { base } from '$app/paths';
 	import mods from '$lib/data.json';
+	import { searchCatalog, shorterSearches } from '$lib/catalog-search.js';
 	import catalogContributors from '../../data/contributors.json';
 	import { SITE_NAME } from '$lib/site.js';
 	import SeoHead from '$lib/SeoHead.svelte';
@@ -136,27 +137,17 @@
 		onQueryInput('');
 	}
 
-	const filtered = $derived.by(() => {
-		const q = query.trim().toLowerCase();
-		let list = mods.filter((mod) => {
-			if (section && mod.section !== section) return false;
-			if (firmware && !matchesFirmwareFilter(mod, firmware)) return false;
-			if (!q) return true;
-			const hay = [
-				mod.name,
-				mod.description,
-				mod.author,
-				mod.firmware ?? '',
-				mod.firmware_label ?? '',
-				...(mod.tags ?? [])
-			]
-				.join(' ')
-				.toLowerCase();
-			return hay.includes(q);
-		});
+	const scoped = $derived(mods.filter(mod =>
+		(!section || mod.section === section) && matchesFirmwareFilter(mod, firmware)
+	));
+	const filtered = $derived(sortEntries(searchCatalog(scoped, query), sort));
+	const alternatives = $derived(filtered.length ? [] : shorterSearches(scoped, query));
 
-		return sortEntries(list, sort);
-	});
+	/** @param {string} next */
+	function trySearch(next) {
+		onQueryInput(next);
+		document.getElementById('mod-search')?.focus();
+	}
 
 	/** @param {Event} e @param {string | null} src */
 	function onScreenImageLoad(e, src) {
@@ -198,6 +189,17 @@
 	{#if filtered.length === 0}
 		<div class="empty-state mpc-panel">
 			<p class="empty-title">No projects match those filters.</p>
+			{#if alternatives.length}
+				<p>Try fewer words with the same filters:</p>
+				<div class="empty-actions alternatives">
+					{#each alternatives as option}
+						<button type="button" class="hw-btn" onclick={() => trySearch(option.query)}>
+							<span>{option.query}</span>
+							<span class="btn-count">({option.count}<span class="visually-hidden"> {option.count === 1 ? 'project' : 'projects'}</span>)</span>
+						</button>
+					{/each}
+				</div>
+			{/if}
 			<div class="empty-actions">
 				<button type="button" class="hw-btn" onclick={resetFilters}>Reset filters</button>
 				{#if section && query.trim()}
@@ -240,6 +242,13 @@
 		flex-wrap: wrap;
 		justify-content: center;
 		gap: 0.5rem;
+	}
+
+.alternatives button {
+		min-block-size: 44px;
+		max-width: 100%;
+		text-transform: none;
+		overflow-wrap: anywhere;
 	}
 
 .card-grid {
