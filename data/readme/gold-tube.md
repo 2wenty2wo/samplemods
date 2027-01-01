@@ -8,10 +8,18 @@ A vacuum tube saturator and exciter. One big DRIVE knob goes from a touch of war
 
 This repository holds the releases only: the plugin is freeware and its source code is not public.
 
+## Updating to 2.1.5
+
+Both tube engines now run at eight times the sample rate. The delay is 41 samples.
+
+Aliasing-Free · ISO/85 at 44.1 kHz. Beauty and Beast at +6, +12, +18 and +24 dB drive with −12 dBFS input. The +30 dB stress test at −6 dBFS exceeded the reference.
+
+The full ZIP includes the user guide. The SDK ZIP is for Open MPC. Both contain the same plugin and artwork.
+
 ## Install
 
 - **Plugin Manager (Open MPC):** find Gold Tube in the list (marked "Closed source") and install it.
-- **By hand:** download `gold-tube-2.1.3-mpc-sdk.zip` from [the latest release](https://github.com/cristobaldion/gold-tube-mpc/releases/latest), unzip it and copy the folder `Chris (Cristobal) Dion - VST - Gold Tube` into a `VST2 Plugins` folder on one of the MPC's drives.
+- **By hand:** download `gold-tube-2.1.5-mpc.zip` from [the latest release](https://github.com/cristobaldion/gold-tube-mpc/releases/latest), unzip it and copy the folder `Chris (Cristobal) Dion - VST - Gold Tube` into a `VST2 Plugins` folder on one of the MPC's drives.
 
 Needs MPC OS 3.10.1 or later, with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support turned on. Runs on the MPC X, MPC X SE, MPC Live, MPC Live II, MPC One, MPC One+, MPC Key 61, MPC Key 37, Force, MPC Live III and MPC XL (32-bit and 64-bit builds included).
 

@@ -53,7 +53,7 @@ Enhancements (Beta) → Custom Plug-In Support.
 
 ## Status
 
-0.1.1, tested on an MPC Key 61 (MPC OS 3.11.0.12). CPU load on the MPC is not measured; on a PC it takes
+0.1.2, tested on an MPC Key 61 (MPC OS 3.11.0.12). CPU load on the MPC is not measured; on a PC it takes
 about 2 % of one core. Not tried on an MPC Sample.
 There is no MIDI: plugins of this kind get none on the MPC.
 
@@ -61,6 +61,7 @@ Build with `python tools/build_all.py` from this project in the GreasyCratez SDK
 
 ## Changes
 
+- 0.1.2: the TAP / HOLD key and the left footswitch are now touch pads, so a long press keeps holding until you let go.
 - 0.1.1: the TAP / HOLD key and the left footswitch now react to every tap and hold while you press. Tapping with Sync on MPC moves Sync to Tap.
 - 0.1.0: first public release.
 

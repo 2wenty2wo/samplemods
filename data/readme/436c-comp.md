@@ -8,10 +8,18 @@ A stereo variable-mu tube compressor inspired by a 1950s feedback compressor amp
 
 This repository holds the releases only: the plugin is freeware and its source code is not public.
 
+## Updating to 2.2.3
+
+The detector and tube stages now run with improved filtering to reduce foldback in Clean and Dirty. The delay is 39 samples.
+
+Aliasing-Free · ISO/85 at 44.1 kHz. Clean and Dirty at threshold settings 8, 10, 12 and 16 with −12 dBFS input.
+
+The full ZIP includes the user guide. The SDK ZIP is for Open MPC. Both contain the same plugin and artwork.
+
 ## Install
 
 - **Plugin Manager (Open MPC):** find 436C Comp in the list (marked "Closed source") and install it.
-- **By hand:** download `436c-comp-2.2.2-mpc-sdk.zip` from [the latest release](https://github.com/cristobaldion/436c-comp-mpc/releases/latest), unzip it and copy the folder `Chris (Cristobal) Dion - VST - 436C Comp` into a `VST2 Plugins` folder on one of the MPC's drives.
+- **By hand:** download `436c-comp-2.2.3-mpc.zip` from [the latest release](https://github.com/cristobaldion/436c-comp-mpc/releases/latest), unzip it and copy the folder `Chris (Cristobal) Dion - VST - 436C Comp` into a `VST2 Plugins` folder on one of the MPC's drives.
 
 Needs MPC OS 3.10.1 or later, with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support turned on. Runs on the MPC X, MPC X SE, MPC Live, MPC Live II, MPC One, MPC One+, MPC Key 61, MPC Key 37, Force, MPC Live III and MPC XL (32-bit and 64-bit builds included).
 

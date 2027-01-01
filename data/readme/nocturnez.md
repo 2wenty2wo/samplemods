@@ -6,7 +6,7 @@ A midnight-blue reverb pedal whose room runs like a tape. Turn SIZE / PITCH and 
 still rings in it slides in pitch with it. Eight steps can turn it for you. For standalone Akai MPCs, and as Knob FX on the MPC
 Sample. An independent design with our own code and artwork; not made or endorsed by any hardware maker.
 
-Status: 0.2.1, tested on the MPC Key 61 (MPC OS 3.11.0.12). CPU load has been measured on a PC only.
+Status: 0.2.2, tested on the MPC Key 61 (MPC OS 3.11.0.12). CPU load has been measured on a PC only.
 
 ## Install
 
@@ -108,6 +108,7 @@ pictures: 68 MB unpacked.
 
 ## Changes
 
+- **0.2.2** HOLD on the MORPH page and "hold (morph)" on the pedal are now touch strips that spring back, so the morph goes on for as long as you hold.
 - **0.2.1** The momentary keys (HOLD on the MORPH page, "hold (morph)" on the pedal, Tap, Step, Save) now stay down for as long as you press, so the morph and the moon can travel. Picking a program reports only the knobs that moved.
   The sound and saved projects are unchanged.
 - **0.2.0** (2026-12-29) MORPH page: HOLD lights up and says HOLDING while you touch it, and the moon now follows the
