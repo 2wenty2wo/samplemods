@@ -6888,5 +6888,249 @@
       "source": "https://mpcpluginlab.com/samplos",
       "note": "Maker-supplied SamplOS Studio logo at its original 1254 × 1254 resolution."
     }
+  ],
+  "charonz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Charonz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Charonz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Charonz by GreasyCratez."
+    }
+  ],
+  "covenz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Covenz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Covenz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Covenz by GreasyCratez."
+    }
+  ],
+  "crystalz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Crystalz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Crystalz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Crystalz by GreasyCratez."
+    }
+  ],
+  "giantz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Giantz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Giantz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Giantz by GreasyCratez."
+    }
+  ],
+  "jumpz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Jumpz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Jumpz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Jumpz by GreasyCratez."
+    }
+  ],
+  "oraclez": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Oraclez/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Oraclez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Oraclez by GreasyCratez."
+    }
+  ],
+  "patchz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Patchz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Patchz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Patchz by GreasyCratez."
+    }
+  ],
+  "pinz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Pinz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Pinz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Pinz by GreasyCratez."
+    }
+  ],
+  "sawz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Sawz/releases/tag/v0.1.2",
+      "repo": "GreasyCratez/Sawz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Sawz by GreasyCratez."
+    }
+  ],
+  "shardz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Shardz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Shardz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Shardz by GreasyCratez."
+    }
+  ],
+  "sorrowz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Sorrowz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Sorrowz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Sorrowz by GreasyCratez."
+    }
+  ],
+  "speckz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Speckz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Speckz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Speckz by GreasyCratez."
+    }
+  ],
+  "spherez": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Spherez/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Spherez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Spherez by GreasyCratez."
+    }
+  ],
+  "summerz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Summerz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Summerz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Summerz by GreasyCratez."
+    }
+  ],
+  "bowz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Bowz/releases/tag/v0.4.2",
+      "repo": "GreasyCratez/Bowz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Bowz by GreasyCratez."
+    }
+  ],
+  "flutez": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Flutez/releases/tag/v0.3.0",
+      "repo": "GreasyCratez/Flutez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Flutez by GreasyCratez."
+    }
+  ],
+  "glidez": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Glidez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Glidez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Glidez by GreasyCratez."
+    }
+  ],
+  "glimmerz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Glimmerz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Glimmerz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Glimmerz by GreasyCratez."
+    }
+  ],
+  "haikuz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Haikuz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Haikuz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Haikuz by GreasyCratez."
+    }
+  ],
+  "keytarz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Keytarz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Keytarz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Keytarz by GreasyCratez."
+    }
+  ],
+  "pluckz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Pluckz/releases/tag/v0.2.1",
+      "repo": "GreasyCratez/Pluckz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Pluckz by GreasyCratez."
+    }
+  ],
+  "softkeyz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Softkeyz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Softkeyz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Softkeyz by GreasyCratez."
+    }
+  ],
+  "terminalz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Terminalz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Terminalz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Terminalz by GreasyCratez."
+    }
+  ],
+  "thereminz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Thereminz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Thereminz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Thereminz by GreasyCratez."
+    }
+  ],
+  "tribaldrumz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/TribalDrumz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/TribalDrumz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Tribal Drumz by GreasyCratez."
+    }
+  ],
+  "tribalgroovez": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/TribalGroovez/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/TribalGroovez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Tribal Groovez by GreasyCratez."
+    }
+  ],
+  "tribalsamplez": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/TribalSamplez/releases/tag/v0.1.2",
+      "repo": "GreasyCratez/TribalSamplez",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Melodee v0.17.1 editor for Tribal Samplez by GreasyCratez."
+    }
+  ],
+  "mimicz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Mimicz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Mimicz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Knob FX controls for Mimicz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Mimicz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Mimicz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Shift controls for Mimicz by GreasyCratez."
+    }
+  ],
+  "doppelz": [
+    {
+      "file": "screenshots/01-knob-fx.webp",
+      "source": "https://github.com/GreasyCratez/Doppelz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Doppelz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Knob FX controls for Doppelz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-shift-controls.webp",
+      "source": "https://github.com/GreasyCratez/Doppelz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Doppelz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Shift controls for Doppelz by GreasyCratez."
+    }
   ]
 }
