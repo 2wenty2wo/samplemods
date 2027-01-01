@@ -1,0 +1,18 @@
+name: Grainz
+description: >-
+  Chorus, flanger, tremolo and five more effects, all made of grains. Runs as a Knob FX on the MPC Sample, with Kind A, Depth and Mix on the knobs and Size, Morph and Rate on Shift.
+repo: GreasyCratez/Grainz
+author: GreasyCratez
+status: experimental # No MPC Sample hardware test recorded yet.
+tags:
+  - vst
+  - effect
+  - granular
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
