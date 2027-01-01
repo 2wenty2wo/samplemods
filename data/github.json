@@ -11434,6 +11434,62 @@
     ],
     "archived": false
   },
+  "GreasyCratez/Saucerz": {
+    "full_name": "GreasyCratez/Saucerz",
+    "database_id": 1520975580,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-01T20:39:40Z",
+    "last_commit_at": "2027-01-01T20:27:07Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A space-age effects console: fuzz, sub octave, ring modulation and a six-way phase filter on two foot pedals.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-01T20:39:42Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Saucerz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-01T20:39:42Z",
+        "html_url": "https://github.com/GreasyCratez/Saucerz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Saucerz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nSaucerz 0.1.0: first public release. Top boost, sub octave, ring modulation and fuzz into a six-way phase filter, two foot pedals that move any of eight sliders at once, a BENT page and 38 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Saucerz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "saucerz": {
+        "latest": {
+          "fingerprint": "sha256:1a3055129108d79bf8acc3cc3c311ea50c2eb539dbc1f056d5185dc0d2bc3ae2",
+          "controls": {
+            "name": "Saucerz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "L Pedl",
+              "R Pedl",
+              "BypMix"
+            ],
+            "shiftKnobs": [
+              "Treat",
+              "Depth",
+              "Fuzz"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Sawz": {
     "full_name": "GreasyCratez/Sawz",
     "database_id": 1519966451,
@@ -24226,8 +24282,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2027-01-01T21:48:42Z",
-    "last_commit_at": "2027-01-01T21:48:41Z",
+    "pushed_at": "2027-01-01T23:04:24Z",
+    "last_commit_at": "2027-01-01T23:04:22Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -24341,7 +24397,7 @@
     "pushed_at": "2026-12-28T20:46:16Z",
     "last_commit_at": "2026-12-28T20:45:08Z",
     "contributors": 1,
-    "open_issues": 47,
+    "open_issues": 48,
     "license": null,
     "description": "SampQOL: a free SD-card mod for the Akai MPC Sample (firmware 1.3 and 1.4)",
     "default_branch": "main",
