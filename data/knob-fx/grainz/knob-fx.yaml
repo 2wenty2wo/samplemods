@@ -1,0 +1,18 @@
+name: Grainz
+description: >-
+  Shape sound with granular chorus, flanging, tremolo and other effects. Use Kind A, Depth and Mix on the knobs and hold Shift for Size, Morph and Rate.
+repo: GreasyCratez/Grainz
+author: GreasyCratez
+status: experimental # The maker reports MPC Key 61 testing only (tested.json); the README says “Not tried on an MPC Sample.”
+tags:
+  - vst
+  - effect
+  - granular
+  - modulation
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
