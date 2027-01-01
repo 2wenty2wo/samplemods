@@ -3,7 +3,8 @@
 **MPC 0.8.1** lets you preview a WAV before assigning it to a drum. Select the drum on PANEL, press **Minus** once from the first bank and push the wheel. Press **Plus** on a file to preview it, then **push** to load. The [MPC guide](docs/control-guides/mpc/README.md#layer-a-wav-on-a-drum) covers blending, replacing and clearing files. The kit-wide Overlap switch and original control order from 0.8.0 are unchanged. Hardware testing is pending.
 
 **SP-16 0.8.0-sp16.5** lets the step lights follow the drum you select on Foundry’s page in hosts with step focus.
-Each drum has its own colour. Close the page to see the whole kit again.
+[Tap a step key](docs/control-guides/sp16/README.md#follow-one-drum-on-the-step-keys) to add or remove that drum.
+Close the page to see the whole kit again. DriftOS 0.0.8 and DriftMix 0.1.1 retain the whole-track view.
 
 > **Work in progress.**
 
@@ -35,7 +36,7 @@ The SP-16 build shares the voice engine, twelve kits, 709 parameter IDs and stat
 
 [Install, pad mapping and controls](docs/control-guides/sp16/README.md) · [Build and verify the SP-16 ZIP](#build-for-sp-16)
 
-**Downloads** · [MPC Sample 0.8.1](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/v0.8.1/hdslave-Foundry-MPC-Sample-v0.8.1.zip) · [SP-16 0.8.0-sp16.4](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/sp16-v0.8.0-sp16.4/Foundry-0.8.0-sp16.4-SP-16.zip)
+**Downloads** · [MPC Sample 0.8.1](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/v0.8.1/hdslave-Foundry-MPC-Sample-v0.8.1.zip) · [SP-16 0.8.0-sp16.5](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/sp16-v0.8.0-sp16.5/Foundry-0.8.0-sp16.5-SP-16.zip)
 
 **Desktop 0.7.3** · Mac [CLAP](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/desktop-v0.7.3/Foundry-0.7.3-macOS-universal-CLAP.zip) · Windows [CLAP](https://github.com/hdslave/hdslave-Foundry-Drum-Machine/releases/download/desktop-v0.7.3/Foundry-0.7.3-Windows-x64-CLAP.zip)
 
@@ -754,6 +755,7 @@ The ARMv7 binaries used for the comparisons have these SHA-256 digests.
 | `0.8.0-sp16.2` | `a5698abdeaca54fc989423a248a599f93fa8df57dd1aae6b40dea2ac66bb84e9` |
 | `0.8.0-sp16.3` | `744d35846252c7ae07bb14f0e888ff0568a7b716d2597bdc920defed14566f6c` |
 | `0.8.0-sp16.4` | `e7f52adf4186a4bc91000561d229812459437d3a13829db26a05035de326f5ca` |
+| `0.8.0-sp16.5` | `d411e0ee223ad7c11325577a1359d7dd5faae48b6f3fc2b5076eb0e21085c89d` |
 
 #### Independent drum tails in 0.7.2-sp16.4
 
@@ -876,6 +878,19 @@ The filtered 909 test sets **Flt Type** to **LP**, Drive to 60% and the LFO to T
 
 The stereo and side-chain hashes matched in all 151 comparisons. The cache model counted more misses with both effects
 returns moving. Physical SP-16 timing and listening remain pending.
+
+#### Drum selection in 0.8.0-sp16.5
+
+Foundry now builds the key sets at compile time. The ARM host test compares them with the engine across
+all 16 drums, both key maps, 17 Keys Voice settings and 128 notes. It also checks that changing drums
+during playback leaves the sounding kit alone.
+
+On Cortex-A9 QEMU, reading the selected drum after a pad change averaged 80 guest instructions, down
+from 1,598.5 in the first step-focus build (`e099716`). Repeated reads averaged 80, down from 87.
+The comparison selected each pad in both maps with Keys Voice off and queried it eight times.
+All 256 results matched. These counts cover only the host's query. Physical response time is unmeasured.
+
+#### SP-16 regression tests
 
 `make sp16-test` checks all 97 normal ARM renders and runs seven targeted checks with
 DriftOS's rounding and flush settings.

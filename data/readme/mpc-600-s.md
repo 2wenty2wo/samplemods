@@ -14,16 +14,16 @@ The full video manual on YouTube (53 min, in chapters): installation, sequencing
 
 | | |
 |---|---|
-| **[⬇ OS v2.3G (MPC-600-S-OS-v2.3G.zip)](../../releases/latest/download/MPC-600-S-OS-v2.3G.zip)** | SD-card package |
+| **[⬇ OS v2.3H (MPC-600-S-OS-v2.3H.zip)](../../releases/latest/download/MPC-600-S-OS-v2.3H.zip)** | SD-card package |
 | **[⬇ Quick Start (PDF)](../../releases/latest/download/MPC-600-S-Quick-Start.pdf)** | Installation, 3 pages |
-| **[⬇ Operator's Manual v2.3G (PDF)](../../releases/latest/download/MPC-600-S-Manual-v2.3G.pdf)** | Full reference |
+| **[⬇ Operator's Manual v2.3H (PDF)](../../releases/latest/download/MPC-600-S-Manual-v2.3H.pdf)** | Full reference |
 | [⬇ Stems models (107 MB, optional)](../../releases/latest/download/MPC600S-stems.zip) | Required only by the Stems page |
 
 Links resolve to the latest release. Earlier versions: [Releases](../../releases).
 
 ## Install
 
-1. Extract **MPC-600-S-OS-v2.3G.zip**. Copy both the `autorun` folder and the file `autorun.sh` to the SD card root (FAT32 or exFAT). Do not rename or edit them: firmware 1.3 verifies `autorun.check` (SHA-256) before execution.
+1. Extract **MPC-600-S-OS-v2.3H.zip**. Copy both the `autorun` folder and the file `autorun.sh` to the SD card root (FAT32 or exFAT). Do not rename or edit them: firmware 1.3 verifies `autorun.check` (SHA-256) before execution.
 2. Akai firmware 1.4: turn Developer Mode on once (SHIFT + Pad 8, MIDI Config, Dev Enhancements). Firmware 1.3 needs nothing.
 3. Power on with the card inserted. The stock OS boots (1.4 asks whether to run `autorun.sh`: answer Yes, each time); the MPC 600 S stops it and takes over the display and panel.
 4. Stock OS: power off, remove the card. Update: replace `autorun` and `autorun.sh`. User data in `MPC600S/` is not touched.
@@ -46,7 +46,7 @@ Help for the current page: **SHIFT + SAMPLE REC**. Procedure and troubleshooting
 | Editing | Trim, loop, zones (pad marks, equal regions, or TRANSIENT: a zone at every drum hit; the pads play the zones before they are assigned, each start and end set with K1 and K2, zones inserted or deleted, zoomed), warp, S-series timestretch, print effects; audio tracks; resampling |
 | Stem separation | Open-Unmix UMX-HQ on device: drums, bass, vocals, music; up to 20 s per sound |
 | Effects | V2.2 Effects page: three send effects (A, B, C on the mixer's K1–K3), 8 inserts on any track or pad, an input chain; all 50 effects of the Ensoniq ASR-10 (also on the CLASSIC pages; ES5510 programs converted to C, bit-exact with the chip, 196 factory variations) plus our own reverbs, delays, modulation, drives, amps, cabinets and EQs; no fixed effect limit, a CPU meter that warns at 75%; track mixer with EQ; master EQ and compression |
-| Storage | Save/Load to any folder on the card; one sequence on its own; WAV export of tracks, mixes and mixdowns |
+| Storage | Save/Load to any folder on the card; one sequence on its own; WAV export of tracks, single pads, mixes and mixdowns |
 | Modern MPC kits | Drum programs (.xpm) of MPC Software 2/3, MPC Beats, MPC One / Live / X / Key, Force and their expansions: hear a kit on the pads before loading it; load, with chain WAVs cut into their hits and each pad's layer chosen (loudest, by number, or all mixed at their tuning, level and pan); save, as .xpm with 24-bit WAVs |
 | Other machines | MIDI files (tracks chosen, onto empty tracks); MPC 1000 / 2500 / 500 sequences (.ALL, .SEQ), programs (.PGM with WAVs, start and end points) and projects (.PRJ); saving as an MPC 2500 project (.PRJ, .ALL, .PGM, WAVs) |
 | Controls | Knob Mode: CATCH, JUMP or SCALE for K1–K3 and the slider |
