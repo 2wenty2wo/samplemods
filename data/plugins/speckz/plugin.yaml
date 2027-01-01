@@ -1,0 +1,16 @@
+name: Speckz
+description: >-
+  Sequence tiny sounds into beats and use MIDI notes to freeze, stutter or reverse grains. To browse your WAVs with the file knob, put copies in the plugin’s Content/Banks folder.
+  On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Speckz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Speckz on a Plugin track.
+repo: GreasyCratez/Speckz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, drums, sequencer]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # README: “Tested on the MPC Key 61”
+hosts: [melodee-sample]
+# v0.2.1 release directs MPC Sample users to Melodee. Portable ARM64 VST2 instrument, not for stock Sample.

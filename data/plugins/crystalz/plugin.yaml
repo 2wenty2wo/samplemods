@@ -1,0 +1,16 @@
+name: Crystalz
+description: >-
+  Sequence a melody and shape its tone with digital oscillators and a low-pass filter.
+  On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Crystalz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Crystalz on a Plugin track.
+repo: GreasyCratez/Crystalz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth, sequencer]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # README: “Tested on the MPC Key 61”
+hosts: [melodee-sample]
+# v0.1.1 release directs MPC Sample users to Melodee. Portable ARM64 VST2 instrument, not for stock Sample.

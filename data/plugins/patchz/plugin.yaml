@@ -1,0 +1,16 @@
+name: Patchz
+description: >-
+  Connect oscillators to a filter bank and adjust the strength of each connection in the patch bay.
+  On the Sample, use Melodee rather than the stock firmware. Copy the GreasyCratez - VST - Patchz folder from the aarch64 package’s portable folder into Melodee/Plugins and choose Patchz on a Plugin track.
+repo: GreasyCratez/Patchz
+author: GreasyCratez
+readme_link_only: true
+tags: [vst, instrument, synth, sequencer]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # README: “Tested on the MPC Key 61”
+hosts: [melodee-sample]
+# v0.1.0 release directs MPC Sample users to Melodee. Portable ARM64 VST2 instrument, not for stock Sample.
