@@ -1,0 +1,14 @@
+name: Akai MPC Sample Studio
+description: >-
+  Practise boom bap rhythms on virtual pads, check your timing against a swing pattern
+  and explore MPC Sample factory kits. Run the trainer in a browser using the included
+  Python server. For use on one computer, set the server host to 127.0.0.1 instead of
+  sharing the project folder over the local network.
+repo: marcdoes/mpc-sample-trainer
+author: marcdoes
+# Public source at af575bda; no reuse licence stated. Link to the maker's setup instructions.
+source: available
+readme_link_only: true
+tags: [drums, training, rhythm, midi]
+runs_on: [browser]
+audience: [musician]
