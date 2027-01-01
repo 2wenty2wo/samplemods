@@ -1,0 +1,14 @@
+name: Thingz
+description: >-
+  Tune square waves against each other, starve their shared power supply for a rougher sound and shape the result with a low-pass filter. On the Sample, copy GreasyCratez - VST - Thingz from the aarch64 package’s portable folder into Melodee/Plugins and select it on a Plugin track.
+repo: GreasyCratez/Thingz
+author: GreasyCratez
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+# https://github.com/GreasyCratez/Thingz/releases/tag/v0.1.1
+hosts: [melodee-sample] # Release directs Sample users to Melodee. Portable ARM64 VST2, not stock.
+tags: [vst, instrument, synth]
+source: open # MIT in tagged LICENSE.
+status: experimental # README: “Tested on the MPC Key 61”; no Sample test claimed.
