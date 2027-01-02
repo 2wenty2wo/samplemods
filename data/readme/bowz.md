@@ -1,4 +1,4 @@
-# GreasyCratez Bowz 0.5.0
+# GreasyCratez Bowz 0.6.0
 
 ![Bowz](docs/screenshots/bowz.png)
 
@@ -35,6 +35,18 @@ Bow View also changes the PLAY page. It is a setting of the player: programs do 
 
 **Angle** adds scratch and edge and takes away some of the fundamental. 0 % is the sound of 0.4.2. It is on the FULL page and its first Q-Link.
 
+## BOWING: Bow Loop, Bridge Tone and Mod Wheel
+
+**Bow Loop** records the strokes of your finger with the song. The MPC records the notes, Bowz records the bow, so a bow pattern can run under notes that change.
+
+1. Press the record key on FULL (or turn Bow Loop to Record on BOWING). Loop Length is 1, 2, 4 or 8 bars.
+2. Start the MPC and draw the bow. The take begins with the first touch and replaces the old one. In later rounds a finger writes over what is there.
+3. Stop the MPC. Bow Loop goes to Play, and the bow moves by itself when the song plays.
+
+The take is saved with the project. A finger on the bow always wins. Notes come from keys, pads or the sequence: fingers on the drawn fingerboard are not recorded. Bow Loop is no automation target. It is silent while the MPC is stopped.
+
+**Bridge Tone** sets how much Position changes the sound: glassy, gritty and thin close to the bridge, soft and dark over the fingerboard. 0 % is the sound of 0.5.0. **Mod Wheel** to Position lets the wheel take the bow from where the Position knob stands to the bridge, in place of vibrato.
+
 ## PLAYING
 
 - **Short Bows.** Staccato stops the bow on the string. Spiccato throws it at the string, which rings on a little. Length sets how long (Spiccato takes 60% of it), Bite how hard it starts. They work with Arco and Legato, and one tap of a key gives the whole stroke.
@@ -62,7 +74,7 @@ Bass uses sounding pitches.
 
 **The body** (`src/bow_body.h`) has eighty resonances and a direct path for the air above them. How strong it is from low to high (`src/bow_voicing.h`) was fitted by `tools/fit_wood.py` to recordings of violin, viola and cello sections (Versilian Studios VSCO 2 CE, CC0). No recording is in the plugin. There was no double bass to fit to: it is the cello, lower. The single resonances are design choices. A faster, heavier bow is brighter.
 
-`tests/regime.cpp` counts slips per cycle over the whole range, `tests/onset.cpp` measures how soon a note speaks, `tests/play.cpp` slurs, dynamics and controllers, `tests/touch.cpp` the two touch halves, `tests/hands.cpp` everything on PLAYING, `tests/limits.cpp` the extremes.
+`tests/regime.cpp` counts slips per cycle over the whole range, `tests/onset.cpp` measures how soon a note speaks, `tests/play.cpp` slurs, dynamics and controllers, `tests/touch.cpp` the two touch halves, `tests/hands.cpp` everything on PLAYING, `tests/loop.cpp` Bow Loop, Bridge Tone and Mod Wheel, `tests/limits.cpp` the extremes.
 
 Two parts of PLAYING are simpler than the real thing. A harmonic is a string of the sounding length with fewer overtones and more hair noise, not a long string touched at a node. The mute is a filter between string and wood, with estimated values, not fitted to recordings.
 
@@ -74,12 +86,13 @@ Copy the whole GreasyCratez - VST - Bowz folder into VST2 Plugins on the drive. 
 
 ## Status
 
-0.5.0. Tested on the MPC Key 61 (MPC OS 3.11.0.12). Its pictures take 92 MB in memory (43 MB in 0.4.2). CPU on the MPC is not measured; eight held Trio notes are the heaviest case. A harmonic and the mute are simplified, as described above. There is no separate left-handed drawing.
+0.6.0. Tested on the MPC Key 61 (MPC OS 3.11.0.12). Its pictures take 92 MB in memory (43 MB in 0.4.2). CPU on the MPC is not measured; eight held Trio notes are the heaviest case. A harmonic and the mute are simplified, as described above. There is no separate left-handed drawing.
 
 Build with `python tools/build_all.py` from a checkout inside the MPC Plugin SDK.
 
 ## Changes
 
+- **0.6.0**: Bow Loop, Bridge Tone, Mod Wheel to Position, and the BOWING page. Saved projects sound as before.
 - **0.5.0**: Bow View (Upright, Across, Tilted), the full-screen FULL tab, and Angle. Saved projects sound and look as before. Tested on the MPC Key 61 (MPC OS 3.11.0.12).
 - **0.4.2**: factory preset volumes evened out, so this plugin matches the other GreasyCratez instruments. Saved projects keep their volume. Tested on the MPC Key 61 (MPC OS 3.11.0.12).
 - **0.4.1**: 30 programs (18 new).

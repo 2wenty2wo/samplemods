@@ -232,7 +232,7 @@
   "AlekseyMalykh/AM-Grain": {
     "full_name": "AlekseyMalykh/AM-Grain",
     "database_id": 1519761636,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2026-12-31T17:35:53Z",
     "last_commit_at": "2026-12-31T17:35:40Z",
@@ -1977,8 +1977,8 @@
     "database_id": 1515683088,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2027-01-01T20:31:38Z",
-    "last_commit_at": "2027-01-01T20:27:10Z",
+    "pushed_at": "2027-01-02T17:51:12Z",
+    "last_commit_at": "2027-01-02T17:36:44Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "MIT",
@@ -1986,10 +1986,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.5.0",
-      "published_at": "2027-01-01T20:31:42Z"
+      "tag": "v0.6.0",
+      "published_at": "2027-01-02T17:51:16Z"
     },
     "releases": [
+      {
+        "tag": "v0.6.0",
+        "name": "Bowz 0.6.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T17:51:16Z",
+        "html_url": "https://github.com/GreasyCratez/Bowz/releases/tag/v0.6.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bowz-0.6.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nBowz 0.6.0: Bow Loop records your bow strokes in time with the song and plays them back. Bridge Tone makes Position do more, and the mod wheel can move the bow. Saved projects sound as before.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bowz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      },
       {
         "tag": "v0.5.0",
         "name": "Bowz 0.5.0",
@@ -2006,15 +2015,6 @@
         "published_at": "2026-12-31T21:22:50Z",
         "html_url": "https://github.com/GreasyCratez/Bowz/releases/tag/v0.4.2",
         "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bowz-0.4.2-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Bowz-0.4.2-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nBowz 0.4.2: Factory preset volumes are evened out, so it matches the other GreasyCratez instruments. Saved projects keep their volume.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bowz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
-        "truncated": false
-      },
-      {
-        "tag": "v0.4.1",
-        "name": "Bowz 0.4.1",
-        "prerelease": false,
-        "published_at": "2026-12-31T02:30:56Z",
-        "html_url": "https://github.com/GreasyCratez/Bowz/releases/tag/v0.4.1",
-        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bowz-0.4.1-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\n**On a Mac?** For Logic Pro, GarageBand or another Audio Unit host (macOS 11 or later, Apple silicon and Intel), use `Bowz-0.4.1-macOS.zip`. The Mac version is new and not notarized by Apple (the steps are in its INSTALL-macOS.txt). It passes Apple's auval check, but has not been tried in Logic or GarageBand yet.\n\nBowz 0.4.1: 18 more programs, 30 in all.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bowz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
         "truncated": false
       }
     ],
@@ -17447,8 +17447,8 @@
     "database_id": 1507859135,
     "stars": 3,
     "forks": 0,
-    "pushed_at": "2026-12-30T16:17:26Z",
-    "last_commit_at": "2026-12-30T16:17:25Z",
+    "pushed_at": "2027-01-02T17:25:14Z",
+    "last_commit_at": "2027-01-02T17:25:13Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -17456,17 +17456,26 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.2.0",
-      "published_at": "2026-12-23T15:44:51Z"
+      "tag": "v0.2.1",
+      "published_at": "2027-01-02T17:17:50Z"
     },
     "releases": [
+      {
+        "tag": "v0.2.1",
+        "name": "EMUPLER 0.2.1",
+        "prerelease": false,
+        "published_at": "2027-01-02T17:17:50Z",
+        "html_url": "https://github.com/OSCILLUNE/emupler/releases/tag/v0.2.1",
+        "body": "# EMUPLER 0.2.1\n\nInternal build 0.2.1.6 · AKAI MPC Sample, stock firmware 1.4.0.8.\n\n## New in this version\n\n- **Experimental PSP** via Home → B1 SHOW LAB. Reintroduced PPSSPP 2.0.1, with NORMAL/FAST, Frame Skip OFF/1/2/3 and audio-buffer options. Factory defaults FAST + FS2 + NORMAL. The new independently generated EMU Dialog 24 OFL dialog atlas retains the engine filenames but does not contain the historical texture.\n- **Startup and settings:** smoother boot progress, consistent page-control footers, BIOS layout overhaul, C64 optional authorized user system ROMs with per-component MEGA65 Open ROMs fallback. Better preservation of small C64 and PSP glyphs when scaling.\n- **Game controls and states:** PSX pressure-sensitive right analog on pads 16 up, 13 left, 12 down, 15 right; vertical cyan, horizontal violet. EMUPLER B1 save-state overlay visibly reports SAVING / PLEASE WAIT. PSP native save/profile screens are separate. First PSX state list scan may take a few seconds; subsequent scans in a session are quicker.\n- **Existing cores:** Royaltea NES palette automatically; exactly six scoped Mega Drive mapping entries and Gearsystem's 348 active entries restored. Atari800 uses the narrow merged upstream PR170 correction. Old XL/XE states remain in the previous core-identity namespace; do not overwrite newly generated states with old images.\n- **Player and Studio:** Player recognizes subfolders and same-name SRT sidecars, improves audio buffering while retaining visualizer animation quality; Studio WAV playback and record/trim remain available on supported routes.\n- **Source and licensing:** the six explicitly routed legacy profiles (Atari XL/XE, 5200, 7800, PC Engine HuCard/CD and SupaFaust SNES) use the separate GPL2+ runner with the GPLv2 option. The ordinary GPL3+ runner rejects the five legacy core pins and has no fallback. Individual core, library, font and game-image terms remain distinct; see LICENSES.md. Matching source and recipient modification/relink recipes are supplied separately from the SD installer.\n\n## Verification and limitations\n\n- Actual ARM64 VM on stock 1.4.0.8: positive legacy XL/XE, 5200, 7800, PCE HuCard and SNES route tests; old states preserved, load/save and return to stock passed. Negative cases for missing/undersized PCE CD System Card ROM and invalid CUE passed. Positive PCE CD playback on this runner is **not verified** because an authorized matching ROM was unavailable.\n- An earlier 0.2.1 installer with the identical runtime was extracted, copied and verified on a clean virtual exFAT SD, with unchanged supplied autorun wrapper manually invoked because the VM did not display the stock autorun prompt. Home, About, bundled SNES/NES actual gameplay, B3 exits and return to stock passed. A short physical MPC test passed on 2 January 2027 on the preceding clean-installed archive using the identical runtime. The documentation-only successor passed clean host extraction, copy and checksum verification; its exact archive was not separately boot-tested.\n- **PSP is experimental.** Variability, audio interruption, flashing, freezes and poor performance are possible. Earlier physical tests with a prior atlas included a temporary Death Jr. stall (recovered without restart), Burnout/Naruto flicker and severe Burnout FS3 artifacts; they are not guaranteed fixed. Separate VM tests of the replacement atlas passed tested localized glyphs and native Crush/TRON save/load; TRON black profile selection/edit screens remain unresolved. The replacement atlas has no physical display/flicker or audio quality verification. If bright flashes are uncomfortable, stop using that game.\n- Earlier physical tests confirmed C64/BIOS settings, the PSX analog pressure/colors, Player pause/seek, Polish subtitles and Studio WAV. These are bounded observations, not all-format or per-title guarantees. See [PSP hardware observations (XLSX)](https://github.com/OSCILLUNE/emupler/blob/main/docs/compatibility/psp-hardware.xlsx) and the [manual](https://github.com/OSCILLUNE/emupler/blob/main/MANUAL.md). No compatibility claim for other MPC models or firmware.\n- No commercial ROMs, original console firmware or proprietary dialog fonts are included. Five original games in six exact image files (one CUE/BIN pair) are supplied under their separate [game-image terms](https://github.com/OSCILLUNE/emupler/blob/main/GAMES-LICENSE.txt).\n\n## Installation and source\n\nSee [standalone or Antonio installation](https://github.com/OSCILLUNE/emupler/blob/main/MANUAL.md), [download verification](https://github.com/OSCILLUNE/emupler/blob/main/DOWNLOADS.md#verify-the-download-before-installing) and [licenses and notices](https://github.com/OSCILLUNE/emupler/blob/main/LICENSES.md). Back up your full SD card and preserve all new or changed files before restoring a backup. This is unofficial beta software; use it at your own risk.\n\n### Release assets\n\n- `emupler-0.2.1.zip` — standalone SD installer, including five original games.\n- `emupler-0.2.1-corresponding-source.zip` — matching source, notices and recipient rebuild/relink instructions (do not copy it to your SD card).\n- `SHA256SUMS.txt` — verify both exact archives before using them.\n\nInstaller SHA-256: `4fc95510f88f14c98e0142d0344fa965337aa976060ca762436f6aa6ac2f195e`\n\nCorresponding-source SHA-256: `c6f02a6f212fe9663a09bc0f6a6ce7c20b4b185665c143f2662e66c255bf9c2b`\n\n[README](https://github.com/OSCILLUNE/emupler#readme) · [Manual](https://github.com/OSCILLUNE/emupler/blob/main/MANUAL.md) · [EMUPLER website](https://oscillune.github.io/emupler/)\n",
+        "truncated": false
+      },
       {
         "tag": "v0.2.0",
         "name": "EMUPLER 0.2.0",
         "prerelease": false,
         "published_at": "2026-12-23T15:44:51Z",
         "html_url": "https://github.com/OSCILLUNE/emupler/releases/tag/v0.2.0",
-        "body": "EMUPLER 0.2.0 is a retro game launcher and media toolkit for AKAI MPC Sample, tested on firmware 1.4.0.8. The installation includes five original playable games and an updated launcher that distinguishes normal return from unexpected game exit. About shows 0.2.0.69. On a physical MPC Sample running stock firmware 1.4.0.8, the owner confirmed About, two-press B3 exit from SNES and Game Boy, HIT SPEED CHD save, reopen and load, and Shift+B3 return to stock. These focused checks do not certify every core, game or firmware version.\n\n- `emupler-0.2.0.zip` — SD card installation (104.1 MB; about 208 MB extracted; allow about 214 MB of free space for filesystem allocation).\n- `emupler-0.2.0-corresponding-source.zip` — matching runtime source, notices and rebuild/relink instructions (75.3 MB).\n- `emupler-0.2.0-game-notices.zip` — license and notices for the exact game images (7.7 KB); private original game sources and separate assets are not included.\n- `SHA256SUMS.txt` — SHA-256 for all three ZIPs.\n\n[Installation manual](https://github.com/OSCILLUNE/emupler/blob/main/MANUAL.md) · [Release notes](https://github.com/OSCILLUNE/emupler/blob/main/RELEASE-NOTES-0.2.0.md) · [Licenses and notices](https://github.com/OSCILLUNE/emupler/blob/main/LICENSES.md)\n",
+        "body": "**Historical release — installer withdrawn.** For a new installation, use [EMUPLER 0.2.1](https://github.com/OSCILLUNE/emupler/releases/tag/v0.2.1). The matching 0.2.0 corresponding-source archive, game notices and original checksums remain available for recipients of this historical release. The description below records the original 0.2.0 release.\n\nEMUPLER 0.2.0 is a retro game launcher and media toolkit for AKAI MPC Sample, tested on firmware 1.4.0.8. The installation includes five original playable games and an updated launcher that distinguishes normal return from unexpected game exit. About shows 0.2.0.69. On a physical MPC Sample running stock firmware 1.4.0.8, the owner confirmed About, two-press B3 exit from SNES and Game Boy, HIT SPEED CHD save, reopen and load, and Shift+B3 return to stock. These focused checks do not certify every core, game or firmware version.\n\n- `emupler-0.2.0.zip` — SD card installation (104.1 MB; about 208 MB extracted; allow about 214 MB of free space for filesystem allocation).\n- `emupler-0.2.0-corresponding-source.zip` — matching runtime source, notices and rebuild/relink instructions (75.3 MB).\n- `emupler-0.2.0-game-notices.zip` — license and notices for the exact game images (7.7 KB); private original game sources and separate assets are not included.\n- `SHA256SUMS.txt` — SHA-256 for all three ZIPs.\n\n[Installation manual](https://github.com/OSCILLUNE/emupler/blob/main/MANUAL.md) · [Release notes](https://github.com/OSCILLUNE/emupler/blob/main/RELEASE-NOTES-0.2.0.md) · [Licenses and notices](https://github.com/OSCILLUNE/emupler/blob/main/LICENSES.md)\n",
         "truncated": false
       }
     ],
@@ -22207,10 +22216,10 @@
     "database_id": 1466411311,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2027-01-01T19:12:35Z",
+    "pushed_at": "2027-01-02T18:14:58Z",
     "last_commit_at": "2027-01-01T19:12:15Z",
     "contributors": 1,
-    "open_issues": 0,
+    "open_issues": 1,
     "license": null,
     "description": "Ten instruments and one stereo effect for MPC Sample, macOS and Windows, with SP-16 editions of Slink, Reverie, Anvil and Cortex Filter. Interface galleries, downloads and source. | hdslave Discord (MPC Sample, SP-16 & plugins): https://discord.gg/vUWnj4nGCv",
     "default_branch": "main",
@@ -24580,10 +24589,10 @@
     "database_id": 1383422545,
     "stars": 251,
     "forks": 189,
-    "pushed_at": "2027-01-01T14:24:27Z",
-    "last_commit_at": "2027-01-01T14:24:26Z",
-    "contributors": 167,
-    "open_issues": 172,
+    "pushed_at": "2027-01-02T17:52:56Z",
+    "last_commit_at": "2027-01-02T17:52:55Z",
+    "contributors": 168,
+    "open_issues": 153,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -24628,8 +24637,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 4,
-    "pushed_at": "2027-01-02T10:58:35Z",
-    "last_commit_at": "2027-01-02T10:58:31Z",
+    "pushed_at": "2027-01-02T18:31:57Z",
+    "last_commit_at": "2027-01-02T18:31:54Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -24978,10 +24987,10 @@
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2027-01-02T15:08:06Z",
+    "pushed_at": "2027-01-02T16:44:19Z",
     "last_commit_at": "2027-01-02T14:55:45Z",
     "contributors": 4,
-    "open_issues": 1,
+    "open_issues": 2,
     "license": "AGPL-3.0",
     "description": "A sixteen-track system for the MPC Sample, run from the microSD card. Started from Melodee by Kerem Kiliç (Ellic Studio).",
     "default_branch": "main",
