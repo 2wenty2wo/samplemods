@@ -7239,5 +7239,61 @@
       "repo": "GreasyCratez/Shroomz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Shroomz by GreasyCratez."
     }
+  ],
+  "beaconz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Beaconz/releases/tag/v0.1.2",
+      "repo": "GreasyCratez/Beaconz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Instrument editor for Beaconz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-presets.webp",
+      "source": "https://github.com/GreasyCratez/Beaconz/releases/tag/v0.1.2",
+      "repo": "GreasyCratez/Beaconz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Beaconz by GreasyCratez."
+    }
+  ],
+  "duskz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Duskz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Duskz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Instrument editor for Duskz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-presets.webp",
+      "source": "https://github.com/GreasyCratez/Duskz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Duskz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Duskz by GreasyCratez."
+    }
+  ],
+  "groanz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Groanz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Groanz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Instrument editor for Groanz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-presets.webp",
+      "source": "https://github.com/GreasyCratez/Groanz/releases/tag/v0.1.1",
+      "repo": "GreasyCratez/Groanz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Groanz by GreasyCratez."
+    }
+  ],
+  "spurz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Spurz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Spurz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Instrument editor for Spurz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-presets.webp",
+      "source": "https://github.com/GreasyCratez/Spurz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Spurz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Spurz by GreasyCratez."
+    }
   ]
 }
