@@ -675,6 +675,36 @@
     "releases": [],
     "archived": false
   },
+  "Echoscape/Echoscape-MPC-plugin-manager": {
+    "full_name": "Echoscape/Echoscape-MPC-plugin-manager",
+    "database_id": 1499249314,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T03:03:45Z",
+    "last_commit_at": "2027-01-02T02:59:38Z",
+    "contributors": 3,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Echoscape MPC plugin manager",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "EchoscapeRecords",
+      "published_at": "2026-12-21T13:12:55Z"
+    },
+    "releases": [
+      {
+        "tag": "EchoscapeRecords",
+        "name": "Echoscape MPC plugin Manager",
+        "prerelease": false,
+        "published_at": "2026-12-21T13:12:55Z",
+        "html_url": "https://github.com/Echoscape/Echoscape-MPC-plugin-manager/releases/tag/EchoscapeRecords",
+        "body": "## Plugin Store 1.1.1 for MPC\r\n\r\nEvery preset pack now shows a thumbnail in the **PRESETS** view on the MPC.\r\n\r\n- **One thumbnail per instrument:** a preset pack uses the same picture as that instrument's skin (Jura Banks shows the Jura skin's thumbnail, and so on for Hype, Iona, Odyssey, Sub Factory and the six Vintage synths).\r\n- **Sprite and Flavor Pro**, which have no skin, get thumbnails of their own.\r\n- 13 ECHOSCAPE preset packs (930 presets in 74 banks) are listed in the store: Hype, Sprite, Jura, Iona, Flavor Pro, Odyssey, Sub Factory, and Vintage Andromeda, CS, Jup, Matrix, Memorymoog and Pro.\r\n\r\n### Install\r\n\r\n1. Download **plugin-store-1.1.1-mpc.zip** below.\r\n2. Copy its `ECHOSCAPE - VST - Plugin Store` folder into `VST2 Plugins` on your MPC drive, replacing the old one.\r\n3. Restart the MPC and load **Plugin Store** as an insert effect on any track.\r\n\r\nAlready on 1.1.0? The store shows this version under **UPDATES**.\r\n\r\nNeeds MPC OS 3.10.1 or later, with **Preferences → Enhancements (Beta) → Enable Enhancements** and **External Plugin Support** turned on. Runs on MPC Live, Live II, Live 3, One, X, Key and Force (32- and 64-bit).\r\n\r\n### Notes\r\n\r\nTested with a desktop test host (all store tests pass), not yet on MPC hardware. Please report anything odd from the store's **CONTACT** page or the 🐞 Feedback button on the website.\r\n\r\n**Feedback:** ThumperMusic86@gmail.com · [Ko-fi](https://ko-fi.com/jamiestarrmusic) · [thumpermusic.us](https://www.thumpermusic.us/)",
+        "truncated": false
+      }
+    ],
+    "archived": false
+  },
   "Echoscape/PIXEL-POP-MPC-VST": {
     "full_name": "Echoscape/PIXEL-POP-MPC-VST",
     "database_id": 1488178842,
@@ -22941,6 +22971,23 @@
     "open_issues": 0,
     "license": "MIT",
     "description": "Supa Strip is a free channel strip insert for Akai MPC standalone, built by Supa Clean Audio. Add weight, bring out the attack or soften an edge on any track, without chaining five plugins.  Tested on Akai MPC X SE and MPC Key 37 G2.  Watch the demo  See the overview on YouTube:  https://youtu.be/cADZSrBrcKc",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": null,
+    "releases": [],
+    "archived": false
+  },
+  "jcsproductionz-jpg/supaTube": {
+    "full_name": "jcsproductionz-jpg/supaTube",
+    "database_id": 1481594693,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-12-19T20:27:32Z",
+    "last_commit_at": "2026-12-19T20:27:32Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Supa Tube brings tube saturation and harmonic warmth to your Akai MPC, right inside standalone mode.  Tested on Akai MPC X SE and MPC Key 37 G2.  Watch the demo  https://youtu.be/v5Hraa9Ok7I",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": null,
