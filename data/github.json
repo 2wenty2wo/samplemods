@@ -264,8 +264,8 @@
     "database_id": 1440989235,
     "stars": 27,
     "forks": 2,
-    "pushed_at": "2026-12-31T17:37:19Z",
-    "last_commit_at": "2026-12-31T17:37:17Z",
+    "pushed_at": "2027-01-02T12:47:06Z",
+    "last_commit_at": "2027-01-02T12:47:02Z",
     "contributors": 5,
     "open_issues": 3,
     "license": "MIT",
@@ -273,10 +273,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "r35c-fix3",
-      "published_at": "2026-12-31T17:37:40Z"
+      "tag": "r35d",
+      "published_at": "2027-01-02T12:48:04Z"
     },
     "releases": [
+      {
+        "tag": "r35d",
+        "name": "Am MOD r35d · Live Swing, Time Correct, Synths and FX",
+        "prerelease": false,
+        "published_at": "2027-01-02T12:48:04Z",
+        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r35d",
+        "body": "[Universal ZIP](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/am-mod-r35d_1.4.zip) · [SampleBoot ZIP](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/sampleboot-r35d_1.4.zip) · [Windows installer](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/MPC-Sample-Mod-Installer.exe) · [Full kit](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/r35d-release-kit.zip) · [Установка](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/INSTALL.ru.md) · [Практикум](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/PRACTICE.ru.md) · [AM Grain 0.4.0](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/AM-Grain-0.4.0-mpc-arm64.zip)\n\n## Am MOD r35d · Живое прослушивание правок, шаговая запись и управление FX\n\nДля MPC Sample с FW 1.4.0.8 Legacy. Изменения по сравнению с [r35c-fix3](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35c-fix3).\n\nТеперь можно услышать, как меняется грув, пока крутишь ручку. В Piano Roll выделите строку хэтов, откройте **Swing** и нажмите **Play**. Подберите сетку, свинг и силу коррекции на слух. **B3 Apply** сохраняет результат, **B1 Cancel** возвращает исходные ноты.\n\n![Swing 62% на сетке 1/16. Из 16 хэтов сдвинулись восемь.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/swing.png)\n\n*Интерфейс r35d на тестовых данных. Шрифт может отличаться от экрана MPC.*\n\n## Что нового\n\n### Piano Roll и Time Correct\n\n- **Целые строки одним жестом.** Удерживайте B2 и нажимайте пэды. Для каждой выбранной строки выделяются ноты по всей длине секвенции или паттерна. Повторное нажатие снимает выделение.\n- **Swing для выделения** в Seq и Arrange. K1 задаёт сетку от 1/4 до 1/64, K2 регулирует Swing от 50 до 70%, K3 задаёт силу от 0 до 100%. Каждый поворот пересчитывает сдвиг от исходных нот. На экране видно, сколько нот сдвинулось и на сколько тиков.\n- **Play в редакторе** позволяет прослушать правки нот, Swing и Probability / Ratchet до применения. Изменения слышны при следующем срабатывании нот.\n- **Shift + Pad 14 в Piano Roll** сразу выравнивает начало выделенных нот по сетке K2 с сохранением их длины.\n- **Shift + Pad 14 в обычной Seq** открывает Time Correct. Запустите секвенцию без записи и меняйте сетку, Shift или Swing. Предпрослушивание работает на копии клипа. **Do It** применяет изменения, выход без применения возвращает исходный ритм.\n\n### Steps и Arrange\n\n- **Shift + Seq Rec** переключает Auto Step без выхода из записи. При остановленном транспорте курсор после ввода переходит на следующий шаг, после последнего возвращается на первый. Во время Play запись идёт в позицию красной рамки. Перемещайте её через DATA.\n- В **Arrange** можно прослушивать изменения темпа, автоматизации, синта и блоков до подтверждения. После вставки блока с пэда курсор встаёт в его конец.\n- **Shift + Play** на шкале Arrange запускает воспроизведение с жёлтого курсора вне петли. В Piano Roll блока проигрывается открытый блок, в редакторе WAV повторяется аудиоблок. В Seq сохраняется Continue.\n\n### Синты, плагины и микшер\n\n- **Pad FX → Pad 9** открывает три дорожки синтов. DATA выбирает синт, B2 Open открывает инструмент, B3 Solo включает соло. Mute заглушает выбранный синт. Shift+B3 открывает настройки MIDI, Knob FX — эффекты.\n- **Shift+B2 Synth** на постоянных слотах открывает список AM Synth и установленных инструментов VST2. Выберите инструмент через DATA и нажмите на энкодер для загрузки. B1 отменяет выбор. Повторный выбор текущего инструмента сохраняет его настройки. Для старых проектов с назначаемыми слотами сохранена команда Assign.\n\n![На второй дорожке включено Solo.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/synths.png)\n\n| Shift+B2 открывает список синтов. | Выбор инструмента для второй дорожки. |\n|---|---|\n| ![Shift+B2 открывает список синтов.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/shift.png) | ![Выбор инструмента для второй дорожки.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/chooser.png) |\n\n- **Params у VST2** показывает до четырёх строк по три параметра. Вращайте DATA для выбора строки и K1–K3 для настройки. В Skin сохранены авторские назначения Shift.\n- **Шкалы K1–K3** показывают положение ручек и выбранные пункты переключателей. В AM Grain 0.2–0.4 при вращении сразу видны режимы, единицы измерения и деления Sync Delay. Обновлять плагин для этого не нужно.\n- **Knob FX → B2 Assign** позволяет назначать Mute, Solo, FX Bypass и Send дорожек A–H, а также Mute и параметры EQ отдельных пэдов банков A–H. Для Mute, Solo и FX Bypass дорожки доступна автоматизация. Send и параметры пэда регулируются вручную. Pad Mute действует во всех секвенциях.\n\n| AM Grain показывает размер зерна в миллисекундах. | В Minicosm выбрана третья строка из 17. |\n|---|---|\n| ![AM Grain показывает размер зерна в миллисекундах.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/grain.png) | ![В Minicosm выбрана третья строка из 17.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/minicosm.png) |\n\n### Графики и компрессоры\n\n- В режиме **Illustrated** увеличены графики HP, LP и BP Filter, Dynamic EQ, De-esser, Limiter, Noise Gate, Pumper, Transient и Sidechain Compressor. В Params у BP Filter, Dynamic EQ, Pumper и Noise Gate поверните DATA за последнюю строку, чтобы открыть Graph.\n- **Sidechain Compressor** получил B3 Params. Под графиком видны обе строки настроек, включая Key Track.\n- **Master → Sample Comp** получил B3 Skin / Params. DATA выбирает строку, Shift+B3 переключает Duck и OptoCat, Shift + нажатие DATA переключает Warm. В списке FX Shift+B3 по-прежнему вставляет скопированный эффект.\n- У Bus Compressor **Est GR** показывает расчётное подавление по входному пику, порогу и Ratio. У Limiter и Pumper **Out-In** показывает разницу пиков выхода и входа, включая изменение громкости.\n\n| Sidechain Compressor получает сигнал с дорожки B. | В Duck выбрана строка Attack, Release и Knee. |\n|---|---|\n| ![Sidechain Compressor получает сигнал с дорожки B.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/sidechain.png) | ![В Duck выбрана строка Attack, Release и Knee.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/master.png) |\n\n![Bus Compressor показывает уровни входа и выхода и оценку подавления.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/bus.png)\n\n## Что исправлено\n\n- Вращение K1–K3 в Swing при неизменных темпе и длине больше не сбрасывает позицию прослушивания.\n- Повторное нажатие Seq Rec во время Count In отменяет запись и переводит Seq в обычное воспроизведение. Stop отменяет запуск.\n- В Steps и Events кнопка Pad FX открывает микшер. B1 из обзора возвращает к прежней позиции. В Piano Roll Seq восстановлены Tap Tempo, Shift+Metro и переходы в Mixer и Song.\n- В Piano Roll ввод нот и подсветка пэдов следуют за банком выбранной строки. Повторное нажатие 16 Levels возвращает к строкам пэдов с сохранением Write.\n- В Sample Chords исправлено отпускание модификаторов при выключенном Latch. Общие ноты продолжают звучать при смене аккорда.\n- На экране трёх синтов работают Mute, переключение октав кнопками − и + в 16 Levels и Undo / Redo через Shift с кнопками − и +. Для инструментов используется общая история проекта.\n- В Programs обновлены переходы по папкам и поиск через Shift+B3. Служебные папки [ProjectData] скрыты. Для выбора программы проекта откройте XPJ.\n- Микшер запускается, пока продолжается поиск плагинов. До конца сканирования внешние FX пропускают сигнал без обработки, а внешние инструменты молчат. Совместимые плагины подключаются автоматически.\n\n## Перед обновлением\n\nСохраните копию проекта, особенно перед использованием новых назначений Knob FX. Для режима Legacy нужна собственная копия приложения MPC Sample 1.3.0.12. Для SampleBoot подходит отдельный модуль или универсальный ZIP. Для D.S.B Boot, mpc-boot-thingy и карт без загрузочного меню используйте универсальный ZIP.\n\nПредпрослушивание штатного Time Correct рассчитано на обычную Seq с пэдами без записи, Song, Arrange и внешней синхронизации. При переходе между транспортами возможна короткая пауза. При первом движении ручки некоторым VST2 требуется время для показа значения.\n\nПроверки r35d включали ARM в QEMU, 406 изменений и сбросов параметров, интерфейс пяти VST2 и пять тестовых установок. Аппаратная проверка r35d на MPC пока не завершена.\n\n<details>\n<summary>English release notes</summary>\n\n## Am MOD r35d · Live editing, step recording and FX controls\n\nFor MPC Sample running FW 1.4.0.8 in Legacy mode. Changes since [r35c-fix3](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35c-fix3).\n\nHear the groove change as you turn the knobs. In Piano Roll, select a hi-hat row, open **Swing** and press **Play**. Adjust the grid, swing and strength by ear. **B3 Apply** commits the edit. **B1 Cancel** restores the original notes.\n\n![Swing at 62% on a 1/16 grid moves eight of the sixteen hi-hats.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/swing.png)\n\n*r35d interface rendered with test data. Fonts may differ on the MPC.*\n\n## New features\n\n### Piano Roll and Time Correct\n\n- **Select entire rows.** Hold B2 and tap pads to select all notes in those rows across the sequence or pattern. Tap a pad again to deselect its row.\n- **Swing for selected notes** in Seq and Arrange. K1 sets the grid from 1/4 to 1/64, K2 sets swing from 50 to 70%, and K3 sets strength from 0 to 100%. Each adjustment starts from the original timing. The display shows how many notes moved and the largest shift in ticks.\n- **Play inside the editor** previews note edits, Swing and Probability / Ratchet before you commit. Changes take effect the next time the notes play.\n- **Shift + Pad 14 in Piano Roll** immediately aligns selected note starts to the K2 grid while preserving note lengths.\n- **Shift + Pad 14 in standard Seq** opens Time Correct. Play a sequence with recording off and adjust the grid, Shift or Swing. Preview runs on a copy of the clip. **Do It** commits the changes. Exit without applying to restore the original groove.\n\n### Steps and Arrange\n\n- **Shift + Seq Rec** toggles Auto Step while keeping the current write mode. With playback stopped, entering a note moves the cursor to the next step and wraps at the end. During playback, notes go to the step marked by the red frame. Turn DATA to move it.\n- **Arrange** previews tempo, automation, synth and block edits before you commit. Inserting a block from a pad moves the cursor to the end of that block.\n- **Shift + Play** starts at the yellow cursor on the Arrange timeline outside a loop. It plays the open block in block Piano Roll, loops the audio block in the WAV editor and retains Continue in Seq.\n\n### Synths, plugins and mixer\n\n- **Pad FX → Pad 9** opens the three synth strips. Turn DATA to select a synth, press B2 Open to edit it or B3 Solo to isolate it. Mute silences the selected synth. Shift+B3 opens MIDI settings and Knob FX opens the inserts.\n- **Shift+B2 Synth** on fixed slots opens the list of AM Synth and installed VST2 instruments. Turn DATA to select and press to load. B1 cancels. Selecting the current instrument keeps its settings. Legacy projects with assignable slots retain Assign.\n\n![Solo is active on the second synth strip.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/synths.png)\n\n| Shift+B2 opens the instrument list. | Choosing an instrument for the second strip. |\n|---|---|\n| ![Shift+B2 opens the instrument list.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/shift.png) | ![Choosing an instrument for the second strip.](https://raw.githubusercontent.com/AlekseyMalykh/am-mod/r35d/docs/images/r35d/chooser.png) |",
+        "truncated": true
+      },
       {
         "tag": "r35c-fix3",
         "name": "Am MOD r35c-fix3 · Steps, Events and 16 Levels + AM Grain 0.4.0",
@@ -357,15 +366,6 @@
         "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/installer-1.7.2",
         "body": "# Am MOD Installer 1.7.2 — visible installation progress\r\n\r\n**[Download Windows EXE](https://github.com/AlekseyMalykh/am-mod/releases/download/installer-1.7.2/MPC-Sample-Mod-Installer.exe)** · [Python](https://github.com/AlekseyMalykh/am-mod/releases/download/installer-1.7.2/mpc_mod_installer.py) · [Mod packages r34 RC1](https://github.com/AlekseyMalykh/am-mod/releases/tag/r34-rc1)\r\n\r\nImmediate started/current-stage status, real backup and verification byte progress, current file, elapsed time and activity indicator. ZIP checks run in the background. Controls are disabled while an operation is busy; completion and failure are explicit. Backup integrity checks and launcher-last writes are preserved. No change to MPC firmware or mod payloads.\r\n\r\n---\r\n\r\n# Установщик Am MOD 1.7.2\r\n\r\nВ 1.7.1 большое резервное копирование autorun и его проверка могли долго идти без понятного статуса. В 1.7.2 показаны начало операции, этапы 1–5, реальные объёмы/проценты копирования и проверки, текущий записываемый файл, активность и время работы. ZIP проверяется в фоне. Во время операции заблокирован повторный запуск; по окончании появляется явное сообщение об успехе либо статус ошибки. Файлы запуска по-прежнему записываются последними, резервная копия проверяется до изменения карты, затем проверяются записанные файлы.\r\n\r\nСовместим с пакетами модов r34 RC1 и прежними поддерживаемыми пакетами. Прошивка MPC и сами ZIP мода не изменяются. В r34 RC1 выберите локальный am-mod-r34-rc1_1.3.zip либо _1.4.zip; release-kit — общий комплект, а не пакет для установки.\r\n\r\nДля ОС 1.4 при запросе локального файла 1.3 укажите официальный [Akai MPC Sample 1.3.0 Updater.exe](https://cdn.inmusicbrands.com/akai/sample/MPC%20Sample%201.3.0%20Updater.exe). Для чтения EXE нужен 7-Zip; сам Akai Updater не запускайте, прошивать или понижать ОС не требуется.\r\n\r\n[Windows EXE](https://github.com/AlekseyMalykh/am-mod/releases/download/installer-1.7.2/MPC-Sample-Mod-Installer.exe) · [Инструкция](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL-r34-rc1.ru.md) · [Пакеты r34 RC1](https://github.com/AlekseyMalykh/am-mod/releases/tag/r34-rc1)\r\n",
         "truncated": false
-      },
-      {
-        "tag": "r34-rc1",
-        "name": "Am MOD r34 RC1 · FW 1.3 + 1.4",
-        "prerelease": true,
-        "published_at": "2026-12-23T15:58:30Z",
-        "html_url": "https://github.com/AlekseyMalykh/am-mod/releases/tag/r34-rc1",
-        "body": "# Am MOD r34 RC1 — Arrange · Synth · Plugins · Mixer\r\n\r\n\r\n\r\n**Предрелиз / Pre-release · FW 1.3.0.12 + FW 1.4.0.8 Legacy**\r\n\r\n\r\n\r\n## Скачать / Downloads\r\n\r\n**Новый Windows-установщик 1.7.2:** видимые этапы, прогресс резервной копии и проверки, текущий файл, прошедшее время и явное завершение. ZIP мода r34 RC1 остаются прежними. / Visible installation stages, byte progress and completion; mod ZIPs unchanged.\r\n\r\n\r\n\r\n\r\n**Для ОС 1.4 также скачайте официальный [Akai MPC Sample 1.3.0 Updater.exe](https://cdn.inmusicbrands.com/akai/sample/MPC%20Sample%201.3.0%20Updater.exe).** Выберите этот файл при запросе локальной версии 1.3 в установщике Am MOD; для чтения EXE нужен 7-Zip. **Akai Updater не запускайте: перепрошивка/понижение ОС не требуются.**\r\n\r\n\r\n\r\n\r\n\r\n**Установка в Windows:** скачайте `MPC-Sample-Mod-Installer.exe` и ZIP под вашу ОС → выберите карту и локальный ZIP → Install. Для ОС 1.4 укажите официальный EXE Akai 1.3 при установленном 7-Zip либо извлечённый `update.img`; Akai Updater не запускать, файлы не переименовывать. Дождитесь финальной строки `Done: … Eject the card safely…`, безопасно извлеките карту и выберите мод в своём меню.\r\n\r\n\r\n\r\n**[Пошаговая инструкция RU — файл 1.3, признак завершения, проекты/настройки и чёрный экран](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL-r34-rc1.ru.md)** · **[Windows install guide EN](https://github.com/AlekseyMalykh/am-mod/blob/main/docs/INSTALL-r34-rc1.md)**\r\n\r\n\r\n\r\n\r\n\r\n**[Установщик Windows 1.7.2 / Windows installer](https://github.com/AlekseyMalykh/am-mod/releases/download/installer-1.7.2/MPC-Sample-Mod-Installer.exe)**\r\n\r\n\r\n\r\n| ОС / Firmware | Основной ZIP / Universal installer package | Только SampleBoot / SampleBoot only |\r\n\r\n|---|---|---|\r\n\r\n| **1.3.0.12** | **[Скачать / Download 1.3](https://github.com/AlekseyMalykh/am-mod/releases/download/r34-rc1/am-mod-r34-rc1_1.3.zip)** | [SampleBoot 1.3](https://github.com/AlekseyMalykh/am-mod/releases/download/r34-rc1/sampleboot-r34-rc1_1.3.zip) |\r\n\r\n| **1.4.0.8 Legacy** | **[Скачать / Download 1.4](https://github.com/AlekseyMalykh/am-mod/releases/download/r34-rc1/am-mod-r34-rc1_1.4.zip)** | [SampleBoot 1.4](https://github.com/AlekseyMalykh/am-mod/releases/download/r34-rc1/sampleboot-r34-rc1_1.4.zip) |\r\n\r\n\r\n\r\n[Python installer](https://github.com/AlekseyMalykh/am-mod/releases/download/installer-1.7.2/mpc_mod_installer.py) · [Полный комплект / Complete kit ~103 MiB](https://github.com/AlekseyMalykh/am-mod/releases/download/r34-rc1/r34-rc1-release-kit.zip) · [Картинки / Media](https://github.com/AlekseyMalykh/am-mod/releases/download/r34-rc1/r34-rc1-media.zip) · [SHA-256](https://github.com/AlekseyMalykh/am-mod/releases/download/r34-rc1/SHA256SUMS)\r\n\r\n\r\n\r\nУниверсальный ZIP через установщик: обычный SD autorun, SampleBoot, D.S.B Boot и mpc-boot-thingy. Выберите локальный ZIP под вашу ОС. `latest` пропускает RC. Для FW1.4 нужен свой локальный файл Akai1.3; приложение/прошивка Akai не включены. Сохраните рабочую версию и копии проектов. Полная аппаратная приёмка ещё впереди.\r\n\r\n\r\n\r\nUse the installer with the ZIP matching your firmware; it supports plain autorun and the boot menus above. Automatic `latest` skips this RC. FW1.4 requires the owner's local verified1.3 application; no Akai firmware/application is bundled. Keep your working version and project backups. Complete physical acceptance remains pending.\r\n\r\n\r\n\r\n![Am MOD r34 RC1](https://github.com/AlekseyMalykh/am-mod/releases/download/r34-rc1/r34-rc1-cover.png)\r\n\r\n\r\n\r\n[Главная / Homepage](https://github.com/AlekseyMalykh/am-mod) · [RU release notes](https://github.com/AlekseyMalykh/am-mod/blob/r34-rc1/docs/RELEASE_NOTES-r34-rc1.ru.md) · [English release notes](https://github.com/AlekseyMalykh/am-mod/blob/r34-rc1/docs/RELEASE_NOTES-r34-rc1.md) · [Hardware checklist](https://github.com/AlekseyMalykh/am-mod/blob/r34-rc1/docs/HARDWARE_ACCEPTANCE-r34-rc1.ru.md) · [Software verification](https://github.com/AlekseyMalykh/am-mod/blob/r34-rc1/docs/RELEASE_VERIFICATION-r34-rc1.json)\r\n\r\n\r\n\r\n---\r\n\r\n\r\n\r\n# Am MOD r34 RC1\r\n\r\n\r\n\r\nБольшой выпуск текущих функций на основе ArrangeAudio5. Два пакета: **1.3.0.12** и **1.4.0.8 Legacy**. Это кандидат стабильного выпуска: программная проверка и аппаратная приёмка учитываются отдельно. Предрелиз опубликован; аппаратная приёмка стабильного финала ещё предстоит.\r\n\r\n\r\n\r\n## Что входит\r\n\r\n\r\n\r\n- Самостоятельные Play и экспорт Arrange без использования пользовательской Seq128 как служебной секвенции.\r\n\r\n- Аудиоредактор Start/End, фейды, Gain, Warp/Pitch, Reverse и Normalize с предпрослушиванием и автоприменением. Сохраняются Chop и редактирование MIDI-блоков.\r\n\r\n- Отдельные визуальные полосы наложений, список блоков под курсором и кривые аудиокроссфейдов.\r\n\r\n- Combine разных WAV одной дорожки: исходные позиции, паузы, перекрытия и обработка блока сохраняются в новом WAV. Одна операция Undo/Redo; оригиналы не перезаписываются.\r\n\r\n- Выбранный аудиоблок можно сохранить сэмплом во внутреннюю память/на SD либо назначить на свободный пэд. Существующий пэд не заменяется.\r\n\r\n- Freeze MIDI пэдов и Synth, пакетный Freeze, сохранение исходного MIDI и перенос новых WAV в ProjectData при Save/Save As.\r\n\r\n- Совместимые независимые инструменты треков/блоков, существующий микшер и эффекты, ARM64 VST2/CLAP host и оболочки поддерживаемых плагинов.\r\n\r\n- Исправления native WAV с метаданными, Sample Record / Note Repeat, счётчиков голосов и подготовки неиспользуемых синтов.\r\n\r\n- MPC Mix, Screen Mirror и отдельные загрузочные/USB-профили обеих ОС сохранены. В ОС 1.4 используется приложение 1.3 Legacy; полного native port 1.4 здесь нет.\r\n\r\n- Установщик 1.7.1 создаёт отдельную папку SampleBoot для нового номера релиза, сохраняя старые версии.\r\n\r\n\r\n\r\n## Управление Audio5\r\n\r\n\r\n\r\nDATA над наложением открывает список; DATA/K1 выбирает, B3 подтверждает, B2 открывает редактор, B1 отменяет. Shift+B3 меняет множественное выделение.\r\n\r\n\r\n\r\nActions → Block → Combine selected / next объединяет аудио одной дорожки с одинаковыми Level/Pan/Out. Требуется весь набор аудиоблоков, пересекающий диапазон. Для прежнего Pad-маршрута сначала выбери явный выход аудиодорожки. Общий Mixer/FX не запекается повторно. Stop/B1 отменяет рендер.\r\n\r\n\r\n\r\nAudio: save sample: K3 Internal/SD, B3 сохранить. Файлы — Samples/User/Export; совпавшее имя получает номер. Audio: to pad: K1 банк, K2 пэд, DATA полный номер, B3 применить. Операции выполняются при остановленном транспорте. Затем Save Project.\r\n\r\n\r\n\r\n## Способы установки и запуска\r\n\r\n\r\n\r\n**Обычный SD autorun, SampleBoot, D.S.B Boot и mpc-boot-thingy** поддерживаются через универсальный `am-mod-r34-rc1_1.3.zip` / `am-mod-r34-rc1_1.4.zip` и установщик 1.7.2. Он определяет установленное меню, сохраняет его и другие моды, создаёт резервную копию заменяемых файлов. На SampleBoot новый релиз получает отдельную папку; на D.S.B Boot используется `autorun/os/AM-Mod`, на mpc-boot-thingy — `autorun/apps/am-mod`, на обычной карте — `autorun/`. Не заменяй корневую папку чужого загрузчика ручной распаковкой универсального ZIP.\r\n\r\n\r\n\r\nДополнительный `sampleboot-…zip` предназначен только для SampleBoot и содержит явную папку отдельного модуля. Для D.S.B Boot и других способов используй универсальный ZIP через установщик. Программные установки всех четырёх вариантов проверяются на временных каталогах; физические загрузки каждого меню ещё требуют приёмки.\r\n\r\n\r\n\r\n## Внешние плагины с SampleMods\r\n\r\n\r\n\r\n**Am MOD поддерживает совместимые внешние эффекты и инструменты с [SampleMods](https://samplemods.com/)**: [Knob FX](https://samplemods.com/knob-fx/) и [Plugins](https://samplemods.com/plugin/). Используется собственный ARM64-хост **VST2 и CLAP** на обеих поддерживаемых ОС. Это одна из основных возможностей большого выпуска.\r\n\r\n\r\n\r\nСкопируй папку совместимой MPC/ARM64-версии плагина целиком, вместе с `plugin.json`, ресурсами и библиотеками, в **`SD:/VST2 Plugins/`**, затем перезапусти мод и дождись сканирования. Эффекты доступны в Mixer FX, инструменты — через выбор Synth; внешние записи помечены `[VST2]` / `[CLAP]`. Авторская оболочка и полные параметры переключаются **B3 Params/Skin** в FX и **Shift+B3** в Synth; K1–K3/Shift и банки параметров следуют поддерживаемым метаданным. Состояния поддерживаемых плагинов сохраняются с проектом; для повторного открытия нужны те же совместимые файлы.\r\n\r\n\r\n\r\nВ программных проверках использованы, в частности, **Minicosm, Rodent Drive, Sinewz, Tape 90, Cortex Filter**; MoonBass входит в проверки инструментов базовой интеграции. Совместимость относится к проверенной сборке/формату плагина: она не означает поддержку всего каталога SampleMods, всех новых версий, desktop VST или MIDI FX. Скачивай плагины у авторов по ссылкам SampleMods; сторонняя коллекция не включена в ZIP Am MOD. [Страница Rodent Drive и установка папки VST2 Plugins](https://samplemods.com/knob-fx/rodentdrive/), [SDK экранов и инструментов для mod OS](https://samplemods.com/dev/sample-plugin-sdk/).\r\n\r\n\r\n\r\n## Loop + пэды: кнопки внешних плагинов\r\n\r\n\r\n\r\nВ открытом редакторе внешнего эффекта или инструмента **удерживай Loop**: появится карта действий **4×4** с подписями и текущими значениями. Продолжая держать Loop, нажми нужный пэд. **DATA** листает страницы, если действий больше 16; отпускание Loop закрывает карту. Нижний ряд соответствует пэдам 1–4, верхний — 13–16.\r\n\r\n\r\n\r\n| Тип действия | Управление |\r\n\r\n|---|---|\r\n\r\n| On/Off | Нажатие пэда переключает состояние |\r\n\r\n| Список вариантов | Пэд — следующий вариант; **Shift+пэд** — предыдущий |\r\n\r\n| Trigger | Одно нажатие выполняет одну команду |\r\n\r\n| Hold / запись удержанием | Держи пэд; отпускание пэда или Loop завершает удержание |\r\n\r\n| Серое действие | Сейчас недоступно; причина показана на карте |\r\n\r\n\r\n\r\nНапример, в проверенной версии **Minicosm** карта даёт доступ к Engage, Hold, Tap, Host Sync и Phrase Looper, его Rec/Play/Dub, Stop, Undo и другим действиям — всего 25 на двух страницах. Для команд лупера сначала включи Phrase Looper. В Burst запись работает удержанием. У **MoonBass** доступны описанные плагином бинарные переключатели. Набор действий зависит от метаданных и версии плагина: если назначений нет, выводится `No mapped plugin buttons`.\r\n\r\n\r\n\r\nLoop-карта предназначена для кнопок и дискретных действий. Плавные параметры регулируются **K1–K3 / Shift**, страницы и банки — доступным в редакторе управлением DATA. Пока Loop удерживается, пэды управляют плагином; для игры на инструменте или выбора Mixer-трека отпусти Loop. Удерживаемые команды также завершаются при смене страницы/закрытии редактора.\r\n\r\n\r\n\r\n## Синтезаторы и инструменты Arrange\r\n\r\n\r\n\r\nВ выпуск входит встроенный **AM Synth** и поддержка совместимых внешних ARM64-инструментов **VST2/CLAP** с SampleMods. Встроенный синтезатор предлагает два осциллятора, Sub/Noise, фильтр и огибающие, LFO, Unison/Detune/Spread, Glide и настройки чувствительности к velocity. Для инструмента есть экран параметров и визуализация сигнала.\r\n\r\n\r\n\r\n- **Выбор инструмента:** открой экран **Synth**, нажми **Shift+DATA**, выбери AM Synth либо внешний инструмент и подтверди **DATA**. Выбор применяется к текущему инструменту Arrange; при работе с входным Synth — к входному инструменту.\r\n\r\n- **Игра:** доступны пэды в режиме Keys, Key setup / 16 Levels и поддерживаемый MIDI-ввод. **B3** в Synth — **Hold note**. Для внешнего инструмента **Shift+B3** переключает авторскую оболочку и полный список параметров; это отличается от **B3 Params/Skin** в редакторе FX. **Loop + пэды** открывает кнопки инструмента, если они описаны автором.\r\n\r\n- **Несколько партий:** инструменты привязаны к дорожкам и MIDI-блокам Arrange. Можно использовать независимые экземпляры с разными звуками, параметрами и маршрутизацией, а блоку назначать отдельный инструмент. Одновременная работа ограничена доступными экземплярами, DSP и памятью.\r\n\r\n- **MIDI или аудио:** источники **Synth MIDI** и **Synth Audio** выбираются по задаче записи. MIDI сохраняет редактируемые ноты; готовые MIDI-партии Synth можно перевести в аудио через **Freeze**, сохранив исходный MIDI для ",
-        "truncated": true
       }
     ],
     "archived": false
@@ -6072,7 +6072,7 @@
     "full_name": "GreasyCratez/HelheimVastz",
     "database_id": 1520360673,
     "stars": 1,
-    "forks": 0,
+    "forks": 1,
     "pushed_at": "2027-01-01T09:19:42Z",
     "last_commit_at": "2027-01-01T09:18:48Z",
     "contributors": 1,
@@ -6876,7 +6876,7 @@
   "GreasyCratez/Keyz": {
     "full_name": "GreasyCratez/Keyz",
     "database_id": 1520362761,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2027-01-01T09:22:29Z",
     "last_commit_at": "2027-01-01T09:18:51Z",
@@ -13159,7 +13159,7 @@
   "GreasyCratez/Soloz": {
     "full_name": "GreasyCratez/Soloz",
     "database_id": 1520364872,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "pushed_at": "2027-01-01T09:25:20Z",
     "last_commit_at": "2027-01-01T09:19:12Z",
@@ -18695,8 +18695,8 @@
     "database_id": 1485715067,
     "stars": 0,
     "forks": 0,
-    "pushed_at": "2026-12-31T16:31:09Z",
-    "last_commit_at": "2026-12-31T16:31:08Z",
+    "pushed_at": "2027-01-02T09:45:38Z",
+    "last_commit_at": "2027-01-02T09:45:36Z",
     "contributors": 3,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -19500,8 +19500,8 @@
     "database_id": 1453118236,
     "stars": 5,
     "forks": 0,
-    "pushed_at": "2027-01-02T01:29:55Z",
-    "last_commit_at": "2027-01-02T01:29:53Z",
+    "pushed_at": "2027-01-02T08:50:12Z",
+    "last_commit_at": "2027-01-02T08:50:10Z",
     "contributors": 1,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -22319,11 +22319,11 @@
     "full_name": "inmusic-software/mpc-plugin-builder-sdk",
     "database_id": 1444190443,
     "stars": 320,
-    "forks": 88,
+    "forks": 89,
     "pushed_at": "2026-12-15T16:22:22Z",
     "last_commit_at": "2026-12-15T16:14:10Z",
     "contributors": 2,
-    "open_issues": 51,
+    "open_issues": 52,
     "license": null,
     "description": "Build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description, with an AI coding agent. You never have to read C++ if you do not want to.",
     "default_branch": "main",
@@ -22862,19 +22862,28 @@
     "database_id": 1457968069,
     "stars": 25,
     "forks": 0,
-    "pushed_at": "2026-12-27T10:49:04Z",
-    "last_commit_at": "2026-12-27T10:36:39Z",
-    "contributors": 2,
+    "pushed_at": "2027-01-02T13:54:58Z",
+    "last_commit_at": "2027-01-02T13:54:05Z",
+    "contributors": 3,
     "open_issues": 3,
     "license": "AGPL-3.0",
     "description": "Free, open-source MPC Sample firmware based on Melodee. 26 engine entries, 70 Rhythmer Kits and 3,896 factory sound selections. Generate beats, capture breaks, blend mixes and arrange songs.",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.5.0",
-      "published_at": "2026-12-20T09:45:26Z"
+      "tag": "v0.6.0",
+      "published_at": "2027-01-02T11:04:07Z"
     },
     "releases": [
+      {
+        "tag": "v0.6.0",
+        "name": "RHYTHMER OS 0.6.0 for MPC Sample — MIDI Learn",
+        "prerelease": false,
+        "published_at": "2027-01-02T11:04:07Z",
+        "html_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/tag/v0.6.0",
+        "body": "# RHYTHMER OS 0.6.0 for MPC Sample\n\n## MIDI Learn\n\nKeep a bass filter under one hand while you play drums on another track. Turn the cutoff knob on the MPC, then open **SHIFT + Pad 8 → MIDI → Learn global CC**. Push the encoder and move an external knob within ten seconds.\n\n- **Knobs and faders** — Map K1–K3, their shifted controls, track level and pan.\n- **Learn parameter CC** — Follow a matching sound or effect on the selected track.\n- **Learn global CC** — Keep controlling the original track, bus or master as you move around the project.\n- **Learn FX bypass CC** — Switch an effect with a momentary CC pad. Each press toggles the effect. Releasing the pad leaves it unchanged.\n- **Clear all MIDI Learn** — Remove all learned assignments in one confirmation without changing Remote CC, channels or sync.\n\nThe eight control rows and 16 shared parameter, global and bypass assignments are saved in device settings. [Follow the illustrated MIDI Learn guide](https://jazzyrhythmer.github.io/mpc-sample/manual/#midi-learn).\n\n**Contributor credit** — Special thanks to [righteousbanana](https://github.com/righteousbanana94) for contributing the MIDI Learn implementation and tests, including global CC control, FX bypass and Clear all MIDI Learn. The contributor used ChatGPT to assist with implementation and testing.\n\n## Recording and effects\n\n- Record a Free clip independently while other tracks play.\n- Route a track or bus into the sidechain of a compatible CLAP or VST2 effect.\n- Let longer effect tails ring out. Press STOP while already stopped to silence them.\n- Improvements to Roll pad lighting, scene follow and tap tempo.\n\n## Fixes\n\n- Improved Schwung module loading and handling of empty plug-in controls.\n- Leaving MIDI Config cancels learning. Protected dialogs block mapped parameter changes. Opening a project clears the last touched target and preserves saved mappings.\n\n## Installation\n\nBack up your entire card, then use the **full 0.6.0 SD ZIP**. [Installation and firmware compatibility](https://jazzyrhythmer.github.io/mpc-sample/installer/) · [Manual](https://jazzyrhythmer.github.io/mpc-sample/manual/)\n\nSupported stock firmware includes **1.3.0.12, 1.4.0.7 and 1.4.0.8**. If you use iPhone tethering, remove the card’s `Rhythmer/iPhone` pairing data before sharing the card.\n\nBuilt on [Melodee 1.1.0](https://github.com/keremimo/melodee-sample/releases/tag/v1.1.0) by Kerem Kiliç (Ellic Studio). Thanks to the original engine authors and open-source contributors.\n",
+        "truncated": false
+      },
       {
         "tag": "v0.5.0",
         "name": "RHYTHMER OS 0.5.0 for MPC Sample — Performance Update",
@@ -22891,15 +22900,6 @@
         "published_at": "2026-12-10T15:26:59Z",
         "html_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/tag/v0.4.0",
         "body": "[Download the current 0.4.0 SD ZIP](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.4.0/RHYTHMER-OS-0.4.0-SD-motion.zip). This build adds dedicated Chordism and HUSH ONE motion to the preset screen.\n\n## New sounds\n\n- **Chordism** adds polyphonic chords, pads, bells and arps, with 57 original presets.\n- **HUSH ONE** adds monophonic basses, leads and plucks, with 11 original presets.\n- **SIMIAN / Basic** brings 16 pads of synthesized percussion to Rhythmer Kit. There are now **70 factory kits**.\n\n## Working with projects and external gear\n\n- Project saves collect the audio samples they use into a folder beside the project. On opening older projects, RHYTHMER can search the card for moved samples.\n- **USB HOST** in **Settings → SYSTEM** connects powered USB MIDI and audio peripherals. Switch it off to reconnect computer USB audio, MIDI and Screen Mirror.\n- Screen Mirror on official firmware 1.4 shows the network address on the MPC. Use that address if `rhythmer.local` does not resolve. Firmware 1.3.0.12 still presents a USB camera.\n- Use the tuner on **TUNE**, **SHIFT + K3** to zoom the Roll, and per-pad length, velocity and chance in step entry.\n\n## Fixes\n\nImproved playback in busy sample-based projects, long-sample trim, large folders, plug-in parameter refresh, note paste and USB switching.\n\n## Installation\n\nUse the full SD ZIP so the application, plug-ins and kit catalogue match. Back up your card before replacing the supplied files. Supports MPC Sample AC50 with official firmware **1.3.0.12, 1.4.0.7 or 1.4.0.8**. Spring Reverb's wet signal requires **1.3.0.12 or 1.4.0.8**.\n\n[Installation guide](https://jazzyrhythmer.github.io/mpc-sample/installer/) · [Manual](https://jazzyrhythmer.github.io/mpc-sample/manual/)\n\nBuilt on Melodee by Kerem Kiliç (Ellic Studio), with thanks to Charles Vestal, Punk Labs, Josh Gaines and the original engine contributors.\n\n",
-        "truncated": false
-      },
-      {
-        "tag": "v0.3.0",
-        "name": "RHYTHMER OS 0.3.0 — 24 engines, 69 kits & MPC Sample 1.4",
-        "prerelease": false,
-        "published_at": "2026-11-25T19:52:03Z",
-        "html_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/tag/v0.3.0",
-        "body": "RHYTHMER OS 0.3.0 — 24 engine entries, 69 complete kits and MPC Sample 1.4 support.\n\n## New sounds\n\n- **Amino**: wavetable synthesis with 324 original presets.\n- **Fizzik**: physical-modeling synthesis with 31 original presets.\n- **33 new Rhythmer Kits**: 32 sixteen-pad kits built from Weird Dreams’ original banks, plus one KrautDrums kit containing all 16 original voices. 69 complete kits in total.\n\n## Performance and workflow\n\nBreak PERF held effects, A/B switching and Return follow RHYTHMER OS for FM-1 more closely. Effects remain active while switching performance pages; performance-pad velocity no longer lowers the break’s level.\n\nMore consistent parameter groups, clearer selected-pad controls and sequencer lighting, and refinements to track switching, cancellation and Back navigation across GEN, Acid and Break. Preset restoration, parameter displays, control matching and save/recovery fixes are included.\n\n## Installation\n\n**Use `RHYTHMER-OS-0.3.0-SD.zip`, the full SD package.** The new plug-ins and catalogue must accompany the application. Back up the whole card and save projects before updating. Merge the supplied contents; preserve your own projects, recordings, samples and user sounds.\n\nSupported stock firmware: **1.3.0.12, 1.4.0.7 and 1.4.0.8**. An official firmware update is not required.\n\nOn stock **1.4**, enable **Developer Mode** under **SHIFT + Pad 8 (MIDI CONFIG) → Dev Enhancements (Beta)** before direct installation. The standalone installation uses the supplied root `autorun.sh`, `autorun/` and `Rhythmer/`. Accept the stock autorun prompt. On **1.3.0.12**, copy `autorun/` and `Rhythmer/` to the card root.\n\n**Boot-manager users:** preserve the manager’s root launcher and follow its version-specific instructions. This full SD ZIP is a standalone package, not a boot-manager app ZIP. It does not establish compatibility with every boot manager or firmware combination.\n\nOn 1.4, audio is 44.1 kHz and Screen Mirror streams over the USB-C network at `rhythmer.local/mirror`. On 1.3.0.12, Screen Mirror appears as a USB camera. No break recordings are bundled.\n\n[Installation guide](https://jazzyrhythmer.github.io/mpc-sample/installer/) · [Manual](https://jazzyrhythmer.github.io/mpc-sample/manual/) · [Engine collection and audio](https://jazzyrhythmer.github.io/mpc-sample/#engines)\n\n## Verification and source\n\nEarly beta. This release is software-validated; physical-device installation has not been verified. Keep backups and try a copy of an existing project before relying on it.\n\nThe matching application source, engine-port sources, notices and checksums accompany the release. Each source project retains its own licence; consult it before reuse. The support-source archive provides the corresponding source for bundled support libraries. These support-library sources are unchanged from 0.2.0; the matching application and engine sources are in the separate 0.3.0 archives.\n\nBuilt on **Melodee by Kerem Kiliç (Ellic Studio)**, with thanks to the original engine authors and open-source communities. New engine sources: [Amino](https://github.com/klaine/amino), [Fizzik](https://github.com/filliformes/fizzik-move), [Weird Dreams](https://github.com/filliformes/weird-dreams-move), [KrautDrums](https://github.com/filliformes/krautdrums-move).\n\nFree and open source.\nRHYTHMER OS — by Jazzy Rhythmer\n\n\n## 0.3.0 package refresh — 26 November\n\nThe version remains 0.3.0. The full SD ZIP now includes a track-type layout correction and the current illustrated manual, including Mixer and Track Setup entry paths. Download the refreshed ZIP and its matching checksum when updating. Engine binaries and sound content are unchanged. The attached SOURCE ZIP and the default branch contain the matching revised source; the original v0.3.0 tag remains the initial release snapshot.\n",
         "truncated": false
       }
     ],
@@ -23306,8 +23306,8 @@
     "database_id": 1410436897,
     "stars": 332,
     "forks": 40,
-    "pushed_at": "2027-01-02T01:21:22Z",
-    "last_commit_at": "2027-01-02T01:19:11Z",
+    "pushed_at": "2027-01-02T13:42:19Z",
+    "last_commit_at": "2027-01-02T13:40:49Z",
     "contributors": 4,
     "open_issues": 32,
     "license": "GPL-3.0",
@@ -23316,6 +23316,78 @@
     "readme_path": "README.md",
     "latest_release": null,
     "releases": [
+      {
+        "tag": "eng-t1079smpc16",
+        "name": "JIANT FM engine picker t1079smpc16",
+        "prerelease": true,
+        "published_at": "2027-01-02T13:29:09Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-t1079smpc16",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-t1079smp19",
+        "name": "JIANT FM engine picker t1079smp19",
+        "prerelease": true,
+        "published_at": "2027-01-02T13:32:52Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-t1079smp19",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-t1079smp18",
+        "name": "JIANT FM engine picker t1079smp18",
+        "prerelease": true,
+        "published_at": "2027-01-02T13:32:34Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-t1079smp18",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN,WEST,WAVE). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-t1079smp17",
+        "name": "JIANT FM engine picker t1079smp17",
+        "prerelease": true,
+        "published_at": "2027-01-02T13:32:34Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-t1079smp17",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-t1079smp15",
+        "name": "JIANT FM engine picker t1079smp15",
+        "prerelease": true,
+        "published_at": "2027-01-02T13:26:27Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-t1079smp15",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN,WEST,WAVE). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-t1079smp08",
+        "name": "JIANT FM engine picker t1079smp08",
+        "prerelease": true,
+        "published_at": "2027-01-02T13:22:59Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-t1079smp08",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-t1079smp05",
+        "name": "JIANT FM engine picker t1079smp05",
+        "prerelease": true,
+        "published_at": "2027-01-02T13:20:18Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-t1079smp05",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN,WEST,WAVE). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
+      {
+        "tag": "eng-8cb3441b595b",
+        "name": "JIANT FM engine picker 8cb3441b595b",
+        "prerelease": true,
+        "published_at": "2027-01-02T13:42:19Z",
+        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-8cb3441b595b",
+        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL). GPL-3.0; source: this commit.",
+        "truncated": false
+      },
       {
         "tag": "eng-45cd200816aa",
         "name": "JIANT FM engine picker 45cd200816aa",
@@ -23332,78 +23404,6 @@
         "published_at": "2027-01-01T06:53:16Z",
         "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-e7f227b848fd",
         "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,STRING,WHEEL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-d6554fe3e5b5",
-        "name": "JIANT FM engine picker d6554fe3e5b5",
-        "prerelease": true,
-        "published_at": "2027-01-01T06:47:06Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d6554fe3e5b5",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT,PHASE,WHEEL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-d37dad077164",
-        "name": "JIANT FM engine picker d37dad077164",
-        "prerelease": true,
-        "published_at": "2026-12-31T02:58:52Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-d37dad077164",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANALOG,GEN,LOFI,WAVE,WEST). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-cfe3d69c2cef",
-        "name": "JIANT FM engine picker cfe3d69c2cef",
-        "prerelease": true,
-        "published_at": "2026-12-31T18:21:39Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-cfe3d69c2cef",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT,INPUT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-ce0a806abb4c",
-        "name": "JIANT FM engine picker ce0a806abb4c",
-        "prerelease": true,
-        "published_at": "2027-01-01T03:07:33Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-ce0a806abb4c",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (INPUT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-bd48ef6df8ef",
-        "name": "JIANT FM engine picker bd48ef6df8ef",
-        "prerelease": true,
-        "published_at": "2026-12-31T17:42:34Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-bd48ef6df8ef",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,FORMANT,PHASE,WAVE,WHEEL). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-79b7fea23c74",
-        "name": "JIANT FM engine picker 79b7fea23c74",
-        "prerelease": true,
-        "published_at": "2027-01-01T12:04:45Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-79b7fea23c74",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (ANIMAL,GEN,INPUT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-3259d842c09b",
-        "name": "JIANT FM engine picker 3259d842c09b",
-        "prerelease": true,
-        "published_at": "2026-12-31T17:17:41Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-3259d842c09b",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (FORMANT). GPL-3.0; source: this commit.",
-        "truncated": false
-      },
-      {
-        "tag": "eng-311d2ff715d4",
-        "name": "JIANT FM engine picker 311d2ff715d4",
-        "prerelease": true,
-        "published_at": "2026-12-30T22:12:40Z",
-        "html_url": "https://github.com/juanjiant-bit/JIANT/releases/tag/eng-311d2ff715d4",
-        "body": "A JIANT FM build from JIANT Studio's engine picker (GEN,WHEEL). GPL-3.0; source: this commit.",
         "truncated": false
       },
       {
@@ -24583,7 +24583,7 @@
     "pushed_at": "2027-01-01T14:24:27Z",
     "last_commit_at": "2027-01-01T14:24:26Z",
     "contributors": 167,
-    "open_issues": 169,
+    "open_issues": 172,
     "license": null,
     "description": "Native VST2 plugins with MPC screen skins for Akai MPC OS standalone.",
     "default_branch": "main",
@@ -24628,8 +24628,8 @@
     "database_id": 1441450389,
     "stars": 9,
     "forks": 4,
-    "pushed_at": "2027-01-01T15:04:35Z",
-    "last_commit_at": "2027-01-01T15:04:31Z",
+    "pushed_at": "2027-01-02T10:58:35Z",
+    "last_commit_at": "2027-01-02T10:58:31Z",
     "contributors": 3,
     "open_issues": 0,
     "license": null,
@@ -24961,8 +24961,8 @@
     "database_id": 1485077942,
     "stars": 1,
     "forks": 0,
-    "pushed_at": "2027-01-02T00:36:47Z",
-    "last_commit_at": "2027-01-02T00:36:46Z",
+    "pushed_at": "2027-01-02T14:34:11Z",
+    "last_commit_at": "2027-01-02T14:34:09Z",
     "contributors": 2,
     "open_issues": 0,
     "license": "GPL-3.0",
@@ -24978,19 +24978,28 @@
     "database_id": 1475134854,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2027-01-02T06:21:17Z",
-    "last_commit_at": "2027-01-02T03:18:31Z",
+    "pushed_at": "2027-01-02T15:08:06Z",
+    "last_commit_at": "2027-01-02T14:55:45Z",
     "contributors": 4,
-    "open_issues": 2,
+    "open_issues": 1,
     "license": "AGPL-3.0",
-    "description": "A whole system on a memory card, for the MPC Sample. In development.",
+    "description": "A sixteen-track system for the MPC Sample, run from the microSD card. Started from Melodee by Kerem Kiliç (Ellic Studio).",
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v1.0.0",
-      "published_at": "2027-01-02T03:40:45Z"
+      "tag": "v1.0.1",
+      "published_at": "2027-01-02T14:57:59Z"
     },
     "releases": [
+      {
+        "tag": "v1.0.1",
+        "name": "Found OS 1.0.1",
+        "prerelease": false,
+        "published_at": "2027-01-02T14:57:59Z",
+        "html_url": "https://github.com/samplefound/found-os/releases/tag/v1.0.1",
+        "body": "Found OS is a sixteen-track system for the Akai MPC Sample. It runs from the microSD card in place of Akai's app and changes nothing inside the MPC.\r\n\r\nIt has sequences and a song page, sampling and chopping, a mixer, effects and plug-ins. Frank writes drum grooves and Wren plays chords; both are built in.\r\n\r\nThis version is fixes and a new startup screen, and everyone on 1.0.0 should move to it.\r\n\r\n## New\r\n\r\n- **The startup screen is a house shaped like an SD card,** with KB's surfboard against the wall. Wren lands on the roof, and Frank and Jackie each turn up in a window. Any button skips it.\r\n\r\n## Fixed\r\n\r\n- **1.0.0 could rename or change a file on the MPC's internal drive,** though it said it never would. It took one of two things: saving a project that plays a sample from the internal drive whose name holds `xxxbpm` or `yy`, or follows the names Found OS gives its own files, with its key or tempo set on TUNE; or opening a Found OS project kept on the internal drive, which could then be saved over, renamed, moved or deleted there. Found OS now writes only to the card, and a project kept on the internal drive opens as a copy on the card.\r\n- **The guard that stops an effect feeding back on itself:** a loud sound could stay muted after the guard cleared an effect, one kind of bad sample could get past it, and a cleared effect's mute could carry over to the one that replaced it.\r\n- **Frank in a one-bar sequence** could play an extra hit at the end of the bar, with Feel at Rigid or looser.\r\n- **NOW on the Sequences page** says \"No name\" for a sequence with notes and no name. It said \"Empty\".\r\n\r\nProjects on the card open as they were.\r\n\r\n## Install\r\n\r\nOn 1.0.0 already: put the new `autorun` and `autorun.sh` in place of the old ones, steps 2 to 5 below. Your projects, in the `FoundOS` folder, stay as they are.\r\n\r\n1. Back up the card. If it has a folder named `autorun` or a file named `autorun.sh`, move them somewhere safe: Found OS's replace them.\r\n2. Download `Found-OS-MPC-Sample-v1.0.1.zip` below and unzip it.\r\n3. Copy the folder `autorun` and the file `autorun.sh` to the top of the card. Don't rename or change anything inside.\r\n4. On firmware 1.4, turn on **Developer Mode** in Akai's app: Settings, **DEV ENHANCEMENTS (BETA)**.\r\n5. Switch off, then on, with the card in. On firmware 1.4, Akai's app asks whether to run the card's autorun script: press Yes.\r\n\r\nTo go back to Akai's app, press **POWER** briefly, then **B3** (**MPC APP**). To stop Found OS from starting at all, delete `autorun` and `autorun.sh` from the card. Your projects stay in the `FoundOS` folder.\r\n\r\n## Before you start\r\n\r\n- Tested on one MPC Sample, on firmware 1.4.0.8. It also starts on 1.3.0.12 and 1.4.0.7, which are not tested. On any other firmware it doesn't start, and Akai's app runs as before.\r\n- Developer Mode lets any computer on the USB-C port log in with no password. What it means for the warranty isn't known.\r\n- It comes as is, with no warranty.\r\n\r\n## Help\r\n\r\n[Quickstart](https://github.com/samplefound/found-os/blob/v1.0.1/docs/QUICKSTART.md) · [Guide to every page](https://github.com/samplefound/found-os/blob/v1.0.1/docs/GUIDE.md) · [Report a problem](https://github.com/samplefound/found-os/issues)\r\n\r\nFound OS is AGPL-3.0-only, and the source is this repo at the tag `v1.0.1`, its two submodules included. It started from [Melodee](https://github.com/keremimo/melodee-sample) by Kerem Kiliç and is not made or supported by Ellic Studio. Frank's statistics are measured from the Groove MIDI Dataset by Google LLC (CC BY 4.0). Not affiliated with Akai Professional or inMusic.\r\n",
+        "truncated": false
+      },
       {
         "tag": "v1.0.0",
         "name": "Found OS 1.0.0",
@@ -25527,8 +25536,8 @@
     "database_id": 1485758855,
     "stars": 2,
     "forks": 0,
-    "pushed_at": "2027-01-02T01:18:19Z",
-    "last_commit_at": "2027-01-02T01:18:17Z",
+    "pushed_at": "2027-01-02T15:29:45Z",
+    "last_commit_at": "2027-01-02T15:29:43Z",
     "contributors": 3,
     "open_issues": 19,
     "license": null,

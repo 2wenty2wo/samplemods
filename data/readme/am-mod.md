@@ -1,12 +1,16 @@
-# Am MOD r35c-fix3
+# Am MOD r35d
 
 Akai MPC Sample · [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
 
-[Download r35c-fix3 for FW 1.4.0.8 Legacy](https://github.com/AlekseyMalykh/am-mod/releases/download/r35c-fix3/am-mod-r35c-fix3_1.4.zip) · [SampleBoot ZIP](https://github.com/AlekseyMalykh/am-mod/releases/download/r35c-fix3/sampleboot-r35c-fix3_1.4.zip) · [Windows installer](https://github.com/AlekseyMalykh/am-mod/releases/download/r35c-fix3/MPC-Sample-Mod-Installer.exe) · [Release notes](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35c-fix3)
+[Download r35d for FW 1.4.0.8 Legacy](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/am-mod-r35d_1.4.zip) · [SampleBoot ZIP](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/sampleboot-r35d_1.4.zip) · [Windows installer](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/MPC-Sample-Mod-Installer.exe) · [Release notes](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35d)
 
 Use your own local Akai 1.3.0.12 application for Legacy mode. Back up your projects first. Software tests passed. Physical boot and sustained load on MPC are pending. For firmware 1.3.0.12 use [r34c](https://github.com/AlekseyMalykh/am-mod/releases/tag/r34c).
 
-[AM Grain 0.4.0](https://github.com/AlekseyMalykh/am-mod/releases/download/r35c-fix3/AM-Grain-0.4.0-mpc-arm64.zip) · [AM Grain RU / EN](docs/AM-Grain-INSTALL.md) · [Практикум r35c-fix3](docs/PRACTICE.ru.md) · [PDF r35a](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35a)
+[AM Grain 0.4.0](https://github.com/AlekseyMalykh/am-mod/releases/download/r35d/AM-Grain-0.4.0-mpc-arm64.zip) · [AM Grain RU / EN](docs/AM-Grain-INSTALL.md) · [Практикум r35d](docs/PRACTICE.ru.md) · [PDF r35a](https://github.com/AlekseyMalykh/am-mod/releases/tag/r35a)
+
+**New in r35d** · Preview Swing and Time Correct while a sequence plays. Choose a synth with Shift+B2, scroll VST2 Params by row and view larger filter and dynamics graphs. [What changed](docs/RELEASE_NOTES-r35d.md)
+
+![Swing](docs/images/r35d/swing.png)
 
 In **Steps and Events**, press **Shift + Knob FX** for Am MOD quick controls. B1 closes the panel. Knob FX alone opens Piano Roll.
 
@@ -80,7 +84,7 @@ Installer 1.7.2 with the universal ZIP supports **plain SD autorun, SampleBoot, 
 
 ## Verification, limits and plans
 
-[r35c-fix3 · QEMU / ARM](docs/RELEASE_NOTES-r35c-fix3.md) · [Build](docs/release/r35c-fix3/BUILD.md)
+[r35d · QEMU / ARM](docs/RELEASE_NOTES-r35d.md) · [Build](docs/release/r35d/BUILD.md)
 
 Audio is decoded entirely within a 256 MiB Arrange budget; streaming is unfinished. Firmware 1.4 runs the compatible 1.3 application, not a native 1.4 port. Physical firmware 1.4 USB channel names remain open.
 
