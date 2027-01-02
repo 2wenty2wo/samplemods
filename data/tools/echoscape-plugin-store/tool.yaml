@@ -1,0 +1,16 @@
+name: ECHOSCAPE Plugin Store
+description: >-
+  Browse ECHOSCAPE effects in the MPC Sample tab. Check which controls are mapped to the knobs and Shift before downloading an effect for your microSD card.
+repo: Echoscape/Echoscape-MPC-plugin-manager
+author: Echoscape
+multi_device: true
+runs_on: [browser]
+install: none
+audience: [musician]
+source: open # MIT covers the browser store in index.html, not the plugins it distributes.
+status: experimental # README: “None of the effects has been tried on an MPC Sample yet.”
+tags: [knob-fx, effects, browser]
+readme_link_only: true
+downloads:
+  - label: Browse MPC Sample effects
+    url: https://echoscape.github.io/Echoscape-MPC-plugin-manager/#mpc-sample
