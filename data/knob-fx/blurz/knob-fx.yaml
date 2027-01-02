@@ -1,0 +1,18 @@
+name: Blurz
+description: >-
+  Turn a clean echo into darker, grittier repeats that gradually lose detail. Use Time, Reps and Blend on the knobs and hold Shift for Blur, Mishear and Dirt.
+repo: GreasyCratez/Blurz
+author: GreasyCratez
+status: experimental # The maker reports MPC Key 61 testing only (tested.json); the README says "Not tried on an MPC Sample."
+tags:
+  - vst
+  - effect
+  - delay
+  - lo-fi
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
