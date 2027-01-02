@@ -4,13 +4,97 @@ SamplOS is a standalone sampling, sequencing, and arranging workstation for the 
 
 [Latest GitHub release](https://github.com/AldanisVigo/SamplOS-Releases/releases/latest) · [SamplOS installer](https://mpcpluginlab.com/samplos) · [Plugin SDK ZIP](sdk/samplos-plugin-sdk-1.0%2Be80fbf2e.zip)
 
-Current installer **v0.1.0-beta.157-instruments.34**.
-
-[AI Sample Generation](#ai-sample-generation) · [External MIDI](#external-midi) · [Recording setup](#recording-and-input-setup) · [Expansions and Keygroups](#mpc-expansions-and-keygroups) · [Arranger](#arranger) · [Mixer](#mixers-and-routing) · [Insert FX](#inserts-and-effects)
+Current installer **v0.1.0-beta.157-instruments.35**.
 
 ## Plugin guides
 
 [StereoScope](plugins/stereoscope/README.md) · [GlitchGrid](plugins/glitchgrid/README.md) · [XLand! for MPC Sample](plugins/xland/README.md)
+
+## Feature index
+
+### Start, navigate and control
+- [Installation and updates](#getting-started) · SD boot into RAM, existing-card updates, SampleBoot, firmware-specific setup, safe eject and return to the stock OS.
+- [Main and navigation](#main-screen) · waveform, trim and chop markers, pad playhead, 16-pad overview, bank A–H, selected pad, sequence status, BPM, meter, CPU and memory, and page tabs for Main, Seq, Arr, Mix, FX, Browse and Setup.
+- [Hardware shortcuts](#hardware-shortcuts) · contextual B1–B3 and K1–K3 controls, encoder and fader, SHIFT actions, Pad Bank, undo and redo, and sequence length, stretch and squeeze shortcuts.
+- [Settings](#settings-and-sd-card-access) · metronome, count-in, Record Quantize, Full Level, Large and Standard text, USB options, About and build version, illustrated offline manual, SD Card Access, shutdown and Return to Stock.
+- [Changelog](#changelog) · current changes and previous releases.
+
+### Sound library and browsing
+- [Sample Browser](#samples-and-browsing) · factory sounds, internal user sounds and SD card, folder navigation, background scanning, WAV and MP3 preview and loading, long WAV streaming, preview level, auto-preview, pitched pad audition, original-pitch preview, rapid pad assignment, and audio clip import.
+- [Search and Match Samples](#search-and-match-samples-by-key-and-tempo) · keyword entry, cached sample and expansion indexes, filter by key and tempo, Major and Minor matching, ranked results, audition and load.
+- [MPC Expansions and Keygroups](#mpc-expansions-and-keygroups) · pack and program search, artwork, kit previews, pad audition before import, drum program import, up to four drum layers per pad, keygroup .xpm import, note and velocity zones, forward loops and envelopes.
+- [Offline AI Sample Generation](#ai-sample-generation) · optional Stable Audio Open Small runtime, prompt keypad, one-, two- and four-second samples, optional project context, replacement confirmation and generated WAVs.
+
+### Recording, resampling and looping
+- [Recording and input setup](#recording-and-input-setup) · built-in microphone, rear stereo and either mono line input, USB-C audio from a computer, development-build USB interface input, input level and pan, monitoring, IN inserts, wet or dry capture and input meters.
+- [Pad and timeline recording](#record-to-a-pad) · encoder or pad-started sampling, live pad-to-pad chopping, mic tap trim, take naming and assignment, count-in, Arranger audio takes and editable MIDI takes.
+- [Rolling capture](#flexer-and-rolling-capture) · continuously buffered stereo output, audition and trim, saving to the SD card, loading one pad or splitting across pads.
+- [Looper](#looper) · selectable source and loop length, count-in, playback, automatic and manual overdub, undo, Arranger monitoring, active-instrument resampling, input and playback inserts, and export to SD, pad or Arranger.
+- [Vocal recording and lyrics](#vocal-recording-and-lyrics) · lyric keypad, scrolling, selection, copy and paste, cue and rehearsal, headphone prompt, metered takes and recording over the arrangement.
+
+### Sample editing and pad behavior
+- [Sample Edit tool grid](#sample-edit-and-trim) · Trim, Chop, Pad, Tune, Envelope, EQ6, Mod, Stretch, Loop, Stems, Bit Reduce, Channels, Articulations, Flatten Pad, SmartKit and Wave Edit.
+- [Shifted grid](#shifted-sample-edit-grid) · LFO, Layers, Mute Targets, Link To and Mute Group. The shortcuts use the currently selected pad.
+- [Waveform and offline edits](#set-and-commit-a-trim) · exact start and end frames, zoom, waveform navigation, fine markers, crop, normalize, bit reduction, channel conversion, and undo/redo. [Wave Edit](#edit-a-single-chop-or-pad-sample) provides range-based silence, fades, reverse, pitch and gain edits.
+- [Pad playback](#pad--choose-how-a-pad-plays) · one shot or pad hold, mono/poly, mute group, one-way mute targets, one-way linked pad, pad color, fades, glide, copy and clear pad, and live note erase.
+- [Tune and modulation](#tune--pitch-reverse-and-fine-tune) · coarse pitch, reverse, fine tune, key and BPM analysis, rendered pitch, ADSR, six-band EQ, per-pad LFO shape/rate/depth/target/sync/phase, time stretch and varispeed, and sample loops.
+- [Layers](#inspect-the-sounds-and-layers-on-a-pad) · layer velocity range, level, mute and preview, Velocity / Stack, Cycle and Random, and keygroup zone inspection.
+- [Articulations](#retrigger-stutter-and-velocity-repeat) · rhythmic retrigger, hold stutter, velocity repeat, rate and hit limit.
+- [Flatten Pad](#flatten-pad) · render trim, tuning, reverse, fades, gain, pan, envelope, EQ, LFO and live Knob FX to a new WAV, print tails, update live routes, and undo or redo.
+- [Chop and Stems](#chop-and-stems) · Regions, Threshold and Manual Chop, transient sensitivity, persistent markers, zero-crossing snap, fine editing, audition, marker following, slice assignment and per-slice tuning, separation, stem audition and assignment.
+- [SmartKit](#smartkit) · detect and organize hits from a source recording and assemble a playable kit.
+
+### Sequences, timing and note editing
+- [Sequences and timing](#sequences-and-timing) · select, create, duplicate, delete and switch sequences, per-sequence kits and instruments, project and per-sequence tempo and meter, fractional BPM, tap tempo, swing, time correction, straight and triplet Record Quantize, metronome and count-in.
+- [Drum Grid and Piano Roll](#drum-grid-and-piano-roll) · drum hits or pitched notes, step entry, live recording, microtiming, note length, velocity and pan, note and pad labels, row colors and icons, lane order, pad visibility filter, selection and multi-selection, and zoom/navigation.
+- [Grid editing tools](#apply-a-tool-to-the-selection) · draw, select, move, nudge, transpose, resize, change velocity, select all, copy/paste, cut, chop into repeats, strum, flip time or pitch, pan, select range, shape velocity, legato, humanize, randomize and delete.
+- [Sequence audition](#record-quantize-and-undo) · solo-sequence playback or monitoring against the Arranger at project tempo.
+
+### Performance modes and instruments
+- [16 Levels](#16-levels-and-instruments) · Pitch, Velocity, Ratchet, Scales, Chords, Progressions, Patterns and Arpeggiator, root/scale/octave, chromatic or scale-based pitch, and pad velocity mapping.
+- [Note Repeat](#note-repeat-and-triplets) · latch or hold, straight and triplet rates, swing, Ratchet subdivisions, and recording rolls and arpeggios as individual notes.
+- [Instrument browser and presets](#assign-and-record-a-synth) · Sample Kit, Triad-3, Phase FM, Trappezoid, Trappezoid FM, XLand!, Morph, BrassLabMini, Windpipe, Cathedral, Room Keys and compatible native SDK instruments, with factory and user presets, output level, live playing and sequence assignment.
+- [Instrument editors](#triad-3) · polyphonic analog-style oscillators; phase modulation and FM; trap plucks, basses and leads; wavetable morph, unison, sub, noise and 808 synthesis; expressive brass and flute; struck-metal bells; velocity-sensitive Room Keys piano; XLand!'s four-part SD workstation with factory sound library.
+- [Progressions](#browse-curated-progressions) · curated progressions by genre, key, mode and voicing for pad performance and recording.
+
+### Arrangement, Song Mode and automation
+- [Arranger](#arranger) · 32 tracks with Drum, Instrument, Audio and Mix types, timeline cursor, bar sections, horizontal and vertical zoom, follow playhead, loop range, track reorder, track folders, explode drums by pad, fold/unfold, and an overview of folded clips.
+- [Pattern and audio clips](#move-nudge-copy-and-delete-clips) · insert, open, select in a crowded bar, move, nudge, copy, delete, mute, loop, trim, fade, stretch/rate, split/Cut, range editing and offline Wave Edit.
+- [Multi Select and timeline tools](#edit-multiple-clips) · multi-track clip selection, shared trim and fades, move, nudge, mute, copy, erase and undo, copy selected automation lanes, Ripple Insert, Ripple Delete, Duplicate and Insert, Move Section and named markers.
+- [Record and automate](#record-midi-directly-into-arranger) · arm tracks, record or overdub MIDI and audio, add takes or independent parts, apply Note Repeat, capture mixer volume/pan/mute/solo, record insert and Knob FX automation, edit regions and points, and record replacement passes.
+- [Song Mode](#song-mode) · sequence selection grid, ordered entries, bar ranges, repeats, project-tempo playback, performance access through 16 Levels, undo, and conversion to an editable sequence or Arranger clips.
+
+### Mixers, routing and export
+- [Mixers and routing](#mixers-and-routing) · 128 pad channels in eight banks, instrument channels, 32 Arranger tracks, IN, MSTR and Flexer, gain, pan, mute, solo, meters, eight inserts where offered, eight submixes, four shared returns and their sends, and 16 mono USB track outputs alongside stereo Master.
+- [Insert tools](#inserts-and-effects) · select, edit, reorder, copy/paste, bypass, amount, wet/dry mix, factory and SD channel presets, effect presets, live meters and animated editors.
+- [Bounce and export](#save-open-and-export) · single- and multi-track bounce with mute-original or replace, stereo WAV and MP3 mix, aligned track WAVs, separate shared returns, stereo reference, asset collection, and render cancellation.
+- [MotherDucky](#motherducky) · pad or track trigger, mixed pad/track destinations, depth, attack, release, Color, bypass and live gain reduction.
+
+### Built-in mixer inserts
+- [EQ and filters](#effect-catalog) · EQ 6, Tilt EQ, Low Pass, High Pass, Notch, Band Pass and Auto Filter.
+- [Dynamics and cleanup](#effect-catalog) · Compressor, Limiter, Gate, De-Esser, Multiband Comp, Transient Shaper, Expander, Sidechain Comp and Noise Suppressor.
+- [Color and utility](#effect-catalog) · Drive, Saturation, Bitcrusher, Tape Emulation, Amp Sim, Utility, Stereo Width and Auto Pan.
+- [Modulation and pitch](#effect-catalog) · Chorus, Flanger, Phaser, Tremolo, Rotary Speaker, Ring Mod, Vibrato, Doubler, Pitch Correct, Pitch Shifter, Harmonizer and Volume Shaper.
+- [Delay, reverb and repeats](#effect-catalog) · Delay, Vocal Delay, Ping-Pong Delay, Reverb, Spring Reverb, Convolution and Beat Repeat. Effects offered depend on the channel.
+
+### Knob FX and Flexer
+- [Knob FX](#knob-fx) · three live assignments, Master or multiple pads across banks, built-in parameter banks and defaults, compatible installed effects, playback with the panel closed, recordable takes, Arranger lane and automation point editing.
+- [Built-in Knob FX filters and color](#effects) · Off, Low-pass, High-pass, Drive, Chewed Drive, Bitcrusher, Amp Sim, Auto IR, Tape, Vinyl, MPC 3000, MPC 60, SP-1200 and SP-1200 Ring.
+- [Built-in Knob FX space and movement](#effects) · Stereo Delay, Tape Delay, Ping-Pong Delay, Reverb, Room Reverb, Plate Reverb, Ensemble, Multi-Chorus, Chorus, Phaser, Flanger and Tremolo.
+- [Built-in Knob FX dynamics](#dynamics-and-color) · Bus Compressor, Limiter, Pumper, Transient Shaper, Noise Gate and Soft Clipper.
+- [Flexer](#flexer-and-rolling-capture) · Master or Sample source, scratch banks and factory patterns, platter and fader programming, custom patterns, copy, quantize, wet amount and bypass, recorded takes and the Arranger lane.
+- [Plugin Manager](#plugin-manager) · Sample Mods catalog, categories, artwork gallery, descriptions and platform compatibility, releases, install to SD, capability badges, cancel, and direct USB internet sharing. Compatible plug-ins can appear in instruments, Knob FX and mixer inserts according to the bundle.
+
+### Project management
+- [Projects](#save-open-and-export) · browse and open projects, create, save, save as, overwrite/delete confirmations, name keypad and presets, preview WAVs, manual or automatic audition, and Collect All and Save.
+- [Recovery and portability](#recover-unsaved-work) · recovery snapshots, startup Recover/Discard, relative SD media, collection of referenced samples and keygroups, and keeping an editable project alongside rendered audio.
+
+### External gear and computer control
+- [External MIDI](#external-midi) · TRS and USB-C notes, channel 10 pad triggering, external pitched notes, USB-C clock/transport input, global MIDI Out and Live MIDI Out, per-track port/channel, monitor and arm, simultaneous track routing, and local/external/both playback.
+- [USB Host and interface audio](#usb-host-and-interface-audio) · development-build options for peripheral inventory, USB mouse, USB interface input and stereo master output, and returning to computer USB.
+- [SamplOS Remote](#samplos-remote) · USB Network Remote and older USB Screen Sharing, Off/View/Control, browser viewer and optional desktop viewer, fullscreen, mouse and keyboard, pads and transport, direct Arranger clip editing, and OBS capture.
+- [Studio Controller](#studio-controller) · native SamplOS Studio control from the MPC surface over USB MIDI, using the shared standalone screens, projects and sound.
+
 
 ## Getting started
 
@@ -30,7 +114,7 @@ Back up your microSD card. If the MPC Sample already reads it, keep its format a
 Eject the card from the computer. With the MPC powered off, insert the card and turn it on.
 
 ### Use SamplOS with SampleBoot
-Keep the card's current volume name. With SampleBoot installed, copy the ZIP's autorun folder and separate autorun.sh into autorun/mods/SamplOS/ on the card. Copy or merge the ZIP's SamplOS folder at the card root with the stem runtime and offline sample generator. Keep SampleBoot's own startup files at the card root. Start the MPC and select SamplOS from SampleBoot's menu. Keep SamplOS and Expansions at the card root for projects, recordings and expansion samples. To update this installation, replace the SamplOS files inside its mod folder.
+Keep the card's current volume name. With SampleBoot installed, copy the ZIP's autorun folder and separate autorun.sh into autorun/mods/SamplOS/ on the card. Copy or merge the ZIP's SamplOS folder at the card root with the Stem Runtime. Keep SampleBoot's own startup files at the card root. Start the MPC and select SamplOS from SampleBoot's menu. Keep SamplOS and Expansions at the card root for projects, recordings and expansion samples. To update this installation, replace the SamplOS files inside its mod folder.
 
 ### Main screen
 ![The waveform and trim markers sit above the 16 pads. Sequence timing is on the left and CPU and memory are on the right.](manual-images/main.png)
@@ -46,14 +130,9 @@ Press SAMPLE SELECT. Browse with the wheel, push to open a folder, tap a destina
 Press SEQ to open Piano Roll, then SHIFT + B1 to open Drum Grid. Push on empty drum cells to add hits or use SEQ REC and PLAY to record your pads. Press STOP. Open the Arranger with SHIFT + Pad 12 and press B1 to place the current sequence. Press PLAY to hear it.
 
 ### Navigate the display
+The strip above the workspace uses MAIN, SEQ, ARR, MIX, FX, BROWSE and SETUP. The highlighted label shows the active area. With pointer control enabled, click the tabs to navigate. Main shows a bright sample overview with trim and playback markers. The Arranger playhead is yellow while transport runs and the stopped edit cursor is white.
 
-The tab strip shows **Main**, **Seq**, **Arr**, **Mix**, **FX**, **Browse**, and **Setup**.
-In beta .33, press **Minus** or **Plus** from Main to slide between tabs.
-After editing, tap **SHIFT** twice quickly, then press **Minus** or **Plus**
-to resume cycling from the current tab. Turning a knob, tapping a pad, or
-pressing another button gives Minus and Plus back to the page controls.
-Close any open dialog or full-screen editor before using the shortcut.
-With pointer control enabled, click a tab to navigate.
+Press **Minus** or **Plus** from Main to cycle through the tabs. After editing, tap **SHIFT** twice quickly, then press **Minus** or **Plus** to resume cycling from the current tab. Turn a knob, tap a pad, or press another button to return Minus and Plus to their page controls. Close any open dialog or full-screen editor first.
 
 ### Main status
 Press SAMPLE to return to Main. Tap pads to choose and audition sounds. PAD BANK changes the active bank. Main shows the selected waveform, Time Signature, Full Level, Q, TC and the count-in icon.
@@ -62,7 +141,177 @@ During playback, Main and the sequence grid flash the pads hit by the selected s
 
 Q controls whether recording is quantized. TC shows whether a time-correction division is set. Full Level plays live pads at full velocity. CPU and MEM report device usage.
 
+## Changelog
 
+### v0.1.0-beta.157-instruments.35
+
+- **Manual attribution addresses.** The Plugin Manager and Credits and attribution pages now show `Sample Mods (https://samplemods.com)` and `CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)` next to their links.
+
+### v0.1.0-beta.157-instruments.34
+
+- **Arranger clip notes.** Short and first notes near the clip edge are now drawn at every zoom level.
+- **Safer project saves.** Card saves now verify the remote size and project header, and stop an empty project from replacing the card copy.
+- **Desktop Studio recovery.** SamplOS Studio saves a recovery snapshot at quit and every 10 seconds while there are unsaved edits. Card sync keeps newer Mac projects and keeps replaced copies in `SamplOS/Recovery/Previous/`.
+- **Studio Controller.** Held pads stay pressed across pressure messages, and Note Repeat is available from the desktop app with the `N` key.
+
+### v0.1.0-beta.157-instruments.33
+
+- **Tab cycling.** Press Minus or Plus from Main to slide between the seven tabs while the header stays fixed. Double-tap SHIFT after editing to resume cycling from the current tab.
+- **Insert previews.** The insert picker shows interface previews for built-in and compatible installed effects.
+- **Feature index and user manual.** Added a feature-by-feature index to the manual, refreshed illustrations from the current renderer, documented overlooked workflows and compatibility limits, and improved formatting in the browser and on-device editions.
+- **Shifted Sample Edit shortcuts.** Hold SHIFT after opening Sample Edit with SHIFT + CHOP. Pads 2–5 open Layers, Mute Targets, Link To and Mute Group. Pad 1 opens the per-pad LFO.
+- **Display readability.** Clearer page tabs, larger Browser and Projects filenames, a selection-aware filename scroll, a brighter Main waveform, larger bar labels, and distinct Arranger playback and edit cursors.
+- **Display redraws.** Reuse the Main waveform and tab strip between frames. Read transport progress from the published timeline end, including nonzero loop starts.
+- **Arranger and project responsiveness.** Reduced repeated work in transport updates, waveform and automation drawing, MIDI event lookup and PCM publication. Larger projects reuse repeated sample loads and use indexed clip playback.
+- **Browser and playback.** Improved pad and project auditions, folder navigation and background waveform preview loading. Reduced WAV decoding work on large projects.
+- **Pad Layers labels.** The level range now uses a plain hyphen so the complete 0–200% legend renders on the hardware font.
+
+### v0.1.0-beta.157-instruments.31
+
+- **Plugin Manager.** Browse Sample Mods, inspect artwork and supported destinations, and download compatible releases directly to the SD card using shared USB internet.
+- **Community plug-ins.** Use compatible bundles in live Knob FX or mixer inserts, route supported effects to pads, and load native SDK instruments from the instrument browser.
+- **Arrangement edits.** Explode drum tracks by pad, show child clip activity in collapsed folders, and nudge or erase selected clips together.
+- **Live Knob FX.** Assigned effects remain audible after closing the panel. Recorded Arranger clips still control their assigned knobs during playback.
+- **Built-in effect parameters.** Select a knob and press B2 Params to edit controls such as delay time, reverb decay, or Soft Clipper ceiling and output. B3 Defaults resets the selected effect. Save the project to keep the edits.
+- **Flatten Pad.** Bake the pad’s live Knob FX and effect tails into its new WAV. Flatten removes the pad from the affected knobs. Master assignments switch to all 127 other pads. Undo and redo restore the WAV assignment and routes together.
+- **Knob FX routing and takes.** Assign effects to multiple pads across banks. Select and move recorded Knob FX clips directly in Arranger.
+- **Browser and Arranger.** Folder scans run in the background, long WAVs can stream from disk, and large arrangements open and draw more responsively.
+
+### v0.1.0-beta.157-instruments.29
+
+- **MP3 samples.** Search and preview WAV and MP3 files, load MP3s onto pads, and import them into Arranger. MP3s up to fifteen minutes are supported.
+- **Knob FX recording.** Takes capture the initial assigned effects and amounts from bar 1 beat 1.
+- **Explode drum clips.** In Arranger, select a drum clip, press SHIFT + Pad 13, then B3 to create an independent clip per pad in a collapsible folder. Press B2 to collapse or expand it.
+- **Sequence audition.** Press SHIFT + PLAY in Piano Roll or Drum Grid to switch between the current sequence alone and the sequence with the Arranger at project tempo.
+- **Pad Mixer.** Mix all eight pad banks (A–H), with eight insert slots per pad and the built-in Arranger Mixer effects available on every pad.
+- **Expansion search.** SamplOS stores expansion and sample search catalogs on the SD card so subsequent searches can reuse indexed pack, program and sample information.
+- **Project previews.** Automatic project previews start off. Enable them with K1 or audition the selected project manually with a pad.
+- **On-board manual.** The offline illustrated guide covers the new features and their hardware shortcuts.
+
+### v0.1.0-beta.157-instruments.28
+
+- **Stems and SmartKit.** The installer ZIP includes the worker and all four stem models. Extract the ZIP and copy the `autorun` and `SamplOS` folders to the SD card root. Merge `SamplOS` with the existing folder when updating to preserve projects and recordings.
+- **On-board manual.** Press SHIFT + Pad 8 to open Settings, then choose User Manual. The illustrated guide works offline and covers bundled Stems and SmartKit, fractional BPM, and the Piano Roll pad filter and colors.
+
+### v0.1.0-beta.157-instruments.27
+
+- **Fractional BPM.** Project Timing and Sequence Timing have separate whole-BPM and hundredths fields. Use the encoder to enter values such as 90.03 BPM.
+- **Piano Roll.** SEQ opens Piano Roll and SHIFT + B1 switches to Drum Grid. In Piano Roll, SHIFT + PAD FX opens the picker. Filter one or more pads and use the matching colors on notes, pad tiles, and MPC pad lights.
+- **New-project defaults.** New projects start at 90 BPM with 1/16 Time Correct, record quantize, metronome, and count-in enabled. Saved and recovered projects restore their own settings.
+- **Song mode.** Improved note handoffs when moving between sequences.
+
+### v0.1.0-beta.157-instruments.26
+
+- **Live pad erase.** While a sequence plays on Main, hold ERASE and a pad. SamplOS removes that pad’s hits as the playhead reaches them and stops when you release either control.
+- **Sample Edit and Trim.** Start and End show exact frames and times, and the waveform shades audio outside the playable range. Turn K1 or K3 to move a marker, hold SHIFT for single-frame movement, and press SHIFT + B3 to crop.
+- **Pad Tune and Chop.** Tune opened from the tool grid edits the pad. B3 renders pitch and SHIFT + B3 analyzes key and BPM. Chop keeps the source waveform in view, merges the selected edge, and explains common assignment failures.
+- **Background sample edits.** Crop, Normalize, Bit Reduce, and Channels write new WAVs in the background. A finished edit checks its original target before applying.
+- **Audio performance and recovery.** Reduced processing overhead for stereo USB and Arranger playback. Improved recovery from interrupted audio transfers and fixed bugs in recording, slice playback, and stereo echo.
+
+### v0.1.0-beta.157-instruments.25
+
+- **USB MIDI and DAW sync.** Play and record notes or chords from a computer over USB-C. Follow the DAW’s MIDI clock and transport, or send sequenced notes to USB-C or TRS MIDI Out.
+- **Live MIDI Out.** Play DAW instruments from the pads and 16 Levels, including chords, progressions, ratchets, and arpeggios. Pitch mode follows the selected octave, key, and scale.
+- **Arranger MIDI output.** Set a destination and channel per track. Explicitly routed tracks play together as the transport runs. Choose local playback, external playback, or both.
+- **Arranger MIDI input.** Give each sequence track its own input port and channel, turn monitoring on or off, and arm multiple tracks for the same take. Recording follows the armed tracks as you move the cursor.
+- **MIDI Settings.** Expand MIDI in Settings with B2 or an encoder press to find Clock In, Out, Out Channel, and Live MIDI Out together.
+- **Live MIDI sample playback.** Incoming notes use a short fade on abrupt sample starts to reduce clicks.
+
+### v0.1.0-beta.157-instruments.24
+
+- **Copy Automation.** In the Arranger, press B3 to copy a clip or a multi-clip selection. When the clips overlap mixer or insert automation on their tracks, choose which lanes to copy. The footer shows B3 Copy while a clip and an automation lane are selected.
+- **Triplet Record Quantize.** In the Sequencer, B3 cycles through straight and triplet divisions. Triplets are marked T, from 1/4T through 1/128T. Projects saved with a triplet division require this release or later.
+- **Ratchet recording.** Opening 16 Levels from Main keeps rolls on the selected sequence and source pad when you arm recording, even in a project with an Arranger timeline.
+- **Pad and audition playback.** Sample starts and retriggers use a short smoothing ramp to reduce clicks and pops.
+
+### v0.1.0-beta.157-instruments.23
+
+- **Chop and Tune.** Chop follows the tapped pad in the selected sequence. Manual markers and unrecorded slice tuning save with the project. Retuning a recorded slice updates matching hits. Marker gestures can be undone in one step.
+- **Arranger time edits.** Ripple Insert and Ripple Delete add or remove bars across all tracks. Duplicate and Insert and Move Section share the same range editor.
+- **Playback pad lights.** Main and the sequence grid show hits from the selected sequence. Arranger shows hits from every playing sequence.
+- **User manual.** Added clearer AI sample generation setup and a Match Samples walkthrough. Updated recording instructions for the USB-C computer connection, rear inputs and built-in mic.
+
+### v0.1.0-beta.157-instruments.22
+
+- **Clearer setup.** Separate steps cover fresh cards, updates, firmware 1.4.0.8, and SampleBoot. Cards the MPC already reads can keep their current format and volume name.
+- **SamplOS data folder.** New installs use `SamplOS` for projects, recordings, sample edits, and optional audio packs. On launch, existing data moves to the new folder name only when it is available. Existing project references still resolve. If both folders already exist, both are preserved.
+
+### v0.1.0-beta.157-instruments.21
+
+- **Arranger Multi Copy.** Press SHIFT + PAD BANK to select several audio and pattern clips. B3 copies the group with its track placement and spacing intact. Occupied destinations cancel the copy, and one undo removes the whole group.
+- **Aligned track export.** In Arranger, press SHIFT + B3 and choose Aligned Tracks. Track WAVs include inserts and automation. Shared effects returns and a stereo reference mix are included, with every file starting at bar 1.
+- **Collect All and Save.** In Projects, press SHIFT + B1 to collect the editable project and its referenced samples, recordings, and imported keygroups into one folder you can move between cards.
+- **Project recovery.** SamplOS periodically saves a separate recovery snapshot while transport is stopped. At launch, Recover opens the snapshot as an unsaved project, and Discard clears it.
+- **Per-pad Sample Edit LFO.** Hold SHIFT in the Sample Edit grid and tap Pad 1. Each pad has its own LFO, with sine, triangle, and square shapes, pitch, level, pan, and cutoff targets, Hz or tempo-synced rates, and retrigger or free-running phase.
+- **Flatten Pad.** Print trim, pitch, varispeed, reverse, fades, gain, pan, envelope, EQ, and LFO into a new WAV. Baked controls reset to neutral so another layer of processing can be added.
+- **Chop and timing fixes.** The last Manual Chop slice keeps its Tune pitch when you return to Chop or resume adding markers. Sample pitch edits also follow through to sequence playback. The Arranger click follows the playing pattern clip’s time signature.
+- **Plug-in editor artwork.** Plug-in editors can display packaged raster artwork, including updated Channel Strip skins when the plug-in is installed.
+
+### v0.1.0-beta.157-instruments.20.chopsave
+
+- Manual Chop saves the complete marker set for each sequence and source pad, including moved markers and slices never used in recorded notes.
+- Cleared marker sets stay cleared after you save and reopen. Older projects can restore the slices their recorded notes use, and those notes keep their original playback ranges.
+- Assigned slice pads still open Trim after reopening a saved project. Projects saved with the new workspace format require this version or later.
+
+### v0.1.0-beta.157-instruments.20.chopfix
+
+- In zoomed Manual Chop, turn the encoder to select a field and push and turn to pan. Zoom stays anchored while the playhead moves.
+- Pressing CHOP in the Chop editor preserves its workspace. On a newly assigned slice, CHOP opens Trim so the slice stays intact.
+- Saves keep region counts and marker tables consistent, and existing projects with this mismatch can reopen using their valid regions.
+
+### v0.1.0-beta.157-instruments.20.sampleboot
+
+- SamplOS uses the SD card it boots from, regardless of volume name. Install it directly or launch it from SampleBoot on a shared card. Projects saved under the old card label still resolve their SD samples.
+
+### v0.1.0-beta.157-instruments.20.manual
+
+- Added step-by-step setup for the built-in mic, rear mono and stereo inputs, USB-C audio from a computer, and USB audio interfaces. Covers monitoring, wet and dry capture, and recording to pads or the Arranger.
+- Added an Arranger walkthrough from the first beat to a finished mix, including MIDI and audio takes, clip editing, playback and export.
+- Added a dedicated MPC Expansions and Keygroups chapter covering SD card setup, kit audition, program loading, layers and keygroup envelopes.
+- Expanded the mixer and insert FX guides with signal flow, track routing, sends, effect selection, insert order, Mix and bypass.
+
+### v0.1.0-beta.157-instruments.20
+
+- Load MPC Keygroup (.xpm) instruments from the SD card or MPC Expansions and find them by name in Browser search. Keygroups use the exported note and velocity ranges, tuning, envelopes, and forward loops with crossfades.
+- Keygroup chords and progressions release on pad-up. Sample Edit → Envelope starts with the imported settings and applies your edits across 16 Levels.
+- Start an Arranger recording on a Mix or Audio track from the stopped transport. After the headphones prompt, press SAMPLE REC again or B3 to start immediately, or after four clicks with Count-In on.
+- Pitch Correct shows the selected key and scale, with stable knob response and room for long scale names. Press B2 Auto Key to detect the key from recent playback.
+- Sample, keygroup, and expansion searches share an inline cursor and the same blue and green pad lights. Other keypad editors use the same cursor and pad colors.
+
+### v0.1.0-beta.157-instruments.19
+
+- Added per-pad Glide for 808 slides. In Sample Edit → Pad, hold SHIFT and turn K3 to set the glide time from Off to 500 ms. Tap different notes in 16 Levels Pitch or Scales to slide from the previous pitch, even after releasing the first pad.
+- Pads flash when notes play on Main and in the Arranger. Set each pad's color with K3 on the Pad tab.
+- In Chop, press SHIFT + ERASE to toggle zero-crossing snap for markers and reduce clicks at slice boundaries.
+- Browse MPC Expansions on the card with artwork and kit previews. Audition kit sounds on the pads before loading and open imported layers with SHIFT + B3 on the Pad tab. Improved WAV lookup for third-party kits, including filenames with extra spaces and longer WAVs.
+- Press SHIFT + B1 in the sample browser to enter a keyword with the pads. Press SHIFT + B3 to match the results to the project's key and tempo. Moving through WAV results previews the highlighted sound.
+
+### v0.1.0-beta.157-instruments.18
+
+- The firmware 1.4 USB Network Remote viewer uses the browser window and has a dedicated Full screen action.
+- The viewer draws the native 320 × 240 feed directly at the display's physical pixel size with smoothing disabled.
+- The manual covers fullscreen, its black borders, and how to avoid disconnects caused by duplicate viewer tabs.
+
+### v0.1.0-beta.157-instruments.17
+
+- Built-in mic pad takes automatically trim 40 ms after a start-pad tap and 30 ms before a stop-pad tap, with short fades at those edges.
+- Built-in mic monitoring is off by default for pad sampling. Enable it manually on the Arranger Mixer’s IN channel.
+- SHIFT + SAMPLE opens the IN source picker. SHIFT + CHOP opens the Sample Edit tool grid.
+- Start with the encoder and finish with STOP or the encoder to capture the full take without pad-triggered trimming.
+
+### v0.1.0-beta.157-instruments.15
+
+- Increased label size and contrast in Large Text mode on the MPC Sample's 320 × 240 display.
+- Made the main action in each control-strip slot easier to read, with the knob or button ID underneath. Holding SHIFT brings alternate actions into the larger row.
+- Widened the Stretch tab so its full name fits, and gave grid editing instructions their own line. The grid shows a selected note's pan readout alongside recording status.
+- Updated the Text Size instructions in the user manual. Large is the default, and Standard remains available in Settings.
+
+### v0.1.0-beta.157-instruments.14
+
+- Added direct Chop recording into the current sequence. Slice hits share the source pad's grid lane and retain their slice bounds, tuning, and reverse settings.
+- B3 assigns slices to separate pads in a shared mute group. Pitched chops audition immediately, and the waveform playhead follows the triggered slice.
+- Stretch Length renders pitch and duration together. Lengthening lowers pitch, shortening raises it, and Chop and Tune use the rendered sample.
+- Main pad recording starts on a pad tap and ends on another tap or STOP. Updated sample pitch, Tap Tempo, and empty Arranger take handling.
 
 ## Hardware shortcuts
 
@@ -156,7 +405,10 @@ Keep the .xpm and its WAVs together on the card. If you see **Missing or ambiguo
 ## Samples and browsing
 
 ### Sounds browser
-![The browser shows five files. The highlighted WAV is ready to preview or load to the destination pad.](manual-images/browser.png)
+![The Browser shows folders above the files. The highlighted WAV is ready to preview or load to the destination pad.](manual-images/browser.png)
+
+### Read long names and load long files
+The selected filename starts at the left. If it exceeds the available width, it pans to the end, pauses, then returns. Folder scans run in the background. Wait for the current folder to finish loading before picking a file. Supported long WAVs can stream from the SD card when assigned to a pad. Keep the referenced WAV on the card while playing or reopening the project. Use Collect All and Save to move an editable project and its media together.
 
 ### Fill pads from one browser
 Press SAMPLE SELECT or B3 on Main. Turn the wheel to highlight a source, folder, WAV or MP3. Push to open the source or folder. B1 moves back, then returns to the previous screen from the root.
@@ -190,10 +442,10 @@ Turn the encoder to browse ranked audio files. Press **B2** or **PLAY** to audit
 
 ### AI Sample Generation
 
-The beta .32 installer includes the offline sample generator and its models. Copy or merge the ZIP's **SamplOS** folder at the microSD card root. The included AI files work offline without an additional download.
+The optional AI pack includes the offline runtime and model files. If you already have the **Full Install** package, use its supplied AI folder. You can also use a separately obtained SamplOS AI pack.
 
-1. Check that `SamplOS/AI/sat-generate`, `SamplOS/AI/sat-generate-a55` and `SamplOS/AI/Models/` are on the card. Keep the supplied names and folder layout.
-2. Eject the card safely and start SamplOS. If Generate Sample cannot find the runtime, check the folder layout and that the model files were fully extracted.
+1. With the card mounted on your computer, copy the pack’s **AI** folder into **SamplOS** at the card root. The runtime and model folder should be at `SamplOS/AI/sat-generate` and `SamplOS/AI/Models/`. Keep the supplied names. Some packs also include an optimized `sat-generate-a55` runner.
+2. Eject the card safely and start SamplOS. If Generate Sample asks you to copy the pack, check the folder layout and that the model files were fully extracted.
 3. Leave space on the card for the generated WAVs.
 With transport stopped, tap the destination pad on the main screen, then press
 **SHIFT + KNOB FX**. You can also open **SHIFT + Pad 8 > Generate Sample**.
@@ -230,6 +482,9 @@ Press SHIFT + CHOP from an editor to reopen the grid. Press SAMPLE without SHIFT
 
 Link To and Mute Group open the Pad editor with that field already selected. Release SHIFT and use the fader to set its value.
 
+### Shift-bank shortcut tiles
+![While holding SHIFT, Pads 1–5 open LFO, Layers, Mute Targets, Link To and Mute Group.](manual-images/sample-tools-shift.png)
+
 ### Sample Edit pad map
 Top row, Pads 13–16: Trim, Chop, Pad and Tune.
 Next row, Pads 9–12: Envelope, EQ6, Mod and Stretch.
@@ -253,6 +508,11 @@ In Trim, turn K1 to move Start, K2 to zoom up to 16×, and K3 to move End. The w
 ### Erase a pad live on Main
 
 While a sequence plays on Main, hold ERASE and hold the pad you want to edit. SamplOS removes that pad’s hits as the playhead reaches them. Release either control to stop. Other pads keep playing.
+
+### Copy or clear a pad
+On Main, tap the source pad. Hold **SHIFT + ERASE**, then tap the pads that should receive the copy. Release ERASE or SHIFT to apply the copy to those destinations.
+
+To clear an assignment, stop playback, hold **ERASE**, and tap the loaded pad. Press **B1** to confirm or **B2** to cancel. This removes the sample, layers or keygroup assignment from that pad. During playback, ERASE + pad removes sequenced hits as the playhead reaches them.
 
 ### Reverse a sample
 Tap a sample pad and press SHIFT + LOOP on Main or in Sample Edit to toggle Reverse. Press the shortcut again to return to forward playback. The setting saves with the pad.
@@ -299,6 +559,9 @@ Press SHIFT + Minus to restore the previous pad settings or WAV. Press SHIFT + P
 
 ### Set one-way mute targets
 From the Pad tab, press B3 Mute Targets, or open the Sample Edit grid with SHIFT + CHOP and tap Pad 3 while holding SHIFT. Tap each pad the source should cut off when hit. Tap a target again to remove it. Use Pad Bank to select across banks and B1 to return. Hitting a target has no effect on the source unless you assign the reverse relationship too.
+
+### Pad Layers panel
+![Select a layer with the encoder. Preview with B2 and choose the pad’s layer mode with B3.](manual-images/pad-layers.png)
 
 ### Articulations panel
 ![This example uses Hold Stutter at four hits per beat, with a maximum of three hits.](manual-images/articulations.png)
@@ -568,6 +831,16 @@ Select a sound pad, then press SHIFT + 16 LEVELS to enter the performance page. 
 
 In Scales, K1 sets the key, K2 selects the scale, and K3 shifts the octave. Turn the wheel to step through scales or hold SHIFT and turn it to step through keys. Pad 1 plays the root.
 
+### Scales, Chords and Patterns
+The selectable scales are Chromatic, Major, Natural Minor, Harmonic Minor, Pentatonic Major, Pentatonic Minor, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian, Blues, Flamenco, Gypsy, Hungarian Gypsy, Persian, Major Bebop and Whole Tone. Change the root to transpose the playing layout. Chromatic Pitch keeps the original semitone layout.
+
+Chords plays a chord from one pad. Progressions maps a curated set of chords across the pads and supports strum. Patterns repeats a playing pattern while a pad is held. Use the current K1–K3 legend in each mode for root, scale, octave or pattern controls. Arm SEQ REC and start transport to capture the resulting notes.
+
+### Chord shapes and pattern pads
+Chords maps Pads 1–16 to MAJ, MIN, MAJ7, MIN7, SUS4, 6, DIM, AUG, 5TH, MIN8, MAJ8, SUS2, DIM7, DOM7, M/M7 and M7S4. The root control transposes the entire layout.
+
+Patterns maps Pads 1–16 to 1/4, 1/8, 1/16, OFF, TRAP, SYNC, DBL, ALT, SPARSE, BACK, BOUNCE, FILL, ROLL, REV, SWING and BUSY. Hold a pad to repeat its rhythmic pattern and release it to stop. Start playback and arm SEQ REC to record the hit pattern into the current destination.
+
 ### Triplet Note Repeat controls
 ![With triplet Note Repeat active, the Main screen labels B1–B3 with triplet divisions.](manual-images/note-repeat-triplets.png)
 
@@ -585,7 +858,7 @@ When you open 16 Levels from Main, arm SEQ REC to record rolls to the selected s
 In 16 Levels, cycle to Ratchet and enable Note Repeat. With the transport running, Pad 1 uses the selected repeat rate. Higher pads add faster subdivisions. A pad pressed mid-beat joins the shared grid, and rolls follow swing. Release the pad to stop adding hits. Recorded hits keep the same timing.
 
 ### Arpeggiator screen
-![The Arpeggiator shows its root, scale, octave, and selected triplet division.](manual-images/arpeggiator.png)
+![The Arpeggiator shows its root, scale, octave and selected rate.](manual-images/arpeggiator.png)
 
 ### Arpeggiator
 Press SHIFT + 16 LEVELS until **Arpeggiator** appears. Hold several pads to cycle through their scale notes from low to high. K1 sets the root, K2 selects the scale, and K3 sets the octave. Turn the wheel to choose a straight or triplet rate.
@@ -601,7 +874,7 @@ Instrument pads follow the key, scale and octave from 16 Levels > Scales even wh
 Move the physical slider on Main or in the instrument editor to adjust the synth output. This changes the saved OUTPUT control for the current sequence and preserves the individual oscillator levels.
 
 ### Assign and record a synth
-On Main, the grid or a MIDI Arranger track, press SHIFT + SAMPLE SELECT. Choose Triad-3, Phase FM, Trappezoid, Trappezoid FM, XLand!, Morph, BrassLabMini, Windpipe or Cathedral in the instrument browser. Choose a preset and assign it to the current sequence.
+On Main, the grid or a MIDI Arranger track, press SHIFT + SAMPLE SELECT. Choose Sample Kit, Triad-3, Phase FM, Trappezoid, Trappezoid FM, XLand!, Morph, BrassLabMini, Windpipe, Cathedral, Room Keys or an installed instrument. Push the encoder or press B3 to load it onto the current sequence. Sample Kit plays that sequence’s assigned pads. For a synth or instrument, choose its sound in the preset browser or editor.
 
 Turn the encoder to move through the editor and use K1, K2 and K3 to change the three controls on screen. B2 opens presets. Use the pads or 16 Levels to play, then record to the grid or Arranger with SEQ REC.
 
@@ -737,7 +1010,7 @@ Choose a Morph preset ending in 808. Start with Atlanta 808, Atlanta Long 808 fo
 
 ### Play and shape brass
 
-Press SHIFT + SAMPLE SELECT from Main, a sequence grid or a MIDI Arranger track. Choose BrassLabMini and push the encoder. Press B2 for 12 presets. Try Room Tuba in the lower octaves, Brass Hit for short stabs and Alley Section for chords. Use SEQ REC to record the pads and the slider to set output level.
+Press SHIFT + SAMPLE SELECT from Main, a sequence grid or a MIDI Arranger track. Choose BrassLabMini and push the encoder. Press B2 to browse 18 sampled presets. Choose Clean Trumpet, Clean Muted Trumpet, Clean Trombone, Clean French Horn, Clean Flugelhorn or Clean Tuba for dry brass. Try Room Tuba in the lower octaves, Brass Hit for short stabs and Alley Section for chords. Use SEQ REC to record the pads and the slider to set output level.
 
 The encoder switches between two control pages. On page one, K1 Pressure controls intensity and brightness, K2 Humanize adds natural pitch and breath variation, and K3 Air adds breath noise. On page two, K1 Attack sets how quickly the note speaks, K2 Release sets how long it rings after pad-up, and K3 Color adjusts how much upper harmonic content comes through. BrassLabMini supports up to four simultaneous notes during playback.
 
@@ -756,6 +1029,17 @@ Turn the encoder to move between the seven control pages. On page one, Air adds 
 Hold SHIFT and press SAMPLE SELECT on Main, in a sequence grid or on a MIDI Arranger track. Choose Cathedral and push the encoder. Press B2 to browse 32 presets. Start with Cathedral Toll for a deep church bell, Silver Handbell for a smaller strike, Tubular Strike for chimes, or Atlanta Glass for a trap melody. The bank also has bronze temple bells, sleigh bells, cowbells and singing bowls.
 
 Turn the encoder to change pages. On page one, Profile chooses the bell body, Bright changes the upper partials, and Ring changes how long the metal resonates. On page two, Mallet changes strike hardness, Strike adds impact noise and Damp shortens the resonance. On page three, Spread changes the tuning of the upper partials, Hum adds the low tone and Shimmer adds movement to the ring. Harder pad strikes bring out more upper harmonics. The slider sets output level. Record with SEQ REC.
+
+## Room Keys and installed instruments
+
+### Room Keys
+Open the instrument browser with SHIFT + SAMPLE SELECT, choose **Room Keys**, and push or press **B3**. The velocity-sensitive piano has three presets: **Room Piano**, **Soft Piano** and **Bright Piano**. Use the editor’s **Bright**, **Release** and **Output** controls to adjust tone, note tails and level. Use the pads, 16 Levels or external MIDI to play. Record with SEQ REC and save the project with the instrument assigned to its sequence.
+
+### Room Keys in the instrument browser
+![Room Keys appears with the built-in instruments and offers three velocity-sensitive piano voicings.](manual-images/room-keys.png)
+
+### Native SDK instruments
+In [Plugin Manager](#plugin-manager), choose the **Instruments** category to find compatible native SDK builds. Keep the full bundle in `VST2 Plugins` on the card and restart SamplOS after installing an instrument. Look for its name after the built-ins in the instrument browser. Select and load it onto the active sequence. The instrument’s editor exposes the controls provided by that plug-in. Keep the bundle on the card when reopening projects that reference it.
 
 ## XLand!
 
@@ -776,7 +1060,7 @@ Turn the encoder to select part A, B, C or D. **K1** adjusts level, **K2** adjus
 ## Arranger
 
 ### Timeline and sections
-![The Arranger shows Intro and Verse 1 above drum and audio clips. The yellow line is the playhead.](manual-images/arranger.png)
+![Intro and Verse markers identify sections above the clips. The yellow line shows the running playhead.](manual-images/arranger.png)
 
 ### Navigate the song
 Open Arranger with SHIFT + Pad 12. Turn the encoder to move the edit cursor across bars. Hold SHIFT while turning to select another track. The top-right readout shows your bar, track number and type. Push the encoder to select the clip overlapping that bar and track.
@@ -987,7 +1271,7 @@ Press **B3** to open the conversion choices. **B2 Sequence** makes a new editabl
 ## Knob FX
 
 ### Performance controls
-![K1 applies Low-pass to pad A2. K2 and K3 apply Tape Delay and Plate Reverb to Master. The red rings show the live amounts.](manual-images/knob-fx-performance.png)
+![K1 applies Low-pass to pad A2. K2 and K3 apply Tape Delay and Plate Reverb to Master. The rings and percentages show the live amounts.](manual-images/knob-fx-performance.png)
 
 ### Pick an effect and destination
 Press KNOB FX. Move K1, K2 or K3 to focus that knob, or push the encoder to cycle through them. Turn the encoder to choose an effect for the highlighted knob. Each knob has its own effect, destination and amount. Choose Off to disable that knob.
@@ -1004,6 +1288,12 @@ Pad Knob FX runs after the pad inserts and before the Arranger track mix. Pads w
 
 ### Effects
 Delays include Stereo, Tape and Ping-Pong. Reverbs include Reverb, Room and Plate. For movement, try Ensemble, Multi-Chorus, Chorus, Phaser, Flanger or Tremolo. Low-pass removes highs, and High-pass removes lows.
+
+### Knob FX parameter editor
+![Press B2 Params on a built-in effect to open its parameter banks.](manual-images/knob-fx-params.png)
+
+### Knob FX pad routing
+![The routing grid shows which pads the selected knob affects.](manual-images/knob-fx-routing.png)
 
 ### Dynamics and color
 Bus Compressor, Limiter, Pumper, Transient Shaper, Noise Gate and Soft Clipper shape dynamics. Pumper creates a tempo-synced ducking effect. Drive, Chewed Drive, Amp Sim and Auto IR add color. Auto IR blends two built-in cabinet responses based on input level.
@@ -1165,11 +1455,11 @@ In the mute view, tapping a physical pad toggles its mute and SHIFT + pad toggle
 
 The Pad Mixer includes the Arranger Mixer’s built-in effects, including Pitch Correct, modulation, Tape, Amp Sim, Rotary Speaker, advanced delays, Multiband Comp, and the other utility, filter and dynamics effects. Each pad has independent settings.
 
-Press PAD FX to open the selected pad's eight insert slots. In the insert list, turn the encoder to choose a slot, hold SHIFT and turn to choose an effect, or use +/− to select another pad across the banks. PAD BANK also changes the bank while in inserts. Push the encoder to edit the selected effect and use B1 to return to the insert list, then to the Pad Mixer.
+Press PAD FX or push the encoder to open the selected pad's eight insert slots. In the insert list, turn the encoder to choose a slot, hold SHIFT and turn to choose an effect, or use +/− to select another pad across the banks. PAD BANK also changes the bank while in inserts. Push the encoder to edit the selected effect and use B1 to return to the insert list, then to the Pad Mixer.
 
 Sample and mixer level controls use a logarithmic taper. On channels with gain above unity, 0 dB is three-quarters up the throw. The top gives about +6 dB, and the bottom silences the channel. Instrument output reaches 0 dB at the top.
 
-With an instrument loaded, MUTE opens a single Instrument Mixer channel. Set channel volume with K1 or the fader. Press B2 or PAD FX to open its eight inserts. This uses the same effect list and editor as the Arranger Mixer. Turn the encoder to select a slot, turn K3 to choose an effect, and push the encoder to open its controls. Use B1 to go back. Insert settings save with the project.
+With an instrument loaded, MUTE opens a single Instrument Mixer channel. Set channel volume with K1 or the fader. Press B2, PAD FX or push the encoder to open its eight inserts. This uses the same effect list and editor as the Arranger Mixer. Turn the encoder to select a slot, turn K3 to choose an effect, and push the encoder to open its controls. Use B1 to go back. Insert settings save with the project.
 
 SampleKits and SmartKits run through Pad Mixer FX, then Arranger Track FX, then output. Instruments run through Instrument Mixer FX, then Arranger Track FX, then output.
 
@@ -1267,7 +1557,7 @@ To hear why order matters, try **EQ6 → Compressor** on a vocal. Cutting bass i
 Stop playback, return to the insert list, and highlight the effect. Press **SHIFT + Minus** to move it earlier or **SHIFT + Plus** to move it later. In Arranger Inserts you can also press **B2 Move**, turn the encoder to position the insert, then press **B2** or push to leave Move mode. Resume playback at the same bar and compare. Save the project once the chain is set.
 
 ### Choose and edit inserts
-On the selected track in the mixer, press PAD FX or SHIFT + B1 to open inserts. Turn the wheel to choose a slot. Hold SHIFT while turning to select an effect. Push to open its editor. The knob legend names the selected parameter and any shifted alternatives.
+On the selected track in the mixer, press PAD FX or SHIFT + B1, or push the encoder, to open inserts. Turn the wheel to choose a slot. Hold SHIFT while turning to select an effect. Push to open its editor. The knob legend names the selected parameter and any shifted alternatives.
 
 Effects with a rack faceplate open full screen with live displays. Turn the wheel to select a parameter and use the slider to change it. On effects with dedicated encoder controls, K1–K3 also adjust parameters. The knobs, values and animations stay visible while you edit.
 
@@ -1287,11 +1577,11 @@ Stop playback before recalling. Highlight a preset, push the encoder or press B2
 
 ### MPC Sample community effects
 
-Extract the entire effect bundle into `VST2 Plugins` at the root of the microSD card, with its `plugin.json` directly inside the bundle folder. Use the MPC Sample ARM64 build and keep the bundle’s resources together. SamplOS scans this folder when it starts. Try SampleMods’ **Knob FX** category for effects that ship MPC Sample builds.
+Extract the entire effect bundle into `VST2 Plugins` at the root of the microSD card, with its `plugin.json` directly inside the bundle folder. Use the MPC Sample ARM64 build and keep the bundle’s resources together. SamplOS scans this folder when it starts. Try [Sample Mods](https://samplemods.com/)’ **Knob FX** category for effects that ship MPC Sample builds.
 
-In Pad, Arranger Track or Master inserts, hold **SHIFT** and turn the encoder to find the effect after the built-ins. Push the encoder to edit it. The standard editor uses **K1–K3** for the effect’s first bank and **SHIFT + K1–K3** for the second. Use the **fader** for the insert’s wet/dry mix and **B3** for bypass. The Looper’s input and playback inserts offer the same editor. Projects and supported mixer presets keep the mapped insert settings.
+In Pad, Arranger Track or Master inserts, hold **SHIFT** and turn the encoder to find the effect after the built-ins. Push the encoder to edit it. The standard editor uses **K1–K3** for the effect’s first bank and **SHIFT + K1–K3** for the second. Use the **fader** for the insert’s wet/dry mix and **B3** for bypass. The Looper’s input and playback inserts offer the same editor. Projects and supported mixer presets keep the mapped insert settings. A performance insert can use the 16 pads and set their lights while its editor is open; for example, XYGrid matches the pad lights to its on-screen grid and glows the active pad yellow.
 
-On the **KnobFX** page, turn the encoder to assign the effect to the selected performance knob. The knob blends the effect into Master using its factory settings. Record that blend into a KnobFX take the same way you record a built-in effect.
+On the **KnobFX** page, turn the encoder to assign the installed effect to the selected performance knob. Use **B3 Pads** to route it to selected pads across banks or choose **B2 Master** from the routing page. The live knob controls the blend. Record that blend into a Knob FX take the same way you record a built-in effect. Use the available parameters offered by the editor for the selected effect.
 
 ### Move, copy, or paste an insert
 Stop the transport and highlight a slot in the insert list. SHIFT + Minus moves it earlier and SHIFT + Plus moves it later. In Arranger Inserts, B2 enters Move mode. Turn the encoder to move the slot. Press B2, B1 or push the encoder to exit Move mode.
@@ -1329,7 +1619,7 @@ To estimate the song key, play the backing track for a few seconds before singin
 Center K3 for Live mode. Moving K3 off center adds formant processing and latency. Give the detector one voice at a time. On IN, B3 toggles monitoring. Hold SHIFT and push the encoder in the IN insert editor to bypass or re-enable the effect. On other Arranger channels, press B3 to bypass or re-enable it. Use REC WET on IN to print the effect into your recording.
 
 ### Tape Emulation
-![The Tape Emulation editor shows the animated reels and the character controls.](manual-images/tape.png)
+![Tape Emulation shows the reels, current tape speed, Drive, Mix and Wow / Wobble.](manual-images/tape.png)
 
 ### Tape and automation
 Tape Emulation adds tape color, wobble, flutter and crackle. Its reels animate in the editor. Use its controls to set the amount and wet/dry blend.
@@ -1342,7 +1632,7 @@ Open the Arranger Mixer with SHIFT + MUTE. Select IN for a live instrument, or c
 The top strip shows the current K1–K3 assignments. Turn the encoder to move through parameters and reveal the next bank. Press SHIFT + B2 to cycle factory presets. In the Arranger insert list, use SHIFT + B3 to toggle bypass on the highlighted slot. In an open insert editor, use B3 on a track or bus. On IN, B3 controls monitoring and SHIFT + encoder push toggles bypass. Save the project to keep the settings and automation.
 
 ### Amp Sim for live guitar editor
-![Amp Sim shows four cabinet choices and an output meter.](manual-images/amp-sim.png)
+![Amp Sim shows the selected cabinet, Drive and Mix controls, and the output meter.](manual-images/amp-sim.png)
 
 ### Amp Sim for live guitar
 Choose IN, select the correct input source, and enable input monitoring before opening the insert. On the first bank, use Drive for breakup, Mix for the dry/effected blend, and Cab to choose Tweed 1x12, Silver 2x12, Red Stack 4x12 or Rust 2x10. The red frame follows the selected cabinet.
@@ -1364,7 +1654,7 @@ Trim changes gain from -24 to +24 dB and Mix blends the original and processed s
 Threshold sets the level below which the signal gets quieter. Increase Ratio to reduce more room sound between notes. Attack sets how fast the signal opens when it gets louder. Release sets how quickly low-level sounds are pushed back down. Start with Gentle for a less obvious effect or Drum Clean for a more defined gate-like response.
 
 ### Sidechain Comp editor
-![Sidechain Comp shows the transfer curve and the chosen trigger track.](manual-images/sidechain-comp.png)
+![Sidechain Comp shows input and reduction meters alongside Threshold, Mix and the trigger track.](manual-images/sidechain-comp.png)
 
 ### Sidechain Comp
 Put the insert on the channel you want to duck. Set Source to the Arranger track that should trigger it, such as a kick on Track 1. Lower Threshold until the key signal drives the effect, then set Ratio and Mix. Shorten Attack for a faster dip. Lengthen Release for a longer swell. The key can be any of the 32 Arranger tracks.
@@ -1389,13 +1679,13 @@ Harmonizer adds two fixed-interval voices relative to the incoming pitch. Set Vo
 Let the effect hear some audio while Hold reads Live. Choose a note Division for the capture length. Switch Hold on to loop the recent audio, then return to Live to release it. Gate shortens the audible portion of each repeat. Use Mix for parallel repeats, or record Hold changes as insert automation in the Arranger.
 
 ### Volume Shaper editor
-![Volume Shaper displays the gain curve for the selected rhythm.](manual-images/volume-shaper.png)
+![Volume Shaper shows input and output meters, Depth, Mix and the tempo division.](manual-images/volume-shaper.png)
 
 ### Volume Shaper
 Depth sets how far the level falls. Division follows the project BPM. Curve changes the shape of the recovery and Phase shifts where the dip lands within each cycle. Try Quarter Pump for a steady swell or Eighth Pulse for a faster rhythm.
 
 ### Ping-Pong Delay editor
-![The Ping-Pong Delay editor shows alternating echoes.](manual-images/ping-pong-delay.png)
+![Ping-Pong Delay shows the delay time, Mix, Feedback, and its input and echo display.](manual-images/ping-pong-delay.png)
 
 ### Ping-Pong Delay
 With Sync on, Time selects a note division. With Sync off, Time is in milliseconds. The first echo starts on the left and feedback alternates between channels. Use Feedback to set the number of echoes, Ratio to offset the right-channel time, and Width for stereo separation. HPF removes low end. Damp darkens later repeats. Reso and Reso Freq add emphasis to the tail.
@@ -1540,7 +1830,7 @@ After recording a complete loop, press STOP, then press SHIFT + B3. Choose **Arr
 ## Settings and SD Card Access
 
 ### Settings
-![The Settings page shows performance toggles, device options and this manual.](manual-images/settings.png)
+![The top of Settings shows performance toggles, SD Card Access and the USB display sharing option.](manual-images/settings.png)
 
 ### Large Text settings
 ![The Text Size setting shows Large selected, with bigger labels and brighter text.](manual-images/text-size-large.png)
@@ -1552,10 +1842,10 @@ Hold SHIFT and press Pad 8 to open Settings. Scroll to Text Size and press B2 or
 Press SHIFT + Pad 8. Turn the wheel or use minus and plus to move. B2 or push changes a setting or opens its page. Count-in, metronome, Record Quantize and Full Level update immediately. B1 goes back.
 
 ### Open the built-in manual
-Press SHIFT + Pad 8, select **User Manual**, then press B2 or push the wheel. Turn the wheel to choose a chapter and push to open it. Turn the wheel or use B2 and B3 to move between pages. Press B1 to go back.
+Press SHIFT + Pad 8, select **User Manual**, then press B2 or push the wheel. The first chapter is the Feature Index. Push to open it, then turn the wheel or use B2 and B3 to browse the feature groups. B1 returns to Contents, where you can choose the chapter named in the index. On an illustrated page, push to zoom in and press B1 or push again to return.
 
 ### Open Generate Sample
-Choose **Generate Sample** in Settings to create an offline one-shot. The AI Sample Generation section in Samples and browsing covers the included offline generator and prompt controls.
+Choose **Generate Sample** in Settings to create an offline one-shot. The AI Sample Generation section in Samples and browsing covers the optional AI pack and prompt controls.
 
 ### Find About and the build version
 In Settings, scroll past Generate Sample. Select About and press B2 or push the encoder to see the SamplOS version, the VigoBeatz logo and the website. Press B1 to return to Settings.
@@ -1578,11 +1868,17 @@ If the MPC says to return the card or wait for a task, cancel the dialog, finish
 
 Connect the MPC Sample with a USB-C data cable and enable USB networking. On your computer, share its internet connection to the MPC USB Ethernet interface. On macOS, choose **System Settings → General → Sharing → Internet Sharing**, share from the connection that has internet access, and select the MPC’s USB Ethernet interface under **To devices using**. On Windows, enable **Internet Connection Sharing** on the computer’s internet adapter and select the MPC USB Ethernet adapter. Leave the SD card mounted on the MPC.
 
-On the MPC, hold **SHIFT** and press **Pad 8** to open Settings. Choose **Plugin Manager** and press **B2 Scan**. Use **B3 Type** to switch among Knob FX + Inserts, Instruments, and Other Plug-ins. Turn the encoder to browse and push it to open the plug-in’s overview. The **Knob FX** and **Mixer Insert** labels show where you can use the effect. Press **B3 About** for the full description, firmware, price, and licence when listed. Turn the encoder to scroll long descriptions. Push the encoder over the overview to open the artwork gallery, then turn the encoder to flip through screenshots. Catalog data comes from [Sample Mods](https://samplemods.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+On the MPC, hold **SHIFT** and press **Pad 8** to open Settings. Choose **Plugin Manager** and press **B2 Scan**. Use **B3 Type** to switch among Knob FX + Inserts, Instruments, and Other Plug-ins. Turn the encoder to browse and push it to open the plug-in’s overview. The **Knob FX** and **Mixer Insert** labels show where you can use the effect. Press **B3 About** for the full description, firmware, price, and licence when listed. Turn the encoder to scroll long descriptions. Push the encoder over the overview to open the artwork gallery, then turn the encoder to flip through screenshots. Catalog data comes from [Sample Mods](https://samplemods.com/) (https://samplemods.com) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (https://creativecommons.org/licenses/by/4.0/). See **Credits and attribution** for the full notice.
 
 Open a compatible listing and press **B2 Releases**. Turn the encoder to choose a ZIP if there are several, then press **B3 Install**. SamplOS writes the complete plug-in bundle into `VST2 Plugins` on the SD card. New effects appear in the **KnobFX** selector and supported mixer inserts as soon as SamplOS loads them. Native SDK instruments appear after restarting SamplOS. Listings for other hosts show which host they require. Existing plug-in folders are kept when an installation would use the same folder or ID.
 
 Leave **SD Card Access** closed while using the manager. **B1 Cancel** ends a pending scan or install. If Scan reports no DHCP offer, check that Internet Sharing targets the MPC USB Ethernet interface. If sharing is already on, reconnect the USB data cable, wait for the USB Ethernet interface to come back, and press **B2 Scan** again.
+
+### Plugin Manager catalog
+![The catalog has Scan and Type actions to load and filter compatible listings.](manual-images/plugin-manager.png)
+
+### Credits and attribution
+Plugin Manager catalog data and listing artwork come from [Sample Mods](https://samplemods.com/) (https://samplemods.com). The catalog data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (https://creativecommons.org/licenses/by/4.0/). SamplOS filters the catalog for compatible hosts and shows the maker name for each listing. Installed plug-in releases, artwork and other content remain the work of their creators.
 
 ### SD Card Access
 ![The card-access screen shows where the SD card is mounted and when it is safe to return it.](manual-images/sd-card.png)
@@ -1591,6 +1887,11 @@ Leave **SD Card Access** closed while using the manager. **B1 Cancel** ends a pe
 Stop playback and recording. In Settings, choose SD Card Access and press B2 to share. Eject the drive on the computer before pressing B2 to return it to SamplOS.
 
 Disconnect screen viewers first. An SD boot update goes in the autorun folder on the card. After verified copy and safe eject, exit Card Access and reboot to load the update.
+
+### USB Host and interface audio
+The current release Settings menu exposes computer USB-C audio/MIDI, remote viewing and SD Card Access. The direct **USB Host** and **USB Interface Playback** settings are development features excluded from the release menu while hardware support is being verified.
+
+On a build that exposes USB Host, stop the transport and finish card operations. Open **Settings → USB Host** and press **B3 Start**. Use a wall-powered hub and follow the on-screen connection prompt. The device list shows detected peripherals. On an active session, **B2** toggles stereo Master output to a compatible USB audio interface. For interface input, choose **USB Interface** in Input Source when offered. **B3 End** closes the host session so the USB port can return to its computer-facing role. Computer remote viewing and card sharing use the other USB role.
 
 ## External MIDI
 
@@ -1670,6 +1971,15 @@ In Control mode, click supported pads, grid and Arranger cells, browser entries,
 
 The surrounding controls provide pads, B1–B3, encoder push and rotation, modes, knobs, fader and transport. Click Shift once to hold it and again to release it.
 
+### Edit Arranger clips with a pointer
+In Control mode, stop transport and close clip or automation dialogs. Click a clip to select it. Drag its body to move it to a compatible track or timeline position. Drag a visible left or right edge to trim it. Release to commit the edit and use SHIFT + Minus to undo. Click an empty cell to move the Arranger cursor. On the Knob FX lane, click a take to select it and drag horizontally with transport stopped. Open the automation editor with the encoder when you want to edit points.
+
+### SamplOS Remote desktop viewer
+The separate SamplOS Remote desktop viewer offers **USB Network** and **USB Camera** connection modes. Match the mode to the option shown in Settings. View shows the display. Control adds the on-screen pads, transport, encoder, knobs, mouse and keyboard. Use the viewer’s **Keyboard Shortcuts** button to see its bindings. Close the browser viewer before opening the desktop viewer on the same MPC. UVC camera mode carries video. For sound, choose a separate audio input.
+
+### Studio Controller
+**Studio Controller** links the MPC to the shared standalone session in native SamplOS Studio on an Apple silicon Mac. Stop the MPC transport, connect USB-C, choose **Settings → Studio Controller**, then open **SamplOS Studio**. Desktop Studio is the single source of truth for the session: it renders the shared 320 x 240 screen and streams each frame as packed RGB over the USB link to the MPC, which displays that exact screen instead of drawing a second local UI. Every surface button, pad, knob and fader on the MPC is sent to the desktop app, which runs the shared screens and audio engine. At startup Studio syncs the project files from the MPC SD card so the project browser lists them; opening one from either side loads it in desktop Studio and fetches any referenced `/media/SamplOS/...` media from the SD card on demand. Hold **SHIFT** and press **STOP** to leave Controller Mode on the MPC.
+
 ### Computer keyboard
 Keep the browser tab focused. Space plays and Esc stops. Left or Down turns the encoder back. Right or Up turns it forward. Enter pushes it.
 
@@ -1717,153 +2027,3 @@ On mpcpluginlab.com/samplos, open Feedback. Sign in with a verified email and ch
 
 For bugs, include the SamplOS and MPC firmware versions, steps to reproduce, what you expected and what happened. Your report goes privately to site support. Keep the reference shown after submitting.
 
-
-## Changelog
-
-## v0.1.0-beta.157-instruments.32
-
-- **Shifted Sample Edit pad shortcuts.** Hold SHIFT in the Sample Edit tool grid and tap Pad 2 for Layers, Pad 3 for Mute Targets, Pad 4 for Link To, or Pad 5 for Mute Group, opening each panel directly without navigating through the Pad editor. Link To and Mute Group open the Pad editor with the corresponding field selected; B1 returns to the Pad editor. The shortcut preserves the source pad and its settings.
-
-## v0.1.0-beta.157-instruments.31
-
-- **Live Knob FX.** Assigned effects remain audible after closing the panel. Recorded Arranger clips still control their assigned knobs during playback.
-- **Built-in effect parameters.** Select a knob and press B2 Params to edit controls such as delay time, reverb decay, or Soft Clipper ceiling and output. B3 Defaults resets the selected effect. Save the project to keep the edits.
-- **Flatten Pad.** Bake the pad’s live Knob FX and effect tails into its new WAV. Flatten removes the pad from the affected knobs. Master assignments switch to all 127 other pads. Undo and redo restore the WAV assignment and routes together.
-- **Knob FX routing and takes.** Assign effects to multiple pads across banks. Select and move recorded Knob FX clips directly in Arranger.
-- **Browser and Arranger.** Folder scans run in the background, long WAVs can stream from disk, and large arrangements open and draw more responsively.
-
-## v0.1.0-beta.157-instruments.29
-
-- **MP3 samples.** Search and preview WAV and MP3 files, load MP3s onto pads, and import them into Arranger. MP3s up to fifteen minutes are supported.
-- **Knob FX recording.** Takes capture the initial assigned effects and amounts from bar 1 beat 1.
-- **Explode drum clips.** In Arranger, select a drum clip, press SHIFT + Pad 13, then B3 to create an independent clip per pad in a collapsible folder. Press B2 to collapse or expand it.
-- **Sequence audition.** Press SHIFT + PLAY in Piano Roll or Drum Grid to switch between the current sequence alone and the sequence with the Arranger at project tempo.
-- **Pad Mixer.** Mix all eight pad banks (A–H), with eight insert slots per pad and the built-in Arranger Mixer effects available on every pad.
-- **Expansion search.** SamplOS stores expansion and sample search catalogs on the SD card so subsequent searches can reuse indexed pack, program and sample information.
-- **Project previews.** Automatic project previews start off. Enable them with K1 or audition the selected project manually with a pad.
-- **On-board manual.** The offline illustrated guide covers the new features and their hardware shortcuts.
-
-## v0.1.0-beta.157-instruments.28
-
-- **Stems and SmartKit.** The installer ZIP includes the worker and all four stem models. Extract the ZIP and copy the `autorun` and `SamplOS` folders to the SD card root. Merge `SamplOS` with the existing folder when updating to preserve projects and recordings.
-- **On-board manual.** Press SHIFT + Pad 8 to open Settings, then choose User Manual. The illustrated guide works offline and covers bundled Stems and SmartKit, fractional BPM, and the Piano Roll pad filter and colors.
-
-## v0.1.0-beta.157-instruments.27
-
-- **Fractional BPM.** Project Timing and Sequence Timing have separate whole-BPM and hundredths fields. Use the encoder to enter values such as 90.03 BPM.
-- **Piano Roll.** SEQ opens Piano Roll and SHIFT + B1 switches to Drum Grid. In Piano Roll, SHIFT + PAD FX opens the picker. Filter one or more pads and use the matching colors on notes, pad tiles, and MPC pad lights.
-- **New-project defaults.** New projects start at 90 BPM with 1/16 Time Correct, record quantize, metronome, and count-in enabled. Saved and recovered projects restore their own settings.
-- **Song mode.** Improved note handoffs when moving between sequences.
-
-## v0.1.0-beta.157-instruments.26
-
-- **Live pad erase.** While a sequence plays on Main, hold ERASE and a pad. SamplOS removes that pad’s hits as the playhead reaches them and stops when you release either control.
-- **Sample Edit and Trim.** Start and End show exact frames and times, and the waveform shades audio outside the playable range. Turn K1 or K3 to move a marker, hold SHIFT for single-frame movement, and press SHIFT + B3 to crop.
-- **Pad Tune and Chop.** Tune opened from the tool grid edits the pad. B3 renders pitch and SHIFT + B3 analyzes key and BPM. Chop keeps the source waveform in view, merges the selected edge, and explains common assignment failures.
-- **Background sample edits.** Crop, Normalize, Bit Reduce, and Channels write new WAVs in the background. A finished edit checks its original target before applying.
-- **Audio performance and recovery.** Reduced processing overhead for stereo USB and Arranger playback. Improved recovery from interrupted audio transfers and fixed bugs in recording, slice playback, and stereo echo.
-
-## v0.1.0-beta.157-instruments.25
-
-- **USB MIDI and DAW sync.** Play and record notes or chords from a computer over USB-C. Follow the DAW’s MIDI clock and transport, or send sequenced notes to USB-C or TRS MIDI Out.
-- **Live MIDI Out.** Play DAW instruments from the pads and 16 Levels, including chords, progressions, ratchets, and arpeggios. Pitch mode follows the selected octave, key, and scale.
-- **Arranger MIDI output.** Set a destination and channel per track. Explicitly routed tracks play together as the transport runs. Choose local playback, external playback, or both.
-- **Arranger MIDI input.** Give each sequence track its own input port and channel, turn monitoring on or off, and arm multiple tracks for the same take. Recording follows the armed tracks as you move the cursor.
-- **MIDI Settings.** Expand MIDI in Settings with B2 or an encoder press to find Clock In, Out, Out Channel, and Live MIDI Out together.
-- **Live MIDI sample playback.** Incoming notes use a short fade on abrupt sample starts to reduce clicks.
-
-## v0.1.0-beta.157-instruments.24
-
-- **Copy Automation.** In the Arranger, press B3 to copy a clip or a multi-clip selection. When the clips overlap mixer or insert automation on their tracks, choose which lanes to copy. The footer shows B3 Copy while a clip and an automation lane are selected.
-- **Triplet Record Quantize.** In the Sequencer, B3 cycles through straight and triplet divisions. Triplets are marked T, from 1/4T through 1/128T. Projects saved with a triplet division require this release or later.
-- **Ratchet recording.** Opening 16 Levels from Main keeps rolls on the selected sequence and source pad when you arm recording, even in a project with an Arranger timeline.
-- **Pad and audition playback.** Sample starts and retriggers use a short smoothing ramp to reduce clicks and pops.
-
-## v0.1.0-beta.157-instruments.23
-
-- **Chop and Tune.** Chop follows the tapped pad in the selected sequence. Manual markers and unrecorded slice tuning save with the project. Retuning a recorded slice updates matching hits. Marker gestures can be undone in one step.
-- **Arranger time edits.** Ripple Insert and Ripple Delete add or remove bars across all tracks. Duplicate and Insert and Move Section share the same range editor.
-- **Playback pad lights.** Main and the sequence grid show hits from the selected sequence. Arranger shows hits from every playing sequence.
-- **User manual.** Added clearer AI sample generation setup and a Match Samples walkthrough. Updated recording instructions for the USB-C computer connection, rear inputs and built-in mic.
-
-## v0.1.0-beta.157-instruments.22
-
-- **Clearer setup.** Separate steps cover fresh cards, updates, firmware 1.4.0.8, and SampleBoot. Cards the MPC already reads can keep their current format and volume name.
-- **SamplOS data folder.** New installs use `SamplOS` for projects, recordings, sample edits, and optional audio packs. On launch, existing data moves to the new folder name only when it is available. Existing project references still resolve. If both folders already exist, both are preserved.
-
-## v0.1.0-beta.157-instruments.21
-
-- **Arranger Multi Copy.** Press SHIFT + PAD BANK to select several audio and pattern clips. B3 copies the group with its track placement and spacing intact. Occupied destinations cancel the copy, and one undo removes the whole group.
-- **Aligned track export.** In Arranger, press SHIFT + B3 and choose Aligned Tracks. Track WAVs include inserts and automation. Shared effects returns and a stereo reference mix are included, with every file starting at bar 1.
-- **Collect All and Save.** In Projects, press SHIFT + B1 to collect the editable project and its referenced samples, recordings, and imported keygroups into one folder you can move between cards.
-- **Project recovery.** SamplOS periodically saves a separate recovery snapshot while transport is stopped. At launch, Recover opens the snapshot as an unsaved project, and Discard clears it.
-- **Per-pad Sample Edit LFO.** Hold SHIFT in the Sample Edit grid and tap Pad 1. Each pad has its own LFO, with sine, triangle, and square shapes, pitch, level, pan, and cutoff targets, Hz or tempo-synced rates, and retrigger or free-running phase.
-- **Flatten Pad.** Print trim, pitch, varispeed, reverse, fades, gain, pan, envelope, EQ, and LFO into a new WAV. Baked controls reset to neutral so another layer of processing can be added.
-- **Chop and timing fixes.** The last Manual Chop slice keeps its Tune pitch when you return to Chop or resume adding markers. Sample pitch edits also follow through to sequence playback. The Arranger click follows the playing pattern clip’s time signature.
-- **Plug-in editor artwork.** Plug-in editors can display packaged raster artwork, including updated Channel Strip skins when the plug-in is installed.
-
-## v0.1.0-beta.157-instruments.20.chopsave
-
-- Manual Chop saves the complete marker set for each sequence and source pad, including moved markers and slices never used in recorded notes.
-- Cleared marker sets stay cleared after you save and reopen. Older projects can restore the slices their recorded notes use, and those notes keep their original playback ranges.
-- Assigned slice pads still open Trim after reopening a saved project. Projects saved with the new workspace format require this version or later.
-
-## v0.1.0-beta.157-instruments.20.chopfix
-
-- In zoomed Manual Chop, turn the encoder to select a field and push and turn to pan. Zoom stays anchored while the playhead moves.
-- Pressing CHOP in the Chop editor preserves its workspace. On a newly assigned slice, CHOP opens Trim so the slice stays intact.
-- Saves keep region counts and marker tables consistent, and existing projects with this mismatch can reopen using their valid regions.
-
-## v0.1.0-beta.157-instruments.20.sampleboot
-
-- SamplOS uses the SD card it boots from, regardless of volume name. Install it directly or launch it from SampleBoot on a shared card. Projects saved under the old card label still resolve their SD samples.
-
-## v0.1.0-beta.157-instruments.20.manual
-
-- Added step-by-step setup for the built-in mic, rear mono and stereo inputs, USB-C audio from a computer, and USB audio interfaces. Covers monitoring, wet and dry capture, and recording to pads or the Arranger.
-- Added an Arranger walkthrough from the first beat to a finished mix, including MIDI and audio takes, clip editing, playback and export.
-- Added a dedicated MPC Expansions and Keygroups chapter covering SD card setup, kit audition, program loading, layers and keygroup envelopes.
-- Expanded the mixer and insert FX guides with signal flow, track routing, sends, effect selection, insert order, Mix and bypass.
-
-## v0.1.0-beta.157-instruments.20
-
-- Load MPC Keygroup (.xpm) instruments from the SD card or MPC Expansions and find them by name in Browser search. Keygroups use the exported note and velocity ranges, tuning, envelopes, and forward loops with crossfades.
-- Keygroup chords and progressions release on pad-up. Sample Edit → Envelope starts with the imported settings and applies your edits across 16 Levels.
-- Start an Arranger recording on a Mix or Audio track from the stopped transport. After the headphones prompt, press SAMPLE REC again or B3 to start immediately, or after four clicks with Count-In on.
-- Pitch Correct shows the selected key and scale, with stable knob response and room for long scale names. Press B2 Auto Key to detect the key from recent playback.
-- Sample, keygroup, and expansion searches share an inline cursor and the same blue and green pad lights. Other keypad editors use the same cursor and pad colors.
-
-## v0.1.0-beta.157-instruments.19
-
-- Added per-pad Glide for 808 slides. In Sample Edit → Pad, hold SHIFT and turn K3 to set the glide time from Off to 500 ms. Tap different notes in 16 Levels Pitch or Scales to slide from the previous pitch, even after releasing the first pad.
-- Pads flash when notes play on Main and in the Arranger. Set each pad's color with K3 on the Pad tab.
-- In Chop, press SHIFT + ERASE to toggle zero-crossing snap for markers and reduce clicks at slice boundaries.
-- Browse MPC Expansions on the card with artwork and kit previews. Audition kit sounds on the pads before loading and open imported layers with SHIFT + B3 on the Pad tab. Improved WAV lookup for third-party kits, including filenames with extra spaces and longer WAVs.
-- Press SHIFT + B1 in the sample browser to enter a keyword with the pads. Press SHIFT + B3 to match the results to the project's key and tempo. Moving through WAV results previews the highlighted sound.
-
-## v0.1.0-beta.157-instruments.18
-
-- The firmware 1.4 USB Network Remote viewer uses the browser window and has a dedicated Full screen action.
-- The viewer draws the native 320 × 240 feed directly at the display's physical pixel size with smoothing disabled.
-- The manual covers fullscreen, its black borders, and how to avoid disconnects caused by duplicate viewer tabs.
-
-## v0.1.0-beta.157-instruments.17
-
-- Built-in mic pad takes automatically trim 40 ms after a start-pad tap and 30 ms before a stop-pad tap, with short fades at those edges.
-- Built-in mic monitoring is off by default for pad sampling. Enable it manually on the Arranger Mixer’s IN channel.
-- SHIFT + SAMPLE opens the IN source picker. SHIFT + CHOP opens the Sample Edit tool grid.
-- Start with the encoder and finish with STOP or the encoder to capture the full take without pad-triggered trimming.
-
-## v0.1.0-beta.157-instruments.15
-
-- Increased label size and contrast in Large Text mode on the MPC Sample's 320 × 240 display.
-- Made the main action in each control-strip slot easier to read, with the knob or button ID underneath. Holding SHIFT brings alternate actions into the larger row.
-- Widened the Stretch tab so its full name fits, and gave grid editing instructions their own line. The grid shows a selected note's pan readout alongside recording status.
-- Updated the Text Size instructions in the user manual. Large is the default, and Standard remains available in Settings.
-
-## v0.1.0-beta.157-instruments.14
-
-- Added direct Chop recording into the current sequence. Slice hits share the source pad's grid lane and retain their slice bounds, tuning, and reverse settings.
-- B3 assigns slices to separate pads in a shared mute group. Pitched chops audition immediately, and the waveform playhead follows the triggered slice.
-- Stretch Length renders pitch and duration together. Lengthening lowers pitch, shortening raises it, and Chop and Tune use the rendered sample.
-- Main pad recording starts on a pad tap and ends on another tap or STOP. Updated sample pitch, Tap Tempo, and empty Arranger take handling.

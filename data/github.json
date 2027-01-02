@@ -89,8 +89,8 @@
     "database_id": 1486300159,
     "stars": 4,
     "forks": 0,
-    "pushed_at": "2027-01-01T20:38:16Z",
-    "last_commit_at": "2027-01-01T20:32:30Z",
+    "pushed_at": "2027-01-02T12:54:24Z",
+    "last_commit_at": "2027-01-02T12:54:22Z",
     "contributors": 4,
     "open_issues": 0,
     "license": null,
@@ -98,10 +98,19 @@
     "default_branch": "main",
     "readme_path": "README.md",
     "latest_release": {
-      "tag": "v0.1.0-beta.157-instruments.34",
-      "published_at": "2027-01-01T20:38:16Z"
+      "tag": "v0.1.0-beta.157-instruments.35",
+      "published_at": "2027-01-02T12:55:29Z"
     },
     "releases": [
+      {
+        "tag": "v0.1.0-beta.157-instruments.35",
+        "name": "SamplOS v0.1.0-beta.157-instruments.35",
+        "prerelease": false,
+        "published_at": "2027-01-02T12:55:29Z",
+        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.35",
+        "body": "## SamplOS beta .35 for Akai MPC Sample\n\n- **Manual attribution addresses.** The Plugin Manager and Credits and attribution pages now show `Sample Mods (https://samplemods.com)` and `CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)` next to their links.\n\nThe installer includes offline four-stem separation and offline sample generation powered by Stability AI. Follow the ZIP's README for your firmware. Merge the supplied SamplOS folder with the existing folder to keep your projects and recordings.\n\nSHA-256 `4f803a935c21a78c2ce6dab89f173adf40248e9036b7beeca920de4d3c3c15bb`\n\n[Illustrated manual](https://github.com/AldanisVigo/SamplOS-Releases#readme)\n",
+        "truncated": false
+      },
       {
         "tag": "v0.1.0-beta.157-instruments.34",
         "name": "SamplOS v0.1.0-beta.157-instruments.34",
@@ -181,15 +190,6 @@
         "published_at": "2026-12-27T15:00:57Z",
         "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.30",
         "body": "SamplOS installer for the MPC Sample.\n\nExtract the ZIP and copy the autorun and SamplOS folders to the root of the microSD card. On an existing card, merge the SamplOS folder to keep your projects and recordings.\n\nIncludes the stripped SD-boot binary, stem worker and models, on-board manual, and licences. Built from commit 7434ade (origin/main). No source code or development files are included in this installer.\n\nSHA256: a5786efa5c9846e57a8b888058dcdac80edfd9011cffc045276791ddcf2f0336",
-        "truncated": false
-      },
-      {
-        "tag": "v0.1.0-beta.157-instruments.29",
-        "name": "SamplOS v0.1.0-beta.157-instruments.29",
-        "prerelease": false,
-        "published_at": "2026-12-22T09:23:30Z",
-        "html_url": "https://github.com/AldanisVigo/SamplOS-Releases/releases/tag/v0.1.0-beta.157-instruments.29",
-        "body": "## What's new\n\n- **MP3 samples.** Search, preview, and load WAV or MP3 files onto pads or into the Arranger. MP3s up to 15 minutes are supported.\n- **Expansion and sample search.** Repeat SD card searches use saved indexes. Automatic project previews are off when Projects opens.\n- **Pad Mixer.** Mix every pad across banks A–H, with the Arranger's built-in effects available in all eight pad insert slots.\n- **Sequence audition.** Press **SHIFT + PLAY** in Piano Roll or Drum Grid to audition the sequence alone or with the Arranger.\n- **Knob FX takes.** Record the initial effect amounts immediately from bar 1, beat 1.\n- **Explode drum clips.** Stop in Arranger, select a drum clip, press **SHIFT + Pad 13**, then **B3**. Each used pad gets an independent sequence and track in a collapsible folder. Press **B2** in the Cut tool to toggle the folder. Existing track automation stays on the original track, and inserts process each individual sound after the split.\n- **Updated offline manual.** Open **SHIFT + Pad 8 > User Manual** for the latest instructions and shortcuts.\n\nThe installer includes Stems and SmartKit, with the worker and all four models. Extract the ZIP and copy `autorun` and `SamplOS` to the SD card root. Merge `SamplOS` on an existing card to keep projects and recordings. On firmware 1.4.0.8, also copy the separate `autorun.sh` to the card root. See `README.txt` for installation and startup steps.\n",
         "truncated": false
       }
     ],
