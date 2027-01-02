@@ -6488,13 +6488,13 @@
   "bobbinz": [
     {
       "file": "screenshots/01-knob-fx.webp",
-      "source": "https://github.com/GreasyCratez/Bobbinz/releases/tag/v0.1.0",
+      "source": "https://github.com/GreasyCratez/Bobbinz/releases/tag/v0.1.1",
       "repo": "GreasyCratez/Bobbinz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Knob FX controls for Bobbinz by GreasyCratez."
     },
     {
       "file": "screenshots/02-shift-controls.webp",
-      "source": "https://github.com/GreasyCratez/Bobbinz/releases/tag/v0.1.0",
+      "source": "https://github.com/GreasyCratez/Bobbinz/releases/tag/v0.1.1",
       "repo": "GreasyCratez/Bobbinz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Shift controls for Bobbinz by GreasyCratez."
     }
