@@ -1,0 +1,17 @@
+name: Tuskz
+description: >-
+  Add gated fuzz to bass and blend the clean low end back in. Use Wool, Pinch and Mix on the knobs and hold Shift for EQ, CleanLo and Gate.
+repo: GreasyCratez/Tuskz
+author: GreasyCratez
+status: experimental # The maker reports MPC Key 61 testing only (tested.json); the README says "Not tried on an MPC Sample."
+tags:
+  - vst
+  - effect
+  - distortion
+  - knob-fx
+install: sd-card
+firmware: 1.4.0+ # Knob FX needs MPC Sample firmware 1.4.0 or later; mapping from the repo's plugin.json (knobs / shiftKnobs).
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT licence.
