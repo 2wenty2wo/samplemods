@@ -4,14 +4,14 @@
 
 ![G-Force 384](screenshot.png)
 
-A stereo bus compressor whose behaviour is a model fitted to published control-voltage measurements of a 1991 console bus compressor at 90 settings, not tuned by ear. Linked stereo feedback detection, two-capacitor AUTO release, 0.36 ms latency, and no hidden limiter or clipper: make-up is off, a loudness match or a peak maximizer.
+Stereo bus compressor modelled on 90 settings of a 1991 console. Linked stereo detection, Auto release, three make-up modes and a sidechain filter. The gain-reduction needle reads in 0.5 dB steps. Latency is 43 samples at 44.1 kHz.
 
 This repository holds the releases only: the plugin is freeware and its source code is not public.
 
 ## Install
 
 - **Plugin Manager (Open MPC):** find G-Force 384 in the list (marked "Closed source") and install it.
-- **By hand:** download `g-force-384-1.2.0-mpc-sdk.zip` from [the latest release](https://github.com/cristobaldion/g-force-384-mpc/releases/latest), unzip it and copy the folder `Chris (Cristobal) Dion - VST - G-Force 384` into a `VST2 Plugins` folder on one of the MPC's drives.
+- **Manual install.** [Download version 1.3.1 with the illustrated guide](https://github.com/cristobaldion/g-force-384-mpc/releases/download/v1.3.1/g-force-384-1.3.1-mpc.zip). Unzip it and copy the entire `Chris (Cristobal) Dion - VST - G-Force 384` folder into `VST2 Plugins` on an MPC drive. Restart the MPC. Back up older projects and check any automation that used the former Power control. Use the MPC insert switch for bypass.
 
 Needs MPC OS 3.10.1 or later, with Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support turned on. Runs on the MPC X, MPC X SE, MPC Live, MPC Live II, MPC One, MPC One+, MPC Key 61, MPC Key 37, Force, MPC Live III and MPC XL (32-bit and 64-bit builds included).
 
