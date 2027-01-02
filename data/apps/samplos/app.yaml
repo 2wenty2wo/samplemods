@@ -2,8 +2,9 @@ name: SamplOS
 description: >-
   A standalone sampler, sequencer, arranger, and mixer for the Akai MPC Sample,
   with MP3 loading, four-stem separation, and mixing for up to 128 pads.
-  Use Minus and Plus on Main to cycle through all seven tabs, and preview
-  supported effects in the insert picker.
+  Use Minus and Plus on Main to cycle through all seven tabs, preview
+  supported effects in the insert picker, and read full Sample Mods and
+  CC BY 4.0 web addresses in the manual attribution pages.
 repo: AldanisVigo/SamplOS-Releases
 release_prefix: v # SamplOS host installers use v-tags. Plugins have their own tag prefixes.
 website: https://mpcpluginlab.com/samplos
