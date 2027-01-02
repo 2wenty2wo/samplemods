@@ -1,0 +1,15 @@
+name: Drummerz
+description: >-
+  Play a modelled drum kit, turn held notes into rolls with the mod wheel and add automatic fills at regular intervals.
+  Use Melodee, not stock firmware. Copy the instrument folder from the MPC aarch64 package into Melodee/Plugins on the SD card and select Drummerz on a Plugin track.
+repo: GreasyCratez/Drummerz
+author: GreasyCratez
+tags: [vst, instrument, drums]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.2.0 README: “Tested on the MPC Key 61”
+hosts: [melodee-sample]
+# Release points MPC Sample users to Melodee. Tagged plugin.json specifies an ARM64 VST2 instrument, not a stock effect.
