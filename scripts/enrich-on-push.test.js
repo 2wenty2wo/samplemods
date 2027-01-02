@@ -51,15 +51,15 @@ assert.equal(
 	shouldEnrichOnPush({
 		changes: [{ path: 'data/plugins/x/plugin.yaml', status: 'M', repoChanged: false }]
 	}),
-	false,
-	'ordinary yaml edit skips'
+	true,
+	'changed listing refreshes its own repository'
 );
 assert.equal(
 	shouldEnrichOnPush({
 		changes: [{ path: 'data/plugins/x/plugin.yaml', status: 'D' }]
 	}),
-	false,
-	'delete alone skips'
+	true,
+	'deletion prunes stale caches without a full sweep'
 );
 assert.equal(
 	shouldEnrichOnPush({
@@ -228,10 +228,38 @@ try {
 	const cliRun = runCli(fixture, '--before', parent, '--after', head, '--actor', 'github-actions[bot]', '--message', message);
 	assert.equal(cliRun.status, 1, 'bot metadata refresh must skip');
 	assert.equal(cliRun.stdout.trim(), 'skip', cliRun.stderr);
+	// The worker checks out current main. A second queued push must not lose
+	// a first push that was coalesced, or one that arrived during a refresh.
+	const scope = path.join(fixture, 'scope');
+	const writeScope = before => {
+		const result = runCli(fixture, '--before', before, '--scope', scope);
+		assert.equal(result.status, 0, result.stderr);
+		return fs.readFileSync(scope, 'utf8').split('\0').filter(Boolean);
+	};
+	const addEntry = (id) => {
+		const file = `data/mods/${id}/mod.yaml`;
+		fs.mkdirSync(path.join(fixture, path.dirname(file)), { recursive: true });
+		fs.writeFileSync(path.join(fixture, file), `name: ${id}\n`);
+		git('add', file);
+		git('commit', '--quiet', '-m', 'New listing');
+		return file;
+	};
+	const a = addEntry('one');
+	const pending = git('rev-parse', 'HEAD');
+	const b = addEntry('two');
+	assert.deepEqual(writeScope(pending), [a, b]);
+	fs.writeFileSync(metadata, '{}\n');
+	git('add', 'data');
+	git('commit', '--quiet', '-m', message, '-m', `Enriched-through: ${pending}`);
+	assert.deepEqual(writeScope(head), [b]);
+	const through = git('rev-parse', 'HEAD');
+	git('commit', '--quiet', '--allow-empty', '-m', message, '-m', `Enriched-through: ${through}`);
+	assert.deepEqual(writeScope(head), [], 'unchanged refresh advances the checkpoint');
+	assert.notEqual(runCli(fixture, '--scope', scope, '--before', '--help').status, 0);
 } finally {
 	fs.rmSync(fixture, { recursive: true, force: true });
 }
 
 console.log(
-	'Enrich-on-push checks passed: path filter, add/repo/rename triggers, ordinary edit skip, bot metadata guard, CLI.'
+	'Enrich-on-push checks passed: path filter, add/repo/rename triggers, changed entries, bot metadata guard, CLI.'
 );

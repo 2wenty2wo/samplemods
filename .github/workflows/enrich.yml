@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: enrich
-  cancel-in-progress: false
+  queue: max # A listing push must not evict a waiting full refresh.
 
 jobs:
   should-run:
@@ -46,7 +46,7 @@ jobs:
             echo "enrich=true" >> "$GITHUB_OUTPUT"
           else
             echo "enrich=false" >> "$GITHUB_OUTPUT"
-            echo "No new entry YAML / repo: change — skipping enrich"
+            echo "No listing changes — skipping enrich"
           fi
 
   enrich:
@@ -60,16 +60,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 200 # previous repository IDs; older renames stay manual
+          fetch-depth: 0 # Diff through the last fetched snapshot, even after a rebase.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Select listings changed since the last refresh
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/enrich-on-push.js --before "$BEFORE" --scope "$RUNNER_TEMP/enrich-paths"
       - run: node scripts/enrich.js
         id: refresh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENRICH_PATHS: ${{ github.event_name == 'push' && format('{0}/enrich-paths', runner.temp) || '' }}
+          ENRICH_WAIT_FOR_RESET: '1'
           CATALOG_HEALTH: '1'
           REPORT_REFRESH_QUOTA: '1'
       - name: Warn about low refresh quota
@@ -79,6 +86,7 @@ jobs:
         run: |
           printf '::warning title=ENRICH_QUOTA_LOW::GitHub core quota below 20%%: %s\n' "$LOW_QUOTA"
       - name: Create bot token
+        if: github.event_name != 'push'
         id: app-token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
@@ -88,6 +96,7 @@ jobs:
           permission-pull-requests: write
           permission-issues: write
       - run: node scripts/watch.js
+        if: github.event_name != 'push'
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -99,22 +108,26 @@ jobs:
           if [ -f data/compat.json ]; then
             git add data/compat.json
           fi
+          changed=true
           if git diff --cached --quiet; then
-            exit 0
+            # Record even a no-op listing refresh, but never deploy an empty commit.
+            if [ ! -s "$RUNNER_TEMP/enrich-paths" ]; then exit 0; fi
+            changed=false
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: refresh GitHub metadata'
+          git commit --allow-empty -m 'chore: refresh GitHub metadata' -m "Enriched-through: $(git rev-parse HEAD)"
           # main may have moved while this ran (PR merges); replay on top.
           git pull --rebase origin main
           git push origin HEAD:main
-          echo 'changed=true' >> "$GITHUB_OUTPUT"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
       - name: Deploy refreshed catalog
         if: steps.commit.outputs.changed == 'true'
         run: gh workflow run deploy.yml --ref main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Sync catalog health report
+        if: github.event_name != 'push'
         id: health
         continue-on-error: true
         run: node scripts/catalog-health.js --sync
@@ -136,12 +149,14 @@ jobs:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
       - name: Sync firmware watch issue
+        if: github.event_name != 'push'
         continue-on-error: true
         run: node scripts/firmware-watch.js
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
       - name: Propose catalog status changes
+        if: github.event_name != 'push'
         run: node scripts/suggest-status.js
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}

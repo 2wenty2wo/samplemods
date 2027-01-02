@@ -40,12 +40,54 @@ process.once('exit', () => {
 	}
 });
 
+// Actions keeps this job alive across a reset. Retry the interrupted GET, not the
+// catalog; a permission failure is never a reason to wait. Bound total idle time.
+let waitBudget = process.env.ENRICH_WAIT_FOR_RESET === '1' ? 2 * 60 * 60 * 1000 : 0;
+async function pause(delay, reason) {
+	if (delay > waitBudget) throw new Error('GitHub quota wait exceeds the refresh time budget');
+	waitBudget -= delay;
+	console.log(`${reason}. Resuming at ${new Date(Date.now() + delay).toISOString()}.`);
+	await new Promise(resolve => setTimeout(resolve, delay));
+}
+
+function quotaDelay(response) {
+	if (![403, 429].includes(response.status)) return 0;
+	const retry = Number(response.headers.get('retry-after'));
+	const reset = Number(response.headers.get('x-ratelimit-reset'));
+	const exhausted = response.headers.get('x-ratelimit-remaining') === '0';
+	const untilReset = exhausted && Number.isSafeInteger(reset) && reset > 0 ? reset * 1000 - Date.now() : 0;
+	const after = Number.isSafeInteger(retry) && retry > 0 ? retry * 1000 : 0;
+	const delay = Math.max(untilReset, after, 0);
+	if (delay) return delay + 2000;
+	return response.status === 429 || exhausted ? 60000 : 0;
+}
+
 async function request(endpoint, optional = false) {
-	for (let attempt = 0; ; attempt += 1) {
+	// Leave the last 10% for other repository workflows, including Pages.
+	if (process.env.ENRICH_WAIT_FOR_RESET === '1' && coreHeaders) {
+		const remaining = Number(coreHeaders.get('x-ratelimit-remaining') ?? NaN);
+		const limit = Number(coreHeaders.get('x-ratelimit-limit'));
+		const reset = Number(coreHeaders.get('x-ratelimit-reset'));
+		const delay = reset * 1000 - Date.now() + 2000;
+		if (limit > 0 && remaining * 10 <= limit && Number.isSafeInteger(reset) && delay > 0) {
+			await pause(delay, 'GitHub quota reserve reached');
+		}
+	}
+	let waits = 0;
+	let retriedServerError = false;
+	for (;;) {
 		const response = await fetch(`https://api.github.com/repos/${endpoint}`, { headers });
 		if (response.headers.get('x-ratelimit-resource') === 'core') coreHeaders = response.headers;
+		const delay = quotaDelay(response);
+		if (delay && delay <= waitBudget && waits < 2) {
+			waits++;
+			await response.body?.cancel();
+			await pause(delay, 'GitHub rate limited this request');
+			continue;
+		}
 		if (optional && [404, 409].includes(response.status)) return null;
-		if (response.status >= 500 && response.status <= 599 && attempt === 0) {
+		if (response.status >= 500 && response.status <= 599 && !retriedServerError) {
+			retriedServerError = true;
 			await new Promise((resolve) => setTimeout(resolve, 2000));
 			continue;
 		}
@@ -87,12 +129,20 @@ async function fetchCatalogContributors() {
 }
 
 const entries = readEntries();
-const repos = [...new Set(entries.map(({ record }) => record.repo).filter(Boolean))].sort();
+// A NUL-delimited Git diff, even an empty one, means incremental. Shared
+// repositories still need every sibling's release selectors and package rules.
+const scope = process.env.ENRICH_PATHS;
+const changed = scope ? new Set(fs.readFileSync(scope, 'utf8').split('\0').filter(Boolean)) : null;
+const affected = entries.filter(({ file }) => !changed || changed.has(path.relative(root, file).split(path.sep).join('/')));
+const repos = [...new Set(affected.map(({ record }) => record.repo).filter(Boolean))].sort();
+const selected = new Set(repos);
+const allRepos = [...new Set(entries.map(({ record }) => record.repo).filter(Boolean))].sort();
 const prefixRepos = new Set(
 	entries.filter(({ record }) => record.repo && record.release_prefix).map(({ record }) => record.repo)
 );
 const previous = fs.existsSync(output) ? JSON.parse(fs.readFileSync(output, 'utf8')) : {};
-const github = {};
+const github = Object.fromEntries(allRepos.filter(repo => !selected.has(repo) && Object.hasOwn(previous, repo))
+	.map(repo => [repo, previous[repo]]));
 const readmes = new Map();
 const retainedRepos = new Set();
 const missingRepos = new Set();
@@ -202,7 +252,7 @@ await runInspections(inspectionBudget);
 // readme_path overrides: one file per entry from the repo's default branch, so entries sharing a repo can differ.
 const overrides = new Map();
 for (const { id, record } of entries) {
-	if (!record.repo || !record.readme_path || record.readme_link_only || retainedRepos.has(record.repo)) continue;
+	if (!selected.has(record.repo) || !record.readme_path || record.readme_link_only || retainedRepos.has(record.repo)) continue;
 	if (!README_PATH_RE.test(record.readme_path)) throw new Error(`${id}: invalid readme_path ${record.readme_path}`);
 	const branch = github[record.repo]?.default_branch;
 	const file = record.readme_path.split('/').map(encodeURIComponent).join('/');
@@ -219,16 +269,19 @@ for (const { id, record } of entries) {
 	}
 }
 
-const { data: catalogRepo } = await request(CATALOG_REPO);
-const catalogContributors = await fetchCatalogContributors();
-console.log(`Fetched ${catalogContributors.length} catalog contributor(s); ★${catalogRepo.stargazers_count}.`);
+let contributors;
+if (!changed) {
+	const { data: catalogRepo } = await request(CATALOG_REPO);
+	contributors = { stars: catalogRepo.stargazers_count, contributors: await fetchCatalogContributors() };
+	console.log(`Fetched ${contributors.contributors.length} catalog contributor(s); ★${contributors.stars}.`);
+}
 
 // Fetch everything before changing either cache, so API failures preserve the previous snapshot.
 fs.mkdirSync(readmeDir, { recursive: true });
 const keep = new Set();
 for (const { id, dir, record } of entries) {
 	if (!record.repo || record.readme_link_only) continue;
-	if (retainedRepos.has(record.repo)) {
+	if (!selected.has(record.repo) || retainedRepos.has(record.repo)) {
 		const file = `${id}.md`;
 		const cached = path.join(readmeDir, file);
 		// Keep the copy only if it is the file this entry asks for (the root README or its readme_path).
@@ -257,12 +310,12 @@ for (const file of fs.readdirSync(readmeDir)) {
 	if (file.endsWith('.md') && !keep.has(file)) fs.unlinkSync(path.join(readmeDir, file));
 }
 updateCompat(path.join(root, 'data'), entries);
-writeIfChanged(output, JSON.stringify(github, null, 2) + '\n');
-writeIfChanged(contributorsOutput, JSON.stringify({
-	stars: catalogRepo.stargazers_count,
-	contributors: catalogContributors
-}, null, 2) + '\n');
-if (process.env.CATALOG_HEALTH === '1') {
+const ordered = Object.fromEntries(allRepos.filter(repo => Object.hasOwn(github, repo)).map(repo => [repo, github[repo]]));
+writeIfChanged(output, JSON.stringify(ordered, null, 2) + '\n');
+if (contributors) writeIfChanged(contributorsOutput, JSON.stringify(contributors, null, 2) + '\n');
+// An unvisited repository is neither healthy nor missing. Publish global
+// evidence only on a complete sweep.
+if (!changed && process.env.CATALOG_HEALTH === '1') {
 	const { repoState } = await import('./catalog-health.js');
 	const { checkDownloads } = await import('./health-downloads.js');
 	const file = path.join(root, 'data', 'health.json');
@@ -280,7 +333,7 @@ if (process.env.CATALOG_HEALTH === '1') {
 	}
 	writeIfChanged(file, JSON.stringify({ repos, downloads, failed }, null, 2) + '\n');
 }
-if (process.env.ENRICH_404_PATH) {
+if (!changed && process.env.ENRICH_404_PATH) {
 	const rows = open404Entries(entries, missingRepos);
 	fs.mkdirSync(path.dirname(process.env.ENRICH_404_PATH), { recursive: true });
 	fs.writeFileSync(process.env.ENRICH_404_PATH, JSON.stringify(rows, null, 2) + '\n');

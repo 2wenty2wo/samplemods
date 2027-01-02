@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 /** Catalog entry YAML: data/<section>/<id>/<file>.yaml */
@@ -32,7 +33,7 @@ export function repoFieldChanged(beforeText, afterText) {
 }
 
 /**
- * Decide whether a main push should run the full enrich workflow.
+ * Decide whether a main push should refresh affected entries.
  * @param {{
  *   changes?: Array<{ path: string, status: string, repoChanged?: boolean, oldPath?: string }>,
  *   actor?: string,
@@ -56,7 +57,7 @@ export function shouldEnrichOnPush({ changes = [], actor = '', commitMessage = '
 		if (!isEntryYamlPath(dest)) continue;
 
 		if (status === 'A' || status.startsWith('R')) return true;
-		if (status === 'M' && change.repoChanged) return true;
+		if (status === 'M' || status === 'D') return true;
 	}
 	return false;
 }
@@ -145,11 +146,25 @@ export function collectEntryYamlChanges(before, after, opts = {}) {
 	return changes;
 }
 
+// Pending pushes can be coalesced. Diff from the snapshot actually fetched,
+// not from the metadata commit's parent (a rebase can put newer listings there).
+function writeScope(before, file) {
+	if (!/^[a-f0-9]{40}$/.test(before)) throw new Error('Invalid push base');
+	const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+	const last = git('log', '-1', '--first-parent', '--format=%H', '--grep=^chore: refresh GitHub metadata$');
+	const trailer = last && git('show', '-s', '--format=%B', last).match(/^Enriched-through: ([a-f0-9]{40})$/m);
+	const base = trailer?.[1] || last || before;
+	if (git('merge-base', base, 'HEAD') !== base) throw new Error('Unrelated refresh base');
+	const files = execFileSync('git', ['diff', '--name-only', '-z', '--no-renames', base, 'HEAD', '--', ':(glob)data/*/*/*.yaml']);
+	writeFileSync(file, files);
+}
+
 function parseArgs(argv) {
-	const out = { before: '', after: '', actor: '', message: '' };
+	const out = { scope: '', before: '', after: '', actor: '', message: '' };
 	for (let i = 0; i < argv.length; i += 1) {
 		const arg = argv[i];
 		if (arg === '--before') out.before = argv[++i] || '';
+		else if (arg === '--scope') out.scope = argv[++i] || '';
 		else if (arg === '--after') out.after = argv[++i] || '';
 		else if (arg === '--actor') out.actor = argv[++i] || '';
 		else if (arg === '--message') out.message = argv[++i] || '';
@@ -161,8 +176,10 @@ const invokedDirectly =
 	process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (invokedDirectly) {
-	const { before, after, actor, message } = parseArgs(process.argv.slice(2));
-	if (!before || !after || /^0+$/.test(before)) {
+	const { before, after, actor, message, scope } = parseArgs(process.argv.slice(2));
+	if (scope) {
+		writeScope(before, scope);
+	} else if (!before || !after || /^0+$/.test(before)) {
 		console.log('skip: missing or null before SHA');
 		process.exitCode = 1;
 	} else {
@@ -171,8 +188,8 @@ if (invokedDirectly) {
 		console.log(should ? 'trigger' : 'skip');
 		if (should) {
 			for (const change of changes) {
-				if (change.status === 'D') continue;
-				if (change.status === 'A' || change.status.startsWith('R') || change.repoChanged) {
+				if (!isEntryYamlPath(change.path)) continue;
+				if (['A', 'M', 'R', 'D'].includes(change.status)) {
 					console.log(`${change.status}\t${change.path}${change.repoChanged ? '\trepo-changed' : ''}`);
 				}
 			}

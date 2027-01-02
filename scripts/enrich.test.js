@@ -12,6 +12,12 @@ const readme = path.join(fixture, 'data', 'readme', 'a.md');
 const contributorsFile = path.join(fixture, 'data', 'contributors.json');
 const mock = `
 import assert from 'node:assert/strict';
+let retried = false;
+let transient = false;
+if (process.env.TEST_RESET || process.env.TEST_RESERVE) globalThis.setTimeout = (fn, ms) => {
+  assert.ok(ms >= 1000 && ms <= 65000);
+  fn();
+};
 globalThis.fetch = async (url, { headers }) => {
   const repo = new URL(url).pathname.split('/')[3];
   assert.ok(['a', 'z', 'gone', 'samplemods'].includes(repo), 'only GitHub-backed entries or the catalog repo may trigger API requests');
@@ -26,6 +32,17 @@ globalThis.fetch = async (url, { headers }) => {
       { login: 'dependabot[bot]', type: 'Bot', avatar_url: 'https://avatars.githubusercontent.com/u/2?v=4', html_url: 'https://github.com/apps/dependabot', contributions: 2 },
       { login: 'claude', type: 'User', avatar_url: 'https://avatars.githubusercontent.com/u/3?v=4', html_url: 'https://github.com/claude', contributions: 9 }
     ]);
+  }
+  if (process.env.TEST_RESERVE && url.endsWith('/owner/a')) return reply({ full_name: 'owner/a' }, 200, { 'x-ratelimit-remaining': '100', 'x-ratelimit-reset': String(Math.floor(Date.now()/1000)+60) });
+  if (process.env.ONLY_A) assert.equal(repo, 'a', 'unrelated repository requested');
+  if (process.env.TEST_RESET && url.endsWith('/a/readme') && !retried) {
+    retried = true;
+    return reply({}, 403, { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': String(Math.floor(Date.now()/1000)+60) });
+  }
+  if (process.env.TEST_RESET && retried && url.endsWith('/owner/a')) throw new Error('restarted the repository');
+  if (process.env.TEST_RESET && retried && url.endsWith('/a/readme') && !transient) {
+    transient = true;
+    return reply({}, 503);
   }
   if (process.env.FAIL_API && url.includes('/z/readme')) return reply({}, 503);
   if (process.env.FAIL_RELEASES_502 && url.includes('/a/releases?')) return reply({}, 502);
@@ -121,6 +138,36 @@ try {
 	const goneReadme = path.join(fixture, 'data', 'readme', 'gone.md');
 	assert.equal(fs.readFileSync(goneReadme, 'utf8'), '# A\nREADME');
 	const goneSnapshot = data['owner/gone'];
+	const scope = path.join(fixture, 'changed');
+	fs.writeFileSync(scope, 'data/mods/a/mod.yaml\0');
+	const partial = { ENRICH_PATHS: scope, ONLY_A: '1', CATALOG_HEALTH: '1' };
+	const untouched = fs.readFileSync(contributorsFile, 'utf8');
+	fs.writeFileSync(goneReadme, 'unchanged snapshot');
+	const delta = run({ ...partial, RENAME_A: '1' });
+	assert.equal(delta.status, 0, delta.stderr);
+	const changed = JSON.parse(fs.readFileSync(output, 'utf8'));
+	assert.equal(changed['owner/a'].full_name, 'owner/a-renamed');
+	assert.deepEqual(changed['owner/gone'], goneSnapshot);
+	assert.deepEqual(changed['owner/z'], data['owner/z']);
+	assert.equal(fs.readFileSync(goneReadme, 'utf8'), 'unchanged snapshot');
+	assert.equal(fs.readFileSync(contributorsFile, 'utf8'), untouched);
+	assert.ok(!fs.existsSync(path.join(fixture, 'data/health.json')));
+	const resumed = run({ ...partial, ENRICH_WAIT_FOR_RESET: '1', TEST_RESET: '1' });
+	assert.equal(resumed.status, 0, resumed.stderr);
+	assert.match(resumed.stdout, /Resuming/);
+	assert.equal(fs.readFileSync(output, 'utf8'), original);
+	const reserve = run({ ...partial, ENRICH_WAIT_FOR_RESET: '1', TEST_RESERVE: '1' });
+	assert.equal(reserve.status, 0, reserve.stderr);
+	assert.match(reserve.stdout, /reserve/);
+	const denied = run({ ...partial, ENRICH_WAIT_FOR_RESET: '1', BAD_QUOTA: '1' });
+	assert.notEqual(denied.status, 0);
+	assert.doesNotMatch(denied.stdout, /Resuming/);
+	assert.equal(run(partial).status, 0);
+	fs.writeFileSync(scope, '');
+	const empty = run({ ...partial, BAD_QUOTA: '1' });
+	assert.equal(empty.status, 0, empty.stderr);
+	assert.equal(fs.readFileSync(output, 'utf8'), original);
+	fs.writeFileSync(goneReadme, '# A\nREADME');
 	assert.ok(!fs.existsSync(path.join(fixture, 'data/readme/external.md')));
 	assert.equal(data['owner/a'].full_name, 'owner/a');
 	assert.equal(data['owner/a'].database_id, 101);
