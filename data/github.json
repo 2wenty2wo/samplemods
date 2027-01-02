@@ -1907,6 +1907,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Blurz": {
+    "full_name": "GreasyCratez/Blurz",
+    "database_id": 1522119371,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T18:52:35Z",
+    "last_commit_at": "2027-01-02T17:37:00Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A dirty echo that mishears: every repeat loses a few of the words.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T18:52:43Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Blurz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T18:52:43Z",
+        "html_url": "https://github.com/GreasyCratez/Blurz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Blurz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nBlurz 0.1.0: first public release. An echo whose repeats get darker, grittier and a little wrong, with Blur, Mishear, Dirt, tempo sync, ducking, Hold, a BENT page and 34 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Blurz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "blurz": {
+        "latest": {
+          "fingerprint": "sha256:828abcf8872f4b45a0fbbc97d7bb8e75b77ff0fce7e5c0d1815bb67f4bd7c1ed",
+          "controls": {
+            "name": "Blurz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Reps",
+              "Blend"
+            ],
+            "shiftKnobs": [
+              "Blur",
+              "Mishear",
+              "Dirt"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Bobbinz": {
     "full_name": "GreasyCratez/Bobbinz",
     "database_id": 1520133947,
@@ -1964,6 +2020,62 @@
               "Density",
               "Pitch",
               "Record"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Bongoz": {
+    "full_name": "GreasyCratez/Bongoz",
+    "database_id": 1522122218,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T18:55:24Z",
+    "last_commit_at": "2027-01-02T17:37:01Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Your playing shakes a little percussion box: bongo, brush, tambourine, clave and bass follow you.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T18:55:33Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Bongoz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T18:55:33Z",
+        "html_url": "https://github.com/GreasyCratez/Bongoz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Bongoz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nBongoz 0.1.0: first public release. Bongo, brush, tambourine and clave that fire on your notes, a string bass an octave down, fuzz, wow-wow and repeat, fills in time, a BENT page and 35 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Bongoz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "bongoz": {
+        "latest": {
+          "fingerprint": "sha256:72b92871a29199690b8440ecdf64ebc935a7453e65ba3acb3e5b2f653c25e406",
+          "controls": {
+            "name": "Bongoz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Perc",
+              "Bass",
+              "Treble"
+            ],
+            "shiftKnobs": [
+              "Sens",
+              "Tune",
+              "Fills"
             ],
             "changes": []
           }
@@ -2228,6 +2340,62 @@
               "Drive",
               "Level",
               "Mode"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Cavernz": {
+    "full_name": "GreasyCratez/Cavernz",
+    "database_id": 1522124980,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T18:58:14Z",
+    "last_commit_at": "2027-01-02T17:37:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A dream-pop cathedral: delay, reverse, octave and reverb on one 12-bit clock.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T18:58:21Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Cavernz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T18:58:21Z",
+        "html_url": "https://github.com/GreasyCratez/Cavernz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Cavernz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nCavernz 0.1.0: first public release. Delay, reverse, octave and a long chorused reverb off one 12-bit clock that makes everything longer and darker, Freeze, ducking, tempo sync, a BENT page and 34 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Cavernz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "cavernz": {
+        "latest": {
+          "fingerprint": "sha256:2803e5e73a22038ebc965eb624b30cc89a43c4e2576a3e333e8370cb149141df",
+          "controls": {
+            "name": "Cavernz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Clock",
+              "Blend",
+              "Balance"
+            ],
+            "shiftKnobs": [
+              "Repeat",
+              "Decay",
+              "OctBld"
             ],
             "changes": []
           }
@@ -2604,6 +2772,62 @@
               "Bass",
               "Treble",
               "Grunt"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Claritz": {
+    "full_name": "GreasyCratez/Claritz",
+    "database_id": 1522127837,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:01:03Z",
+    "last_commit_at": "2027-01-02T17:37:03Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "One clear reverb space with no modes, and a decay EQ you can see.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T19:01:06Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Claritz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:01:06Z",
+        "html_url": "https://github.com/GreasyCratez/Claritz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Claritz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nClaritz 0.1.0: first public release. One continuous room from 0.2 to 10 seconds, a six-band decay EQ drawn as a curve, Distance, Character, ducking, an automatic gate, predelay in note values and 35 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Claritz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "claritz": {
+        "latest": {
+          "fingerprint": "sha256:ba4c72d52e17dc798b31a850ddf5bc6bc252049801e5d3371d08b74298202509",
+          "controls": {
+            "name": "Claritz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Space",
+              "Rate",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Bright",
+              "Dist",
+              "PreDly"
             ],
             "changes": []
           }
@@ -3145,6 +3369,62 @@
         "truncated": false
       }
     ],
+    "archived": false
+  },
+  "GreasyCratez/Cubez": {
+    "full_name": "GreasyCratez/Cubez",
+    "database_id": 1522130426,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:03:49Z",
+    "last_commit_at": "2027-01-02T17:37:05Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A filter you move through by touch, inside a cube of eight filter shapes.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T19:03:53Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Cubez 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:03:53Z",
+        "html_url": "https://github.com/GreasyCratez/Cubez/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Cubez-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nCubez 0.1.0: first public release. Drag through a cube of eight filter shapes, 64 cubes in eight families, a path stepped at the tempo, LFO moves, an envelope follower, drive, a BENT page and 34 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Cubez/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "cubez": {
+        "latest": {
+          "fingerprint": "sha256:0b83a57df11aa88aa3bad1a46f123280fb512210464c3c6b1c78374306e737e7",
+          "controls": {
+            "name": "Cubez",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Freq",
+              "Morph",
+              "Trans"
+            ],
+            "shiftKnobs": [
+              "Cube",
+              "Drive",
+              "Rate"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
     "archived": false
   },
   "GreasyCratez/Culturez": {
@@ -6012,6 +6292,118 @@
     },
     "archived": false
   },
+  "GreasyCratez/HelheimChamberz": {
+    "full_name": "GreasyCratez/HelheimChamberz",
+    "database_id": 1522161924,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:36:42Z",
+    "last_commit_at": "2027-01-02T17:37:05Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A true stereo studio reverb with 36 rooms in six banks.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T19:36:44Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "HelheimChamberz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:36:44Z",
+        "html_url": "https://github.com/GreasyCratez/HelheimChamberz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `HelheimChamberz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nHelheimChamberz 0.1.0: first public release. Six banks of six rooms on keys, early reflections with their own pattern for each side, a smooth dense tail, separate low and high decay times and 36 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/HelheimChamberz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "helheimchamberz": {
+        "latest": {
+          "fingerprint": "sha256:eebcbb2e9fb24711e77e607961c2c0aa8b638d7f1c58d3501a046fa40710c55e",
+          "controls": {
+            "name": "HelheimChamberz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Size",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Bank",
+              "Prog",
+              "PreDly"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/HelheimElderVerb": {
+    "full_name": "GreasyCratez/HelheimElderVerb",
+    "database_id": 1522164473,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:39:25Z",
+    "last_commit_at": "2027-01-02T17:37:07Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A studio reverb with twenty modes and three eras: 70s grain, 80s sheen or clean.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T19:39:28Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "HelheimElderVerb 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:39:28Z",
+        "html_url": "https://github.com/GreasyCratez/HelheimElderVerb/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `HelheimElderVerb-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nHelheimElderVerb 0.1.0: first public release. Twenty modes from halls to gated and reverse, three era keys for 70s grain, 80s sheen or clean, decay to 70 seconds, predelay in note values, a BENT page and 36 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/HelheimElderVerb/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "helheimelderverb": {
+        "latest": {
+          "fingerprint": "sha256:d1b646bebe0d6a1ff6be4b309b58d57e8d50f788ba17367618981add18ec7487",
+          "controls": {
+            "name": "HelheimElderVerb",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Decay",
+              "Size",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "PreDly",
+              "Era",
+              "Mode"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/HelheimOverMod": {
     "full_name": "GreasyCratez/HelheimOverMod",
     "database_id": 1520217086,
@@ -6190,6 +6582,62 @@
               "Feedback",
               "Tone",
               "Smear"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Hijackz": {
+    "full_name": "GreasyCratez/Hijackz",
+    "database_id": 1522167034,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:42:09Z",
+    "last_commit_at": "2027-01-02T17:37:08Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Your bass takes over an oscillator: it follows your notes, your touch and the tempo.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2027-01-02T19:42:14Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Hijackz 0.2.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:42:14Z",
+        "html_url": "https://github.com/GreasyCratez/Hijackz/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Hijackz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nHijackz 0.2.0: first public release. An oscillator hard-synced to your notes, bent by your signal and your touch, an eight-step sequence in tempo, clean lows underneath, a BENT page and 39 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Hijackz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "hijackz": {
+        "latest": {
+          "fingerprint": "sha256:f35371d23f17fe1a1132d93a1cd9b3ba2d4da248af1645b14863a8fe2aa3e9d8",
+          "controls": {
+            "name": "Hijackz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Freq",
+              "Env",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Wave",
+              "FM",
+              "Drive"
             ],
             "changes": []
           }
@@ -7232,6 +7680,62 @@
               "Prog",
               "P2",
               "Loop"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Larkz": {
+    "full_name": "GreasyCratez/Larkz",
+    "database_id": 1522169522,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:44:57Z",
+    "last_commit_at": "2027-01-02T17:37:10Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A studio reverb with its cream desk remote: red display, six faders, eight algorithms.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2027-01-02T19:45:06Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Larkz 0.2.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:45:06Z",
+        "html_url": "https://github.com/GreasyCratez/Larkz/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Larkz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nLarkz 0.2.0: first public release. Eight algorithms on a desk remote with six live faders, Shape and Spread for the start of the reverb, decay keys, early repeats, Hold, Mute and 34 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Larkz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "larkz": {
+        "latest": {
+          "fingerprint": "sha256:60aae3e37f6ab724ee90d895a5ea4010dce657a562770da79b17197e4f4a73f0",
+          "controls": {
+            "name": "Larkz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Time",
+              "Size",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "PreDly",
+              "HF Cut",
+              "Algo"
             ],
             "changes": []
           }
@@ -11159,6 +11663,62 @@
               "Control",
               "Algo",
               "Low Pass"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/RandomizerFX": {
+    "full_name": "GreasyCratez/RandomizerFX",
+    "database_id": 1522172264,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:47:47Z",
+    "last_commit_at": "2027-01-02T17:37:10Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "Press the orb for a new effect chain, every time.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T19:47:59Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Randomizer FX 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:47:59Z",
+        "html_url": "https://github.com/GreasyCratez/RandomizerFX/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Randomizer-FX-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nRandomizer FX 0.1.0: first public release. One press picks, orders and blends up to ten of 24 effects, ten styles to steer the dice, Keep switches, Mutate, Undo, Recall, tempo sync, a BENT page and 35 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/RandomizerFX/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "randomizer-fx": {
+        "latest": {
+          "fingerprint": "sha256:2f3e757d1afb246e1bf9939e74a743107bd9ee7bb9829d597195efb9c27db040",
+          "controls": {
+            "name": "Randomizer FX",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Blend",
+              "Melt",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "Style",
+              "Roll",
+              "Slots"
             ],
             "changes": []
           }
@@ -15433,6 +15993,62 @@
     },
     "archived": false
   },
+  "GreasyCratez/Tracerz": {
+    "full_name": "GreasyCratez/Tracerz",
+    "database_id": 1522175130,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:50:41Z",
+    "last_commit_at": "2027-01-02T17:37:11Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A resonant filter with five hands on the cutoff.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.1.0",
+      "published_at": "2027-01-02T19:50:51Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.1.0",
+        "name": "Tracerz 0.1.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:50:51Z",
+        "html_url": "https://github.com/GreasyCratez/Tracerz/releases/tag/v0.1.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tracerz-0.1.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nTracerz 0.1.0: first public release. A resonant filter moved by an LFO, a wandering random, an envelope follower, a touch strip and eight steps, with tempo sync, Low Keep, a BENT page and 34 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Tracerz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "tracerz": {
+        "latest": {
+          "fingerprint": "sha256:a234a611a5fd52f58a4ddf01626b14dc9062655eb5e3a7d743caa94677a35baf",
+          "controls": {
+            "name": "Tracerz",
+            "version": "0.1.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Cutoff",
+              "Reso",
+              "Random"
+            ],
+            "shiftKnobs": [
+              "RndSpd",
+              "Follow",
+              "Mode"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
   "GreasyCratez/Tralalaz": {
     "full_name": "GreasyCratez/Tralalaz",
     "database_id": 1491896059,
@@ -15840,6 +16456,62 @@
               "Low Freq",
               "Hi Freq",
               "Drive"
+            ],
+            "changes": []
+          }
+        }
+      }
+    },
+    "archived": false
+  },
+  "GreasyCratez/Tuskz": {
+    "full_name": "GreasyCratez/Tuskz",
+    "database_id": 1522178106,
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2027-01-02T19:53:33Z",
+    "last_commit_at": "2027-01-02T17:37:12Z",
+    "contributors": 1,
+    "open_issues": 0,
+    "license": "MIT",
+    "description": "A woolly, gated bass fuzz with a walrus on it.",
+    "default_branch": "main",
+    "readme_path": "README.md",
+    "latest_release": {
+      "tag": "v0.2.0",
+      "published_at": "2027-01-02T19:53:36Z"
+    },
+    "releases": [
+      {
+        "tag": "v0.2.0",
+        "name": "Tuskz 0.2.0",
+        "prerelease": false,
+        "published_at": "2027-01-02T19:53:36Z",
+        "html_url": "https://github.com/GreasyCratez/Tuskz/releases/tag/v0.2.0",
+        "body": "**Which download?** For an MPC, use the `-mpc-` zips. For Ableton Live or another VST2 host on a Windows PC (64-bit), use `Tuskz-0.2.0-Windows-VST2.zip`: it is a separate download and is not needed on the MPC. The PC version is new and unsigned, and has not been tried in a DAW yet.\n\nTuskz 0.2.0: first public release. Wool from barely dirty to a solid wall, Pinch for a thin gated sputter, clean lows underneath, an octave ghost, a cabinet, a BENT page and 34 programs.\n\nGot an MPC Sample? Check out [Melodee OS](https://github.com/keremimo/melodee-sample).\n\n## Contact\n\nFound a bug? [Open an issue](https://github.com/GreasyCratez/Tuskz/issues) with the plugin version, your MPC model and MPC OS version.\nAnything else: [support@greasy.wtf](mailto:support@greasy.wtf). New releases and announcements:\n[Discord](https://greasy.wtf/discord). Made something with it? We love being tagged:\n[X @GreasyCratez](https://x.com/GreasyCratez) · [Instagram @greasy.wtf](https://instagram.com/greasy.wtf) ·\n[Reddit u/GreasyCratez](https://www.reddit.com/user/GreasyCratez/),\nor post it in #show-and-tell on [Discord](https://greasy.wtf/discord).\nAll GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez) and [mpcplug.com](https://mpcplug.com).\nThe plugins are free. [Leave a tip](https://ko-fi.com/greazy).",
+        "truncated": false
+      }
+    ],
+    "inspections": {
+      "tuskz": {
+        "latest": {
+          "fingerprint": "sha256:e57bc91d9c269cbc78f630ca02e8e129ca468a7d0b203c6b0125fe5518587220",
+          "controls": {
+            "name": "Tuskz",
+            "version": "0.2.0",
+            "architectures": [
+              "ARM32",
+              "ARM64"
+            ],
+            "knobs": [
+              "Wool",
+              "Pinch",
+              "Mix"
+            ],
+            "shiftKnobs": [
+              "EQ",
+              "CleanLo",
+              "Gate"
             ],
             "changes": []
           }
