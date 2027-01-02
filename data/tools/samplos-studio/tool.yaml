@@ -3,10 +3,11 @@ description: >-
   Sample, sequence, arrange and mix on an Apple silicon Mac. Use a mouse and keyboard
   or control Studio with the MPC Sample over USB-C. Add VST3 or Audio Unit insert
   effects, then copy projects and samples to the microSD card to open in SamplOS.
+  The built-in manual shows full Sample Mods and CC BY 4.0 web addresses.
 author: AldanisVigo
 author_url: https://mpcpluginlab.com
 website: https://mpcpluginlab.com/samplos
-version: 0.2.3
+version: 0.2.4
 released: '2027-01-02'
 tags:
   - desktop
