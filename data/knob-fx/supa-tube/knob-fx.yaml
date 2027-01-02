@@ -1,0 +1,18 @@
+name: Supa Tube
+description: >-
+  Add bite to the upper mids and warmth to the lows, then blend in parallel saturation. Runs as a Knob FX on the MPC Sample, with Pentode, Triode and Sat on the knobs and Density, Air and Mix on Shift.
+repo: jcsproductionz-jpg/supaTube
+author: Supa Clean Audio
+multi_device: true
+# README: “MPC Sample support: runs as Knob FX.” Stock Knob FX minimum per inMusic.
+firmware: 1.4.0+
+status: experimental # README: “Tested on Akai MPC X SE and MPC Key 37 G2.”
+install: sd-card
+runs_on: [device]
+audience: [musician]
+source: closed # The MIT repository distributes compiled binaries without plugin source.
+tags: [knob-fx, effect, saturation]
+downloads:
+  - label: Download Supa Tube 1.5.0
+    url: https://raw.githubusercontent.com/jcsproductionz-jpg/supaTube/0ce9a5ae3a8853095e1524fa65283257dde87981/supa-tube-1.5.0-mpc.zip
+    pin_reason: The maker distributes the build in the repository root without release tags.
