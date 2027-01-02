@@ -566,6 +566,13 @@ input[type='search']::-webkit-search-cancel-button {
 	padding: 14%;
 }
 
+/* Keep the intrinsic logo size from stretching a 4:3 thumbnail grid row. */
+.bezel-screen:not(.hero-bezel) > .screen-img.is-logo {
+	position: absolute;
+	inset: 0;
+	padding: 6% 14%;
+}
+
 /* Download labels can include a hostname wider than the card. */
 .release-ext-link {
 	overflow-wrap: anywhere;
