@@ -1,0 +1,25 @@
+name: Analog Core
+description: >-
+  Make a filter sweep with each drum hit, smooth out a bass line or send chops through tape echo and spring reverb.
+  Use the knobs and Shift to shape the sound during playback or while sampling.
+author: SOLUM
+author_url: https://noiz.bio/solum
+website: https://payhip.com/NoSpoonRecords/collection/analog-core-mpc-sample-knob-fx
+tags: [knob-fx, effect, filter, compressor, eq, saturation, stereo, delay, reverb, distortion]
+install: sd-card
+# All volumes specify MPC Sample firmware 1.4.0 or newer and Custom Plug-In Support.
+firmware: 1.4.0+
+runs_on: [device]
+audience: [musician]
+price: paid
+source: closed # Paid plug-in folders and guides; no public source offered.
+status: experimental # Maker documents MPC Sample support without an explicit hardware test report.
+downloads:
+  - label: Complete Bundle
+    url: https://payhip.com/b/E1KyR
+  - label: 'Vol. 1: Punch & Grit'
+    url: https://payhip.com/b/iPhny
+  - label: 'Vol. 2: Tube & Iron'
+    url: https://payhip.com/b/KF7eq
+  - label: 'Vol. 3: Space & Fuzz'
+    url: https://payhip.com/b/zst7w
