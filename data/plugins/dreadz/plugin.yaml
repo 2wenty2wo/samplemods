@@ -1,0 +1,15 @@
+name: Dreadz
+description: >-
+  Trigger eerie sounds from steel rulers, a spring tank and a wheel rubbing against strings. Play a single sound across the keyboard.
+  Use Melodee, not stock firmware. Copy the instrument folder from the MPC aarch64 package into Melodee/Plugins on the SD card and select Dreadz on a Plugin track.
+repo: GreasyCratez/Dreadz
+author: GreasyCratez
+tags: [vst, instrument, synth]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.2.0 README: “Tested on the MPC Key 61”
+hosts: [melodee-sample]
+# Release points MPC Sample users to Melodee. Tagged plugin.json specifies an ARM64 VST2 instrument, not a stock effect.

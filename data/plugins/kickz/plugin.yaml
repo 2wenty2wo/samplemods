@@ -1,0 +1,15 @@
+name: Kickz
+description: >-
+  Shape kick drums with pitch drop, decay and snap, then switch to Notes mode to play an 808 bass line with glide.
+  Use Melodee, not stock firmware. Copy the instrument folder from the MPC aarch64 package into Melodee/Plugins on the SD card and select Kickz on a Plugin track.
+repo: GreasyCratez/Kickz
+author: GreasyCratez
+tags: [vst, instrument, drums]
+install: sd-card
+runs_on: [device]
+audience: [musician]
+price: free
+source: open # MIT per tagged LICENSE.
+status: experimental # v0.3.1 README: “Tested on the MPC Key 61”
+hosts: [melodee-sample]
+# Release points MPC Sample users to Melodee. Tagged plugin.json specifies an ARM64 VST2 instrument, not a stock effect.
