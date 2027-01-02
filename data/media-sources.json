@@ -7127,5 +7127,61 @@
       "repo": "GreasyCratez/Doppelz",
       "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8). Shift controls for Doppelz by GreasyCratez."
     }
+  ],
+  "arcz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Arcz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Arcz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Instrument editor for Arcz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-presets.webp",
+      "source": "https://github.com/GreasyCratez/Arcz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Arcz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Arcz by GreasyCratez."
+    }
+  ],
+  "bearz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Bearz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Bearz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Instrument editor for Bearz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-presets.webp",
+      "source": "https://github.com/GreasyCratez/Bearz/releases/tag/v0.1.0",
+      "repo": "GreasyCratez/Bearz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Bearz by GreasyCratez."
+    }
+  ],
+  "dreadz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Dreadz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Dreadz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Instrument editor for Dreadz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-presets.webp",
+      "source": "https://github.com/GreasyCratez/Dreadz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Dreadz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Dreadz by GreasyCratez."
+    }
+  ],
+  "drummerz": [
+    {
+      "file": "screenshots/01-editor.webp",
+      "source": "https://github.com/GreasyCratez/Drummerz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Drummerz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Instrument editor for Drummerz by GreasyCratez."
+    },
+    {
+      "file": "screenshots/02-presets.webp",
+      "source": "https://github.com/GreasyCratez/Drummerz/releases/tag/v0.2.0",
+      "repo": "GreasyCratez/Drummerz",
+      "note": "Captured by Sample Mods in Virtual MPC Sample (firmware 1.4.0.8) using Melodee. Preset browser for Drummerz by GreasyCratez."
+    }
   ]
 }
